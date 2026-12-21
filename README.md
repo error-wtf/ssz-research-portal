@@ -33,6 +33,37 @@ visualisations plus an animated proof-flow map. The scientific status remains
 CANDIDATE_PROOF_COMPLETE_PENDING_INDEPENDENT_REVIEW; this is an explanatory
 and reproducibility layer, not independent acceptance of RH.
 
+## Proof Atlas and individual proof library
+
+The public home page integrates a searchable Proof Atlas over the `beweise` source repository: seven mathematical domains, declaration/type/file/signature search, verification metrics, original-source links, direct and transitive dependency views, open research obligations, and links to individually curated proof pages. The separate [Proof Atlas](proof-atlas.html) provides the full module and graph view.
+
+Curation is deliberately evidence-based. At source revision `beweise@91657a9`, the index contains 6,771 declarations (5,437 theorems/lemmas), but only five declarations have individual curated pages. The 6,770 source-derived steppers and 6,771 visualization suggestions are **not** counted as individual mathematical curation. A declaration reaches 14/14 only when its current source hash, elaborated kernel type, dependency/axiom evidence, declaration-specific explanation and derivation, independent review, individual player and visualization, and an HTTP-200 public content-hash check are all present. Before public HTTP verification, the honest 14/14 count is therefore zero.
+
+The five current individual pages cover `riemannHypothesis_of_elem_producer` (explicitly conditional, not an unconditional RH proof), `tick_unit_circle`, `betaOfRatio_mul`, `fixed_budget_step`, and `fixed_budget_not_closed`. RH's unconditional arithmetic producer, the Poisson–Fourier branch, M1/T09, and the open SSZ physics obligations remain open.
+
+Regenerate and test from the portal repository root:
+
+```bash
+BEWEISE_REPO=../beweise-repo python3 scripts/build_proof_atlas.py
+python3 scripts/build_atlas_queue.py
+BEWEISE_REPO=../beweise-repo python3 scripts/ingest_kernel_and_run_worker.py
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
+node scripts/test_proof_atlas_utils.js
+node --check assets/js/proof-atlas-utils.js
+node --check assets/js/home-atlas.js
+node --check assets/js/proof-atlas.js
+node --check assets/js/proof-page.js
+node --check assets/js/site.js
+```
+
+With the static server running, the versioned Chromium/Playwright browser test writes screenshots and a report to `.qa-output/` (gitignored):
+
+```bash
+python3 scripts/qa_proof_portal.py http://127.0.0.1:8000 .qa-output
+```
+
+Set `CHROMIUM_BIN` if Chromium is installed elsewhere. Public reachability is recorded separately only after checking the deployed URL and comparing its content hash with the versioned proof page.
+
 ## Run
 
 ```bash

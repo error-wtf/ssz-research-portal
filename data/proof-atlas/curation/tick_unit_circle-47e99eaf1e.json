@@ -1,0 +1,20 @@
+{
+  "id": "tick_unit_circle-47e99eaf1e",
+  "fullName": "SSZ.V27.tick_unit_circle",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "6148e6e12aed0525",
+  "fullSourceSha256": "6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60",
+  "detailPage": {"path": "proofs/tick-unit-circle.html", "anchor": "theorem-detail"},
+  "proofPlayer": {"path": "proofs/tick-unit-circle.html", "anchor": "proof-player"},
+  "visualization": {"path": "proofs/tick-unit-circle.html", "anchor": "visualization"},
+  "explanation": "Für positive ganzzahlige Tick-Anzahlen parametrisieren β=(a−b)/(a+b) und D=2√(ab)/(a+b) den oberen Einheitshalbkreis. Die interaktive Seite verändert a,b und zeigt den Punkt (β,D) sowie die exakte Quadrierung.",
+  "derivation": [
+    "Aus a,b>0 folgen a+b>0 und ab≥0; damit ist der Nenner ungleich null und Real.sq_sqrt liefert √(ab)²=ab.",
+    "Field_simp auf den gemeinsamen Nenner ergibt β²+D²=((a−b)²+4ab)/(a+b)².",
+    "Die binomische Identität (a−b)²+4ab=(a+b)² schließt mit nlinarith den Beweis. Für a=b ergibt sich (β,D)=(0,1); endliche positive Ticks erreichen (±1,0) nicht."
+  ],
+  "derivationVerified": true,
+  "review": {"status": "verified", "reviewer": "v27-review (unabhängiger Read-only-Subagent), R1–R4 und Präzisierungen ausgeführt; frische Kompilierung durch Coordinator", "evidence": "data/proof-atlas/review/v27-four.md"},
+  "publicEvidence": null,
+  "scopeNote": "Exakte Algebra der definierten Tick-Größen; keine unabhängige physikalische Selektion von D als gemessener Eigenzeit. Die Positivitätshypothesen sind stärker als nötig: Bei genau einer Null gilt die Identität weiter, nur a=b=0 ist singulär."
+}

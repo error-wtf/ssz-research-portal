@@ -1,0 +1,17 @@
+COMPILE_OK RationalLorentzGroup
+COMPILE_OK DiscreteSagnacTicks
+@SSZ.V27.tick_unit_circle : ∀ {a b : ℕ}, 0 < a → 0 < b → SSZ.V27.tickBeta a b ^ 2 + SSZ.V27.tickD a b ^ 2 = 1
+@SSZ.V27.fixed_budget_step : ∀ {N k : ℕ},
+  k + 1 < N → SSZ.V27.tickBeta (k + 1) (N - (k + 1)) - SSZ.V27.tickBeta k (N - k) = 2 / ↑N
+SSZ.V27.RationalGroup.betaOfRatio_mul : ∀ (r₁ r₂ : SSZ.V27.RationalGroup.PosRat),
+  SSZ.V27.RationalGroup.betaOfRatio (r₁ * r₂) =
+    (SSZ.V27.RationalGroup.betaOfRatio r₁ + SSZ.V27.RationalGroup.betaOfRatio r₂) /
+      (1 + SSZ.V27.RationalGroup.betaOfRatio r₁ * SSZ.V27.RationalGroup.betaOfRatio r₂)
+SSZ.V27.RationalGroup.fixed_budget_not_closed : ∃ a b p q,
+  0 < a ∧ 0 < b ∧ 0 < p ∧ 0 < q ∧ a + b = 4 ∧ p + q = 4 ∧ ¬∃ u v, 0 < u ∧ 0 < v ∧ u + v = 4 ∧ u * (b * q) = v * (a * p)
+'SSZ.V27.tick_unit_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SSZ.V27.fixed_budget_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SSZ.V27.RationalGroup.betaOfRatio_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SSZ.V27.RationalGroup.fixed_budget_not_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+V27_FRESH_VERIFY_OK modules=2 endpoints=4
+PROCESS_EXIT=0

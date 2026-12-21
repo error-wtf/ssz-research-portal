@@ -56,6 +56,9 @@ jobs:
   deploy_pages:
     needs: sync
     if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -65,6 +68,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+      - name: Write public deployment metadata
+        run: |
+          mkdir -p data/proof-atlas
+          printf '{"publishedAt":"%s","portalCommit":"%s","pageUrl":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(git rev-parse HEAD)" "https://error-wtf.github.io/ssz-research-portal/" > data/proof-atlas/deployment.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

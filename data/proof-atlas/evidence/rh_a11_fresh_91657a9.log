@@ -1,0 +1,62 @@
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ElementaryMellinKernel.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElementaryMellinKernel.lean
+COMPILE_OK ElementaryMellinKernel
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/LandauLaplace.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/LandauLaplace.lean
+COMPILE_OK LandauLaplace
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/LandauTaylorDirect.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/LandauTaylorDirect.lean
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+COMPILE_OK LandauTaylorDirect
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/FiniteTaylorContinuation.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/FiniteTaylorContinuation.lean
+COMPILE_OK FiniteTaylorContinuation
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ZetaPoleFactor.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaPoleFactor.lean
+COMPILE_OK ZetaPoleFactor
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ZetaRealNonvanishing.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaRealNonvanishing.lean
+COMPILE_OK ZetaRealNonvanishing
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/EtaHolomorphicExtension.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/EtaHolomorphicExtension.lean
+COMPILE_OK EtaHolomorphicExtension
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ElemMellinDirichlet.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemMellinDirichlet.lean
+COMPILE_OK ElemMellinDirichlet
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ElemLaplaceIdentity.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemLaplaceIdentity.lean
+COMPILE_OK ElemLaplaceIdentity
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ElemLaplaceSwap.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemLaplaceSwap.lean
+COMPILE_OK ElemLaplaceSwap
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/A11DirectClosure.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/A11DirectClosure.lean
+COMPILE_OK A11DirectClosure
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ElemArithmeticReduction.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemArithmeticReduction.lean
+COMPILE_OK ElemArithmeticReduction
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/ElemVaughanKernel.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemVaughanKernel.lean
+COMPILE_OK ElemVaughanKernel
++ <lean-toolchain>/bin/lean -DwarningAsError=true -o <rh-a11-build-dir>/CanonicalMellinNonvanishing.olean forschung/abdeckung/dossiers/beweisversuche/RH_A11/CanonicalMellinNonvanishing.lean
+COMPILE_OK CanonicalMellinNonvanishing
++ <lean-toolchain>/bin/lean -DwarningAsError=true <rh-a11-build-dir>/Audit.lean
+def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+RiemannHypothesis : Prop
+RH.A11.Closure.riemannHypothesis_of_elem_producer : (∀ (ε : ℝ),
+    0 < ε → ε < 1 / 2 → ∃ C, ∀ (X : ℝ), 1 ≤ X → -C * X ^ (-1 / 2 + ε) ≤ RH.A11.Dirichlet.elemT X) →
+  RiemannHypothesis
+RH.A11.Arith.riemannHypothesis_of_mertensHarm_bound : (∀ (ε : ℝ),
+    0 < ε → ε < 1 / 2 → ∃ C, 0 ≤ C ∧ ∀ (N : ℕ), 1 ≤ N → |RH.A11.Arith.mertensHarm N| ≤ C * ↑N ^ (-1 / 2 + ε)) →
+  RiemannHypothesis
+@RH.A11.Arith.elemT_eq_finset_two_intervals : ∀ {X : ℝ},
+  0 < X →
+    RH.A11.Dirichlet.elemT X =
+      (∑ n ∈ Finset.Ico ⌈RH.A11.Elem.eA * X⌉₊ ⌈RH.A11.Elem.eB * X⌉₊,
+          if n = 0 then 0 else ↑(ArithmeticFunction.moebius n) / ↑n) -
+        ∑ n ∈ Finset.Ico ⌈RH.A11.Elem.eB * X⌉₊ ⌈RH.A11.Elem.eC * X⌉₊,
+          if n = 0 then 0 else ↑(ArithmeticFunction.moebius n) / ↑n
+@RH.A11.Arith.elemT_eq_second_diff_mertensHarm : ∀ {X : ℝ},
+  0 < X →
+    RH.A11.Dirichlet.elemT X =
+      2 * RH.A11.Arith.mertensHarm ⌈RH.A11.Elem.eB * X⌉₊ - RH.A11.Arith.mertensHarm ⌈RH.A11.Elem.eA * X⌉₊ -
+        RH.A11.Arith.mertensHarm ⌈RH.A11.Elem.eC * X⌉₊
+'RH.A11.Closure.riemannHypothesis_of_elem_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.A11.Arith.riemannHypothesis_of_mertensHarm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.A11.Arith.elemT_eq_finset_two_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.A11.Arith.elemT_eq_second_diff_mertensHarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+A11_FRESH_VERIFY_OK modules=14 audit=<rh-a11-build-dir>/audit.log
+PROCESS_EXIT=0

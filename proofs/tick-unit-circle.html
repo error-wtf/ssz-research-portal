@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tick_unit_circle – interaktiver Einheitskreisbeweis</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · UNBEDINGT IM FORMALEN KONTEXT</span>
+<h1><code>SSZ.V27.tick_unit_circle</code></h1>
+<p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · DiscreteSagnacTicks.lean:83<br>Quell-SHA-256: <code>6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean#L83">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/v27_four_fresh_91657a9.log">Frischer Kompilierlauf</a></p></header>
+<section class="panel"><h2>Exakte Aussage und Definitionen</h2>
+<pre>theorem tick_unit_circle {a b : ℕ} (ha : 0 &lt; a) (hb : 0 &lt; b) :
+    tickBeta a b ^ 2 + tickD a b ^ 2 = 1</pre>
+<p class="formula">β(a,b) = (a−b)/(a+b), &nbsp; D(a,b) = 2√(ab)/(a+b), &nbsp; a,b&gt;0.
+<br>Behauptung: β²+D²=1.</p>
+<p>Die positive Nennerbedingung und <code>√(ab)²=ab</code> sind die einzigen besonderen Voraussetzungen. Die Identität ist eine exakte algebraische Aussage über die definierten Tick-Größen, keine unabhängige physikalische Auswahl einer Uhrenrate.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr><tr><td>Kernel/Typ</td><td>Elaborierter Typ und Axiomeintrag in <code>v26_sagnac.jsonl</code>; Erzeugung durch <code>scripts/export_kernel_deps.lean</code></td></tr><tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td></tr><tr><td>Compile-Log</td><td>Deklarationsbezogener Eintrag in <code>DiscreteSagnacTicks.compile.log</code></td></tr><tr><td>Mathematischer Review</td><td><span class="ok">Herleitung unabhängig geprüft</span>; <a href="../data/proof-atlas/review/v27-four.md">Review und frischer Kompilierlauf</a></td></tr></table></section>
+<section id="visualization"><h2>Interaktiver Einheitskreis</h2><div class="panel">
+<div class="controls"><label>a <input id="a" type="range" min="1" max="30" value="3"></label><label>b <input id="b" type="range" min="1" max="30" value="1"></label></div>
+<svg viewBox="0 0 520 420" role="img" aria-label="Punkt auf dem oberen Einheitshalbkreis">
+<line x1="70" y1="330" x2="470" y2="330" stroke="#8ea4c7"/><line x1="270" y1="360" x2="270" y2="35" stroke="#8ea4c7"/>
+<path d="M70 330 A200 200 0 0 1 470 330" fill="none" stroke="#ffcc66" stroke-width="3"/>
+<line id="beta-line" x1="270" y1="330" x2="270" y2="330" stroke="#78dce8" stroke-width="2"/><line id="d-line" x1="270" y1="330" x2="270" y2="330" stroke="#7ee2a8" stroke-width="2"/>
+<circle id="point" cx="270" cy="130" r="9" fill="#ff7b72"/><text x="275" y="380" class="label">β</text><text x="280" y="45" class="label">D</text><text id="point-label" x="285" y="120" class="label">(β,D)</text>
+</svg><pre id="calc" class="viz-output"></pre></div></section>
+<section id="proof-player" class="proof-player"><h2>Herleitung und Proof Player</h2><div class="panel">
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="2" value="0" style="width:100%">
+<article class="step active"><h3>1. Nenner und Wurzel kontrollieren</h3><p>Aus <code>a,b&gt;0</code> folgen <code>a+b&gt;0</code> und <code>ab≥0</code>. Damit ist der Nenner ungleich null und <code>Real.sq_sqrt</code> liefert <code>√(ab)²=ab</code>.</p><pre>have hsum : (0 : ℝ) &lt; (a : ℝ) + (b : ℝ) := add_pos_cast ha
+have hprod : (0 : ℝ) ≤ (a : ℝ) * (b : ℝ) := le_of_lt (mul_pos_cast ha hb)
+have hsq : Real.sqrt ((a : ℝ) * (b : ℝ)) ^ 2 = (a : ℝ) * (b : ℝ) :=
+  Real.sq_sqrt hprod</pre></article>
+<article class="step"><h3>2. Gemeinsamen Nenner bilden</h3><p class="formula">β²+D² = [(a−b)² + 4ab] / (a+b)².</p><p><code>field_simp</code> verwendet <code>a+b≠0</code> und bildet den gemeinsamen Nenner. Die Wurzelquadrat-Identität <code>hsq</code> wird erst im nächsten Schritt von <code>nlinarith</code> verbraucht; es bleibt eine Polynomidentität über ℝ.</p><pre>field_simp [ne_of_gt hsum]</pre></article>
+<article class="step"><h3>3. Binomische Schließung</h3><p class="formula">(a−b)²+4ab = a²−2ab+b²+4ab = a²+2ab+b² = (a+b)².</p><p>Also ist der Bruch für positive a,b genau 1. <code>nlinarith</code> schließt zusammen mit <code>hsq</code> das Ziel.</p><pre>nlinarith [hsq]</pre></article>
+</div></section>
+<section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Grenzfälle</h3><ul><li><code>a=b</code>: <code>β=0</code>, <code>D=1</code>.</li><li>Für endliche positive a,b gilt <code>|β|&lt;1</code> und <code>D&gt;0</code>; die Grenzpunkte <code>(±1,0)</code> werden nur asymptotisch erreicht.</li><li>Die Hypothesen sind stärker als für die reine Identität nötig: Bei genau einer Null gilt sie weiterhin mit <code>β=±1,D=0</code>; nur <code>a=b=0</code> macht den Nenner null.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Verwendet werden <code>tickBeta</code>, <code>tickD</code>, die privaten Positivitätslemmata <code>add_pos_cast</code> und <code>mul_pos_cast</code>, <code>Real.sq_sqrt</code>, <code>field_simp</code> und <code>nlinarith</code>.</p><p>Die Seite visualisiert den Mechanismus der diskreten Sagnac-Parametrisierung. Sie beweist nicht, dass D eine gemessene Eigenzeit sein muss; diese physikalische Selektion bleibt separat offen.</p></div></div></section>
+</main><script>
+(function(){const A=document.getElementById('a'),B=document.getElementById('b');function update(){const a=Number(A.value),b=Number(B.value),beta=(a-b)/(a+b),d=2*Math.sqrt(a*b)/(a+b),x=270+200*beta,y=330-200*d;const p=document.getElementById('point');p.setAttribute('cx',x);p.setAttribute('cy',y);document.getElementById('point-label').setAttribute('x',Number(x)+12);document.getElementById('point-label').setAttribute('y',Number(y)-10);document.getElementById('beta-line').setAttribute('x2',x);document.getElementById('beta-line').setAttribute('y2',330);document.getElementById('d-line').setAttribute('x2',x);document.getElementById('d-line').setAttribute('y2',y);document.getElementById('calc').textContent=`a=${a}, b=${b}\nβ=${beta.toFixed(9)}, D=${d.toFixed(9)}\nβ²=${(beta*beta).toFixed(9)}, D²=${(d*d).toFixed(9)}\nβ²+D²=${(beta*beta+d*d).toFixed(12)}`;}
+A.oninput=update;B.oninput=update;update();})();
+</script></body></html>

@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Opt-in Playwright regressions for the live Proof Atlas pages.
+
+Set PROOF_ATLAS_TEST_BASE (for example http://127.0.0.1:46065) to run these
+browser checks as part of unittest discovery. Without it they are skipped.
+"""
+import json
+import os
+from pathlib import Path
+import unittest
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # browser tests are opt-in; unit discovery needs no browser
+    sync_playwright = None
+
+BASE = os.environ.get("PROOF_ATLAS_TEST_BASE", "").rstrip("/")
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@unittest.skipUnless(
+    BASE and sync_playwright,
+    "set PROOF_ATLAS_TEST_BASE and install Playwright to run browser regressions",
+)
+class ProofAtlasBrowserRegressionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(
+            executable_path=os.environ.get("CHROMIUM_BIN", "/usr/bin/chromium"),
+            headless=True,
+            args=["--no-sandbox"],
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.playwright.stop()
+
+    def setUp(self):
+        self.context = self.browser.new_context()
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+
+    def tearDown(self):
+        self.context.close()
+
+    def open_atlas(self, fragment=""):
+        self.page.goto(BASE + "/proof-atlas.html" + fragment, wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pa-tbody tr').length > 0", timeout=15000
+        )
+
+    def test_main_and_unknown_fragments_render_default_rows(self):
+        for fragment in ("#main", "#id=definitely-not-a-declaration", "#legacy-unknown"):
+            with self.subTest(fragment=fragment):
+                self.open_atlas(fragment)
+                self.assertGreater(self.page.locator("#pa-tbody tr").count(), 0)
+                self.assertNotIn("Fehler beim Laden", self.page.locator("#pa-match").inner_text())
+
+    def test_canonical_and_legacy_declaration_links_still_open(self):
+        declaration_id = "tick_unit_circle-47e99eaf1e"
+        for fragment in ("#id=" + declaration_id, "#" + declaration_id):
+            with self.subTest(fragment=fragment):
+                self.open_atlas(fragment)
+                self.assertIn(
+                    "SSZ.V27.tick_unit_circle", self.page.locator("#det-title").inner_text()
+                )
+
+    def test_home_accepts_pre_ingest_work_queue_shape(self):
+        self.page.route(
+            "**/data/proof-atlas/work-queue.json",
+            lambda route: route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=json.dumps({"totalDeclarations": 6771, "fieldTotals": {}}),
+            ),
+        )
+        self.page.goto(BASE + "/index.html", wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('.home-atlas-result').length > 0", timeout=15000
+        )
+        self.assertEqual(self.page.locator("#home-atlas-error").inner_text(), "")
+        self.assertIn("0 Quell-Stepper", self.page.locator("#home-atlas-honesty").inner_text())
+
+    def test_curated_players_use_live_domains_and_cached_fetches(self):
+        requests = []
+        self.page.on("request", lambda request: requests.append(request.url))
+        self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+        )
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pa-tbody tr').length > 0", timeout=15000
+        )
+        for domain in ("rh", "ssz-v26-v27"):
+            suffix = f"/data/proof-atlas/domains/{domain}.json"
+            count = sum(url.endswith(suffix) for url in requests)
+            self.assertEqual(count, 1, f"{domain} should be fetched once and reused")
+
+    def test_curated_player_rejects_index_hash_that_differs_from_live_domain(self):
+        domain_path = ROOT / "data/proof-atlas/domains/ssz-v26-v27.json"
+        payload = json.loads(domain_path.read_text(encoding="utf-8"))
+        for item in payload["items"]:
+            if item.get("id") == "tick_unit_circle-47e99eaf1e":
+                item["sha256"] = "ffff000000000000"
+                item["fullSourceSha256"] = item["sha256"] + "f" * 48
+
+        def serve_stale_domain(route):
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(payload))
+
+        self.page.route("**/data/proof-atlas/domains/ssz-v26-v27.json", serve_stale_domain)
+        self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pl-select option').length === 4", timeout=15000
+        )
+        self.assertEqual(self.page.locator("#pl-select option").count(), 4)
+
+    def test_badge_requires_worker_flag_not_raw_record_flag(self):
+        index_path = ROOT / "data/proof-atlas/curation-index.json"
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+        for entry in payload["items"]:
+            entry["derivationVerified"] = False
+
+        def serve_unverified_index(route):
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(payload))
+
+        self.page.route("**/data/proof-atlas/curation-index.json", serve_unverified_index)
+        self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+        )
+        self.assertNotIn("HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text())
+        self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
+
+    def test_all_five_valid_reviews_are_badged(self):
+        self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+        )
+        for index in range(5):
+            self.page.locator("#pl-select").select_option(str(index))
+            self.assertIn(
+                "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()
+            )
+
+    def test_missing_review_evidence_removes_badge_but_not_player(self):
+        self.page.route(
+            "**/data/proof-atlas/review/v27-four.md",
+            lambda route: route.fulfill(status=404, body="missing"),
+        )
+        self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
+        self.page.wait_for_function(
+            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+        )
+        self.assertEqual(self.page.locator("#pl-select option").count(), 5)
+        self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
+        self.assertNotIn(
+            "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()
+        )
+
+    def test_no_browser_page_errors(self):
+        self.open_atlas()
+        self.assertEqual(self.errors, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,6 +8,36 @@
       limit: "Finite coefficients at r=rₛ do not prove a regular centre, a complete field theory or empirical superiority over general relativity.",
       next: ["theory.html", "Continue with the theory from first principles"]
     },
+    "proof-atlas.html": {
+      question: "How can a reader move from an indexed Lean declaration to its exact type, original source, dependencies, verification evidence and any individually curated proof page?",
+      path: "Start with the verification dashboard, search by name, file, kind or status, then open a declaration. Separate syntactic references from kernel-exported type and proof dependencies before following a curated page or source stepper.",
+      meaning: "The atlas makes the repository navigable and exposes the evidence attached to each declaration. A curated page additionally provides a declaration-specific derivation, visualization and independently reviewed mathematical explanation.",
+      limit: "Indexing, a source-code stepper, a visualization suggestion or a green CI run is not an individual proof explanation and never closes an open research gate. In particular, the conditional RH reduction is not an unconditional proof of RiemannHypothesis.",
+      next: ["index.html#proof-library", "Return to the home-page proof library"],
+      title: "How the Proof Atlas separates indexed declarations from verified individual mathematics",
+      lede: "The atlas is a provenance and navigation layer over the beweise repository. Its counts become mathematically meaningful only when the source revision, declaration identity, kernel evidence, individual explanation and public deployment evidence are kept as separate layers.",
+      blocks: [
+        ["Source index and stable identity", "Every row ties a declaration name and kind to a file, line, source URL, commit and source hash. This makes the indexed object identifiable and allows later curation to become stale automatically when the underlying Lean source changes; indexing alone says nothing about the quality of a proof explanation."],
+        ["Kernel types, dependencies and axioms", "Elaborated types, type dependencies, proof dependencies and axiom sets come from explicit kernel exports rather than regular-expression guesses. Coverage is reported only for declarations actually present in those exports, while compile logs and Nanoda receipts remain separately labelled evidence classes."],
+        ["Individual curation and independent review", "A curated declaration needs its own page, mathematical explanation, complete derivation, suitable interactive visualization and proof player. Independent review is recorded separately, and automatically generated source steppers or keyword-based visualization suggestions never satisfy these individual curation fields."],
+        ["Public evidence and open obligations", "Public reachability requires an HTTP 200 response from the real Pages URL and a content hash matching the versioned page at the current source revision. Open RH, M1/T09 and SSZ obligations remain visible, so neither a deployment nor a green workflow can administratively convert them into completed mathematics."]
+      ]
+    },
+    "euler-controller.html": {
+      question: "How do the V26/V27 dual-Euler controls illustrate discrete ticks, rational boosts, fixed budgets and Diophantine closure without overstating their physical scope?",
+      path: "Choose one quantization mode, change one parameter at a time, and compare the numerical outputs with the linked formal modules. Then inspect the corresponding individual proof pages and their exact Lean hypotheses.",
+      meaning: "The controller is an offline numerical laboratory for the encoded transformations and closure conditions. It helps connect parameter changes with identities that can be checked independently in the Lean sources.",
+      limit: "Interactive agreement does not select the physical inner clock rate, derive a common dynamic three-dimensional metric, or complete the open SSZ physics programme. Numerical displays are not substitutes for kernel proofs or empirical tests.",
+      next: ["proof-atlas.html", "Inspect the formal V26/V27 declarations in the Proof Atlas"],
+      title: "How the dual-Euler laboratory connects numerical controls with formal V26/V27 scope",
+      lede: "The controller makes transformation and closure parameters adjustable, but its scientific meaning comes from the linked Lean declarations. Numerical exploration, formal proof, physical model selection and empirical confirmation are distinct steps and must not be collapsed into one green indicator.",
+      blocks: [
+        ["Formal modules define the scope", "The V26/V27 source modules supply the exact definitions and theorem statements for discrete ticks, rational boost composition, fixed-budget steps and Diophantine closure. The laboratory illustrates those encoded objects; the original source and axiom evidence remain authoritative for their formal meaning."],
+        ["Controls expose parameter dependence", "Mode, traversal times, reference time, rapidity and angle controls let a reader change one assumption at a time. Numeric outputs and plots are useful for spotting identities, sign changes and limiting behavior, but browser floating-point agreement is not a substitute for exact rational or integer reasoning."],
+        ["Closure and counterexamples stay visible", "Fixed-budget and Diophantine modes include cases where a proposed closure candidate fails. Such negative examples are scientifically important: they delimit the theorem hypotheses and prevent an interactive demonstration from being mistaken for a universal closure claim."],
+        ["Physical selection remains open", "The displayed transformations do not independently select the inner clock rate, assign physical meaning to every parameter, or derive a common dynamic three-dimensional metric and four-dimensional spacetime. Those obligations require separate mathematical physics arguments and, where applicable, empirical tests."]
+      ]
+    },
     "theory.html": {
       question: "How does SSZ move from a physical idea to a defined geometry, equations of motion and testable observables?",
       path: "Read in layers: intuition → assumptions and coordinates → Ξ and D → metric → worldlines and observables → evidence status and failure conditions.",
@@ -879,6 +909,9 @@
     [/(^|[^A-Za-z])N([^A-Za-z]|$)|N\)/, "N — worker, sample or mode count, as defined locally"]
   ];
   const visualRules = [
+    [/ptatg-canvas/, "Phase-blind PTATG prime-product norm", "Vary the number of primes and σ. Read the logarithmic partial-product curve together with the exact browser value and the phase-blind regime label.", "The curve shows how the finite product ∏(1+p⁻²σ) grows as prime factors are added; the displayed norm contains no phase information.", "A finite browser product is not a divergence proof, a zero location or an RH argument. Convergence claims require the infinite-product analysis and the separate formal context."],
+    [/em-canvas/, "Elementary Mellin-kernel magnitude", "Move Re(s) and Im(s), then compare the marker with the curve over Re(s)∈[−1,1] and the adjacent magnitude and status outputs.", "The display evaluates |Aˢ(qˢ−1)²/s| for the declared elementary constants and makes the removable s=0 case and off-axis behavior visible.", "This numerical magnitude plot does not prove the holomorphic product identity, establish zeta zeros or close RH; those require the linked formal theorems and hypotheses."],
+    [/dep-canvas/, "Direct syntactic reference neighborhood", "Select a declaration and inspect the central node, up to ten directly referenced declarations and their status colors; use the adjacent kernel-dependency lists for exported evidence.", "The radial layout is a navigation aid for the selected declaration's immediate syntactic reference neighborhood in the loaded index.", "Drawn edges are not a complete kernel-verified dependency graph, transitive closure or proof certificate. Layout distance and node color carry no mathematical weight."],
     [/rh-zeta-canvas/, "Live finite zeta approximation", "Move t, sigma and the truncation length N. Compare the real and imaginary traces and read the current complex magnitude at the marker.", "The plot turns a finite alternating Dirichlet approximation into a moving complex-valued trace, making oscillation and near-zero samples visible.", "Finite N, browser floating point and the denominator factor are illustrative only. A plotted near-zero point is not a rigorous zero certificate."],
     [/rh-plane-canvas/, "Alpha-strip and critical-line map", "Move the real and imaginary parts of α. Read the mapped real part of s and the status badge; β=0 is shown as the critical line, not as a forbidden region.", "The plane makes the parameter map s=1/2+iα=1/2−β+iξ visible and separates the tested open half-strip from its reflected partner.", "This is a schematic parameter map. It does not locate numerical zeros or replace the Xi transform, Green identity or independent review."],
     [/rh-theta-canvas/, "Positive theta source and weighting", "Move β and compare the positive rapidly decaying source with the weighted reference line. The control is a parameter probe, not a replacement for the repository's certified infinite series.", "The canvas communicates why Gaussian tails make the Volterra integrals absolutely convergent and why the allowed strip matters.", "It is a schematic profile display; rigorous convergence and Xi normalisation are established by the source theorem and certificate, not by pixels."],
@@ -1269,9 +1302,16 @@
     figure.append(explainerDetails("figure", title, fields));
   }
   function decorateExplanations(rootNode = document) {
-    rootNode.querySelectorAll?.(".math-box, .formula, .display-formula").forEach(decorateFormula);
-    rootNode.querySelectorAll?.("canvas").forEach(decorateVisual);
-    rootNode.querySelectorAll?.("figure").forEach(decorateFigure);
+    const allowed = element => !element.closest("#proof-library, [data-no-generated-explanation]");
+    rootNode.querySelectorAll?.(".math-box, .formula, .display-formula").forEach(element => {
+      if (allowed(element)) decorateFormula(element);
+    });
+    rootNode.querySelectorAll?.("canvas").forEach(element => {
+      if (allowed(element)) decorateVisual(element);
+    });
+    rootNode.querySelectorAll?.("figure").forEach(element => {
+      if (allowed(element)) decorateFigure(element);
+    });
   }
   // Core tabs also carry a full foundation chapter; keep the reading-guide
   // contract intact by deriving a concise guide from that chapter when the

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>betaOfRatio_mul – rationale Boost-Komposition</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · GRUPPENHOMOMORPHISMUS</span>
+<h1><code>SSZ.V27.RationalGroup.betaOfRatio_mul</code></h1>
+<p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · RationalLorentzGroup.lean:61<br>Quell-SHA-256: <code>a508b7520ff86cf76bb51320e84e701f6b155782c5e02d3a5f4f4df1cd12f438</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/RationalLorentzGroup.lean#L61">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/v27_four_fresh_91657a9.log">Frischer Kompilierlauf</a></p></header>
+<section class="panel"><h2>Exakte Aussage</h2>
+<pre>theorem betaOfRatio_mul (r₁ r₂ : PosRat) :
+    betaOfRatio (r₁ * r₂) =
+      (betaOfRatio r₁ + betaOfRatio r₂) /
+        (1 + betaOfRatio r₁ * betaOfRatio r₂)</pre>
+<p>Für positive rationale Verhältnisse <code>r₁,r₂</code> und <code>β(r)=(r−1)/(r+1)</code> entspricht die Multiplikation der Verhältnisse genau der Einstein-/Möbius-Addition der β-Parameter. <code>PosRat</code> ist der Subtyp positiver rationaler Zahlen mit ihrer multiplikativen kommutativen Gruppenstruktur.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr><tr><td>Kernel/Typ</td><td>Elaborierter Typ und Axiomeintrag in <code>v26_sagnac.jsonl</code>; Erzeugung durch <code>scripts/export_kernel_deps.lean</code></td></tr><tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td></tr><tr><td>Beweismethode</td><td><code>field_simp</code>, <code>ring</code> und kontrolliertes Kürzen mit positivem Nenner</td></tr><tr><td>Mathematischer Review</td><td><span class="ok">Herleitung unabhängig geprüft</span>; <a href="../data/proof-atlas/review/v27-four.md">Review und frischer Kompilierlauf</a></td></tr></table></section>
+<section id="visualization"><h2>Interaktive Komposition ganzzahliger Tick-Verhältnisse</h2><div class="panel">
+<p>Die vier positiven ganzen Zahlen definieren <code>r₁=a/b</code> und <code>r₂=p/q</code>. Die Anzeige vergleicht die direkte Auswertung nach der Produktbildung mit der Einstein-Formel.</p>
+<div class="controls"><label>a <input id="a" type="range" min="1" max="12" value="3"></label><label>b <input id="b" type="range" min="1" max="12" value="1"></label><label>p <input id="p" type="range" min="1" max="12" value="1"></label><label>q <input id="q" type="range" min="1" max="12" value="3"></label></div>
+<svg viewBox="0 0 720 190" role="img" aria-label="Beta-Werte auf dem Intervall minus eins bis eins">
+<line x1="70" y1="95" x2="650" y2="95" stroke="#8ea4c7"/><line x1="360" y1="55" x2="360" y2="135" stroke="#ffcc66" stroke-dasharray="5 4"/>
+<text x="55" y="115" class="label">−1</text><text x="360" y="155" class="label">0</text><text x="640" y="115" class="label">1</text>
+<circle id="b1" cx="360" cy="70" r="8" fill="#78dce8"/><circle id="b2" cx="360" cy="95" r="8" fill="#7ee2a8"/><circle id="bp" cx="360" cy="120" r="9" fill="#ff7b72"/>
+<text id="labels" x="80" y="35" class="label"></text></svg><pre id="calc" class="viz-output"></pre></div></section>
+<section id="proof-player" class="proof-player"><h2>Herleitung und Proof Player</h2><div class="panel">
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div><input id="step-slider" type="range" min="0" max="3" value="0" style="width:100%">
+<article class="step active"><h3>1. Alle Nenner sind ungleich null</h3><p>Aus <code>r₁,r₂&gt;0</code> folgen <code>r₁+1≠0</code>, <code>r₂+1≠0</code> und <code>r₁r₂+1≠0</code>. Die ersten beiden Tatsachen werden in <code>field_simp</code> und im finalen Kürzen tatsächlich verbraucht; <code>h12</code> ist im Quelltext vorhanden, für den finalen <code>rw</code>-Schritt aber nicht erforderlich.</p><pre>have h1 : r₁.1 + 1 ≠ 0 := by linarith [r₁.2]
+have h2 : r₂.1 + 1 ≠ 0 := by linarith [r₂.2]
+have h12 : r₁.1 * r₂.1 + 1 ≠ 0 := …</pre></article>
+<article class="step"><h3>2. Zähler der Einstein-Formel</h3><p class="formula">β(r₁)+β(r₂) = 2(r₁r₂−1)/[(r₁+1)(r₂+1)].</p><p>Nach gemeinsamen Nenner bilden heben sich die gemischten Terme <code>r₁</code> und <code>r₂</code> auf. <code>field_simp [h1,h2]; ring</code> beweist die Identität.</p><pre>have hnum : … := by
+  field_simp [h1, h2]; ring</pre></article>
+<article class="step"><h3>3. Nenner der Einstein-Formel</h3><p class="formula">1+β(r₁)β(r₂) = 2(r₁r₂+1)/[(r₁+1)(r₂+1)].</p><p>Auch hier liefern <code>field_simp</code> und <code>ring</code> die exakte rationale Identität. Die Positivität des Nenners folgt direkt aus dieser geschlossenen Form und <code>r₁,r₂&gt;0</code>, nicht aus einem in dieser Datei bewiesenen <code>|β|-Lemma</code>.</p><pre>have hden : … := by
+  field_simp [h1, h2]; ring</pre></article>
+<article class="step"><h3>4. Kürzen und direkten β-Wert erkennen</h3><p>Division durch die beiden Brüche hebt den gemeinsamen Faktor <code>2/[(r₁+1)(r₂+1)]</code> auf. Übrig bleibt <code>(r₁r₂−1)/(r₁r₂+1)=β(r₁r₂)</code>.</p><pre>rw [hnum, hden, div_div_div_cancel_right₀ (mul_ne_zero h1 h2),
+    mul_div_mul_left _ _ (by norm_num : (2 : ℚ) ≠ 0)]</pre></article>
+</div></section>
+<section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Grenzfälle</h3><ul><li><code>r=1</code> gibt <code>β=0</code>; das neutrale Element bleibt neutral.</li><li><code>r→1/r</code> wechselt das Vorzeichen von β.</li><li>Der Nenner <code>1+β₁β₂</code> ist nach der gezeigten geschlossenen Form positiv; das folgt direkt aus <code>r₁,r₂&gt;0</code> und nicht aus einem separaten <code>|β|-Lemma</code> dieser Datei.</li><li>Die Rechnung gilt über ℚ; sie ist keine numerische Näherung.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Direkt verwendet werden <code>PosRat</code>, <code>betaOfRatio</code>, Positivität der Subtypen, <code>field_simp</code>, <code>ring</code> und die Lemmata zum Kürzen von Brüchen.</p><p>Der Satz zeigt, warum komponierte rationale Laufzeitverhältnisse genau der relativistischen Geschwindigkeitsaddition entsprechen. Er beweist keine Abgeschlossenheit eines endlichen Tick-Budgets; das separate Gegenmodell <code>fixed_budget_not_closed</code> zeigt gerade das Gegenteil.</p></div></div></section>
+</main><script>
+(function(){const ids=['a','b','p','q'],els=ids.map(id=>document.getElementById(id));function beta(r){return(r-1)/(r+1);}function update(){const[a,b,p,q]=els.map(e=>Number(e.value)),r1=a/b,r2=p/q,r=r1*r2,b1=beta(r1),b2=beta(r2),direct=beta(r),einstein=(b1+b2)/(1+b1*b2);[['b1',b1,70],['b2',b2,95],['bp',direct,120]].forEach(([id,v,y])=>{const c=document.getElementById(id);c.setAttribute('cx',360+290*v);c.setAttribute('cy',y);});document.getElementById('labels').textContent=`β₁=${b1.toFixed(3)}  β₂=${b2.toFixed(3)}  β(r₁r₂)=${direct.toFixed(3)}`;document.getElementById('calc').textContent=`r₁=${a}/${b}=${r1.toFixed(6)}, r₂=${p}/${q}=${r2.toFixed(6)}, r₁r₂=${r.toFixed(6)}\nβ₁=${b1.toFixed(9)}, β₂=${b2.toFixed(9)}\ndirekt:      ${direct.toFixed(12)}\nEinstein:    ${einstein.toFixed(12)}\nDifferenz:   ${Math.abs(direct-einstein).toExponential(3)}\nNenner 1+β₁β₂=${(1+b1*b2).toFixed(9)}`;}
+els.forEach(e=>e.oninput=update);update();})();
+</script></body></html>

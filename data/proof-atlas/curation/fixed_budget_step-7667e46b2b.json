@@ -1,0 +1,20 @@
+{
+  "id": "fixed_budget_step-7667e46b2b",
+  "fullName": "SSZ.V27.fixed_budget_step",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "6148e6e12aed0525",
+  "fullSourceSha256": "6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60",
+  "detailPage": {"path": "proofs/fixed-budget-step.html", "anchor": "theorem-detail"},
+  "proofPlayer": {"path": "proofs/fixed-budget-step.html", "anchor": "proof-player"},
+  "visualization": {"path": "proofs/fixed-budget-step.html", "anchor": "visualization"},
+  "explanation": "Benachbarte Punkte eines endlichen Budgetrasters haben konstanten β-Abstand 2/N. Die Visualisierung verändert N,k, zeichnet das Raster und vergleicht die diskrete Differenz mit 2/N.",
+  "derivation": [
+    "Aus k+1<N folgen k+(N−k)=N und (k+1)+(N−(k+1))=N; exact_mod_cast überträgt diese Gleichungen nach ℝ.",
+    "Erst nach dem Cast in ℝ (nicht mit abgeschnittener ℕ-Subtraktion) werden β(k,N−k)=(2k−N)/N und β(k+1,N−(k+1))=(2(k+1)−N)/N mit demselben positiven Nenner N geschrieben; hNpos wird aus 0<N gecastet.",
+    "Push_cast, field_simp und ring ergeben die Differenz 2/N. Der formale Satz erlaubt k=0; positive physikalische Ticks erfordern eine zusätzliche Bedingung."
+  ],
+  "derivationVerified": true,
+  "review": {"status": "verified", "reviewer": "v27-review (unabhängiger Read-only-Subagent), R1–R4 und Präzisierungen ausgeführt; frische Kompilierung durch Coordinator", "evidence": "data/proof-atlas/review/v27-four.md"},
+  "publicEvidence": null,
+  "scopeNote": "Exakte diskrete Differenz im formalen Raster; allein weder Dichtheit noch physikalische Gleichverteilung."
+}

@@ -7,7 +7,10 @@
   <meta name="description" content="A provenance-first, interactive research portal for Segmented Spacetime (SSZ).">
   <title>Segmented Spacetime — Research Portal</title>
   <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+  <link rel="stylesheet" href="assets/css/home-atlas.css?v=20261221.1">
   <script defer src="assets/js/site.js?v=20260805.20"></script>
+  <script defer src="assets/js/proof-atlas-utils.js?v=20261221.1"></script>
+  <script defer src="assets/js/home-atlas.js?v=20261221.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
   <script defer src="assets/js/physics.js"></script>
@@ -41,7 +44,8 @@
       <h1>Segmented<br><span class="gradient-text">Spacetime</span></h1>
       <p class="lead">An inspectable public research portal for SSZ: geometry, observables, source code, test evidence, falsification criteria, conflicts, papers, and the unresolved interior problem.</p>
       <div class="actions">
-        <a class="button primary" href="#dashboard">Explore the metric</a>
+        <a class="button primary" href="#proof-library">Search the interactive Proof Atlas</a>
+        <a class="button" href="#dashboard">Explore the metric</a>
         <a class="button" href="jif.html">Explore JIF counted phase</a>
         <a class="button" href="visual-lab.html">Open the interactive visual lab</a>
         <a class="button" href="theory.html">Read the theory from first principles</a>
@@ -52,6 +56,76 @@
       <span class="orbit-core">Ξ</span>
     </div>
   </header>
+
+  <section id="proof-library" class="section home-atlas" aria-labelledby="home-atlas-title" data-no-generated-explanation>
+    <div class="section-head">
+      <span class="section-kicker">Interactive mathematical library · Beweisbibliothek</span>
+      <h2 id="home-atlas-title">Proof Atlas — jeden Beweis direkt suchen und untersuchen</h2>
+      <p class="lead">Durchsuche alle indexierten Deklarationen des beweise-Repositories nach Name, Typ, Datei oder Signatur. Filtere nach Fachgebiet und Verifikationsstatus, öffne Originalquellen und Abhängigkeiten, spiele Quell-Schritte ab oder lade eine tatsächlich kuratierte individuelle Beweisseite mit eigener Visualisierung.</p>
+    </div>
+    <div class="home-atlas-meta">
+      <span>beweise-Commit: <a id="home-atlas-commit" href="proof-atlas.html">wird geladen …</a></span>
+      <span>Index erzeugt: <strong id="home-atlas-generated">—</strong></span>
+      <span>Öffentlich veröffentlicht: <strong id="home-atlas-published">—</strong></span>
+      <span>Portal-Commit: <strong id="home-atlas-portal-commit">—</strong></span>
+    </div>
+    <div class="home-atlas-metrics" aria-label="Aktuelle Proof-Atlas-Kennzahlen">
+      <div class="home-atlas-metric"><strong id="home-atlas-decls">—</strong><span>Deklarationen</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-thms">—</strong><span>Theoreme &amp; Lemmata</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-types">—</strong><span>Kernel-Typen</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-deps">—</strong><span>Kernel-Abhängigkeiten</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-curated">—</strong><span>Kurationsseiten</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-reviewed">—</strong><span>Geprüfte Herleitungen</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-full">—</strong><span>Vollständig 14/14</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-open">—</strong><span>Offene Forschungsfelder</span></div>
+    </div>
+    <p id="home-atlas-honesty" class="home-atlas-note"></p>
+    <div class="home-atlas-controls">
+      <input id="home-atlas-search" type="search" placeholder="Jeden Beweis suchen: Name, Lemma, Datei, Signatur …  (Taste /)" aria-label="Alle mathematischen Deklarationen durchsuchen">
+      <select id="home-atlas-domain" aria-label="Fachgebiet filtern"><option value="">Alle Fachgebiete</option></select>
+      <select id="home-atlas-status" aria-label="Verifikationsstatus filtern">
+        <option value="">Alle Status</option><option value="STRENG_NANODA">STRENG_NANODA</option><option value="KERNEL_AUDITED">KERNEL_AUDITED</option><option value="OPEN_GATE">OPEN_GATE</option><option value="INDEXED">INDEXED</option>
+      </select>
+    </div>
+    <div id="home-atlas-domains" class="home-atlas-domains" aria-label="Mathematische Fachgebiete"></div>
+    <p id="home-atlas-error" class="home-atlas-error" role="alert"></p>
+    <div class="home-atlas-workspace">
+      <div class="home-atlas-results" aria-label="Suchergebnisse">
+        <strong id="home-atlas-match">Suche wird geladen …</strong>
+        <div id="home-atlas-results"></div>
+        <div class="home-atlas-pager"><button id="home-atlas-prev" type="button">◀ Zurück</button><button id="home-atlas-next" type="button">Weiter ▶</button></div>
+      </div>
+      <div class="home-atlas-detail" aria-live="polite">
+        <p id="home-atlas-detail-empty">Wähle ein Suchergebnis für Typ, Quelle, Abhängigkeiten, Proof Player und kuratierte Vorschau.</p>
+        <div id="home-atlas-detail-content" style="display:none">
+          <h3 id="home-atlas-detail-title"></h3>
+          <p id="home-atlas-detail-status" class="muted"></p>
+          <pre id="home-atlas-detail-signature"></pre>
+          <p class="small"><strong>Quelle:</strong> <code id="home-atlas-detail-file"></code><br>
+            <a id="home-atlas-detail-source" target="_blank" rel="noopener">Original-Lean-Code auf GitHub</a> ·
+            <a id="home-atlas-detail-atlas">Im vollständigen Atlas öffnen</a></p>
+          <p id="home-atlas-detail-curated"></p>
+          <button id="home-atlas-preview" type="button" style="display:none">Interaktive Einzelseite als Vorschau laden</button>
+          <iframe id="home-atlas-frame" class="home-atlas-frame" title="Vorschau der individuellen interaktiven Beweisseite" style="display:none"></iframe>
+          <h4>Direkte syntaktische Referenzen</h4>
+          <ul id="home-atlas-detail-deps" class="small"></ul>
+          <p id="home-atlas-viz-note" class="home-atlas-note"></p>
+          <div id="home-atlas-player-box" style="display:none">
+            <strong id="home-atlas-player-label"></strong>
+            <div class="home-atlas-player">
+              <button id="home-atlas-prev-step" type="button">◀</button><button id="home-atlas-next-step" type="button">▶</button>
+              <button id="home-atlas-play" type="button">▶</button><button id="home-atlas-reset-step" type="button">↺</button>
+              <input id="home-atlas-step-slider" type="range" min="0" value="0" aria-label="Quell-Schritt auswählen">
+            </div>
+            <p id="home-atlas-step-meta" class="small"></p><pre id="home-atlas-step-code"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3>Offene mathematische Forschungsverpflichtungen</h3>
+    <div id="home-atlas-obligations" class="home-atlas-open"></div>
+    <p class="small"><a class="button primary" href="proof-atlas.html">Vollen Proof Atlas mit Modulregister und Beweisgraph öffnen</a></p>
+  </section>
 
   <section class="section" aria-labelledby="classification">
     <div class="section-head">

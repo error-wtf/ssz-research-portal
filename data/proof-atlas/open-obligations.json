@@ -5,17 +5,25 @@
       "id": "rh-producer",
       "domain": "rh",
       "title": "Unbedingter arithmetischer RH-Producer & RiemannHypothesis",
-      "statement": "∀ ε > 0, ∃ C_ε > 0, R(X, Y(X)) ≤ C_ε X^{-1/2+ε} (bzw. T_*(X) ≥ -C_ε X^{-1/2+ε})",
+      "statement": "∀ ε ∈ (0,1/2), ∃ C, ∀ X ≥ 1: -C·X^(-1/2+ε) ≤ elemT X",
       "status": "OPEN",
-      "notes": "ZetaPoleFactor.lean reduziert Mathlibs RiemannHypothesis bedingt auf die holomorphe Produktidentität. Der unbedingte Beweis bleibt offen."
+      "notes": "A11DirectClosure.riemannHypothesis_of_elem_producer und ElemArithmeticReduction.riemannHypothesis_of_mertensHarm_bound sind frisch kompiliert und axiomgeprüft. Beide bleiben bedingte Reduktionen. Die gewichtete Mertens-Schranke ist klassisch zu RH äquivalent; aus RH folgt über sie auch der elemT-Producer. Eine schwächere unabhängige Producer-Formulierung ist nicht etabliert."
     },
     {
-      "id": "rh-a11-bridge",
+      "id": "rh-a11-direct",
       "domain": "rh",
-      "title": "A11-DIRECT: Mellin–Dirichlet-Identität & globale Produktidentität",
-      "statement": "J(s)·(F(s) - C/(s-a)) = (s - J(s))·Ŵ_*(s) auf Re(s) > -1/2 + ε",
-      "status": "PARTIAL",
-      "notes": "ElementaryMellinKernel (14/14), FiniteTaylorContinuation (4/4), ZetaPoleFactor (7/7), CanonicalMellinNonvanishing (11/11), LandauLaplace (5/5), LandauTaylorDirect (3/3) sind kernelgeprüft; die vollständige globale Dirichlet–Mellin-Anbindung und Poisson–Fourier-Inversion bleiben offen."
+      "title": "A11-DIRECT: analytischer Consumer",
+      "statement": "Producer → holomorphe Produktidentität → Mathlibs RiemannHypothesis",
+      "status": "CLOSED_CONDITIONAL",
+      "notes": "Die analytische Kette ist unter ihrer expliziten Producer-Voraussetzung geschlossen. Das ist kein unbedingter RH-Beweis."
+    },
+    {
+      "id": "rh-poisson-fourier",
+      "domain": "rh",
+      "title": "Separate Poisson–Fourier–Mellin-Kette",
+      "statement": "Poisson-Summation, Fourier-Inversion und Mellin-Fortsetzung für den kanonischen Kern",
+      "status": "OPEN",
+      "notes": "Dieser separate Zweig ist von der geschlossenen elementaren A11-DIRECT-Kette zu unterscheiden und bleibt offen."
     },
     {
       "id": "m1-t09-cap-deficit",

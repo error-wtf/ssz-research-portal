@@ -1,16 +1,20 @@
 /* Complete Interactive Proof Atlas — backed by error-wtf/beweise data/proof-atlas/ */
 (function () {
+  const U = window.PAUtils;
+  if (!U) throw new Error('proof-atlas-utils.js must be loaded before proof-atlas.js');
+  const { esc, safeExternalUrl, safeCuratedPagePath, safeAnchor, safeCurationRecordPath, safeReviewEvidencePath, isHexHash, isFullSha256, parseDeepLink, deepLinkHash, idKeyedMap } = U;
   const $ = (id) => document.getElementById(id);
   const state = {
     manifest: null,
     openObligations: [],
-    domainCache: {},
-    playerCache: {},
+    domainCache: new Map(),
+    playerCache: new Map(),
     currentDomain: 'rh',
     filtered: [],
     selected: null,
     page: 0,
     pageSize: 40,
+    curatedPlayers: [],
     playerIdx: 0,
     playerStep: 0,
     playerTimer: null,
@@ -36,74 +40,6 @@
     'INDEXED': '',
   };
 
-  const CURATED_PLAYERS = [
-    {
-      title: 'SSZ.V27.tick_unit_circle',
-      domain: 'ssz-v26-v27',
-      status: 'KERNEL_AUDITED',
-      file: 'forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean',
-      summary: 'Exakte Einheitskreisidentität β² + D² = 1 für alle positiven ganzzahligen Tick-Anzahlen a, b ∈ ℕ>₀.',
-      steps: [
-        { label: 'Definitionen', math: 'β = (a − b)/(a + b),   D = 2√(ab)/(a + b)', note: 'Unabhängig von der absoluten Tick-Zeiteinheit τ > 0 (vgl. tickBeta_indep_tau, tickD_indep_tau).' },
-        { label: 'Quadrieren', math: 'β² + D² = ((a − b)² + 4ab) / (a + b)²', note: 'Da a, b > 0 ist, gilt (√(ab))² = ab und a + b > 0.' },
-        { label: 'Binomische Identität', math: '(a − b)² + 4ab = a² − 2ab + b² + 4ab = (a + b)²', note: 'Exakte algebraische Schließung über ℝ (nlinarith).' },
-        { label: 'Abschluss', math: 'β² + D² = (a + b)² / (a + b)² = 1', note: 'Reine algebraische Identität; die physikalische Identifikation von D mit gemessener Eigenzeit bleibt separat offen.' },
-      ],
-    },
-    {
-      title: 'SSZ.V27.Diophantine.card_diophantine_even',
-      domain: 'ssz-v26-v27',
-      status: 'KERNEL_AUDITED',
-      file: 'forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/SagnacDiophantineClosure.lean',
-      summary: 'Exakte Anzahl positiver ganzzahliger Lösungen von 2ab = m(a + b) für gerades m = 2ˢ · k (s ≥ 1, k ungerade).',
-      steps: [
-        { label: 'Faktorisierung in ℤ', math: '2ab = m(a + b)  ⟺  (2a − m)(2b − m) = m²', note: 'diophantine_iff_factorized in ℤ vermeidet abgeschnittene ℕ-Subtraktion.' },
-        { label: 'Positivität & Parität', math: 'd = 2a − m > 0,   d ≡ m²/d ≡ 0 (mod 2)', note: 'Beide Faktoren müssen für gerades m gerade sein, sonst sind a, b nicht ganzzahlig.' },
-        { label: '2-adische Zählung', math: 'd = 2ᵗ · dₖ   mit   1 ≤ t ≤ 2s − 1,   dₖ ∣ k²', note: 'Genau 2s − 1 gültige Exponenten für den Primfaktor 2.' },
-        { label: 'Produktformel', math: 'C(m) = (2v₂(m) − 1) · ∏_{p∣m, p≠2} (2vₚ(m) + 1)', note: 'Ergibt z. B. für m = 12 = 2²·3¹ exakt C(12) = 3·3 = 9 Lösungen.' },
-      ],
-    },
-    {
-      title: 'RH.A11.Elem.elemMellinClosed_ne_zero_of_re_ne_zero',
-      domain: 'rh',
-      status: 'KERNEL_AUDITED',
-      file: 'forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElementaryMellinKernel.lean',
-      summary: 'Der elementare Zweifenster-Kern W_* = 1_{[6/5, 3/2)} − 1_{[3/2, 15/8)} hat eine Mellin-Transformierte ohne Nullstellen außerhalb der imaginären Achse.',
-      steps: [
-        { label: 'Geometrische Intervalle', math: 'A = 6/5,  B = 3/2,  C = 15/8,  q = B/A = C/B = 5/4', note: 'Kompakter Träger in (1, 2) und exaktes Haar-Nullmoment ∫ W_*(y)/y dy = 0.' },
-        { label: 'Geschlossene Mellin-Formel', math: 'Ŵ_*(s) = −Aˢ · (qˢ − 1)² / s   (s ≠ 0)', note: 'Elementar über den Hauptsatz der Differential- und Integralrechnung (elemMellin_eq_closed).' },
-        { label: 'Betragsargument', math: '|qˢ| = q^{Re(s)} ≠ 1   für   Re(s) ≠ 0', note: 'Da q = 5/4 > 1 gilt, ist ln q > 0, also qˢ ≠ 1.' },
-        { label: 'Nichtverschwindung', math: 'Re(s) ≠ 0  ⟹  Ŵ_*(s) ≠ 0', note: 'Verdeckt keinen hypothetischen Off-Axis-Pol im Mellin-Streifen. Producer bleibt offen!' },
-      ],
-    },
-    {
-      title: 'RH.A11.Zeta.riemannHypothesis_of_elem_product_identity',
-      domain: 'rh',
-      status: 'KERNEL_AUDITED',
-      file: 'forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaPoleFactor.lean',
-      summary: 'Bedingte Reduktion von Mathlibs RiemannHypothesis auf die holomorphe Produktidentität mit J(s) = s·ζ(1+s).',
-      steps: [
-        { label: 'Ganze Polfaktorfunktion', math: 'J(s) = s · ζ(1 + s),   J(0) = 1', note: 'zetaJ_differentiable beweist Holomorphie auf ganz ℂ über riemannZeta_residue_one.' },
-        { label: 'Kritischer Streifen', math: '0 < Re(ρ) < 1   für jede nichttriviale Nullstelle ρ', note: 'nontrivial_zero_mem_open_strip nutzt die Funktionalgleichung riemannZeta_one_sub.' },
-        { label: 'Off-Axis-Widerspruch', math: 's₀ = ρ − 1,  J(s₀) = 0  ⟹  0 = s₀ · Ŵ_*(s₀) ≠ 0', note: 'Kein Laurent-Argument und keine Vielfachheitsannahme nötig (off_axis_contradiction_of_product_identity).' },
-        { label: 'Symmetrie & Status', math: 'Re(ρ) ≤ 1/2 ∧ Re(1−ρ) ≤ 1/2  ⟹  Re(ρ) = 1/2', note: 'BEDINGTER SATZ: Der unbedingte arithmetische Producer bleibt weiterhin offen.' },
-      ],
-    },
-    {
-      title: 'SSZ.M1.finitePlateauTarget_of_gravity_cap_bound',
-      domain: 'ssz-m1',
-      status: 'KERNEL_AUDITED',
-      file: 'forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/M1PlateauGravityReduction.lean',
-      summary: 'Reduktion beider offenen T09-Bedingungen auf eine einzige reine Gravitationsfeldschranke (CAP-DEFICIT).',
-      steps: [
-        { label: 'Punktweise L²-Schranke', math: '0 < c ≤ e^{y(x)}  ⟹  J₄ ≤ V_gew / (m*² c²)', note: 'J4_le_weightedV_of_exp_lower.' },
-        { label: 'Defizitschranke', math: 'E* − (W₂ + W₄) ≤ C·c  ⟹  4·J₄·(E* − H₄) ≤ C² / m*²', note: 'Liefert die explizite Konstante B = C² / m*².' },
-        { label: 'Untere Feldschranke', math: 'E_Q(u) ≤ E* − δ  ⟹  √(δ/C) ≤ e^{y(x)/2}', note: 'uniform_exp_half_lower_of_gravity_cap_bound.' },
-        { label: 'Offener Kern', math: 'CAP-DEFICIT: E* − (W₂ + W₄) ≤ C·c', note: 'T01–T08 sind bewiesen; CAP-DEFICIT, obere Schranke und Straffheit (T09) bleiben offen.' },
-      ],
-    },
-  ];
-
   async function loadJSON(url) {
     const r = await fetch(url);
     if (!r.ok) throw new Error(`HTTP ${r.status}: ${url}`);
@@ -111,45 +47,92 @@
   }
 
   async function ensureDomain(dom) {
-    if (!state.domainCache[dom]) {
-      const data = await loadJSON(`data/proof-atlas/domains/${dom}.json`);
-      state.domainCache[dom] = data.items || [];
+    if (!state.domainCache.has(dom)) {
+      const data = await loadJSON(`data/proof-atlas/domains/${encodeURIComponent(dom)}.json`);
+      const items = data && Array.isArray(data.items) ? data.items : [];
+      state.domainCache.set(dom, items);
     }
-    return state.domainCache[dom];
+    return state.domainCache.get(dom);
+  }
+
+  function badge(text, cls) {
+    const span = document.createElement('span');
+    span.className = cls ? `badge ${cls}` : 'badge';
+    span.textContent = text;
+    return span;
+  }
+
+  function setText(id, value) {
+    const el = $(id);
+    if (el) el.textContent = value;
   }
 
   function renderDashboard() {
     const m = state.manifest;
     if (!m) return;
-    $('pa-commit').textContent = m.shortCommit;
-    $('pa-commit-link').href = `${m.sourceRepo}/commit/${m.commit}`;
-    $('kpi-nanoda').textContent = m.replayReceipt.nanodaTheorems.toLocaleString('de-DE');
-    $('kpi-replay-mods').textContent = `${m.replayReceipt.modules} Module · ${m.replayReceipt.groups} Gruppen`;
-    $('kpi-indexed').textContent = m.indexed.declarations.toLocaleString('de-DE');
-    $('kpi-files').textContent = `${m.indexed.leanFiles} Lean-Dateien · ${m.indexed.theoremsAndLemmas.toLocaleString('de-DE')} Thm/Lem`;
-    $('kpi-edges').textContent = m.indexed.dependencyEdges.toLocaleString('de-DE');
-    $('kpi-gates').textContent = `${m.replayReceipt.intentionallyRedGates} rot`;
-    $('kpi-bv').textContent =
-      (m.beweisversucheAudited.RH_A11.theorems +
-       m.beweisversucheAudited.V26_SagnacClosure.theorems +
-       m.beweisversucheAudited.T09_Vorarbeiten.theorems).toString();
-    $('kpi-bv-sub').textContent =
-      `RH_A11 ${m.beweisversucheAudited.RH_A11.theorems} · V26/27 ${m.beweisversucheAudited.V26_SagnacClosure.theorems} · T09 ${m.beweisversucheAudited.T09_Vorarbeiten.theorems}`;
+    setText('pa-commit', m.shortCommit);
+    const commitUrl = safeExternalUrl(`${m.sourceRepo}/commit/${m.commit}`);
+    const commitLink = $('pa-commit-link');
+    if (commitLink) {
+      if (commitUrl) commitLink.href = commitUrl;
+      else commitLink.removeAttribute('href');
+    }
+    setText('kpi-nanoda', m.replayReceipt.nanodaTheorems.toLocaleString('de-DE'));
+    setText('kpi-replay-mods', `${m.replayReceipt.modules} Module · ${m.replayReceipt.groups} Gruppen`);
+    setText('kpi-indexed', m.indexed.declarations.toLocaleString('de-DE'));
+    setText('kpi-files', `${m.indexed.leanFiles} Lean-Dateien · ${m.indexed.theoremsAndLemmas.toLocaleString('de-DE')} Thm/Lem`);
+    setText('kpi-edges', m.indexed.dependencyEdges.toLocaleString('de-DE'));
+    setText('kpi-gates', `${m.replayReceipt.intentionallyRedGates} rot`);
 
-    // Coverage table
+    // Audited beweisversuche counts come from the manifest (derived from indexed
+    // compile-log evidence by scripts/build_proof_atlas.py), never hardcoded here.
+    const bv = m.beweisversucheAudited || {};
+    const bvKeys = ['RH_A11', 'V26_SagnacClosure', 'T09_Vorarbeiten'];
+    const bvSum = bvKeys.reduce((acc, key) => acc + ((bv[key] && bv[key].theorems) || 0), 0);
+    setText('kpi-bv', bvSum.toLocaleString('de-DE'));
+    setText('kpi-bv-sub',
+      `RH_A11 ${((bv.RH_A11 && bv.RH_A11.theorems) || 0)} · V26/27 ${((bv.V26_SagnacClosure && bv.V26_SagnacClosure.theorems) || 0)} · T09 ${((bv.T09_Vorarbeiten && bv.T09_Vorarbeiten.theorems) || 0)}`);
+    const bvBasis = bvKeys.map((key) => bv[key] && bv[key].basis).filter(Boolean)[0];
+    if (bvBasis && $('kpi-bv-sub')) $('kpi-bv-sub').title = bvBasis;
+
+    // Dynamic headline numbers (no stale hardcoded counts in the static HTML).
+    const decls = m.indexed.declarations;
+    setText('pa-orbit-count', decls.toLocaleString('de-DE'));
+    setText('pa-decl-heading', `Alle ${decls.toLocaleString('de-DE')} Deklarationen durchsuchen & rekursiv navigieren`);
+    const domainSelect = $('pa-domain');
+    if (domainSelect) {
+      for (const opt of domainSelect.options) {
+        const info = m.indexed.byDomain[opt.value];
+        if (info) opt.textContent = `${DOMAIN_LABELS[opt.value] || opt.value} (${info.declarations.toLocaleString('de-DE')})`;
+      }
+    }
+
+    // Coverage table (DOM-built: no upstream string enters innerHTML unescaped).
     const tbody = $('cov-tbody');
     tbody.innerHTML = '';
     for (const [dom, info] of Object.entries(m.indexed.byDomain)) {
       const pct = info.declarations ? Math.round((info.documented / info.declarations) * 100) : 0;
       const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td><strong>${DOMAIN_LABELS[dom] || dom}</strong></td>
-        <td>${info.declarations}</td>
-        <td>${info.thm_lemma}</td>
-        <td>${info.nanoda}</td>
-        <td>${info.kernel_audited}</td>
-        <td>${info.open_gate}</td>
-        <td>${info.documented} (${pct}%)</td>`;
+      const values = [
+        { text: DOMAIN_LABELS[dom] || dom, strong: true },
+        { text: String(info.declarations) },
+        { text: String(info.thm_lemma) },
+        { text: String(info.nanoda) },
+        { text: String(info.kernel_audited) },
+        { text: String(info.open_gate) },
+        { text: `${info.documented} (${pct}%)` },
+      ];
+      for (const value of values) {
+        const td = document.createElement('td');
+        if (value.strong) {
+          const strong = document.createElement('strong');
+          strong.textContent = value.text;
+          td.appendChild(strong);
+        } else {
+          td.textContent = value.text;
+        }
+        tr.appendChild(td);
+      }
       tbody.appendChild(tr);
     }
   }
@@ -160,19 +143,28 @@
     for (const o of state.openObligations) {
       const card = document.createElement('article');
       card.className = 'card';
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <h3 style="margin:0;font-size:1rem;">${o.title}</h3>
-          <span class="badge open">${o.status}</span>
-        </div>
-        <p style="font-family:ui-monospace,Menlo,monospace;font-size:0.82rem;margin:8px 0;">${o.statement}</p>
-        <p style="font-size:0.84rem;opacity:0.85;margin:0;">${o.notes}</p>`;
+      const head = document.createElement('div');
+      head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
+      const title = document.createElement('h3');
+      title.style.cssText = 'margin:0;font-size:1rem;';
+      title.textContent = o.title;
+      head.appendChild(title);
+      head.appendChild(badge(o.status, 'open'));
+      const statement = document.createElement('p');
+      statement.style.cssText = 'font-family:ui-monospace,Menlo,monospace;font-size:0.82rem;margin:8px 0;';
+      statement.textContent = o.statement;
+      const notes = document.createElement('p');
+      notes.style.cssText = 'font-size:0.84rem;opacity:0.85;margin:0;';
+      notes.textContent = o.notes;
+      card.appendChild(head);
+      card.appendChild(statement);
+      card.appendChild(notes);
       host.appendChild(card);
     }
   }
 
   function applyFilters() {
-    const items = state.domainCache[state.currentDomain] || [];
+    const items = state.domainCache.get(state.currentDomain) || [];
     const q = ($('pa-search').value || '').trim().toLowerCase();
     const kind = $('pa-kind').value;
     const status = $('pa-status').value;
@@ -199,23 +191,32 @@
       const tr = document.createElement('tr');
       tr.style.cursor = 'pointer';
       const cls = STATUS_CLASS[it.status] || '';
+      // esc() on every upstream-derived string interpolated into innerHTML.
       tr.innerHTML = `
-        <td><code>${it.name}</code></td>
-        <td>${it.kind}</td>
-        <td><span class="badge ${cls}">${it.status}</span></td>
-        <td style="font-size:0.78rem;opacity:0.8;">${it.file.split('/').slice(-2).join('/')}:${it.line}</td>
-        <td>${it.deps.length}</td>`;
+        <td><code>${esc(it.name)}</code></td>
+        <td>${esc(it.kind)}</td>
+        <td><span class="badge ${esc(cls)}">${esc(it.status)}</span></td>
+        <td style="font-size:0.78rem;opacity:0.8;">${esc(it.file.split('/').slice(-2).join('/'))}:${esc(it.line)}</td>
+        <td>${esc(it.deps.length)}</td>`;
       tr.onclick = () => selectTheorem(it);
       tbody.appendChild(tr);
     }
   }
 
   function ensurePlayerBundle(domain) {
-    if (state.playerCache[domain]) return Promise.resolve(state.playerCache[domain]);
+    if (state.playerCache.has(domain)) return Promise.resolve(state.playerCache.get(domain));
     return fetch(`data/proof-atlas/players/${encodeURIComponent(domain)}.json`)
       .then((r) => (r.ok ? r.json() : { players: {} }))
-      .then((j) => { state.playerCache[domain] = j.players || {}; return state.playerCache[domain]; })
-      .catch(() => { state.playerCache[domain] = {}; return {}; });
+      .then((j) => {
+        const bundle = idKeyedMap(j && j.players);
+        state.playerCache.set(domain, bundle);
+        return bundle;
+      })
+      .catch(() => {
+        const empty = new Map();
+        state.playerCache.set(domain, empty);
+        return empty;
+      });
   }
 
   function renderDpStep() {
@@ -288,27 +289,47 @@
     host.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">Keine intra-Repository-Abhängigkeiten in diesem Export.</span>';
   }
 
+  /* A curated page link is shown only when the player bundle carries a source
+     hash that matches the currently indexed declaration (fail closed) and the
+     detailPage path is a safe relative .html path. */
+  function curatedPageHref(p, item) {
+    if (!p || !p.curatedPage || !p.curatedPage.path) return '';
+    if (!isHexHash(p.curatedSourceHash) || p.curatedSourceHash !== item.sha256) return '';
+    if (item.fullSourceSha256) {
+      if (!isFullSha256(p.curatedFullSourceHash) || p.curatedFullSourceHash !== item.fullSourceSha256) return '';
+    }
+    const path = safeCuratedPagePath(p.curatedPage.path);
+    if (!path) return '';
+    const anchor = safeAnchor(p.curatedPage.anchor);
+    return path + (anchor ? `#${anchor}` : '');
+  }
+
   function selectTheorem(it) {
     stopDpTimer();
     state.selected = it;
-    history.replaceState(null, '', `#id=${encodeURIComponent(it.id)}`);
+    history.replaceState(null, '', deepLinkHash(it.id));
     $('det-title').textContent = it.fullName;
-    $('det-meta').innerHTML = `
-      <span class="badge ${STATUS_CLASS[it.status] || ''}">${it.status}</span>
-      <span class="badge">${it.kind}</span>
-      <span class="badge">${DOMAIN_LABELS[it.domain] || it.domain}</span>
-      <span class="badge">Commit ${it.commit}</span>
-      <span class="badge">SHA256 ${it.sha256}</span>`;
+    const meta = $('det-meta');
+    meta.innerHTML = '';
+    meta.appendChild(badge(it.status, STATUS_CLASS[it.status] || ''));
+    meta.appendChild(badge(it.kind));
+    meta.appendChild(badge(DOMAIN_LABELS[it.domain] || it.domain));
+    meta.appendChild(badge(`Commit ${it.commit}`));
+    meta.appendChild(badge(`SHA256 ${it.sha256}`));
     $('det-sig').textContent = it.signature;
     $('det-file').textContent = `${it.file}:${it.line}`;
-    $('det-gh').href = it.url;
+    const ghUrl = safeExternalUrl(it.url); // https only for external source links
+    const ghLink = $('det-gh');
+    if (ghUrl) ghLink.href = ghUrl;
+    else ghLink.removeAttribute('href');
     $('det-axioms').textContent = it.axioms ? `[${it.axioms.join(', ')}]` : 'nicht im lokalen compile.log (siehe Kernel-Export / quittung.json)';
     $('det-l1').textContent = it.hasDoc
-      ? `Zu diesem Modul existiert eine erklärende Dokumentation im Repository beweise. Die Deklaration ${it.name} ist vom Typ „${it.kind}“ im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}.`
-      : `Indexierte Deklaration (${it.kind}) im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}. Kuratierte Herleitung ist noch offen — der Quell-Taktik-Player unten zeigt die tatsächlichen Lean-Beweisschritte.`;
+      ? `Für dieses Modul existiert Dokumentation im Repository beweise. Das ist Modul-Doku, keine nachgewiesene deklarationsbezogene Herleitung für ${it.name}.`
+      : `Indexierte Deklaration (${it.kind}) im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}. Eine kuratierte Herleitung ist noch offen; das optionale Quell-Stepping unten ist keine mathematisch geprüfte Erklärung.`;
     if ($('det-l2')) $('det-l2').textContent = it.signature;
+    if ($('det-curated')) $('det-curated').textContent = '';
 
-    const allLoaded = Object.values(state.domainCache).flat();
+    const allLoaded = Array.from(state.domainCache.values()).flat();
     const byId = new Map(allLoaded.map((x) => [x.id, x]));
     renderDepButtons('det-tdeps', null, [], byId);
     renderDepButtons('det-deps', null, it.deps, byId);
@@ -316,7 +337,7 @@
 
     ensurePlayerBundle(it.domain).then((bundle) => {
       if (state.selected !== it) return;
-      const p = bundle[it.id];
+      const p = bundle.get(it.id);
       if (!p) {
         if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Syntaktischer Index'; }
         if ($('det-kcounts')) $('det-kcounts').textContent = '';
@@ -324,9 +345,17 @@
         if ($('det-player-box')) $('det-player-box').style.display = 'none';
         return;
       }
+      const curatedHref = curatedPageHref(p, it);
+      if (curatedHref && $('det-curated')) {
+        const host = $('det-curated');
+        const link = document.createElement('a');
+        link.href = curatedHref;
+        link.textContent = 'Kuratierte individuelle Beweisseite mit Herleitung, Visualisierung und Proof Player öffnen →';
+        host.appendChild(link);
+      }
       if (p.kernelExported) {
         if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = 'Kernel-Export (trustLevel 0)'; }
-        if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} Typ-Konstanten · ${p.proofDepsCount} Beweis-Konstanten · Vis: ${p.viz}`;
+        if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} Typ-Konstanten · ${p.proofDepsCount} Beweis-Konstanten · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;
         if (p.axioms && p.axioms.length) $('det-axioms').textContent = `[${p.axioms.join(', ')}] (Kernel-DFS)`;
         if (p.elaboratedType && $('det-elab-wrap')) {
           $('det-elab-wrap').style.display = 'block';
@@ -336,14 +365,14 @@
         renderDepButtons('det-deps', p.ownedProofDeps, it.deps, byId);
       } else {
         if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Quell-Index (Kernel-Export ausstehend)'; }
-        if ($('det-kcounts')) $('det-kcounts').textContent = ` · Vis: ${p.viz}`;
+        if ($('det-kcounts')) $('det-kcounts').textContent = ` · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;
         if ($('det-elab-wrap')) $('det-elab-wrap').style.display = 'none';
       }
       if (p.steps && p.steps.length && $('det-player-box')) {
         $('det-player-box').style.display = 'block';
         if ($('dp-badge')) {
-          $('dp-badge').className = 'badge tested';
-          $('dp-badge').textContent = p.mode === 'tactic' ? 'Quell-Taktik-Player' : 'Term-Struktur-Player';
+          $('dp-badge').className = 'badge';
+          $('dp-badge').textContent = p.mode === 'tactic' ? 'Quell-Stepping · nicht kuratiert' : 'Term-Stepping · nicht kuratiert';
         }
         state.dpSteps = p.steps;
         state.dpIdx = 0;
@@ -361,7 +390,7 @@
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    const allLoaded = Object.values(state.domainCache).flat();
+    const allLoaded = Array.from(state.domainCache.values()).flat();
     const byId = new Map(allLoaded.map((x) => [x.id, x]));
     const deps = (center.deps || []).map((id) => byId.get(id)).filter(Boolean).slice(0, 10);
     const cx = W / 2, cy = H / 2;
@@ -387,17 +416,178 @@
     }
   }
 
+  /* Curated proof player, fully data-driven: only versioned curation records
+     from data/proof-atlas/curation-index.json whose source hash is current for
+     the indexed declaration are offered, and each station links to the actual
+     individual curated page. Hardcoded step lists are never shown as curated. */
+  async function loadCuratedPlayers() {
+    let index = null;
+    try {
+      index = await loadJSON('data/proof-atlas/curation-index.json');
+    } catch (error) {
+      return [];
+    }
+    const entries = (index && Array.isArray(index.items) ? index.items : [])
+      .filter((entry) => entry && entry.current === true);
+    const players = [];
+    const evidenceCache = new Map();
+    for (const entry of entries) {
+      const recordPath = safeCurationRecordPath(entry.record);
+      const pagePath = entry.detailPage ? safeCuratedPagePath(entry.detailPage.path) : '';
+      const anchor = entry.detailPage ? safeAnchor(entry.detailPage.anchor) : '';
+      if (!recordPath || !pagePath || !Object.hasOwn(DOMAIN_LABELS, entry.domain)) continue;
+      try {
+        // Bind the index and record to the live declaration, not merely to
+        // hashes copied into curation-index.json. ensureDomain populates the
+        // same Map used by the table, so each domain is fetched at most once.
+        const items = await ensureDomain(entry.domain);
+        const declaration = items.find((item) => item && item.id === entry.id);
+        if (!declaration) continue;
+        const liveHash = declaration.sha256;
+        const liveFull = declaration.fullSourceSha256 || '';
+        if (!isHexHash(liveHash) || entry.sourceHash !== liveHash ||
+            entry.declarationSha256 !== liveHash) continue;
+        if (liveFull && (!isFullSha256(liveFull) || !liveFull.startsWith(liveHash) ||
+            entry.declarationFullSha256 !== liveFull)) continue;
+        if (!liveFull && entry.declarationFullSha256) continue;
+
+        const record = await loadJSON(recordPath);
+        if (!record || record.id !== entry.id || record.sourceHash !== liveHash) continue;
+        const recordFull = record.fullSourceSha256 || '';
+        if ((entry.fullSourceSha256 || '') !== recordFull) continue;
+        if (liveFull) {
+          if (recordFull !== liveFull) continue;
+        } else if (recordFull && (!isFullSha256(recordFull) || !recordFull.startsWith(liveHash))) {
+          continue;
+        }
+        const steps = Array.isArray(record.derivation)
+          ? record.derivation.filter((step) => typeof step === 'string' && step.trim())
+          : [];
+        if (!steps.length) continue;
+
+        // The badge requires both the worker-evaluated 14-field result and a
+        // currently loadable independent review. Raw record.derivationVerified
+        // alone is never sufficient.
+        const review = record.review && typeof record.review === 'object' ? record.review : {};
+        const reviewer = typeof entry.reviewer === 'string' ? entry.reviewer.trim() : '';
+        const evidencePath = entry.reviewEvidence
+          ? safeReviewEvidencePath(entry.reviewEvidence.path) : '';
+        const recordEvidencePath = typeof review.evidence === 'string'
+          ? review.evidence : (review.evidence && review.evidence.path);
+        let independentlyVerified = false;
+        if (entry.derivationVerified === true && record.derivationVerified === true &&
+            entry.reviewStatus === 'verified' && review.status === 'verified' &&
+            reviewer && typeof review.reviewer === 'string' && review.reviewer.trim() &&
+            review.reviewer === entry.reviewer && evidencePath &&
+            recordEvidencePath === evidencePath) {
+          try {
+            if (!evidenceCache.has(evidencePath)) {
+              evidenceCache.set(evidencePath, fetch(evidencePath).then(async (response) => {
+                if (!response.ok) return false;
+                return Boolean((await response.text()).trim());
+              }).catch(() => false));
+            }
+            independentlyVerified = await evidenceCache.get(evidencePath);
+          } catch (error) {
+            independentlyVerified = false;
+          }
+        }
+        players.push({
+          id: entry.id,
+          title: declaration.fullName || record.fullName || entry.fullName || entry.id,
+          status: independentlyVerified
+            ? 'KURIERT · HERLEITUNG UNABHÄNGIG GEPRÜFT'
+            : 'KURIERT · REVIEW OFFEN',
+          summary: typeof record.explanation === 'string' ? record.explanation : '',
+          note: typeof record.scopeNote === 'string' ? record.scopeNote : '',
+          steps,
+          pageHref: pagePath + (anchor ? `#${anchor}` : ''),
+        });
+      } catch (error) {
+        // Unreadable or invalid record: skip it rather than showing unverified content.
+      }
+    }
+    return players;
+  }
+
+  function stopPlayerTimer() {
+    if (state.playerTimer) { clearInterval(state.playerTimer); state.playerTimer = null; }
+    if ($('pl-play')) $('pl-play').textContent = '▶ Auto';
+  }
+
   function renderPlayer() {
-    const p = CURATED_PLAYERS[state.playerIdx];
-    const s = p.steps[state.playerStep];
-    $('pl-title').textContent = p.title;
-    $('pl-status').textContent = p.status;
-    $('pl-summary').textContent = p.summary;
-    $('pl-step-lbl').textContent = `Schritt ${state.playerStep + 1} von ${p.steps.length}: ${s.label}`;
-    $('pl-math').textContent = s.math;
-    $('pl-note').textContent = s.note;
-    $('pl-file').textContent = p.file;
-    $('pl-file').href = `https://github.com/error-wtf/beweise/blob/${state.manifest ? state.manifest.commit : 'main'}/${p.file}`;
+    const players = state.curatedPlayers;
+    if (!players.length) {
+      setText('pl-status', '—');
+      setText('pl-title', 'Keine aktuellen kuratierten Herleitungen');
+      setText('pl-summary', 'Der Player zeigt ausschließlich versionierte Kurationsdatensätze, deren Quell-Hash zur indexierten Deklaration passt. Derzeit ist kein Datensatz aktuell oder ladbar; siehe data/proof-atlas/curation-index.json.');
+      setText('pl-step-lbl', '');
+      setText('pl-math', '');
+      setText('pl-note', '');
+      const fileLink = $('pl-file');
+      if (fileLink) { fileLink.removeAttribute('href'); fileLink.textContent = 'Kuratierte Beweisseite öffnen →'; }
+      for (const id of ['pl-prev', 'pl-next', 'pl-play', 'pl-reset']) {
+        const btn = $(id);
+        if (btn) btn.disabled = true;
+      }
+      return;
+    }
+    for (const id of ['pl-prev', 'pl-next', 'pl-play', 'pl-reset']) {
+      const btn = $(id);
+      if (btn) btn.disabled = false;
+    }
+    state.playerIdx = Math.max(0, Math.min(players.length - 1, state.playerIdx));
+    const p = players[state.playerIdx];
+    state.playerStep = Math.max(0, Math.min(p.steps.length - 1, state.playerStep));
+    const step = p.steps[state.playerStep];
+    setText('pl-title', p.title);
+    setText('pl-status', p.status);
+    setText('pl-summary', p.summary);
+    setText('pl-step-lbl', `Schritt ${state.playerStep + 1} von ${p.steps.length}`);
+    setText('pl-math', step);
+    setText('pl-note', p.note);
+    const fileLink = $('pl-file');
+    if (fileLink) {
+      fileLink.href = p.pageHref; // validated relative .html path
+      fileLink.textContent = 'Kuratierte Beweisseite öffnen →';
+    }
+  }
+
+  async function setupCuratedPlayer() {
+    state.curatedPlayers = await loadCuratedPlayers();
+    const psel = $('pl-select');
+    if (psel) {
+      psel.innerHTML = '';
+      state.curatedPlayers.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = p.title;
+        psel.appendChild(opt);
+      });
+      psel.onchange = () => { stopPlayerTimer(); state.playerIdx = parseInt(psel.value, 10) || 0; state.playerStep = 0; renderPlayer(); };
+    }
+    if ($('pl-prev')) $('pl-prev').onclick = () => { stopPlayerTimer(); state.playerStep = Math.max(0, state.playerStep - 1); renderPlayer(); };
+    if ($('pl-next')) $('pl-next').onclick = () => {
+      stopPlayerTimer();
+      const p = state.curatedPlayers[state.playerIdx];
+      if (!p) return;
+      state.playerStep = Math.min(p.steps.length - 1, state.playerStep + 1);
+      renderPlayer();
+    };
+    if ($('pl-reset')) $('pl-reset').onclick = () => { stopPlayerTimer(); state.playerStep = 0; renderPlayer(); };
+    if ($('pl-play')) $('pl-play').onclick = () => {
+      if (state.playerTimer) { stopPlayerTimer(); return; }
+      const p = state.curatedPlayers[state.playerIdx];
+      if (!p) return;
+      $('pl-play').textContent = '⏸ Pause';
+      state.playerTimer = setInterval(() => {
+        const current = state.curatedPlayers[state.playerIdx];
+        if (!current) { stopPlayerTimer(); return; }
+        state.playerStep = (state.playerStep + 1) % current.steps.length;
+        renderPlayer();
+      }, 2200);
+    };
+    renderPlayer();
   }
 
   // PTATG Tensor Lab
@@ -496,38 +686,39 @@
     state.openObligations = oo.items || [];
     renderDashboard();
     renderOpenObligations();
+    // Load the data-driven curated player before the declaration table so the
+    // player is ready when the first rows appear.
+    await setupCuratedPlayer();
 
-    // Populate player selector
-    const psel = $('pl-select');
-    CURATED_PLAYERS.forEach((p, idx) => {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.textContent = p.title;
-      psel.appendChild(opt);
-    });
-    psel.onchange = () => { state.playerIdx = parseInt(psel.value, 10); state.playerStep = 0; renderPlayer(); };
-    $('pl-prev').onclick = () => { state.playerStep = Math.max(0, state.playerStep - 1); renderPlayer(); };
-    $('pl-next').onclick = () => {
-      const len = CURATED_PLAYERS[state.playerIdx].steps.length;
-      state.playerStep = Math.min(len - 1, state.playerStep + 1);
-      renderPlayer();
-    };
-    $('pl-reset').onclick = () => { state.playerStep = 0; renderPlayer(); };
-    $('pl-play').onclick = () => {
-      if (state.playerTimer) { clearInterval(state.playerTimer); state.playerTimer = null; $('pl-play').textContent = '▶ Auto'; return; }
-      $('pl-play').textContent = '⏸ Pause';
-      state.playerTimer = setInterval(() => {
-        const len = CURATED_PLAYERS[state.playerIdx].steps.length;
-        state.playerStep = (state.playerStep + 1) % len;
-        renderPlayer();
-      }, 2200);
-    };
-    renderPlayer();
-
-    // Load initial domain
-    await ensureDomain(state.currentDomain);
-    applyFilters();
-    if (state.filtered.length) selectTheorem(state.filtered[0]);
+    // Load initial domain or a deep-linked declaration from the home-page search.
+    // Canonical deep links are "#id=<encoded>"; legacy bare "#<encoded>" links
+    // are accepted as well (see PAUtils.parseDeepLink).
+    const linkedId = parseDeepLink(location.hash);
+    let linked = null;
+    let linkedDomain = '';
+    if (linkedId) {
+      for (const domain of Object.keys(DOMAIN_LABELS)) {
+        const items = await ensureDomain(domain);
+        const match = items.find(item => item.id === linkedId);
+        if (match) {
+          linked = match;
+          linkedDomain = domain;
+          break;
+        }
+      }
+    }
+    if (linked) {
+      state.currentDomain = linkedDomain;
+      $('pa-domain').value = linkedDomain;
+      applyFilters();
+      selectTheorem(linked);
+    } else {
+      // Empty, unknown and non-declaration fragments (including #main) all
+      // retain the normal default-domain explorer instead of blanking it.
+      await ensureDomain(state.currentDomain);
+      applyFilters();
+      if (state.filtered.length) selectTheorem(state.filtered[0]);
+    }
 
     $('pa-domain').onchange = async () => {
       state.currentDomain = $('pa-domain').value;

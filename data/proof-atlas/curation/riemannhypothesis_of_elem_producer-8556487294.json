@@ -1,0 +1,36 @@
+{
+  "id": "riemannhypothesis_of_elem_producer-8556487294",
+  "fullName": "RH.A11.Closure.riemannHypothesis_of_elem_producer",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "bfe1921da6c181a7",
+  "fullSourceSha256": "bfe1921da6c181a7e6ba5f839b418ca1b4db6e4567ab9209eade7b467556942a",
+  "detailPage": {
+    "path": "proofs/riemannhypothesis-of-elem-producer.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/riemannhypothesis-of-elem-producer.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/riemannhypothesis-of-elem-producer.html",
+    "anchor": "visualization"
+  },
+  "explanation": "Bedingte Reduktion: Eine einseitige exponentielle Unterschranke für den elementaren Möbius-Zweifenster-Kern elemT liefert über eine nichtnegative Laplace-Funktion und eine holomorphe Produktidentität einen Off-Axis-Widerspruch; die Funktionalgleichung ergänzt die symmetrische Ungleichung. Die Producer-Voraussetzung bleibt offen und ist nicht als schwächere Aussage als RH etabliert.",
+  "derivation": [
+    "Für jedes ε∈(0,1/2) liefert hprod ein C mit -C·X^(-1/2+ε) ≤ elemT X für X≥1; mit a=-1/2+ε gilt -1/2<a<0.",
+    "g(u)=elemT(exp u)+C·exp(a u) ist messbar und für u>0 nichtnegativ, weil exp u≥1 und (exp u)^a=exp(a u).",
+    "Elementare Laplace- und Möbius–Dirichlet-Identitäten liefern auf Re(s)>0 die elemQ-Identität. Integrabilität und Gleichheit auf den Schritt-Kugeln werden als gekoppeltes Invariantenpaar fortgesetzt; mit der Integrabilitätsfamilie und dem Identitätssatz folgt F=laplaceC g sowie die Produktidentität J(s)(F(s)-C/(s-a))=(s-J(s))·elemMellinClosed(s) auf Re(s)>a.",
+    "Damit ist die Voraussetzung von RH.A11.Zeta.riemannHypothesis_of_elem_product_identity für jedes zulässige ε erfüllt.",
+    "Eine hypothetische Nullstelle ρ mit Re(ρ)>1/2 liefert für hinreichend kleines ε den Punkt s₀=ρ-1 in der gültigen Halbebene mit Re(s₀)≠0; aus J(s₀)=0, s₀≠0 und elemMellinClosed(s₀)≠0 folgt der direkte Widerspruch 0=s₀·elemMellinClosed(s₀)≠0, also Re(ρ)≤1/2.",
+    "Die Funktionalgleichung zeigt für w=1-ρ zuerst ζ(w)=0: Der Faktor 2·(2π)^(-w)Γ(w)cos(πw/2) ist ungleich null, denn cos(πw/2)=0 würde w=2k+1 mit ganzzahligem -1<k<0 erzwingen; außerdem w≠1 und w∉-ℕ. Erst dann liefert Schritt 5 Re(1-ρ)≤1/2 und damit 1/2≤Re(ρ); insgesamt Re(ρ)=1/2, exakt Mathlibs RiemannHypothesis. Ohne hprod ist dies nur eine bedingte Implikation."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "a11-review (unabhängiger Read-only-Subagent), Korrekturen R1–R4 vom Coordinator ausgeführt und frisch kompiliert",
+    "evidence": "data/proof-atlas/review/riemannhypothesis-of-elem-producer.md"
+  },
+  "publicEvidence": null,
+  "scopeNote": "Der Satz beweist RH nur unter hprod. Die alternative gewichtete Mertens-Schranke ist klassisch zu RH äquivalent; aus RH folgt über sie auch hprod. Kein unbedingter RH-Beweis und keine nachweisbar schwächere Producer-Formulierung."
+}

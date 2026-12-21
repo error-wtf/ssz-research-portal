@@ -11,8 +11,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-BEWEISE = Path("/home/error/beweise-repo")
-PORTAL = Path("/home/error/ssz-research-portal")
+BEWEISE = Path(os.environ.get("BEWEISE_REPO", "../beweise-repo")).resolve()
+PORTAL = Path(__file__).resolve().parent.parent
 OUT = PORTAL / "data" / "proof-atlas"
 
 DECL_RE = re.compile(
@@ -90,6 +90,59 @@ def stable_id(rel: str, name: str, line_no: int) -> str:
     return f"{safe}-{h}"
 
 
+# Directories whose compile-log-audited theorem counts are reported in the
+# manifest.  The counts are DERIVED from the indexed declarations below, never
+# hardcoded, so they cannot silently drift from the actual evidence.
+BEWEISVERSUCHE_DIRS = {
+    "RH_A11": "forschung/abdeckung/dossiers/beweisversuche/RH_A11/",
+    "V26_SagnacClosure": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/",
+    "T09_Vorarbeiten": "forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/",
+}
+SORRY_RE = re.compile(r"\bsorry\b")
+
+
+def count_sorry_tokens(src: str) -> int:
+    """Count actual `sorry` placeholder tokens in Lean source.
+
+    Line comments, (nested) block comments and string literals are stripped
+    first so documentation text like "ohne `sorry`" is not miscounted as an
+    open proof placeholder.
+    """
+    out: list[str] = []
+    i, n = 0, len(src)
+    depth = 0
+    while i < n:
+        if depth == 0 and src.startswith("--", i):
+            j = src.find("\n", i)
+            i = n if j == -1 else j + 1
+            continue
+        if src.startswith("/-", i):
+            depth += 1
+            i += 2
+            continue
+        if depth > 0 and src.startswith("-/", i):
+            depth -= 1
+            i += 2
+            continue
+        if depth > 0:
+            i += 1
+            continue
+        if src[i] == '"':
+            j = i + 1
+            while j < n:
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == '"':
+                    break
+                j += 1
+            i = j + 1
+            continue
+        out.append(src[i])
+        i += 1
+    return len(SORRY_RE.findall("".join(out)))
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "domains").mkdir(parents=True, exist_ok=True)
@@ -145,6 +198,7 @@ def main() -> None:
     all_decls_raw: list[tuple[dict, str]] = []
     kind_counts: dict[str, int] = defaultdict(int)
     status_counts: dict[str, int] = defaultdict(int)
+    file_sorry_counts: dict[str, int] = {}
 
     for path in lean_paths:
         rel = path.relative_to(BEWEISE).as_posix()
@@ -152,6 +206,7 @@ def main() -> None:
         domain = classify_domain(rel)
         fhash = sha256_file(path)
         src = path.read_text(encoding="utf-8", errors="replace")
+        file_sorry_counts[rel] = count_sorry_tokens(src)
         lines = src.splitlines()
         ns_m = NS_RE.search(src)
         ns = ns_m.group(1) if ns_m else ""
@@ -192,9 +247,11 @@ def main() -> None:
             full_name = f"{ns}.{name}" if ns and "." not in name else name
             did = stable_id(rel, name, line_no)
             sig = extract_sig(lines, line_no - 1)
-            ax = log_axioms.get(full_name) or log_axioms.get(name) or (
-                ["propext", "Classical.choice", "Quot.sound"] if mod_status == "STRENG_NANODA" else None
-            )
+            log_ax = log_axioms.get(full_name)
+            if log_ax is None:
+                log_ax = log_axioms.get(name)
+            ax = log_ax
+            axioms_evidence = "compile-log" if log_ax is not None else None
 
             decl_obj = {
                 "id": did,
@@ -206,12 +263,15 @@ def main() -> None:
                 "file": rel,
                 "line": line_no,
                 "sha256": fhash[:16],
+                "fullSourceSha256": fhash,
                 "commit": short_commit,
                 "url": f"https://github.com/error-wtf/beweise/blob/{commit}/{rel}#L{line_no}",
                 "signature": sig,
                 "status": mod_status,
                 "axioms": ax,
+                "axiomsEvidence": axioms_evidence,
                 "hasDoc": has_md,
+                "docScope": "module" if has_md else None,
                 "deps": [],
             }
             all_decls_raw.append((decl_obj, src[m.start():min(len(src), m.start() + 2500)]))
@@ -227,6 +287,7 @@ def main() -> None:
             "domain": domain,
             "status": mod_status,
             "sha256": fhash[:16],
+            "fullSourceSha256": fhash,
             "url": f"https://github.com/error-wtf/beweise/blob/{commit}/{rel}",
             "hasDoc": has_md,
             "hasCompileLog": log_path.exists(),
@@ -268,7 +329,8 @@ def main() -> None:
             "nanoda": sum(1 for x in items if x["status"] == "STRENG_NANODA"),
             "kernel_audited": sum(1 for x in items if x["status"] == "KERNEL_AUDITED"),
             "open_gate": sum(1 for x in items if x["status"] == "OPEN_GATE"),
-            "documented": sum(1 for x in items if x["hasDoc"]),
+            "documented": 0,  # no declaration-level documentation is inferred from module files
+            "inDocumentedModules": sum(1 for x in items if x["hasDoc"]),
         }
 
     # Write modules index
@@ -283,17 +345,25 @@ def main() -> None:
             "id": "rh-producer",
             "domain": "rh",
             "title": "Unbedingter arithmetischer RH-Producer & RiemannHypothesis",
-            "statement": "∀ ε > 0, ∃ C_ε > 0, R(X, Y(X)) ≤ C_ε X^{-1/2+ε} (bzw. T_*(X) ≥ -C_ε X^{-1/2+ε})",
+            "statement": "∀ ε ∈ (0,1/2), ∃ C, ∀ X ≥ 1: -C·X^(-1/2+ε) ≤ elemT X",
             "status": "OPEN",
-            "notes": "ZetaPoleFactor.lean reduziert Mathlibs RiemannHypothesis bedingt auf die holomorphe Produktidentität. Der unbedingte Beweis bleibt offen.",
+            "notes": "A11DirectClosure.riemannHypothesis_of_elem_producer und ElemArithmeticReduction.riemannHypothesis_of_mertensHarm_bound sind frisch kompiliert und axiomgeprüft. Beide bleiben bedingte Reduktionen. Die gewichtete Mertens-Schranke ist klassisch zu RH äquivalent; aus RH folgt über sie auch der elemT-Producer. Eine schwächere unabhängige Producer-Formulierung ist nicht etabliert.",
         },
         {
-            "id": "rh-a11-bridge",
+            "id": "rh-a11-direct",
             "domain": "rh",
-            "title": "A11-DIRECT: Mellin–Dirichlet-Identität & globale Produktidentität",
-            "statement": "J(s)·(F(s) - C/(s-a)) = (s - J(s))·Ŵ_*(s) auf Re(s) > -1/2 + ε",
-            "status": "PARTIAL",
-            "notes": "ElementaryMellinKernel (14/14), FiniteTaylorContinuation (4/4), ZetaPoleFactor (7/7), CanonicalMellinNonvanishing (11/11), LandauLaplace (5/5), LandauTaylorDirect (3/3) sind kernelgeprüft; die vollständige globale Dirichlet–Mellin-Anbindung und Poisson–Fourier-Inversion bleiben offen.",
+            "title": "A11-DIRECT: analytischer Consumer",
+            "statement": "Producer → holomorphe Produktidentität → Mathlibs RiemannHypothesis",
+            "status": "CLOSED_CONDITIONAL",
+            "notes": "Die analytische Kette ist unter ihrer expliziten Producer-Voraussetzung geschlossen. Das ist kein unbedingter RH-Beweis.",
+        },
+        {
+            "id": "rh-poisson-fourier",
+            "domain": "rh",
+            "title": "Separate Poisson–Fourier–Mellin-Kette",
+            "statement": "Poisson-Summation, Fourier-Inversion und Mellin-Fortsetzung für den kanonischen Kern",
+            "status": "OPEN",
+            "notes": "Dieser separate Zweig ist von der geschlossenen elementaren A11-DIRECT-Kette zu unterscheiden und bleibt offen.",
         },
         {
             "id": "m1-t09-cap-deficit",
@@ -328,7 +398,7 @@ def main() -> None:
     # Coverage audit
     total_decls = len(all_decls_raw)
     total_thm = sum(kind_counts[k] for k in ("theorem", "lemma"))
-    doc_decls = sum(1 for d, _ in all_decls_raw if d["hasDoc"])
+    module_doc_decls = sum(1 for d, _ in all_decls_raw if d["hasDoc"])
     coverage = {
         "commit": commit,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
@@ -336,10 +406,11 @@ def main() -> None:
         "totalDeclarations": total_decls,
         "totalTheoremsAndLemmas": total_thm,
         "totalDependencyEdges": edge_count,
-        "documentedDeclarations": doc_decls,
-        "documentedRatio": round(doc_decls / max(1, total_decls), 4),
+        "documentedDeclarations": 0,
+        "documentedRatio": 0.0,
+        "declarationsInDocumentedModules": module_doc_decls,
         "byDomain": domain_summary,
-        "note": "Alle Lean-Dateien unter forschung/ wurden indexiert. Importbeziehungen werden nicht als Theoremabhängigkeiten gezählt; deps enthält ausschließlich eindeutige Deklarationsreferenzen.",
+        "note": "Modul-Doku wird nicht als deklarationsbezogene Erklärung gezählt. Importbeziehungen werden nicht als Theoremabhängigkeiten gezählt; deps enthält ausschließlich eindeutige syntaktische Deklarationsreferenzen.",
     }
     (OUT / "coverage-audit.json").write_text(
         json.dumps(coverage, ensure_ascii=False, indent=2),
@@ -347,23 +418,53 @@ def main() -> None:
     )
 
     # Top-level manifest (strictly separating receipt numbers from indexed counts)
+    receipt_numbers = quittung.get("zahlen", {})
+
+    # Derived beweisversuche audit counts: theorem/lemma declarations whose
+    # module has a successful declaration-level compile log (status
+    # KERNEL_AUDITED) under each beweisversuche directory, plus the module count
+    # and the actual `sorry` occurrences in those sources.  This replaces the
+    # former hardcoded numbers so the manifest cannot silently drift.
+    beweisversuche_audited: dict[str, dict] = {}
+    for key, prefix in BEWEISVERSUCHE_DIRS.items():
+        module_files = [
+            p.relative_to(BEWEISE).as_posix()
+            for p in lean_paths
+            if p.relative_to(BEWEISE).as_posix().startswith(prefix)
+        ]
+        audited_theorems = sum(
+            1
+            for decl, _ in all_decls_raw
+            if decl["file"].startswith(prefix)
+            and decl["kind"] in ("theorem", "lemma")
+            and decl["status"] == "KERNEL_AUDITED"
+        )
+        beweisversuche_audited[key] = {
+            "modules": len(module_files),
+            "theorems": audited_theorems,
+            "sorry": sum(file_sorry_counts.get(rel, 0) for rel in module_files),
+            "basis": (
+                "Derived from indexed theorem/lemma declarations in modules with a "
+                f"successful compile log (status KERNEL_AUDITED) under {prefix}; "
+                "sorry counts actual `sorry` tokens in those sources after stripping "
+                "comments and string literals."
+            ),
+        }
+
     manifest = {
         "sourceRepo": "https://github.com/error-wtf/beweise",
         "commit": commit,
         "shortCommit": short_commit,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "replayReceipt": {
-            "modules": 458,
-            "groups": 41,
-            "nanodaTheorems": 7823,
-            "intentionallyRedGates": 14,
-            "releaseSubchecks": "22/22",
+            "modules": receipt_numbers.get("module"),
+            "groups": receipt_numbers.get("gruppen"),
+            "nanodaTheorems": receipt_numbers.get("nanoda"),
+            "intentionallyRedGates": receipt_numbers.get("tore"),
+            "completedAt": quittung.get("beendet_utc"),
+            "failedChecks": len(quittung.get("fehlgeschlagen", [])),
         },
-        "beweisversucheAudited": {
-            "RH_A11": {"modules": 14, "theorems": 104, "sorry": 0},
-            "V26_SagnacClosure": {"modules": 10, "theorems": 135, "sorry": 0},
-            "T09_Vorarbeiten": {"modules": 4, "theorems": 14, "sorry": 0},
-        },
+        "beweisversucheAudited": beweisversuche_audited,
         "indexed": {
             "leanFiles": len(lean_paths),
             "declarations": total_decls,

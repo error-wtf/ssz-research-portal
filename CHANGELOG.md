@@ -2,11 +2,22 @@
 
 # Changelog
 
+## 2026-12-21 — Public Proof Atlas, evidence queue and five individual proof pages
+
+- Integrated a prominent searchable Proof Atlas into the public home page without removing the existing SSZ research content: seven domains, declaration search, verification metrics, source/dependency links, curated previews and open obligations.
+- Added strict per-declaration evidence rules and persistent, locked/atomic worker claims. Module documentation, generic source steppers, keyword visualization suggestions and intended deployments no longer satisfy curated or public completeness fields; stale or malformed source hashes reset curation evidence. Full SHA-256 bindings, declaration-specific kernel receipts and ISO timestamps are fail-closed.
+- Hardened the auto-published Atlas against upstream stored XSS and unsafe URL/path injection, replaced hardcoded 'curated' players with versioned curation records, and made all displayed counts commit-driven. Independent route-poisoning probes produced zero script executions or injected elements.
+- Completed two independent review-fix cycles: unknown fragments now retain the default explorer, all ingest outputs are atomic and serialized with claims, live-domain hashes govern curated players, and `revision_current` honestly reports five current curation records rather than 6,771. The final coordinator run passed 62/62 tests including nine browser regressions.
+- Added five individually reviewed proof pages with mathematical derivations, original Lean source, interactive visualizations and proof players. The RH page documents only the conditional producer implication, not an unconditional proof of RH.
+- Added fresh RH_A11 and V27 compile/axiom evidence, independent review records, deployment metadata and responsive desktop/mobile styling. Absolute local paths were removed from newly published evidence.
+- Added the versioned Playwright browser QA runner. Local pre-deployment result: 26/26 checks, no console/page errors and no horizontal overflow at 390 px. Public HTTP evidence and public screenshots remain a separate deployment gate.
+- Honest coverage at `beweise@91657a9`: 6,771 indexed declarations, 5,437 theorems/lemmas, five curated pages and zero 14/14 records before public HTTP verification. RH producer, Poisson–Fourier, M1/T09 and open SSZ obligations remain unresolved.
+
 ## 2026-10-06 — Catalogue refresh, atlas extension and privacy-filter fix
 
 - Refreshed the public repository catalogue from the live GitHub snapshot: 54 public repositories, 40 classified physics/mathematics; added `SSZ_FULL_CLOSURE`, `SSZ-Transport-Bridge`, `SSZ-Spectroscopy-Bridge` and `Sagnac-Reference-Transport` to the physics classification.
 - Extended the local research atlas to 44 mapped repositories with per-repository file/language/test statistics for the four new spectroscopy-layer repositories.
-- Re-ran the local corpus inventory (`SSZ_SOURCE_HOME=/home/error`): 13,900 inventoried files, 12,036 text sources, 6,096 test-related records, 39 mapped local repositories including the spectroscopy bridge.
+- Re-ran the local corpus inventory (`SSZ_SOURCE_HOME=<private-source-root>`): 13,900 inventoried files, 12,036 text sources, 6,096 test-related records, 39 mapped local repositories including the spectroscopy bridge.
 - Fixed a privacy-filter defect in `scripts/inventory_files.py`: a ternary bound over the whole marker assignment silently emptied `PRIVATE_MARKERS` whenever `.private-sources` was absent, so JIF/book-marker paths leaked into `files.json`. The defaults now always apply; extra markers are appended only when the file exists. Measured: 137 paths excluded, 0 marker leaks.
 - Extended the inventory roots with `~/SSZ-Spectroscopy-Bridge` (repo lives outside `~/physics` since 2026-10).
 - Replaced the frozen `atlas count == 38` validator assertion with a set-coverage check against the public physics catalogue (archived repos still represented).

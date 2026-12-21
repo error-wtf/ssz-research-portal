@@ -7,6 +7,7 @@
 <title>Interactive Proof Atlas — ERROR.WTF / SSZ Research Portal</title>
 <link rel="stylesheet" href="assets/css/site.css?v=20260805.13">
 <script defer src="assets/js/site.js?v=20260805.13"></script>
+<script defer src="assets/js/proof-atlas-utils.js"></script>
 <script defer src="assets/js/proof-atlas.js"></script>
 <style>
   .pa-table-wrap { overflow-x: auto; border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; }
@@ -15,7 +16,7 @@
   .pa-table tr:hover td { background: rgba(88,166,255,0.08); }
   .pa-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; background: rgba(0,0,0,0.28); border: 1px solid rgba(140,160,190,0.22); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
   .pa-canvas { width: 100%; height: auto; background: rgba(10,14,20,0.7); border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; display: block; }
-  .pa-math-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; padding: 14px 16px; border-radius: 10px; background: rgba(88,166,255,0.09); border: 1px solid rgba(88,166,255,0.3); margin: 10px 0; }
+  .pa-proof-math { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; padding: 14px 16px; border-radius: 10px; background: rgba(88,166,255,0.09); border: 1px solid rgba(88,166,255,0.3); margin: 10px 0; }
   .pa-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 </style>
 </head>
@@ -44,24 +45,24 @@
 <main id="main" class="page">
   <header class="hero">
     <div>
-      <span class="eyebrow">Quelle: error-wtf/beweise · Commit <a id="pa-commit-link" href="https://github.com/error-wtf/beweise" target="_blank" rel="noopener"><code id="pa-commit">6546f06</code></a></span>
+      <span class="eyebrow">Quelle: error-wtf/beweise · Commit <a id="pa-commit-link" href="https://github.com/error-wtf/beweise" target="_blank" rel="noopener"><code id="pa-commit">wird geladen …</code></a></span>
       <h1>Interactive<br><span class="gradient-text">Proof Atlas</span></h1>
       <p class="lead">Vollständiger, aus dem Lean-4-Repository <code>error-wtf/beweise</code> generierter Forschungsindex — mit Verifikationsdashboard, interaktivem Proof Player, Deklarations-Abhängigkeitsgraph, PTATG-Tensorlabor, Mellin-Kern-Labor und streng getrennten offenen Verpflichtungen.</p>
     </div>
-    <div class="hero-orbit"><span class="orbit-core">6.7k</span></div>
+    <div class="hero-orbit"><span class="orbit-core" id="pa-orbit-count">—</span></div>
   </header>
 
   <section class="section" aria-label="Verifikationsdashboard">
     <div class="section-head">
       <span class="section-kicker">Verifikationsdashboard</span>
       <h2>Streng getrennte Prüfzahlen</h2>
-      <p>Replay-Quittung, lokal `#print axioms`-geprüfte `beweisversuche/`-Module und der vollständige Deklarationsindex werden ausdrücklich getrennt ausgewiesen. Eine grüne Release-CI beweist keine offenen Probleme.</p>
+      <p>Replay-Quittung, lokal `#print axioms`-geprüfte `beweisversuche/`-Module und der vollständige Deklarationsindex werden ausdrücklich getrennt ausgewiesen. Eine grüne Release-CI beweist keine offenen Probleme. Alle Zahlen auf dieser Seite werden beim Laden aus <a href="data/proof-atlas/manifest.json">manifest.json</a> gerendert; ohne JavaScript sind die JSON-Dateien die maßgebliche Quelle.</p>
     </div>
     <div class="grid grid-4">
-      <article class="card metric-card"><strong id="kpi-nanoda">7.823</strong><span>Nanoda-geprüfte Theoreme</span><small id="kpi-replay-mods">458 Module · 41 Gruppen</small></article>
-      <article class="card metric-card"><strong id="kpi-indexed">6.700</strong><span>Indexierte Deklarationen</span><small id="kpi-files">752 Lean-Dateien</small></article>
-      <article class="card metric-card"><strong id="kpi-bv">193</strong><span>Audited <code>beweisversuche/</code></span><small id="kpi-bv-sub">RH_A11 44 · V26/27 135 · T09 14</small></article>
-      <article class="card metric-card"><strong id="kpi-gates">14 rot</strong><span>Bewusst rote Prüftore</span><small>Referenzkanten: <span id="kpi-edges">35.811</span></small></article>
+      <article class="card metric-card"><strong id="kpi-nanoda">—</strong><span>Nanoda-geprüfte Theoreme</span><small id="kpi-replay-mods">—</small></article>
+      <article class="card metric-card"><strong id="kpi-indexed">—</strong><span>Indexierte Deklarationen</span><small id="kpi-files">—</small></article>
+      <article class="card metric-card"><strong id="kpi-bv">—</strong><span>Audited <code>beweisversuche/</code></span><small id="kpi-bv-sub">—</small></article>
+      <article class="card metric-card"><strong id="kpi-gates">—</strong><span>Bewusst rote Prüftore</span><small>Referenzkanten: <span id="kpi-edges">—</span></small></article>
     </div>
   </section>
 
@@ -69,24 +70,24 @@
     <div class="section-head">
       <span class="section-kicker">Interactive Proof Player</span>
       <h2>Schrittweise synchronisierte Beweisführung</h2>
-      <p>Wähle einen kuratierten Kernsatz und durchlaufe jeden Beweisschritt einzeln. Offene Verpflichtungen bleiben am Ende des jeweiligen Beweises ausdrücklich markiert.</p>
+      <p>Der Player ist vollständig datengesteuert: Er zeigt ausschließlich versionierte Kurationsdatensätze aus <a href="data/proof-atlas/curation-index.json">curation-index.json</a>, deren Quell-Hash zur aktuell indexierten Deklaration passt und deren Herleitung unabhängig geprüft wurde. Jede Station verlinkt auf die jeweilige individuelle Beweisseite unter <code>proofs/</code>. Hardcodierte oder ungeprüfte Schrittlisten werden nie als kuratiert dargestellt; offene Verpflichtungen bleiben am Ende des jeweiligen Beweises ausdrücklich markiert.</p>
     </div>
     <article class="card">
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
         <select id="pl-select" class="search" style="max-width:460px;"></select>
-        <span id="pl-status" class="badge tested">KERNEL_AUDITED</span>
+        <span id="pl-status" class="badge">wird geladen …</span>
       </div>
       <h3 id="pl-title" style="margin:12px 0 4px;"></h3>
       <p id="pl-summary" style="margin:0 0 8px;opacity:0.88;"></p>
       <div id="pl-step-lbl" style="font-size:0.82rem;opacity:0.75;text-transform:uppercase;letter-spacing:0.05em;"></div>
-      <div id="pl-math" class="pa-math-box"></div>
+      <div id="pl-math" class="pa-proof-math"></div>
       <p id="pl-note" style="margin:6px 0 10px;"></p>
       <div class="pa-btns">
         <button id="pl-prev" class="nav-button" type="button">← Zurück</button>
         <button id="pl-next" class="nav-button" type="button">Weiter →</button>
         <button id="pl-play" class="nav-button" type="button">▶ Auto</button>
         <button id="pl-reset" class="nav-button" type="button">↺ Neustart</button>
-        <a id="pl-file" class="nav-button" target="_blank" rel="noopener">Lean-Quelle öffnen</a>
+        <a id="pl-file" class="nav-button" target="_blank" rel="noopener">Kuratierte Beweisseite öffnen →</a>
       </div>
     </article>
   </section>
@@ -118,19 +119,19 @@
   <section class="section" aria-label="Globaler Beweisexplorer">
     <div class="section-head">
       <span class="section-kicker">Globaler Beweisexplorer</span>
-      <h2>Alle 6.700 Deklarationen durchsuchen &amp; rekursiv navigieren</h2>
-      <p>Die JSON-Pakete werden bereichsweise bedarfsgerecht geladen. Klicke auf eine Zeile, um die 3-Ebenen-Detailansicht und den direkten Abhängigkeitsgraphen zu öffnen.</p>
+      <h2 id="pa-decl-heading">Alle indexierten Deklarationen durchsuchen &amp; rekursiv navigieren</h2>
+      <p>Die JSON-Pakete werden bereichsweise bedarfsgerecht geladen. Klicke auf eine Zeile, um die 3-Ebenen-Detailansicht und den direkten Abhängigkeitsgraphen zu öffnen. Die Bereichsgrößen werden aus <a href="data/proof-atlas/manifest.json">manifest.json</a> gerendert.</p>
     </div>
     <div class="grid grid-4" style="margin-bottom:14px;">
       <div class="control"><label for="pa-domain">Forschungsbereich</label>
         <select id="pa-domain">
-          <option value="rh">RH &amp; Primzahlen (900)</option>
-          <option value="ssz-v26-v27">SSZ V26/V27 Euler–Sagnac (1.191)</option>
-          <option value="ssz-m1">SSZ M1 / T01–T09 (1.256)</option>
-          <option value="ssz-core">SSZ Carmen-Core (668)</option>
-          <option value="ssz-versions">SSZ Modellversionen (1.636)</option>
-          <option value="mathverify">Mathverify-Korrekturen (367)</option>
-          <option value="other">Weitere Module (682)</option>
+          <option value="rh">RH &amp; Primzahlen</option>
+          <option value="ssz-v26-v27">SSZ V26/V27 Euler–Sagnac</option>
+          <option value="ssz-m1">SSZ M1 / T01–T09</option>
+          <option value="ssz-core">SSZ Carmen-Core</option>
+          <option value="ssz-versions">SSZ Modellversionen</option>
+          <option value="mathverify">Mathverify-Korrekturen</option>
+          <option value="other">Weitere Module</option>
         </select>
       </div>
       <div class="control"><label for="pa-kind">Deklarationsart</label>
@@ -180,6 +181,7 @@
         <p id="det-l1" style="font-size:0.86rem;opacity:0.88;"></p>
         <div class="pa-code" id="det-sig">—</div>
         <p style="font-size:0.82rem;margin:10px 0 4px;"><strong>Datei:</strong> <code id="det-file">—</code> · <a id="det-gh" target="_blank" rel="noopener">Auf GitHub öffnen</a></p>
+        <p id="det-curated" style="font-size:0.86rem;margin:4px 0 10px;"></p>
         <p style="font-size:0.82rem;margin:4px 0 6px;"><strong>Axiome:</strong> <code id="det-axioms">—</code></p>
         <p style="font-size:0.82rem;margin:4px 0 10px;"><strong>Kernel-Export:</strong> <span id="det-kstatus" class="badge">—</span> <span id="det-kcounts" style="opacity:0.8;"></span></p>
         <details id="det-elab-wrap" style="margin-bottom:8px;display:none;">

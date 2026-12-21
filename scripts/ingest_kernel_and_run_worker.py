@@ -12,15 +12,17 @@ ingest_kernel_and_run_worker.py — Executing worker for the Proof Atlas queue.
    source-derived Proof Player steps (real line numbers, real tactic commands,
    never invented proofs). Distinguishes `proof_player` (source-derived tactic/term
    stepper) from `derivation_verified` (human/mathematically reviewed derivation).
-3. Assigns a mathematically matched interactive visualization descriptor per item
-   (drawn from the portal's reusable visualization library).
-4. Updates `data/proof-atlas/kernel-index.json`, `data/proof-atlas/players/<domain>.json`,
-   `data/proof-atlas/queue-items.json`, and `data/proof-atlas/work-queue.json`.
+3. Records keyword-based visualization suggestions separately; they never count
+   as individual visualizations in the 14-field queue.
+4. Validates explicit per-declaration records from `data/proof-atlas/curation/`
+   and updates `data/proof-atlas/players/<domain>.json`, `queue-items.json`, and
+   `work-queue.json` with evidence bases and concrete next actions.
 
-Honesty invariant:
-  - `deps_checked = True` ONLY when backed by a real Lean kernel export!
-  - `derivation_verified` is NEVER set automatically by a script!
-  - Hand-curated items are strictly preserved.
+Honesty invariants:
+  - Kernel type/dependencies require a real `trustLevel := 0` export.
+  - Generic source steppers and module-level docs do not count as curated content.
+  - `derivation_verified` requires an independent review record, never a script default.
+  - Public reachability requires an HTTP 200 record bound to the current content hash.
 """
 
 from __future__ import annotations
@@ -29,7 +31,26 @@ import datetime as dt
 import json
 import os
 import re
+import sys
+import tempfile
+from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
+
+from proof_queue_evidence import (
+    STATUS_FIELDS,
+    curation_is_current,
+    declaration_hashes,
+    domain_declarations,
+    evaluate_item,
+    evidence_file,
+    load_curation,
+)
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-POSIX platforms
+    fcntl = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parent.parent
 ATLAS_DIR = ROOT / "data" / "proof-atlas"
@@ -38,7 +59,8 @@ EXPORTS_DIR = ATLAS_DIR / "kernel-exports"
 PLAYERS_DIR = ATLAS_DIR / "players"
 QUEUE_ITEMS_PATH = ATLAS_DIR / "queue-items.json"
 WORK_QUEUE_PATH = ATLAS_DIR / "work-queue.json"
-BEWEISE_REPO = Path(os.environ.get("BEWEISE_REPO", "/home/error/beweise-repo"))
+WORKER_STATE_PATH = ATLAS_DIR / "worker-state.json"
+BEWEISE_REPO = Path(os.environ.get("BEWEISE_REPO", "../beweise-repo"))
 
 TACTIC_LABELS = {
     "intro": "Einführung von Variablen/Hypothesen",
@@ -109,8 +131,24 @@ def choose_viz(domain: str, name: str, sig: str) -> str:
 
 
 def extract_lean_steps(file_rel: str, start_line: int, max_steps: int = 18) -> tuple[str, list[dict]]:
-    fp = BEWEISE_REPO / file_rel
-    if not fp.exists() or start_line < 1:
+    """Read proof steps from a Lean source file inside BEWEISE_REPO.
+
+    Fail closed on path handling: absolute paths, ``..`` traversal, backslash
+    tricks and anything resolving outside BEWEISE_REPO are rejected before any
+    file name is read.
+    """
+    if not isinstance(file_rel, str) or not file_rel or "\\" in file_rel:
+        return "missing", []
+    rel = Path(file_rel)
+    if rel.is_absolute() or ".." in rel.parts:
+        return "missing", []
+    repo_resolved = BEWEISE_REPO.resolve()
+    fp = (BEWEISE_REPO / rel).resolve()
+    try:
+        fp.relative_to(repo_resolved)
+    except ValueError:
+        return "missing", []
+    if not fp.is_file() or start_line < 1:
         return "missing", []
     lines = fp.read_text(encoding="utf-8", errors="replace").splitlines()
     idx = start_line - 1
@@ -179,8 +217,8 @@ def extract_lean_steps(file_rel: str, start_line: int, max_steps: int = 18) -> t
 
 
 def load_kernel_exports() -> tuple[dict[str, dict], dict[str, int]]:
+    """Index exports only by their exact Lean declaration full name."""
     by_full: dict[str, dict] = {}
-    by_short_mod: dict[tuple[str, str], dict] = {}
     stats = {"files": 0, "constants": 0, "theorems": 0}
     if not EXPORTS_DIR.exists():
         return by_full, stats
@@ -197,44 +235,257 @@ def load_kernel_exports() -> tuple[dict[str, dict], dict[str, int]]:
             if rec.get("isInternal"):
                 continue
             name = rec.get("name", "")
-            mod = rec.get("module", "")
+            if not isinstance(name, str) or not name:
+                continue
             by_full[name] = rec
-            short = name.split(".")[-1]
-            by_short_mod[(mod, short)] = rec
             stats["constants"] += 1
             if rec.get("kind") == "theorem":
                 stats["theorems"] += 1
-    by_full["__SHORT_MOD__"] = by_short_mod  # type: ignore[assignment]
     return by_full, stats
 
 
-def main() -> None:
+def _worker_paths(root: Path) -> tuple[Path, Path]:
+    atlas = root / "data" / "proof-atlas"
+    return atlas / "worker-state.json", atlas / "queue-items.json"
+
+
+def _worker_lock_path(root: Path) -> Path:
+    return root / "data" / "proof-atlas" / ".worker-state.lock"
+
+
+@contextmanager
+def _worker_lock(root: Path):
+    """Interprocess mutex (fcntl.flock on Linux) around worker-state
+    read-modify-write cycles so overlapping cron/manual runs cannot corrupt
+    claims.  The lock file is excluded from git via .gitignore."""
+    lock_path = _worker_lock_path(root)
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = open(lock_path, "a+", encoding="utf-8")
+    try:
+        if fcntl is not None:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        yield
+    finally:
+        if fcntl is not None:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        handle.close()
+
+
+def _read_worker_state(path: Path) -> dict:
+    if not path.exists():
+        return {"active": None, "blocked": {}, "history": []}
+    state = json.loads(path.read_text(encoding="utf-8"))
+    state.setdefault("active", None)
+    state.setdefault("blocked", {})
+    state.setdefault("history", [])
+    return state
+
+
+def _atomic_write_text(path: Path, content: str) -> None:
+    """Write a complete temporary file, then atomically replace ``path``."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
+    )
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+        try:
+            mode = path.stat().st_mode & 0o777
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, path)
+    finally:
+        try:
+            tmp_path.unlink()
+        except FileNotFoundError:
+            pass
+
+
+def _write_worker_state(path: Path, state: dict) -> None:
+    """Atomically persist worker state via tmp-file + os.replace."""
+    state["history"] = state.get("history", [])[-200:]
+    state["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    _atomic_write_text(path, json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+
+
+def _refresh_claim_locked(root: Path) -> dict | None:
+    """Revalidate an active claim after new evidence; never auto-complete it.
+
+    Caller must hold _worker_lock(root)."""
+    state_path, queue_path = _worker_paths(root)
+    if not state_path.exists() or not queue_path.exists():
+        return None
+    state = _read_worker_state(state_path)
+    active = state.get("active")
+    if not active:
+        return state
+    queue = json.loads(queue_path.read_text(encoding="utf-8"))
+    item = next((it for it in queue.get("items", []) if it.get("id") == active.get("id")), None)
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    if item and item.get("complete"):
+        state.setdefault("history", []).append({
+            "id": active["id"], "status": "completed_evidence_validated", "at": now,
+        })
+        state["blocked"].pop(active["id"], None)
+        state["active"] = None
+    elif item:
+        active["remainingActions"] = item.get("nextActions", [])
+        active["lastValidatedAt"] = now
+        active["complete"] = False
+    else:
+        active["missingFromCurrentQueue"] = True
+        active["lastValidatedAt"] = now
+    _write_worker_state(state_path, state)
+    return state
+
+
+def refresh_claim(root: Path = ROOT) -> dict | None:
+    with _worker_lock(root):
+        return _refresh_claim_locked(root)
+
+
+def _claim_next_locked(root: Path) -> dict:
+    """Claim exactly one open item and persist the checkpoint atomically.
+
+    Caller must hold _worker_lock(root).  Mathematical fields change only
+    after ingest."""
+    state_path, queue_path = _worker_paths(root)
+    state = _refresh_claim_locked(root) or _read_worker_state(state_path)
+    if state.get("active"):
+        active = state["active"]
+        print(f"WORKER_CLAIM_EXISTS id={active['id']} actions={active.get('remainingActions', active.get('nextActions', []))}")
+        return state
+    queue = json.loads(queue_path.read_text(encoding="utf-8"))
+    priority = {
+        "recurate_source_revision": 0,
+        "independent_derivation_review": 1,
+        "mathematical_curation": 2,
+        "deploy_and_http_verify": 3,
+        "lean_kernel_export": 4,
+        "declaration_axiom_audit": 5,
+        "lean_or_nanoda_replay": 6,
+        "elaborated_type_export": 7,
+    }
+    blocked = state.get("blocked", {})
+    candidates = [it for it in queue.get("items", []) if it.get("nextActions") and it.get("id") not in blocked]
+    if not candidates:
+        print("WORKER_QUEUE_EMPTY no unblocked actionable declarations")
+        return state
+    def rank(item: dict) -> tuple[int, str]:
+        actions = item.get("nextActions", [])
+        return min((priority.get(action, 99) for action in actions), default=99), item.get("id", "")
+    item = min(candidates, key=rank)
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    state["active"] = {
+        "id": item["id"],
+        "name": item.get("name"),
+        "sourceHash": item.get("sourceHash"),
+        "nextActions": item.get("nextActions", []),
+        "remainingActions": item.get("nextActions", []),
+        "claimedAt": now,
+        "lastValidatedAt": now,
+        "complete": False,
+    }
+    state.setdefault("history", []).append({"id": item["id"], "status": "claimed", "at": now})
+    _write_worker_state(state_path, state)
+    print(f"WORKER_CLAIM id={item['id']} actions={item.get('nextActions', [])}")
+    return state
+
+
+def claim_next(root: Path = ROOT) -> dict:
+    with _worker_lock(root):
+        return _claim_next_locked(root)
+
+
+def _release_claim_locked(root: Path, reason: str) -> dict:
+    """Record a concrete blocker and allow the next run to choose other work.
+
+    Caller must hold _worker_lock(root)."""
+    state_path, _ = _worker_paths(root)
+    state = _read_worker_state(state_path)
+    active = state.get("active")
+    if active:
+        now = dt.datetime.now(dt.timezone.utc).isoformat()
+        state.setdefault("blocked", {})[active["id"]] = {"reason": reason, "at": now}
+        state.setdefault("history", []).append({"id": active["id"], "status": "blocked", "reason": reason, "at": now})
+        state["active"] = None
+        _write_worker_state(state_path, state)
+        print(f"WORKER_CLAIM_BLOCKED id={active['id']} reason={reason}")
+    else:
+        print("WORKER_CLAIM_NONE")
+    return state
+
+
+def release_claim(root: Path = ROOT, reason: str = "agent_reported_blocker") -> dict:
+    with _worker_lock(root):
+        return _release_claim_locked(root, reason)
+
+
+def _ingest_locked() -> None:
+    """Run one complete ingest generation; caller must hold _worker_lock(ROOT)."""
     PLAYERS_DIR.mkdir(parents=True, exist_ok=True)
     kernel_map, kstats = load_kernel_exports()
-    by_short_mod = kernel_map.pop("__SHORT_MOD__", {})  # type: ignore[arg-type]
 
     # Build quick lookup from Lean fullName / shortName -> atlas id
     id_by_name: dict[str, str] = {}
     all_domains: dict[str, list[dict]] = {}
     for dom_file in sorted(DOMAINS_DIR.glob("*.json")):
         payload = json.loads(dom_file.read_text(encoding="utf-8"))
-        items = payload.get("items", [])
+        items = domain_declarations(payload)
         all_domains[dom_file.stem] = items
         for d in items:
             id_by_name[d.get("fullName", "")] = d["id"]
             id_by_name.setdefault(d.get("name", ""), d["id"])
 
-    prev_queue = json.loads(QUEUE_ITEMS_PATH.read_text(encoding="utf-8"))
-    prev_by_id = {it["id"]: it for it in prev_queue.get("items", [])}
+    curation = load_curation(ROOT)
 
+    # Map declaration id -> (domain, declaration) so curation currency can be
+    # computed against the actual indexed hashes (fail closed on empty hashes).
+    decl_by_id: dict[str, tuple[str, dict]] = {}
+    for domain, items in all_domains.items():
+        for d in items:
+            decl_by_id[d.get("id", "")] = (domain, d)
+
+    curation_index = []
+    for did, record in sorted(curation.items()):
+        domain, declaration = decl_by_id.get(did, ("", {}))
+        _prefix, _full, hash_ok = declaration_hashes(declaration)
+        current = curation_is_current(declaration, record)
+        review = record.get("review")
+        review = review if isinstance(review, dict) else {}
+        evaluation = evaluate_item(ROOT, declaration, record, None)
+        review_evidence = evidence_file(ROOT, review.get("evidence")) if current else None
+        curation_index.append({
+            "id": did,
+            "fullName": record.get("fullName"),
+            "domain": domain,
+            "detailPage": record.get("detailPage"),
+            "sourceHash": record.get("sourceHash"),
+            "fullSourceSha256": record.get("fullSourceSha256"),
+            "declarationSha256": declaration.get("sha256") if hash_ok else None,
+            "declarationFullSha256": declaration.get("fullSourceSha256") if hash_ok else None,
+            "current": current,
+            # This is the worker-evaluated 14-field gate, not the raw record flag.
+            "derivationVerified": evaluation["flags"]["derivation_verified"],
+            "reviewer": review.get("reviewer") if current else None,
+            "reviewStatus": review.get("status") if current else None,
+            "reviewEvidence": review_evidence,
+            "publicEvidence": record.get("publicEvidence"),
+            "record": record.get("__recordPath"),
+        })
+    _atomic_write_text(
+        ATLAS_DIR / "curation-index.json",
+        json.dumps({"count": len(curation_index), "items": curation_index}, indent=2, ensure_ascii=False) + "\n",
+    )
     updated_items: list[dict] = []
-    status_fields = [
-        "indexed", "detail_page", "type_verified", "explanation_present",
-        "derivation_complete", "derivation_verified", "proof_player",
-        "visualization", "source_linked", "deps_checked", "axioms_checked",
-        "kernel_receipt", "revision_current", "publicly_reachable",
-    ]
+    status_fields = STATUS_FIELDS
     field_totals = {f: 0 for f in status_fields}
+    action_counts: Counter[str] = Counter()
+    module_doc_not_counted = 0
+    suggested_visualizations = 0
     track_counts: dict[str, dict[str, int]] = {}
     open_gate_ids: list[str] = []
     stale_ids: list[str] = []
@@ -256,17 +507,19 @@ def main() -> None:
         player_bundle: dict[str, dict] = {}
         for d in items:
             did = d["id"]
-            full = d.get("fullName") or d.get("name", "")
+            full = d.get("fullName") or ""
             short = d.get("name", "")
             fpath = d.get("file", "")
-            mod_stem = Path(fpath).stem
             line = int(d.get("line") or 0)
             sig = d.get("signature", "")
             kind = d.get("kind", "")
             status = d.get("status", "INDEXED")
             fhash = d.get("sha256", "")
+            ffull = d.get("fullSourceSha256", "")
 
-            krec = kernel_map.get(full) or by_short_mod.get((mod_stem, short))
+            # Exact full names only: file-stem/short-name collisions must
+            # never attach one declaration's kernel evidence to another.
+            krec = kernel_map.get(full)
             has_kernel = krec is not None
             if has_kernel:
                 kernel_matched += 1
@@ -280,6 +533,10 @@ def main() -> None:
             # Build real source-derived proof player steps
             mode, steps = extract_lean_steps(fpath, line)
             viz = choose_viz(domain, full, sig + " " + elab_type)
+            curated_record = curation.get(did)
+            # Fail closed: empty/malformed hashes never make a curation current.
+            curated_current = curation_is_current(d, curated_record)
+            suggested_visualizations += 1
             if steps:
                 players_built += 1
                 owned_type_deps = [
@@ -295,9 +552,15 @@ def main() -> None:
                 player_bundle[did] = {
                     "mode": mode,
                     "viz": viz,
+                    "vizStatus": "suggested-not-individual",
+                    "playerStatus": "source-derived-not-curated",
+                    "curatedPage": curated_record.get("detailPage") if curated_current and curated_record else None,
+                    "curatedSourceHash": fhash if curated_current else None,
+                    "curatedFullSourceHash": ffull if curated_current else None,
                     "kernelExported": has_kernel,
                     "elaboratedType": elab_type,
-                    "axioms": k_axioms if has_kernel else (d.get("axioms") or []),
+                    "axioms": k_axioms if has_kernel else d.get("axioms"),
+                    "axiomsEvidence": "kernel-export" if has_kernel else d.get("axiomsEvidence"),
                     "typeDepsCount": len(type_deps),
                     "proofDepsCount": len(proof_deps),
                     "ownedTypeDeps": owned_type_deps,
@@ -305,38 +568,25 @@ def main() -> None:
                     "steps": steps,
                 }
 
-            old = prev_by_id.get(did, {})
-            old_f = old.get("fields", {})
-            rev_ok = True
-            if old.get("sourceHash") and fhash and old["sourceHash"] != fhash:
-                rev_ok = False
+            evaluation = evaluate_item(ROOT, d, curation.get(did), krec)
+            flags = evaluation["flags"]
+            complete = evaluation["complete"]
+            if d.get("hasDoc") and not flags["explanation_present"]:
+                module_doc_not_counted += 1
+            if did in curation and not evaluation["curationCurrent"]:
                 stale_ids.append(did)
-
-            is_kernel_ok = has_kernel or status in ("STRENG_NANODA", "KERNEL_AUDITED")
-            flags = {
-                "indexed": True,
-                "detail_page": True,
-                "type_verified": bool((has_kernel and elab_type) or (sig and is_kernel_ok)),
-                "explanation_present": bool(d.get("hasDoc") or old_f.get("explanation_present")),
-                "derivation_complete": bool(old_f.get("derivation_complete")),
-                "derivation_verified": bool(old_f.get("derivation_verified")),  # never auto-flipped!
-                "proof_player": bool(steps or old_f.get("proof_player")),
-                "visualization": bool(viz or old_f.get("visualization")),
-                "source_linked": bool(fpath),
-                "deps_checked": has_kernel,  # strictly TRUE ONLY with real Lean kernel export!
-                "axioms_checked": bool(has_kernel or status in ("STRENG_NANODA", "KERNEL_AUDITED")),
-                "kernel_receipt": bool(has_kernel or status == "STRENG_NANODA"),
-                "revision_current": rev_ok,
-                "publicly_reachable": True,
-            }
+            for action in evaluation["nextActions"]:
+                action_counts[action] += 1
             if status == "OPEN_GATE":
                 open_gate_ids.append(did)
-            complete = all(flags.values())
             for f in status_fields:
                 if flags[f]:
                     field_totals[f] += 1
             track = domain_to_track.get(domain, "D_OTHER")
-            tc = track_counts.setdefault(track, {"total": 0, "thm_lemma": 0, "complete": 0, "kernel_deps": 0, "players": 0})
+            tc = track_counts.setdefault(track, {
+                "total": 0, "thm_lemma": 0, "complete": 0,
+                "kernel_deps": 0, "players": 0, "source_players": 0,
+            })
             tc["total"] += 1
             if kind in ("theorem", "lemma"):
                 tc["thm_lemma"] += 1
@@ -346,6 +596,8 @@ def main() -> None:
                 tc["kernel_deps"] += 1
             if flags["proof_player"]:
                 tc["players"] += 1
+            if steps:
+                tc["source_players"] += 1
             if not flags["explanation_present"] and kind in ("theorem", "lemma"):
                 bkt = missing_exp.setdefault(domain, [])
                 if len(bkt) < 25:
@@ -361,10 +613,21 @@ def main() -> None:
                 "sourceHash": fhash,
                 "complete": complete,
                 "fields": flags,
+                "fieldEvidence": evaluation["fieldEvidence"],
+                "nextActions": evaluation["nextActions"],
+                "technical": {
+                    "sourcePlayer": bool(steps),
+                    "sourcePlayerBasis": "source-regex" if steps else "missing",
+                    "suggestedVisualization": viz,
+                    "suggestedVisualizationBasis": "keyword-or-domain-default",
+                },
             })
 
         out_p = PLAYERS_DIR / f"{domain}.json"
-        out_p.write_text(json.dumps({"domain": domain, "count": len(player_bundle), "players": player_bundle}, ensure_ascii=False), encoding="utf-8")
+        _atomic_write_text(
+            out_p,
+            json.dumps({"domain": domain, "count": len(player_bundle), "players": player_bundle}, ensure_ascii=False),
+        )
 
     total = len(updated_items)
     commit = json.loads((ATLAS_DIR / "manifest.json").read_text(encoding="utf-8"))["commit"]
@@ -375,6 +638,13 @@ def main() -> None:
         "fullyComplete14of14": sum(1 for it in updated_items if it["complete"]),
         "kernelExportStats": {**kstats, "matchedAtlasDeclarations": kernel_matched},
         "sourceDerivedPlayersBuilt": players_built,
+        "genericPlaceholderCounts": {
+            "sourceDerivedPlayersNotCountedAsCurated": players_built,
+            "suggestedVisualizationsNotCountedAsIndividual": suggested_visualizations,
+            "moduleLevelDocsNotCountedAsDeclarationExplanations": module_doc_not_counted,
+        },
+        "curationRecords": len(curation),
+        "nextActionCounts": dict(sorted(action_counts.items())),
         "statusFields": status_fields,
         "fieldTotals": field_totals,
         "fieldRatios": {f: round(field_totals[f] / total, 4) if total else 0.0 for f in status_fields},
@@ -385,20 +655,39 @@ def main() -> None:
         "staleIds": stale_ids[:50],
         "nextMissingExplanationIds": missing_exp,
         "honestyNote": (
-            "deps_checked is strictly True ONLY for declarations matched against a genuine "
-            "`trustLevel := 0` Lean 4 kernel export (export_kernel_deps.lean). "
-            "proof_player covers source-derived tactic/term steppers; derivation_verified is "
-            "NEVER auto-flipped by this script."
+            "Jedes Statusfeld besitzt fieldEvidence. Kernel-Typ/Abhängigkeiten stammen aus "
+            "trustLevel=0-Exporten; Axiome zusätzlich aus deklarationsbezogenen Compile-Logs. "
+            "Detailseite, Erklärung, Herleitung, Proof Player und Visualisierung benötigen "
+            "versionierte Kurationsdateien. Quell-Stepping und Visualisierungsvorschläge werden "
+            "separat gezählt und nicht als kuratiert gewertet. derivation_verified benötigt "
+            "ein unabhängiges Review; publicly_reachable einen HTTP-200-Nachweis mit Content-Hash."
         ),
     }
-    QUEUE_ITEMS_PATH.write_text(json.dumps({"commit": commit, "count": total, "items": updated_items}, ensure_ascii=False), encoding="utf-8")
-    WORK_QUEUE_PATH.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _atomic_write_text(
+        QUEUE_ITEMS_PATH,
+        json.dumps({"commit": commit, "count": total, "items": updated_items}, ensure_ascii=False),
+    )
+    _atomic_write_text(WORK_QUEUE_PATH, json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     print(
         f"WORKER_DONE total={total} kernel_matched={kernel_matched} "
-        f"players={players_built} full_14_of_14={summary['fullyComplete14of14']} "
+        f"source_players={players_built} curated_players={field_totals['proof_player']} "
+        f"full_14_of_14={summary['fullyComplete14of14']} "
         f"deps_checked={field_totals['deps_checked']} axioms={field_totals['axioms_checked']}"
     )
 
 
+def main() -> None:
+    """Serialize the whole generation and final claim refresh with claims."""
+    with _worker_lock(ROOT):
+        _ingest_locked()
+        # Locked variant: re-acquiring flock here could deadlock the run.
+        _refresh_claim_locked(ROOT)
+
+
 if __name__ == "__main__":
-    main()
+    if "--claim-next" in sys.argv:
+        claim_next()
+    elif "--release-claim" in sys.argv:
+        release_claim()
+    else:
+        main()

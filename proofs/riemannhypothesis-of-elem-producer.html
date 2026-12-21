@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>riemannHypothesis_of_elem_producer – bedingte RH-Reduktion</title>
+<style>
+:root{color-scheme:light dark;--bg:#0b1020;--panel:#131c31;--text:#e8edf7;--muted:#aab7cf;--accent:#78dce8;--warn:#ffcc66;--bad:#ff7b72;--good:#7ee2a8;--line:#31405e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1180px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.15;margin-bottom:8px}h2{margin-top:34px;border-bottom:1px solid var(--line);padding-bottom:7px}h3{margin-bottom:6px}.badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#4a3b12;color:var(--warn);font-weight:700;font-size:.84rem}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d18;border:1px solid var(--line);border-radius:9px;padding:13px;color:#d7e6ff;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}a{color:var(--accent)}button,input{font:inherit}button{background:#21304d;color:var(--text);border:1px solid #49709e;border-radius:7px;padding:7px 11px;cursor:pointer}button:hover{background:#2b4165}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.step{display:none}.step.active{display:block}.formula{font:1.05rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f2f6ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}}svg{width:100%;height:auto;background:#080d18;border:1px solid var(--line);border-radius:10px}.node{fill:#1d2d49;stroke:#78dce8;stroke-width:1.5}.edge{stroke:#8ea4c7;stroke-width:2;fill:none;marker-end:url(#arrow)}.label{fill:#e8edf7;font-size:12px}.small{font-size:.86rem}.ok{color:var(--good)}.bad{color:var(--bad)}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}input[type=range]{max-width:100%}.checklist li{margin:5px 0}#player-full:fullscreen{background:var(--bg);padding:24px;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+<header id="theorem-detail">
+  <span class="badge">BEDINGTER SATZ · PRODUCER OFFEN</span>
+  <h1><code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code></h1>
+  <p class="muted">Individuelle Beweisseite · beweise@<code>91657a998625fdf77502494b60793dad094ee4cc</code> · A11DirectClosure.lean:738<br>Quell-SHA-256: <code>bfe1921da6c181a7e6ba5f839b418ca1b4db6e4567ab9209eade7b467556942a</code></p>
+  <p><strong>Aussage:</strong> Aus der expliziten einseitigen arithmetischen Producer-Schranke für <code>elemT</code> folgt Mathlibs <code>RiemannHypothesis</code>. Die Voraussetzung ist nicht bewiesen; diese Seite ist <strong>kein unbedingter RH-Beweis</strong>. Die alternative gewichtete Mertens-Schranke ist klassisch zu RH äquivalent; aus RH folgt über sie auch die hier verwendete Producer-Bedingung. Damit ist keine nachweisbar schwächere Producer-Bedingung etabliert.</p>
+  <p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/RH_A11/A11DirectClosure.lean#L738">Originalquelle auf GitHub</a> · <a href="../data/proof-atlas/evidence/rh_a11_fresh_91657a9.log">Frisches Kompilier- und Axiomprotokoll</a></p>
+</header>
+
+<section class="panel">
+<h2>Exakter Lean-Zieltyp</h2>
+<pre>theorem riemannHypothesis_of_elem_producer
+    (hprod : ∀ ε : ℝ, 0 &lt; ε → ε &lt; 1 / 2 →
+      ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X → -C * X ^ (-1 / 2 + ε) ≤ elemT X) :
+    RiemannHypothesis</pre>
+<table>
+<tr><th>Einordnung</th><th>Status und Evidenz</th></tr>
+<tr><td>Lean-Kernel</td><td>Frisch kompiliert mit <code>-DwarningAsError=true</code>; 14/14 RH_A11-Module, Exit 0.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; <code>#print axioms</code> im verlinkten Protokoll.</td></tr>
+<tr><td>Kernel-Abhängigkeiten</td><td><code>trustLevel := 0</code>-Export; Typ- und Beweisabhängigkeiten getrennt in <code>rh_a11.jsonl</code>.</td></tr>
+<tr><td>Nanoda</td><td>Nicht als zentraler Nanoda-Nachweis ausgegeben. Der Modulstatus ist <code>KERNEL_AUDITED</code>; die 104/104-Zahl bezeichnet Axiomabfragen, nicht 104 Nanoda-Läufe.</td></tr>
+<tr><td>Mathematischer Review</td><td id="review-status"><span class="ok">Bedingte Herleitung unabhängig geprüft</span>; R1–R4 eingearbeitet. <a href="../data/proof-atlas/review/riemannhypothesis-of-elem-producer.md">Review-Protokoll</a>. Gilt nicht für die offene Producer-Voraussetzung.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Definitionen und intuitiver Inhalt</h2>
+<div class="grid">
+<div class="panel"><h3>Elementarer Zweifenster-Kern</h3>
+<p><code>elemW</code> ist die Differenz der Indikatoren auf <code>[A,B)</code> und <code>[B,C)</code> mit <code>A=6/5</code>, <code>B=3/2</code>, <code>C=15/8</code>. <code>elemT X</code> ist die Möbius-gewichtete Summe dieses Kerns. Die Producer-bedingung verlangt für jedes <code>ε∈(0,1/2)</code> eine Konstante <code>C</code> mit</p>
+<p class="formula">−C·X<sup>−1/2+ε</sup> ≤ elemT(X) &nbsp; für alle X ≥ 1.</p></div>
+<div class="panel"><h3>Ganze Zeta-Funktion und Mellin-Kern</h3>
+<p><code>J(s)=s·ζ(1+s)</code> wird bei <code>s=0</code> durch <code>J(0)=1</code> hebbar fortgesetzt. Die geschlossene Mellin-Transformierte des Zweifenster-Kerns ist</p>
+<p class="formula">Ŵ<sub>*(s)</sub> = −A<sup>s</sup>(q<sup>s</sup>−1)<sup>2</sup>/s, &nbsp; q=5/4.</p>
+<p>Für <code>Re(s)≠0</code> ist sie ungleich null, weil <code>|q<sup>s</sup>|=q<sup>Re(s)</sup>≠1</code>.</p></div>
+</div>
+</section>
+
+<section id="visualization">
+<h2>Individuelle Visualisierung: Off-Axis-Widerspruch</h2>
+<div class="panel">
+<p>Der Slider bewegt eine hypothetische Nullstelle <code>ρ</code> rechts der kritischen Geraden. Die Rechnung wählt <code>ε=min((Re ρ−1/2)/2,1/4)</code>, setzt <code>s₀=ρ−1</code> und prüft die beiden entscheidenden Bedingungen <code>a&lt;Re(s₀)</code> und <code>Re(s₀)≠0</code>. Bei <code>J(s₀)=0</code> und <code>Ŵ<SUB>*</SUB>(s₀)≠0</code> reduziert sich die Produktidentität zu <code>0=s₀·Ŵ<SUB>*</SUB>(s₀)≠0</code>.</p>
+<div class="controls">
+<label>Re ρ <input id="rho-re" type="range" min="0.5001" max="0.95" step="0.0001" value="0.7"></label>
+<label>Im ρ <input id="rho-im" type="range" min="0" max="40" step="0.1" value="14.134725"></label>
+</div>
+<svg id="complex-plane" viewBox="0 0 720 360" role="img" aria-label="Kritischer Streifen und hypothetische Nullstelle">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8ea4c7"/></marker></defs>
+<rect x="220" y="25" width="280" height="280" fill="#17243d" stroke="#31405e"/>
+<line x1="360" y1="25" x2="360" y2="305" stroke="#ffcc66" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="80" y1="165" x2="650" y2="165" stroke="#8ea4c7"/><line x1="360" y1="330" x2="360" y2="15" stroke="#8ea4c7"/>
+<text x="365" y="45" class="label">Re = 1/2</text><text x="225" y="45" class="label">0</text><text x="485" y="45" class="label">1</text>
+<text x="620" y="155" class="label">Re</text><text x="370" y="25" class="label">Im</text>
+<circle id="rho-dot" cx="480" cy="65" r="8" fill="#ff7b72"/><text id="rho-label" x="492" y="58" class="label">ρ</text>
+<circle id="s0-dot" cx="420" cy="65" r="7" fill="#78dce8"/><text id="s0-label" x="430" y="82" class="label">s₀ = ρ−1</text>
+</svg>
+<pre id="viz-calc"></pre>
+</div>
+<div class="panel">
+<h3>Beweisfluss</h3>
+<svg viewBox="0 0 1000 150" role="img" aria-label="Abhängigkeitskette des Beweises">
+<defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8ea4c7"/></marker></defs>
+<path class="edge" marker-end="url(#arrow2)" d="M150 75 H205 M355 75 H410 M560 75 H615 M765 75 H820"/>
+<rect class="node" x="15" y="45" width="135" height="60" rx="8"/><text class="label" x="30" y="70">hprod</text><text class="label" x="30" y="89">Producer</text>
+<rect class="node" x="205" y="45" width="150" height="60" rx="8"/><text class="label" x="220" y="70">Produkt-</text><text class="label" x="220" y="89">identität</text>
+<rect class="node" x="410" y="45" width="150" height="60" rx="8"/><text class="label" x="425" y="70">Off-Axis-</text><text class="label" x="425" y="89">Widerspruch</text>
+<rect class="node" x="615" y="45" width="150" height="60" rx="8"/><text class="label" x="630" y="70">Re ρ ≤ 1/2</text><text class="label" x="630" y="89">obere Schranke</text>
+<rect class="node" x="820" y="45" width="160" height="60" rx="8"/><text class="label" x="835" y="70">Funktional-</text><text class="label" x="835" y="89">gleichung ⇒ = 1/2</text>
+</svg>
+</div>
+</section>
+
+<section id="proof-player">
+<h2>Interaktiver Proof Player und vollständige Herleitung</h2>
+<div class="panel" id="player-full">
+<div class="controls">
+<button id="prev" type="button">◀ Zurück</button><button id="next" type="button">Weiter ▶</button>
+<button id="play" type="button">Automatisch ▶</button><button id="reset" type="button">↺ Neustart</button><button id="fullscreen" type="button">Vollbild</button>
+<label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label>
+<span id="step-count" class="muted"></span>
+</div>
+<input id="step-slider" type="range" min="0" max="5" value="0" style="width:100%" aria-label="Beweisschritt">
+<article id="step-0" class="step active"><h3>1. Producer Voraussetzung fixieren</h3><p class="formula">0 &lt; ε &lt; 1/2, &nbsp; a = −1/2+ε, &nbsp; −1/2 &lt; a &lt; 0.</p><p>Für dieses ε liefert <code>hprod</code> ein <code>C</code> mit <code>−C·X^a ≤ elemT X</code> für alle <code>X≥1</code>. Genau diese beiden Schranken <code>−1/2&lt;a&lt;0</code> werden im nächsten Satz benötigt.</p><pre>obtain ⟨C, hC⟩ := hprod ε hε0 hε1</pre></article>
+<article id="step-1" class="step"><h3>2. Nichtnegative Laplace-Funktion konstruieren</h3><p class="formula">g(u) = elemT(e<sup>u</sup>) + C·e<sup>au</sup> ≥ 0 &nbsp; (u&gt;0).</p><p>Wegen <code>e^u≥1</code> und <code>(e^u)^a=e^(au)</code> ist die Producer-ungleichung äquivalent zur Nichtnegativität von <code>g</code>. Messbarkeit folgt aus der Messbarkeit von <code>elemT(exp u)</code> und der Stetigkeit des Exponentialterms.</p><pre>let g : ℝ → ℝ := fun u =&gt; elemT (Real.exp u) + C * Real.exp (a * u)
+have hg_nn : ∀ u ∈ Ioi 0, 0 ≤ g u := …</pre></article>
+<article id="step-2" class="step"><h3>3. Laplace-, Mellin- und Taylor-Fortsetzung</h3><p class="formula">F(s) = ∫<sub>0</sub><sup>∞</sup> g(u)e<sup>−su</sup>du.</p><p>Auf <code>Re(s)&gt;0</code> liefern die elementaren Laplace-Identitäten und die Möbius–Dirichlet-Identität <code>laplaceC g s = elemQ C a s</code>. Endliche Taylor-Laplace-Fortsetzung und der Identitätssatz setzen die benötigte Gleichung auf die ganze Halbebene <code>Re(s)&gt;a</code> fort. Integrabilität bei σ und Gleichheit auf den Schritt-Kugeln werden als gekoppeltes Invariantenpaar nach links fortgesetzt; die Holomorphie von F auf der Halbebene folgt anschließend aus der Integrabilitätsfamilie.</p><pre>∃ F : ℂ → ℂ, ∀ s : ℂ, a &lt; s.re →
+  zetaJ s * (F s - C / (s - a)) =
+    (s - zetaJ s) * elemMellinClosed s</pre></article>
+<article id="step-3" class="step"><h3>4. Produktidentität an den RH-Consumer übergeben</h3><p>Die in Schritt 3 erhaltene Funktion <code>F</code> und die Konstante <code>C</code> erfüllen exakt die Voraussetzung von <code>riemannHypothesis_of_elem_product_identity</code>. Der finale Lean-Beweis ist daher nur noch die kontrollierte Instanziierung für jedes zulässige ε.</p><pre>obtain ⟨F, hF⟩ := product_identity_of_elem_producer
+  (a := -1 / 2 + ε) (C := C) (by linarith) (by linarith) hC
+exact ⟨C, F, hF⟩</pre></article>
+<article id="step-4" class="step"><h3>5. Off-Axis-Nullstelle ausschließen</h3><p class="formula">J(s₀)=0, &nbsp; s₀≠0, &nbsp; Ŵ<sub>*</sub>(s₀)≠0
+<br>⇒ 0 = J(s₀)(F(s₀)−C/(s₀−a)) = (s₀−J(s₀))Ŵ<sub>*</sub>(s₀) = s₀Ŵ<sub>*</sub>(s₀) ≠ 0.</p><p>Für eine hypothetische Nullstelle <code>ρ</code> mit <code>Re(ρ)&gt;1/2</code> wählt man ε klein genug und <code>s₀=ρ−1</code>. Dann liegt <code>s₀</code> in der gültigen Halbebene und <code>Re(s₀)≠0</code>. Der Widerspruch zeigt <code>Re(ρ)≤1/2</code> für jede Nullstelle <code>ρ≠1</code>.</p><pre>rw [hJ0, zero_mul, sub_zero] at hid
+exact mul_ne_zero hs0_ne hWhat_ne hid.symm</pre></article>
+<article id="step-5" class="step"><h3>6. Funktionalgleichung liefert die andere Ungleichung</h3><p>Zuerst zeigt die Funktionalgleichung für <code>w=1−ρ</code> tatsächlich <code>ζ(w)=0</code>: Der Faktor <code>2·(2π)<sup>−w</sup>Γ(w)cos(πw/2)</code> ist ungleich null. Wäre <code>cos(πw/2)=0</code>, so erzwänge dies <code>w=2k+1</code> mit ganzzahligem <code>−1&lt;k&lt;0</code>, ein Widerspruch; außerdem gelten <code>w≠1</code> und <code>w∉−ℕ</code>. Erst damit überträgt Schritt 5 die obere Schranke auf <code>1−ρ</code>. Mit <code>Re(1−ρ)≤1/2</code> folgt <code>1/2≤Re(ρ)</code>. Zusammen mit Schritt 5 ergibt sich <code>Re(ρ)=1/2</code>, also genau Mathlibs <code>RiemannHypothesis</code>.</p><p class="bad"><strong>Grenze:</strong> Ohne die in Schritt 1 angenommene Producer-Familie bricht die Kette vor Schritt 2 ab. Die Seite beweist daher nur die Implikation, nicht die Voraussetzung.</p><pre>have hle : ρ.re ≤ 1 / 2 := hno_gt ρ hz hne1
+have hge : 1 / 2 ≤ ρ.re := …
+linarith</pre></article>
+</div>
+</section>
+
+<section>
+<h2>Abhängigkeiten, Gegenproben und Gültigkeitsbereich</h2>
+<div class="grid">
+<div class="panel"><h3>Direkte eigene Abhängigkeiten</h3><ul>
+<li><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/RH_A11/A11DirectClosure.lean#L463"><code>product_identity_of_elem_producer</code></a></li>
+<li><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaPoleFactor.lean"><code>riemannHypothesis_of_elem_product_identity</code></a></li>
+</ul><h3>Transitive eigene Kette</h3><p class="small"><code>ElemLaplaceSwap</code> → <code>ElemLaplaceIdentity</code> → <code>ElemMellinDirichlet</code> → <code>ZetaPoleFactor</code>; außerdem <code>EtaHolomorphicExtension</code>, <code>ZetaRealNonvanishing</code>, <code>ElementaryMellinKernel</code>, <code>LandauLaplace</code>, <code>LandauTaylorDirect</code> und <code>FiniteTaylorContinuation</code>. <code>RiemannHypothesis</code> und <code>riemannZeta</code> sind unveränderte Mathlib-Abhängigkeiten, keine eigenen Umdefinitionen.</p></div>
+<div class="panel"><h3>Gegenproben und Grenzfälle</h3><ul class="checklist">
+<li><strong>Fehlender Producer:</strong> Ohne <code>hprod</code> ist <code>g</code> nicht nachweisbar nichtnegativ; kein RH-Schluss.</li>
+<li><strong>Re(s₀)=0:</strong> Das Nichtverschwindungslemma für <code>Ŵ*</code> greift nicht; deshalb wird die Off-Axis-Lage explizit geprüft.</li>
+<li><strong>s₀=0:</strong> Der Faktor <code>s₀</code> könnte verschwinden; <code>ρ≠1</code> schließt diesen Fall aus.</li>
+<li><strong>Vielfachheiten:</strong> Das verwendete Widerspruchslemma benötigt keine Einfachheitsannahme und keine Laurent-Entwicklung.</li>
+<li><strong>Nur ein ε:</strong> Die Consumer-Voraussetzung verlangt die Produktidentität für jedes <code>ε∈(0,1/2)</code>; ein einzelnes festes ε genügt nicht.</li>
+</ul></div>
+</div>
+<div class="panel"><h3>Wissenschaftliche Bedeutung und Historie</h3><p>Der Satz ersetzt den früheren allgemeinen Landau-/Pringsheim-Consumer durch eine konkrete elementare Kette für den Zweifenster-Kern. In <code>ea7e750</code> wurde die analytische Schließung veröffentlicht, in <code>39453a0</code> die exakte Mertens-Zweitdifferenz und in <code>91657a9</code> die elementaren Vaughan-Kernschranken ergänzt. Die hier gezeigte Herleitung wurde gegen <code>91657a9</code> frisch kompiliert. Offen bleiben der unbedingte arithmetische Producer, der separate Poisson–Fourier-Zweig und damit ein unbedingter Beweis von <code>RiemannHypothesis</code>.</p></div>
+</section>
+</main>
+<script>
+(function(){
+  const steps=[...document.querySelectorAll('.step')];let index=0,timer=null;
+  const slider=document.getElementById('step-slider');slider.max=String(steps.length-1);
+  function render(){steps.forEach((s,i)=>s.classList.toggle('active',i===index));slider.value=String(index);document.getElementById('step-count').textContent=`Schritt ${index+1}/${steps.length}`;}
+  function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById('play').textContent='Automatisch ▶';}
+  document.getElementById('prev').onclick=()=>{stop();index=Math.max(0,index-1);render();};
+  document.getElementById('next').onclick=()=>{stop();index=Math.min(steps.length-1,index+1);render();};
+  document.getElementById('reset').onclick=()=>{stop();index=0;render();};
+  document.getElementById('fullscreen').onclick=async()=>{const panel=document.getElementById('player-full');if(document.fullscreenElement){await document.exitFullscreen();}else if(panel.requestFullscreen){await panel.requestFullscreen();}};
+  slider.oninput=()=>{stop();index=Number(slider.value);render();};
+  document.getElementById('play').onclick=()=>{if(timer){stop();return;}document.getElementById('play').textContent='Pause ⏸';timer=setInterval(()=>{if(index>=steps.length-1){stop();return;}index++;render();},Number(document.getElementById('speed').value));};
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();index=Math.min(steps.length-1,index+1);render();}if(e.key==='ArrowLeft'){stop();index=Math.max(0,index-1);render();}});
+  const reInput=document.getElementById('rho-re'),imInput=document.getElementById('rho-im');
+  function viz(){const re=Number(reInput.value),im=Number(imInput.value),eps=Math.min((re-.5)/2,.25),a=-.5+eps,s0=re-1;const x=360+(re-.5)*560,y=165-im*5,sx=360+(s0+0.5)*560;document.getElementById('rho-dot').setAttribute('cx',x);document.getElementById('rho-dot').setAttribute('cy',y);document.getElementById('rho-label').setAttribute('x',Number(x)+12);document.getElementById('rho-label').setAttribute('y',Number(y)-7);document.getElementById('s0-dot').setAttribute('cx',sx);document.getElementById('s0-dot').setAttribute('cy',y);document.getElementById('s0-label').setAttribute('x',Number(sx)+10);document.getElementById('s0-label').setAttribute('y',Number(y)+17);const valid=a<s0&&Math.abs(s0)>1e-12;document.getElementById('viz-calc').textContent=`ρ = ${re.toFixed(4)} + ${im.toFixed(4)}i\nε = min((Re ρ−1/2)/2, 1/4) = ${eps.toFixed(6)}\na = −1/2+ε = ${a.toFixed(6)}\ns₀ = ρ−1: Re(s₀) = ${s0.toFixed(6)}, Im(s₀) = ${im.toFixed(4)}\nBedingungen: a < Re(s₀): ${a<s0}; Re(s₀) ≠ 0: ${Math.abs(s0)>1e-12}\n${valid?'Off-Axis-Widerspruch anwendbar (unter der Produktidentität).':'Kein zulässiger Off-Axis-Punkt für diese Parameter.'}`;}
+  reInput.oninput=viz;imInput.oninput=viz;render();viz();
+})();
+</script>
+</body>
+</html>

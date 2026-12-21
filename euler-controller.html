@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ · Dual Euler Transformation Controller (V26/V27)</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b22; --border: #30363d;
+    --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --ok: #3fb950; --warn: #d29922; --err: #f85149; --gold: #e3b341; --purple: #a371f7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.45; }
+  header { padding: 18px 24px; border-bottom: 1px solid var(--border); background: #0b0e12; }
+  header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+  main { max-width: 1180px; margin: 20px auto; padding: 0 20px 40px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 18px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ctrl { margin-bottom: 11px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; gap: 8px; }
+  .ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctrl input[type=number], .ctrl select {
+    background: #0d1117; color: var(--fg); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 8px; font-size: 0.84rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .row label { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  button { background: #21262d; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .metric { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+  .metric .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.98rem; margin-top: 2px; word-break: break-all; }
+  .metric .sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .err { color: var(--err); } .gold { color: var(--gold); } .purple { color: var(--purple); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--border); background: #0d1117; margin-left: 6px; }
+  svg { width: 100%; height: auto; display: block; background: #0d1117; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  th, td { border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.sel { background: rgba(88,166,255,0.14); }
+  tr:hover { background: rgba(255,255,255,0.04); cursor: pointer; }
+  .note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); }
+  .scroll { max-height: 220px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SSZ · Dual Euler Transformation Controller (V26/V27)</h1>
+  <p>Vollständig offline · Rückführbar auf <code>V26_SagnacClosure/</code> (V26 + V27 diskrete Ticks, diophantische Schließung &amp; rationale Boostgruppe · 0 <code>sorry</code>)</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Modus, Quantisierung &amp; Unabhängige Regler</h2>
+    <div class="ctrl">
+      <label for="mode"><span>Quantisierungs-/Snap-Modus (V27)</span><span id="mode-badge" class="badge">stetig</span></label>
+      <select id="mode" style="width:100%;">
+        <option value="continuous">Continuous (stetig, homogen bei Crossfader)</option>
+        <option value="ticks">Integer Tick (exakte n₊, n₋ ∈ ℕ&gt;₀, τ, gcd-Kürzung)</option>
+        <option value="budget">Fixed Segment Budget (N = n₊ + n₋ fest, N−1 Stufen)</option>
+        <option value="diophantine">Diophantine Homogeneous (2ab = m(a+b), exakte Teiler von m²)</option>
+        <option value="golden">Golden Rapidities (η = n·ln φ, irrational für n ≠ 0)</option>
+        <option value="angle">Euler Angle Snap (θ_E auf Grad-Raster)</option>
+        <option value="independent">Independent Traversal Profile (freie t₊, t₋, T₀)</option>
+      </select>
+    </div>
+
+    <div id="mode-params" class="row">
+      <label id="wrap-tau" style="display:none;">τ <input id="p-tau" type="number" min="0.001" step="0.1" value="1" style="width:72px;"></label>
+      <label id="wrap-N" style="display:none;">N = n₊+n₋ <input id="p-N" type="number" min="2" max="200" step="1" value="12" style="width:72px;"></label>
+      <label id="wrap-m" style="display:none;">m (Skala) <input id="p-m" type="number" min="1" max="2000" step="1" value="12" style="width:82px;"></label>
+      <label id="wrap-nphi" style="display:none;">n (in η=n·ln φ) <input id="p-nphi" type="number" min="-6" max="6" step="1" value="1" style="width:72px;"></label>
+      <label id="wrap-snap" style="display:none;">θ_E-Raster (°) <input id="p-snap" type="number" min="1" max="45" step="1" value="5" style="width:72px;"></label>
+    </div>
+
+    <div class="ctrl">
+      <label><span>Vorwärtslaufzeit normiert <code>t₊ / T₀</code> <small id="lbl-tp-abs" class="badge">t₊ = 2.500</small></span><span id="lbl-tp">2.500000</span></label>
+      <input id="tp" type="range" min="0.10" max="12.00" step="0.005" value="2.50">
+    </div>
+    <div class="ctrl">
+      <label><span>Rückwärtslaufzeit normiert <code>t₋ / T₀</code> <small id="lbl-tm-abs" class="badge">t₋ = 0.625</small></span><span id="lbl-tm">0.625000</span></label>
+      <input id="tm" type="range" min="0.10" max="12.00" step="0.005" value="0.625">
+    </div>
+    <div class="ctrl">
+      <label><span>Unabhängige Referenzlaufzeit <code>T₀</code></span><span id="lbl-t0">1.000000</span></label>
+      <input id="t0" type="range" min="0.20" max="4.00" step="0.005" value="1.00">
+    </div>
+    <div class="ctrl">
+      <label><span>Crossfader Geschwindigkeit <code>β</code> (mit Vorzeichen!)</span><span id="lbl-b">+0.600000</span></label>
+      <input id="beta" type="range" min="-0.98" max="0.98" step="0.002" value="0.60">
+    </div>
+    <div class="ctrl">
+      <label><span>Jogwheel räumliche Richtung <code>α</code> (getrennt von <code>θ_E</code>)</span><span id="lbl-a">35.0°</span></label>
+      <input id="alpha" type="range" min="0" max="360" step="0.5" value="35">
+    </div>
+    <div class="btns">
+      <button type="button" id="p-rest">Rest Frame (β=0)</button>
+      <button type="button" id="p-rel">Relativistic (+0.60, 35°)</button>
+      <button type="button" id="p-neg">Rückwärts (−0.60, 215°)</button>
+      <button type="button" id="p-ultra">Ultra-Fast (+0.92, 140°)</button>
+      <button type="button" id="p-var">Nichtuniform (+0.6 / −0.6)</button>
+      <button type="button" id="p-phi">Goldener Schritt (q=φ)</button>
+      <button type="button" id="p-dio12">Diophantisch m=12</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dual-Euler-Ebene &amp; Geschwindigkeitsvektor</h2>
+    <svg id="plot" viewBox="-1.35 -1.35 2.7 1.68" aria-label="Dual-Euler Einheitskreis">
+      <line x1="-1.25" y1="0" x2="1.25" y2="0" stroke="#30363d" stroke-width="0.01"/>
+      <line x1="0" y1="-1.25" x2="0" y2="0.2" stroke="#30363d" stroke-width="0.01"/>
+      <path d="M -1 0 A 1 1 0 0 1 1 0" fill="none" stroke="#58a6ff" stroke-width="0.015"/>
+      <circle cx="0" cy="0" r="1" fill="none" stroke="#21262d" stroke-width="0.008" stroke-dasharray="0.04 0.04"/>
+      <line id="vec-rel" x1="0" y1="0" x2="0.6" y2="-0.8" stroke="#3fb950" stroke-width="0.018"/>
+      <line id="vec-sum" x1="0" y1="0" x2="0.6" y2="-0.8" stroke="#e3b341" stroke-width="0.014" stroke-dasharray="0.04 0.03"/>
+      <circle id="pt-rel" cx="0.6" cy="-0.8" r="0.035" fill="#3fb950"/>
+      <circle id="pt-sum" cx="0.6" cy="-0.8" r="0.028" fill="#e3b341"/>
+      <line id="vec-dir" x1="0" y1="0" x2="0.49" y2="-0.34" stroke="#a371f7" stroke-width="0.014"/>
+      <circle id="pt-dir" cx="0.49" cy="-0.34" r="0.024" fill="#a371f7"/>
+      <text x="-1.24" y="0.16" fill="#8b949e" font-size="0.075">Grün: z_rel = β + iD_rel</text>
+      <text id="svg-sum-lbl" x="-0.15" y="0.16" fill="#e3b341" font-size="0.075">Gold: z_sum = β + iD_sum</text>
+      <text id="svg-clamp" x="-1.24" y="-1.16" fill="#f85149" font-size="0.078" style="display:none;">⚠ z_sum geklammert (D_sum &gt; 1.2)</text>
+    </svg>
+    <p id="mode-status" style="font-size:0.8rem; color:var(--muted); margin:10px 0 0;"></p>
+  </section>
+
+  <section class="card" style="grid-column: 1 / -1;">
+    <h2>Messgrößen &amp; Invariantenmonitor</h2>
+    <div class="grid">
+      <div class="metric"><div class="k">β = (t₊−t₋)/(t₊+t₋)</div><div class="v" id="m-b">0</div><div class="sub">mit Vorzeichen</div></div>
+      <div class="metric"><div class="k">D_rel = 2√(t₊t₋)/(t₊+t₋)</div><div class="v ok" id="m-dr">1</div><div class="sub">Verhältnisrekonstruktion</div></div>
+      <div class="metric"><div class="k">D_sum = √(2T₀/(t₊+t₋))</div><div class="v gold" id="m-ds">1</div><div class="sub" id="m-ds-sub">Summenrekonstruktion</div></div>
+      <div class="metric"><div class="k">Konsistenzresiduum V = D_rel²−D_sum²</div><div class="v" id="m-v">0</div><div class="sub" id="m-v-sub">homogen stationär: V = 0</div></div>
+      <div class="metric"><div class="k">Rapidität η = ½ ln(t₊/t₋)</div><div class="v" id="m-eta">0</div></div>
+      <div class="metric"><div class="k">Parameter q = √(t₊/t₋)</div><div class="v" id="m-q">1</div></div>
+      <div class="metric"><div class="k">Euler-Winkel θ_E</div><div class="v" id="m-th">90.000°</div><div class="sub">getrennt von α</div></div>
+      <div class="metric"><div class="k">Harmonisch T_H = 2t₊t₋/(t₊+t₋)</div><div class="v" id="m-tharm">1</div><div class="sub" id="m-tharm-sub">abs. Skala T₀</div></div>
+      <div class="metric"><div class="k">vₓ/c = β cos α</div><div class="v purple" id="m-vx">0</div></div>
+      <div class="metric"><div class="k">vᵧ/c = β sin α</div><div class="v purple" id="m-vy">0</div></div>
+      <div class="metric"><div class="k">Kontrolle β² + D_rel²</div><div class="v ok" id="m-c1">1</div></div>
+      <div class="metric"><div class="k">Kontrolle (vₓ²+vᵧ²)/c² + D_rel²</div><div class="v ok" id="m-c2">1</div></div>
+      <div class="metric"><div class="k">Exaktes Verhältnis (BigInt gekürzt)</div><div class="v" id="m-rat">4 : 1</div><div class="sub" id="m-gcd">gcd = 1</div></div>
+      <div class="metric"><div class="k">Primfaktorzerlegung m</div><div class="v" id="m-pf">—</div><div class="sub" id="m-cm">Lösungsanzahl C(m)</div></div>
+      <div class="metric"><div class="k">Budget-Stufe (N = n₊+n₋)</div><div class="v" id="m-bud">—</div><div class="sub" id="m-bud-sub">Schrittweite 2/N</div></div>
+      <div class="metric"><div class="k">Goldener Rapiditätsindex η / ln φ</div><div class="v gold" id="m-phi">0</div><div class="sub" id="m-phi-sub">φ^(2n) irrational für n ≠ 0</div></div>
+    </div>
+  </section>
+
+  <section id="dio-card" class="card" style="grid-column: 1 / -1; display:none;">
+    <h2>Diophantische Lösungs- &amp; Teilertabelle für <code>2ab = m(a + b)</code> ⟺ <code>(2a−m)(2b−m) = m²</code></h2>
+    <p id="dio-summary" style="font-size:0.82rem; color:var(--muted); margin:0 0 8px;"></p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>d = 2a−m</th><th>d' = m²/d</th><th>a = (d+m)/2</th><th>b = (d'+m)/2</th><th>β = (a−b)/(a+b)</th><th>T_H</th></tr>
+        </thead>
+        <tbody id="dio-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="note">
+    <strong>Methodischer Hinweis (Anti-Zirkularität &amp; V27-Transparenz):</strong> Dieser Offline-Rechner bildet ausschließlich die bewiesenen
+    algebraischen, komplexen, varianztheoretischen und zahlentheoretischen Identitäten aus <code>EulerSagnacController.lean</code>,
+    <code>SagnacTraversalVariance.lean</code>, <code>DualEulerReconstruction.lean</code>, <code>MultidimensionalEulerController.lean</code>,
+    <code>DiscreteSagnacTicks.lean</code>, <code>SagnacDiophantineClosure.lean</code> und <code>RationalLorentzGroup.lean</code> ab.
+    Die Laufzeitfader <code>t₊</code>, <code>t₋</code> und <code>T₀</code> bleiben unabhängig steuerbar; ein von Null verschiedenes
+    <code>V = D_rel² − D_sum²</code> ist ein <strong>Konsistenzresiduum außerhalb des stationären homogenen Modells</strong> (kein Nachweis von
+    Raumzeitkrümmung). Feste Budgets <code>N</code> und feste diophantische Skalen <code>m</code> bilden <em>keine</em> Gruppen unter Boost-Komposition.
+    Eine physikalische Selektion von <code>D_in = sech η</code> (vgl. <code>ClockSelectionNoGo.lean</code>) ist ausdrücklich <strong>nicht</strong> bewiesen.
+  </p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PHI = (1 + Math.sqrt(5)) / 2;
+const LN_PHI = Math.log(PHI);
+
+function fmt(x, d=6) { return Number.isFinite(x) ? x.toFixed(d) : '—'; }
+function fmtSigned(x, d=6) { return Number.isFinite(x) ? (x >= 0 ? '+' : '') + x.toFixed(d) : '—'; }
+
+function bigAbs(x) { return x < 0n ? -x : x; }
+function bigGcd(a, b) {
+  a = bigAbs(a); b = bigAbs(b);
+  while (b !== 0n) { const t = a % b; a = b; b = t; }
+  return a;
+}
+function floatToBigRatio(tp, tm, scale=10000n) {
+  const a = BigInt(Math.max(1, Math.round(tp * Number(scale))));
+  const b = BigInt(Math.max(1, Math.round(tm * Number(scale))));
+  const g = bigGcd(a, b);
+  return { a: a / g, b: b / g, g, rawA: a, rawB: b };
+}
+function primeFactorize(nBig) {
+  let n = nBig;
+  const factors = [];
+  let e = 0n;
+  while (n % 2n === 0n) { n /= 2n; e++; }
+  if (e > 0n) factors.push([2n, Number(e)]);
+  for (let p = 3n; p * p <= n; p += 2n) {
+    if (n % p === 0n) {
+      let c = 0;
+      while (n % p === 0n) { n /= p; c++; }
+      factors.push([p, c]);
+    }
+  }
+  if (n > 1n) factors.push([n, 1]);
+  return factors;
+}
+function formatFactors(factors) {
+  if (!factors.length) return '1';
+  return factors.map(([p, e]) => e === 1 ? p.toString() : `${p}^${e}`).join(' · ');
+}
+function exactDiophantineCount(factors) {
+  let prod = 1n;
+  let has2 = false;
+  for (const [p, e] of factors) {
+    if (p === 2n) { has2 = true; prod *= BigInt(2 * e - 1); }
+    else { prod *= BigInt(2 * e + 1); }
+  }
+  return { count: prod, has2 };
+}
+function enumerateDiophantine(mBig, limit=128) {
+  const m2 = mBig * mBig;
+  const mod2 = mBig % 2n;
+  const divs = [];
+  for (let i = 1n; i * i <= m2; i++) {
+    if (m2 % i === 0n) {
+      divs.push(i);
+      if (i * i !== m2) divs.push(m2 / i);
+    }
+  }
+  divs.sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
+  const out = [];
+  for (const d of divs) {
+    const d2 = m2 / d;
+    if (d % 2n === mod2 && d2 % 2n === mod2) {
+      out.push({ d, d2, a: (d + mBig) / 2n, b: (d2 + mBig) / 2n });
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
+
+function updateModeUI() {
+  const m = $('mode').value;
+  $('mode-badge').textContent = m;
+  $('wrap-tau').style.display = (m === 'ticks') ? 'flex' : 'none';
+  $('wrap-N').style.display = (m === 'budget') ? 'flex' : 'none';
+  $('wrap-m').style.display = (m === 'diophantine') ? 'flex' : 'none';
+  $('wrap-nphi').style.display = (m === 'golden') ? 'flex' : 'none';
+  $('wrap-snap').style.display = (m === 'angle') ? 'flex' : 'none';
+  $('dio-card').style.display = (m === 'diophantine') ? 'block' : 'none';
+}
+
+function applyDiophantineTable() {
+  const mVal = Math.max(1, Math.min(2000, Math.round(parseFloat($('p-m').value) || 12)));
+  $('p-m').value = mVal;
+  const mBig = BigInt(mVal);
+  const factors = primeFactorize(mBig);
+  const { count } = exactDiophantineCount(factors);
+  $('m-pf').textContent = formatFactors(factors);
+  $('m-cm').textContent = `exakt C(${mVal}) = ${count.toString()} Lösungen`;
+  const rows = enumerateDiophantine(mBig, 200);
+  $('dio-summary').textContent =
+    `m = ${mVal} = ${formatFactors(factors)} ⇒ exakt C(m) = ${count.toString()} positive Lösungen (angezeigt: ${rows.length}). ` +
+    `Klick auf eine Zeile lädt (a, b) exakt als (t₊, t₋).`;
+  const tbody = $('dio-tbody');
+  tbody.innerHTML = '';
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    const beta = Number(r.a - r.b) / Number(r.a + r.b);
+    const tH = (2 * Number(r.a) * Number(r.b)) / Number(r.a + r.b);
+    tr.innerHTML = `<td>${r.d}</td><td>${r.d2}</td><td>${r.a}</td><td>${r.b}</td><td>${fmtSigned(beta, 6)}</td><td>${fmt(tH, 3)}</td>`;
+    tr.onclick = () => {
+      $('t0').value = 1;
+      const scale = Math.max(1, Math.max(Number(r.a), Number(r.b)) / 10);
+      $('tp').value = (Number(r.a) / scale).toFixed(4);
+      $('tm').value = (Number(r.b) / scale).toFixed(4);
+      update();
+    };
+    tbody.appendChild(tr);
+  }
+}
+
+function update(source) {
+  const mode = $('mode').value;
+  let tp = parseFloat($('tp').value);
+  let tm = parseFloat($('tm').value);
+  const t0 = parseFloat($('t0').value);
+  const alphaDeg = parseFloat($('alpha').value);
+  const alpha = alphaDeg * Math.PI / 180;
+
+  if (mode === 'golden' && source === 'nphi') {
+    const n = Math.round(parseFloat($('p-nphi').value) || 0);
+    const q = Math.pow(PHI, n);
+    const b = (q * q - 1) / (q * q + 1);
+    tp = 1 / (1 - b);
+    tm = 1 / (1 + b);
+    $('tp').value = Math.min(12, Math.max(0.1, tp));
+    $('tm').value = Math.min(12, Math.max(0.1, tm));
+  } else if (mode === 'budget' && (source === 'beta' || source === 'N')) {
+    const N = Math.max(2, Math.round(parseFloat($('p-N').value) || 12));
+    $('p-N').value = N;
+    const bReq = parseFloat($('beta').value);
+    let k = Math.round(((bReq + 1) / 2) * N);
+    k = Math.max(1, Math.min(N - 1, k));
+    const nPlus = k, nMinus = N - k;
+    const bSnap = (nPlus - nMinus) / N;
+    tp = 1 / (1 - bSnap);
+    tm = 1 / (1 + bSnap);
+    $('tp').value = Math.min(12, Math.max(0.1, tp));
+    $('tm').value = Math.min(12, Math.max(0.1, tm));
+    $('mode-status').textContent = `Fixed Budget N=${N}: Stufe ${k}/${N-1} (${nPlus} : ${nMinus}), Schritt 2/N = ${fmt(2/N, 5)}, Ruhe ${N%2===0 ? 'enthalten (N gerade)' : 'nicht enthalten (N ungerade)'}.`;
+  } else if (mode === 'angle' && source === 'beta') {
+    const step = Math.max(1, Math.round(parseFloat($('p-snap').value) || 5));
+    const bReq = parseFloat($('beta').value);
+    const thDegRaw = Math.acos(Math.max(-0.9999, Math.min(0.9999, bReq))) * 180 / Math.PI;
+    const thSnap = Math.max(step, Math.min(180 - step, Math.round(thDegRaw / step) * step));
+    const bSnap = Math.cos(thSnap * Math.PI / 180);
+    tp = 1 / (1 - bSnap);
+    tm = 1 / (1 + bSnap);
+    $('tp').value = Math.min(12, Math.max(0.1, tp));
+    $('tm').value = Math.min(12, Math.max(0.1, tm));
+    $('mode-status').textContent = `Euler Angle Snap: θ_E gerastet auf ${thSnap}° (Schritt ${step}°).`;
+  }
+
+  tp = parseFloat($('tp').value);
+  tm = parseFloat($('tm').value);
+  const S = tp + tm;
+  const b = (tp - tm) / S;
+  const dRel = 2 * Math.sqrt(tp * tm) / S;
+  const dSum = Math.sqrt(2 * t0 / S);
+  const tH = 2 * tp * tm / S;
+  const V = dRel * dRel - dSum * dSum;
+  const q = Math.sqrt(tp / tm);
+  const eta = Math.log(q);
+  const thDeg = (2 * Math.atan(Math.exp(-eta))) * 180 / Math.PI;
+  const vx = b * Math.cos(alpha);
+  const vy = b * Math.sin(alpha);
+
+  // Sync crossfader mit Vorzeichen, wenn t+ / t- unabhängig bewegt werden
+  if (source !== 'beta') $('beta').value = Math.max(-0.98, Math.min(0.98, b));
+
+  $('lbl-tp').textContent = fmt(tp);
+  $('lbl-tm').textContent = fmt(tm);
+  $('lbl-tp-abs').textContent = `t₊ = ${fmt(tp * t0, 3)}`;
+  $('lbl-tm-abs').textContent = `t₋ = ${fmt(tm * t0, 3)}`;
+  $('lbl-t0').textContent = fmt(t0);
+  $('lbl-b').textContent = fmtSigned(b);
+  $('lbl-a').textContent = fmt(alphaDeg, 1) + '°';
+
+  $('m-b').textContent = fmtSigned(b);
+  $('m-dr').textContent = fmt(dRel);
+  $('m-ds').textContent = fmt(dSum);
+  const clamped = dSum > 1.2;
+  $('m-ds-sub').textContent = clamped ? 'geklammert bei 1.2 im Plot' : 'Summenrekonstruktion';
+  $('svg-clamp').style.display = clamped ? 'block' : 'none';
+  $('svg-sum-lbl').textContent = clamped ? 'Gold: z_sum (geklammert!)' : 'Gold: z_sum = β + iD_sum';
+
+  const mv = $('m-v');
+  mv.textContent = fmtSigned(V);
+  mv.className = 'v ' + (Math.abs(V) < 1e-4 ? 'ok' : (V > 0 ? 'gold' : 'err'));
+  $('m-v-sub').textContent = Math.abs(V) < 1e-4
+    ? 'homogen stationär konsistent'
+    : 'Konsistenzresiduum ≠ 0 (außerhalb stationärem homogenem Modell)';
+
+  $('m-eta').textContent = fmtSigned(eta);
+  $('m-q').textContent = fmt(q);
+  $('m-th').textContent = fmt(thDeg, 3) + '°';
+  $('m-tharm').textContent = fmt(tH);
+  $('m-tharm-sub').textContent = `absolut T_H·T₀ = ${fmt(tH * t0, 4)}`;
+  $('m-vx').textContent = fmtSigned(vx);
+  $('m-vy').textContent = fmtSigned(vy);
+  $('m-c1').textContent = fmt(b*b + dRel*dRel, 12);
+  $('m-c2').textContent = fmt(vx*vx + vy*vy + dRel*dRel, 12);
+
+  // Exaktes BigInt-Verhältnis & Budget
+  const rat = floatToBigRatio(tp, tm, 10000n);
+  $('m-rat').textContent = `${rat.a} : ${rat.b}`;
+  $('m-gcd').textContent = `gekürzt aus ${rat.rawA}:${rat.rawB} (gcd=${rat.g})`;
+  const Nsum = rat.a + rat.b;
+  $('m-bud').textContent = `N = ${Nsum}`;
+  $('m-bud-sub').textContent = `max β = ${fmt(1 - 2/Number(Nsum), 5)} · Ruhe: ${Nsum % 2n === 0n ? 'ja' : 'nein'}`;
+
+  const phiIdx = eta / LN_PHI;
+  $('m-phi').textContent = fmtSigned(phiIdx, 6);
+  const nearInt = Math.abs(phiIdx - Math.round(phiIdx)) < 1e-3 && Math.round(phiIdx) !== 0;
+  $('m-phi-sub').textContent = nearInt
+    ? `≈ ${Math.round(phiIdx)}·ln φ ⇒ q²=φ^(${2*Math.round(phiIdx)}) irrational`
+    : 'φ^(2n) irrational für n ≠ 0';
+
+  if (mode === 'diophantine') {
+    applyDiophantineTable();
+  } else {
+    $('m-pf').textContent = '—';
+    $('m-cm').textContent = 'Modus „Diophantine“ wählen';
+  }
+  if (mode === 'continuous') {
+    $('mode-status').textContent = 'Continuous: t₊, t₋ und T₀ sind frei; Crossfader bewegt homogen auf D_rel = D_sum.';
+  } else if (mode === 'ticks') {
+    const tau = parseFloat($('p-tau').value) || 1;
+    $('mode-status').textContent = `Integer Tick (τ=${tau}): β, D und γ sind exakt unabhängig von τ; kanonisch gekürzt auf ${rat.a}:${rat.b}.`;
+  } else if (mode === 'golden') {
+    $('mode-status').textContent = 'Golden Rapidities: η = n·ln φ liefert q² = φ^(2n), das für jedes n ∈ ℤ \\ {0} irrational ist (kein rationales Tick-Verhältnis).';
+  } else if (mode === 'independent') {
+    $('mode-status').textContent = 'Independent Traversal Profile: kein Zwang auf V = 0; Abweichungen bleiben als Konsistenzresiduum sichtbar.';
+  }
+
+  $('vec-rel').setAttribute('x2', b); $('vec-rel').setAttribute('y2', -dRel);
+  $('pt-rel').setAttribute('cx', b); $('pt-rel').setAttribute('cy', -dRel);
+  const dsClamped = Math.min(dSum, 1.2);
+  $('vec-sum').setAttribute('x2', b); $('vec-sum').setAttribute('y2', -dsClamped);
+  $('pt-sum').setAttribute('cx', b); $('pt-sum').setAttribute('cy', -dsClamped);
+  $('vec-dir').setAttribute('x2', vx); $('vec-dir').setAttribute('y2', -vy);
+  $('pt-dir').setAttribute('cx', vx); $('pt-dir').setAttribute('cy', -vy);
+}
+
+function setHomog(b, aDeg) {
+  const safe = Math.max(-0.98, Math.min(0.98, b));
+  $('tp').value = (1 / (1 - safe)).toFixed(4);
+  $('tm').value = (1 / (1 + safe)).toFixed(4);
+  $('beta').value = safe;
+  if (aDeg !== undefined) $('alpha').value = aDeg;
+  update('beta');
+}
+
+$('mode').addEventListener('change', () => { updateModeUI(); update('mode'); });
+$('beta').addEventListener('input', () => setHomog(parseFloat($('beta').value)));
+['tp','tm','t0','alpha'].forEach(id => $(id).addEventListener('input', () => update(id)));
+$('p-tau').addEventListener('input', () => update('tau'));
+$('p-N').addEventListener('input', () => update('N'));
+$('p-m').addEventListener('input', () => update('m'));
+$('p-nphi').addEventListener('input', () => update('nphi'));
+$('p-snap').addEventListener('input', () => update('snap'));
+
+$('p-rest').onclick = () => { $('t0').value = 1; setHomog(0, 0); };
+$('p-rel').onclick = () => { $('t0').value = 1; setHomog(0.60, 35); };
+$('p-neg').onclick = () => { $('t0').value = 1; setHomog(-0.60, 215); };
+$('p-ultra').onclick = () => { $('t0').value = 1; setHomog(0.92, 140); };
+$('p-var').onclick = () => { $('mode').value = 'independent'; updateModeUI(); $('t0').value = 1; $('tp').value = 1.5625; $('tm').value = 1.5625; update('tp'); };
+$('p-phi').onclick = () => { $('mode').value = 'golden'; updateModeUI(); $('p-nphi').value = 1; $('t0').value = 1; update('nphi'); };
+$('p-dio12').onclick = () => { $('mode').value = 'diophantine'; updateModeUI(); $('p-m').value = 12; update('m'); };
+
+updateModeUI();
+update('init');
+</script>
+</body>
+</html>

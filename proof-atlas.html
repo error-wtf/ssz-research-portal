@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Complete Interactive Proof Atlas for error-wtf/beweise — backed directly by Lean 4 sources, Nanoda receipts, and #print axioms logs.">
+<title>Interactive Proof Atlas — ERROR.WTF / SSZ Research Portal</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20260805.13">
+<script defer src="assets/js/site.js?v=20260805.13"></script>
+<script defer src="assets/js/proof-atlas.js"></script>
+<style>
+  .pa-table-wrap { overflow-x: auto; border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; }
+  .pa-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .pa-table th, .pa-table td { padding: 8px 10px; border-bottom: 1px solid rgba(140,160,190,0.14); text-align: left; }
+  .pa-table tr:hover td { background: rgba(88,166,255,0.08); }
+  .pa-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; background: rgba(0,0,0,0.28); border: 1px solid rgba(140,160,190,0.22); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .pa-canvas { width: 100%; height: auto; background: rgba(10,14,20,0.7); border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; display: block; }
+  .pa-math-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; padding: 14px 16px; border-radius: 10px; background: rgba(88,166,255,0.09); border: 1px solid rgba(88,166,255,0.3); margin: 10px 0; }
+  .pa-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<nav class="site-nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="brand-mark">◎</span><span><strong>Segmented Spacetime</strong><small>INTERACTIVE PROOF ATLAS</small></span></a>
+  <button class="nav-button menu-toggle" aria-expanded="false">Menu</button>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="proof-atlas.html" aria-current="page">Proof Atlas</a>
+    <a href="euler-controller.html">Euler Controller</a>
+    <a href="theory.html">Theory</a>
+    <details class="nav-group"><summary>Research</summary><div class="nav-submenu">
+      <a href="evidence.html">Evidence</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <a href="rh-proof-candidate.html">Riemann-Zeta candidate</a>
+      <a href="atlas.html">Repository Atlas</a>
+    </div></details>
+    <a href="strong-field.html">Strong field</a>
+    <a href="tests.html">Tests</a>
+    <button class="nav-button" data-theme-toggle>◐ Theme</button>
+  </div>
+</div></nav>
+
+<main id="main" class="page">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Quelle: error-wtf/beweise · Commit <a id="pa-commit-link" href="https://github.com/error-wtf/beweise" target="_blank" rel="noopener"><code id="pa-commit">6546f06</code></a></span>
+      <h1>Interactive<br><span class="gradient-text">Proof Atlas</span></h1>
+      <p class="lead">Vollständiger, aus dem Lean-4-Repository <code>error-wtf/beweise</code> generierter Forschungsindex — mit Verifikationsdashboard, interaktivem Proof Player, Deklarations-Abhängigkeitsgraph, PTATG-Tensorlabor, Mellin-Kern-Labor und streng getrennten offenen Verpflichtungen.</p>
+    </div>
+    <div class="hero-orbit"><span class="orbit-core">6.7k</span></div>
+  </header>
+
+  <section class="section" aria-label="Verifikationsdashboard">
+    <div class="section-head">
+      <span class="section-kicker">Verifikationsdashboard</span>
+      <h2>Streng getrennte Prüfzahlen</h2>
+      <p>Replay-Quittung, lokal `#print axioms`-geprüfte `beweisversuche/`-Module und der vollständige Deklarationsindex werden ausdrücklich getrennt ausgewiesen. Eine grüne Release-CI beweist keine offenen Probleme.</p>
+    </div>
+    <div class="grid grid-4">
+      <article class="card metric-card"><strong id="kpi-nanoda">7.823</strong><span>Nanoda-geprüfte Theoreme</span><small id="kpi-replay-mods">458 Module · 41 Gruppen</small></article>
+      <article class="card metric-card"><strong id="kpi-indexed">6.700</strong><span>Indexierte Deklarationen</span><small id="kpi-files">752 Lean-Dateien</small></article>
+      <article class="card metric-card"><strong id="kpi-bv">193</strong><span>Audited <code>beweisversuche/</code></span><small id="kpi-bv-sub">RH_A11 44 · V26/27 135 · T09 14</small></article>
+      <article class="card metric-card"><strong id="kpi-gates">14 rot</strong><span>Bewusst rote Prüftore</span><small>Referenzkanten: <span id="kpi-edges">35.811</span></small></article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Interactive Proof Player">
+    <div class="section-head">
+      <span class="section-kicker">Interactive Proof Player</span>
+      <h2>Schrittweise synchronisierte Beweisführung</h2>
+      <p>Wähle einen kuratierten Kernsatz und durchlaufe jeden Beweisschritt einzeln. Offene Verpflichtungen bleiben am Ende des jeweiligen Beweises ausdrücklich markiert.</p>
+    </div>
+    <article class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+        <select id="pl-select" class="search" style="max-width:460px;"></select>
+        <span id="pl-status" class="badge tested">KERNEL_AUDITED</span>
+      </div>
+      <h3 id="pl-title" style="margin:12px 0 4px;"></h3>
+      <p id="pl-summary" style="margin:0 0 8px;opacity:0.88;"></p>
+      <div id="pl-step-lbl" style="font-size:0.82rem;opacity:0.75;text-transform:uppercase;letter-spacing:0.05em;"></div>
+      <div id="pl-math" class="pa-math-box"></div>
+      <p id="pl-note" style="margin:6px 0 10px;"></p>
+      <div class="pa-btns">
+        <button id="pl-prev" class="nav-button" type="button">← Zurück</button>
+        <button id="pl-next" class="nav-button" type="button">Weiter →</button>
+        <button id="pl-play" class="nav-button" type="button">▶ Auto</button>
+        <button id="pl-reset" class="nav-button" type="button">↺ Neustart</button>
+        <a id="pl-file" class="nav-button" target="_blank" rel="noopener">Lean-Quelle öffnen</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" aria-label="Interaktive Laboratorien">
+    <div class="section-head">
+      <span class="section-kicker">Interaktive Laboratorien</span>
+      <h2>PTATG-Tensorlabor &amp; Elementarer Mellin-Kern</h2>
+      <p>Numerische Visualisierungen dienen ausschließlich dem Verständnis — sie sind kein mathematischer Beweis. Für V26/V27 siehe den vollständigen <a href="euler-controller.html">Offline-Dual-Euler-Controller</a>.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>PTATG: ‖T_P(σ, t)‖² = ∏ (1 + p⁻²σ)</h3>
+        <div class="control"><label for="ptatg-n">Primzahlen |P|: <strong id="ptatg-n-lbl">15</strong></label><input id="ptatg-n" type="range" min="1" max="25" step="1" value="15" style="width:100%;"></div>
+        <div class="control"><label for="ptatg-sigma">Realteil σ: <strong id="ptatg-s-lbl">0.50</strong></label><input id="ptatg-sigma" type="range" min="0.10" max="1.20" step="0.02" value="0.50" style="width:100%;"></div>
+        <p style="font-size:0.86rem;margin:6px 0;">Wert: <strong id="ptatg-val">—</strong> · <span id="ptatg-regime"></span></p>
+        <canvas id="ptatg-canvas" class="pa-canvas" width="520" height="190"></canvas>
+      </article>
+      <article class="card">
+        <h3>Elementarer Mellin-Kern: |Ŵ_*(s)| = |Aˢ(qˢ − 1)² / s|</h3>
+        <div class="control"><label for="em-re">Re(s): <strong id="em-re-lbl">0.25</strong></label><input id="em-re" type="range" min="-1.00" max="1.00" step="0.05" value="0.25" style="width:100%;"></div>
+        <div class="control"><label for="em-im">Im(s): <strong id="em-im-lbl">4.00</strong></label><input id="em-im" type="range" min="0" max="20" step="0.25" value="4.00" style="width:100%;"></div>
+        <p style="font-size:0.86rem;margin:6px 0;">|Ŵ_*(s)| = <strong id="em-val">—</strong> · <span id="em-status"></span></p>
+        <canvas id="em-canvas" class="pa-canvas" width="520" height="190"></canvas>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Globaler Beweisexplorer">
+    <div class="section-head">
+      <span class="section-kicker">Globaler Beweisexplorer</span>
+      <h2>Alle 6.700 Deklarationen durchsuchen &amp; rekursiv navigieren</h2>
+      <p>Die JSON-Pakete werden bereichsweise bedarfsgerecht geladen. Klicke auf eine Zeile, um die 3-Ebenen-Detailansicht und den direkten Abhängigkeitsgraphen zu öffnen.</p>
+    </div>
+    <div class="grid grid-4" style="margin-bottom:14px;">
+      <div class="control"><label for="pa-domain">Forschungsbereich</label>
+        <select id="pa-domain">
+          <option value="rh">RH &amp; Primzahlen (900)</option>
+          <option value="ssz-v26-v27">SSZ V26/V27 Euler–Sagnac (1.191)</option>
+          <option value="ssz-m1">SSZ M1 / T01–T09 (1.256)</option>
+          <option value="ssz-core">SSZ Carmen-Core (668)</option>
+          <option value="ssz-versions">SSZ Modellversionen (1.636)</option>
+          <option value="mathverify">Mathverify-Korrekturen (367)</option>
+          <option value="other">Weitere Module (682)</option>
+        </select>
+      </div>
+      <div class="control"><label for="pa-kind">Deklarationsart</label>
+        <select id="pa-kind">
+          <option value="">Alle</option>
+          <option value="theorem">theorem</option>
+          <option value="lemma">lemma</option>
+          <option value="def">def</option>
+          <option value="structure">structure</option>
+          <option value="abbrev">abbrev</option>
+        </select>
+      </div>
+      <div class="control"><label for="pa-status">Status</label>
+        <select id="pa-status">
+          <option value="">Alle</option>
+          <option value="STRENG_NANODA">STRENG_NANODA</option>
+          <option value="KERNEL_AUDITED">KERNEL_AUDITED</option>
+          <option value="OPEN_GATE">OPEN_GATE</option>
+          <option value="INDEXED">INDEXED</option>
+        </select>
+      </div>
+      <div class="control"><label for="pa-search">Suche</label>
+        <input id="pa-search" class="search" placeholder="zetaJ, diophantine, variance…">
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start;">
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="pa-match">Lade…</strong>
+          <div>
+            <button id="pa-prev" class="nav-button" type="button">←</button>
+            <button id="pa-next" class="nav-button" type="button">→</button>
+          </div>
+        </div>
+        <div class="pa-table-wrap">
+          <table class="pa-table">
+            <thead><tr><th>Name</th><th>Art</th><th>Status</th><th>Datei</th><th>Refs</th></tr></thead>
+            <tbody id="pa-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 id="det-title" style="margin:0 0 8px;word-break:break-word;">Deklaration auswählen</h3>
+        <div id="det-meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+        <p id="det-l1" style="font-size:0.86rem;opacity:0.88;"></p>
+        <div class="pa-code" id="det-sig">—</div>
+        <p style="font-size:0.82rem;margin:10px 0 4px;"><strong>Datei:</strong> <code id="det-file">—</code> · <a id="det-gh" target="_blank" rel="noopener">Auf GitHub öffnen</a></p>
+        <p style="font-size:0.82rem;margin:4px 0 10px;"><strong>Axiome:</strong> <code id="det-axioms">—</code></p>
+        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Direkte Referenzen (anklickbar):</strong><div id="det-deps" style="margin-top:4px;"></div></div>
+        <canvas id="dep-canvas" class="pa-canvas" width="520" height="270"></canvas>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Offene Beweisverpflichtungen">
+    <div class="section-head">
+      <span class="section-kicker">Ehrliche Transparenz</span>
+      <h2>Offene Beweisverpflichtungen</h2>
+      <p>Keines der folgenden Probleme wird als abgeschlossen dargestellt. Sie bleiben sichtbar, bis ein vollständiger, kernel- und Nanoda-geprüfter Beweis vorliegt.</p>
+    </div>
+    <div id="open-list" class="grid grid-2"></div>
+  </section>
+
+  <section class="section" aria-label="Abdeckungsbericht">
+    <div class="section-head">
+      <span class="section-kicker">Automatische Vollständigkeitsprüfung</span>
+      <h2>Abdeckung nach Forschungsbereich</h2>
+      <p>Getrennt nach indexierten Deklarationen, Theoremen/Lemmata, Nanoda-Replay, `#print axioms`-geprüften Modulen, offenen Toren und vorhandener Modul-Dokumentation.</p>
+    </div>
+    <div class="pa-table-wrap">
+      <table class="pa-table">
+        <thead><tr><th>Bereich</th><th>Deklarationen</th><th>Thm/Lem</th><th>Nanoda</th><th>Kernel-Audit</th><th>Offene Tore</th><th>Dokumentiert</th></tr></thead>
+        <tbody id="cov-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-inner">
+  <div><strong>ERROR.WTF Interactive Proof Atlas</strong><p>Generiert aus <code>error-wtf/beweise</code> via <code>scripts/build_proof_atlas.py</code>.</p></div>
+  <div><a href="data/proof-atlas/manifest.json">manifest.json</a> · <a href="data/proof-atlas/coverage-audit.json">coverage-audit.json</a></div>
+  <div><a href="euler-controller.html">Dual Euler Controller (V27)</a></div>
+</div></footer>
+</body>
+</html>

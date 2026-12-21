@@ -216,12 +216,15 @@ def extract_lean_steps(file_rel: str, start_line: int, max_steps: int = 18) -> t
     return mode, steps
 
 
-def load_kernel_exports() -> tuple[dict[str, dict], dict[str, int]]:
-    """Index exports only by their exact Lean declaration full name."""
+def load_kernel_exports(include_internal: bool = False):
+    """Index exports by exact name; internal records stay separately gated."""
     by_full: dict[str, dict] = {}
+    internal_by_full: dict[str, dict] = {}
     stats = {"files": 0, "constants": 0, "theorems": 0}
+    if include_internal:
+        stats["internalConstants"] = 0
     if not EXPORTS_DIR.exists():
-        return by_full, stats
+        return (by_full, internal_by_full, stats) if include_internal else (by_full, stats)
     for jf in sorted(EXPORTS_DIR.glob("*.jsonl")):
         stats["files"] += 1
         for ln in jf.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -232,16 +235,52 @@ def load_kernel_exports() -> tuple[dict[str, dict], dict[str, int]]:
                 rec = json.loads(ln)
             except Exception:
                 continue
-            if rec.get("isInternal"):
-                continue
             name = rec.get("name", "")
             if not isinstance(name, str) or not name:
+                continue
+            if rec.get("isInternal"):
+                if include_internal:
+                    # Duplicate private names are ambiguous across export files;
+                    # keep an explicit rejection marker instead of last-wins.
+                    internal_by_full[name] = None if name in internal_by_full else rec
+                    stats["internalConstants"] += 1
                 continue
             by_full[name] = rec
             stats["constants"] += 1
             if rec.get("kind") == "theorem":
                 stats["theorems"] += 1
-    return by_full, stats
+    return (by_full, internal_by_full, stats) if include_internal else (by_full, stats)
+
+
+def select_kernel_record(declaration: dict, curation: dict | None, current: bool,
+                         kernel_map: dict[str, dict], internal_kernel_map: dict[str, dict]):
+    """Select exact public evidence or a hash-bound private-name override.
+
+    Internal records are never normalized or matched globally.  An override
+    requires a current curation record for a private source declaration and
+    exact agreement of kernel name, module and declaration kind.
+    """
+    full = declaration.get("fullName") or ""
+    public = kernel_map.get(full)
+    override_requested = bool(
+        current and curation and declaration.get("private") and curation.get("kernelName")
+    )
+    # Legacy public exact-name behavior is unchanged unless this declaration
+    # explicitly requests a current private-name override.
+    if not override_requested:
+        return (public, full, "declaration-fullName") if public is not None else (None, full, "declaration-fullName")
+    name = curation.get("kernelName")
+    if (curation.get("fullName") != full or not isinstance(name, str)
+            or not name.startswith("_private.") or not name.endswith("." + full)):
+        return None, name if isinstance(name, str) else full, "private-override-rejected"
+    record = internal_kernel_map.get(name)
+    expected_module = Path(declaration.get("file", "")).stem
+    if (record is None or record.get("name") != name
+            or record.get("isInternal") is not True or record.get("isPrivate") is not True
+            or record.get("module") != expected_module
+            or record.get("kind") != declaration.get("kind")):
+        return None, name, "private-override-rejected"
+    return record, name, "curation-private-name-v1"
 
 
 def _worker_paths(root: Path) -> tuple[Path, Path]:
@@ -440,7 +479,7 @@ def release_claim(root: Path = ROOT, reason: str = "agent_reported_blocker") -> 
 def _ingest_locked() -> None:
     """Run one complete ingest generation; caller must hold _worker_lock(ROOT)."""
     PLAYERS_DIR.mkdir(parents=True, exist_ok=True)
-    kernel_map, kstats = load_kernel_exports()
+    kernel_map, internal_kernel_map, kstats = load_kernel_exports(include_internal=True)
 
     # Build quick lookup from Lean fullName / shortName -> atlas id
     id_by_name: dict[str, str] = {}
@@ -532,7 +571,12 @@ def _ingest_locked() -> None:
 
             # Exact full names only: file-stem/short-name collisions must
             # never attach one declaration's kernel evidence to another.
-            krec = kernel_map.get(full)
+            # Private mangled names require a current, explicit curation binding.
+            curated_record = curation.get(did)
+            curated_current = curation_is_current(d, curated_record)
+            krec, kernel_name, kernel_match_basis = select_kernel_record(
+                d, curated_record, curated_current, kernel_map, internal_kernel_map,
+            )
             has_kernel = krec is not None
             if has_kernel:
                 kernel_matched += 1
@@ -546,9 +590,7 @@ def _ingest_locked() -> None:
             # Build real source-derived proof player steps
             mode, steps = extract_lean_steps(fpath, line)
             viz = choose_viz(domain, full, sig + " " + elab_type)
-            curated_record = curation.get(did)
             # Fail closed: empty/malformed hashes never make a curation current.
-            curated_current = curation_is_current(d, curated_record)
             suggested_visualizations += 1
             if steps:
                 players_built += 1
@@ -580,8 +622,14 @@ def _ingest_locked() -> None:
                     "ownedProofDeps": owned_proof_deps,
                     "steps": steps,
                 }
+                if kernel_match_basis == "curation-private-name-v1":
+                    player_bundle[did]["kernelName"] = kernel_name
+                elif kernel_match_basis == "private-override-rejected":
+                    player_bundle[did]["rejectedKernelName"] = kernel_name
+                if kernel_match_basis != "declaration-fullName":
+                    player_bundle[did]["kernelMatchBasis"] = kernel_match_basis
 
-            evaluation = evaluate_item(ROOT, d, curation.get(did), krec)
+            evaluation = evaluate_item(ROOT, d, curated_record, krec)
             flags = evaluation["flags"]
             complete = evaluation["complete"]
             if d.get("hasDoc") and not flags["explanation_present"]:
@@ -615,7 +663,7 @@ def _ingest_locked() -> None:
                 bkt = missing_exp.setdefault(domain, [])
                 if len(bkt) < 25:
                     bkt.append(did)
-            updated_items.append({
+            queue_item = {
                 "id": did,
                 "name": short,
                 "kind": kind,
@@ -634,7 +682,14 @@ def _ingest_locked() -> None:
                     "suggestedVisualization": viz,
                     "suggestedVisualizationBasis": "keyword-or-domain-default",
                 },
-            })
+            }
+            if kernel_match_basis == "curation-private-name-v1":
+                queue_item["kernelName"] = kernel_name
+            elif kernel_match_basis == "private-override-rejected":
+                queue_item["rejectedKernelName"] = kernel_name
+            if kernel_match_basis != "declaration-fullName":
+                queue_item["kernelMatchBasis"] = kernel_match_basis
+            updated_items.append(queue_item)
 
         out_p = PLAYERS_DIR / f"{domain}.json"
         _atomic_write_text(

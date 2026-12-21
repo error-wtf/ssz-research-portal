@@ -1,0 +1,53 @@
+{
+  "id": "a-4ca9f74256",
+  "fullName": "ThetaSeriesDifferentiation.A",
+  "kernelName": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.A",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "f65d0adbb8fe243d",
+  "fullSourceSha256": "f65d0adbb8fe243db10b42871e47db03f9a440f15f9cf14f792b393ff61c45f5",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/theta_a.jsonl",
+    "recordName": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.A",
+    "sha256": "6244d4bcf05921553538637d073dadb6422984713e83b919b178869328efd0a2",
+    "fullExportPath": "data/proof-atlas/evidence/theta_a_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "698ffe07925ee76338d67854ebfc0e85746c6e60d16ee302833a3e7e4ddae0a5",
+    "trustLevel": 0
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/theta_a_replay_91657a9/receipt.json",
+    "sha256": "8a7b9bc1e8b71a55f6262d9f3cec510c4479543cd2aeea3623561641ab128795",
+    "negativeControlPassed": true
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/theta_a_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "455edc5420e68224fc7fa372abf33d142e81a720986d7d14648f5f62daba8a0b"
+  },
+  "detailPage": {
+    "path": "proofs/theta-a.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/theta-a.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/theta-a.html",
+    "anchor": "visualization"
+  },
+  "explanation": "A(x)=1+2*g(0,x) bündelt den undifferenzierten Gauß-Anteil der gewichteten logarithmischen Theta-Funktion. Mit v(x)=exp(2x) und c_n=π(n+1)² wird A(x)=1+2·∑′_n exp(−c_n·v(x)). Die individuelle Seite macht die endliche Reihe, ihre Restgliedschranke, die Identität weightedLogTheta=W·A und die formale Ableitung hA interaktiv nachvollziehbar. Numerische Partialsummen werden ausdrücklich von den exakten formalen Aussagen getrennt.",
+  "derivation": [
+    "Aus den lokalen Definitionen v, V, W, g und A folgt A(x)=1+2·gaussianMoment 0 (v x) mit v(x)=(exp x)²=exp(2x).",
+    "Das Entfalten von gaussianMoment, momentMode, negExp und modeParameter ergibt für k=0 die Reihe A(x)=1+2·∑′_n exp(−π(n+1)²·v(x)); gaussianMoment_summable ist wegen v(x)>0 anwendbar.",
+    "jacobiTheta_axis_eq_gaussian identifiziert die Jacobi-Reihe mit derselben Gauß-Summe. Zusammen mit weighted_eq und W(x)=exp(x/2)≠0 folgt weightedLogTheta(x)=W(x)·A(x) und A(x)=weightedLogTheta(x)/W(x).",
+    "gaussianMoment_hasDerivAt und hv liefern über die Kettenregel hg: HasDerivAt (g k) (−2·V x·g(k+1)x) x.",
+    "Konstantenableitung, Faktor 2 und Ring-Normalisierung ergeben hA: HasDerivAt A (−4·V x·g 1 x) x.",
+    "Für y>0 und N≥1 folgt aus Monotonie und 1≤u/N die Restgliedschranke 0≤A−A_N≤exp(−πyN²)/(πyN). Sie wird nur für die numerische Approximation verwendet und nicht als zusätzliches Lean-Theorem ausgegeben."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "a-math-review + a-math-review-compact (unabhängige Read-only-Subagenten), jeweils passed=true; Hinweise eingearbeitet und mit 41/41 Browser-/Mathematikchecks nachgeprüft",
+    "evidence": "data/proof-atlas/review/theta-a.md"
+  },
+  "scopeNote": "Private noncomputable Definition A(x)=1+2*g(0,x). Die formale Evidenz betrifft nur diese Definition und ihre tatsächlichen Abhängigkeiten. Sie ist kein eigenständiger RH-Beweis und schließt weder den arithmetischen Producer noch andere offene Forschungsziele. Die individuelle Seite und 41/41 lokale Browser-/Mathematikchecks sind vorhanden; zwei unabhängige Read-only-Reviews haben die Herleitung verified. Die öffentliche Erreichbarkeit ist noch ausstehend."
+}

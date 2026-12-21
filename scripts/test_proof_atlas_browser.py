@@ -52,6 +52,17 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
             "document.querySelectorAll('#pa-tbody tr').length > 0", timeout=15000
         )
 
+    def current_player_entries(self):
+        payload = json.loads((ROOT / "data/proof-atlas/curation-index.json").read_text(encoding="utf-8"))
+        return [entry for entry in payload["items"] if entry.get("current") is True]
+
+    def wait_for_player_count(self, count):
+        self.page.wait_for_function(
+            "n => document.querySelectorAll('#pl-select option').length === n",
+            arg=count,
+            timeout=15000,
+        )
+
     def test_main_and_unknown_fragments_render_default_rows(self):
         for fragment in ("#main", "#id=definitely-not-a-declaration", "#legacy-unknown"):
             with self.subTest(fragment=fragment):
@@ -88,9 +99,7 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         requests = []
         self.page.on("request", lambda request: requests.append(request.url))
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
-        self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
-        )
+        self.wait_for_player_count(len(self.current_player_entries()))
         self.page.wait_for_function(
             "document.querySelectorAll('#pa-tbody tr').length > 0", timeout=15000
         )
@@ -112,12 +121,13 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
 
         self.page.route("**/data/proof-atlas/domains/ssz-v26-v27.json", serve_stale_domain)
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
-        self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
-        )
-        self.assertEqual(self.page.locator("#pl-select option").count(), 5)
+        expected = len(self.current_player_entries()) - 1
+        self.wait_for_player_count(expected)
+        self.assertEqual(self.page.locator("#pl-select option").count(), expected)
 
     def test_badge_requires_worker_flag_not_raw_record_flag(self):
+        entries = self.current_player_entries()
+        target = next(index for index, entry in enumerate(entries) if entry["derivationVerified"] is True)
         index_path = ROOT / "data/proof-atlas/curation-index.json"
         payload = json.loads(index_path.read_text(encoding="utf-8"))
         for entry in payload["items"]:
@@ -128,33 +138,36 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
 
         self.page.route("**/data/proof-atlas/curation-index.json", serve_unverified_index)
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
-        self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
-        )
+        self.wait_for_player_count(len(entries))
+        self.page.locator("#pl-select").select_option(str(target))
         self.assertNotIn("HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text())
         self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
 
-    def test_all_six_valid_reviews_are_badged(self):
+    def test_all_valid_reviews_are_badged(self):
+        entries = self.current_player_entries()
+        verified = [index for index, entry in enumerate(entries) if entry["derivationVerified"] is True]
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
-        self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
-        )
-        for index in range(6):
+        self.wait_for_player_count(len(entries))
+        for index in verified:
             self.page.locator("#pl-select").select_option(str(index))
             self.assertIn(
                 "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()
             )
 
     def test_missing_review_evidence_removes_badge_but_not_player(self):
+        entries = self.current_player_entries()
+        target = next(
+            index for index, entry in enumerate(entries)
+            if (entry.get("reviewEvidence") or {}).get("path", "").endswith("v27-four.md")
+        )
         self.page.route(
             "**/data/proof-atlas/review/v27-four.md",
             lambda route: route.fulfill(status=404, body="missing"),
         )
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
-        self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
-        )
-        self.assertEqual(self.page.locator("#pl-select option").count(), 6)
+        self.wait_for_player_count(len(entries))
+        self.assertEqual(self.page.locator("#pl-select option").count(), len(entries))
+        self.page.locator("#pl-select").select_option(str(target))
         self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
         self.assertNotIn(
             "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()

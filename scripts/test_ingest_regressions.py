@@ -71,6 +71,28 @@ class IngestRegressionTest(unittest.TestCase):
     def write_domain(self, payload):
         (self.domains / "rh.json").write_text(json.dumps(payload), encoding="utf-8")
 
+    def write_kernel(self, record):
+        (self.exports / "private.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+
+    def write_curation(self, record):
+        (self.curation / "fixture.json").write_text(json.dumps(record), encoding="utf-8")
+
+    def private_fixture(self):
+        declaration = dict(self.declaration, kind="def", private=True)
+        name = "_private.A.0.Fixture.foo"
+        record = {
+            "name": name,
+            "module": "A",
+            "kind": "def",
+            "isInternal": True,
+            "isPrivate": True,
+            "elaboratedType": "Real → Complex",
+            "typeDeps": ["Real", "Complex"],
+            "proofDeps": ["Real", "Complex"],
+            "axioms": ["propext"],
+        }
+        return declaration, name, record
+
     def queue(self):
         return json.loads((self.atlas / "queue-items.json").read_text(encoding="utf-8"))
 
@@ -173,6 +195,136 @@ class IngestRegressionTest(unittest.TestCase):
         worker.main()
         item = self.queue()["items"][0]
         self.assertFalse(item["fields"]["deps_checked"])
+
+    def test_private_kernel_override_requires_current_exact_curation_binding(self):
+        declaration, name, record = self.private_fixture()
+        self.write_domain({"items": [declaration]})
+        self.write_kernel(record)
+        worker.main()
+        self.assertFalse(self.queue()["items"][0]["fields"]["deps_checked"])
+        self.write_curation({
+            "id": "fixture-foo",
+            "fullName": "Fixture.foo",
+            "sourceHash": "abc123",
+            "fullSourceSha256": self.full_hash,
+            "kernelName": name,
+        })
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertTrue(item["fields"]["type_verified"])
+        self.assertTrue(item["fields"]["deps_checked"])
+        self.assertTrue(item["fields"]["axioms_checked"])
+        self.assertTrue(item["fields"]["kernel_receipt"])
+        self.assertEqual(item["kernelName"], name)
+        self.assertEqual(item["kernelMatchBasis"], "curation-private-name-v1")
+        summary = json.loads((self.atlas / "work-queue.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["kernelExportStats"]["matchedAtlasDeclarations"], 1)
+        self.assertEqual(summary["kernelExportStats"]["constants"], 0)
+        self.assertEqual(summary["kernelExportStats"]["internalConstants"], 1)
+        player = json.loads((self.players / "rh.json").read_text(encoding="utf-8"))["players"]["fixture-foo"]
+        self.assertTrue(player["kernelExported"])
+        self.assertEqual(player["kernelMatchBasis"], "curation-private-name-v1")
+
+    def test_private_kernel_override_is_ignored_for_stale_source_hash(self):
+        declaration, name, record = self.private_fixture()
+        self.write_domain({"items": [declaration]})
+        self.write_kernel(record)
+        self.write_curation({
+            "id": "fixture-foo",
+            "fullName": "Fixture.foo",
+            "sourceHash": "def456",
+            "fullSourceSha256": "def456" + "0" * 58,
+            "kernelName": name,
+        })
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertFalse(item["fields"]["deps_checked"])
+        self.assertNotIn("kernelName", item)
+
+    def test_private_kernel_override_rejects_a_different_declaration_name(self):
+        declaration, _name, record = self.private_fixture()
+        other = "_private.A.0.Fixture.other"
+        record["name"] = other
+        self.write_domain({"items": [declaration]})
+        self.write_kernel(record)
+        self.write_curation({
+            "id": "fixture-foo",
+            "fullName": "Fixture.foo",
+            "sourceHash": "abc123",
+            "fullSourceSha256": self.full_hash,
+            "kernelName": other,
+        })
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertFalse(item["fields"]["deps_checked"])
+        self.assertEqual(item["kernelMatchBasis"], "private-override-rejected")
+        self.assertNotIn("kernelName", item)
+        self.assertEqual(item["rejectedKernelName"], other)
+
+    def test_duplicate_internal_names_are_rejected_instead_of_last_wins(self):
+        declaration, name, record = self.private_fixture()
+        self.write_domain({"items": [declaration]})
+        other = dict(record, elaboratedType="Conflicting duplicate")
+        (self.exports / "private.jsonl").write_text(
+            json.dumps(record) + "\n" + json.dumps(other) + "\n", encoding="utf-8"
+        )
+        self.write_curation({
+            "id": "fixture-foo",
+            "fullName": "Fixture.foo",
+            "sourceHash": "abc123",
+            "fullSourceSha256": self.full_hash,
+            "kernelName": name,
+        })
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertFalse(item["fields"]["deps_checked"])
+        self.assertEqual(item["kernelMatchBasis"], "private-override-rejected")
+        self.assertNotIn("kernelName", item)
+        self.assertEqual(item["rejectedKernelName"], name)
+
+    def test_legacy_public_exact_name_match_is_unchanged_without_override(self):
+        declaration, _name, record = self.private_fixture()
+        record.update({"name": "Fixture.foo", "isPrivate": False, "isInternal": False})
+        self.write_domain({"items": [declaration]})
+        self.write_kernel(record)
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertTrue(item["fields"]["deps_checked"])
+        self.assertNotIn("kernelMatchBasis", item)
+
+    def test_private_override_takes_precedence_over_public_namesake_record(self):
+        declaration, name, private_record = self.private_fixture()
+        public_record = dict(private_record, name="Fixture.foo", isPrivate=False,
+                             isInternal=False, elaboratedType="Wrong namesake")
+        self.write_domain({"items": [declaration]})
+        (self.exports / "private.jsonl").write_text(
+            json.dumps(public_record) + "\n" + json.dumps(private_record) + "\n", encoding="utf-8"
+        )
+        self.write_curation({
+            "id": "fixture-foo",
+            "fullName": "Fixture.foo",
+            "sourceHash": "abc123",
+            "fullSourceSha256": self.full_hash,
+            "kernelName": name,
+        })
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertTrue(item["fields"]["deps_checked"])
+        self.assertEqual(item["kernelName"], name)
+        self.assertEqual(item["kernelMatchBasis"], "curation-private-name-v1")
+        player = json.loads((self.players / "rh.json").read_text(encoding="utf-8"))["players"]["fixture-foo"]
+        self.assertEqual(player["elaboratedType"], "Real → Complex")
+
+    def test_internal_record_is_not_matched_globally_even_with_exact_name(self):
+        declaration, name, record = self.private_fixture()
+        declaration["fullName"] = name
+        self.write_domain({"items": [declaration]})
+        self.write_kernel(record)
+        worker.main()
+        item = self.queue()["items"][0]
+        self.assertFalse(item["fields"]["deps_checked"])
+        summary = json.loads((self.atlas / "work-queue.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["kernelExportStats"]["matchedAtlasDeclarations"], 0)
 
     def test_curation_index_stamps_worker_evaluated_review_flag(self):
         record = {

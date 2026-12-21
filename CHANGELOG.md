@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 — Individual Theta A definition and private kernel evidence
+
+- Added `proofs/theta-a.html` for private `ThetaSeriesDifferentiation.A`: exact source and LaTeX statement, five authored derivation steps, interactive Gaussian partial sums with a derived tail bound, weighted identity, derivative plots, examples, edge cases and explicit non-RH scope.
+- Produced a fresh six-module replay with pinned dependencies, warning-as-error and a negative axiom control, plus a `trustLevel=0` kernel export for `_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.A`. A current hash-bound curation override now admits exactly this private record without globally matching or normalizing internal names; regression tests cover stale hashes, wrong names, namesakes and internal isolation. The real queue diff changes only `a-4ca9f74256`.
+- Two independent mathematical read-only reviews passed with no logic or security findings. Local evidence in `data/proof-atlas/qa/theta-a-local/` records 41/41 declaration checks, 69/69 Python tests, 27/27 general browser checks and 16/16 Mellin checks. Public HTTP evidence remains a separate deployment gate.
+- Made curated-player browser regressions data-driven: current player options and independently verified review badges are counted separately from live curation data instead of using a hardcoded total.
+
 ## 2026-12-21 — Public evidence registration, worker-state correction and mobile wrapping
 
 - Registered HTTP-200, byte-identical SHA-256 evidence for all six individual proof pages at public portal commit `b496100`; the versioned public general run passed 26/26 checks without console, page or response errors, and the Mellin run passed 16/16 checks without console or page errors (its script does not maintain a separate response-error list). Fourteen public screenshot files (twelve enumerated in the general report plus two separate Mellin captures) were retained and visually reviewed.

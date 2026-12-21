@@ -133,6 +133,17 @@ def main():
         mp.locator('.home-atlas-result', has_text='betaOfRatio_mul').first.click()
         mp.wait_for_function("document.querySelector('#home-atlas-detail-title').textContent.includes('betaOfRatio_mul')")
         ok('mobile result click opens detail', 'betaOfRatio_mul' in mp.locator('#home-atlas-detail-title').inner_text())
+        detail_bounds = mp.evaluate('''() => {
+          const code = document.querySelector('#home-atlas-detail-file').getBoundingClientRect();
+          const panel = document.querySelector('#home-atlas-detail-content').getBoundingClientRect();
+          return {codeLeft:code.left,codeRight:code.right,codeWidth:code.width,
+                  panelLeft:panel.left,panelRight:panel.right,panelWidth:panel.width};
+        }''')
+        report['overflow']['home-detail-source-mobile'] = detail_bounds
+        ok('mobile detail source wraps inside its panel',
+           detail_bounds['codeLeft'] >= detail_bounds['panelLeft'] - 1 and
+           detail_bounds['codeRight'] <= detail_bounds['panelRight'] + 1,
+           str(detail_bounds))
         shot(mp, 'home-detail-mobile.png', mp.locator('#home-atlas-detail-content'))
         mp.goto(BASE + '/proofs/tick-unit-circle.html', wait_until='domcontentloaded')
         mp.wait_for_timeout(300)

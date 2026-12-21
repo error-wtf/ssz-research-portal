@@ -319,26 +319,39 @@ def _refresh_claim_locked(root: Path) -> dict | None:
     if not state_path.exists() or not queue_path.exists():
         return None
     state = _read_worker_state(state_path)
-    active = state.get("active")
-    if not active:
-        return state
     queue = json.loads(queue_path.read_text(encoding="utf-8"))
-    item = next((it for it in queue.get("items", []) if it.get("id") == active.get("id")), None)
+    items = queue.get("items", [])
+    active = state.get("active")
+    changed = bool(active)
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    if item and item.get("complete"):
-        state.setdefault("history", []).append({
-            "id": active["id"], "status": "completed_evidence_validated", "at": now,
-        })
-        state["blocked"].pop(active["id"], None)
-        state["active"] = None
-    elif item:
-        active["remainingActions"] = item.get("nextActions", [])
-        active["lastValidatedAt"] = now
-        active["complete"] = False
-    else:
-        active["missingFromCurrentQueue"] = True
-        active["lastValidatedAt"] = now
-    _write_worker_state(state_path, state)
+    if active:
+        item = next((it for it in items if it.get("id") == active.get("id")), None)
+        if item and item.get("complete"):
+            state.setdefault("history", []).append({
+                "id": active["id"], "status": "completed_evidence_validated", "at": now,
+            })
+            state["blocked"].pop(active["id"], None)
+            state["active"] = None
+        elif item:
+            active["remainingActions"] = item.get("nextActions", [])
+            active["lastValidatedAt"] = now
+            active["complete"] = False
+        else:
+            active["missingFromCurrentQueue"] = True
+            active["lastValidatedAt"] = now
+    # A blocker can become stale while no claim is active (for example after
+    # public evidence is registered by the coordinator).  Completed queue
+    # items must not remain blocked forever.
+    for blocked_id in list(state.get("blocked", {})):
+        item = next((it for it in items if it.get("id") == blocked_id), None)
+        if item and item.get("complete"):
+            state["blocked"].pop(blocked_id, None)
+            state.setdefault("history", []).append({
+                "id": blocked_id, "status": "blocker_cleared_evidence_validated", "at": now,
+            })
+            changed = True
+    if changed:
+        _write_worker_state(state_path, state)
     return state
 
 

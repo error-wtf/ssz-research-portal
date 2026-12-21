@@ -4,9 +4,18 @@
   "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
   "sourceHash": "50b32ac98a5bf130",
   "fullSourceSha256": "50b32ac98a5bf130e99190610930c712a9ef47d5cfe4df45c0d6d94663288d74",
-  "detailPage": {"path": "proofs/elem-mellin-nonzero.html", "anchor": "theorem-detail"},
-  "proofPlayer": {"path": "proofs/elem-mellin-nonzero.html", "anchor": "proof-player"},
-  "visualization": {"path": "proofs/elem-mellin-nonzero.html", "anchor": "visualization"},
+  "detailPage": {
+    "path": "proofs/elem-mellin-nonzero.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/elem-mellin-nonzero.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/elem-mellin-nonzero.html",
+    "anchor": "visualization"
+  },
   "explanation": "Für den geschlossenen elementaren Mellin-Kern F(s)=-A^s(q^s-1)^2/s mit A=6/5 und q=5/4 beweist der Satz F(s)≠0 außerhalb der imaginären Achse. Der Mechanismus ist ‖q^s‖=q^(Re s): Für q>1 ist dieser Betrag genau bei Re(s)=0 gleich 1. Die Seite macht Norm, Nullstellenfamilie und die fünf formalen Beweisschritte interaktiv nachvollziehbar.",
   "derivation": [
     "Aus hs:s.re≠0 folgt s≠0; deshalb reduziert elemMellinClosed auf den expliziten Quotienten und der Nenner ist ungleich null.",
@@ -16,7 +25,19 @@
     "pow_ne_zero, sub_ne_zero, mul_ne_zero, neg_ne_zero und div_ne_zero übertragen die Nichtnull-Aussagen auf Quadrat, Produkt und Quotienten und schließen elemMellinClosed s≠0."
   ],
   "derivationVerified": true,
-  "review": {"status": "verified", "reviewer": "mellin-nonzero-review (unabhängiger Read-only-Subagent), passed=true; vier minor-Befunde vom Coordinator eingearbeitet und mit 16/16 Browser-/Mathematikchecks nachgeprüft", "evidence": "data/proof-atlas/review/elem-mellin-nonzero.md"},
-  "publicEvidence": null,
+  "review": {
+    "status": "verified",
+    "reviewer": "mellin-nonzero-review (unabhängiger Read-only-Subagent), passed=true; vier minor-Befunde vom Coordinator eingearbeitet und mit 16/16 Browser-/Mathematikchecks nachgeprüft",
+    "evidence": "data/proof-atlas/review/elem-mellin-nonzero.md"
+  },
+  "publicEvidence": {
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/elem-mellin-nonzero.html",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-21T21:45:07.146140Z",
+    "contentSha256": "d2669e5d987da0f42594d57fea28b2013077b99d77d6821021542df4fe971d45",
+    "sourceHash": "50b32ac98a5bf130",
+    "portalCommit": "b4961009b84014f019ff0bdb304380451a91585e",
+    "deploymentPublishedAt": "2026-12-21T21:43:55Z"
+  },
   "scopeNote": "Nur die Aussage für Re(s)≠0 ist formal bewiesen. Die exakte Familie sₖ=2πik/log(q), k≠0, liefert Gegenbeispiele auf der imaginären Achse; F(0)=0 gilt per Definition. Der Modulkopf weicht an vier Stellen ab: elemMellin_explicit statt elemMellin_eq_closed, abweichender Name/Typ in Punkt 6, fehlendes elemMellin_limit_zero und elemT_eq_two_interval_sum statt des anders formulierten elemT_term_support. Keine separate formale Hebbarkeit, kein unbedingter RH-Beweis und kein arithmetischer Producer; die Quelldokumentationskorrektur bleibt offen."
 }

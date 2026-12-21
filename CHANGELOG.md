@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 — Public evidence registration, worker-state correction and mobile wrapping
+
+- Registered HTTP-200, byte-identical SHA-256 evidence for all six individual proof pages at public portal commit `b496100`; the versioned public general run passed 26/26 checks without console, page or response errors, and the Mellin run passed 16/16 checks without console or page errors (its script does not maintain a separate response-error list). Fourteen public screenshot files (twelve enumerated in the general report plus two separate Mellin captures) were retained and visually reviewed.
+- Regenerated the evidence queue with `publicly_reachable=6` and `fullyComplete14of14=6`; the worker has no active claim and no stale blocked entry. The 6,770 source-derived steppers and 6,771 visualization suggestions remain explicitly excluded from curated completeness.
+- Fixed worker refresh logic so completed queue items cannot remain blocked while no claim is active, and added a regression test for this coordinator-driven evidence registration path.
+- Fixed long source paths overflowing the mobile home-detail panel. The new element-level browser check measures the path against its panel instead of checking only document width. Pre-deployment checks for this change set passed 63/63 Python tests, 27/27 general browser checks, 16/16 Mellin checks, JavaScript utility/syntax checks and provenance validation; all six registered proof content hashes remained unchanged.
+
 ## 2026-12-21 — Public Proof Atlas, evidence queue and six individual proof pages
 
 - Integrated a prominent searchable Proof Atlas into the public home page without removing the existing SSZ research content: seven domains, declaration search, verification metrics, source/dependency links, curated previews and open obligations.

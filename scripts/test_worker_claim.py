@@ -68,6 +68,20 @@ class WorkerClaimTest(unittest.TestCase):
         next_state = claim_next(self.root)
         self.assertEqual(next_state["active"]["id"], "generic")
 
+    def test_refresh_clears_stale_blocker_for_completed_item_without_active_claim(self):
+        claim_next(self.root)
+        release_claim(self.root, "temporary deployment blocker")
+        self.assertIsNone(self.state()["active"])
+        self.assertIn("review", self.state()["blocked"])
+        self.items[1]["complete"] = True
+        self.items[1]["nextActions"] = []
+        self.write_queue()
+        state = refresh_claim(self.root)
+        self.assertIsNone(state["active"])
+        self.assertNotIn("review", state["blocked"])
+        self.assertEqual(state["history"][-1]["status"], "blocker_cleared_evidence_validated")
+        self.assertEqual(state["history"][-1]["id"], "review")
+
     def test_writes_are_atomic_and_leave_no_tmp_files(self):
         claim_next(self.root)
         state_path = self.atlas / "worker-state.json"

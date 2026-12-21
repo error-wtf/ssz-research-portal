@@ -1,17 +1,15 @@
 # Changelog
 
-# Changelog
-
-## 2026-12-21 — Public Proof Atlas, evidence queue and five individual proof pages
+## 2026-12-21 — Public Proof Atlas, evidence queue and six individual proof pages
 
 - Integrated a prominent searchable Proof Atlas into the public home page without removing the existing SSZ research content: seven domains, declaration search, verification metrics, source/dependency links, curated previews and open obligations.
 - Added strict per-declaration evidence rules and persistent, locked/atomic worker claims. Module documentation, generic source steppers, keyword visualization suggestions and intended deployments no longer satisfy curated or public completeness fields; stale or malformed source hashes reset curation evidence. Full SHA-256 bindings, declaration-specific kernel receipts and ISO timestamps are fail-closed.
 - Hardened the auto-published Atlas against upstream stored XSS and unsafe URL/path injection, replaced hardcoded 'curated' players with versioned curation records, and made all displayed counts commit-driven. Independent route-poisoning probes produced zero script executions or injected elements.
-- Completed two independent review-fix cycles: unknown fragments now retain the default explorer, all ingest outputs are atomic and serialized with claims, live-domain hashes govern curated players, and `revision_current` honestly reports five current curation records rather than 6,771. The final coordinator run passed 62/62 tests including nine browser regressions.
-- Added five individually reviewed proof pages with mathematical derivations, original Lean source, interactive visualizations and proof players. The RH page documents only the conditional producer implication, not an unconditional proof of RH.
+- Completed two independent review-fix cycles: unknown fragments now retain the default explorer, all ingest outputs are atomic and serialized with claims, live-domain hashes govern curated players, and `revision_current` honestly reports six current curation records rather than 6,771. The final coordinator run passed 62/62 tests including nine browser regressions.
+- Added six individually reviewed proof pages with mathematical derivations, original Lean source, interactive visualizations and proof players, including the elementary Mellin nonvanishing theorem with an exact imaginary-axis counterexample family. The RH page documents only the conditional producer implication, not an unconditional proof of RH.
 - Added fresh RH_A11 and V27 compile/axiom evidence, independent review records, deployment metadata and responsive desktop/mobile styling. Absolute local paths were removed from newly published evidence.
-- Added the versioned Playwright browser QA runner. Local pre-deployment result: 26/26 checks, no console/page errors and no horizontal overflow at 390 px. Public HTTP evidence and public screenshots remain a separate deployment gate.
-- Honest coverage at `beweise@91657a9`: 6,771 indexed declarations, 5,437 theorems/lemmas, five curated pages and zero 14/14 records before public HTTP verification. RH producer, Poisson–Fourier, M1/T09 and open SSZ obligations remain unresolved.
+- Added the versioned Playwright browser QA runners. Local pre-deployment results: 26/26 general checks and 16/16 Mellin-specific checks, no console/page errors and no horizontal overflow at 390 px. Explicit relative favicon links prevent organization-root 404s on direct page visits. Public HTTP evidence and public screenshots remain a separate deployment gate.
+- Honest coverage at `beweise@91657a9`: 6,771 indexed declarations, 5,437 theorems/lemmas, six curated pages and zero 14/14 records before public HTTP verification. RH producer, Poisson–Fourier, M1/T09 and open SSZ obligations remain unresolved.
 
 ## 2026-10-06 — Catalogue refresh, atlas extension and privacy-filter fix
 

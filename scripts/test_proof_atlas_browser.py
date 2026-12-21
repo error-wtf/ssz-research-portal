@@ -89,7 +89,7 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         self.page.on("request", lambda request: requests.append(request.url))
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
         self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
         )
         self.page.wait_for_function(
             "document.querySelectorAll('#pa-tbody tr').length > 0", timeout=15000
@@ -113,9 +113,9 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         self.page.route("**/data/proof-atlas/domains/ssz-v26-v27.json", serve_stale_domain)
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
         self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 4", timeout=15000
+            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
         )
-        self.assertEqual(self.page.locator("#pl-select option").count(), 4)
+        self.assertEqual(self.page.locator("#pl-select option").count(), 5)
 
     def test_badge_requires_worker_flag_not_raw_record_flag(self):
         index_path = ROOT / "data/proof-atlas/curation-index.json"
@@ -129,17 +129,17 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         self.page.route("**/data/proof-atlas/curation-index.json", serve_unverified_index)
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
         self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
         )
         self.assertNotIn("HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text())
         self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
 
-    def test_all_five_valid_reviews_are_badged(self):
+    def test_all_six_valid_reviews_are_badged(self):
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
         self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
         )
-        for index in range(5):
+        for index in range(6):
             self.page.locator("#pl-select").select_option(str(index))
             self.assertIn(
                 "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()
@@ -152,9 +152,9 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         )
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
         self.page.wait_for_function(
-            "document.querySelectorAll('#pl-select option').length === 5", timeout=15000
+            "document.querySelectorAll('#pl-select option').length === 6", timeout=15000
         )
-        self.assertEqual(self.page.locator("#pl-select option").count(), 5)
+        self.assertEqual(self.page.locator("#pl-select option").count(), 6)
         self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
         self.assertNotIn(
             "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()

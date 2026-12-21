@@ -1,0 +1,15 @@
+SOURCE_COMMIT=91657a998625fdf77502494b60793dad094ee4cc
+SOURCE_FILE=forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElementaryMellinKernel.lean
+SOURCE_SHA256=50b32ac98a5bf130e99190610930c712a9ef47d5cfe4df45c0d6d94663288d74
+COMMAND=<lean-toolchain>/bin/lean -DwarningAsError=true <declaration-audit>.lean
+BUILD_CONTEXT=frisch kompiliertes ElementaryMellinKernel.olean aus dem RH_A11-Verifikationslauf; Lean v4.35.0-rc4
+RH.A11.Elem.elemMellinClosed_ne_zero_of_re_ne_zero {s : ℂ} (hs : s.re ≠ 0) : RH.A11.Elem.elemMellinClosed s ≠ 0
+'RH.A11.Elem.elemMellinClosed_ne_zero_of_re_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RH.A11.Elem.elemMellin_eq_closed {s : ℂ} (hs : s ≠ 0) :
+  ∫ (y : ℝ) in Set.Ioi 0, ↑(RH.A11.Elem.elemW y) * ↑y ^ (s - 1) = RH.A11.Elem.elemMellinClosed s
+RH.A11.Elem.elemW_haar_moment_zero : ∫ (y : ℝ) in Set.Ioi 0, RH.A11.Elem.elemW y / y = 0
+RH.A11.Elem.elem_ratios :
+  RH.A11.Elem.eB / RH.A11.Elem.eA = RH.A11.Elem.eQ ∧
+    RH.A11.Elem.eC / RH.A11.Elem.eB = RH.A11.Elem.eQ ∧
+      RH.A11.Elem.eB = RH.A11.Elem.eA * RH.A11.Elem.eQ ∧ RH.A11.Elem.eC = RH.A11.Elem.eA * RH.A11.Elem.eQ ^ 2
+PROCESS_EXIT=0

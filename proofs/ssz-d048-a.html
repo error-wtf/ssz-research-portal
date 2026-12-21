@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>SSZ.D048.a – Wachstumparameter der goldenen Spirale</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHE DEFINITION · KERNEL_AUDITED · MATHE-IDENTITÄT, KEIN PHYSIK-NACHWEIS</span>
+<h1><code>SSZ.D048.a</code></h1>
+<p class="muted">Individuelle Definitionsseite · beweise@<code>91657a9</code> · Spirale.lean:8 ( Namespace <code>SSZ.D048</code>)<br>
+Quell-SHA-256: <code>a637a298379b3970350a1371e704e36364e897dfc9f0f7692904a75e2729fad0</code><br>
+Kernel-Name: <code>SSZ.D048.a</code> (öffentlich, exakter FullName-Abgleich; Kurzname <code>a</code> wird nicht global gematcht)</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/ssz/originale/Spirale.lean#L5-L10">Original-Lean-Quelle</a> ·
+<a href="../data/proof-atlas/kernel-exports/ssz_d048_a.jsonl">Deklarations-Kernel-Export</a> ·
+<a href="../data/proof-atlas/evidence/ssz_d048_a_replay_91657a9/receipt.json">Frischer Compile-Nachweis</a> ·
+<a href="../data/proof-atlas/evidence/ssz_d048_a_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a> ·
+<a href="../data/proof-atlas/evidence/ssz_d048_a_replay_91657a9/axiom-probe-a.log">Axiom-Probe</a></p></header>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<pre>def phi : ℝ := (1 + √5) / 2
+def a : ℝ := phi / (2 * π)
+def b : ℝ := 2 * log phi / π
+def r (k o t : ℝ) := exp (k * (t - o))</pre>
+<p class="formula">φ = (1+√5)/2 ≈ 1.6180339887 (Goldener Schnitt),<br>
+a = φ/(2π) ≈ 0.2575181074, &nbsp; b = 2·ln φ/π ≈ 0.3063489625,<br>
+r(k,o,t) = exp(k·(t−o)) — radiale Funktion der logarithmischen Spirale<br>
+X(t) = r·cos t, &nbsp; Y(t) = r·sin t.</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+\varphi=\frac{1+\sqrt5}{2},\qquad
+a=\frac{\varphi}{2\pi},\qquad
+b=\frac{2\ln\varphi}{\pi},\qquad
+r(k,o,t)=e^{k(t-o)} .
+\]
+Die Spirale \((X(t),Y(t))=r(k,o,t)\,(\cos t,\sin t)\) wächst pro voller
+Umdrehung um den Faktor \(e^{2\pi k}\); für \(k=a\) ist das genau \(e^{\varphi}\).</pre></details>
+<p><code>a</code> ist der radiale Wachstumsparameter der Spirale Variante A im Modul <code>SSZ.D048</code>: pro voller Umdrehung (Δt = 2π) wächst der Radius um den Faktor <code>exp(a·2π) = exp(φ)</code> ≈ 5.0432, pro Viertelumdrehung um <code>exp(φ/4)</code> ≈ 1.4986. Die Variante B mit <code>b = 2·ln φ/π</code> wächst pro Viertelumdrehung um exakt <code>φ</code> — das ist die klassische goldene Spirale. Der Satz <code>slopes</code> beweist <code>0 &lt; a &lt; b</code>, <code>quarters</code> beweist <code>exp(φ/4) &lt; φ</code>: Variante A wächst pro Viertelumdrehung langsamer als Variante B.</p>
+<p>Die Definition selbst verlangt keine Voraussetzung. <code>a</code> ist eine reelle Konstante (Kernel-Typ <code>Real</code>), kein Funktionsparameter.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>Real</code>; <code>typeDeps=[Real]</code> im deklarationsbezogenen Export mit <code>trustLevel=0</code>.</td></tr>
+<tr><td>Namensbindung</td><td>Öffentlicher exakter FullName <code>SSZ.D048.a</code>; Modul <code>Spirale</code>, Kind <code>def</code>. Kein Private-Override nötig.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — im transitiven Kernel-DFS und in der frischen <code>#print axioms</code>-Probe für <code>a</code> und zehn Nachbarsätze.</td></tr>
+<tr><td>Frischer Lauf</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>: Spirale.lean frisch aus der Quelle kompiliert (einziger Import: Mathlib, Pin <code>2da3ab0</code>).</td></tr>
+<tr><td>Strenger Replay</td><td>Spirale ist im Volld-Replay als <code>STRENG_NANODA</code> geführt (50 Theoreme nanoda-nachgerechnet, Quell-Hash byte-identisch, Quittung hash-gepinnt).</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/ssz-d048-a.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktiver Spiralen-Explorer</h2>
+<div class="panel" id="explorer-panel"><h3>Logarithmische Spirale mit veränderbarem Wachstumsparameter</h3>
+<p>Verändere <code>k</code> (Wachstumsparameter) und <code>t</code> (Winkel). Die Presets setzen <code>k=a</code> (Variante A) bzw. <code>k=b</code> (Variante B, klassische goldene Spirale). Alle angezeigten Zahlen sind Gleitkomma-Approximationen im Browser (reelle Arithmetik: exp, log, sqrt, cos, sin); sie sind keine Beweise. Die formalen Aussagen stehen im Player.</p>
+<div class="controls"><label>k <input id="k" type="range" min="0.05" max="0.5" step="any" value="0.2575181074002419"></label>
+<label>t <input id="t" type="range" min="0" max="6.283185307179586" step="any" value="0"></label></div>
+<div class="controls"><button id="preset-a" type="button">k = a = φ/(2π)</button><button id="preset-b" type="button">k = b = 2·ln φ/π</button><button id="preset-print" type="button">t = 2π (volle Umdrehung)</button></div>
+<svg id="spiral-plot" viewBox="0 0 720 520" role="img" aria-label="Plot der logarithmischen Spirale X(t),Y(t) über t in [0,2π]">
+<rect x="45" y="25" width="630" height="470" fill="#080d18" stroke="#31405e"/>
+<line x1="70" y1="260" x2="650" y2="260" stroke="#31405e"/><line x1="360" y1="45" x2="360" y2="475" stroke="#31405e"/>
+<text x="655" y="265" class="label">X</text><text x="365" y="45" class="label">Y</text>
+<path id="spiral-curve" fill="none" stroke="#ffcc66" stroke-width="2.5"/>
+<circle id="m0" r="5" fill="#78dce8"/><circle id="m1" r="5" fill="#78dce8"/>
+<circle id="m2" r="5" fill="#78dce8"/><circle id="m3" r="5" fill="#78dce8"/>
+<circle id="t-point" r="8" fill="#ff7b72"/>
+<text id="m0-label" class="label" fill="#78dce8">t=0</text>
+<text id="m1-label" class="label" fill="#78dce8">t=π/2</text>
+<text id="m2-label" class="label" fill="#78dce8">t=π</text>
+<text id="m3-label" class="label" fill="#78dce8">t=2π</text>
+</svg>
+<p class="small muted">Die vier Marken zeigen die Winkel t = 0, π/2, π, 2π. Für k = a, o = 0 sind die Radien 1, e<sup>φ/4</sup> ≈ 1.4986, e<sup>φ/2</sup> ≈ 2.2457 und e<sup>φ</sup> ≈ 5.0432. Davon beweist der Satz <code>printed</code> die drei Werte bei t = 0, π, 2π; der Wert e<sup>φ/4</sup> bei t = π/2 folgt direkt aus der Definition von <code>r</code> zusammen mit der in <code>quarters</code> bewiesenen Identität a·(π/2) = φ/4 (aktuelle Radien stehen im Readout). Der rote Punkt ist die aktuelle Position t.</p>
+<pre id="calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="quarters-panel"><h3>Viertelumdrehungs-Vergleich: <code>quarters</code> und <code>modelB</code></h3>
+<p>Pro Viertelumdrehung (Δt = π/2) wächst der Radius um <code>exp(k·π/2)</code>. Für Variante A ist das <code>exp(φ/4)</code> ≈ 1.4986, für Variante B exakt <code>φ</code> ≈ 1.6180 — und das Modul beweist <code>exp(φ/4) &lt; φ</code>. Variante B erfüllt außerdem <code>modelB</code>: <code>r(b,π,t) = φ^(2(t−π)/π)</code>, also die klassische goldene Spirale mit Faktor φ pro Viertelumdrehung.</p>
+<pre id="quarters-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="metric-panel"><h3><code>speed_eq</code>, <code>curvature_eq</code>, <code>arc</code>: metrische Größen</h3>
+<p>Für die Spirale beweist das Modul: <code>speed = r·√(1+k²)</code>, <code>curvature = (r·√(1+k²))⁻¹</code> und die Bogenlänge <code>∫ₜᵘ speed = √(1+k²)/k·(r(u)−r(t))</code> (für k ≠ 0). Die Anzeige berechnet diese Größen numerisch aus denselben Formeln; die formale Herleitung steht im Player.</p>
+<pre id="metric-calc" class="viz-output" aria-live="polite"></pre></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die sechs Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen verbunden. Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind Originalquelltext.</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="5" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<article class="step active"><h3>1. Die Definitionskette entfalten</h3>
+<p><code>phi = (1+√5)/2</code> ist der Goldene Schnitt, <code>a = phi/(2·π)</code> der Wachstumsparameter der Variante A, <code>b = 2·log phi/π</code> der der Variante B, und <code>r(k,o,t) = exp(k·(t−o))</code> die radiale Funktion. Der Explorer zeigt genau diese Spirale <code>(r·cos t, r·sin t)</code>.</p>
+<pre>def phi : ℝ := (1 + √5) / 2
+def a : ℝ := phi / (2 * π)
+def b : ℝ := 2 * log phi / π
+def r (k o t : ℝ) := exp (k * (t - o))</pre></article>
+<article class="step"><h3>2. <code>phi_bounds</code>: rationale Schranken für φ</h3>
+<p>Das Modul beweist <code>16129/10000 &lt; phi ∧ phi &lt; 162/100</code>, also 1.6129 &lt; φ &lt; 1.62, per <code>nlinarith</code> mit <code>sq_sqrt</code> und <code>sqrt_nonneg</code>. Diese Schranken tragen alle späteren Ungleichungen (u.a. <code>slopes</code> und <code>quarters</code>).</p>
+<pre>theorem phi_bounds : 16129 / 10000 &lt; phi ∧ phi &lt; 162 / 100 := by
+  unfold phi
+  constructor &lt;:&gt; nlinarith [sq_sqrt (by norm_num : (0 : ℝ) ≤ 5), sqrt_nonneg 5]</pre></article>
+<article class="step"><h3>3. <code>slopes</code>: 0 &lt; a &lt; b</h3>
+<p>Aus den Logarithmus-Ungleichungen <code>log_le_sub_one_of_pos</code> und <code>log_lt_log</code> mit den Schranken aus <code>phi_bounds</code> folgt <code>phi &lt; 4·log phi</code> und damit nach Kürzen von π: <code>0 &lt; a ∧ a &lt; b</code>. Variante A wächst also langsamer als Variante B.</p>
+<pre>theorem slopes : 0 &lt; a ∧ a &lt; b := by
+  have hp : 0 &lt; phi := by linarith [phi_bounds.1]
+  ...
+  unfold a b
+  constructor
+  · positivity
+  · rw [div_lt_div_iff₀ (by positivity) pi_pos]
+    have hl : phi &lt; 4 * log phi := by linarith [phi_bounds.2]
+    convert mul_lt_mul_of_pos_right hl pi_pos using 1; ring</pre></article>
+<article class="step"><h3>4. <code>printed</code>: die Druckpunkte der Variante A</h3>
+<p>Für k = a, o = 0 beweist das Modul <code>r a 0 0 = 1</code>, <code>r a 0 π = exp(φ/2)</code> und <code>r a 0 (2π) = exp(φ)</code>, außerdem <code>1 &lt; r a 0 π &lt; r a 0 (2π)</code>. Nach einer vollen Umdrehung steht der Radius also bei e^φ ≈ 5.0432. Die vier Marken im Explorer markieren genau diese Winkel.</p>
+<pre>theorem printed : r a 0 0 = 1 ∧ r a 0 π = exp (phi/2) ∧ r a 0 (2*π) = exp phi ∧
+    1 &lt; r a 0 π ∧ r a 0 π &lt; r a 0 (2*π) := by
+  refine ⟨normalized _ _, ?_, ?_, ?_, increasing a 0 slopes.1 (by linarith [pi_pos])⟩
+  · unfold r a; congr 1; field_simp; ring
+  · unfold r a; congr 1; field_simp; ring
+  · simpa only [normalized] using increasing a 0 slopes.1 pi_pos</pre></article>
+<article class="step"><h3>5. <code>quarters</code> und <code>modelB</code>: Viertelumdrehungen</h3>
+<p>Pro Viertelumdrehung gilt <code>r a π (t+π/2) = exp(φ/4)·r a π t</code> und <code>r b π (t+π/2) = φ·r b π t</code>, mit dem bewiesenen Vergleich <code>exp(φ/4) &lt; φ</code>. Außerdem ist Variante B exakt die klassische goldene Spirale: <code>r b π t = φ^(2(t−π)/π)</code> (<code>modelB</code>). Der quarters-Vergleich im Explorer zeigt beide Faktoren.</p>
+<pre>theorem quarters : r a π (t+π/2) = exp (phi/4) * r a π t ∧
+    r b π (t+π/2) = phi * r b π t ∧ exp (phi/4) &lt; phi := by
+  have ha : a * (π/2) = phi/4 := by unfold a; field_simp; ring
+  have hb : b * (π/2) = log phi := by unfold b; field_simp
+  ...
+theorem modelB : r b π t = phi ^ (2*(t-π)/π) := by
+  rw [r, rpow_def_of_pos (by linarith [phi_bounds.1] : 0 &lt; phi)]
+  unfold b; congr 1; ring</pre></article>
+<article class="step"><h3>6. <code>speed_eq</code>, <code>curvature_eq</code>, <code>arc</code>: die Metrik der Spirale</h3>
+<p>Aus <code>speed_sq</code> (vx²+vy² = r²·(1+k²)) folgt <code>speed = r·√(1+k²)</code> und <code>curvature = (r·√(1+k²))⁻¹</code>; das Bogenlängenintegral ergibt <code>∫ₜᵘ speed = √(1+k²)/k·(r(u)−r(t))</code> für k ≠ 0. Das <code>metric</code>-Panel zeigt diese Größen numerisch. Damit ist die Spirale vollständig vermessen — als mathematische Identität, nicht als physikalisches Gesetz.</p>
+<pre>theorem speed_eq : speed k o t = r k o t * √(1+k^2) := by
+  rw [speed, speed_sq, sqrt_mul (sq_nonneg _), sqrt_sq (positive k o t).le]
+
+theorem curvature_eq : curvature k o t = (r k o t * √(1+k^2))⁻¹ := ...
+
+theorem arc (u : ℝ) (hk : k ≠ 0) :
+    (∫ x in t..u, speed k o x) = √(1+k^2) / k * (r k o u - r k o t) := ...</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele (50-stellige mpmath-Referenz, gerundet)</h3>
+<table><tr><th>Größe</th><th>Wert</th><th>Formaler Bezug</th></tr>
+<tr><td>φ</td><td>1.61803398874989484820</td><td><code>phi</code>, <code>phi_bounds</code></td></tr>
+<tr><td>a = φ/(2π)</td><td>0.25751810740024193250</td><td><code>a</code> (diese Seite)</td></tr>
+<tr><td>b = 2·ln φ/π</td><td>0.30634896253003312212</td><td><code>b</code>, <code>slopes</code>: a &lt; b</td></tr>
+<tr><td>e<sup>φ/4</sup></td><td>1.49856576972850678363</td><td><code>quarters</code>: &lt; φ</td></tr>
+<tr><td>e<sup>φ/2</sup> = r(a,0,π)</td><td>2.24569936620199201839</td><td><code>printed</code></td></tr>
+<tr><td>e<sup>φ</sup> = r(a,0,2π)</td><td>5.04316564336002865131</td><td><code>printed</code></td></tr>
+<tr><td>speed(a,0,π)</td><td>2.31896659657751205238</td><td><code>speed_eq</code></td></tr>
+<tr><td>curvature(a,0,π)</td><td>0.43122656508975494589</td><td><code>curvature_eq</code></td></tr>
+<tr><td>Bogenlänge π→2π (k=a,o=0)</td><td>11.21760038066155566497</td><td><code>arc</code></td></tr></table>
+<p>Diese Werte sind Gleitkomma-Beispiele, keine zusätzlichen formalen Beweise und keine behaupteten exakten Spezialwerte.</p></div>
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><strong>k → 0:</strong> Die Spirale degeneriert zum Einheitskreis (r = 1, speed = 1, curvature = 1). Die Bogenlängenformel <code>arc</code> verlangt ausdrücklich <code>hk : k ≠ 0</code> — für k = 0 ist sie nicht anwendbar, der Grenzfall ist eine eigene Rechnung.</li>
+<li><strong>t = o:</strong> <code>normalized</code> beweist <code>r k o o = 1</code>; jeder Startwinkel o verschiebt die Spirale nur radial skaliert (<code>origin</code>: <code>r k (o+d) t = exp(−k·d)·r k o t</code>).</li>
+<li><strong>t → ∞:</strong> exponentielles Wachstum <code>r = exp(k(t−o))</code>; <code>growth</code> beweist die exakte Skalierung <code>r k o (t+d) = exp(k·d)·r k o t</code> und <code>scaling</code> die entsprechende Bogenlängen-/Krümmungsskalierung.</li>
+<li><strong>Vergleich a gegen b:</strong> <code>slopes</code> (0 &lt; a &lt; b) und <code>quarters</code> (exp(φ/4) &lt; φ) quantifizieren, dass Variante A pro Viertelumdrehung langsamer wächst als die klassische goldene Spirale B.</li></ul></div>
+</div>
+<div class="panel"><h3>SSZ-Scope: mathematische Identität, kein Physik-Nachweis</h3>
+<p>Das Modul <code>SSZ.D048</code> gehört zur SSZ-Forschungsreihe (segmentierte Raumzeit, „Druck“-/Spiralmodelle). Die hier dokumentierten Aussagen — Definition von <code>a</code>, die Druckpunkte, die Viertelumdrehungs-Faktoren, Speed/Krümmung/Bogenlänge — sind <strong>formal bewiesene mathematische Identitäten</strong> über reelle Exponential- und Trigonometriefunktionen. Eine physikalische Interpretation (etwa segmentierte Raumzeit, Uhrenraten oder empirisch unterscheidbare Vorhersagen) wird auf dieser Seite <strong>nicht</strong> behauptet: Modellannahme und empirische Bestätigung sind davon strikt zu trennen. Es wird auch keine RH-, Producer-, M1/T09-Aussage gemacht.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Ausschnitt kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">def phi : ℝ := (1 + √5) / 2
+def a : ℝ := phi / (2 * π)
+def b : ℝ := 2 * log phi / π
+def r (k o t : ℝ) := exp (k * (t - o))
+
+theorem phi_bounds : 16129 / 10000 &lt; phi ∧ phi &lt; 162 / 100 := by
+  unfold phi
+  constructor &lt;:&gt; nlinarith [sq_sqrt (by norm_num : (0 : ℝ) ≤ 5), sqrt_nonneg 5]
+
+theorem slopes : 0 &lt; a ∧ a &lt; b := by
+  have hp : 0 &lt; phi := by linarith [phi_bounds.1]
+  have h := log_le_sub_one_of_pos (by norm_num : (0:ℝ) &lt; (127 / 100)⁻¹)
+  rw [log_inv] at h
+  have hs := log_lt_log (by norm_num : (0:ℝ) &lt; (127 / 100) * (127 / 100))
+    (show (127:ℝ) / 100 * (127 / 100) &lt; phi by linarith [phi_bounds.1])
+  rw [log_mul (by norm_num) (by norm_num)] at hs
+  unfold a b
+  constructor
+  · positivity
+  · rw [div_lt_div_iff₀ (by positivity) pi_pos]
+    have hl : phi &lt; 4 * log phi := by linarith [phi_bounds.2]
+    convert mul_lt_mul_of_pos_right hl pi_pos using 1; ring
+
+theorem printed : r a 0 0 = 1 ∧ r a 0 π = exp (phi/2) ∧ r a 0 (2*π) = exp phi ∧
+    1 &lt; r a 0 π ∧ r a 0 π &lt; r a 0 (2*π) := by
+  refine ⟨normalized _ _, ?_, ?_, ?_, increasing a 0 slopes.1 (by linarith [pi_pos])⟩
+  · unfold r a; congr 1; field_simp; ring
+  · unfold r a; congr 1; field_simp; ring
+  · simpa only [normalized] using increasing a 0 slopes.1 pi_pos
+
+theorem modelB : r b π t = phi ^ (2*(t-π)/π) := by
+  rw [r, rpow_def_of_pos (by linarith [phi_bounds.1] : 0 &lt; phi)]
+  unfold b; congr 1; ring
+
+theorem speed_eq : speed k o t = r k o t * √(1+k^2) := by
+  rw [speed, speed_sq, sqrt_mul (sq_nonneg _), sqrt_sq (positive k o t).le]
+
+theorem curvature_eq : curvature k o t = (r k o t * √(1+k^2))⁻¹ := by
+  have h : vx k o t * ay k o t - vy k o t * ax k o t = speed k o t ^ 2 := by
+    rw [speed, sq_sqrt (by positivity)]; unfold ax ay; ring
+  rw [curvature, h, abs_of_nonneg (sq_nonneg _), speed_eq]
+  have hr := positive k o t
+  have hs : 0 &lt; √(1+k^2) := by positivity
+  field_simp</pre></div></section>
+
+<section><h2>Verifikation, Abhängigkeiten und wissenschaftliche Einordnung</h2><div class="grid">
+<div class="panel"><h3>Maschinell extrahierte Abhängigkeiten</h3>
+<p><strong>Typ:</strong> <code>Real</code> (Konstante); <code>typeDeps=[Real]</code>.</p>
+<p><strong>Value (proofDeps):</strong> <code>Real</code>, <code>SSZ.D048.phi</code>, <code>Real.pi</code>, <code>HDiv.hDiv</code>, <code>HMul.hMul</code>, <code>OfNat.ofNat</code>, <code>SSZ.D048.phi._proof_2</code> u.a. — vollständig und unverkürzt im <a href="../data/proof-atlas/kernel-exports/ssz_d048_a.jsonl">Originalrecord</a>.</p>
+<p><code>SSZ.D048.phi._proof_2</code> ist der im vollen Export sichtbare compiler-erzeugte Literalnachweis <code>(1+1).AtLeastTwo</code> für die <code>2</code> in <code>2 * π</code> (ebenso <code>_proof_1</code> = <code>(4+1).AtLeastTwo</code> für die 5 in √5) — keine zusätzliche mathematische Voraussetzung.</p>
+<p><strong>Axiome:</strong> nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (Kernel-DFS und frische <code>#print axioms</code>-Probe für a, phi, phi_bounds, slopes, printed, quarters, modelB, speed_eq, curvature_eq, arc, models).</p>
+<p>Die unmittelbaren mathematischen Nachbarn sind <code>phi</code>, <code>b</code>, <code>r</code>, <code>phi_bounds</code>, <code>slopes</code>, <code>printed</code>, <code>quarters</code>, <code>modelB</code>, <code>speed_eq</code>, <code>curvature_eq</code>, <code>arc</code>, <code>models</code>. Einziger Import ist Mathlib (externe Abhängigkeit, kein eigenes Resultat).</p></div>
+<div class="panel"><h3>Bedeutung und Grenzen</h3>
+<p><code>a</code> parametrisiert die radiale Wachstumsgeschwindigkeit der Spirale Variante A im Modul <code>SSZ.D048</code>: pro voller Umdrehung Faktor e^φ, pro Viertelumdrehung e^{φ/4}. Zusammen mit <code>b</code> (Faktor φ pro Viertelumdrehung) und den Sätzen <code>printed</code>, <code>quarters</code>, <code>modelB</code>, <code>speed_eq</code>, <code>curvature_eq</code>, <code>arc</code> ist die Spirale formal vollständig vermessen.</p>
+<p><strong>Nicht bewiesen werden:</strong> eine physikalische Raumzeit-Segmentierung, Uhrenraten, empirisch unterscheidbare Vorhersagen, die Riemannsche Vermutung, der arithmetische Producer, M1/T09. Die Seite ist ausschließlich an Commit <code>91657a9</code> und den genannten Source-Hash gebunden; numerische Plots sind Approximationen und keine Beweise.</p></div>
+</div></section>
+</main><script>
+(function(){
+  const kInput=document.getElementById('k'),tInput=document.getElementById('t');
+  const player=document.getElementById('proof-player');
+  let manual=false,currentStep=0;
+  const PI=Math.PI;
+  const PHI=(1+Math.sqrt(5))/2;
+  const A=PHI/(2*PI), B=2*Math.log(PHI)/PI;
+  function r(k,o,t){return Math.exp(k*(t-o));}
+  function fmt(v){if(!isFinite(v))return String(v);if(v!==0&&(Math.abs(v)<1e-4||Math.abs(v)>=1e5))return v.toExponential(8);return v.toFixed(12);}
+  function evaluate(k,t){
+    const o=0, rad=r(k,o,t);
+    const q=Math.exp(k*PI/2), h=Math.exp(k*PI), f=Math.exp(k*2*PI);
+    const speed=rad*Math.sqrt(1+k*k);
+    const curv=1/(rad*Math.sqrt(1+k*k));
+    const arc=k!==0?Math.sqrt(1+k*k)/k*(rad-r(k,o,o)):null;
+    return {k,t,o,rad,q,h,f,speed,curv,arc,X:rad*Math.cos(t),Y:rad*Math.sin(t)};
+  }
+  // spiral curve over [0,2π] (one full turn, the range of the printed theorem), auto-scaled
+  let scale=1,cx=360,cy=260;
+  function curve(k){
+    let pts=[],maxAbs=0;
+    for(let i=0;i<=240;i++){
+      const t=i/240*2*PI, rad=r(k,0,t);
+      const x=rad*Math.cos(t), y=rad*Math.sin(t);
+      pts.push([t,x,y]);
+      maxAbs=Math.max(maxAbs,Math.abs(x),Math.abs(y));
+    }
+    scale=230/(maxAbs||1);
+    let d='';
+    pts.forEach(([t,x,y],i)=>{d+=(i?'L':'M')+(cx+x*scale).toFixed(2)+' '+(cy-y*scale).toFixed(2)+' ';});
+    return {d,pts};
+  }
+  let currentCurve=null;
+  function rebuild(k){currentCurve=curve(k);document.getElementById('spiral-curve').setAttribute('d',currentCurve.d);placeMarkers(k);}
+  function placeMarkers(k){
+    const marks=[[0,'m0','m0-label'],[PI/2,'m1','m1-label'],[PI,'m2','m2-label'],[2*PI,'m3','m3-label']];
+    for(const [t,id,lid] of marks){
+      const rad=r(k,0,t), x=cx+rad*Math.cos(t)*scale, y=cy-rad*Math.sin(t)*scale;
+      const el=document.getElementById(id);
+      el.setAttribute('cx',x.toFixed(2));el.setAttribute('cy',y.toFixed(2));
+      // label radially outward from the origin so the four labels never overlap
+      const lx=x+16*Math.cos(t), ly=y-16*Math.sin(t);
+      const lab=document.getElementById(lid);
+      lab.setAttribute('x',lx.toFixed(2));lab.setAttribute('y',ly.toFixed(2));
+      lab.setAttribute('text-anchor',Math.cos(t)<-0.3?'end':'start');
+      lab.textContent='t='+(t===0?'0':t===PI/2?'π/2':t===PI?'π':'2π');
+    }
+  }
+  const notes=[
+    'Schritt 1: phi, a, b und r sind entfaltete Definitionen; der Explorer zeigt die Spirale (r·cos t, r·sin t).',
+    'Schritt 2: phi_bounds liefert 1.6129 < φ < 1.62; die Anzeige φ='+fmt(PHI)+' liegt in diesem Intervall.',
+    'Schritt 3: slopes beweist 0 < a < b; die Wachstumswerte a='+fmt(A)+' und b='+fmt(B)+' bestätigen das numerisch.',
+    'Schritt 4: printed legt die Druckpunkte r(a,0,0)=1, r(a,0,π)=e^(φ/2), r(a,0,2π)=e^φ fest; die Marken im Plot zeigen sie.',
+    'Schritt 5: quarters/modelB vergleichen die Viertelumdrehungs-Faktoren e^(φ/4) (A) und φ (B) mit e^(φ/4) < φ.',
+    'Schritt 6: speed_eq/curvature_eq/arc vermessen die Spirale; das metric-Panel zeigt speed, curvature und Bogenlänge numerisch.'
+  ];
+  // panel index per player step: 0=definition, 1=explorer, 2=quarters, 3=metric
+  const stepPanel=[0,0,0,1,2,3];
+  const panels=['definition-panel','explorer-panel','quarters-panel','metric-panel'];
+  function update(){
+    const k=Number(kInput.value),t=Number(tInput.value),e=evaluate(k,t);
+    if(!currentCurve||currentCurve.k!==k){rebuild(k);currentCurve.k=k;}
+    const px=cx+e.X*scale, py=cy-e.Y*scale;
+    const pt=document.getElementById('t-point');
+    pt.setAttribute('cx',px.toFixed(2));pt.setAttribute('cy',py.toFixed(2));
+    document.getElementById('calc').textContent=
+      'phi = '+fmt(PHI)+'          (Goldener Schnitt, (1+√5)/2)\n'+
+      'a = '+fmt(A)+'            (φ/(2π), diese Definition)\n'+
+      'b = '+fmt(B)+'            (2·ln φ/π; slopes: 0 < a < b)\n'+
+      'k = '+String(Number(k.toPrecision(12)))+'              (aktueller Wachstumsparameter)\n'+
+      't = '+String(Number(t.toPrecision(12)))+'              (aktueller Winkel; o=0)\n'+
+      'r = '+fmt(e.rad)+'            (r(k,0,t)=exp(k·t))\n'+
+      'X = '+fmt(e.X)+'            (r·cos t)\n'+
+      'Y = '+fmt(e.Y)+'            (r·sin t)\n'+
+      'growth_quarter = '+fmt(e.q)+'   (exp(k·π/2), Viertelumdrehung)\n'+
+      'growth_half = '+fmt(e.h)+'      (exp(k·π), halbe Umdrehung)\n'+
+      'growth_full = '+fmt(e.f)+'      (exp(k·2π), volle Umdrehung)';
+    document.getElementById('quarters-calc').textContent=
+      'quarter_A = '+fmt(Math.exp(A*PI/2))+'   (exp(a·π/2)=exp(φ/4), Variante A)\n'+
+      'quarter_B = '+fmt(Math.exp(B*PI/2))+'   (exp(b·π/2)=φ, Variante B)\n'+
+      'quarters_inequality = '+(Math.exp(PHI/4)<PHI)+'   (quarters beweist exp(φ/4) < φ)\n'+
+      'modelB_factor = '+fmt(Math.pow(PHI,2*((PI+PI/2)-PI)/PI))+'   (φ^(2(t−π)/π) bei t=π+π/2, modelB)';
+    document.getElementById('metric-calc').textContent=
+      'speed = '+fmt(e.speed)+'   (r·√(1+k²), speed_eq)\n'+
+      'curvature = '+fmt(e.curv)+'   ((r·√(1+k²))⁻¹, curvature_eq)\n'+
+      'arc = '+(e.arc===null?'n/a':fmt(e.arc))+'   (√(1+k²)/k·(r(t)−1), Bogenlänge 0→t; arc verlangt k≠0)';
+    panels.forEach((id,i)=>{document.getElementById(id).style.borderColor=i===stepPanel[currentStep]?'#78dce8':'#31405e';});
+    document.getElementById('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+  }
+  function preset(k,t){kInput.value=String(k);tInput.value=String(t);manual=true;currentCurve=null;update();}
+  kInput.oninput=()=>{manual=true;currentCurve=null;update();};
+  tInput.oninput=()=>{manual=true;update();};
+  document.getElementById('preset-a').onclick=()=>preset(A,0);
+  document.getElementById('preset-b').onclick=()=>preset(B,0);
+  document.getElementById('preset-print').onclick=()=>preset(A,2*PI);
+  player.addEventListener('proofstep',event=>{
+    const presets=[[A,0],[A,0],[A,0],[A,2*PI],[B,PI+PI/2],[A,PI]];
+    const detail=event.detail||{};
+    const raw=Number(detail.index);
+    const requested=Number.isFinite(raw)?Math.round(raw):0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    if(!manual){kInput.value=String(presets[currentStep][0]);tInput.value=String(presets[currentStep][1]);currentCurve=null;}
+    update();
+  });
+  // player reset (↺) hands parameter control back to the player presets
+  document.getElementById('reset').addEventListener('click',()=>{manual=false;currentCurve=null;});
+  document.getElementById('copy-proof').onclick=async()=>{
+    const status=document.getElementById('copy-status');
+    try{await navigator.clipboard.writeText(document.getElementById('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  rebuild(A);currentCurve.k=A;
+  update();
+})();
+</script></body></html>

@@ -1,0 +1,277 @@
+theorem SSZ.D048.arc (k o t u : Real) (hk : Ne k (OfNat.ofNat 0)) :
+  Eq (intervalIntegral (fun (x : Real) => SSZ.D048.speed k o x) t u MeasureTheory.MeasureSpace.volume)
+    (HMul.hMul (HDiv.hDiv (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) k)
+      (HSub.hSub (SSZ.D048.r k o u) (SSZ.D048.r k o t))) :=
+  _
+
+theorem SSZ.D048.arc._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.arc._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.arc._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.arc._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.arc._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.arc._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.arc._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.curvature.eq_1 (k o t : Real) :
+  Eq (SSZ.D048.curvature k o t)
+    (HDiv.hDiv
+      (abs
+        (HSub.hSub (HMul.hMul (SSZ.D048.vx k o t) (SSZ.D048.ay k o t))
+          (HMul.hMul (SSZ.D048.vy k o t) (SSZ.D048.ax k o t)))) (HPow.hPow (SSZ.D048.speed k o t) (OfNat.ofNat 3))) :=
+  _
+
+theorem SSZ.D048.curvature_eq (k o t : Real) :
+  Eq (SSZ.D048.curvature k o t)
+    (Inv.inv (HMul.hMul (SSZ.D048.r k o t) (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))))) :=
+  _
+
+theorem SSZ.D048.growth (k o t d : Real) :
+  Eq (SSZ.D048.r k o (HAdd.hAdd t d)) (HMul.hMul (Real.exp (HMul.hMul k d)) (SSZ.D048.r k o t)) :=
+  _
+
+theorem SSZ.D048.increasing (k o : Real) (hk : LT.lt (OfNat.ofNat 0) k) : StrictMono (SSZ.D048.r k o) := _
+
+theorem SSZ.D048.minimum_domain (k o t : Real) (hk : LT.lt (OfNat.ofNat 0) k) :
+  And (Iff (LE.le (OfNat.ofNat 1) (SSZ.D048.r k o t)) (LE.le o t))
+    (LT.lt (SSZ.D048.r k o (HSub.hSub t (OfNat.ofNat 1))) (SSZ.D048.r k o t)) :=
+  _
+
+theorem SSZ.D048.modelB (t : Real) :
+  Eq (SSZ.D048.r SSZ.D048.b Real.pi t)
+    (HPow.hPow SSZ.D048.phi (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HSub.hSub t Real.pi)) Real.pi)) :=
+  _
+
+theorem SSZ.D048.models (k : Real)
+  (a._@._internal._hyg.0 : Membership.mem (Insert.insert SSZ.D048.a (Singleton.singleton SSZ.D048.b)) k) :
+  And (LT.lt (OfNat.ofNat 0) k)
+    (And (StrictMono (SSZ.D048.r k Real.pi))
+      (And (Eq (SSZ.D048.r k Real.pi Real.pi) (OfNat.ofNat 1))
+        (forall (t : Real),
+        And (LT.lt (OfNat.ofNat 0) (SSZ.D048.r k Real.pi t))
+          (HasDerivAt (SSZ.D048.r k Real.pi) (HMul.hMul k (SSZ.D048.r k Real.pi t)) t)))) :=
+  _
+
+theorem SSZ.D048.normalized (k o : Real) : Eq (SSZ.D048.r k o o) (OfNat.ofNat 1) := _
+
+theorem SSZ.D048.origin (k o t d : Real) :
+  Eq (SSZ.D048.r k (HAdd.hAdd o d) t) (HMul.hMul (Real.exp (HMul.hMul (Neg.neg k) d)) (SSZ.D048.r k o t)) :=
+  _
+
+theorem SSZ.D048.phi._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D048.phi._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D048.phi_bounds :
+  And (LT.lt (HDiv.hDiv (OfNat.ofNat 16129) (OfNat.ofNat 10000)) SSZ.D048.phi)
+    (LT.lt SSZ.D048.phi (HDiv.hDiv (OfNat.ofNat 162) (OfNat.ofNat 100))) :=
+  _
+
+theorem SSZ.D048.positive (k o t : Real) : LT.lt (OfNat.ofNat 0) (SSZ.D048.r k o t) := _
+
+theorem SSZ.D048.potential (k o m : Real) (hm : LT.lt (OfNat.ofNat 0) m) (hk : LT.lt (OfNat.ofNat 0) k) :
+  StrictAnti (fun (x : Real) => HDiv.hDiv m (SSZ.D048.r k o x)) :=
+  _
+
+theorem SSZ.D048.printed :
+  And (Eq (SSZ.D048.r SSZ.D048.a (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 1))
+    (And (Eq (SSZ.D048.r SSZ.D048.a (OfNat.ofNat 0) Real.pi) (Real.exp (HDiv.hDiv SSZ.D048.phi (OfNat.ofNat 2))))
+      (And (Eq (SSZ.D048.r SSZ.D048.a (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 2) Real.pi)) (Real.exp SSZ.D048.phi))
+        (And (LT.lt (OfNat.ofNat 1) (SSZ.D048.r SSZ.D048.a (OfNat.ofNat 0) Real.pi))
+          (LT.lt (SSZ.D048.r SSZ.D048.a (OfNat.ofNat 0) Real.pi)
+            (SSZ.D048.r SSZ.D048.a (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 2) Real.pi)))))) :=
+  _
+
+theorem SSZ.D048.printed._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.printed._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.printed._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.printed._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.printed._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.printed._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.printed._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters (t : Real) :
+  And
+    (Eq (SSZ.D048.r SSZ.D048.a Real.pi (HAdd.hAdd t (HDiv.hDiv Real.pi (OfNat.ofNat 2))))
+      (HMul.hMul (Real.exp (HDiv.hDiv SSZ.D048.phi (OfNat.ofNat 4))) (SSZ.D048.r SSZ.D048.a Real.pi t)))
+    (And
+      (Eq (SSZ.D048.r SSZ.D048.b Real.pi (HAdd.hAdd t (HDiv.hDiv Real.pi (OfNat.ofNat 2))))
+        (HMul.hMul SSZ.D048.phi (SSZ.D048.r SSZ.D048.b Real.pi t)))
+      (LT.lt (Real.exp (HDiv.hDiv SSZ.D048.phi (OfNat.ofNat 4))) SSZ.D048.phi)) :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.quarters._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D048.r.eq_1 (k o t : Real) : Eq (SSZ.D048.r k o t) (Real.exp (HMul.hMul k (HSub.hSub t o))) := _
+
+theorem SSZ.D048.radial (k o t : Real) : HasDerivAt (SSZ.D048.r k o) (HMul.hMul k (SSZ.D048.r k o t)) t := _
+
+theorem SSZ.D048.scaling (k o t d u : Real) (hk : Ne k (OfNat.ofNat 0)) :
+  And
+    (Eq
+      (intervalIntegral (fun (x : Real) => SSZ.D048.speed k o x) (HAdd.hAdd t d) (HAdd.hAdd u d)
+        MeasureTheory.MeasureSpace.volume)
+      (HMul.hMul (Real.exp (HMul.hMul k d))
+        (intervalIntegral (fun (x : Real) => SSZ.D048.speed k o x) t u MeasureTheory.MeasureSpace.volume)))
+    (Eq (SSZ.D048.curvature k o (HAdd.hAdd t d)) (HDiv.hDiv (SSZ.D048.curvature k o t) (Real.exp (HMul.hMul k d)))) :=
+  _
+
+theorem SSZ.D048.slopes : And (LT.lt (OfNat.ofNat 0) SSZ.D048.a) (LT.lt SSZ.D048.a SSZ.D048.b) := _
+
+theorem SSZ.D048.speed.eq_1 (k o t : Real) :
+  Eq (SSZ.D048.speed k o t)
+    (Real.sqrt
+      (HAdd.hAdd (HPow.hPow (SSZ.D048.vx k o t) (OfNat.ofNat 2)) (HPow.hPow (SSZ.D048.vy k o t) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.D048.speed_eq (k o t : Real) :
+  Eq (SSZ.D048.speed k o t)
+    (HMul.hMul (SSZ.D048.r k o t) (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.D048.speed_sq (k o t : Real) :
+  Eq (HAdd.hAdd (HPow.hPow (SSZ.D048.vx k o t) (OfNat.ofNat 2)) (HPow.hPow (SSZ.D048.vy k o t) (OfNat.ofNat 2)))
+    (HMul.hMul (HPow.hPow (SSZ.D048.r k o t) (OfNat.ofNat 2))
+      (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.D048.step (k : Real) (n : Nat) :
+  Eq (SSZ.D048.r k Real.pi (HAdd.hAdd Real.pi (HMul.hMul (Nat.cast n) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))))
+    (HPow.hPow (Real.exp (HMul.hMul k (HDiv.hDiv Real.pi (OfNat.ofNat 2)))) n) :=
+  _
+
+theorem SSZ.D048.vx_deriv (k o t : Real) : HasDerivAt (SSZ.D048.vx k o) (SSZ.D048.ax k o t) t := _
+
+theorem SSZ.D048.vy_deriv (k o t : Real) : HasDerivAt (SSZ.D048.vy k o) (SSZ.D048.ay k o t) t := _
+
+theorem SSZ.D048.x_deriv (k o t : Real) : HasDerivAt (SSZ.D048.X k o) (SSZ.D048.vx k o t) t := _
+
+theorem SSZ.D048.y_deriv (k o t : Real) : HasDerivAt (SSZ.D048.Y k o) (SSZ.D048.vy k o t) t := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

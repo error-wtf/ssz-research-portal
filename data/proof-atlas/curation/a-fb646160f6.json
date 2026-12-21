@@ -1,0 +1,53 @@
+{
+  "id": "a-fb646160f6",
+  "fullName": "SSZ.D048.a",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "a637a298379b3970",
+  "fullSourceSha256": "a637a298379b3970350a1371e704e36364e897dfc9f0f7692904a75e2729fad0",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/ssz_d048_a.jsonl",
+    "recordName": "SSZ.D048.a",
+    "sha256": "be898e6d3c3123fd74915315e007569c4c851adcd874723bf245a939c7455dc8",
+    "fullExportPath": "data/proof-atlas/evidence/ssz_d048_a_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "ec052bb43e52e59d6d1dd7dfc7291158b15fd403ce002641ffc7fdddf12fc29c",
+    "trustLevel": 0
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/ssz_d048_a_replay_91657a9/receipt.json",
+    "sha256": "875fea3fb4a1ecdaab28cdb5135e454b8d6233e42bb7006b3fb8bb0c6047e731",
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true (sorry waere ein Fehler); die Negativkontrollen (eingeschmuggeltes Axiom, sorry, Nanoda-Ablehnung) stammen aus dem hash-gepinnten strengen Volldiagnose-Nanoda-Replay desselben Tages (siehe receipt.json strictReplayReference)."
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/ssz_d048_a_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "64e179933c1f52aa52457ea5d91333b1de459e4246ab13473d54d17efc9116d2"
+  },
+  "detailPage": {
+    "path": "proofs/ssz-d048-a.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/ssz-d048-a.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/ssz-d048-a.html",
+    "anchor": "visualization"
+  },
+  "explanation": "a = φ/(2π) mit φ = (1+√5)/2 ist der radiale Wachstumsparameter der logarithmischen Spirale Variante A im Modul SSZ.D048: r(k,o,t) = exp(k·(t−o)) wächst pro voller Umdrehung um exp(a·2π) = e^φ ≈ 5.0432. Der interaktive Spiralen-Explorer zeigt (r·cos t, r·sin t) mit veränderbarem k und t, die vier Markenradien 1, e^{φ/4}, e^{φ/2}, e^φ bei t = 0, π/2, π, 2π (davon beweist printed die drei Werte bei t = 0, π, 2π; e^{φ/4} bei t = π/2 folgt aus der Definition plus der in quarters bewiesenen Identität a·(π/2) = φ/4), den Viertelumdrehungs-Vergleich quarters/modelB (Faktor e^{φ/4} ≈ 1.4986 für A vs. φ ≈ 1.6180 für B, mit bewiesenem exp(φ/4) < φ) sowie speed, curvature und Bogenlänge nach speed_eq/curvature_eq/arc. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "derivation": [
+    "Definitionskette: phi = (1+√5)/2 (Goldener Schnitt), a = phi/(2π), b = 2·log phi/π und r(k,o,t) = exp(k·(t−o)); die Spirale ist (X,Y) = (r·cos t, r·sin t). a ist eine reelle Konstante (Kernel-Typ Real), kein Funktionsparameter.",
+    "phi_bounds: 16129/10000 < phi ∧ phi < 162/100 (also 1.6129 < φ < 1.62) wird per nlinarith mit sq_sqrt und sqrt_nonneg bewiesen; diese rationalen Schranken tragen alle späteren Ungleichungen.",
+    "slopes: aus log_le_sub_one_of_pos und log_lt_log mit den Schranken aus phi_bounds folgt phi < 4·log phi; nach unfold a b, div_lt_div_iff₀ mit pi_pos und convert/ring ergibt sich 0 < a ∧ a < b — Variante A wächst langsamer als Variante B.",
+    "printed: r a 0 0 = 1 folgt aus normalized; r a 0 π = exp(φ/2) und r a 0 (2π) = exp(φ) folgen durch unfold r a, congr 1, field_simp, ring (a·π = φ/2, a·2π = φ); die strikte Monotonie aus increasing a 0 slopes.1 liefert 1 < r a 0 π < r a 0 (2π).",
+    "quarters/modelB: mit ha : a·(π/2) = φ/4 und hb : b·(π/2) = log phi (field_simp/ring) sowie growth, exp_log und exp_lt_exp folgt r a π (t+π/2) = exp(φ/4)·r a π t, r b π (t+π/2) = φ·r b π t und exp(φ/4) < φ (aus slopes.2); modelB zeigt r b π t = φ^(2(t−π)/π) via rpow_def_of_pos — Variante B ist die klassische goldene Spirale.",
+    "speed_eq/curvature_eq/arc: speed_sq (vx²+vy² = r²·(1+k²) via sin_sq_add_cos_sq) liefert speed = r·√(1+k²); curvature_eq folgt aus vx·ay−vy·ax = speed²; arc beweist mit intervalIntegral.integral_eq_sub_of_hasDerivAt, radial und speed_eq die Bogenlänge ∫ₜᵘ speed = √(1+k²)/k·(r(u)−r(t)) für k ≠ 0."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "ssz-math-review + ssz-math-review-compact (unabhängige mathematische Read-only-Subagenten, jeweils derivationVerified=true) und ssz-code-review (technisch, passed); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/ssz-d048-a.md",
+    "evidence": "data/proof-atlas/review/ssz-d048-a.md"
+  },
+  "scopeNote": "Mathematische Identitäten über reelle Exponential- und Trigonometriefunktionen im SSZ-Modul D048 (logarithmische Spirale mit Goldenem Schnitt). Keine physikalische Raumzeit-Segmentierung, Uhrenraten oder empirisch unterscheidbaren Vorhersagen behauptet — Modellannahme und Empirie bleiben strikt getrennt. Keine RH-, Producer- oder M1/T09-Aussagen; numerische Plots sind Approximationen, keine Beweise."
+}

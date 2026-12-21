@@ -1,0 +1,82 @@
+theorem RHPhaseParity.P.eq_1 (x t : Real) :
+  Eq (RHPhaseParity.P x t)
+    (Complex.re
+      (HMul.hMul (deriv RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)))
+        (DFunLike.coe (starRingEnd Complex)
+          (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)))))) :=
+  _
+
+theorem RHPhaseParity.P_axis (t : Real) : Eq (RHPhaseParity.P (OfNat.ofNat 0) t) (OfNat.ofNat 0) := _
+
+theorem RHPhaseParity.P_height (x t : Real) : Eq (RHPhaseParity.P x (Neg.neg t)) (RHPhaseParity.P x t) := _
+
+theorem RHPhaseParity.P_horizontal (x t : Real) : Eq (RHPhaseParity.P (Neg.neg x) t) (Neg.neg (RHPhaseParity.P x t)) :=
+  _
+
+theorem RHPhaseParity.P_monoOn :
+  forall {t R : Real},
+  (forall (x : Real), LT.lt (OfNat.ofNat 0) x → LT.lt x R → LE.le (OfNat.ofNat 0) (RHPhaseParity.P x t)) →
+  MonotoneOn
+    (fun (u : Real) =>
+    HPow.hPow (Norm.norm (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal u) (HMul.hMul (Complex.ofReal t) Complex.I))))
+      (OfNat.ofNat 2)) (Set.Ioo (OfNat.ofNat 0) R) :=
+  _
+
+theorem RHPhaseParity.P_ratio (x t : Real)
+  (_hne :
+    Ne (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))) (OfNat.ofNat 0)) :
+  Eq
+    (HDiv.hDiv (RHPhaseParity.P x t)
+      (HPow.hPow (Norm.norm (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))
+        (OfNat.ofNat 2)))
+    (Complex.re
+      (HDiv.hDiv (deriv RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)))
+        (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))) :=
+  _
+
+theorem RHPhaseParity.X_deriv_conj (z : Complex) :
+  Eq (deriv RHPhaseParity.X (DFunLike.coe (starRingEnd Complex) z))
+    (DFunLike.coe (starRingEnd Complex) (deriv RHPhaseParity.X z)) :=
+  _
+
+theorem RHPhaseParity.X_deriv_neg (z : Complex) :
+  Eq (deriv RHPhaseParity.X (Neg.neg z)) (Neg.neg (deriv RHPhaseParity.X z)) :=
+  _
+
+theorem RHPhaseParity.X_horizontal (x t : Real) :
+  HasDerivAt (fun (u : Real) => RHPhaseParity.X (HAdd.hAdd (Complex.ofReal u) (HMul.hMul (Complex.ofReal t) Complex.I)))
+    (deriv RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))) x :=
+  _
+
+theorem RHPhaseParity.X_nonzero_of_P :
+  forall {t R a : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a R → (forall (x : Real),
+    LT.lt (OfNat.ofNat 0) x → LT.lt x R → LE.le (OfNat.ofNat 0) (RHPhaseParity.P x t)) →
+  Ne (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal a) (HMul.hMul (Complex.ofReal t) Complex.I))) (OfNat.ofNat 0) :=
+  _
+
+theorem RHPhaseParity.normSq_horizontal (x t : Real) :
+  HasDerivAt
+    (fun (u : Real) =>
+    HPow.hPow (Norm.norm (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal u) (HMul.hMul (Complex.ofReal t) Complex.I))))
+      (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) (RHPhaseParity.P x t)) x :=
+  _
+
+theorem RHPhaseParity.rh_of_P (h :
+    (forall (x t : Real), LT.lt (OfNat.ofNat 0) x → LE.le (OfNat.ofNat 0) (RHPhaseParity.P x t))) :
+  RiemannHypothesis :=
+  _
+
+theorem RHPhaseParity.rh_of_P_region (h :
+    (forall (x t : Real),
+    LT.lt (OfNat.ofNat 0) x → LT.lt x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)) t →
+    LE.le (OfNat.ofNat 0) (RHPhaseParity.P x t))) :
+  RiemannHypothesis :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

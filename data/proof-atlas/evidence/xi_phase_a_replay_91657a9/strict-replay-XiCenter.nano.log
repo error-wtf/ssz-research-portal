@@ -1,0 +1,91 @@
+theorem RHPhaseParity.X.eq_1 (z : Complex) :
+  Eq (RHPhaseParity.X z) (RHPhaseParity.xi (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) z)) :=
+  _
+
+theorem RHPhaseParity.X_conj (z : Complex) :
+  Eq (RHPhaseParity.X (DFunLike.coe (starRingEnd Complex) z))
+    (DFunLike.coe (starRingEnd Complex) (RHPhaseParity.X z)) :=
+  _
+
+theorem RHPhaseParity.X_entire : Differentiable Complex RHPhaseParity.X := _
+
+theorem RHPhaseParity.X_neg (z : Complex) : Eq (RHPhaseParity.X (Neg.neg z)) (RHPhaseParity.X z) := _
+
+theorem RHPhaseParity.X_order :
+  forall {z : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) z)) → LT.lt
+      (Complex.re (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) z)) (OfNat.ofNat 1) →
+  Eq (analyticOrderAt RHPhaseParity.X z)
+    (analyticOrderAt riemannZeta (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) z)) :=
+  _
+
+theorem RHPhaseParity.X_real_pos (x : Real) : LT.lt (OfNat.ofNat 0) (Complex.re (RHPhaseParity.X (Complex.ofReal x))) :=
+  _
+
+theorem RHPhaseParity.X_zero_ne : Ne (RHPhaseParity.X (OfNat.ofNat 0)) (OfNat.ofNat 0) := _
+
+theorem RHPhaseParity.rh_iff_X :
+  Iff RiemannHypothesis
+    (forall (z : Complex), Eq (RHPhaseParity.X z) (OfNat.ofNat 0) → Eq (Complex.re z) (OfNat.ofNat 0)) :=
+  _
+
+theorem RHPhaseParity.rh_iff_X._simp_1_2.{u_3} :
+  forall {G : Type u_3} [inst._@.Mathlib.Algebra.Group.Basic.1964277017._hygCtx._hyg.6 : AddGroup G] {a b : G},
+  Eq (Eq (HSub.hSub a b) (OfNat.ofNat 0)) (Eq a b) :=
+  _
+
+theorem RHPhaseParity.xi._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHPhaseParity.xi.eq_1 (s : Complex) :
+  Eq (RHPhaseParity.xi s) (HMul.hMul (OfNat.ofNat 2) (ThetaXiContinuation.mellinExtension s)) :=
+  _
+
+theorem RHPhaseParity.xi_at_poles :
+  And (Eq (RHPhaseParity.xi (OfNat.ofNat 0)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+    (Eq (RHPhaseParity.xi (OfNat.ofNat 1)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
+  _
+
+theorem RHPhaseParity.xi_entire : Differentiable Complex RHPhaseParity.xi := _
+
+theorem RHPhaseParity.xi_eq_completed :
+  forall {s : Complex},
+  Ne s (OfNat.ofNat 0) → Ne s (OfNat.ofNat 1) → Eq (RHPhaseParity.xi s)
+    (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 2)) (completedRiemannZeta s)) :=
+  _
+
+theorem RHPhaseParity.xi_eq_zeta :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → Ne s (OfNat.ofNat 1) → Eq (RHPhaseParity.xi s)
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 2)) (Complex.Gammaℝ s))
+      (riemannZeta s)) :=
+  _
+
+theorem RHPhaseParity.xi_nonzero_right :
+  forall {s : Complex}, LE.le (OfNat.ofNat 1) (Complex.re s) → Ne (RHPhaseParity.xi s) (OfNat.ofNat 0) :=
+  _
+
+theorem RHPhaseParity.xi_one_sub (s : Complex) :
+  Eq (RHPhaseParity.xi (HSub.hSub (OfNat.ofNat 1) s)) (RHPhaseParity.xi s) :=
+  _
+
+theorem RHPhaseParity.xi_zero_iff_nontrivial (s : Complex) :
+  Iff (Eq (RHPhaseParity.xi s) (OfNat.ofNat 0))
+    (And (Eq (riemannZeta s) (OfNat.ofNat 0))
+      (And
+        (Not
+          (Exists
+            (fun (n : Nat) => Eq s (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))))))
+        (Ne s (OfNat.ofNat 1)))) :=
+  _
+
+theorem RHPhaseParity.xi_zero_strip :
+  forall {s : Complex},
+  Eq (RHPhaseParity.xi s) (OfNat.ofNat 0) → And (LT.lt (OfNat.ofNat 0) (Complex.re s))
+    (LT.lt (Complex.re s) (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

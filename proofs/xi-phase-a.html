@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>RHPhaseParity.A – xi auf der kritischen Geraden</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHE DEFINITION · KERNEL_AUDITED · KEIN RH-BEWEIS</span>
+<h1><code>RHPhaseParity.A</code></h1>
+<p class="muted">Individuelle Definitionsseite · beweise@<code>91657a9</code> · XiPhase.lean:46<br>
+Quell-SHA-256: <code>504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6</code><br>
+Kernel-Name: <code>RHPhaseParity.A</code> (öffentlich, exakter FullName-Abgleich)</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/riemann/xi/XiPhase.lean#L40-L100">Original-Lean-Quelle</a> ·
+<a href="../data/proof-atlas/kernel-exports/xi_phase_a.jsonl">Deklarations-Kernel-Export</a> ·
+<a href="../data/proof-atlas/evidence/xi_phase_a_replay_91657a9/receipt.json">Frischer Compile-Nachweis</a> ·
+<a href="../data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a> ·
+<a href="../data/proof-atlas/evidence/xi_phase_a_replay_91657a9/axiom-probe-A.log">Axiom-Probe</a></p></header>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<pre>/-- Restriction to the imaginary axis. -/
+def A (t : ℝ) : ℝ := (X (t*I)).re</pre>
+<p class="formula">X(z) = ξ(½ + z), &nbsp; ξ(s) = 2·mellinExtension(s).<br>
+Für s ≠ 0, 1 (Satz <code>xi_eq_completed</code> aus XiCenter, durch Aufklappen der Mathlib-Definition von <code>completedRiemannZeta</code>):<br>
+ξ(s) = s(s−1)/2 · π<sup>−s/2</sup> · Γ(s/2) · ζ(s).<br>
+A(t) = Re ξ(½ + it), &nbsp; t ∈ ℝ.</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+A(t)=\operatorname{Re}\xi\!\left(\tfrac12+it\right),
+\qquad
+\xi(s)=\frac{s(s-1)}{2}\,\pi^{-s/2}\,\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s)
+\quad(s\ne0,1),
+\]
+wobei \(\xi\) die ganze Riemannsache Xi-Funktion ist und die imaginäre Achse
+in \(z\) der kritischen Geraden \(\operatorname{Re}s=\tfrac12\) in \(s\) entspricht.</pre></details>
+<p><code>A</code> schränkt die zentrierte ganze Xi-Funktion auf die imaginäre Achse ein und nimmt den Realteil. Die imaginäre Achse in <code>z</code> ist nach <code>X(z)=xi(1/2+z)</code> genau die kritische Gerade. Der Satz <code>A_real</code> im selben Modul beweist, dass <code>X(t·I)</code> überhaupt reell ist; <code>A(t)</code> ist also nicht nur ein Realteil, sondern der volle Wert <code>ξ(½+it)</code> als reelle Zahl. Verwandt ist die klassische Hardy-Z-Funktion: beide sind reellwertig auf der kritischen Geraden und haben dieselben Nullstellen; klassisch gilt A(t) = −(t²+¼)/2 · π<sup>−1/4</sup> · |Γ(¼+it/2)| · Z(t) mit einem strikt negativen glatten Faktor (Kontext, kein Satz dieses Repositories; verwendete Konvention: Z(t) = e<sup>iθ(t)</sup>·ζ(½+it) mit θ(t) = Im log Γ(¼+it/2) − (t/2)·log π; von beiden unabhängigen Reviews einschließlich Vorzeichen auf 50 Stellen gegengeprüft).</p>
+<p>Die Definition selbst verlangt keine Voraussetzung an <code>t</code>. Verwendet werden die Symmetrien <code>X_conj</code> und <code>X_neg</code> (XiCenter) sowie die Ganzheit <code>X_entire</code>.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>Real → Real</code>; <code>typeDeps=[Real]</code> im deklarationsbezogenen Export mit <code>trustLevel=0</code>.</td></tr>
+<tr><td>Namensbindung</td><td>Öffentlicher exakter FullName <code>RHPhaseParity.A</code>; Modul <code>XiPhase</code>, Kind <code>def</code>. Kein Private-Override nötig; Kurzname <code>A</code> wird nicht global gematcht.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — im transitiven Kernel-DFS des Exports und in der frischen <code>#print axioms</code>-Probe für <code>A</code> und sechs Nachbarsätze.</td></tr>
+<tr><td>Frischer Lauf</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>: XiCenter, XiTransverse und XiPhase frisch aus der Quelle kompiliert; Abhängigkeit Caches integer gegen die Quittung des strengen Volldiagnose-Nanoda-Replays desselben Tages geprüft (Quelle <code>91657a9</code>, mathlib <code>2da3ab0</code>).</td></tr>
+<tr><td>Strenger Replay</td><td>XiPhase ist im Volld replay als <code>STRENG_NANODA</code> geführt (13 Deklarationen nanoda-nachgerechnet, Quelle byte-identisch, Hash in der Receipt gepinnt).</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/xi-phase-a.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktiver Xi-Explorer auf der kritischen Geraden</h2>
+<div class="panel" id="explorer-panel"><h3>A(t) = Re ξ(½+it) veränderbar</h3>
+<p>Verändere <code>t</code>. Alle angezeigten Zahlen sind Gleitkomma-Approximationen im Browser (ζ über eine Euler-transformierte η-Reihe mit K=60, Γ über Lanczos mit Reflexionsformel); sie sind keine Beweise. Die formalen Aussagen stehen danebenstehend im Player. <strong>Genauigkeit:</strong> Für kleine |t| liegt die Browser-Arithmetik auf Maschinengenauigkeit (gegen 50-stellige mpmath-Referenz geprüft); für |t|→30 degradiert die Euler-Transformierte auf etwa 10<sup>−8</sup> relativen Fehler — die Anzeige ist dort nur noch wenige Stellen genau, und die Nullstellen-Dips im Log-Plot bleiben qualitativ sichtbar.</p>
+<div class="controls"><label>t <input id="t" type="range" min="-30" max="30" step="any" value="0"></label></div>
+<div class="controls"><button id="preset-zero" type="button">t=0</button><button id="preset-five" type="button">t=5</button><button id="preset-zero1" type="button">t=14.134725…</button><button id="preset-zero2" type="button">t=21.022039…</button></div>
+<svg id="a-plot" viewBox="0 0 720 360" role="img" aria-label="Plot von A(t) über t in [-15,15]">
+<rect x="45" y="25" width="630" height="290" fill="#080d18" stroke="#31405e"/>
+<line x1="70" y1="300" x2="650" y2="300" stroke="#8ea4c7"/><line x1="70" y1="50" x2="70" y2="300" stroke="#8ea4c7"/>
+<text x="655" y="305" class="label">t</text><text x="52" y="45" class="label">A(t)</text>
+<text x="65" y="325" class="label">−15</text><text x="355" y="325" class="label">0</text><text x="635" y="325" class="label">+15</text>
+<text id="y-max-label" x="45" y="55" class="label"></text><text id="y-min-label" x="45" y="305" class="label"></text>
+<line id="zero-line" x1="70" y1="300" x2="650" y2="300" stroke="#8ea4c7" stroke-dasharray="3 3"/>
+<path id="a-curve" fill="none" stroke="#ffcc66" stroke-width="3"/>
+<line id="t-marker" x1="360" y1="50" x2="360" y2="300" stroke="#49709e" stroke-dasharray="5 5"/>
+<circle id="a-point" cx="360" cy="100" r="8" fill="#78dce8"/>
+</svg>
+<svg id="log-plot" viewBox="0 0 720 360" role="img" aria-label="log10 vom Betrag von A(t) über t in [0,30] mit Nullstellenmarken">
+<rect x="45" y="25" width="630" height="290" fill="#080d18" stroke="#31405e"/>
+<line x1="70" y1="300" x2="650" y2="300" stroke="#8ea4c7"/><line x1="70" y1="50" x2="70" y2="300" stroke="#8ea4c7"/>
+<text x="655" y="305" class="label">t</text><text x="40" y="45" class="label">log₁₀|A|</text>
+<text x="65" y="325" class="label">0</text><text x="355" y="325" class="label">15</text><text x="635" y="325" class="label">30</text>
+<text x="45" y="305" class="label">−18</text><text x="45" y="55" class="label">0</text>
+<path id="log-curve" fill="none" stroke="#7ee2a8" stroke-width="2"/>
+<line x1="347" y1="50" x2="347" y2="300" stroke="#ff7b72" stroke-dasharray="4 4"/>
+<line x1="475" y1="50" x2="475" y2="300" stroke="#ff7b72" stroke-dasharray="4 4"/>
+<line x1="558" y1="50" x2="558" y2="300" stroke="#ff7b72" stroke-dasharray="4 4"/>
+<text x="330" y="45" class="label" fill="#ff7b72">14.13</text><text x="458" y="45" class="label" fill="#ff7b72">21.02</text><text x="541" y="45" class="label" fill="#ff7b72">25.01</text>
+<line id="log-marker" x1="70" y1="50" x2="70" y2="300" stroke="#49709e" stroke-dasharray="5 5"/>
+<circle id="log-point" cx="70" cy="100" r="6" fill="#78dce8"/>
+</svg>
+<p class="small muted">Die roten Marken im Log-Plot sind extern bekannte numerische Ordinaten der ersten nichttrivialen Nullstellen (14.134725…, 21.022040…, 25.010858…); sie stammen nicht aus diesem Repository. Dass <code>A</code> dort numerisch verschwindet, ist eine Konsistenzbeobachtung, kein Beweis.</p>
+<pre id="calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="areal-panel"><h3><code>A_real</code>: X(it) ist reell</h3>
+<p>Formal beweist <code>A_real</code>: <code>(A t : ℂ) = X (t*I)</code>. Die Anzeige <code>Im ξ(½+it)</code> muss daher numerisch nahe 0 liegen; sie ist ein Konsistenzcheck der Browser-Arithmetik gegen den formalen Satz, kein Ersatz für ihn.</p></div>
+
+<div class="panel" id="axis-panel"><h3><code>X_deriv_axis</code>: X′(it) ist rein imaginär</h3>
+<p>Formal: <code>(deriv X (t*I)).re = 0</code>. Die Anzeige <code>Re X′(it)</code> (reelle Richtungsdifferenz von ξ) muss numerisch nahe 0 liegen.</p></div>
+
+<div class="panel" id="derivative-panel"><h3><code>A_derivative</code>: A′(t) = −Im X′(it)</h3>
+<p>Zwei unabhängige Browser-Berechnungen werden gegenübergestellt: die Zentraldifferenz von <code>A</code> und <code>−Im X′(it)</code> aus einer komplexwertigen Differenz in reeller Richtung. Ihre Übereinstimmung prüft die Kettenregel-Aussage numerisch.</p></div>
+
+<div class="panel" id="second-panel"><h3><code>A_second</code>: A″(t) = −Re X″(it)</h3>
+<p>Die zweite Ableitung wird als zentrale Differenzenquotient zweiter Ordnung angezeigt; die formale Aussage bindet sie an <code>−Re X″(it)</code>.</p></div>
+
+<div class="panel" id="laguerre-panel"><h3><code>laguerre_boundary</code> / <code>laguerre_limit</code>: der Laguerre-Ausdruck</h3>
+<p>Für den transversalen Zähler <code>P(u,t) = Re(X′(u+it)·conj X(u+it))</code> (definiert in XiTransverse) beweist <code>P_derivative</code> in XiPhase (Zeile 74) zusammen mit <code>laguerre_boundary</code>/<code>laguerre_limit</code> (ebenfalls XiPhase): die Ableitung von <code>P(·,t)</code> bei <code>u=0</code> ist genau <code>L(t) = A′(t)² − A(t)·A″(t)</code>, und <code>P(u,t)/u → L(t)</code> für <code>u→0, u≠0</code>. <code>L(t)</code> wird hier numerisch angezeigt; ein positives <code>L</code> an Stichproben ist eine Beobachtung, kein bewiesenes Vorzeichen.</p>
+<svg id="l-plot" viewBox="0 0 720 300" role="img" aria-label="Plot des Laguerre-Ausdrucks L(t) über t in [0,15]">
+<rect x="45" y="25" width="630" height="230" fill="#080d18" stroke="#31405e"/>
+<line x1="70" y1="240" x2="650" y2="240" stroke="#8ea4c7"/><line x1="70" y1="50" x2="70" y2="240" stroke="#8ea4c7"/>
+<text x="655" y="245" class="label">t</text><text x="52" y="45" class="label">L(t)</text>
+<text x="65" y="265" class="label">0</text><text x="635" y="265" class="label">15</text>
+<path id="l-curve" fill="none" stroke="#ff7b72" stroke-width="2"/>
+<circle id="l-point" cx="70" cy="100" r="6" fill="#7ee2a8"/>
+</svg></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die sechs Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen verbunden. Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind Originalquelltext.</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="5" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<article class="step active"><h3>1. Die Definitionskette entfalten</h3>
+<p><code>A(t) = (X(t·I)).re</code> mit <code>X(z) = xi(1/2+z)</code> und <code>xi(s) = 2·mellinExtension s</code>. Über <code>xi_eq_completed</code> (XiCenter) wird ξ für s≠0,1 zu <code>s(s−1)/2·completedRiemannZeta s</code>; die klassische Form s(s−1)/2·π<sup>−s/2</sup>·Γ(s/2)·ζ(s) folgt durch Aufklappen der Mathlib-Definition von <code>completedRiemannZeta</code>. Die imaginäre Achse in z ist die kritische Gerade. Der Explorer zeigt genau diese Größe.</p>
+<pre>def xi (s : ℂ) : ℂ := 2 * mellinExtension s
+def X (z : ℂ) : ℂ := xi (1/2 + z)
+
+/-- Restriction to the imaginary axis. -/
+def A (t : ℝ) : ℝ := (X (t*I)).re</pre></article>
+<article class="step"><h3>2. <code>A_real</code>: die Symmetrie macht X(it) reell</h3>
+<p><code>X_conj</code> und <code>X_neg</code> ergeben <code>conj (X (t*I)) = X (t*I)</code>; <code>Complex.ext</code> schließt <code>(A t : ℂ) = X (t*I)</code>. Also ist A(t) der volle Wert ξ(½+it) als reelle Zahl — nicht nur ein Realteil einer echt komplexen Zahl. Der Im-Anzeigewert des Explorers muss dazu numerisch verschwinden.</p>
+<pre>theorem A_real (t : ℝ) : (A t : ℂ) = X (t*I) := by
+  have he : conj (X (t*I)) = X (t*I) := by
+    rw [← X_conj, map_mul, conj_ofReal, conj_I, mul_neg, X_neg]
+  exact Complex.ext rfl (by rw [ofReal_im, conj_eq_iff_im.mp he])</pre></article>
+<article class="step"><h3>3. <code>X_deriv_axis</code>: X′(it) ist rein imaginär</h3>
+<p>Aus <code>X_deriv_conj</code> und <code>X_deriv_neg</code> folgt <code>conj (deriv X (t*I)) = −deriv X (t*I)</code>; Realteile liefern <code>re = −re</code>, also <code>re = 0</code>. Die Re-Anzeige von X′(it) im Explorer muss numerisch verschwinden.</p>
+<pre>theorem X_deriv_axis (t : ℝ) : (deriv X (t*I)).re = 0 := by
+  have he : conj (deriv X (t*I)) = -deriv X (t*I) := by
+    rw [← X_deriv_conj, map_mul, conj_ofReal, conj_I, mul_neg, X_deriv_neg]
+  have h := congrArg Complex.re he
+  rw [conj_re, neg_re] at h
+  linarith</pre></article>
+<article class="step"><h3>4. <code>A_derivative</code>: die Kettenregel gibt A′(t) = −Im X′(it)</h3>
+<p>Die Abbildung <code>t ↦ t·I</code> hat Ableitung <code>I</code>; Komposition mit der Ganzheit von X und Projektion auf den Realteil (<code>reCLM</code>) liefern <code>HasDerivAt A (-(deriv X (t*I)).im) t</code>. Der Explorer stellt die Zentraldifferenz von A und −Im X′(it) aus einer reellen Richtungsdifferenz gegenüber.</p>
+<pre>theorem A_derivative (t : ℝ) : HasDerivAt A (-(deriv X (t*I)).im) t := by
+  have hv := ((hasDerivAt_id' (t:ℂ)).mul_const I).comp_ofReal
+  have hd := (X_entire (t*I)).hasDerivAt.comp t hv
+  simpa only [A, Function.comp_def, one_mul, reCLM_apply, mul_I_re] using!
+    reCLM.hasFDerivAt.comp_hasDerivAt t hd</pre></article>
+<article class="step"><h3>5. <code>A_second</code>: die zweite Ableitung</h3>
+<p>Mit <code>deriv A = fun v => -(deriv X (v*I)).im</code> (aus Schritt 4) und erneuter Kettenregel folgt <code>HasDerivAt (deriv A) (-(deriv (deriv X) (t*I)).re) t</code>, also A″(t) = −Re X″(it).</p>
+<pre>theorem A_second (t : ℝ) : HasDerivAt (deriv A) (-(deriv (deriv X) (t*I)).re) t := by
+  rw [show deriv A = fun v : ℝ => -(deriv X (v*I)).im by
+        funext v; exact (A_derivative v).deriv]
+  have hv := ((hasDerivAt_id' (t:ℂ)).mul_const I).comp_ofReal
+  have hd := (X_entire.deriv (t*I)).hasDerivAt.comp t hv
+  simpa only [Function.comp_def, one_mul, imCLM_apply, mul_I_im] using!
+    (imCLM.hasFDerivAt.comp_hasDerivAt t hd).neg</pre></article>
+<article class="step"><h3>6. <code>laguerre_boundary</code>/<code>laguerre_limit</code>: L(t) = A′² − A·A″</h3>
+<p>Der transversale Zähler <code>P(u,t)</code> hat bei <code>u=0</code> die Ableitung <code>deriv A t ^ 2 - A t * deriv (deriv A) t</code>; <code>P_axis</code> gibt <code>P(0,t)=0</code>, und <code>tendsto_slope_zero</code> liefert den Grenzwert von <code>P(u,t)/u</code>. Das ist der exakte erste transversale Term an der Symmetrieachse — die Größe, deren Vorzeichen das offene Tor <code>rh_of_P_region</code> bräuchte. Ein positives L an Stichproben ist numerisch beobachtbar, aber nicht bewiesen; daraus folgt kein RH-Schluss.</p>
+<pre>theorem laguerre_boundary (t : ℝ) :
+    HasDerivAt (fun u =&gt; P u t)
+      (deriv A t ^ 2 - A t * deriv (deriv A) t) 0 := by
+  have him : (X (t*I)).im = 0 := by rw [← A_real, ofReal_im]
+  convert P_derivative 0 t using 1
+  rw [(A_derivative t).deriv, (A_second t).deriv, ofReal_zero, zero_add, Complex.sq_norm,
+    normSq_apply, mul_re, conj_re, conj_im, X_deriv_axis, him, A]
+  ring</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele (50-stellige mpmath-Referenz, gerundet)</h3>
+<table><tr><th>t</th><th>A(t)</th><th>Anmerkung</th></tr>
+<tr><td>0</td><td>0.497120778188314</td><td>A(0) &gt; 0 folgt formal aus <code>X_real_pos 0</code> (XiCenter)</td></tr>
+<tr><td>5</td><td>0.275549997344204</td><td>—</td></tr>
+<tr><td>10</td><td>0.0379678503109357</td><td>—</td></tr>
+<tr><td>14.134725141734695</td><td>≈ 0 (±10⁻¹⁷)</td><td>externe Nullstellenordinate</td></tr>
+<tr><td>20</td><td>−0.0000366554277556</td><td>—</td></tr>
+<tr><td>21.022039638771552</td><td>≈ 0 (±10⁻¹⁷)</td><td>externe Nullstellenordinate</td></tr>
+<tr><td>30</td><td>−1.50166224798021·10⁻⁸</td><td>schneller Abfall</td></tr></table>
+<p>Diese Werte sind Gleitkomma-Beispiele, keine zusätzlichen formalen Beweise und keine behaupteten exakten Spezialwerte.</p></div>
+<div class="panel"><h3>Grenzfälle und unmittelbare Folgerungen</h3><ul>
+<li><strong>t = 0:</strong> <code>A(0) = (X 0).re &gt; 0</code> folgt unmittelbar aus <code>X_real_pos 0</code>; <code>X_zero_ne</code> sichert <code>X 0 ≠ 0</code>. Beides sind Sätze aus XiCenter, keine neuen Theoreme dieser Seite.</li>
+<li><strong>Geradheit:</strong> <code>A(−t) = A(t)</code> folgt unmittelbar aus <code>X_neg</code> (XiCenter); numerisch ist auch A′(0) ≈ 0 sichtbar. Kein eigenes Theorem in XiPhase.</li>
+<li><strong>Nullstellen:</strong> <code>A(t) = 0 ⇔ ξ(½+it) = 0</code> folgt unmittelbar aus <code>A_real</code>. Die Nullstellen von A sind also genau die Ordinaten der Nullstellen von ξ auf der kritischen Geraden.</li>
+<li><strong>t → ±∞:</strong> numerisch fällt |A(t)| sehr schnell (super-exponentiell); eine formale Wachstumsschranke wird auf dieser Seite nicht behauptet.</li></ul></div>
+</div>
+<div class="panel"><h3>Forschungskontext: das offene Vorzeichentor</h3>
+<p>XiTransverse definiert den transversalen Zähler <code>P(x,t) = Re(X′(x+it)·conj X(x+it))</code> und beweist <code>rh_of_P_region</code>: <em>wenn</em> <code>P(x,t) ≥ 0</code> für alle <code>0 &lt; x &lt; 1/2</code> und <code>t &gt; 1/5</code> gilt, <em>dann</em> folgt die Riemannsche Vermutung. Die Vorzeichenbedingung ist im Modul ausdrücklich als offen bezeichnet (Doku-Kommentar des vollen Halbebenen-Tors <code>rh_of_P</code>: „The sign hypothesis remains open“; dasselbe offene Tor betrifft auch <code>rh_of_P_region</code>). <code>A</code> und der Laguerre-Ausdruck <code>L(t)</code> beschreiben das Randverhalten bei <code>x=0</code>; sie schließen das Tor nicht. Diese Seite belegt nur die Definition <code>A</code> und ihre im Modul bewiesenen Nachbarn.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Ausschnitt kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">/-- Restriction to the imaginary axis. -/
+def A (t : ℝ) : ℝ := (X (t*I)).re
+
+theorem A_real (t : ℝ) : (A t : ℂ) = X (t*I) := by
+  have he : conj (X (t*I)) = X (t*I) := by
+    rw [← X_conj, map_mul, conj_ofReal, conj_I, mul_neg, X_neg]
+  exact Complex.ext rfl (by rw [ofReal_im, conj_eq_iff_im.mp he])
+
+theorem X_deriv_axis (t : ℝ) : (deriv X (t*I)).re = 0 := by
+  have he : conj (deriv X (t*I)) = -deriv X (t*I) := by
+    rw [← X_deriv_conj, map_mul, conj_ofReal, conj_I, mul_neg, X_deriv_neg]
+  have h := congrArg Complex.re he
+  rw [conj_re, neg_re] at h
+  linarith
+
+theorem A_derivative (t : ℝ) : HasDerivAt A (-(deriv X (t*I)).im) t := by
+  have hv := ((hasDerivAt_id' (t:ℂ)).mul_const I).comp_ofReal
+  have hd := (X_entire (t*I)).hasDerivAt.comp t hv
+  simpa only [A, Function.comp_def, one_mul, reCLM_apply, mul_I_re] using!
+    reCLM.hasFDerivAt.comp_hasDerivAt t hd
+
+theorem A_second (t : ℝ) : HasDerivAt (deriv A) (-(deriv (deriv X) (t*I)).re) t := by
+  rw [show deriv A = fun v : ℝ =&gt; -(deriv X (v*I)).im by
+        funext v; exact (A_derivative v).deriv]
+  have hv := ((hasDerivAt_id' (t:ℂ)).mul_const I).comp_ofReal
+  have hd := (X_entire.deriv (t*I)).hasDerivAt.comp t hv
+  simpa only [Function.comp_def, one_mul, imCLM_apply, mul_I_im] using!
+    (imCLM.hasFDerivAt.comp_hasDerivAt t hd).neg
+
+theorem laguerre_boundary (t : ℝ) :
+    HasDerivAt (fun u =&gt; P u t)
+      (deriv A t ^ 2 - A t * deriv (deriv A) t) 0 := by
+  have him : (X (t*I)).im = 0 := by rw [← A_real, ofReal_im]
+  convert P_derivative 0 t using 1
+  rw [(A_derivative t).deriv, (A_second t).deriv, ofReal_zero, zero_add, Complex.sq_norm,
+    normSq_apply, mul_re, conj_re, conj_im, X_deriv_axis, him, A]
+  ring
+
+theorem laguerre_limit (t : ℝ) :
+    Tendsto (fun u =&gt; P u t / u) (𝓝[≠] (0 : ℝ))
+      (𝓝 (deriv A t ^ 2 - A t * deriv (deriv A) t)) := by
+  simpa only [zero_add, P_axis, sub_zero, smul_eq_mul, div_eq_inv_mul] using!
+    (laguerre_boundary t).tendsto_slope_zero</pre></div></section>
+
+<section><h2>Verifikation, Abhängigkeiten und wissenschaftliche Einordnung</h2><div class="grid">
+<div class="panel"><h3>Maschinell extrahierte Abhängigkeiten</h3>
+<p><strong>Typ:</strong> <code>Real → Real</code>; <code>typeDeps=[Real]</code>.</p>
+<p><strong>Value (proofDeps):</strong> <code>Real</code>, <code>Complex.re</code>, <code>RHPhaseParity.X</code>, <code>HMul.hMul</code>, <code>Complex</code>, <code>instHMul</code>, <code>Complex.instMul</code>, <code>Complex.ofReal</code>, <code>Complex.I</code> — vollständig und unverkürzt im <a href="../data/proof-atlas/kernel-exports/xi_phase_a.jsonl">Originalrecord</a>.</p>
+<p><strong>Axiome:</strong> nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (Kernel-DFS und frische <code>#print axioms</code>-Probe für A, A_real, X_deriv_axis, A_derivative, A_second, laguerre_boundary, laguerre_limit).</p>
+<p>Die unmittelbaren mathematischen Nachbarn sind <code>X</code>, <code>xi</code>, <code>A_real</code>, <code>X_deriv_axis</code>, <code>A_derivative</code>, <code>A_second</code>, <code>P_derivative</code>, <code>laguerre_boundary</code>, <code>laguerre_limit</code> sowie aus XiCenter <code>X_conj</code>, <code>X_neg</code>, <code>X_real_pos</code> und aus XiTransverse <code>P</code>, <code>P_axis</code>, <code>rh_of_P_region</code>. Importierte Mathlib-Deklarationen sind externe Abhängigkeiten, keine eigenen Resultate.</p></div>
+<div class="panel"><h3>Bedeutung und Grenzen</h3>
+<p><code>A</code> ist die reellwertige Einschränkung der zentrierten Xi-Funktion auf die kritische Gerade und trägt die Sätze <code>A_real</code> bis <code>laguerre_limit</code>: Realheit, Achsenableitung, erste und zweite Ableitung sowie der exakte Laguerre-Randterm des transversalen Zählers <code>P</code>.</p>
+<p><strong>Nicht bewiesen werden:</strong> die Riemannsche Vermutung, das Vorzeichen von <code>P</code> oder <code>L</code>, der unbedingte arithmetische Producer, die Poisson–Fourier-Kette, M1/T09 oder physikalische SSZ-Aussagen. Die Seite ist ausschließlich an Commit <code>91657a9</code> und den genannten Source-Hash gebunden; numerische Plots sind Approximationen und keine Beweise.</p></div>
+</div></section>
+</main><script>
+(function(){
+  const tInput=document.getElementById('t');
+  const player=document.getElementById('proof-player');
+  let manual=false,currentStep=0;
+  const K=60;
+  function c(re,im){return {re:re,im:im};}
+  const C={
+    add:(a,b)=>c(a.re+b.re,a.im+b.im),
+    sub:(a,b)=>c(a.re-b.re,a.im-b.im),
+    mul:(a,b)=>c(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),
+    div:(a,b)=>{const d=b.re*b.re+b.im*b.im;return c((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);},
+    scale:(a,s)=>c(a.re*s,a.im*s),
+    exp:(a)=>{const e=Math.exp(a.re);return c(e*Math.cos(a.im),e*Math.sin(a.im));},
+    log:(a)=>c(Math.log(Math.hypot(a.re,a.im)),Math.atan2(a.im,a.re)),
+    pow:(a,b)=>C.exp(C.mul(b,C.log(a)))
+  };
+  function csin(a){const d=C.sub(C.exp(c(-a.im,a.re)),C.exp(c(a.im,-a.re)));return c(d.im/2,-d.re/2);}
+  const LANCZOS=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  function cgamma(z){
+    if(z.re<0.5){
+      const s=csin(c(Math.PI*z.re,Math.PI*z.im));
+      const g=cgamma(c(1-z.re,-z.im));
+      return C.div(c(Math.PI,0),C.mul(s,g));
+    }
+    const zz=c(z.re-1,z.im);
+    let x=c(LANCZOS[0],0);
+    for(let i=1;i<9;i++)x=C.add(x,C.div(c(LANCZOS[i],0),c(zz.re+i,zz.im)));
+    const t=c(zz.re+7.5,zz.im);
+    const tp=C.pow(t,c(zz.re+0.5,zz.im));
+    const et=C.exp(c(-t.re,-t.im));
+    return C.scale(C.mul(C.mul(tp,et),x),Math.sqrt(2*Math.PI));
+  }
+  function ceta(s){
+    let row=[];
+    for(let n=0;n<=K;n++)row.push(C.pow(c(n+1,0),c(-s.re,-s.im)));
+    let eta=c(0,0),weight=0.5;
+    for(let k=0;k<=K;k++){
+      eta=C.add(eta,C.scale(row[0],weight));
+      weight*=-0.5;
+      const next=[];
+      for(let n=0;n<row.length-1;n++)next.push(C.sub(row[n+1],row[n]));
+      row=next;
+    }
+    return eta;
+  }
+  function czeta(s){
+    const eta=ceta(s);
+    const twoPow=C.pow(c(2,0),c(1-s.re,-s.im));
+    return C.div(eta,C.sub(c(1,0),twoPow));
+  }
+  function cxi(s){
+    const half=C.scale(C.mul(s,C.sub(s,c(1,0))),0.5);
+    const piPow=C.exp(C.scale(c(-s.re/2,-s.im/2),Math.log(Math.PI)));
+    const g=cgamma(c(s.re/2,s.im/2));
+    const z=czeta(s);
+    return C.mul(C.mul(C.mul(half,piPow),g),z);
+  }
+  function xiAt(t){return cxi(c(0.5,t));}
+  function fmt(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-4||Math.abs(v)>=1e5)return v.toExponential(6);return v.toFixed(12);}
+  function evaluate(t){
+    const v=xiAt(t);
+    const h=1e-4,h2=1e-3;
+    const aPlus=xiAt(t+h).re,aMinus=xiAt(t-h).re,a0=v.re;
+    const a2Plus=xiAt(t+h2).re,a2Minus=xiAt(t-h2).re;
+    const dA=(aPlus-aMinus)/(2*h);
+    const d2A=(a2Plus-2*a0+a2Minus)/(h2*h2);
+    const xp=cxi(c(0.5+h,t)),xm=cxi(c(0.5-h,t));
+    const Xprime=C.scale(C.sub(xp,xm),1/(2*h));
+    const L=dA*dA-a0*d2A;
+    return {t,A:a0,Im:v.im,ReXp:Xprime.re,minusImXp:-Xprime.im,dA,d2A,L};
+  }
+  const X1=t=>70+(t+15)/30*580;
+  const X2=t=>70+t/30*580;
+  const XL=t=>70+t/15*580;
+  let y1min=0,y1max=1,lmin=-18,lmax=0,Lmin=0,Lmax=1;
+  function curveA(){
+    let d='',vals=[],lo=Infinity,hi=-Infinity;
+    for(let i=0;i<=120;i++){
+      const t=-15+i*0.25,v=xiAt(t).re;
+      vals.push([t,v]);
+      if(v<lo)lo=v;if(v>hi)hi=v;
+    }
+    const pad=(hi-lo)*0.08||0.1;lo-=pad;hi+=pad;
+    y1min=lo;y1max=hi;
+    const Y=v=>300-(v-lo)/(hi-lo)*250;
+    vals.forEach(([t,v],i)=>{d+=(i?'L':'M')+X1(t).toFixed(2)+' '+Y(v).toFixed(2)+' ';});
+    const zeroY=Y(0);
+    const zeroLine=document.getElementById('zero-line');
+    if(lo<0&&hi>0){
+      zeroLine.setAttribute('y1',zeroY.toFixed(2));zeroLine.setAttribute('y2',zeroY.toFixed(2));
+      zeroLine.setAttribute('stroke','#8ea4c7');
+    }else{
+      zeroLine.setAttribute('stroke','none');
+    }
+    document.getElementById('y-max-label').textContent=hi.toFixed(4);
+    document.getElementById('y-min-label').textContent=lo.toFixed(4);
+    document.getElementById('y-max-label').setAttribute('y',(Y(y1max)+4).toFixed(2));
+    document.getElementById('y-min-label').setAttribute('y',(Y(y1min)+4).toFixed(2));
+    return {d,Y};
+  }
+  function curveLog(){
+    let d='',vals=[];
+    for(let i=0;i<=120;i++){
+      const t=i*0.25,v=Math.abs(xiAt(t).re);
+      const lv=v>0?Math.log10(v):-18;
+      vals.push([t,Math.max(-18,Math.min(0,lv))]);
+    }
+    const Y=lv=>300-(lv+18)/18*250;
+    vals.forEach(([t,lv],i)=>{d+=(i?'L':'M')+X2(t).toFixed(2)+' '+Y(lv).toFixed(2)+' ';});
+    return {d,Y};
+  }
+  function curveL(){
+    let d='',vals=[],lo=Infinity,hi=-Infinity;
+    for(let i=0;i<=60;i++){
+      const t=i*0.25,e=evaluate(t);
+      vals.push([t,e.L]);
+      if(e.L<lo)lo=e.L;if(e.L>hi)hi=e.L;
+    }
+    Lmin=lo;Lmax=hi;
+    const pad=(Lmax-Lmin)*0.1||1e-6;Lmin-=pad;Lmax+=pad;
+    const Y=v=>240-(v-Lmin)/(Lmax-Lmin)*190;
+    vals.forEach(([t,v],i)=>{d+=(i?'L':'M')+XL(t).toFixed(2)+' '+Y(v).toFixed(2)+' ';});
+    return {d,Y};
+  }
+  const cA=curveA(),cLog=curveLog(),cL=curveL();
+  document.getElementById('a-curve').setAttribute('d',cA.d);
+  document.getElementById('log-curve').setAttribute('d',cLog.d);
+  document.getElementById('l-curve').setAttribute('d',cL.d);
+  const notes=[
+    'Schritt 1: A(t)=Re ξ(½+it) ist die angezeigte Größe; die Definitionskette xi→X→A ist entfalten.',
+    'Schritt 2: A_real erzwingt formal Im ξ(½+it)=0; der Im-Anzeigewert ist der numerische Konsistenzcheck.',
+    'Schritt 3: X_deriv_axis erzwingt formal Re X′(it)=0; die Re-Anzeige von X′(it) ist der Konsistenzcheck.',
+    'Schritt 4: A_derivative sagt A′(t)=−Im X′(it); Zentraldifferenz und reelle Richtungsdifferenz werden verglichen.',
+    'Schritt 5: A_second bindet A″(t) an −Re X″(it); die zweite Differenz wird angezeigt.',
+    'Schritt 6: laguerre_boundary/limit machen L(t)=A′²−A·A″ zum exakten Randterm von P; positives L an Stichproben ist kein Beweis.'
+  ];
+  const panels=['definition-panel','areal-panel','axis-panel','derivative-panel','second-panel','laguerre-panel'];
+  function update(){
+    const t=Number(tInput.value),e=evaluate(t);
+    const px1=X1(Math.max(-15,Math.min(15,t))),py1=cA.Y(e.A);
+    const pt=document.getElementById('a-point');
+    pt.setAttribute('cx',px1);pt.setAttribute('cy',Math.max(50,Math.min(300,py1)));
+    const m1=document.getElementById('t-marker');
+    m1.setAttribute('x1',px1);m1.setAttribute('x2',px1);
+    const lv=e.A!==0?Math.log10(Math.abs(e.A)):-18;
+    const lvc=Math.max(-18,Math.min(0,lv));
+    const px2=X2(Math.max(0,Math.min(30,t))),py2=cLog.Y(lvc);
+    const lp=document.getElementById('log-point');
+    lp.setAttribute('cx',px2);lp.setAttribute('cy',Math.max(50,Math.min(300,py2)));
+    const m2=document.getElementById('log-marker');
+    m2.setAttribute('x1',px2);m2.setAttribute('x2',px2);
+    const pxL=XL(Math.max(0,Math.min(15,t))),pyL=cL.Y(e.L);
+    const lpt=document.getElementById('l-point');
+    lpt.setAttribute('cx',pxL);lpt.setAttribute('cy',Math.max(50,Math.min(240,pyL)));
+    document.getElementById('calc').textContent=
+      't='+String(Number(t.toPrecision(12)))+'\n'+
+      'A(t)=Re ξ(½+it)='+fmt(e.A)+'\n'+
+      'Im ξ(½+it)='+fmt(e.Im)+'   (A_real: formal 0)\n'+
+      'Re X′(it)='+fmt(e.ReXp)+'   (X_deriv_axis: formal 0)\n'+
+      'A′(t) Zentraldifferenz='+fmt(e.dA)+'\n'+
+      '−Im X′(it) reelle Richtung='+fmt(e.minusImXp)+'   (A_derivative: formal gleich)\n'+
+      'A″(t)='+fmt(e.d2A)+'\n'+
+      'L(t)=A′²−A·A″='+fmt(e.L)+'   (laguerre_boundary: formaler Randterm)';
+    panels.forEach((id,i)=>{document.getElementById(id).style.borderColor=i===currentStep?'#78dce8':'#31405e';});
+    document.getElementById('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+  }
+  function preset(t){tInput.value=String(t);manual=true;update();}
+  tInput.oninput=()=>{manual=true;update();};
+  document.getElementById('preset-zero').onclick=()=>preset(0);
+  document.getElementById('preset-five').onclick=()=>preset(5);
+  document.getElementById('preset-zero1').onclick=()=>preset(14.134725141734695);
+  document.getElementById('preset-zero2').onclick=()=>preset(21.022039638771552);
+  player.addEventListener('proofstep',event=>{
+    const presets=[0,3,5,5,10,0];
+    const detail=event.detail||{};
+    const requested=Number.isInteger(detail.index)?detail.index:0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    if(!manual){tInput.value=String(presets[currentStep]);}
+    update();
+  });
+  document.getElementById('copy-proof').onclick=async()=>{
+    const status=document.getElementById('copy-status');
+    try{await navigator.clipboard.writeText(document.getElementById('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  update();
+})();
+</script></body></html>

@@ -1,0 +1,20 @@
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.rh_iff_X","type":"RiemannHypothesis ↔ ∀ (z : ℂ), RHPhaseParity.X z = 0 → z.re = 0"}
+MV_ROW {"axioms":["propext"],"name":"RHPhaseParity.rh_iff_X._simp_1_2","type":"∀ {G : Type u_3} [inst : AddGroup G] {a b : G}, (a - b = 0) = (a = b)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_zero_iff_nontrivial","type":"∀ (s : ℂ), RHPhaseParity.xi s = 0 ↔ riemannZeta s = 0 ∧ (¬∃ n, s = -2 * (↑n + 1)) ∧ s ≠ 1"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_neg","type":"∀ (z : ℂ), RHPhaseParity.X (-z) = RHPhaseParity.X z"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_entire","type":"Differentiable ℂ RHPhaseParity.X"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_entire","type":"Differentiable ℂ RHPhaseParity.xi"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_at_poles","type":"RHPhaseParity.xi 0 = 1 / 2 ∧ RHPhaseParity.xi 1 = 1 / 2"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_order","type":"∀ {z : ℂ},\n  0 < (1 / 2 + z).re → (1 / 2 + z).re < 1 → analyticOrderAt RHPhaseParity.X z = analyticOrderAt riemannZeta (1 / 2 + z)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_real_pos","type":"∀ (x : ℝ), 0 < (RHPhaseParity.X ↑x).re"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_conj","type":"∀ (z : ℂ), RHPhaseParity.X ((starRingEnd ℂ) z) = (starRingEnd ℂ) (RHPhaseParity.X z)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X.eq_1","type":"∀ (z : ℂ), RHPhaseParity.X z = RHPhaseParity.xi (1 / 2 + z)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_eq_zeta","type":"∀ {s : ℂ}, 0 < s.re → s ≠ 1 → RHPhaseParity.xi s = s * (s - 1) / 2 * s.Gammaℝ * riemannZeta s"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_nonzero_right","type":"∀ {s : ℂ}, 1 ≤ s.re → RHPhaseParity.xi s ≠ 0"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_zero_strip","type":"∀ {s : ℂ}, RHPhaseParity.xi s = 0 → 0 < s.re ∧ s.re < 1"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_one_sub","type":"∀ (s : ℂ), RHPhaseParity.xi (1 - s) = RHPhaseParity.xi s"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_zero_ne","type":"RHPhaseParity.X 0 ≠ 0"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi.eq_1","type":"∀ (s : ℂ), RHPhaseParity.xi s = 2 * ThetaXiContinuation.mellinExtension s"}
+MV_ROW {"axioms":["propext"],"name":"RHPhaseParity.xi._proof_1","type":"(1 + 1).AtLeastTwo"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.xi_eq_completed","type":"∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → RHPhaseParity.xi s = s * (s - 1) / 2 * completedRiemannZeta s"}
+MV_END 19

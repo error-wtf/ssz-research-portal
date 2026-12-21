@@ -1,0 +1,309 @@
+{
+  "base": "http://127.0.0.1:46065",
+  "checks": [
+    {
+      "name": "exactly one declaration kernel record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "exact public kernel name",
+      "ok": true,
+      "detail": "RHPhaseParity.A"
+    },
+    {
+      "name": "exact module and kind",
+      "ok": true,
+      "detail": "{'module': 'XiPhase', 'kind': 'def'}"
+    },
+    {
+      "name": "exact elaborated type",
+      "ok": true,
+      "detail": "Real → Real"
+    },
+    {
+      "name": "exact type dependencies",
+      "ok": true,
+      "detail": "['Real']"
+    },
+    {
+      "name": "standard axioms only",
+      "ok": true,
+      "detail": "['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "public non-internal record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proof deps contain X and Complex.re",
+      "ok": true,
+      "detail": "['Real', 'Complex.re', 'RHPhaseParity.X', 'HMul.hMul', 'Complex', 'instHMul', 'Complex.instMul', 'Complex.ofReal', 'Complex.I']"
+    },
+    {
+      "name": "six individually authored steps",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "page shows exact kernel name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page shows elaborated type",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page marks definition not RH proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states open sign hypothesis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: def A",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem A_real",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem X_deriv_axis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem A_derivative",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem A_second",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem laguerre_boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem laguerre_limit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default t is 0",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A(0) matches 50-digit mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.497120778188, 'mpmath': 0.4971207781883141}"
+    },
+    {
+      "name": "A(0) matches independent literal",
+      "ok": true,
+      "detail": "0.497120778188"
+    },
+    {
+      "name": "Im xi(1/2) numerically zero (A_real consistency)",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "Re X'(0) numerically zero (X_deriv_axis consistency)",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A'(0) numerically zero (evenness consistency)",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A''(0) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': -0.022971943792, 'mpmath': -0.02297194431514544}"
+    },
+    {
+      "name": "L(0) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.011419830574, 'mpmath': 0.011419830834443718}"
+    },
+    {
+      "name": "preset t=5 displayed",
+      "ok": true,
+      "detail": "5.0"
+    },
+    {
+      "name": "A(5) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.275549997344, 'mpmath': 0.2755499973442042}"
+    },
+    {
+      "name": "A(5) matches independent literal",
+      "ok": true,
+      "detail": "0.275549997344"
+    },
+    {
+      "name": "A'(5) central difference matches mpmath",
+      "ok": true,
+      "detail": "{'browser': -0.066507323548, 'mpmath': -0.06650732355755262}"
+    },
+    {
+      "name": "-Im X'(5) real-direction matches mpmath A'(5)",
+      "ok": true,
+      "detail": "{'browser': -0.066507323568, 'mpmath': -0.06650732355755262}"
+    },
+    {
+      "name": "A_derivative cross-check: both browser computations agree",
+      "ok": true,
+      "detail": "{'dA': -0.066507323548, 'minusImXp': -0.066507323568}"
+    },
+    {
+      "name": "A''(5) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.001487161783, 'mpmath': 0.0014871611544775185}"
+    },
+    {
+      "name": "L(5) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.00401343666, 'mpmath': 0.004013436834622309}"
+    },
+    {
+      "name": "Im xi(1/2+5i) numerically zero",
+      "ok": true,
+      "detail": "5.551115e-17"
+    },
+    {
+      "name": "Re X'(5i) numerically zero",
+      "ok": true,
+      "detail": "1.387779e-12"
+    },
+    {
+      "name": "preset displays exact first ordinate",
+      "ok": true,
+      "detail": "14.1347251417"
+    },
+    {
+      "name": "A vanishes at first ordinate (browser)",
+      "ok": true,
+      "detail": "6.208914e-18"
+    },
+    {
+      "name": "A vanishes at first ordinate (mpmath)",
+      "ok": true,
+      "detail": "-1.1624670316582245e-18"
+    },
+    {
+      "name": "A'(t1) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': -0.001382719091, 'mpmath': -0.0013827190892162528}"
+    },
+    {
+      "name": "L(t1) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 1.911912e-06, 'mpmath': 1.9119120796830255e-06}"
+    },
+    {
+      "name": "preset displays exact second ordinate",
+      "ok": true,
+      "detail": "21.0220396388"
+    },
+    {
+      "name": "A vanishes at second ordinate (browser)",
+      "ok": true,
+      "detail": "-2.177465e-17"
+    },
+    {
+      "name": "A vanishes at second ordinate (mpmath)",
+      "ok": true,
+      "detail": "-4.493417116002926e-20"
+    },
+    {
+      "name": "A(-5) equals A(5) numerically (X_neg consistency)",
+      "ok": true,
+      "detail": "{'A(-5)': 0.275549997344, 'A(5)': 0.275549997344}"
+    },
+    {
+      "name": "marker moves with parameter",
+      "ok": true,
+      "detail": "{'old': '456.66666666666663', 'new': '553.3333333333334'}"
+    },
+    {
+      "name": "A(10) matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.037967850311, 'mpmath': 0.037967850310935684}"
+    },
+    {
+      "name": "A(10) matches independent literal",
+      "ok": true,
+      "detail": "0.037967850311"
+    },
+    {
+      "name": "player starts at step one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player advances to A_real step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player reaches X_deriv_axis step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player reaches laguerre step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player moves backwards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual parameter is not overwritten",
+      "ok": true,
+      "detail": "t=7.5\nA(t)=Re ξ(½+it)=0.126429357259\nIm ξ(½+it)=7.771561e-16   (A_real: formal 0)\nRe X′(it)=-2.775558e-13   (X_deriv_axis: formal 0)\nA′(t) Zentraldifferenz=-0.048956092482\n−Im X′(it) reelle Richtung=-0.048956092485   (A_derivative: formal gleich)\nA″(t)=0.010632542735\nL(t)=A′²−A·A″=0.001052433447   (laguerre_boundary: formaler Randterm)"
+    },
+    {
+      "name": "player reset works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile has no horizontal overflow",
+      "ok": true,
+      "detail": "{'scroll': 390, 'inner': 390}"
+    },
+    {
+      "name": "mobile preset updates mathematics",
+      "ok": true,
+      "detail": "6.208914e-18"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responseErrors": [],
+  "screenshots": [
+    "xi-phase-a-explorer-desktop.png",
+    "xi-phase-a-laguerre-desktop.png",
+    "xi-phase-a-mobile.png"
+  ],
+  "ok": true
+}

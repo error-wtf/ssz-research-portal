@@ -1,0 +1,14 @@
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.rh_of_P_region","type":"(∀ (x t : ℝ), 0 < x → x < 1 / 2 → 1 / 5 < t → 0 ≤ RHPhaseParity.P x t) → RiemannHypothesis"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.P_axis","type":"∀ (t : ℝ), RHPhaseParity.P 0 t = 0"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.P_height","type":"∀ (x t : ℝ), RHPhaseParity.P x (-t) = RHPhaseParity.P x t"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.P.eq_1","type":"∀ (x t : ℝ),\n  RHPhaseParity.P x t =\n    (deriv RHPhaseParity.X (↑x + ↑t * Complex.I) * (starRingEnd ℂ) (RHPhaseParity.X (↑x + ↑t * Complex.I))).re"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_horizontal","type":"∀ (x t : ℝ), HasDerivAt (fun u => RHPhaseParity.X (↑u + ↑t * Complex.I)) (deriv RHPhaseParity.X (↑x + ↑t * Complex.I)) x"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.P_horizontal","type":"∀ (x t : ℝ), RHPhaseParity.P (-x) t = -RHPhaseParity.P x t"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.rh_of_P","type":"(∀ (x t : ℝ), 0 < x → 0 ≤ RHPhaseParity.P x t) → RiemannHypothesis"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_nonzero_of_P","type":"∀ {t R a : ℝ},\n  0 < a → a < R → (∀ (x : ℝ), 0 < x → x < R → 0 ≤ RHPhaseParity.P x t) → RHPhaseParity.X (↑a + ↑t * Complex.I) ≠ 0"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.P_monoOn","type":"∀ {t R : ℝ},\n  (∀ (x : ℝ), 0 < x → x < R → 0 ≤ RHPhaseParity.P x t) →\n    MonotoneOn (fun u => ‖RHPhaseParity.X (↑u + ↑t * Complex.I)‖ ^ 2) (Set.Ioo 0 R)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_deriv_conj","type":"∀ (z : ℂ), deriv RHPhaseParity.X ((starRingEnd ℂ) z) = (starRingEnd ℂ) (deriv RHPhaseParity.X z)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.normSq_horizontal","type":"∀ (x t : ℝ), HasDerivAt (fun u => ‖RHPhaseParity.X (↑u + ↑t * Complex.I)‖ ^ 2) (2 * RHPhaseParity.P x t) x"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_deriv_neg","type":"∀ (z : ℂ), deriv RHPhaseParity.X (-z) = -deriv RHPhaseParity.X z"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.P_ratio","type":"∀ (x t : ℝ),\n  RHPhaseParity.X (↑x + ↑t * Complex.I) ≠ 0 →\n    RHPhaseParity.P x t / ‖RHPhaseParity.X (↑x + ↑t * Complex.I)‖ ^ 2 =\n      (deriv RHPhaseParity.X (↑x + ↑t * Complex.I) / RHPhaseParity.X (↑x + ↑t * Complex.I)).re"}
+MV_END 13

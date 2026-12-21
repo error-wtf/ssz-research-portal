@@ -1,0 +1,93 @@
+theorem RHPhaseParity.A.eq_1 (t : Real) :
+  Eq (RHPhaseParity.A t) (Complex.re (RHPhaseParity.X (HMul.hMul (Complex.ofReal t) Complex.I))) :=
+  _
+
+theorem RHPhaseParity.A_derivative (t : Real) :
+  HasDerivAt RHPhaseParity.A (Neg.neg (Complex.im (deriv RHPhaseParity.X (HMul.hMul (Complex.ofReal t) Complex.I))))
+    t :=
+  _
+
+theorem RHPhaseParity.A_real (t : Real) :
+  Eq (Complex.ofReal (RHPhaseParity.A t)) (RHPhaseParity.X (HMul.hMul (Complex.ofReal t) Complex.I)) :=
+  _
+
+theorem RHPhaseParity.A_second (t : Real) :
+  HasDerivAt (deriv RHPhaseParity.A)
+    (Neg.neg (Complex.re (deriv (deriv RHPhaseParity.X) (HMul.hMul (Complex.ofReal t) Complex.I)))) t :=
+  _
+
+theorem RHPhaseParity.P_derivative (x t : Real) :
+  HasDerivAt (fun (u : Real) => RHPhaseParity.P u t)
+    (HAdd.hAdd
+      (Complex.re
+        (HMul.hMul
+          (deriv (deriv RHPhaseParity.X) (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)))
+          (DFunLike.coe (starRingEnd Complex)
+            (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))))
+      (HPow.hPow
+        (Norm.norm (deriv RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))
+        (OfNat.ofNat 2))) x :=
+  _
+
+theorem RHPhaseParity.X_deriv_axis (t : Real) :
+  Eq (Complex.re (deriv RHPhaseParity.X (HMul.hMul (Complex.ofReal t) Complex.I))) (OfNat.ofNat 0) :=
+  _
+
+theorem RHPhaseParity.laguerre_boundary (t : Real) :
+  HasDerivAt (fun (u : Real) => RHPhaseParity.P u t)
+    (HSub.hSub (HPow.hPow (deriv RHPhaseParity.A t) (OfNat.ofNat 2))
+      (HMul.hMul (RHPhaseParity.A t) (deriv (deriv RHPhaseParity.A) t))) (OfNat.ofNat 0) :=
+  _
+
+theorem RHPhaseParity.laguerre_limit (t : Real) :
+  Filter.Tendsto (fun (u : Real) => HDiv.hDiv (RHPhaseParity.P u t) u)
+    (nhdsWithin (OfNat.ofNat 0) (Compl.compl (Singleton.singleton (OfNat.ofNat 0))))
+    (nhds
+      (HSub.hSub (HPow.hPow (deriv RHPhaseParity.A t) (OfNat.ofNat 2))
+        (HMul.hMul (RHPhaseParity.A t) (deriv (deriv RHPhaseParity.A) t)))) :=
+  _
+
+theorem RHPhaseParity.localLog.eq_1 (z w : Complex) :
+  Eq (RHPhaseParity.localLog z w)
+    (HAdd.hAdd (Complex.log (HDiv.hDiv (RHPhaseParity.X w) (RHPhaseParity.X z))) (Complex.log (RHPhaseParity.X z))) :=
+  _
+
+theorem RHPhaseParity.localLog_deriv :
+  forall {z : Complex},
+  Ne (RHPhaseParity.X z) (OfNat.ofNat 0) → HasDerivAt (RHPhaseParity.localLog z)
+    (HDiv.hDiv (deriv RHPhaseParity.X z) (RHPhaseParity.X z)) z :=
+  _
+
+theorem RHPhaseParity.localLog_exp :
+  forall {z : Complex},
+  Ne (RHPhaseParity.X z) (OfNat.ofNat 0) → Filter.Eventually
+    (fun (w : Complex) => Eq (Complex.exp (RHPhaseParity.localLog z w)) (RHPhaseParity.X w)) (nhds z) :=
+  _
+
+theorem RHPhaseParity.log_norm_horizontal (x t : Real)
+  (h : Ne (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))) (OfNat.ofNat 0)) :
+  HasDerivAt
+    (fun (u : Real) =>
+    Real.log (Norm.norm (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal u) (HMul.hMul (Complex.ofReal t) Complex.I)))))
+    (HDiv.hDiv (RHPhaseParity.P x t)
+      (HPow.hPow (Norm.norm (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))
+        (OfNat.ofNat 2))) x :=
+  _
+
+theorem RHPhaseParity.phase_vertical (x t : Real)
+  (h : Ne (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))) (OfNat.ofNat 0)) :
+  HasDerivAt
+    (fun (v : Real) =>
+    Complex.im
+      (RHPhaseParity.localLog (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))
+        (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal v) Complex.I))))
+    (HDiv.hDiv (RHPhaseParity.P x t)
+      (HPow.hPow (Norm.norm (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))
+        (OfNat.ofNat 2))) t :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

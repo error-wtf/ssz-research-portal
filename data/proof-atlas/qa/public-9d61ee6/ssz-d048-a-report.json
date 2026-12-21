@@ -1,0 +1,449 @@
+{
+  "base": "https://error-wtf.github.io/ssz-research-portal",
+  "checks": [
+    {
+      "name": "exactly one declaration kernel record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "exact public kernel name",
+      "ok": true,
+      "detail": "SSZ.D048.a"
+    },
+    {
+      "name": "exact module and kind",
+      "ok": true,
+      "detail": "{'module': 'Spirale', 'kind': 'def'}"
+    },
+    {
+      "name": "exact elaborated type",
+      "ok": true,
+      "detail": "Real"
+    },
+    {
+      "name": "exact type dependencies",
+      "ok": true,
+      "detail": "['Real']"
+    },
+    {
+      "name": "standard axioms only",
+      "ok": true,
+      "detail": "['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "public non-internal record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proof deps contain phi and pi",
+      "ok": true,
+      "detail": "['HDiv.hDiv', 'Real', 'instHDiv', 'DivInvMonoid.toDiv', 'Real.instDivInvMonoid', 'SSZ.D048.phi', 'HMul.hMul', 'instHMul', 'Real.instMul', 'OfNat.ofNat', 'instOfNatAtLeastTwo', 'Real.instNatCast', 'SSZ.D048.phi._proof_2', 'Real.pi']"
+    },
+    {
+      "name": "six individually authored steps",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "page shows exact kernel name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page shows elaborated type",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page marks mathematical identity not physics proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states SSZ scope separation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: def phi : ℝ :=",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: def a : ℝ := phi /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: def b : ℝ := 2 * log phi / π",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: def r",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem phi_bounds : 16129 / 10000 < phi ∧ p",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem slopes : 0 < a ∧ a < b := by",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem printed : r a 0 0 = 1 ∧ r a 0 π = ex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem modelB : r b π t = phi ^",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem speed_eq : speed k o t = r k o t * √",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem curvature_eq : curvature k o t =",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "examples table has exactly 9 twenty-decimal cells",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "20-decimal table value correct: phi",
+      "ok": true,
+      "detail": "{'page': '1.61803398874989484820', 'reference': '1.61803398874989484820'}"
+    },
+    {
+      "name": "20-decimal table value correct: a",
+      "ok": true,
+      "detail": "{'page': '0.25751810740024193250', 'reference': '0.25751810740024193250'}"
+    },
+    {
+      "name": "20-decimal table value correct: b",
+      "ok": true,
+      "detail": "{'page': '0.30634896253003312212', 'reference': '0.30634896253003312212'}"
+    },
+    {
+      "name": "20-decimal table value correct: exp(phi/4)",
+      "ok": true,
+      "detail": "{'page': '1.49856576972850678363', 'reference': '1.49856576972850678363'}"
+    },
+    {
+      "name": "20-decimal table value correct: exp(phi/2)=r(a,0,pi)",
+      "ok": true,
+      "detail": "{'page': '2.24569936620199201839', 'reference': '2.24569936620199201839'}"
+    },
+    {
+      "name": "20-decimal table value correct: exp(phi)=r(a,0,2pi)",
+      "ok": true,
+      "detail": "{'page': '5.04316564336002865131', 'reference': '5.04316564336002865131'}"
+    },
+    {
+      "name": "20-decimal table value correct: speed(a,0,pi)",
+      "ok": true,
+      "detail": "{'page': '2.31896659657751205238', 'reference': '2.31896659657751205238'}"
+    },
+    {
+      "name": "20-decimal table value correct: curvature(a,0,pi)",
+      "ok": true,
+      "detail": "{'page': '0.43122656508975494589', 'reference': '0.43122656508975494589'}"
+    },
+    {
+      "name": "20-decimal table value correct: arc pi->2pi",
+      "ok": true,
+      "detail": "{'page': '11.21760038066155566497', 'reference': '11.21760038066155566497'}"
+    },
+    {
+      "name": "attribution: exp(phi/4) at t=pi/2 not credited to printed alone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default k is a",
+      "ok": true,
+      "detail": "0.2575181074"
+    },
+    {
+      "name": "default t is 0",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "phi matches 50-digit mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 1.61803398875, 'mpmath': 1.618033988749895}"
+    },
+    {
+      "name": "phi matches independent literal",
+      "ok": true,
+      "detail": "1.61803398875"
+    },
+    {
+      "name": "a matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.2575181074, 'mpmath': 0.25751810740024195}"
+    },
+    {
+      "name": "a matches independent literal",
+      "ok": true,
+      "detail": "0.2575181074"
+    },
+    {
+      "name": "b matches mpmath reference",
+      "ok": true,
+      "detail": "{'browser': 0.30634896253, 'mpmath': 0.30634896253003313}"
+    },
+    {
+      "name": "slopes consistency: displayed a < b",
+      "ok": true,
+      "detail": "{'a': 0.2575181074, 'b': 0.30634896253}"
+    },
+    {
+      "name": "r(k,0,0) = 1 (normalized)",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "name": "X(0) = 1",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "name": "Y(0) = 0",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "growth_quarter matches mpmath (exp(a·π/2)=exp(φ/4))",
+      "ok": true,
+      "detail": "{'browser': 1.498565769729, 'mpmath': 1.4985657697285069}"
+    },
+    {
+      "name": "growth_quarter matches independent literal exp(φ/4)",
+      "ok": true,
+      "detail": "1.498565769729"
+    },
+    {
+      "name": "growth_half matches mpmath (exp(φ/2), printed)",
+      "ok": true,
+      "detail": "{'browser': 2.245699366202, 'mpmath': 2.245699366201992}"
+    },
+    {
+      "name": "growth_half matches independent literal",
+      "ok": true,
+      "detail": "2.245699366202"
+    },
+    {
+      "name": "growth_full matches mpmath (exp(φ), printed)",
+      "ok": true,
+      "detail": "{'browser': 5.04316564336, 'mpmath': 5.043165643360029}"
+    },
+    {
+      "name": "growth_full matches independent literal",
+      "ok": true,
+      "detail": "5.04316564336"
+    },
+    {
+      "name": "quarter_A matches mpmath exp(φ/4)",
+      "ok": true,
+      "detail": "{'browser': 1.498565769729, 'mpmath': 1.4985657697285069}"
+    },
+    {
+      "name": "quarter_B equals phi exactly (modelB/quarters)",
+      "ok": true,
+      "detail": "{'browser': 1.61803398875, 'mpmath': 1.618033988749895}"
+    },
+    {
+      "name": "quarters inequality displayed true",
+      "ok": true,
+      "detail": "quarter_A = 1.498565769729   (exp(a·π/2)=exp(φ/4), Variante A)\nquarter_B = 1.618033988750   (exp(b·π/2)=φ, Variante B)\nquarters_inequality = true   (quarters beweist exp(φ/4) < φ)\nmodelB_factor = 1.618033988750   (φ^(2(t−π)/π) bei t=π+π/2, modelB)"
+    },
+    {
+      "name": "quarters inequality holds numerically",
+      "ok": true,
+      "detail": "{'A': 1.498565769729, 'B': 1.61803398875}"
+    },
+    {
+      "name": "modelB_factor equals phi",
+      "ok": true,
+      "detail": "1.61803398875"
+    },
+    {
+      "name": "speed(a,0,π) matches mpmath (speed_eq)",
+      "ok": true,
+      "detail": "{'browser': 2.318966596578, 'mpmath': 2.318966596577512}"
+    },
+    {
+      "name": "speed matches independent literal",
+      "ok": true,
+      "detail": "2.318966596578"
+    },
+    {
+      "name": "curvature(a,0,π) matches mpmath (curvature_eq)",
+      "ok": true,
+      "detail": "{'browser': 0.43122656509, 'mpmath': 0.43122656508975493}"
+    },
+    {
+      "name": "curvature matches independent literal",
+      "ok": true,
+      "detail": "0.43122656509"
+    },
+    {
+      "name": "arc(0→π) matches mpmath (arc theorem)",
+      "ok": true,
+      "detail": "{'browser': 4.995147858831, 'mpmath': 4.995147858830796}"
+    },
+    {
+      "name": "r(a,0,π) matches mpmath (printed: exp(φ/2))",
+      "ok": true,
+      "detail": "{'browser': 2.245699366202, 'mpmath': 2.245699366201992}"
+    },
+    {
+      "name": "r(a,0,π) matches independent literal exp(φ/2)",
+      "ok": true,
+      "detail": "2.245699366202"
+    },
+    {
+      "name": "preset k=b displayed",
+      "ok": true,
+      "detail": "0.30634896253"
+    },
+    {
+      "name": "growth_quarter(k=b) equals phi exactly",
+      "ok": true,
+      "detail": "{'browser': 1.61803398875, 'phi': 1.618033988749895}"
+    },
+    {
+      "name": "growth_half(k=b) equals phi^2",
+      "ok": true,
+      "detail": "{'browser': 2.61803398875, 'phi^2': 2.618033988749895}"
+    },
+    {
+      "name": "growth_full(k=b) equals phi^4",
+      "ok": true,
+      "detail": "{'browser': 6.85410196625, 'phi^4': 6.854101966249685}"
+    },
+    {
+      "name": "preset t=2π displayed",
+      "ok": true,
+      "detail": "6.28318530718"
+    },
+    {
+      "name": "r(a,0,2π) matches mpmath (printed: exp(φ))",
+      "ok": true,
+      "detail": "{'browser': 5.04316564336, 'mpmath': 5.0431656433600285}"
+    },
+    {
+      "name": "r(a,0,2π) matches independent literal exp(φ)",
+      "ok": true,
+      "detail": "5.04316564336"
+    },
+    {
+      "name": "X(a,0,2π) = r (cos 2π = 1)",
+      "ok": true,
+      "detail": "{'X': 5.04316564336, 'r': 5.04316564336}"
+    },
+    {
+      "name": "Y(a,0,2π) numerically zero (sin 2π = 0)",
+      "ok": true,
+      "detail": "1.66817042e-14"
+    },
+    {
+      "name": "growth ratio r(t+π/2)/r(t) equals displayed growth_quarter (growth theorem)",
+      "ok": true,
+      "detail": "{'ratio': 1.4985657697285117, 'growth_quarter': 1.498565769729}"
+    },
+    {
+      "name": "marker moves with parameter",
+      "ok": true,
+      "detail": "{'old': '285.60', 'new': '262.24'}"
+    },
+    {
+      "name": "marker geometry: m3 (t=2π, r=e^φ) right of m0 (t=0, r=1) right of m2 (t=π)",
+      "ok": true,
+      "detail": "{'m0': 405.61, 'm2': 257.58, 'm3': 590.0}"
+    },
+    {
+      "name": "slider extreme k=0.5,t=2π: r finite and matches mpmath e^π",
+      "ok": true,
+      "detail": "{'browser': 23.140692632779, 'mpmath': 23.140692632779267}"
+    },
+    {
+      "name": "slider extreme r equals independent literal e^π",
+      "ok": true,
+      "detail": "23.140692632779"
+    },
+    {
+      "name": "player starts at step one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player advances to phi_bounds step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player reaches metric step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player moves backwards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual parameter is not overwritten",
+      "ok": true,
+      "detail": "phi = 1.618033988750          (Goldener Schnitt, (1+√5)/2)\na = 0.257518107400            (φ/(2π), diese Definition)\nb = 0.306348962530            (2·ln φ/π; slopes: 0 < a < b)\nk = 0.3              (aktueller Wachstumsparameter)\nt = 4.71238898038              (aktueller Winkel; o=0)\nr = 4.111207142885            (r(k,0,t)=exp(k·t))\nX = -7.55216500e-16            (r·cos t)\nY = -4.111207142885            (r·sin t)\ngrowth_quarter = 1.601977651282   (exp(k·π/2), Viertelumdrehung)\ngrowth_half = 2.566332395208      (exp(k·π), halbe Umdrehung)\ngrowth_full = 6.586061962695      (exp(k·2π), volle Umdrehung)"
+    },
+    {
+      "name": "player reset works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player preset values applied after reset (step 4: k=a, t=2π)",
+      "ok": true,
+      "detail": "{'step': 'Schritt 4/6', 'k': 0.2575181074, 't': 6.28318530718}"
+    },
+    {
+      "name": "player preset values applied (step 5: k=b, t=3π/2)",
+      "ok": true,
+      "detail": "{'step': 'Schritt 5/6', 'k': 0.30634896253, 't': 4.71238898038}"
+    },
+    {
+      "name": "mobile has no horizontal overflow",
+      "ok": true,
+      "detail": "{'scroll': 390, 'inner': 390}"
+    },
+    {
+      "name": "mobile preset updates mathematics",
+      "ok": true,
+      "detail": "{'browser': 5.04316564336, 'mpmath': 5.0431656433600285}"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responseErrors": [],
+  "screenshots": [
+    "ssz-d048-a-spiral-desktop.png",
+    "ssz-d048-a-metric-desktop.png",
+    "ssz-d048-a-mobile.png"
+  ],
+  "ok": true
+}

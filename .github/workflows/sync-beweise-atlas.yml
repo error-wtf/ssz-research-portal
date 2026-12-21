@@ -1,0 +1,47 @@
+name: Sync Proof Atlas & 14-Field Queue from beweise
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-beweise-atlas
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ssz-research-portal
+        uses: actions/checkout@v4
+        with:
+          path: portal
+      - name: Checkout beweise (main)
+        uses: actions/checkout@v4
+        with:
+          repository: error-wtf/beweise
+          ref: main
+          path: beweise
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rebuild Proof Atlas and 14-field completeness queue
+        working-directory: portal
+        env:
+          BEWEISE_REPO: ${{ github.workspace }}/beweise
+        run: |
+          python3 scripts/build_proof_atlas.py
+          python3 scripts/build_atlas_queue.py
+      - name: Commit and push if updated
+        working-directory: portal
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/proof-atlas/
+            git commit -m "Auto-sync Proof Atlas & 14-field queue from beweise@$(git -C ../beweise rev-parse --short HEAD)"
+            git push origin main
+          else
+            echo "Already up to date."
+          fi

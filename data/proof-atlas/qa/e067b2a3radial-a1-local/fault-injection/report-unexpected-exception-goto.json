@@ -1,0 +1,51 @@
+{
+  "base": "http://127.0.0.1:9",
+  "checks": [
+    {
+      "name": "exactly one declaration kernel record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "exact public kernel name",
+      "ok": true,
+      "detail": "E067B2A3Radial.a1"
+    },
+    {
+      "name": "exact module and kind",
+      "ok": true,
+      "detail": "{'module': 'E067B2A3Radial', 'kind': 'def'}"
+    },
+    {
+      "name": "exact elaborated type",
+      "ok": true,
+      "detail": "(Real → Real) → (Real → Real) → Real → Real"
+    },
+    {
+      "name": "exact type dependencies",
+      "ok": true,
+      "detail": "['Real']"
+    },
+    {
+      "name": "standard axioms only",
+      "ok": true,
+      "detail": "['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "public non-internal record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proof deps contain q and the module-shared literal proof",
+      "ok": true,
+      "detail": "['Real', 'HDiv.hDiv', 'instHDiv', 'DivInvMonoid.toDiv', 'Real.instDivInvMonoid', 'HMul.hMul', 'instHMul', 'Real.instMul', 'Neg.neg', 'Real.instNeg', 'HPow.hPow', 'Nat', 'instHPow', 'NPow.toPow', 'Monoid.toNPow', 'Real.instMonoid', 'OfNat.ofNat', 'instOfNatNat', 'E067B2A3Radial.q', 'instOfNatAtLeastTwo', 'Real.instNatCast', 'E067B2A3Radial.F._proof_1']"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responseErrors": [],
+  "screenshots": [],
+  "failure": "unexpected Error: Page.goto: net::ERR_UNSAFE_PORT at http://127.0.0.1:9/proofs/e067b2a3radial-a1.html\nCall log:\n  - navigating to \"http://127.0.0.1:9/proofs/e067b2a3radial-a1.html\", waiting until \"domcontentloaded\"\n",
+  "ok": false
+}

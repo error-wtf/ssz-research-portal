@@ -1,0 +1,66 @@
+theorem E067B2A3Radial.F._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem E067B2A3Radial.a3_eq_closed (f h p φ : Real → Real) :
+  Eq (E067B2A3Radial.a3 f h p φ)
+    (fun (r : Real) =>
+    HMul.hMul (E067B2A3Radial.q f h r)
+      (HSub.hSub (HDiv.hDiv (HMul.hMul (p r) (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+        (HDiv.hDiv (HMul.hMul r (E067B2A3Radial.F φ r)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem E067B2A3Radial.hasDerivAt_F :
+  forall {φ : Real → Real} {r dφ : Real},
+  HasDerivAt φ dφ r → HasDerivAt (E067B2A3Radial.F φ) (Neg.neg dφ) r :=
+  _
+
+theorem E067B2A3Radial.hasDerivAt_a3_expanded :
+  forall {f h p φ : Real → Real} {r df dh dp dφ : Real},
+  HasDerivAt f df r → HasDerivAt h dh r → HasDerivAt p dp r → HasDerivAt φ dφ r → LT.lt (OfNat.ofNat 0)
+      (HMul.hMul (f r) (h r)) →
+  HasDerivAt (E067B2A3Radial.a3 f h p φ)
+    (HAdd.hAdd
+      (HMul.hMul
+        (HDiv.hDiv (HAdd.hAdd (HMul.hMul df (h r)) (HMul.hMul (f r) dh))
+          (HMul.hMul (OfNat.ofNat 2) (E067B2A3Radial.q f h r)))
+        (HSub.hSub (HDiv.hDiv (HMul.hMul (p r) (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (HDiv.hDiv (HMul.hMul r (E067B2A3Radial.F φ r)) (OfNat.ofNat 2))))
+      (HMul.hMul (E067B2A3Radial.q f h r)
+        (HAdd.hAdd
+          (HSub.hSub
+            (HAdd.hAdd (HDiv.hDiv (HMul.hMul dp (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+              (HDiv.hDiv (HMul.hMul (p r) r) (OfNat.ofNat 2))) (HDiv.hDiv (E067B2A3Radial.F φ r) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HMul.hMul r dφ) (OfNat.ofNat 2))))) r :=
+  _
+
+theorem E067B2A3Radial.hasDerivAt_a3_profile :
+  forall {f h φ : Real → Real} {r df dh dφ d₂φ : Real},
+  HasDerivAt f df r → HasDerivAt h dh r → HasDerivAt φ dφ r → HasDerivAt (deriv φ) d₂φ r → LT.lt
+      (OfNat.ofNat 0) (HMul.hMul (f r) (h r)) →
+  HasDerivAt (E067B2A3Radial.a3 f h (deriv φ) φ)
+    (HAdd.hAdd
+      (HMul.hMul
+        (HDiv.hDiv (HAdd.hAdd (HMul.hMul df (h r)) (HMul.hMul (f r) dh))
+          (HMul.hMul (OfNat.ofNat 2) (E067B2A3Radial.q f h r)))
+        (HSub.hSub (HDiv.hDiv (HMul.hMul dφ (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (HDiv.hDiv (HMul.hMul r (E067B2A3Radial.F φ r)) (OfNat.ofNat 2))))
+      (HMul.hMul (E067B2A3Radial.q f h r)
+        (HAdd.hAdd
+          (HSub.hSub
+            (HAdd.hAdd (HDiv.hDiv (HMul.hMul d₂φ (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+              (HDiv.hDiv (HMul.hMul dφ r) (OfNat.ofNat 2))) (HDiv.hDiv (E067B2A3Radial.F φ r) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HMul.hMul r dφ) (OfNat.ofNat 2))))) r :=
+  _
+
+theorem E067B2A3Radial.hasDerivAt_q :
+  forall {f h : Real → Real} {r df dh : Real},
+  HasDerivAt f df r → HasDerivAt h dh r → LT.lt (OfNat.ofNat 0) (HMul.hMul (f r) (h r)) → HasDerivAt
+    (E067B2A3Radial.q f h)
+    (HDiv.hDiv (HAdd.hAdd (HMul.hMul df (h r)) (HMul.hMul (f r) dh))
+      (HMul.hMul (OfNat.ofNat 2) (E067B2A3Radial.q f h r))) r :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

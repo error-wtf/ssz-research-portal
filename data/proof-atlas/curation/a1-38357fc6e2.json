@@ -1,0 +1,56 @@
+{
+  "id": "a1-38357fc6e2",
+  "fullName": "E067B2A3Radial.a1",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "5be7d44901c9600f",
+  "fullSourceSha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/e067b2a3radial_a1.jsonl",
+    "recordName": "E067B2A3Radial.a1",
+    "sha256": "041c5d6348c7e82f4b40cc65dee0162caf91d9f9668e8d877dc7a1b9272e8427",
+    "fullExportPath": "data/proof-atlas/evidence/a1_radial_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "7a75773eae0a2b86ae150c6ff8a61cbf46ec8b2b91cb3007607a0818f242624d"
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/a1_radial_replay_91657a9/receipt.json",
+    "sha256": "e6c3adfada062d4a3c601190a6ecf5b744cdbc9d221b8c3ebf87d821ae367e3d",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a1_radial_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "fcaf50ef924bb3cd102cf2aa0d4a16fc1922b684e0a145917850340a724f5dbb"
+    },
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean (Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/E067B2A3Radial, STRENG_NANODA, exit 0, 6 Deklarationen nanoda); abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft. Namespace-Eindeutigkeit im Receipt verifiziert (genau eine Quelldatei; .audit/altbestand-Kopie byte-identisch)."
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a1_radial_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "17857ec9c82e98d706944a2667dad02f129b1c2a5cb1039b6f6bc8f41e5aacc1"
+  },
+  "detailPage": {
+    "path": "proofs/e067b2a3radial-a1.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/e067b2a3radial-a1.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/e067b2a3radial-a1.html",
+    "anchor": "visualization"
+  },
+  "explanation": "a1(f,h)(r) = −r²·q(f,h)(r)/2 mit q(f,h)(r) = √(f(r)·h(r)) ist der funktionale radiale Slot der neutralen P5-Slot-Konvention im Modul E067B2A3Radial (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/5be7d44901c9, Domain ssz-versions): Im Gegensatz zur abstrakten TotDeriv-Variante sind f, h, φ, p konkrete Funktionsprofile ℝ→ℝ und q das geometrische Mittel zweier Profile. Das Modul beweist die punktweise Ring-Identität a3_eq_closed (a3 = q·(p·r²/4 − r·F/2)) sowie echte Analysis-Sätze mit HasDerivAt: hasDerivAt_F, hasDerivAt_q (Wurzel-Kettenregel mit Voraussetzung 0 < f·h), hasDerivAt_a3_expanded (Ableitung über die geschlossene Form) und hasDerivAt_a3_profile (physikalischer Slot p = deriv φ mit zweiter Ableitung). Der interaktive Profil-Explorer zeigt alle Slots mit veränderbaren Profilkoeffizienten (f=(r+a)², h=(r+c)², φ=r²+e·r, p=g·r bzw. p=φ′) und dem Residuum a3 − a3closed; das Ableitungs-Labor rechnet die Satzformel (geschlossene Form) gegen eine direkte Gegenprobe auf der Definition (ausdrücklich kein formaler Satz des Moduls) und zeigt den Voraussetzung-Status 0 < f·h (bei Verletzung n/a). Der Modulkommentar erklärt die Profile ausdrücklich zu Hypothesen (not a derivation of the background from the action). Der Namespace E067B2A3Radial ist eindeutig (genau eine Quelldatei; .audit/altbestand-Kopie byte-identisch) — keine FullName-Kollision wie bei TotDeriv.a1. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "derivation": [
+    "Funktionale Slot-Definitionen: F(φ)(r) = 2−φ(r), q(f,h)(r) = √(f(r)·h(r)) (geometrisches Mittel), a1(f,h)(r) = −r²·q(f,h)(r)/2 (E067B2A3Radial.lean:13, Zieldefinition), a4 = F·q/2, a3 = −p·a1/2 − r·a4; die Profile f, h, φ, p sind funktionale Eingaben ℝ→ℝ und laut Modulkommentar Hypothesen, keine Herleitung aus einer Wirkung.",
+    "a3_eq_closed: a3 f h p φ = fun r => q f h r·(p r·r²/4 − r·F φ r/2) punktweise via funext r, unfold a3 a1 a4, ring — beide Seiten dasselbe Polynom in den Profilwerten; das Residuum im Profil-Explorer ist die numerische Entsprechung (exakt 0 in rationaler Arithmetik).",
+    "hasDerivAt_F und hasDerivAt_q: aus HasDerivAt φ dφ r folgt HasDerivAt (F φ) (−dφ) r (const_sub); aus HasDerivAt f df r, HasDerivAt h dh r und der Voraussetzung 0 < f r·h r folgt HasDerivAt (q f h) ((df·h r + f r·dh)/(2·q f h r)) r via (hf.mul hh).sqrt — die Wurzel-Kettenregel; das Labor zeigt den Voraussetzung-Status (bei a=c=r=0 verletzt → n/a).",
+    "hasDerivAt_a3_expanded: nach rw [a3_eq_closed] Produktregel auf die geschlossene Form: D(a3) = Dq·(p·r²/4 − r·F/2) + q·(dp·r²/4 + p·r/2 − F/2 + r·dφ/2) mit D(F φ) = −dφ; das Labor rechnet diese Satzformel (Formel).",
+    "hasDerivAt_a3_profile: der physikalische Slot p = deriv φ (Modulkommentar) ersetzt p durch deriv φ und verlangt zusätzlich HasDerivAt (deriv φ) d₂φ r (zweite Ableitung); Formel: Dq·(dφ·r²/4 − r·F/2) + q·(d₂φ·r²/4 + dφ·r/2 − F/2 + r·dφ/2); der Profil-Modus des Labors schaltet genau auf diesen Satz um (für φ=r²+e·r ist φ″=2 konstant).",
+    "Gegenprobe und Scope: die direkte Produktregel-Kette auf der Definition (D(a1) = −(2r·q + r²·Dq)/2, D(a4) = (DF·q + F·Dq)/2, D(a3) = −(dp·a1 + p·D(a1))/2 − (a4 + r·D(a4))) ist kein formaler Satz des Moduls — das Labor zeigt sie als Gegenprobe zur Satzformel (Default: beide exakt 71/4 = 17,75; Profil-Modus: beide exakt 12); Übereinstimmung illustriert Konsistenz, beweist nichts Zusätzliches. Profile bleiben Hypothesen; keine P5-Numerik-, RH-, M1- oder SSZ-Physik-Aussagen."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "radial-math-review + radial-math-review-compact (unabhängige mathematische Read-only-Subagenten, jeweils derivationVerified=true) und radial-code-review (technisch, passed mit Follow-up passed=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/e067b2a3radial-a1.md",
+    "evidence": "data/proof-atlas/review/e067b2a3radial-a1.md"
+  },
+  "scopeNote": "Funktionale Analysis-Identitäten (Slot-Definitionen mit Profilen f,h,φ,p : ℝ→ℝ, Wurzel-Kettenregel mit Voraussetzung 0 < f·h, HasDerivAt-Ableitungssätze inkl. Profil-Modus p = deriv φ mit zweiter Ableitung) im versionierten Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/5be7d44901c9 (Domain ssz-versions). Der Modulkommentar erklärt die Profile ausdrücklich zu Hypothesen (not a derivation of the background from the action); diese Kuration behauptet keine P5-Numerik, keine Herleitung des Hintergrunds, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace E067B2A3Radial ist eindeutig (genau eine Quelldatei, .audit/altbestand-Kopie byte-identisch) — keine FullName-Kollision. Die direkte Gegenprobe im Ableitungs-Labor ist kein formaler Satz des Moduls. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise."
+}

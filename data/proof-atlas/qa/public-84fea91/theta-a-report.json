@@ -1,0 +1,219 @@
+{
+  "base": "https://error-wtf.github.io/ssz-research-portal",
+  "checks": [
+    {
+      "name": "exactly one declaration kernel record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "exact private kernel name",
+      "ok": true,
+      "detail": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.A"
+    },
+    {
+      "name": "exact elaborated type",
+      "ok": true,
+      "detail": "Real → Complex"
+    },
+    {
+      "name": "exact type dependencies",
+      "ok": true,
+      "detail": "['Real', 'Complex']"
+    },
+    {
+      "name": "standard axioms only",
+      "ok": true,
+      "detail": "['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "private internal record explicitly bound",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "five individually authored steps",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "page shows exact private kernel name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page shows elaborated type",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page marks definition not RH proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: private noncomputable def A",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: private theorem hg",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: private theorem hA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: private theorem weighted_eq",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default x and N",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default A80 independent value",
+      "ok": true,
+      "detail": "x=0.00, N=80\ny=exp(2x)=1.000000000000\nA_N(x)=1.086434811213\nlog10(A-A_N-Schranke)=-8734.408904\nA_N'(x)=-0.543217405607\ng1_N(x)=1.358044e-1"
+    },
+    {
+      "name": "default A80 formula agreement",
+      "ok": true,
+      "detail": "{'y': 1.0, 'a': 1.086434811213308, 'derivative': -0.5432174056066541, 'g1': 0.13580435140166353, 'w': 1.0, 'log10Tail': -8734.408904447471}"
+    },
+    {
+      "name": "default derivative independent value",
+      "ok": true,
+      "detail": "x=0.00, N=80\ny=exp(2x)=1.000000000000\nA_N(x)=1.086434811213\nlog10(A-A_N-Schranke)=-8734.408904\nA_N'(x)=-0.543217405607\ng1_N(x)=1.358044e-1"
+    },
+    {
+      "name": "default A80 80-digit reference",
+      "ok": true,
+      "detail": "{'browser': 1.086434811213, 'decimal': '1.0864348112133080145753161215102234570702057072452188859207903159818567322671279'}"
+    },
+    {
+      "name": "default derivative 80-digit reference",
+      "ok": true,
+      "detail": "{'browser': -0.543217405607, 'decimal': '-0.54321740560665400728765806075511172853510285362260944296039515799092836613363240'}"
+    },
+    {
+      "name": "weighted identity numeric agreement",
+      "ok": true,
+      "detail": "W(x)=exp(x/2)=1.000000000000\nW(x)·A_N(x)=1.086434811213\nlog10(W·(A-A_N)-Schranke)=-8734.408904\nExakt formal: weightedLogTheta(x)=W(x)·A(x)"
+    },
+    {
+      "name": "N=12 finite sum agreement",
+      "ok": true,
+      "detail": "x=0.00, N=12\ny=exp(2x)=1.000000000000\nA_N(x)=1.086434811213\nlog10(A-A_N-Schranke)=-198.046526\nA_N'(x)=-0.543217405607\ng1_N(x)=1.358044e-1"
+    },
+    {
+      "name": "N=12 log tail bound agreement",
+      "ok": true,
+      "detail": "x=0.00, N=12\ny=exp(2x)=1.000000000000\nA_N(x)=1.086434811213\nlog10(A-A_N-Schranke)=-198.046526\nA_N'(x)=-0.543217405607\ng1_N(x)=1.358044e-1"
+    },
+    {
+      "name": "tail bound contains independently computed full sum",
+      "ok": true,
+      "detail": "{'partial': 1.086434811213308, 'full': 1.086434811213308, 'bound': 8.984086568546155e-199}"
+    },
+    {
+      "name": "visible tail is nontrivial and contained by bound",
+      "ok": true,
+      "detail": "{'partial': 7.38890546815198, 'full': 7.38905609893065, 'visibleTail': 0.00015063077867072394, 'bound': 0.00036506455282545085}"
+    },
+    {
+      "name": "x=-2 A80 independent literal",
+      "ok": true,
+      "detail": "x=-2.00, N=80\ny=exp(2x)=0.018315638889\nA_N(x)=7.389056098931\nlog10(A-A_N-Schranke)=-160.595379\nA_N'(x)=-7.389056098931\ng1_N(x)=1.008572e+2"
+    },
+    {
+      "name": "x=-2 formula agreement",
+      "ok": true,
+      "detail": "{'y': 0.01831563888873418, 'a': 7.38905609893065, 'derivative': -7.38905609893065, 'g1': 100.85719837318379, 'w': 0.36787944117144233, 'log10Tail': -160.5953794059609}"
+    },
+    {
+      "name": "x=-2 derivative agreement",
+      "ok": true,
+      "detail": "{'y': 0.01831563888873418, 'a': 7.38905609893065, 'derivative': -7.38905609893065, 'g1': 100.85719837318379, 'w': 0.36787944117144233, 'log10Tail': -160.5953794059609}"
+    },
+    {
+      "name": "x=-2 A80 80-digit reference",
+      "ok": true,
+      "detail": "{'browser': 7.389056098931, 'decimal': '7.3890560989306502272304274605750078131803155705518473240871278225225737961268584'}"
+    },
+    {
+      "name": "x=-2 derivative 80-digit reference",
+      "ok": true,
+      "detail": "{'browser': -7.389056098931, 'decimal': '-7.3890560989306502272304274605750078131803155705518473240871278225225737798131804'}"
+    },
+    {
+      "name": "curve updates with parameters",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "derivative matches central finite difference",
+      "ok": true,
+      "detail": "{'formula': -0.5432174056066541, 'finiteDifference': -0.5432174056574368}"
+    },
+    {
+      "name": "player starts at step one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player advances and synchronizes series preset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player synchronizes weighted example",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player reaches hA step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player moves backwards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual parameter is not overwritten",
+      "ok": true,
+      "detail": "0.5"
+    },
+    {
+      "name": "player reset works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile has no horizontal overflow",
+      "ok": true,
+      "detail": "{'scroll': 390, 'inner': 390}"
+    },
+    {
+      "name": "mobile preset updates mathematics",
+      "ok": true,
+      "detail": "x=-2.00, N=80\ny=exp(2x)=0.018315638889\nA_N(x)=7.389056098931\nlog10(A-A_N-Schranke)=-160.595379\nA_N'(x)=-7.389056098931\ng1_N(x)=1.008572e+2"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responseErrors": [],
+  "screenshots": [
+    "theta-a-series-desktop.png",
+    "theta-a-desktop.png",
+    "theta-a-mobile.png"
+  ],
+  "ok": true
+}

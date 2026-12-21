@@ -5,6 +5,7 @@
     manifest: null,
     openObligations: [],
     domainCache: {},
+    playerCache: {},
     currentDomain: 'rh',
     filtered: [],
     selected: null,
@@ -13,6 +14,9 @@
     playerIdx: 0,
     playerStep: 0,
     playerTimer: null,
+    dpSteps: [],
+    dpIdx: 0,
+    dpTimer: null,
   };
 
   const DOMAIN_LABELS = {
@@ -206,7 +210,86 @@
     }
   }
 
+  function ensurePlayerBundle(domain) {
+    if (state.playerCache[domain]) return Promise.resolve(state.playerCache[domain]);
+    return fetch(`data/proof-atlas/players/${encodeURIComponent(domain)}.json`)
+      .then((r) => (r.ok ? r.json() : { players: {} }))
+      .then((j) => { state.playerCache[domain] = j.players || {}; return state.playerCache[domain]; })
+      .catch(() => { state.playerCache[domain] = {}; return {}; });
+  }
+
+  function renderDpStep() {
+    const steps = state.dpSteps || [];
+    if (!steps.length) return;
+    const idx = Math.max(0, Math.min(steps.length - 1, state.dpIdx));
+    state.dpIdx = idx;
+    const st = steps[idx];
+    if ($('dp-meta')) $('dp-meta').textContent = `Schritt ${idx + 1}/${steps.length} · Zeile ${st.line} · ${st.action}`;
+    if ($('dp-code')) $('dp-code').textContent = st.code;
+    if ($('dp-slider')) {
+      $('dp-slider').max = String(Math.max(0, steps.length - 1));
+      $('dp-slider').value = String(idx);
+    }
+  }
+
+  function stopDpTimer() {
+    if (state.dpTimer) { clearInterval(state.dpTimer); state.dpTimer = null; }
+    if ($('dp-play')) $('dp-play').textContent = '▶';
+  }
+
+  function bindDpControls() {
+    if ($('dp-prev') && !$('dp-prev').dataset.bound) {
+      $('dp-prev').dataset.bound = '1';
+      $('dp-prev').onclick = () => { stopDpTimer(); state.dpIdx = Math.max(0, state.dpIdx - 1); renderDpStep(); };
+      $('dp-next').onclick = () => { stopDpTimer(); state.dpIdx = Math.min(state.dpSteps.length - 1, state.dpIdx + 1); renderDpStep(); };
+      $('dp-reset').onclick = () => { stopDpTimer(); state.dpIdx = 0; renderDpStep(); };
+      $('dp-slider').oninput = (e) => { stopDpTimer(); state.dpIdx = Number(e.target.value) || 0; renderDpStep(); };
+      $('dp-play').onclick = () => {
+        if (state.dpTimer) { stopDpTimer(); return; }
+        $('dp-play').textContent = '⏸';
+        state.dpTimer = setInterval(() => {
+          if (state.dpIdx + 1 >= state.dpSteps.length) { stopDpTimer(); return; }
+          state.dpIdx += 1;
+          renderDpStep();
+        }, 1200);
+      };
+    }
+  }
+
+  function renderDepButtons(hostId, depItems, fallbackIds, byId) {
+    const host = $(hostId);
+    if (!host) return;
+    host.innerHTML = '';
+    if (depItems && depItems.length) {
+      for (const dep of depItems) {
+        const target = dep.id ? byId.get(dep.id) : null;
+        const btn = document.createElement('button');
+        btn.className = 'nav-button';
+        btn.style.margin = '2px 4px 2px 0';
+        btn.textContent = target ? target.name : dep.name.split('.').slice(-1)[0];
+        btn.title = dep.name;
+        btn.onclick = () => { if (target) selectTheorem(target); };
+        host.appendChild(btn);
+      }
+      return;
+    }
+    if (fallbackIds && fallbackIds.length) {
+      for (const did of fallbackIds) {
+        const target = byId.get(did);
+        const btn = document.createElement('button');
+        btn.className = 'nav-button';
+        btn.style.margin = '2px 4px 2px 0';
+        btn.textContent = target ? target.name : did;
+        btn.onclick = () => { if (target) selectTheorem(target); };
+        host.appendChild(btn);
+      }
+      return;
+    }
+    host.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">Keine intra-Repository-Abhängigkeiten in diesem Export.</span>';
+  }
+
   function selectTheorem(it) {
+    stopDpTimer();
     state.selected = it;
     history.replaceState(null, '', `#id=${encodeURIComponent(it.id)}`);
     $('det-title').textContent = it.fullName;
@@ -219,33 +302,57 @@
     $('det-sig').textContent = it.signature;
     $('det-file').textContent = `${it.file}:${it.line}`;
     $('det-gh').href = it.url;
-    $('det-axioms').textContent = it.axioms ? `[${it.axioms.join(', ')}]` : 'nicht im lokalen compile.log (siehe quittung.json / Modulregister)';
-
-    // Intuitive / Formal / Verification tabs
+    $('det-axioms').textContent = it.axioms ? `[${it.axioms.join(', ')}]` : 'nicht im lokalen compile.log (siehe Kernel-Export / quittung.json)';
     $('det-l1').textContent = it.hasDoc
       ? `Zu diesem Modul existiert eine erklärende Dokumentation im Repository beweise. Die Deklaration ${it.name} ist vom Typ „${it.kind}“ im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}.`
-      : `Automatisch indexierte Deklaration (${it.kind}) im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}. Kuratierte menschenlesbare Herleitung steht noch auf der offenen Abdeckungsliste.`;
+      : `Indexierte Deklaration (${it.kind}) im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}. Kuratierte Herleitung ist noch offen — der Quell-Taktik-Player unten zeigt die tatsächlichen Lean-Beweisschritte.`;
     if ($('det-l2')) $('det-l2').textContent = it.signature;
 
-    // Clickable direct deps (within loaded domain cache)
-    const depHost = $('det-deps');
-    depHost.innerHTML = '';
-    if (!it.deps.length) {
-      depHost.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">Keine eindeutigen intra-Repository-Referenzen im Deklarationskörper erkannt.</span>';
-    } else {
-      const allLoaded = Object.values(state.domainCache).flat();
-      const byId = new Map(allLoaded.map((x) => [x.id, x]));
-      for (const did of it.deps) {
-        const target = byId.get(did);
-        const btn = document.createElement('button');
-        btn.className = 'nav-button';
-        btn.style.margin = '2px 4px 2px 0';
-        btn.textContent = target ? target.name : did;
-        btn.onclick = () => { if (target) selectTheorem(target); };
-        depHost.appendChild(btn);
-      }
-    }
+    const allLoaded = Object.values(state.domainCache).flat();
+    const byId = new Map(allLoaded.map((x) => [x.id, x]));
+    renderDepButtons('det-tdeps', null, [], byId);
+    renderDepButtons('det-deps', null, it.deps, byId);
     drawDepGraph(it);
+
+    ensurePlayerBundle(it.domain).then((bundle) => {
+      if (state.selected !== it) return;
+      const p = bundle[it.id];
+      if (!p) {
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Syntaktischer Index'; }
+        if ($('det-kcounts')) $('det-kcounts').textContent = '';
+        if ($('det-elab-wrap')) $('det-elab-wrap').style.display = 'none';
+        if ($('det-player-box')) $('det-player-box').style.display = 'none';
+        return;
+      }
+      if (p.kernelExported) {
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = 'Kernel-Export (trustLevel 0)'; }
+        if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} Typ-Konstanten · ${p.proofDepsCount} Beweis-Konstanten · Vis: ${p.viz}`;
+        if (p.axioms && p.axioms.length) $('det-axioms').textContent = `[${p.axioms.join(', ')}] (Kernel-DFS)`;
+        if (p.elaboratedType && $('det-elab-wrap')) {
+          $('det-elab-wrap').style.display = 'block';
+          $('det-elab').textContent = p.elaboratedType;
+        }
+        renderDepButtons('det-tdeps', p.ownedTypeDeps, [], byId);
+        renderDepButtons('det-deps', p.ownedProofDeps, it.deps, byId);
+      } else {
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Quell-Index (Kernel-Export ausstehend)'; }
+        if ($('det-kcounts')) $('det-kcounts').textContent = ` · Vis: ${p.viz}`;
+        if ($('det-elab-wrap')) $('det-elab-wrap').style.display = 'none';
+      }
+      if (p.steps && p.steps.length && $('det-player-box')) {
+        $('det-player-box').style.display = 'block';
+        if ($('dp-badge')) {
+          $('dp-badge').className = 'badge tested';
+          $('dp-badge').textContent = p.mode === 'tactic' ? 'Quell-Taktik-Player' : 'Term-Struktur-Player';
+        }
+        state.dpSteps = p.steps;
+        state.dpIdx = 0;
+        bindDpControls();
+        renderDpStep();
+      } else if ($('det-player-box')) {
+        $('det-player-box').style.display = 'none';
+      }
+    });
   }
 
   function drawDepGraph(center) {

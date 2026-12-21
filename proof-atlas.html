@@ -180,8 +180,28 @@
         <p id="det-l1" style="font-size:0.86rem;opacity:0.88;"></p>
         <div class="pa-code" id="det-sig">—</div>
         <p style="font-size:0.82rem;margin:10px 0 4px;"><strong>Datei:</strong> <code id="det-file">—</code> · <a id="det-gh" target="_blank" rel="noopener">Auf GitHub öffnen</a></p>
-        <p style="font-size:0.82rem;margin:4px 0 10px;"><strong>Axiome:</strong> <code id="det-axioms">—</code></p>
-        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Direkte Referenzen (anklickbar):</strong><div id="det-deps" style="margin-top:4px;"></div></div>
+        <p style="font-size:0.82rem;margin:4px 0 6px;"><strong>Axiome:</strong> <code id="det-axioms">—</code></p>
+        <p style="font-size:0.82rem;margin:4px 0 10px;"><strong>Kernel-Export:</strong> <span id="det-kstatus" class="badge">—</span> <span id="det-kcounts" style="opacity:0.8;"></span></p>
+        <details id="det-elab-wrap" style="margin-bottom:8px;display:none;">
+          <summary style="cursor:pointer;font-size:0.82rem;font-weight:600;">Exakter elaborierter Kernel-Typ</summary>
+          <div class="pa-code" id="det-elab" style="margin-top:4px;font-size:0.74rem;max-height:140px;overflow:auto;">—</div>
+        </details>
+        <div id="det-player-box" style="border:1px solid rgba(148,163,184,0.3);border-radius:10px;padding:10px;margin:8px 0;display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <strong style="font-size:0.84rem;">Interaktiver Proof Player <span id="dp-badge" class="badge"></span></strong>
+            <div style="display:flex;gap:4px;">
+              <button id="dp-prev" class="nav-button" type="button" title="Zurück">◀</button>
+              <button id="dp-play" class="nav-button" type="button" title="Abspielen/Pause">▶</button>
+              <button id="dp-next" class="nav-button" type="button" title="Weiter">▶|</button>
+              <button id="dp-reset" class="nav-button" type="button" title="Neustart">↺</button>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;opacity:0.85;margin-bottom:4px;" id="dp-meta">—</div>
+          <div class="pa-code" id="dp-code" style="font-size:0.76rem;margin-bottom:6px;">—</div>
+          <input id="dp-slider" type="range" min="0" max="0" value="0" style="width:100%;">
+        </div>
+        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Typ-Abhängigkeiten (Kernel) / Referenzen:</strong><div id="det-tdeps" style="margin-top:4px;"></div></div>
+        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Beweis-Abhängigkeiten (Kernel) / Direkte Referenzen:</strong><div id="det-deps" style="margin-top:4px;"></div></div>
         <canvas id="dep-canvas" class="pa-canvas" width="520" height="270"></canvas>
       </article>
     </div>

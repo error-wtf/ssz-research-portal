@@ -5,12 +5,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: sync-beweise-atlas
   cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Checkout ssz-research-portal
         uses: actions/checkout@v4
@@ -26,14 +30,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Rebuild Proof Atlas and 14-field completeness queue
+      - name: Rebuild Proof Atlas, 14-field queue, and player bundles
         working-directory: portal
         env:
           BEWEISE_REPO: ${{ github.workspace }}/beweise
         run: |
           python3 scripts/build_proof_atlas.py
           python3 scripts/build_atlas_queue.py
+          python3 scripts/ingest_kernel_and_run_worker.py
       - name: Commit and push if updated
+        id: commit
         working-directory: portal
         run: |
           if [ -n "$(git status --porcelain)" ]; then
@@ -42,6 +48,26 @@ jobs:
             git add data/proof-atlas/
             git commit -m "Auto-sync Proof Atlas & 14-field queue from beweise@$(git -C ../beweise rev-parse --short HEAD)"
             git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+  deploy_pages:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout updated portal (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

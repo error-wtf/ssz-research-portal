@@ -360,7 +360,7 @@ def main() -> None:
             "releaseSubchecks": "22/22",
         },
         "beweisversucheAudited": {
-            "RH_A11": {"modules": 13, "theorems": 97, "sorry": 0},
+            "RH_A11": {"modules": 14, "theorems": 104, "sorry": 0},
             "V26_SagnacClosure": {"modules": 10, "theorems": 135, "sorry": 0},
             "T09_Vorarbeiten": {"modules": 4, "theorems": 14, "sorry": 0},
         },

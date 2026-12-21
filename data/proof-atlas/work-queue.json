@@ -1,8 +1,15 @@
 {
-  "sourceCommit": "39453a0479f3d838d5ca30030e6d588cd605a64e",
-  "generatedAt": "2026-12-21T18:48:23.635468+00:00",
-  "totalDeclarations": 6763,
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "generatedAt": "2026-12-21T18:56:09.897656+00:00",
+  "totalDeclarations": 6771,
   "fullyComplete14of14": 0,
+  "kernelExportStats": {
+    "files": 3,
+    "constants": 1579,
+    "theorems": 1207,
+    "matchedAtlasDeclarations": 1403
+  },
+  "sourceDerivedPlayersBuilt": 6770,
   "statusFields": [
     "indexed",
     "detail_page",
@@ -20,34 +27,34 @@
     "publicly_reachable"
   ],
   "fieldTotals": {
-    "indexed": 6763,
-    "detail_page": 6763,
-    "type_verified": 4795,
-    "explanation_present": 2363,
+    "indexed": 6771,
+    "detail_page": 6771,
+    "type_verified": 5753,
+    "explanation_present": 2371,
     "derivation_complete": 9,
     "derivation_verified": 0,
-    "proof_player": 9,
-    "visualization": 9,
-    "source_linked": 6763,
-    "deps_checked": 0,
-    "axioms_checked": 4795,
-    "kernel_receipt": 3970,
-    "revision_current": 6763,
-    "publicly_reachable": 6763
+    "proof_player": 6770,
+    "visualization": 6771,
+    "source_linked": 6771,
+    "deps_checked": 1403,
+    "axioms_checked": 5753,
+    "kernel_receipt": 5237,
+    "revision_current": 6771,
+    "publicly_reachable": 6771
   },
   "fieldRatios": {
     "indexed": 1.0,
     "detail_page": 1.0,
-    "type_verified": 0.709,
-    "explanation_present": 0.3494,
+    "type_verified": 0.8497,
+    "explanation_present": 0.3502,
     "derivation_complete": 0.0013,
     "derivation_verified": 0.0,
-    "proof_player": 0.0013,
-    "visualization": 0.0013,
+    "proof_player": 0.9999,
+    "visualization": 1.0,
     "source_linked": 1.0,
-    "deps_checked": 0.0,
-    "axioms_checked": 0.709,
-    "kernel_receipt": 0.587,
+    "deps_checked": 0.2072,
+    "axioms_checked": 0.8497,
+    "kernel_receipt": 0.7734,
     "revision_current": 1.0,
     "publicly_reachable": 1.0
   },
@@ -56,29 +63,29 @@
       "total": 1049,
       "thm_lemma": 871,
       "complete": 0,
-      "needs_player": 871,
-      "needs_explanation": 509
+      "kernel_deps": 0,
+      "players": 1049
     },
     "A_RH": {
-      "total": 963,
-      "thm_lemma": 781,
+      "total": 971,
+      "thm_lemma": 788,
       "complete": 0,
-      "needs_player": 776,
-      "needs_explanation": 350
+      "kernel_deps": 125,
+      "players": 971
     },
     "B_SSZ": {
       "total": 3495,
       "thm_lemma": 2739,
       "complete": 0,
-      "needs_player": 2737,
-      "needs_explanation": 1736
+      "kernel_deps": 183,
+      "players": 3495
     },
     "C_M1": {
       "total": 1256,
       "thm_lemma": 1039,
       "complete": 0,
-      "needs_player": 1037,
-      "needs_explanation": 1037
+      "kernel_deps": 1095,
+      "players": 1255
     }
   },
   "openGateCount": 22,
@@ -272,5 +279,5 @@
       "clock_covariance_identity-90c88a2802"
     ]
   },
-  "honestyNote": "deps_checked is honestly False until exact Lean kernel constant-dependency exports replace syntactic reference scanning. No declaration is marked 14/14 complete unless every field is True."
+  "honestyNote": "deps_checked is strictly True ONLY for declarations matched against a genuine `trustLevel := 0` Lean 4 kernel export (export_kernel_deps.lean). proof_player covers source-derived tactic/term steppers; derivation_verified is NEVER auto-flipped by this script."
 }

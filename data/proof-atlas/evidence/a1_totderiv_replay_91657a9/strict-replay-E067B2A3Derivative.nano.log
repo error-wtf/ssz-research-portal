@@ -1,0 +1,344 @@
+theorem TotDeriv.a1._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem TotDeriv.a1.eq_1 (r q : Real) :
+  Eq (TotDeriv.a1 r q) (HDiv.hDiv (HMul.hMul (Neg.neg (HPow.hPow r (OfNat.ofNat 2))) q) (OfNat.ofNat 2)) :=
+  _
+
+theorem TotDeriv.a3.eq_1 (r p F q : Real) :
+  Eq (TotDeriv.a3 r p F q)
+    (HSub.hSub (HDiv.hDiv (HMul.hMul (Neg.neg p) (TotDeriv.a1 r q)) (OfNat.ofNat 2)) (HMul.hMul r (TotDeriv.a4 F q))) :=
+  _
+
+theorem TotDeriv.a3_eq_closed (r p F q : Real) : Eq (TotDeriv.a3 r p F q) (TotDeriv.a3closed r p F q) := _
+
+theorem TotDeriv.a3closed._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem TotDeriv.a3closed.eq_1 (r p F q : Real) :
+  Eq (TotDeriv.a3closed r p F q)
+    (HMul.hMul q
+      (HSub.hSub (HDiv.hDiv (HMul.hMul p (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+        (HDiv.hDiv (HMul.hMul r F) (OfNat.ofNat 2)))) :=
+  _
+
+theorem TotDeriv.a4.eq_1 (F q : Real) : Eq (TotDeriv.a4 F q) (HDiv.hDiv (HMul.hMul F q) (OfNat.ofNat 2)) := _
+
+theorem TotDeriv.const_mul (T : TotDeriv) (c x : Real) (hc : Eq (TotDeriv.D T c) (OfNat.ofNat 0)) :
+  Eq (TotDeriv.D T (HMul.hMul c x)) (HMul.hMul c (TotDeriv.D T x)) :=
+  _
+
+theorem TotDeriv.deriv_a3_eq_closed (T : TotDeriv) (r p F q : Real) :
+  Eq (TotDeriv.D T (TotDeriv.a3 r p F q)) (TotDeriv.D T (TotDeriv.a3closed r p F q)) :=
+  _
+
+theorem TotDeriv.deriv_a3_prule (T : TotDeriv) (r p F q : Real) :
+  Eq (TotDeriv.D T (TotDeriv.a3 r p F q))
+    (HSub.hSub
+      (HDiv.hDiv
+        (Neg.neg
+          (HAdd.hAdd (HMul.hMul (TotDeriv.D T p) (TotDeriv.a1 r q)) (HMul.hMul p (TotDeriv.D T (TotDeriv.a1 r q)))))
+        (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (TotDeriv.D T r) (TotDeriv.a4 F q)) (HMul.hMul r (TotDeriv.D T (TotDeriv.a4 F q))))) :=
+  _
+
+theorem TotDeriv.deriv_a3closed_explicit (T : TotDeriv) (r p F q : Real) :
+  Eq (TotDeriv.D T (TotDeriv.a3closed r p F q))
+    (HAdd.hAdd
+      (HMul.hMul (TotDeriv.D T q)
+        (HSub.hSub (HDiv.hDiv (HMul.hMul p (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (HDiv.hDiv (HMul.hMul r F) (OfNat.ofNat 2))))
+      (HMul.hMul q
+        (HSub.hSub
+          (HSub.hSub
+            (HAdd.hAdd (HDiv.hDiv (HMul.hMul (TotDeriv.D T p) (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+              (HDiv.hDiv (HMul.hMul (HMul.hMul p r) (TotDeriv.D T r)) (OfNat.ofNat 2)))
+            (HDiv.hDiv (HMul.hMul (TotDeriv.D T F) r) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HMul.hMul F (TotDeriv.D T r)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem TotDeriv.deriv_forms_consistent (T : TotDeriv) (r p F q : Real) :
+  Eq
+    (HSub.hSub
+      (HDiv.hDiv
+        (Neg.neg
+          (HAdd.hAdd (HMul.hMul (TotDeriv.D T p) (TotDeriv.a1 r q)) (HMul.hMul p (TotDeriv.D T (TotDeriv.a1 r q)))))
+        (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (TotDeriv.D T r) (TotDeriv.a4 F q)) (HMul.hMul r (TotDeriv.D T (TotDeriv.a4 F q)))))
+    (HAdd.hAdd
+      (HMul.hMul (TotDeriv.D T q)
+        (HSub.hSub (HDiv.hDiv (HMul.hMul p (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (HDiv.hDiv (HMul.hMul r F) (OfNat.ofNat 2))))
+      (HMul.hMul q
+        (HSub.hSub
+          (HSub.hSub
+            (HAdd.hAdd (HDiv.hDiv (HMul.hMul (TotDeriv.D T p) (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+              (HDiv.hDiv (HMul.hMul (HMul.hMul p r) (TotDeriv.D T r)) (OfNat.ofNat 2)))
+            (HDiv.hDiv (HMul.hMul (TotDeriv.D T F) r) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HMul.hMul F (TotDeriv.D T r)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem TotDeriv.deriv_scale_q1 (T : TotDeriv) (r p q : Real) :
+  Eq (TotDeriv.D T (HMul.hMul q (HDiv.hDiv (HMul.hMul p (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))))
+    (HAdd.hAdd (HMul.hMul (TotDeriv.D T q) (HDiv.hDiv (HMul.hMul p (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4)))
+      (HMul.hMul q
+        (HAdd.hAdd (HDiv.hDiv (HMul.hMul (TotDeriv.D T p) (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (HDiv.hDiv (HMul.hMul (HMul.hMul p r) (TotDeriv.D T r)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q1._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2 (T : TotDeriv) (r F q : Real) :
+  Eq (TotDeriv.D T (HMul.hMul q (HDiv.hDiv (HMul.hMul r F) (OfNat.ofNat 2))))
+    (HAdd.hAdd (HMul.hMul (TotDeriv.D T q) (HDiv.hDiv (HMul.hMul r F) (OfNat.ofNat 2)))
+      (HMul.hMul q
+        (HAdd.hAdd (HDiv.hDiv (HMul.hMul (TotDeriv.D T r) F) (OfNat.ofNat 2))
+          (HDiv.hDiv (HMul.hMul r (TotDeriv.D T F)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.deriv_scale_q2._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four (T : TotDeriv) (x : Real) :
+  Eq (TotDeriv.D T (HDiv.hDiv x (OfNat.ofNat 4))) (HDiv.hDiv (TotDeriv.D T x) (OfNat.ofNat 4)) :=
+  _
+
+theorem TotDeriv.div_four._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_four._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two (T : TotDeriv) (x : Real) :
+  Eq (TotDeriv.D T (HDiv.hDiv x (OfNat.ofNat 2))) (HDiv.hDiv (TotDeriv.D T x) (OfNat.ofNat 2)) :=
+  _
+
+theorem TotDeriv.div_two._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.div_two._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem TotDeriv.hadd (self : TotDeriv) :
+  forall (x y : Real), Eq (TotDeriv.D self (HAdd.hAdd x y)) (HAdd.hAdd (TotDeriv.D self x) (TotDeriv.D self y)) :=
+  _
+
+theorem TotDeriv.hmul (self : TotDeriv) :
+  forall (x y : Real),
+  Eq (TotDeriv.D self (HMul.hMul x y))
+    (HAdd.hAdd (HMul.hMul (TotDeriv.D self x) y) (HMul.hMul x (TotDeriv.D self y))) :=
+  _
+
+theorem TotDeriv.inv_const (T : TotDeriv) (c : Real) (hc : Eq (TotDeriv.D T c) (OfNat.ofNat 0))
+  (hne : Ne c (OfNat.ofNat 0)) :
+  Eq (TotDeriv.D T (Inv.inv c)) (OfNat.ofNat 0) :=
+  _
+
+theorem TotDeriv.mk.inj :
+  forall {D : Real → Real} {hadd : (forall (x y : Real), Eq (D (HAdd.hAdd x y)) (HAdd.hAdd (D x) (D y)))}
+    {hmul : (forall (x y : Real), Eq (D (HMul.hMul x y)) (HAdd.hAdd (HMul.hMul (D x) y) (HMul.hMul x (D y))))}
+    {D : Real → Real} {hadd : (forall (x y : Real), Eq (D (HAdd.hAdd x y)) (HAdd.hAdd (D x) (D y)))}
+    {hmul : (forall (x y : Real), Eq (D (HMul.hMul x y)) (HAdd.hAdd (HMul.hMul (D x) y) (HMul.hMul x (D y))))},
+  Eq (TotDeriv.mk D _ _) (TotDeriv.mk D _ _) → Eq D D :=
+  _
+
+theorem TotDeriv.mk.injEq (D : Real → Real)
+  (hadd : (forall (x y : Real), Eq (D (HAdd.hAdd x y)) (HAdd.hAdd (D x) (D y))))
+  (hmul : (forall (x y : Real), Eq (D (HMul.hMul x y)) (HAdd.hAdd (HMul.hMul (D x) y) (HMul.hMul x (D y)))))
+  (D : Real → Real) (hadd : (forall (x y : Real), Eq (D (HAdd.hAdd x y)) (HAdd.hAdd (D x) (D y))))
+  (hmul : (forall (x y : Real), Eq (D (HMul.hMul x y)) (HAdd.hAdd (HMul.hMul (D x) y) (HMul.hMul x (D y))))) :
+  Eq (Eq (TotDeriv.mk D _ _) (TotDeriv.mk D _ _)) (Eq D D) :=
+  _
+
+theorem TotDeriv.mk.sizeOf_spec (D : Real → Real)
+  (hadd : (forall (x y : Real), Eq (D (HAdd.hAdd x y)) (HAdd.hAdd (D x) (D y))))
+  (hmul : (forall (x y : Real), Eq (D (HMul.hMul x y)) (HAdd.hAdd (HMul.hMul (D x) y) (HMul.hMul x (D y))))) :
+  Eq (SizeOf.sizeOf (TotDeriv.mk D _ _)) (OfNat.ofNat 1) :=
+  _
+
+theorem TotDeriv.nat_const (T : TotDeriv) (n : Nat) : Eq (TotDeriv.D T (Nat.cast n)) (OfNat.ofNat 0) := _
+
+theorem TotDeriv.neg_one (T : TotDeriv) : Eq (TotDeriv.D T (Neg.neg (OfNat.ofNat 1))) (OfNat.ofNat 0) := _
+
+theorem TotDeriv.one (T : TotDeriv) : Eq (TotDeriv.D T (OfNat.ofNat 1)) (OfNat.ofNat 0) := _
+
+theorem TotDeriv.sq (T : TotDeriv) (x : Real) :
+  Eq (TotDeriv.D T (HPow.hPow x (OfNat.ofNat 2))) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x) (TotDeriv.D T x)) :=
+  _
+
+theorem TotDeriv.zero' (T : TotDeriv) : Eq (TotDeriv.D T (OfNat.ofNat 0)) (OfNat.ofNat 0) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

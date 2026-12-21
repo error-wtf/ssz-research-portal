@@ -1,0 +1,56 @@
+{
+  "id": "a1-0804667fad",
+  "fullName": "TotDeriv.a1",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "7d005c8948c1d7ac",
+  "fullSourceSha256": "7d005c8948c1d7ace968862b60d2a80481004121db257f4c82dfaacb8a1771ca",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/totderiv_a1.jsonl",
+    "recordName": "TotDeriv.a1",
+    "sha256": "cfbde051299ba71130c9cc11c915277dd60feae11effe17a48d61ee994e309fa",
+    "fullExportPath": "data/proof-atlas/evidence/a1_totderiv_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "17878d2a57dfcf8e56a2f465b91abf9d5c282f6308cd30c23e8419f740ea3dd2"
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/a1_totderiv_replay_91657a9/receipt.json",
+    "sha256": "44b16f29f52e200067d661d99c9125d7cb3c0df6326048bd1db3db0a5f68f1ec",
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus der Korrekturfassung forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean (Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag Mathverify/Mathverify.E067B2A3Derivative, STRENG_NANODA, exit 0, 55 Deklarationen nanoda); abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft.",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a1_totderiv_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "f893f7401518fd91f47bd06873407b5719cce6b8222b45c9641355fa01fc3fe2"
+    }
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a1_totderiv_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "3ce798b3a8057f4b94f98b779c62f5e6dd6272de1896140e09474db31f622652"
+  },
+  "detailPage": {
+    "path": "proofs/totderiv-a1.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/totderiv-a1.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/totderiv-a1.html",
+    "anchor": "visualization"
+  },
+  "explanation": "a1(r,q) = −r²·q/2 ist der erste Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b, Korrekturfassung forschung/mathverify-korrektur): zusammen mit a4 = F·q/2 baut das Modul a3 = −p·a1/2 − r·a4 und beweist die Ring-Identität a3 = a3closed (a3_eq_closed) sowie für jeden abstrakten Leibniz-Operator D (TotDeriv: Additivität hadd + Produktregel hmul) die Ableitungsidentitäten deriv_a3_prule (Weg A), deriv_a3_eq_closed (Weg A ≡ Weg C), deriv_a3closed_explicit (Weg B) und deriv_forms_consistent. Der interaktive Slot-Explorer zeigt alle vier Slots mit veränderbaren freien Parametern r, p, F, q und dem Residuum a3 − a3closed; das Ableitungs-Labor instanziiert D konkret als d/dx mit linearen Slot-Funktionen und rechnet Weg A (Produktregel-Kette der Definition) und Weg B (geschlossene Form) unabhängig gegeneinander. Im Modul sind q, F, p freie reelle Parameter; die Repo-Konvention q = √(f·h), F = 2−φ gehört zur konkreten P5-Kette, deren numerische Abdeckung laut Modulkommentar extern und hier nicht bewiesen ist. Namenskollision transparent: der FullName TotDeriv.a1 wird von drei Queue-Items geteilt, die a1-Deklarationszeile ist in allen drei Dateifassungen byte-identisch (im Evidenz-Receipt verifiziert), der Kernel-Record ist daher versionsunabhängig. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "derivation": [
+    "Slot-Konvention und Zieldefinition: a1(r,q) = −r²·q/2 (E067B2A3Derivative.lean:98, noncomputable def, Namespace TotDeriv); die übrigen Slots a4 = F·q/2, a3 = −p·a1/2 − r·a4, a3closed = q·(p·r²/4 − r·F/2) stehen in den Zeilen 99–101; im Modul sind q, F, p freie reelle Parameter (Repo-Konvention q = √(f·h), F = 2−φ nur für die konkrete P5-Kette).",
+    "Ring-Identität a3_eq_closed: a3 r p F q = a3closed r p F q durch simp only [a3, a1, a4, a3closed] und ring — beide Seiten sind dasselbe Polynom in r, p, F, q; das Residuum im Slot-Explorer ist die numerische Entsprechung (exakt 0 in rationaler Arithmetik).",
+    "TotDeriv-Hilfssätze aus hadd/hmul allein: zero' (D 0 = 0), one (D 1 = 0), nat_const (D n = 0 für n : ℕ), neg_one, const_mul (D(c·x) = c·D x bei D c = 0), inv_const, div_two (D(x/2) = D x/2), div_four, sq (D(x²) = 2x·D x); auch der Null-Operator und d/dx sind gültige Instanzen.",
+    "deriv_a3_prule (Weg A): D(a3) = −(D p·a1 + p·D(a1))/2 − (D r·a4 + r·D(a4)) durch Additivität und Produktregel auf der Definition, mit D(a1) = −(2r·Dr·q + r²·Dq)/2 und D(a4) = (DF·q + F·Dq)/2 aus den Hilfssätzen; im Ableitungs-Labor als Weg A nachgerechnet.",
+    "deriv_a3_eq_closed (Weg A ≡ Weg C): aus a3_eq_closed folgt D(a3) = D(a3closed) durch rw [← h]; die Hilfssätze deriv_scale_q1/deriv_scale_q2 expandieren die gemischten Terme D(q·(p·r²/4)) und D(q·(r·F/2)) mit der Produktregel.",
+    "deriv_a3closed_explicit (Weg B) und deriv_forms_consistent: D(a3closed) = D q·(p·r²/4 − r·F/2) + q·(D p·r²/4 + p·r·D r/2 − D F·r/2 − F·D r/2); deriv_forms_consistent beweist die Gleichheit beider Expansionen — im Labor müssen wegA und wegB übereinstimmen (Default: beide exakt 513/4 = 128,25)."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "totderiv-math-review + totderiv-math-review-compact (unabhängige mathematische Read-only-Subagenten, jeweils derivationVerified=true) und totderiv-code-review (technisch, initial ein kosmetischer Panel-Mapping-Befund, nach Einarbeitung Follow-up passed=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/totderiv-a1.md",
+    "evidence": "data/proof-atlas/review/totderiv-a1.md"
+  },
+  "scopeNote": "Abstrakte algebraische Identitäten (Slot-Definitionen und Leibniz-Operator-Ableitungsketten) im mathverify-Korrekturzweig E-067c-B2b. Der Modulkommentar erklärt die numerische Abdeckung der konkreten P5-Kette ausdrücklich für extern und hier nicht bewiesen; diese Kuration behauptet keine P5-Numerik, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Kuratiert wird ausschließlich die Korrekturfassung 7d005c89… (STRENG_NANODA im Volld-Replay); die zwei weiteren byte-verschiedenen Fassungen 3195a7bc… sind nicht Gegenstand dieser Seite. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise."
+}

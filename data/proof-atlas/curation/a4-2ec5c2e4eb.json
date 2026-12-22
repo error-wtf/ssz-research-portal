@@ -1,0 +1,76 @@
+{
+  "id": "a4-2ec5c2e4eb",
+  "fullName": "TotDeriv.a4",
+  "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
+  "sourceHash": "3195a7bce959c8f5",
+  "fullSourceSha256": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a",
+  "repoHeadAtEvidenceTime": "0fd9dfba906a5c796c24536cd3315a7c5f7f4c6c",
+  "repoHeadAtCurationTime": "78491b6e67c5e7ee45c363083483bd32e3253eed",
+  "sourceCommitSemantics": "Feldsemantik (Review-Hinweis H7): record.sourceCommit = Queue-Pin-Commit b5b44c4 (worauf sich die Queue-Item-ID bezieht); receipt.sourceCommit = Repo-HEAD zur Evidenzzeit 0fd9dfb…; receipt.queuePinCommit = b5b44c4 (vom Builder gegen record.sourceCommit assertiert). Die gepinnten Dateien sind zwischen allen drei Staenden byte-identisch (git diff + frische Content-Hashes).",
+  "headMoveNote": "Queue-Pin-Commit b5b44c4; Repo-HEAD zur Evidenz 0fd9dfb… (paralleler RH_A11-Forschungscommit anderer Sessions), zwischenzeitlich weitergezogen auf 78491b6… (weitere parallele RH_A11-Commits). Die gepinnten Dateien sind byte-identisch geblieben (frisch per git diff zwischen den HEADs sowie Content-Hashes am aktuellen HEAD verifiziert); alle Compiles/Proben dieser Evidenz liefen am Evidenz-HEAD. Curation-Currentness prueft Content-Hashes, nicht den Commit.",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/totderiv_a4.jsonl",
+    "recordName": "TotDeriv.a4",
+    "sha256": "be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729",
+    "note": "Deklarations-Kernel-Pin totderiv_a4.jsonl: Record TotDeriv.a4 (kind=def, elaborierter Typ Real → Real → Real, Wertterm fun F q => F * q / 2, typeDeps [Real], Axiome transitiv nur propext/Classical.choice/Quot.sound). Der Pin stammt aus dem Ganzdatei-Export der KORREKTURfassung (Einheit a4-0d6546b1a1); seine Anwendbarkeit auf diese 3195a7bc-Fassung ist hiermit BEWIESEN: der Minimal-Excerpt dieser Datei exportiert einen deep-JSON-gleichen Record (Receipt 09d2e6ce…, recordEqualsPin=true). proofDeps enthalten TotDeriv.a1._proof_1 — auto-generiertes OfNat-Literal-2-Hilfslemma, KEINE fachliche Abhaengigkeit von a1. Namenskollision transparent: drei Queue-Items teilen den FullName (a4-2ec5c2e4eb projekte, a4-2fa23dbcce eigen/ssz, a4-0d6546b1a1 Korrektur); Deklarationszeile in allen drei byte-identisch (Zeilen-SHA 86539368…, Zeilen 100/100/99)."
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/receipt.json",
+    "sha256": "09d2e6cee65b349fcda59d194471066f7ef3f51a941851f4c1e183d683a944e3",
+    "note": "Eigenges Evidenz-Receipt dieser Einheit (Excerpt-Ansatz, Muster 2g): frischer Gesamtdatei-Compile-Versuch am aktuellen Repo-HEAD Exit 1 mit exakt 9 Taktik-Fehlern (keine auf Slot-Defs 98-102; Querscheck mit der 2g-Evidenz fuer die byte-identische eigen/ssz-Datei bei b5b44c4: identische Fehlerzeilen), Minimal-Excerpt-Compile Exit 0 mit -DwarningAsError=true, Kernel-Export auf dem Excerpt-Olean mit Ziel-Record deep-JSON-gleich zum Pin (Versionunabhaengigkeit fuer a4 damit bewiesen), deklarationsbezogene Axiom-Probe nur Standardaxiome (Log byte-identisch mit dem Korrektur-Probe-Log). Es wird kein Compile-Erfolg der Gesamtdatei behauptet; genau deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert (Fehlerrecovery-#print-axioms-Ausgabe im Ganzdatei-Log; a3_eq_closed und deriv_a3_eq_closed zeigen dort nur Standardaxiome).",
+    "whole-file-compile-attempt-E067B2A3Derivative.log": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/whole-file-compile-attempt-E067B2A3Derivative.log",
+      "sha256": "aebde72eb78b1608746f92e308135ec2dc33071d5b3f79a2c420b860ec71b86a",
+      "note": "Frischer Gesamtdatei-Versuch am aktuellen Repo-HEAD: Exit 1, exakt 9 Taktik-Fehler (Zeilen 78/80/88/116/128/131/151/168/186), keiner auf Slot-Defs 98-102; reproduziert die 2g-Dokumentation fuer die byte-identische eigen/ssz-Datei."
+    },
+    "minimal-excerpt-compile-E067B2A3Derivative.log": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-compile-E067B2A3Derivative.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "note": "Minimal-Excerpt (Zeilen 1, 21-28, 98-100, 189) als Modul E067B2A3Derivative: Exit 0 mit -DwarningAsError=true; Empty-Digest-Log = stummer Lean-Erfolg. Kein Ersatz fuer den Gesamt-Compile. Der Olean-SHA-256 aus dem Receipt wurde vom Koordinator frisch gegen das verwahrte Excerpt-Build-Artefakt verifiziert (s. Review-Doc); das Artefakt selbst ist nicht im Evidence-Baum abgelegt."
+    },
+    "minimal-excerpt-kernel-export.raw.log": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-kernel-export.raw.log",
+      "sha256": "2e5077a4d50834fee3702349173df13c21a4b759671ed13b979d0bbb690fc16b",
+      "note": "Kernel-Export auf dem Excerpt-Olean (trustLevel 0 gemaess Exporter scripts/export_kernel_deps.lean Z. 117, 21 Records); Ziel-Record TotDeriv.a4 deep-JSON-gleich mit dem Pin (Versionunabhaengigkeit bewiesen)."
+    },
+    "axiom-probe-excerpt-a4.log": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/axiom-probe-excerpt-a4.log",
+      "sha256": "a88df1dcbff8435f809184b7a221583c7a2931111088fb23211ace8b411bff2a",
+      "note": "Deklarationsbezogene Probe nur fuer TotDeriv.a4 auf dem Excerpt (Ziel voran): nur Standardaxiome, kein sorryAx; Log byte-identisch mit dem Korrektur-Probe-Log."
+    },
+    "crossReference2g": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/receipt.json",
+      "sha256": "caa2614e0cc3854f4a49a82fcb49e4aaf6a6a410a64127606162fbafb1dec029",
+      "note": "Querscheck Ganzdatei-Status (byte-identische eigen/ssz-Datei, b5b44c4)."
+    }
+  },
+  "detailPage": {
+    "path": "proofs/totderiv-a4.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/totderiv-a4.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/totderiv-a4.html",
+    "anchor": "visualization"
+  },
+  "sharedPageNote": "Geteilte Seite proofs/totderiv-a4.html fuer dieses Item (projekte, projekte/mathverify/Mathverify/E067B2A3Derivative.lean) und a4-2fa23dbcce (eigen/ssz, eigen/ssz/Mathverify/E067B2A3Derivative.lean): die beiden 3195a7bc-Dateien sind byte-identisch (frisch assertiert), deshalb ist die Seite fuer beide inhaltlich vollstaendig zutreffend — gleiche Zeile 100, gleiche Definition, gleiche Mathematik, gleicher Ehrlich-Status (Gesamtdatei kompiliert nicht, Excerpt-Ansatz). Die Seite dokumentiert beide Pfade und beide Queue-Items von Anfang an ausdruecklich, sodass die eigen/ssz-Einheit spaeter OHNE Seitenaenderung anhaengen kann (Muster 2h); deren publicEvidence-Hash bleibt dann gueltig. Die Korrektur-Schwesterseite proofs/totderiv-a4-korrektur.html (Einheit a4-0d6546b1a1) bleibt unveraendert.",
+  "explanation": "a4(F,q) = F·q/2 ist der F-q-Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), fuer dieses Item indexiert aus projekte/mathverify/Mathverify/E067B2A3Derivative.lean:100 (Namespace TotDeriv, Domain mathverify; GitHub: https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/projekte/mathverify/Mathverify/E067B2A3Derivative.lean#L100; SHA-256 3195a7bc…; die eigen/ssz-Datei ist byte-identisch und wird von der geteilten Seite mitkuratiert). Die Definition ist total auf ℝ² (einziger Nenner: Konstante 2) und bilinear; Niveaulinien sind Hyperbeln F·q = const (Bilinear-Explorer der Seite). Im Slot-Kontext geht a4 in a3 (Zeile 101) mit Radialfaktor r ein (Term −r·F·q/2); die Ring-Identitaet a3_eq_closed (Zeilen 105–107) ist von den 9 Compile-Fehlern nicht betroffen. Ehrlicher Status dieser 3195a7bc-Fassung: Gesamtdatei kompiliert NICHT (frisch versucht: Exit 1, 9 Taktik-Fehler, keiner auf Slot-Defs); die Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0); Record-Versionunabhaengigkeit fuer a4 per Excerpt-Deep-Equal mit dem Pin BEWIESEN; genau die drei Theoreme deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert (Fehlerrecovery-#print im Ganzdatei-Log) — das Produktregel-Labor veranschaulicht nur die aus den TotDeriv-Axiomen ableitbare Formel D(a4) = (D F·q + F·D q)/2 (analog deriv_scale_q2, in dieser Fassung selbst fehlerhaft, bewiesen erst in der Korrekturfassung), verifiziert ist der Kontext erst in der Korrekturfassung (Schwesterseite).",
+  "derivation": [
+    "Schritt 1 — Definition (Zeile 100): a4(F,q) = F·q/2; total auf ℝ² (einziger Nenner: Konstante 2), bilinear in F und q; Niveaulinien a4 = c sind Hyperbeln F·q = 2c. Die Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0) — die 9 Compile-Fehler der Gesamtdatei liegen ausschliesslich in Theorem-Beweisskripten.",
+    "Schritt 2 — Slot-Konvention (Zeilen 98–102): a1 = −r²·q/2 (99), a4 = F·q/2 (100), a3 = −p·a1/2 − r·a4 (101), a3closed = q·(p·r²/4 − r·F/2) (102); r, p, F, q sind im Modul freie reelle Parameter. a4 koppelt F und q und geht in a3 mit Radialfaktor r ein.",
+    "Schritt 3 — Beitrag in a3 und Ring-Identitaet (Theorem a3_eq_closed, Zeilen 105–107, von den Compile-Fehlern nicht betroffen): in a3 liefert a4 den Term −r·a4(F,q) = −r·F·q/2; simp only [a3, a1, a4, a3closed]; ring beweist a3 = a3closed allgemein ueber ℝ⁴ — in der geschlossenen Form entspricht der a4-Beitrag genau q·(−r·F/2). Im Explorer als exakt verschwindende Differenz sichtbar (dyadische Werte, float64-exakt).",
+    "Schritt 4 — Produktregel-Kontext (Ehrlichkeit dieser Fassung): deriv_a3_prule wendet die Produktregel auf r·a4 an (h2), wobei T.D (a4 F q) unexpandiert bleibt; aus den TotDeriv-Axiomen (hmul, div_two) plus der a4-Definition folgt D(a4(F,q)) = (D F·q + F·D q)/2 (analog in deriv_scale_q2 — in dieser Fassung Z. 122–131 selbst fehlerhaft, bewiesen erst in der Korrekturfassung Z. 120–128). In DIESER 3195a7bc-Fassung ist deriv_a3_prule sorryAx-admittiert (Fehlerrecovery-#print im Ganzdatei-Log; eines von genau drei sorryAx-tragenden Theoremen neben deriv_a3closed_explicit und deriv_forms_consistent) — verifiziert bewiesen erst in der Korrekturfassung (Schwesterseite). Das Produktregel-Labor instanziiert die ableitbare Formel (Veranschaulichung, kein formaler Beweis dieser Fassung).",
+    "Schritt 5 — Kernel-Fakten und Scope: Pin-Record kind=def, Typ ℝ→ℝ→ℝ, Wertterm fun F q => F * q / 2, Axiome transitiv nur propext/Classical.choice/Quot.sound; proofDeps enthalten TotDeriv.a1._proof_1 (OfNat-Literal-2-Hilfslemma, keine fachliche Abhaengigkeit). Record-Versionunabhaengigkeit fuer a4 BEWIESEN (Excerpt-Record deep-JSON-gleich mit dem Pin). Deklarations-Axiom-Probe frisch auf dem Excerpt: nur Standardaxiome. Ganzdatei-Status: Exit 1 (9 Taktik-Fehler, keiner auf Slot-Defs); Deklaration elaboriert fehlerfrei (Excerpt Exit 0). Scope: mathematische Definition samt Slot-Einbettung — keine physikalische Uhrenselektion; genau deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert (Fehlerrecovery-#print im Ganzdatei-Log; a3_eq_closed und deriv_a3_eq_closed zeigen dort nur Standardaxiome)."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "a4-projekte-math-review + a4-projekte-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten dieser Einheit); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/totderiv-a4-projekte.md",
+    "evidence": "data/proof-atlas/review/totderiv-a4-projekte.md"
+  },
+  "scopeNote": "Abstrakte algebraische Definition (bilineare Form) samt Slot-Einbettung im mathverify-Zweig E-067c-B2b, indexiert aus projekte/mathverify/Mathverify/E067B2A3Derivative.lean (3195a7bc…, Zeile 100; eigen/ssz byte-identisch, geteilte Seite). Ehrlicher Status: Gesamtdatei kompiliert nicht (frisch versucht: Exit 1, 9 Taktik-Fehler, keiner auf Slot-Defs 98-102); Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0); Record-Versionunabhaengigkeit fuer a4 per Excerpt-Deep-Equal mit dem Pin BEWIESEN (Pin aus dem Korrektur-Ganzdatei-Export, Einheit a4-0d6546b1a1); genau deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert (Fehlerrecovery-#print im Ganzdatei-Log; a3_eq_closed und deriv_a3_eq_closed zeigen dort nur Standardaxiome) — verifiziert erst in der Korrekturfassung. Bilinear-Explorer und Produktregel-Labor sind Veranschaulichungen, keine zusaetzlichen formalen Beweise. Keine physikalische Uhrenselektion oder Metrik-Aussage. Head-Bewegung (Repo-HEAD 0fd9dfb… zur Evidenz, inzwischen 78491b6… vs. Queue-Pin b5b44c4) transparent dokumentiert; gepinnte Dateien byte-identisch (git diff + Content-Hashes frisch verifiziert).",
+  "publicEvidence": null
+}

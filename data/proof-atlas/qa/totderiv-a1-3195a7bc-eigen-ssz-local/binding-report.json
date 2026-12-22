@@ -1,6 +1,6 @@
 {
   "item": "a1-cc72d70ee8",
-  "ok": false,
+  "ok": true,
   "checks": [
     {
       "name": "eigen/ssz file exists",
@@ -203,11 +203,36 @@
       "detail": ""
     },
     {
-      "name": "publicEvidence present (expected after public verification)",
-      "ok": false,
-      "detail": "not yet registered"
+      "name": "publicEvidence URL has public prefix",
+      "ok": true,
+      "detail": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a1-3195a7bc.html"
+    },
+    {
+      "name": "publicEvidence URL points to the shared page",
+      "ok": true,
+      "detail": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a1-3195a7bc.html"
+    },
+    {
+      "name": "publicEvidence httpStatus is 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "publicEvidence contentSha256 equals local page hash",
+      "ok": true,
+      "detail": "0416c179e1c13b2e87a10933f286f3bc8dc5cb0da6df6d60bb534eb4135a357e"
+    },
+    {
+      "name": "publicEvidence sourceHash equals declaration prefix",
+      "ok": true,
+      "detail": "3195a7bce959c8f5"
+    },
+    {
+      "name": "publicEvidence checkedAt parses as ISO-8601",
+      "ok": true,
+      "detail": "2026-12-22T00:53:02.633Z"
     }
   ],
-  "passed": 40,
-  "total": 41
+  "passed": 46,
+  "total": 46
 }

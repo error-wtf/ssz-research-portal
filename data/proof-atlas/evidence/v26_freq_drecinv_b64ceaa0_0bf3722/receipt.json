@@ -1,0 +1,140 @@
+{
+  "axiomProbe": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coveredCount": 41,
+    "log": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/axiom-probe.log",
+    "logSha256": "703d5e5038a4b2afe3053270855fe824ec1b9e112752d6c9c4c176e8dfeae389",
+    "noSorryAx": true,
+    "source": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/AxiomProbe.lean",
+    "sourceSha256": "becf5db0860cb061db977f91cd76590ce10347d94e9187c19939cfce2e1b1f1f",
+    "targetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetFirst": true,
+    "theoremLemmaCount": 41
+  },
+  "boundaries": [
+    "Deklarationsbezogener Beleg für genau SSZ.V26.Freq.dRec_eq_inv_gammaRec am Quell-HEAD 0bf3722a4e9bb07344f3b615fa00cf148182b36c; keine allgemeine Versionsunabhängigkeit.",
+    "Frischer Compile umfasst Zielmodul und direkte Importabhängigkeit, nicht das gesamte beweise-Repository.",
+    "Kein unabhängiger Nanoda-Replay und keine externe Drittprüfung in dieser Einheit.",
+    "Die reziproke Doppler-Beziehung fPlus*fMinus=f0^2 geht transitiv über gammaRec_eq_div/dRec_eq_div ein; aus dem Theorem folgt keine physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung.",
+    "Der Beweis ist bewusst kurz (rw + field_simp); die Seiten-Dokumentation bläht keine Zwischenschritte künstlich auf."
+  ],
+  "createdAt": "2026-12-22T09:34:31.094184+00:00",
+  "declaration": "SSZ.V26.Freq.dRec_eq_inv_gammaRec",
+  "dependencyNote": "Direkte proofDeps enthalten hf0, fSum_pos, gammaRec_eq_div und dRec_eq_div; hfPlus, hfMinus, hprod und sqrt_fPlus_fMinus sind nicht direkte proofDeps. Die Produktidentität hprod geht transitiv über die beiden Rewrite-Theoreme ein (deren Beweise sqrt_fPlus_fMinus verwenden, das seinerseits R.hprod benutzt).",
+  "directDependency": {
+    "module": "DiscreteSagnacTicks",
+    "path": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean",
+    "sha256": "6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60"
+  },
+  "freshCompile": {
+    "endsWith": "ENDE 0",
+    "exitCodes": {
+      "axiomProbe": 0,
+      "directDependencyCompile": 0,
+      "kernelExport": 0,
+      "targetCompile": 0
+    },
+    "log": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/compile.log",
+    "scope": "Frischer Ganzdatei-Compile nur von DynamicReciprocalFrequencyReconstruction.lean und seiner direkten Importabhängigkeit DiscreteSagnacTicks.lean in einem frischen temporären Verzeichnis; kein Gesamt-Repository-Build.",
+    "sha256": "16da515fb830b87743aefd634d487000ab3c7791cbfcf996ca1d4ce083e6be3e"
+  },
+  "kernelExport": {
+    "exporter": {
+      "path": "scripts/export_kernel_deps.lean",
+      "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+      "trustLevel": 0
+    },
+    "pin": {
+      "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_drec_eq_inv_gammarec.jsonl",
+      "sha256": "305a9c7068cab1f62f9f205640919feafb22eefc1c2fa355daa5e66413188231"
+    },
+    "rawLog": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/kernel-export.raw.log",
+    "rawLogSha256": "dc8583ef28a3e417b3b8137acfe87df977832c6ed99fcbdd07e80f52d5457729",
+    "recordCount": 162,
+    "recordEqualsPin": true,
+    "targetRecord": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "elaboratedType": "∀ (R : SSZ.V26.Freq.RecipDoppler), Eq (SSZ.V26.Freq.dRec R) (instHDiv.hDiv 1 (SSZ.V26.Freq.gammaRec R))",
+      "isInternal": false,
+      "isPrivate": false,
+      "kind": "theorem",
+      "module": "DynamicReciprocalFrequencyReconstruction",
+      "name": "SSZ.V26.Freq.dRec_eq_inv_gammaRec",
+      "proofDepsCount": 125,
+      "typeDepsCount": 12
+    }
+  },
+  "kernelTrustLevel": 0,
+  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "reproduction": {
+    "byteIdenticalArtifacts": [
+      "compile.log",
+      "kernel-export.raw.log",
+      "axiom-probe.log",
+      "target.jsonl",
+      "reproduction.json"
+    ],
+    "dependencyOleanSha256": "7117ba3acdb16ba2a4b1649ee24e62f743085595baae297a68e8c7b9033bedaf",
+    "exitCodes": {
+      "axiomProbe": 0,
+      "compile": 0,
+      "kernelExport": 0
+    },
+    "independentInvocations": 2,
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "5017d7487e0f5fb59329ae5d00b223ed754b527c9732b910e7bc7e7738d2a835"
+    },
+    "noSorryAx": true,
+    "oleanHashesIdenticalAcrossRuns": true,
+    "pinCreationNote": "Der Pin wurde aus einem preliminären Exportlauf erstellt (--allow-missing-pin, temporäres Ausgabeverzeichnis außerhalb des Evidence-Baums, recordEqualsPin=false, keine Evidenz); die beiden offiziellen Läufe run1/run2 prüfen jeweils deep-JSON-Gleichheit mit diesem Pin. Fixed Inputs blieben unverändert.",
+    "recordEqualsPin": true,
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "7d9c3d44a50fc5e1c1a639cee24bd17e7b643ab2925575710495cbb2792ec49c"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "7d9c3d44a50fc5e1c1a639cee24bd17e7b643ab2925575710495cbb2792ec49c"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_drecinv_unit.py",
+      "sha256": "a9252351065f54ca8134a1ea5f244fc4610bf9ec7932aecb22f3e565f7be361b"
+    },
+    "targetOleanSha256": "546a6561483a8f8cadad35fd3a99ebf34ac134862b5b288d196e0af8a17fde85"
+  },
+  "source": {
+    "module": "DynamicReciprocalFrequencyReconstruction",
+    "path": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean",
+    "sha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+    "targetLine": 98,
+    "targetSignature": "theorem dRec_eq_inv_gammaRec : dRec R = 1 / gammaRec R := by"
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "statement": "dRec R = 1 / gammaRec R",
+  "unit": "drec_eq_inv_gammarec-055236f1fb",
+  "warningAsError": true
+}

@@ -1,0 +1,103 @@
+{
+  "derivation": [
+    "Schritt 1 (erster Rewrite in der gemeinsamen rw-Zeile): gammaRec_eq_div R formt die rechte Seite 1 / gammaRec R zu 1 / ((f₊+f₋)/(2·f₀)) um. Das Rewrite-Theorem benutzt sqrt_fPlus_fMinus und damit die Produktidentität R.hprod transitiv.",
+    "Schritt 2 (zweiter Rewrite in derselben rw-Zeile): dRec_eq_div R formt die linke Seite zu 2·f₀/(f₊+f₋) um. Die didaktische Trennung in zwei Player-Schritte erzeugt keinen zusätzlichen formalen Beweisschritt.",
+    "Schritt 3 (field_simp-Hypothesen): fSum_pos R liefert 0 < f₊+f₋ und R.hf0 liefert 0 < f₀; mit ne_of_gt entstehen genau die Nenner-Bedingungen f₊+f₋ ≠ 0 und 2·f₀ ≠ 0.",
+    "Schritt 4 (field_simp-Abschluss): Mit diesen Bedingungen normalisiert field_simp die Identität 1 / (a/b) = b/a für a=f₊+f₋ und b=2·f₀. Damit sind beide Seiten gleich 2·f₀/(f₊+f₋); der reale Lean-Beweis besteht aus genau rw und field_simp."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Verifiziert sind genau die Theoremaussage dRec R = 1 / gammaRec R, ihre Herleitung entlang der zwei tatsächlichen Taktiken, die exakten Beispiele und Grenzfälle, die Degenerations-Analyse unter Leans totalisierter Division und Real.sqrt, die deklarationsbezogenen Kernel-/Axiom-Fakten am HEAD 0bf3722 (Pin deep-JSON-gleich, nur drei Standardaxiome, Probe 41/41 ohne sorryAx), die Zwei-Lauf-Reproduktion mit Pin-Gleichheit sowie die Byte-Identität der Zeilen 98–100 in genau den drei per git show geprüften Fassungen e033990, 2dc7467 und 0bf3722. Die Seiten-Interaktionen werden separat versioniert browser-geprüft. Ausgeschlossen: physikalische Uhrenselektion, Messanordnung, empirische Vorhersage oder Bestätigung, allgemeine Hypothesenunabhängigkeit, Beschleunigungsrekonstruktion/Eigenzeitintegral, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und Versionsunabhängigkeit über die drei geprüften Fassungen hinaus. Der unabhängige Read-only-Review bestätigte R1–R6; seinen allein wegen fehlenden Git-Zugriffs offenen Historie-Unterpunkt schloss der Koordinator mit direktem git show und versioniertem Hash-Vergleich.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-drec-eq-inv-gammarec.html"
+  },
+  "explanation": "Die Reziprozität D = 1/γ folgt direkt aus den beiden rekonstruierten Frequenzgrößen: γ=(f₊+f₋)/(2√(f₊·f₋)) und D=2√(f₊·f₋)/(f₊+f₋). Unter der Strukturannahme f₊·f₋=f₀² wird √(f₊·f₋)=f₀, also γ=(f₊+f₋)/(2f₀) und D=2f₀/(f₊+f₋); diese beiden Brüche sind zueinander reziprok. Die individuelle Seite zeigt die Hyperbel γ·D=1 mit veränderbarem u und f₀, wobei γ und D mathematisch nur von u abhängen. Exakte Presets umfassen u=4,f₀=10 (f₊=20,f₋=5,γ=5/4,D=4/5), u=1 (γ=D=1), u=1/4 (Symmetrie) und u=2 (γ=3√2/4,D=2√2/3). Der Proof Player trennt die beiden Rewrite-Vorgänge nur didaktisch und weist ausdrücklich darauf hin, dass der Originalbeweis genau zwei Taktiken (rw und field_simp) hat. Statt erfundener Gegenbeispiele dokumentiert die Seite eine Degenerations-Analyse: f₊=2,f₋=−1 ist keine RecipDoppler-Instanz und verletzt unter anderem hfMinus und hprod; unter Lean-Semantik ergeben die Definitionen dennoch D=0 und 1/γ=0. Daraus wird keine allgemeine Hypothesenunabhängigkeit abgeleitet.",
+  "fullName": "SSZ.V26.Freq.dRec_eq_inv_gammaRec",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "22b622b7854792c8774bd8502bbaf4e1699067c99813b320cf28a93d388ea765",
+    "theoremBlockSha256": "236871c2c80396b5551908d591da76c7fb9b2aeeffd6e31b09da6d4ab1646513",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "drec_eq_inv_gammarec-055236f1fb",
+  "integrityAudit": {
+    "auditor": "v26-drecinv-reviewer (read-only L0) plus koordinierte Schema-/Hash- und Git-Historie-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T09:40:12.585000+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-drecinv-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-drecinv.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am Quell-HEAD 0bf3722: genau ein Record, kind=theorem, module=DynamicReciprocalFrequencyReconstruction, öffentlich/nicht intern, elaborierter Typ ∀ (R : SSZ.V26.Freq.RecipDoppler), Eq (SSZ.V26.Freq.dRec R) (instHDiv.hDiv 1 (SSZ.V26.Freq.gammaRec R)), typeDeps 12 und proofDeps 125 echte Export-Arrays, Axiome genau Classical.choice/Quot.sound/propext. Der Zielrecord ist in beiden Reproduktionsläufen deep-JSON-gleich mit diesem Pin. proofDeps enthalten hf0, fSum_pos, gammaRec_eq_div und dRec_eq_div; hfPlus, hfMinus, hprod und sqrt_fPlus_fMinus sind nicht enthalten. Die Produktidentität wirkt transitiv über die Rewrite-Theoreme.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_drec_eq_inv_gammarec.jsonl",
+    "recordName": "SSZ.V26.Freq.dRec_eq_inv_gammaRec",
+    "sha256": "305a9c7068cab1f62f9f205640919feafb22eefc1c2fa355daa5e66413188231"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-drec-eq-inv-gammarec.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhängigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe mit identischen Olean-Hashes und Pin-Gleichheit. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "8bf68bd4804f5e5c787f83ff32aa4fb0b103b979612c8aab0ce11351995c5bd8"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "5017d7487e0f5fb59329ae5d00b223ed754b527c9732b910e7bc7e7738d2a835"
+    },
+    "result": "Zwei unabhängige Invocationen: compile.log, kernel-export.raw.log, axiom-probe.log, target.jsonl und reproduction.json jeweils byte-identisch; beide Olean-Hashes identisch; recordEqualsPin=true, noSorryAx=true, exitCodes compile=0/kernelExport=0/axiomProbe=0. Der Pin stammt aus einem preliminären Exportlauf (--allow-missing-pin, außerhalb des Evidence-Baums, keine Evidenz); die offiziellen Läufe prüfen jeweils deep-JSON-Gleichheit mit ihm (in Review P06 offengelegt). Fixed Inputs unverändert.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "7d9c3d44a50fc5e1c1a639cee24bd17e7b643ab2925575710495cbb2792ec49c"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "7d9c3d44a50fc5e1c1a639cee24bd17e7b643ab2925575710495cbb2792ec49c"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_drecinv_unit.py",
+      "sha256": "a9252351065f54ca8134a1ea5f244fc4610bf9ec7932aecb22f3e565f7be361b"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-drecinv.md",
+    "reviewer": "v26-drecinv-reviewer (Explore, read-only L0-Hash/Text-Audit): R1–R6 alle PASS, keine P0/P1; keine Lean-Ausführung und keine externe Drittprüfung im Review. Olean-Hashes bleiben als Coordinator-Angaben gekennzeichnet. Der allein wegen fehlenden Git-Zugriffs offene Historie-Unterpunkt wurde durch direkten Coordinator-git-show für e033990, 2dc7467 und HEAD geschlossen: Zeilen 98–100 byte-identisch, 154 Bytes, Block-SHA-256 236871c2c80396b5551908d591da76c7fb9b2aeeffd6e31b09da6d4ab1646513; kein Anspruch auf allgemeine Versionsunabhängigkeit.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-drecinv-principles.csv",
+      "sha256": "5df93d62138a07b5ea1b0cd1d4c7693abb0346fe8db082d3e638f16fd23d6f9b"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_drecinv_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "22b622b7854792c8774bd8502bbaf4e1699067c99813b320cf28a93d388ea765"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-drecinv.md",
+      "sha256": "93919ced3f0ca654c57438d0853fe1d3d607905c34978e09c16154cedfd7e985"
+    }
+  },
+  "scopeNote": "Exakte algebraische Reziprozität für die definierten Frequenzgrößen gammaRec und dRec unter den RecipDoppler-Voraussetzungen, insbesondere f₊·f₋=f₀²; keine unabhängige physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung. Für u→∞ oder u→0⁺ gilt γ→∞ und D→0 bei bleibendem Produkt 1; endliche positive Frequenzen erreichen diese Achsen nicht. Das Degenerationsbeispiel f₊=2,f₋=−1 ist keine zulässige RecipDoppler-Instanz und dient nur zur Erläuterung der Lean-Semantik, nicht als Gegenbeispiel oder Hypothesenunabhängigkeitsbeweis.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-drec-eq-inv-gammarec.html"
+  }
+}

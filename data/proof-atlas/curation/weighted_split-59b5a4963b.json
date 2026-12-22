@@ -1,0 +1,413 @@
+{
+  "derivation": [
+    "Schritt 1 — h1/positivity: Aus 0≤SΦ und (w')²≥0 folgt A:=SΦ(w')²≥0.",
+    "Schritt 2 — h2/positivity: Aus 2>0 und w²≥0 folgt B:=2w²≥0.",
+    "Schritt 3 — refine ⟨?_, ?_⟩: Die Konjunktion A=0 ∧ B=0 wird didaktisch in zwei Teilziele gespalten; dies ist kein InfoTree-Export.",
+    "Schritt 4 — linarith: Aus A+B=0 folgt A=-B≤0 und B=-A≤0; mit A,B≥0 folgt A=0 und B=0."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "VERIFIED_LOCAL_L0 nur für weighted_split-59b5a4963b: vier unabhängige read-only Review-Turns, exakter Quellblock und Pin, 25 typeDeps/150 proofDeps, nur Classical.choice/Quot.sound/propext, zwei frische byte-identische Coordinator-Lean-Läufe, zwei Kontrollläufe, Schema-2-Goldset sowie Coordinator-QA 230/230, Shell 40/40, Builder 15/15, Bibliothek 210/210 und Atlas 9/9. Nicht verifiziert oder behauptet: hS/hcoef-Herleitung, w=0 als direkte Konklusion, Analysis, RH/M1/T09/SSZ-Abschluss, Nanoda, Gesamt-Repository-Build, externe Drittprüfung, InfoTree-Ziele, öffentliche Erreichbarkeit und andere Kopien-IDs.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/rh-weighted-split.html"
+  },
+  "explanation": "weighted_split beweist für reelle SΦ,w',w aus 0≤SΦ und SΦ(w')²+2w²=0 die Konjunktion SΦ(w')²=0 ∧ 2w²=0. Die individuelle deutsch/englische Seite erklärt die Nichtnegativität beider Summanden und die Nullsumme, zeigt den exakten elaborierten Typ und synchronisiert ein Labor für SΦ,w',w, beide Terme und Residuen mit vier didaktischen Schritten entlang positivity → positivity → refine → linarith. hS/hcoef bleiben nicht hergeleitete Voraussetzungen; w=0 ist keine direkte Konklusion; keine Analysis, RH, M1/T09 oder SSZ folgt. Zwei frische offizielle Coordinator-Läufe und zwei Kontrollläufe sind von Nanoda und externer Drittprüfung ausdrücklich getrennt.",
+  "finalization": {
+    "finalizedAt": "2026-12-22T21:51:35.269085+00:00",
+    "independentReviewTurns": 4,
+    "note": "Vier read-only Review-Turns; lokale und öffentliche Coordinator-Evidenz getrennt. Public Evidence bewusst null. Kein Nanoda, keine externe Drittprüfung und keine Vollabdeckung der 6.909 Deklarationen.",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "openP3": 0,
+    "publicEvidence": null,
+    "status": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING"
+  },
+  "fullName": "weighted_split",
+  "fullSourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+  "historyEvidence": {
+    "note": "Drei per git show erzeugte byte-identische Snapshots; Coordinator-Evidenz, keine allgemeine Versionsunabhängigkeit.",
+    "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/history-verification.json",
+    "sha256": "461b9dff523ca41261991c6608e5b728ea51b41b3e18599c99f95105887c5961"
+  },
+  "id": "weighted_split-59b5a4963b",
+  "integrityAudit": {
+    "auditor": "weighted-split-math-review (read-only Mathematik/Artefakte, Turns 1–4) plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+    "goldSet": "data/proof-atlas/review/rh-weighted-split-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/rh-weighted-split.md",
+    "reproduction": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified",
+    "turn4Binding": "data/proof-atlas/review/rh-weighted-split-turn4-binding.md"
+  },
+  "kernelEvidence": {
+    "note": "TrustLevel-0-Record aus zwei frischen offiziellen Läufen; 25 typeDeps/150 proofDeps; nur Classical.choice/Quot.sound/propext; kein Nanoda-Replay.",
+    "path": "data/proof-atlas/kernel-exports/weighted_split.jsonl",
+    "recordName": "weighted_split",
+    "sha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81"
+  },
+  "localQaEvidence": {
+    "atlas": {
+      "passed": 9,
+      "path": "data/proof-atlas/qa/rh-weighted-split-local-atlas/report.json",
+      "sha256": "25c13597cc9a8a220bde261fd2aca616f836fceec29b0488efd33334891ed682",
+      "total": 9
+    },
+    "builder": {
+      "path": "scripts/build_rh_weighted_split_page.py",
+      "sha256": "00e2847603d5c8ee75693491f8556fd15aa95f9f07786731a8ffb38e3a17cd0d"
+    },
+    "builders": {
+      "byteIdentical": 15,
+      "count": 15,
+      "path": "data/proof-atlas/qa/portal-shell-builders/report.json",
+      "sha256": "4d5ed2f9f8b492250c6eac66b54018b5539a472648be14bd318bc7a9fb1c6622"
+    },
+    "finalizationScript": {
+      "path": "scripts/finalize_rh_weighted_split_local.py",
+      "sha256": "a3ce634d3e101f2913e807b62dbede5e998540b88e1705356845a35a3c572a40"
+    },
+    "library": {
+      "checks": 210,
+      "curatedHtmlPages": 40,
+      "curationRecords": 44,
+      "optionalSampleErrorsBaseline": "data/proof-atlas/qa/proofs-library-local-energy-final/report.json",
+      "optionalSampleErrorsCount": 9,
+      "pagesVisited": 70,
+      "path": "data/proof-atlas/qa/proofs-library-local-weighted/report.json",
+      "rowsCollected": 6909,
+      "sha256": "9fc66475d96bcbd5ece261d72a08e57529e156b0b5a56652abafc86665fa7651"
+    },
+    "mode": "local-registered-current-page-bytes",
+    "pageSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+    "passed": 230,
+    "path": "data/proof-atlas/qa/rh-weighted-split-registered-local/report.json",
+    "qaScript": {
+      "path": "scripts/qa_rh_weighted_split_page.py",
+      "sha256": "6a425d50289c9432942e8d7afb7e843ab072065280d6d0bfc176aff8605d1e2b"
+    },
+    "revisionRecord": {
+      "path": "data/proof-atlas/qa/rh-weighted-split-revisions.json",
+      "sha256": "175acc82188c310520dfdb5ed4d887325548ad844440ae4393f2494ce5c7e8e5"
+    },
+    "sha256": "cc98ceb749b831e8a5e674100ef23351eb4702ac614b913db856fed6c8149745",
+    "shell": {
+      "checks": 1116,
+      "failedLinks": 0,
+      "links": 426,
+      "pages": 40,
+      "path": "data/proof-atlas/qa/portal-shell-local-weighted-02/report.json",
+      "sha256": "11b2c1ef7445894efae7fa6fc12fc6479dc280684d7be8b0bc649f3720d3a4e7"
+    },
+    "total": 230
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/rh-weighted-split.html"
+  },
+  "publicEvidence": null,
+  "publicEvidenceHistory": [],
+  "publicQaEvidence": {},
+  "qualityEvidence": {
+    "atlas_deep_link_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "25c13597cc9a8a220bde261fd2aca616f836fceec29b0488efd33334891ed682",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-weighted-split-local-atlas/report.json",
+      "procedure": "Lokaler Proofs → Atlas → Einzelseiten-Deep-Link",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "axioms_checked": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Lean + Coordinator-QA",
+      "contentSha256": "44352fef3927e390ec1847bf4c5e651fce6df3c53d596042a9a0a52052f68563",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/axiom-probe.log",
+      "procedure": "Target-first Axiomprobe beider Modultheoreme",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "deps_checked": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Lean Export + Read-only Review + QA",
+      "contentSha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/weighted_split.jsonl",
+      "procedure": "Vollständige typeDeps/proofDeps und Negativliste",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_complete": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Read-only Review + Coordinator-QA",
+      "contentSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "error": null,
+      "evidencePath": "proofs/rh-weighted-split.html",
+      "procedure": "Vier didaktische Schritte vollständig",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "weighted-split-math-review Turns 1–4",
+      "contentSha256": "f75791229cddaf79736aeca3b4093564adc33ebba04066cf528cc3e2e7cb8358",
+      "error": null,
+      "evidencePath": "data/proof-atlas/review/rh-weighted-split-turn4-binding.md",
+      "procedure": "Unabhängige Herleitung und Artefaktprüfung",
+      "result": "PASS_LOCAL_L0",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "detail_page": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "error": null,
+      "evidencePath": "proofs/rh-weighted-split.html",
+      "procedure": "Individuelle Seite lokal gerendert",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "explanation_present": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Read-only Review + Coordinator-QA",
+      "contentSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "error": null,
+      "evidencePath": "proofs/rh-weighted-split.html",
+      "procedure": "Individuelle deutsche/englische Erklärung",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "indexed": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator/Ingest",
+      "contentSha256": "60ef5103dcb71bb4ae20954538d2f8ef77b4c45f847af7cd5fe29a1eaaa3193e",
+      "error": null,
+      "evidencePath": "data/proof-atlas/domains/rh.json",
+      "procedure": "Atlas-Inventar",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "kernel_receipt": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-Lean",
+      "contentSha256": "c6f9a402a556996243a276e962c4af298e5319a148dc0091677e7a94cb238478",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/reproduction.json",
+      "procedure": "Zwei frische Compile/Export/Probe-Reports",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "nanoda_receipt": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Kein Nanoda-Nachweis; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Nanoda nicht ausgeführt",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "navigation_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "11b2c1ef7445894efae7fa6fc12fc6479dc280684d7be8b0bc649f3720d3a4e7",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-weighted-02/report.json",
+      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "portal_shell_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "11b2c1ef7445894efae7fa6fc12fc6479dc280684d7be8b0bc649f3720d3a4e7",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-weighted-02/report.json",
+      "procedure": "Native Shell 40/40 mit 1.116 Checks und 426 Links",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "error": null,
+      "evidencePath": "proofs/rh-weighted-split.html#proof-player",
+      "procedure": "Vier synchronisierte Beweisschritte",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player_complete": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "cc98ceb749b831e8a5e674100ef23351eb4702ac614b913db856fed6c8149745",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-weighted-split-registered-local/report.json",
+      "procedure": "Direktauswahl/Auto/Pause/Timeline/Tastatur/Fullscreen/Mobile",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_content_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch keine öffentliche Browser-QA; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Öffentliche Inhalts- und Interaktionsprüfung ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_library_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "9fc66475d96bcbd5ece261d72a08e57529e156b0b5a56652abafc86665fa7651",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/proofs-library-local-weighted/report.json",
+      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "publicly_reachable": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch kein Deployment und keine öffentliche HTTP-Prüfung; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Öffentlicher Nachweis ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "revision_current": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Git",
+      "contentSha256": "7578105540ffc81dd79be0a5cdacaa200ef971ce5325dde81f4619e08676e23c",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/source-record.json",
+      "procedure": "Source Commit und voller Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "source_linked": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "error": null,
+      "evidencePath": "proofs/rh-weighted-split.html",
+      "procedure": "GitHub-Quelllink und voller Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "type_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Lean Kernel Export + Coordinator-QA",
+      "contentSha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/weighted_split.jsonl",
+      "procedure": "TrustLevel-0 elaborierter Typ",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_browser_tested": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "cc98ceb749b831e8a5e674100ef23351eb4702ac614b913db856fed6c8149745",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-weighted-split-registered-local/report.json",
+      "procedure": "Presets/Slider/SVG/Desktop/Mobile/Nicht-endlich",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_implemented": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "error": null,
+      "evidencePath": "proofs/rh-weighted-split.html#visualization",
+      "procedure": "Interaktives Summanden-/Residuenlabor",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_math_verified": {
+      "checkedAt": "2026-12-22T21:51:35.269085+00:00",
+      "checker": "Fraction + Read-only Review + QA",
+      "contentSha256": "cc98ceb749b831e8a5e674100ef23351eb4702ac614b913db856fed6c8149745",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-weighted-split-registered-local/report.json",
+      "procedure": "Exakte Fixtures und unabhängige Neuberechnung",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    }
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/reproduction-inputs.json",
+      "sha256": "c46a5d10fb032cd07140ccb73e8278a2f78aede55286ed03fcf262ab9bb49682"
+    },
+    "negativeControls": {
+      "inputs": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/reproduction-inputs.json",
+        "sha256": "1a10dd4f580eddbe41e9cfef6b44732d2607bd02e81a3d5d9e767b67b97b7cf2"
+      },
+      "revision": 2,
+      "run1": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/run1/reproduction.json",
+        "sha256": "3ab976cd71340efbef34146187d473eff49b78327052c4d33f0c5e8ecebe4331"
+      },
+      "run2": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/run2/reproduction.json",
+        "sha256": "3ab976cd71340efbef34146187d473eff49b78327052c4d33f0c5e8ecebe4331"
+      },
+      "script": {
+        "path": "scripts/reproduce_weighted_split_negative_controls.py",
+        "sha256": "9c8fd8f663d295e541e3659b993e12807ad9d9cae8f976264b12943659aa0980"
+      }
+    },
+    "note": "Beide offiziellen Reports recordEqualsPin=true/noSorryAx=true und Exit 0 für Compile/Export/Axiomprobe; sechs Textartefakte und olean byte-identisch. Preliminary nur Pin-Erstellung. Kein Nanoda und keine externe Drittprüfung.",
+    "result": "FRESH_TWO_OFFICIAL_LEAN_COMPILES_KERNEL_EXPORT_AND_AXIOM_PROBES_PLUS_TWO_CONTROL_RUNS",
+    "run1": {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/reproduction.json",
+      "sha256": "c6f9a402a556996243a276e962c4af298e5319a148dc0091677e7a94cb238478"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run2/reproduction.json",
+      "sha256": "c6f9a402a556996243a276e962c4af298e5319a148dc0091677e7a94cb238478"
+    },
+    "script": {
+      "path": "scripts/reproduce_weighted_split_unit.py",
+      "sha256": "6459838c6f3f72f982115c107b2ae39971b0be42afaafb0796007b3b37aa2e09"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/rh-weighted-split.md",
+    "reviewer": "weighted-split-math-review (Explore, strikt read-only, Turns 1–4); finale Metadaten-Hashbindung durch Coordinator-Ingest und Validatoren",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/rh-weighted-split-principles.csv",
+      "sha256": "5d3e2e6cfa3b1989233bc315070aec4b1deeed1aed8a1218ce1e4f68173f872c"
+    },
+    "report": {
+      "path": "data/proof-atlas/review/rh-weighted-split.md",
+      "sha256": "ca2508dd5c49b707e390769e26d32ce060e34eb7634ef23735e04d0ebaed0fd9"
+    },
+    "turn4Binding": {
+      "path": "data/proof-atlas/review/rh-weighted-split-turn4-binding.md",
+      "sha256": "f75791229cddaf79736aeca3b4093564adc33ebba04066cf528cc3e2e7cb8358"
+    }
+  },
+  "scopeNote": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING nur für weighted_split-59b5a4963b. Lokale Deklarations-QA 230/230, Shell 40/40, Builder 15/15, Bibliothek 210/210 und Atlas 9/9. publicEvidence ist bewusst null bis zur tatsächlichen öffentlichen Prüfung. Kein RH-Fortschritt, keine hS/hcoef-Herleitung, kein Nanoda-Replay, keine externe Drittprüfung und kein Abschluss anderer Kopien-IDs.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "eda102a09c308727",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/rh-weighted-split.html"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "createdAt": "2026-12-22T21:45:56.680342+00:00",
+  "current": {
+    "builder": {
+      "path": "scripts/build_rh_weighted_split_page.py",
+      "sha256": "00e2847603d5c8ee75693491f8556fd15aa95f9f07786731a8ffb38e3a17cd0d"
+    },
+    "buildersQa": {
+      "builders": "15/15",
+      "pageSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "path": "data/proof-atlas/qa/portal-shell-builders/report.json",
+      "sha256": "4d5ed2f9f8b492250c6eac66b54018b5539a472648be14bd318bc7a9fb1c6622"
+    },
+    "declarationQa": {
+      "passed": 230,
+      "path": "data/proof-atlas/qa/rh-weighted-split-local-draft-02/report.json",
+      "sha256": "cc98ceb749b831e8a5e674100ef23351eb4702ac614b913db856fed6c8149745",
+      "total": 230
+    },
+    "page": {
+      "path": "proofs/rh-weighted-split.html",
+      "sha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f"
+    },
+    "qaScript": {
+      "path": "scripts/qa_rh_weighted_split_page.py",
+      "sha256": "6a425d50289c9432942e8d7afb7e843ab072065280d6d0bfc176aff8605d1e2b"
+    },
+    "shellQa": {
+      "checks": 1116,
+      "failedLinks": 0,
+      "links": 426,
+      "pages": "40/40",
+      "path": "data/proof-atlas/qa/portal-shell-local-weighted-02/report.json",
+      "sha256": "11b2c1ef7445894efae7fa6fc12fc6479dc280684d7be8b0bc649f3720d3a4e7"
+    }
+  },
+  "metadataUpdatedAt": "2026-12-22T21:48:10.677337+00:00",
+  "p2ReviewResponses": [
+    {
+      "id": "P2-1",
+      "response": "Revisions wording narrowed; no page mathematics changed. The inherent applicable-state trade-off is documented here and in the final review.",
+      "status": "closed-wording-only"
+    },
+    {
+      "id": "P2-2",
+      "response": "qa_portal_builders.py rerun after the initial-state revision; current 15/15 report and weighted_split page hash pinned above.",
+      "status": "closed-record-currency"
+    }
+  ],
+  "preservedFailedOrSupersededQa": [
+    {
+      "note": "230/230 on superseded ca62926d page; retained as revision history, not current-page evidence.",
+      "path": "data/proof-atlas/qa/rh-weighted-split-local-draft/report.json",
+      "sha256": "e9b7bf4b11c7e1345c1a2e1ada81772eb3abdeb578cf4bc9042d3c31a9583dd2"
+    },
+    {
+      "note": "39/40; math-slider-ws-wp-slider-updates failed at initial SΦ=0. Not hidden or counted as success.",
+      "path": "data/proof-atlas/qa/portal-shell-local-weighted/report.json",
+      "sha256": "02c9be35186313191bc64d1d0c85c3d3ed7173ba78682f09f1703d9d6453c283"
+    }
+  ],
+  "revisions": [
+    {
+      "pageSha256": "e1f8573ddaa76aab71adf5afdb62ee2bd5c05f3f4cd6e1a13de29290b590f65d",
+      "reason": "Initial successful build; empty number inputs could be coerced to zero. Previous bytes are not retained and no verified claim is attached to this hash.",
+      "status": "superseded"
+    },
+    {
+      "pageSha256": "ca62926d43d8068e11de2311acae0193f1356e6f15b7ffe9d1a640fdc1a63ba7",
+      "reason": "NaN parsing fix independently reviewed in Turn 2; initial SΦ=0 made the w′ slider mathematically inactive. Previous bytes are not retained.",
+      "status": "superseded"
+    },
+    {
+      "pageSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "reason": "NaN parsing retained; initial state SΦ=2,w′=0,w=0 gives the generic shell’s first two tested parameter sliders visible effects. Zero-S remains an explicit preset. No applicable state can give all three sliders immediate first-order numeric effects because the hypotheses force w=0 and (SΦ=0 or w′=0).",
+      "status": "current"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Hash-pinned presentation revisions only. Frozen Lean source, pin, official runs and controls did not change. No public verification or external third-party review is claimed.",
+  "unit": "weighted_split-59b5a4963b"
+}

@@ -1,0 +1,63 @@
+{
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "brokenTargetStrictCompileMustFail": true,
+    "contaminationCompileExit0ButWhitelistRejects": true,
+    "counterexamplesCompileExit0": true,
+    "expectedCounterexampleNames": [
+      "control_hS_necessary",
+      "control_hcoef_necessary",
+      "control_coefficient_two_necessary"
+    ],
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "scope": "Falsification of statements with hS removed, hcoef removed, or hypothesis coefficient 2 changed to -2, plus isolated audit controls; never counterexamples to the original target.",
+    "sorryStrictCompileMustFail": true
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_CONTROL_RUN1_RUN2_REVISION2_AFTER_PRESERVED_FAILED_CONTROL",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "revisionNote": "Revision 2: preserved failed run showed hcoef 2->3 still compiles and is mathematically provable. Replaced only the broken-target control by reversing hS; target source, target pin, official target runs and counterexample statements are unchanged.",
+  "schemaVersion": 1,
+  "scriptSha256": "9c8fd8f663d295e541e3659b993e12807ad9d9cae8f976264b12943659aa0980",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "brokenTarget": {
+      "file": "BrokenTarget.lean",
+      "sha256": "516006c37521f956cd86caa4ef989b48502caa78af928a2f6fa5a4be2f1b6a91"
+    },
+    "contamination": {
+      "file": "Contamination.lean",
+      "sha256": "a039bd99e5491adbe61beb86b46950ca72da17bec6cca3ff161c7bf7752ef911"
+    },
+    "counterexamples": {
+      "file": "Counterexamples.lean",
+      "sha256": "26d77ac28be6fce93470c2ab871302b1959173317dd3055a3dc79d5d7f5f445f"
+    },
+    "sorryControl": {
+      "file": "SorryControl.lean",
+      "sha256": "c10c8514bfab1fa54ab54f7563fdfa95f4d186de55909e2071b31593014af2ba"
+    }
+  },
+  "targetInputsSha256": "c46a5d10fb032cd07140ccb73e8278a2f78aede55286ed03fcf262ab9bb49682",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "weighted_split-59b5a4963b"
+}

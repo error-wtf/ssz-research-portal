@@ -1,0 +1,140 @@
+{
+  "acceptance": {
+    "elaboratedTypeExact": "∀ {SΦ w' w : Real},\n  Real.instLE.le 0 SΦ →\n    Eq (instHAdd.hAdd (instHMul.hMul SΦ (instHPow.hPow w' 2)) (instHMul.hMul 2 (instHPow.hPow w 2))) 0 →\n      And (Eq (instHMul.hMul SΦ (instHPow.hPow w' 2)) 0) (Eq (instHMul.hMul 2 (instHPow.hPow w 2)) 0)",
+    "elaboratedTypeSubstrings": [
+      "∀ {SΦ w' w : Real}",
+      "Real.instLE.le 0 SΦ",
+      "And (Eq (instHMul.hMul SΦ"
+    ],
+    "expectedProofDepCount": 150,
+    "expectedTargetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedTypeDepCount": 25,
+    "forbidProofDeps": [
+      "weighted_split",
+      "energy_reduction",
+      "RiemannHypothesis",
+      "sorryAx",
+      "Real.exp",
+      "Real.log",
+      "deriv"
+    ],
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalOleanHashesAcrossInvocations": true,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "AxiomProbe.lean",
+      "compile.log",
+      "kernel-export.raw.log",
+      "axiom-probe.log",
+      "target.jsonl",
+      "reproduction.json"
+    ],
+    "requireExactTargetFullName": true,
+    "requireExporterExit0": true,
+    "requireNonemptyElaboratedType": true,
+    "requireProbeExit0": true,
+    "requireProofDeps": [
+      "mul_nonneg",
+      "Even.pow_nonneg",
+      "And.intro",
+      "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+      "sub_eq_zero_of_eq"
+    ],
+    "requireTargetCompileExit0": true,
+    "requireTargetKind": "theorem",
+    "scope": "OFFICIAL FROZEN INPUTS: exact kernel-normal elaborated type, 25 typeDeps/150 proofDeps, required nonnegativity/conjunction/linarith components and forbidden self/sibling/RH/analysis dependencies fixed before official run1/run2."
+  },
+  "declaration": "weighted_split",
+  "exporter": {
+    "path": "scripts/export_kernel_deps.lean",
+    "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+    "trustLevel": 0
+  },
+  "fixedExpectationBasis": {
+    "note": "Successful preliminary export after a preserved failed substring attempt; only expectation formation and pin creation, not official evidence. Frozen before official run1/run2.",
+    "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/preliminary-pin-creation-02/kernel-export.raw.log",
+    "sha256": "508aaca2ba5834d5961f41fcd522364d96b9d2f4093cd21cfe26dd8dc47fcba9"
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "pinCreation": {
+    "note": "Nur Pin-Erstellung aus successful preliminary run; keine offizielle Evidenz.",
+    "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/preliminary-pin-creation-02/reproduction.json",
+    "pin": "data/proof-atlas/kernel-exports/weighted_split.jsonl",
+    "pinSha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81",
+    "recordEqualsPin": false,
+    "sha256": "262ee21134d095b88beb428f961e4b8d9312b5381a40546132ea6e2967b0bbbe"
+  },
+  "preexistingEvidence": [
+    {
+      "path": "evidence/mathverify-20261203/declarations/Mathverify.EnergyReduction.json",
+      "sha256": "1fea6a2c882fa820fdda94173bb41f4e003db788f5e11bfcbc7b930d355ec123"
+    },
+    {
+      "path": "forschung/belege/replay-20261221/typen/Mathverify__Mathverify_EnergyReduction.json",
+      "sha256": "d68c844e206dbc45cc5e1e98421d106ae0e75adc430d415dfe6c54b1f9971715"
+    },
+    {
+      "path": "forschung/belege/replay-20261221/logs/Mathverify__Mathverify_EnergyReduction.compile.log",
+      "sha256": "59ecd6c117ffd54a233a0887f3d14088be74174931019e030b38fbcac3e647a4"
+    }
+  ],
+  "probe": {
+    "allowSorryAx": false,
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedTheoremLemmaCount": 2,
+    "requireCompleteCoverage": true,
+    "requireUniqueNames": true,
+    "targetFirst": true
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "6459838c6f3f72f982115c107b2ae39971b0be42afaafb0796007b3b37aa2e09",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "buildCopy": {
+      "path": "projekte/mathverify/Mathverify/EnergyReduction.lean",
+      "sha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333"
+    },
+    "target": {
+      "module": "EnergyReduction",
+      "path": "eigen/riemann/lean-bridge/EnergyReduction.lean",
+      "sha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+      "targetBlock": [
+        "theorem weighted_split {SΦ w' w : ℝ} (hS : 0 ≤ SΦ)",
+        "    (hcoef : SΦ * w' ^ 2 + 2 * w ^ 2 = 0) : SΦ * w' ^ 2 = 0 ∧ 2 * w ^ 2 = 0 := by",
+        "  have h1 : 0 ≤ SΦ * w' ^ 2 := by positivity",
+        "  have h2 : 0 ≤ 2 * w ^ 2 := by positivity",
+        "  refine ⟨?_, ?_⟩ <;> linarith"
+      ],
+      "targetEndLine": 38,
+      "targetLine": 34,
+      "targetProofSignature": "  refine ⟨?_, ?_⟩ <;> linarith",
+      "targetSignature": "theorem weighted_split {SΦ w' w : ℝ} (hS : 0 ≤ SΦ)"
+    }
+  },
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "weighted_split-59b5a4963b"
+}

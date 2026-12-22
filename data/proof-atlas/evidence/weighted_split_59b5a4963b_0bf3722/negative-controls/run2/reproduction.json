@@ -1,0 +1,95 @@
+{
+  "artifactSha256": {
+    "brokenTargetCompileLog": "a480fce6b7c20b7aa4a9825f9c071f04d81128d32a384b5f2e1286fa8abd14ca",
+    "brokenTargetSource": "516006c37521f956cd86caa4ef989b48502caa78af928a2f6fa5a4be2f1b6a91",
+    "contaminationAxiomProbeLog": "74f88d359ce992b5cbd764d1a6745a20d8a11e60c89d9a24b08cd280c2cd65f4",
+    "contaminationCompileLog": "d9bf3fa116def4482b82f28c607733b4368cd8fa8227017dc8555d2673064672",
+    "contaminationProbeSource": "eaa216550f257ab23af9dc03f1836d0257f93c6b831abbd05cd6ad1f8da78488",
+    "contaminationSource": "a039bd99e5491adbe61beb86b46950ca72da17bec6cca3ff161c7bf7752ef911",
+    "counterexampleProbeSource": "9c0a8b1357b83f05bd888ce1d0514dd9cd2e149b430c3eaf457f81c68677f506",
+    "counterexamplesAxiomProbeLog": "ddc97031c512049db687a43720a32ab63d286bf5541297f17dcd503cba2d9076",
+    "counterexamplesCompileLog": "cd85910abb5d27c3cec32a165d79e3b6c630939a173d7f312ec9d8c82f248e6e",
+    "counterexamplesOlean": "2d4da69c8eee8339ff16c6c75ea714f6077ee1e19f2435fcf0a19119edf2075b",
+    "counterexamplesSource": "26d77ac28be6fce93470c2ab871302b1959173317dd3055a3dc79d5d7f5f445f",
+    "sorryControlCompileLog": "0714b194366dcd1ca7623a9b9a13e738ad15e28016d7de17b01590e907d922b9",
+    "sorryControlSource": "c10c8514bfab1fa54ab54f7563fdfa95f4d186de55909e2071b31593014af2ba"
+  },
+  "boundaries": [
+    "The three valid counterexamples disprove only statements with hS removed, hcoef removed, or the hypothesis coefficient 2 changed to -2.",
+    "They are not counterexamples to weighted_split and do not alter its source, pin, or official runs.",
+    "Contamination, sorry and broken-target modules are isolated intentional failures and are never imported by target evidence. BrokenTarget reverses hS and tests rejection of the original positivity proof; it is not a counterexample to the mutated statement.",
+    "No Nanoda replay, RH proof, empirical validation, or external third-party review is claimed."
+  ],
+  "brokenTarget": {
+    "oleanProduced": false,
+    "singleHypothesisMutation": "hS direction reversed; original positivity proof must fail",
+    "strictCompileRejected": true
+  },
+  "contamination": {
+    "detected": true,
+    "detectedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "weightedSplitArchiveContamination"
+    ],
+    "injectedAxiom": "weightedSplitArchiveContamination",
+    "whitelistRejected": true
+  },
+  "counterexampleAxioms": {
+    "control_coefficient_two_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "control_hS_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "control_hcoef_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counterexamples": [
+    "control_hS_necessary",
+    "control_hcoef_necessary",
+    "control_coefficient_two_necessary"
+  ],
+  "exitCodes": {
+    "brokenTarget": 1,
+    "contamination": 0,
+    "contaminationProbe": 0,
+    "counterexampleProbe": 0,
+    "counterexamples": 0,
+    "sorryControl": 1
+  },
+  "inputsSha256": "1a10dd4f580eddbe41e9cfef6b44732d2607bd02e81a3d5d9e767b67b97b7cf2",
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "ok": true,
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "purpose": "Falsification and audit controls; counterexamples apply only to weakened/altered statements, never to the original target theorem.",
+  "schemaVersion": 1,
+  "scriptSha256": "9c8fd8f663d295e541e3659b993e12807ad9d9cae8f976264b12943659aa0980",
+  "sorryControl": {
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "targetInputsSha256": "c46a5d10fb032cd07140ccb73e8278a2f78aede55286ed03fcf262ab9bb49682",
+  "targetPinSha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81",
+  "targetSourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+  "unit": "weighted_split-59b5a4963b"
+}

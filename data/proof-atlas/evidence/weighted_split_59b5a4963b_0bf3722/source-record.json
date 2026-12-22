@@ -1,0 +1,198 @@
+{
+  "consumerScan": {
+    "formalConsumerOrImportFound": false,
+    "moduleReferenceLines": [
+      "HEAD:eigen/riemann/lean-bridge/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean).",
+      "HEAD:eigen/riemann/math-verify/Mathverify/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean).",
+      "HEAD:forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean).",
+      "HEAD:projekte/mathverify/Mathverify/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean)."
+    ],
+    "note": "Vier LyapunovEntries-Fassungen erwähnen EnergyReduction.lean nur im Kommentar als Hypothesen-Schnittstelle. Keine allgemeine Aussage über externe Repositories oder sämtliche Historie.",
+    "scope": "git grep am getrackten Lean-Bestand von HEAD; EnergyReduction.lean-Dateien für Deklarationssuchen ausgeschlossen",
+    "theoremReferencesOutsideEnergyReductionFiles": []
+  },
+  "createdAt": "2026-12-22T21:26:17.145033+00:00",
+  "declaration": "weighted_split",
+  "evidenceStatus": "FRESH_TWO_OFFICIAL_LEAN_COMPILES_KERNEL_EXPORT_AND_AXIOM_PROBES_PLUS_TWO_CONTROL_RUNS",
+  "failedAttempts": [
+    {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/preliminary-pin-creation",
+      "reason": "elaborated-type substring expectation too broad; preserved before successful preliminary run"
+    },
+    {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/failed-run1-input-not-frozen",
+      "reason": "official-status freeze had not completed because the expected proofDep count was corrected from 149 to the observed 150; not official evidence"
+    },
+    {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/failed-run1-coefficient-mutation-still-compiles",
+      "reason": "hcoef coefficient 2->3 still compiles and is provable; control replaced in revision 2 by reversing hS"
+    }
+  ],
+  "fixedInputs": {
+    "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/reproduction-inputs.json",
+    "sha256": "c46a5d10fb032cd07140ccb73e8278a2f78aede55286ed03fcf262ab9bb49682"
+  },
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "mathlibRevision": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+  "negativeControls": {
+    "artifactsByteIdentical": [
+      "ContaminationAxiomProbe.lean",
+      "CounterexampleAxiomProbe.lean",
+      "brokenTarget-compile.log",
+      "contamination-axiom-probe.log",
+      "contamination-compile.log",
+      "counterexamples-axiom-probe.log",
+      "counterexamples-compile.log",
+      "reproduction.json",
+      "sorryControl-compile.log"
+    ],
+    "controlRevision": 2,
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/reproduction-inputs.json",
+      "sha256": "1a10dd4f580eddbe41e9cfef6b44732d2607bd02e81a3d5d9e767b67b97b7cf2"
+    },
+    "injectedAxiomDetectedAndRejected": true,
+    "mutationScope": "hS direction reversed; rejection of the original positivity proof, not a counterexample to the mutated statement",
+    "runs": [
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/run1/reproduction.json",
+          "sha256": "3ab976cd71340efbef34146187d473eff49b78327052c4d33f0c5e8ecebe4331"
+        },
+        "run": "run1"
+      },
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/negative-controls/run2/reproduction.json",
+          "sha256": "3ab976cd71340efbef34146187d473eff49b78327052c4d33f0c5e8ecebe4331"
+        },
+        "run": "run2"
+      }
+    ],
+    "script": {
+      "path": "scripts/reproduce_weighted_split_negative_controls.py",
+      "sha256": "9c8fd8f663d295e541e3659b993e12807ad9d9cae8f976264b12943659aa0980"
+    },
+    "singleHypothesisMutationStrictCompileRejected": true,
+    "sorryStrictCompileRejected": true,
+    "validCounterexamplesToAlteredStatements": [
+      "control_hS_necessary",
+      "control_hcoef_necessary",
+      "control_coefficient_two_necessary"
+    ]
+  },
+  "officialTextArtifactsByteIdentical": [
+    "AxiomProbe.lean",
+    "compile.log",
+    "kernel-export.raw.log",
+    "axiom-probe.log",
+    "target.jsonl",
+    "reproduction.json"
+  ],
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "pin": {
+    "path": "data/proof-atlas/kernel-exports/weighted_split.jsonl",
+    "sha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81"
+  },
+  "preexistingEvidence": [
+    {
+      "path": "evidence/mathverify-20261203/declarations/Mathverify.EnergyReduction.json",
+      "repository": "beweise",
+      "sha256": "1fea6a2c882fa820fdda94173bb41f4e003db788f5e11bfcbc7b930d355ec123"
+    },
+    {
+      "path": "forschung/belege/replay-20261221/typen/Mathverify__Mathverify_EnergyReduction.json",
+      "repository": "beweise",
+      "sha256": "d68c844e206dbc45cc5e1e98421d106ae0e75adc430d415dfe6c54b1f9971715"
+    }
+  ],
+  "preexistingEvidenceNote": "Historische Typen verwenden ein anderes Pretty-Format als der Kernel-Normalform-String; nur der ausdrücklich geprüfte menschliche Typ und die Axiommenge werden verglichen, nicht String-Gleichheit mit dem neuen Export.",
+  "record": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "elaboratedType": "∀ {SΦ w' w : Real},\n  Real.instLE.le 0 SΦ →\n    Eq (instHAdd.hAdd (instHMul.hMul SΦ (instHPow.hPow w' 2)) (instHMul.hMul 2 (instHPow.hPow w 2))) 0 →\n      And (Eq (instHMul.hMul SΦ (instHPow.hPow w' 2)) 0) (Eq (instHMul.hMul 2 (instHPow.hPow w 2)) 0)",
+    "kind": "theorem",
+    "module": "EnergyReduction",
+    "name": "weighted_split",
+    "proofDepCount": 150,
+    "typeDepCount": 25
+  },
+  "recordsDeepEqual": true,
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionScript": {
+    "path": "scripts/reproduce_weighted_split_unit.py",
+    "sha256": "6459838c6f3f72f982115c107b2ae39971b0be42afaafb0796007b3b37aa2e09"
+  },
+  "runs": [
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/axiom-probe.log",
+        "sha256": "44352fef3927e390ec1847bf4c5e651fce6df3c53d596042a9a0a52052f68563"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/compile.log",
+        "sha256": "a3ff78f66094e81a5a6afec243c139ffd489d134be8c81aef66660441fa237f5"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/kernel-export.raw.log",
+        "sha256": "508aaca2ba5834d5961f41fcd522364d96b9d2f4093cd21cfe26dd8dc47fcba9"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/reproduction.json",
+        "sha256": "c6f9a402a556996243a276e962c4af298e5319a148dc0091677e7a94cb238478"
+      },
+      "run": "run1",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run1/target.jsonl",
+        "sha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81"
+      }
+    },
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run2/axiom-probe.log",
+        "sha256": "44352fef3927e390ec1847bf4c5e651fce6df3c53d596042a9a0a52052f68563"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run2/compile.log",
+        "sha256": "a3ff78f66094e81a5a6afec243c139ffd489d134be8c81aef66660441fa237f5"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run2/kernel-export.raw.log",
+        "sha256": "508aaca2ba5834d5961f41fcd522364d96b9d2f4093cd21cfe26dd8dc47fcba9"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run2/reproduction.json",
+        "sha256": "c6f9a402a556996243a276e962c4af298e5319a148dc0091677e7a94cb238478"
+      },
+      "run": "run2",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/weighted_split_59b5a4963b_0bf3722/run2/target.jsonl",
+        "sha256": "2a00d65cb3c2d9090e53eeafec8ad67c4e77aa76a964bafc5f0efd2c35466f81"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Nur weighted_split-59b5a4963b und die byte-identische Build-Kopie. Zwei frische Coordinator-Prozesse mit identischen Artefakten; kein unabhängiger Nanoda-Kernel, keine externe Drittprüfung, kein Gesamt-Repository-Build. hS/hcoef und jegliche Analysis bleiben Voraussetzungen beziehungsweise offen. Das Theorem konkludiert nur die beiden Termgleichungen, nicht direkt w=0. Kein RH-, M1/T09- oder SSZ-Abschluss und keine Übertragbarkeit auf andere Kopien-IDs.",
+  "sourceBytes": 1816,
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourcePath": "eigen/riemann/lean-bridge/EnergyReduction.lean",
+  "sourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+  "targetOleanSha256BothRuns": "28e23428465b9cb83eec6838008745a370a9e4bd7d9e10001058d6eae4a55ec2",
+  "theoremBlockBytes": 271,
+  "theoremBlockSha256": "bc38d49f6a7062789d1951bd2136e02465aff973d4b1fb6764e634c9f5cd11bc",
+  "theoremLines": "34-38",
+  "unit": "weighted_split-59b5a4963b"
+}

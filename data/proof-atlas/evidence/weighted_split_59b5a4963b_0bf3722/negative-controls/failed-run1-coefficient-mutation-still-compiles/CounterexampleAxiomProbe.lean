@@ -1,0 +1,4 @@
+import Counterexamples
+#print axioms WeightedSplitControls.control_hS_necessary
+#print axioms WeightedSplitControls.control_hcoef_necessary
+#print axioms WeightedSplitControls.control_coefficient_two_necessary

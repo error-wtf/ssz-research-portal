@@ -1,10 +1,11 @@
 {
   "addedBuilders": [
     "build_rh_energy_reduction_page.py",
-    "build_rh_exp_bound_small_page.py"
+    "build_rh_exp_bound_small_page.py",
+    "build_rh_weighted_split_page.py"
   ],
   "baselineBuilderCount": 12,
-  "builderCount": 14,
+  "builderCount": 15,
   "builders": [
     {
       "afterSha256": "9b88c26ab8549e17cc540fcf309fe23760823f03053ae7942fba78b503710325",
@@ -36,6 +37,17 @@
       "exitCode": 0,
       "ok": true,
       "page": "proofs/rh-exp-bound-small.html",
+      "restoredAfterFailure": false,
+      "stderrTail": ""
+    },
+    {
+      "afterSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "beforeSha256": "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f",
+      "builder": "scripts/build_rh_weighted_split_page.py",
+      "byteIdentical": true,
+      "exitCode": 0,
+      "ok": true,
+      "page": "proofs/rh-weighted-split.html",
       "restoredAfterFailure": false,
       "stderrTail": ""
     },
@@ -161,7 +173,7 @@
       "stderrTail": ""
     }
   ],
-  "expectedBuilderCount": 14,
+  "expectedBuilderCount": 15,
   "ok": true,
   "schemaVersion": 1,
   "scope": "Byte-identical regeneration with the native shell; mathematical builder assertions must also pass. No public deployment claim. The 12-builder baseline is preserved and explicit additions are listed separately."

@@ -1,0 +1,104 @@
+{
+  "derivation": [
+    "Schritt 1 (Prämisse): betaRec_mem_Ioo R liefert die offene Mitgliedschaft β∈Set.Ioo (-1) 1, also -1<β und β<1; die beiden Schrankenbeweise werden nicht als zusätzliche Taktiken dieses Ziels ausgegeben.",
+    "Schritt 2 (Inklusion): Set.Ioo_subset_Icc_self schwächt die strikten Ungleichungen mengentheoretisch zu -1≤β≤1 ab; geschlossene Endpunkte der Zielmenge bedeuten keine Erreichbarkeit durch β.",
+    "Schritt 3 (Anwendung): Der vollständige Zielterm Set.Ioo_subset_Icc_self (betaRec_mem_Ioo R) appliziert diese Inklusion genau einmal und schließt betaRec_mem_Icc ohne ratio_eq, artanh_betaRec oder Selbstreferenz."
+  ],
+  "derivationVerified": false,
+  "derivationVerifiedScope": "PENDING: Bisher nur Coordinator-Selbstprüfung der einzeiligen Inklusion betaRec_mem_Ioo → Set.Ioo_subset_Icc_self → betaRec_mem_Icc, der 13/11-Kernel-Abhängigkeiten, zwei Reproduktionsläufe, 22 Negativkontrollen und der erstellten Ioo/Icc-Seite. Vollständige lokale Browser-QA und unabhängiger Read-only-Review stehen aus (F2-full-local-QA). Öffentliche Pre/Post-QA, publicEvidence und 14/14 werden nicht vorweggenommen. Ausgeschlossen sind Uhrenselektion, Messanordnung, Empirie, allgemeine Hypothesenunabhängigkeit, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-betarec-mem-icc.html"
+  },
+  "explanation": "betaRec_mem_Icc folgt durch genau eine mengentheoretische Abschwächung: betaRec_mem_Ioo liefert -1<β<1, Set.Ioo_subset_Icc_self macht daraus -1≤β≤1. Die eigene Seite unterscheidet offene Ioo- und geschlossene Icc-Endpunkte interaktiv, rechnet acht exakte u-Presets und zeigt manuell, dass β=±1 zwar in Icc, nicht aber in Ioo liegt, ohne endliche Erreichbarkeit zu behaupten. β=±3 liegt außerhalb beider Intervalle; totalisierte Division bei Nenner 0 ist nur eine Degeneration ohne RecipDoppler-Instanz. Noch pending: vollständige lokale QA und unabhängiger Review.",
+  "fullName": "SSZ.V26.Freq.betaRec_mem_Icc",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "41dc7daa5bd9f7a8a7f765aea05b9659635f2294db2ed513fd77cba2630bb938",
+    "theoremBlockSha256": "c8adc845ea9f5e26b7b4db196619478f4ae6ead8b93d08e62ef29a78f30489e2",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "betarec_mem_icc-372d6da640",
+  "integrityAudit": {
+    "auditor": "Coordinator-Selbstprüfung; unabhängiger Read-only-Review und vollständige lokale QA ausstehend",
+    "checkedAt": "2026-12-22T16:02:43.965000+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-betarec-mem-icc-principles.csv",
+    "openFindings": [
+      "F2-full-local-QA"
+    ],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-betarec-mem-icc.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "pending"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am HEAD 0bf3722: elaborierter Typ der Icc-Mitgliedschaft, 13 typeDeps/11 proofDeps, Axiome genau Classical.choice/Quot.sound/propext. Direkt Set.Ioo_subset_Icc_self, betaRec_mem_Ioo und betaRec; neg_one_lt_betaRec/betaRec_lt_one nur transitiv, ratio_eq/artanh_betaRec/selbst nicht direkt.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_betarec_mem_icc.jsonl",
+    "recordName": "SSZ.V26.Freq.betaRec_mem_Icc",
+    "sha256": "49d0a1ccfdb5590a4787d7ae7a09ef8000509fb0aabbb4a65522c00555f4ac1f"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-betarec-mem-icc.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Coordinator-Evidenz: frischer Compile mit -DwarningAsError=true, trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe. Separate 22 unabhängige Negativkontrollen in zwei byte-identischen Läufen. Keine unabhängige Review-Freigabe, kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "bb1956b345d849aa621137b476c9ae0de0a4a44a58055744014c8399e4855a9d"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "75ef252c4e945e723ce036d9eba6b09cbd18e35d424aee3137a7fd4c2fdac8a5"
+    },
+    "result": "Zwei unabhängige Invocationen laut Coordinator: sechs Artefakte byte-identisch, Olean-Hashes laut Reports identisch, recordEqualsPin=true, noSorryAx=true, Exit 0/0/0. Separate 22 Negativkontrollen ebenfalls in zwei byte-identischen Läufen.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "0715c1f6f32ab2e79fc45b6460a2d1d7892b1e7300eb1996fef54f4e71be9cca"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "0715c1f6f32ab2e79fc45b6460a2d1d7892b1e7300eb1996fef54f4e71be9cca"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_betarec_mem_icc_unit.py",
+      "sha256": "4c42c84bc158f94930de4891631d8c072493f6d84725934869d3cae2a767ea85"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-betarec-mem-icc.md",
+    "reviewer": "Ausstehend: unabhängiger Read-only-Review; bisher nur Coordinator-Selbstprüfung",
+    "schemaVersion": 2,
+    "status": "pending"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-mem-icc-principles.csv",
+      "sha256": "b3c707d2355823a6d3866b0f4c3f0cc5c270c5c190442750d90d5fb46e5e8f01"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "41dc7daa5bd9f7a8a7f765aea05b9659635f2294db2ed513fd77cba2630bb938"
+    },
+    "integrityBasis": "review-schema-2-eight-principles-pending",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-mem-icc.md",
+      "sha256": "194afcbc93e5a7a40712fae75b2c24e52ed6a539cb25463ed3e6c6cc7cdfe006"
+    }
+  },
+  "scopeNote": "Exakte Icc-Mitgliedschaft als einzeilige Inklusion aus der separaten offenen Mitgliedschaft; Ioo und Icc werden ausdrücklich unterschieden. Keine Endpunkterreichung, physikalische Uhrenselektion, Messanordnung, empirische Bestätigung oder öffentliche Erreichbarkeit behauptet. Independent Review und lokale/öffentliche QA bleiben pending.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-betarec-mem-icc.html"
+  }
+}

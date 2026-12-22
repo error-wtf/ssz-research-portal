@@ -1,0 +1,104 @@
+{
+  "derivation": [
+    "Schritt 1 (Prämisse): betaRec_mem_Ioo R liefert die offene Mitgliedschaft β∈Set.Ioo (-1) 1, also -1<β und β<1; die beiden Schrankenbeweise werden nicht als zusätzliche Taktiken dieses Ziels ausgegeben.",
+    "Schritt 2 (Inklusion): Set.Ioo_subset_Icc_self schwächt die strikten Ungleichungen mengentheoretisch zu -1≤β≤1 ab; geschlossene Endpunkte der Zielmenge bedeuten keine Erreichbarkeit durch β.",
+    "Schritt 3 (Anwendung): Der vollständige Zielterm Set.Ioo_subset_Icc_self (betaRec_mem_Ioo R) appliziert diese Inklusion genau einmal und schließt betaRec_mem_Icc ohne ratio_eq, artanh_betaRec oder Selbstreferenz."
+  ],
+  "derivationVerified": false,
+  "derivationVerifiedScope": "PENDING DELTA-REVIEW: Turn 1/2 des Read-only-Reviewers betarec-icc-review bestätigten unabhängig die einzeilige Inklusion betaRec_mem_Ioo → Set.Ioo_subset_Icc_self → betaRec_mem_Icc in Zeilen 76-77 am HEAD 0bf3722, den Pin 13/11 mit nur drei Standardaxiomen, 22 Negativkontrollen, acht exakte Presets, Endpunkte, Gegenbeispiele und Totaldivision-Scope. Turn 2 zog den anfänglichen Raw-Log-P1 nach verlustfreier Chunk-Rekonstruktion ausdrücklich zurück: run1/run2/Basis je 248140 Bytes, 162 Records, END 162, SHA dc8583ef…. F2 fügt direkte Full-Log-QA hinzu; F4 trennt Zielblock- von Gesamtdatei-Identität und aktualisiert Historie 4678deb2…, Receipt 2b696e91…, Builder bb516439…, Seite 5aa9e47c… und QA 8bb339e3…. Neuer lokaler QA-Lauf und Delta-Pin-Prüfung stehen aus; derivationVerified bleibt false. Seiten-u=fPlus/fMinus mit beta=(u-1)/(u+1) ist vom ofRatio-Parameter (fPlus=f0*u, Verhältnis u^2) getrennt. Ausgeschlossen: Uhrenselektion, Messanordnung, Empirie, Endpunkterreichung, allgemeine Hypothesenunabhängigkeit, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit. Olean-Hashes, Git-Herkunft, workingTreeClean und Queue-Volltext bleiben Coordinator-Evidenz. Öffentliche Pre/Post-QA, publicEvidence und 14/14 werden nicht vorweggenommen.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-betarec-mem-icc.html"
+  },
+  "explanation": "betaRec_mem_Icc folgt durch genau eine mengentheoretische Abschwächung: betaRec_mem_Ioo liefert -1<β<1, Set.Ioo_subset_Icc_self macht daraus -1≤β≤1. Die eigene Seite unterscheidet offene Ioo- und geschlossene Icc-Endpunkte interaktiv, rechnet acht exakte u-Presets und zeigt manuell, dass β=±1 zwar in Icc, nicht aber in Ioo liegt, ohne endliche Erreichbarkeit zu behaupten. β=±3 liegt außerhalb beider Intervalle; totalisierte Division bei Nenner 0 ist nur eine Degeneration ohne RecipDoppler-Instanz. Review Turn 2 bestätigte Mathematik und Raw-Log-Kette; neuer QA-Lauf und Delta-Review der korrigierten Pins bleiben pending.",
+  "fullName": "SSZ.V26.Freq.betaRec_mem_Icc",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "4678deb2a20e71eb0354da39f97fdba923e829530ab1e84705a50f123b4bc2fe",
+    "theoremBlockSha256": "c8adc845ea9f5e26b7b4db196619478f4ae6ead8b93d08e62ef29a78f30489e2",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "betarec_mem_icc-372d6da640",
+  "integrityAudit": {
+    "auditor": "betarec-icc-review (Explore, read-only L0), Turn 1/2 mit unabhängigen TS-Hashes und exakter Mathematik; Turn 2 keine P0/P1 und F1 zurückgezogen; Coordinator-Fixes F2-F4 plus neue QA/Delta-Prüfung ausstehend; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T16:13:52.070000+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-betarec-mem-icc-principles.csv",
+    "openFindings": [
+      "F2-full-local-QA"
+    ],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-betarec-mem-icc.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "pending"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am HEAD 0bf3722: elaborierter Typ der Icc-Mitgliedschaft, 13 typeDeps/11 proofDeps, Axiome genau Classical.choice/Quot.sound/propext. Direkt Set.Ioo_subset_Icc_self, betaRec_mem_Ioo und betaRec; neg_one_lt_betaRec/betaRec_lt_one nur transitiv, ratio_eq/artanh_betaRec/selbst nicht direkt.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_betarec_mem_icc.jsonl",
+    "recordName": "SSZ.V26.Freq.betaRec_mem_Icc",
+    "sha256": "49d0a1ccfdb5590a4787d7ae7a09ef8000509fb0aabbb4a65522c00555f4ac1f"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-betarec-mem-icc.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Coordinator-Evidenz: frischer Compile mit -DwarningAsError=true, trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe. Separate 22 unabhängige Negativkontrollen in zwei byte-identischen Läufen. Keine unabhängige Review-Freigabe, kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "2b696e912330546af5cc720ebf64646ca5da24b454bf620357e67343e47463f6"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "75ef252c4e945e723ce036d9eba6b09cbd18e35d424aee3137a7fd4c2fdac8a5"
+    },
+    "result": "Zwei unabhängige Invocationen laut Coordinator: sechs Artefakte byte-identisch, Olean-Hashes laut Reports identisch, recordEqualsPin=true, noSorryAx=true, Exit 0/0/0. Separate 22 Negativkontrollen ebenfalls in zwei byte-identischen Läufen.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "0715c1f6f32ab2e79fc45b6460a2d1d7892b1e7300eb1996fef54f4e71be9cca"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "0715c1f6f32ab2e79fc45b6460a2d1d7892b1e7300eb1996fef54f4e71be9cca"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_betarec_mem_icc_unit.py",
+      "sha256": "4c42c84bc158f94930de4891631d8c072493f6d84725934869d3cae2a767ea85"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-betarec-mem-icc.md",
+    "reviewer": "betarec-icc-review (Explore, read-only L0): Turn 1 zunächst changes_required durch trunkierten Raw-Log-Lesezugriff; Turn 2 F1 ausdrücklich zurückgezogen, Mathematik/Pin/Controls/Seite bestätigt und vollständige dc8583ef…/162-Record-Kette unabhängig verifiziert, keine P0/P1. F2-F4 Coordinator-Korrekturen und neue Pins: Delta-Review ausstehend. Kein Lean/Browser/Git durch Reviewer; öffentliche Freigabe nicht erfolgt.",
+    "schemaVersion": 2,
+    "status": "pending"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-mem-icc-principles.csv",
+      "sha256": "e69bd08e305bee8454f3298e7a3da9d0daf70eeecda7f0caf272ddfb3b30e78f"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_icc_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "4678deb2a20e71eb0354da39f97fdba923e829530ab1e84705a50f123b4bc2fe"
+    },
+    "integrityBasis": "review-schema-2-eight-principles-pending-delta",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-mem-icc.md",
+      "sha256": "78087e124cec7296776bafe016ba2c5d63cba023d99ae7be84d0098e72b78219"
+    }
+  },
+  "scopeNote": "Exakte Icc-Mitgliedschaft als einzeilige Inklusion aus der separaten offenen Mitgliedschaft; Ioo und Icc werden ausdrücklich unterschieden. Turn 2 bestätigte Mathematik und vollständige Raw-Log-Kette ohne P0/P1; neue QA und Delta-Review der F2/F4-Pins bleiben pending. Keine Endpunkterreichung, physikalische Uhrenselektion, Messanordnung, empirische Bestätigung oder öffentliche Erreichbarkeit behauptet.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-betarec-mem-icc.html"
+  }
+}

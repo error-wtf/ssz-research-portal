@@ -1,0 +1,18 @@
+# Öffentliche Post-Deployment-Evidenz für `a3_eq_closed-511415a241` / `TotDeriv.a3_eq_closed` (Dateifassung 3195a7bc…, eigen/ssz-Anhängung an die geteilte Seite)
+
+**Scope:** ausschließlich öffentliche Erreichbarkeits- und Inhaltsprüfung der geteilten Seite nach dem Pages-Deployment von Portal-Commit `24847820562f9f20f0e7302b8b790cb454109c89` (C1 dieser Einheit); kein RH-/M1/T09-/SSZ-/P5-Numerik-Abschluss. Für die **Gesamtdatei** 3195a7bc… wird weiterhin kein Compile-/Replay-/Nanoda-Erfolg behauptet (9 dokumentierte Taktik-Fehler in anderen Beweisskripten; Status nur VORLAGE_GEPRUEFT); dieses Theorem ist intakt und wurde aus dieser Fassung heraus echt verifiziert (Minimal-Auszug mit Theorem und Beweisskript exit 0, Axiom-Probe ohne sorryAx). Die Seite wird mit der Schwester-Einheit `a3_eq_closed-23777376cc` (projekte) geteilt, da die Quelldatei per cmp byte-identisch ist; die Seite selbst wurde nicht verändert (ihr gepinnter Content-Hash `2879148f…` bleibt gültig).
+
+- Öffentliche URL: https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a3-eq-closed-3195a7bc.html
+- HTTP-Status: **200** (curl, 2026-12-22T06:00Z)
+- Remote-SHA-256: `2879148fb7d9c7879af48510a058937196791ec0ee4ad19030a9a4815303e05a` — **byte-identisch** mit der versionierten Seite `proofs/totderiv-a3-eq-closed-3195a7bc.html`
+- Öffentlicher Kurationsdatensatz: https://error-wtf.github.io/ssz-research-portal/data/proof-atlas/curation/a3_eq_closed-511415a241.json — HTTP **200**, Remote-SHA-256 `7f02f0a91ed612ab995ab43329835762b75291649c24fa0c9311aa19d187b4e5` byte-identisch mit dem versionierten Datensatz (Stand C1, `publicEvidence` noch null)
+- Öffentliches Review-Addendum: https://error-wtf.github.io/ssz-research-portal/data/proof-atlas/review/totderiv-a3-eq-closed-3195a7bc-eigen-ssz.md — HTTP **200**
+- Deployment: Pages-Workflow-Run `50985909914` (success), Deploy-Schritt abgeschlossen `2026-12-22T05:59:52Z`, `portalCommit=24847820562f9f20f0e7302b8b790cb454109c89` (Snapshot in `deployment.json`)
+
+## Ergebnisse
+
+- `report.json`: **181/181** deklarationsspezifische Browser-/Mathematikchecks gegen die **öffentliche** URL `https://error-wtf.github.io/ssz-research-portal` (dieselbe Check-Suite wie lokal: statische Pins inkl. Review-Evidence-Ziel, Kernel-Record Kind `theorem` mit wörtlichem Typ und Standardaxiomen, byte-exakte vollständige Lean-Einbettung, Versionsstatus-Ehrlichkeit inkl. sorryAx-Abgrenzung; Identitäts- und Expansions-Labor gegen unabhängige exakte rationale Referenzen — Default (2,3,1,4) mit a3=a3closed=8, zweiter Satz (1,2,3,5) mit a3=a3closed=−5, beide Residuen 0; Proof-Player 4 Schritte inkl. Presets, manueller Parameter-Schutz, Reset, Step-Slider, Tastatur; Mobile 390 px ohne Overflow); **keine Konsolen-, Seiten- oder Response-Fehler**. Der Lauf verifiziert bewusst den C1-Deployment-Stand (`publicEvidence` noch null — Check „curation publicEvidence still null pre-deployment").
+- Screenshots: `totderiv-a3-eq-closed-3195a7bc-eigen-ssz-explorer-desktop.png`, `…-expansion-desktop.png`, `…-version-status-desktop.png`, `…-mobile.png` (von der öffentlichen URL aufgenommen).
+- `worker-state.json` / `work-queue.json`: Snapshots des Portal-Worker-Zustands zum Verifikationszeitpunkt (Claim `a3_eq_closed-511415a241` aktiv, 13/14, remaining `deploy_and_http_verify`).
+
+`content-hashes.json` bindet alle versionierten Evidenzdateien dieses Verzeichnisses, die öffentliche Seite und den Kurationsdatensatz im Stand **nach** publicEvidence-Registration (Commit C2). Die Registration von `publicEvidence` im Kurationsdatensatz erfolgt in Commit C2 (geteilte URL, eigener HTTP-200-Nachweis mit Content-Hash für dieses Item, `sharedWith: a3_eq_closed-23777376cc`).

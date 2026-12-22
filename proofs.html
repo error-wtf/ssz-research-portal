@@ -127,13 +127,40 @@
         <option value="mathverify">mathverify — Mathverify-Arbeitsbestand</option>
         <option value="other">other — Weitere Bereiche</option>
       </select>
+      <select id="pl-module" aria-label="Modul/Datei filtern">
+        <option value="">Alle Module</option>
+      </select>
+      <select id="pl-curation" aria-label="Kurationsstatus filtern">
+        <option value="">Alle Status</option>
+        <option value="curated">Individuell kuratiert</option>
+        <option value="open">Kuration noch offen</option>
+      </select>
+      <select id="pl-pagesize" aria-label="Einträge pro Seite">
+        <option value="50">50 / Seite</option>
+        <option value="100" selected>100 / Seite</option>
+        <option value="250">250 / Seite</option>
+        <option value="500">500 / Seite</option>
+      </select>
     </div>
-    <p class="pl-status" id="pl-search-status">Suchindex wird bei erster Eingabe aus den Fachgebiets-Dateien geladen …</p>
+    <p class="pl-status" id="pl-search-status">Vollständiger Index wird geladen — alle Deklarationen werden durchblätterbar bereitgestellt …</p>
+    <div id="pl-pager-top" class="pl-controls" style="align-items:center;margin:0.5rem 0;" hidden>
+      <button type="button" class="nav-button" id="pl-first" aria-label="Erste Seite">⏮</button>
+      <button type="button" class="nav-button" id="pl-prev" aria-label="Vorherige Seite">◀ Zurück</button>
+      <span id="pl-page-info" class="pl-status" style="margin:0;">Seite 1 / 1</span>
+      <input type="number" id="pl-page-input" min="1" value="1" aria-label="Seitenzahl" style="width:5.5rem;">
+      <button type="button" class="nav-button" id="pl-next" aria-label="Nächste Seite">Weiter ▶</button>
+      <button type="button" class="nav-button" id="pl-last" aria-label="Letzte Seite">⏭</button>
+    </div>
     <div class="pl-table-wrap" id="pl-results-wrap" hidden>
       <table class="pl-table">
-        <thead><tr><th>Deklaration</th><th>Art</th><th>Gebiet</th><th>Quelle</th><th>Zugänge</th></tr></thead>
+        <thead><tr><th>Deklaration</th><th>Art</th><th>Gebiet</th><th>Status</th><th>Quelle</th><th>Zugänge</th></tr></thead>
         <tbody id="pl-results"></tbody>
       </table>
+    </div>
+    <div id="pl-pager-bottom" class="pl-controls" style="align-items:center;margin:0.75rem 0 0;" hidden>
+      <button type="button" class="nav-button" id="pl-prev-b" aria-label="Vorherige Seite">◀ Zurück</button>
+      <span id="pl-page-info-b" class="pl-status" style="margin:0;">Seite 1 / 1</span>
+      <button type="button" class="nav-button" id="pl-next-b" aria-label="Nächste Seite">Weiter ▶</button>
     </div>
   </section>
 
@@ -233,10 +260,9 @@
     "ssz-v26-v27": "Euler & Sagnac", "ssz-versions": "Historische Fassungen",
     "mathverify": "Mathverify", "other": "Weitere Bereiche"
   };
-  var MAX_RESULTS = 100;
-
   var state = { manifest: null, wq: null, curated: null, obligations: null,
-                domainItems: null, domainError: null, curatedById: new Map() };
+                domainItems: null, domainError: null, curatedById: new Map(),
+                hits: [], page: 1, pageSize: 100 };
 
   function $(id) { return document.getElementById(id); }
   function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
@@ -306,7 +332,8 @@
     }
     var wq = state.wq || {};
     var lead = $("pl-curated-lead");
-    if (lead && wq.fullyComplete14of14 != null) {
+    if (lead && wq.fullyComplete14of14 != null && !lead.dataset.annotated) {
+      lead.dataset.annotated = "1";
       lead.insertAdjacentHTML("afterbegin", "<strong>" + esc(fmt(wq.fullyComplete14of14)) + " von " + esc(fmt(wq.curationRecords)) +
         " kuratierten Datensätzen sind vollständig (14/14) und öffentlich verifiziert.</strong> ");
     }
@@ -342,6 +369,24 @@
     }).join("") || '<p class="pl-status">Derzeit keine eingetragenen offenen Verpflichtungen.</p>';
   }
 
+  function populateModules(items) {
+    var sel = $("pl-module");
+    if (!sel || sel.dataset.populated === "1") return;
+    var counts = new Map();
+    items.forEach(function (it) {
+      var f = String(it.file || "");
+      if (!f) return;
+      counts.set(f, (counts.get(f) || 0) + 1);
+    });
+    var files = Array.from(counts.keys()).sort();
+    var opts = ['<option value="">Alle Module (' + esc(fmt(files.length)) + ' Dateien)</option>'];
+    files.forEach(function (f) {
+      opts.push('<option value="' + esc(f) + '">' + esc(f) + ' (' + esc(fmt(counts.get(f))) + ')</option>');
+    });
+    sel.innerHTML = opts.join("");
+    sel.dataset.populated = "1";
+  }
+
   function ensureDomains() {
     if (state.domainItems) return Promise.resolve(state.domainItems);
     if (state.domainError) return Promise.reject(state.domainError);
@@ -354,7 +399,7 @@
       });
     })).then(function (lists) {
       state.domainItems = lists.reduce(function (acc, l) { return acc.concat(l); }, []);
-      if (status) status.textContent = fmt(state.domainItems.length) + " Deklarationen im Suchindex.";
+      populateModules(state.domainItems);
       return state.domainItems;
     }).catch(function (err) {
       state.domainError = err;
@@ -363,82 +408,123 @@
     });
   }
 
-  function renderResults(items, total) {
+  function renderPage() {
     var tbody = $("pl-results");
     var wrap = $("pl-results-wrap");
     var status = $("pl-search-status");
+    var pagerTop = $("pl-pager-top");
+    var pagerBot = $("pl-pager-bottom");
     if (!tbody || !wrap) return;
+    var items = state.hits || [];
+    var total = items.length;
+    var pages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page < 1) state.page = 1;
+    if (state.page > pages) state.page = pages;
+    var start = (state.page - 1) * state.pageSize;
+    var end = Math.min(total, start + state.pageSize);
+    var slice = items.slice(start, end);
+
     var m = state.manifest || {};
     var commit = m.commit || "";
-    var rows = items.slice(0, MAX_RESULTS).map(function (it) {
+    var rows = slice.map(function (it) {
       var curated = state.curatedById.get(it.id);
       var links = [];
       if (curated) {
         var path = safeCuratedPagePath(curated.detailPage && curated.detailPage.path);
-        if (path) links.push('<a href="' + esc(path) + '">Einzelseite</a>');
+        var anchor = safeAnchor(curated.detailPage && curated.detailPage.anchor) || "theorem-detail";
+        if (path) links.push('<a href="' + esc(path + "#" + anchor) + '">Einzelseite</a>');
       }
       links.push('<a href="proof-atlas.html' + esc(deepLinkHash(it.id)) + '">Atlas</a>');
       var gh = safeExternalUrl("https://github.com/error-wtf/beweise/blob/" + encodeURIComponent(commit) + "/" + String(it.file || "") + (it.line ? "#L" + String(it.line) : ""));
       if (gh) links.push('<a href="' + esc(gh) + '" target="_blank" rel="noopener">Quelle ↗</a>');
+      var badge = curated
+        ? '<span class="pl-badge ok">kuratiert</span>'
+        : '<span class="pl-badge">indexiert</span>';
       return "<tr><td><code>" + esc(it.fullName || it.name || it.id) + "</code></td>" +
         "<td>" + esc(it.kind || "—") + "</td>" +
         "<td>" + esc(DOMAIN_LABEL[it.__domain] || it.__domain || "—") + "</td>" +
+        "<td>" + badge + "</td>" +
         "<td><code>" + esc((it.file || "") + (it.line ? ":" + it.line : "")) + "</code></td>" +
         "<td>" + links.join(" · ") + "</td></tr>";
     });
     tbody.innerHTML = rows.join("");
-    wrap.hidden = rows.length === 0;
+    wrap.hidden = total === 0;
+    if (pagerTop) pagerTop.hidden = total === 0;
+    if (pagerBot) pagerBot.hidden = total === 0;
+    var pText = "Seite " + fmt(state.page) + " / " + fmt(pages) + " · Einträge " + fmt(total === 0 ? 0 : start + 1) + "–" + fmt(end) + " von " + fmt(total);
+    setText("pl-page-info", pText);
+    setText("pl-page-info-b", pText);
+    var pIn = $("pl-page-input");
+    if (pIn) { pIn.max = String(pages); pIn.value = String(state.page); }
+    ["pl-first", "pl-prev", "pl-prev-b"].forEach(function (id) { var b = $(id); if (b) b.disabled = state.page <= 1; });
+    ["pl-next", "pl-next-b", "pl-last"].forEach(function (id) { var b = $(id); if (b) b.disabled = state.page >= pages; });
     if (status) {
       status.textContent = total === 0
         ? "Keine Treffer für diese Filterkombination."
-        : fmt(total) + " Treffer" + (total > MAX_RESULTS ? " (die ersten " + MAX_RESULTS + " werden angezeigt; im Proof Atlas weitersuchen)" : "") + ".";
+        : fmt(total) + " Deklarationen vollständig durchblätterbar (keine 100-Treffer-Kappung).";
     }
   }
 
-  function runSearch() {
+  function runSearch(resetPage) {
     var q = ($("pl-q") || {}).value || "";
     var kind = ($("pl-kind") || {}).value || "";
     var dom = ($("pl-domain") || {}).value || "";
-    var status = $("pl-search-status");
-    if (!q.trim() && !kind && !dom) {
-      var wrap0 = $("pl-results-wrap");
-      if (wrap0) wrap0.hidden = true;
-      if (status) status.textContent = "Suchbegriff eingeben oder Filter wählen — der Index wird bei erster Eingabe geladen.";
-      return;
-    }
+    var mod = ($("pl-module") || {}).value || "";
+    var cur = ($("pl-curation") || {}).value || "";
+    var ps = parseInt((($("pl-pagesize") || {}).value || "100"), 10);
+    state.pageSize = (isFinite(ps) && ps > 0) ? ps : 100;
     ensureDomains().then(function (items) {
       var needle = q.trim().toLowerCase();
-      var hits = items.filter(function (it) {
+      state.hits = items.filter(function (it) {
         if (kind && it.kind !== kind) return false;
         if (dom && it.__domain !== dom) return false;
+        if (mod && String(it.file || "") !== mod) return false;
+        if (cur === "curated" && !state.curatedById.has(it.id)) return false;
+        if (cur === "open" && state.curatedById.has(it.id)) return false;
         if (!needle) return true;
         return String(it.name || "").toLowerCase().indexOf(needle) >= 0 ||
                String(it.fullName || "").toLowerCase().indexOf(needle) >= 0 ||
                String(it.file || "").toLowerCase().indexOf(needle) >= 0;
       });
-      renderResults(hits, hits.length);
+      if (resetPage !== false) state.page = 1;
+      renderPage();
     }).catch(function () { /* Statusmeldung steht bereits */ });
   }
 
   var debounceTimer = null;
   function onSearchInput() {
     if (debounceTimer) clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(runSearch, 250);
+    debounceTimer = setTimeout(function () { runSearch(true); }, 250);
+  }
+
+  function gotoPage(p) {
+    var pages = Math.max(1, Math.ceil((state.hits || []).length / state.pageSize));
+    state.page = Math.max(1, Math.min(pages, p));
+    renderPage();
   }
 
   function init() {
     renderCommit();
-    var q = $("pl-q"), kind = $("pl-kind"), dom = $("pl-domain");
+    var q = $("pl-q"), kind = $("pl-kind"), dom = $("pl-domain"), mod = $("pl-module"), cur = $("pl-curation"), ps = $("pl-pagesize");
     if (q) q.addEventListener("input", onSearchInput);
-    if (kind) kind.addEventListener("change", runSearch);
-    if (dom) dom.addEventListener("change", runSearch);
+    if (kind) kind.addEventListener("change", function () { runSearch(true); });
+    if (dom) dom.addEventListener("change", function () { runSearch(true); });
+    if (mod) mod.addEventListener("change", function () { runSearch(true); });
+    if (cur) cur.addEventListener("change", function () { runSearch(true); });
+    if (ps) ps.addEventListener("change", function () { runSearch(true); });
+    if ($("pl-first")) $("pl-first").addEventListener("click", function () { gotoPage(1); });
+    if ($("pl-prev")) $("pl-prev").addEventListener("click", function () { gotoPage(state.page - 1); });
+    if ($("pl-next")) $("pl-next").addEventListener("click", function () { gotoPage(state.page + 1); });
+    if ($("pl-last")) $("pl-last").addEventListener("click", function () { gotoPage(Math.ceil((state.hits || []).length / state.pageSize)); });
+    if ($("pl-prev-b")) $("pl-prev-b").addEventListener("click", function () { gotoPage(state.page - 1); });
+    if ($("pl-next-b")) $("pl-next-b").addEventListener("click", function () { gotoPage(state.page + 1); });
+    if ($("pl-page-input")) $("pl-page-input").addEventListener("change", function (e) { gotoPage(parseInt(e.target.value, 10) || 1); });
+
     Array.prototype.forEach.call(document.querySelectorAll("[data-pl-domain]"), function (btn) {
       btn.addEventListener("click", function () {
         var d = btn.getAttribute("data-pl-domain") || "";
         if (dom) dom.value = d;
-        var qEl = $("pl-q");
-        if (qEl && !qEl.value) qEl.value = "";
-        runSearch();
+        runSearch(true);
         var target = $("search");
         if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -458,6 +544,7 @@
       renderStats();
       renderCurated();
       renderOpen();
+      runSearch(true);
     }).catch(function (err) {
       var status = $("pl-search-status");
       if (status) status.textContent = "Portal-Daten konnten nicht geladen werden: " + esc(String(err && err.message || err)) + " — maßgeblich sind die JSON-Dateien unter data/proof-atlas/.";

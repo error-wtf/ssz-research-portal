@@ -1,4 +1,27 @@
 {
+  "coverageEvidence": {
+    "browserEvidenceGapCount": 19,
+    "completionErrors": [],
+    "fullCoverageAccepted": false,
+    "missingPath": "data/proof-atlas/qa/rh-endpoint-c-positive-coverage-final/missing-declarations.json",
+    "missingSha256": "9a0914fbb1ac2a174d1aff10e1b82243d415ace70d30310f14d3eab5475887f6",
+    "nextMissingDeclarationId": "exp_bound_small-0fd7029226",
+    "note": "Konservative Mengendifferenz aus Domain-Bundles, striktem 14/14 und gültigem publicEvidence; Browser-Zählung nur mit versioniertem ok-Report und tatsächlichen Interaktionschecks. Indexierung und generische Player zählen nicht als Abschluss.",
+    "path": "data/proof-atlas/qa/rh-endpoint-c-positive-coverage-final/coverage.json",
+    "progress": {
+      "Gesamtbestand": 6909,
+      "Individuell erklärt": 41,
+      "Individuell visualisiert": 41,
+      "Interaktionen im Browser geprüft": 22,
+      "Mathematisch gegengeprüft": 41,
+      "Noch vollständig aufzuarbeiten": 6868,
+      "Vollständig abgeschlossen": 41,
+      "Vollständig hergeleitet": 41,
+      "Öffentlich verifiziert": 41
+    },
+    "publicEvidenceErrors": [],
+    "sha256": "efee5bf4da63abfe429921e3da9b99c8e74e9e271fefcc6d649e2b13935beb75"
+  },
   "derivation": [
     "Schritt 1: h1 beweist d=m−β>0 aus hm mit linarith.",
     "Schritt 2: h2 beweist 1/d²>0 mit div_pos one_pos (pow_pos (sub_pos.mpr hm) 2).",
@@ -12,7 +35,7 @@
     "anchor": "theorem-detail",
     "path": "proofs/rh-endpoint-c-positive.html"
   },
-  "explanation": "endpoint_C_positive beweist die Positivität der Endpoint-Konstanten C unter m>β>0 und p₀>0. Die individuelle Seite berechnet mit freien m/β/α/p₀-Reglern d, beide Summanden und den Klammerterm B getrennt, visualisiert deren Vorzeichen und folgt fünf originalen Beweisschritten. Gegenbeispiele, schwächere Hypothesen und Lean-Totalisierung werden ausdrücklich unterschieden. Der lokale L0-Scope ist durch endpoint-final-review verifiziert; öffentliche QA und publicEvidence sind noch offen.",
+  "explanation": "endpoint_C_positive beweist die Positivität der Endpoint-Konstanten C unter m>β>0 und p₀>0. Die individuelle Seite berechnet mit freien m/β/α/p₀-Reglern d, beide Summanden und den Klammerterm B getrennt, visualisiert deren Vorzeichen und folgt fünf originalen Beweisschritten. Gegenbeispiele, schwächere Hypothesen und Lean-Totalisierung werden ausdrücklich unterschieden. Der lokale L0-Scope ist durch endpoint-final-review verifiziert; öffentliche Pre-/Post-QA und publicEvidence sind registriert; die Gesamtcoverage aller Deklarationen bleibt offen.",
   "fullName": "endpoint_C_positive",
   "fullSourceSha256": "132b188d2643eacb21e025ed2cb0b453256f4257fc6483398126cf0e4c33a430",
   "historyEvidence": {
@@ -142,6 +165,37 @@
     "url": "https://error-wtf.github.io/ssz-research-portal/proofs/rh-endpoint-c-positive.html"
   },
   "publicQaEvidence": {
+    "fullLibraryWalk": {
+      "extraRows": 0,
+      "missingRows": 0,
+      "mode": "public-full-library-walk",
+      "note": "Vollständiger öffentlicher Walk aller 6.909 Deklarationszeilen über 70 Paginierungsseiten; 207/207 Checks, keine Konsolen-, Seiten- oder Response-Fehler.",
+      "pagesVisited": 70,
+      "passed": 207,
+      "path": "data/proof-atlas/qa/proofs-library-full-endpoint-c2/report.json",
+      "portalCommit": "23d05ac5c525ff806850325232dd5db481a564a2",
+      "rowsCollected": 6909,
+      "sha256": "3256d9930e01160d6c51b3151d958c021c526a62bc5ecfec3aa2ee9e9d0c6952",
+      "total": 207
+    },
+    "librarySmoke": {
+      "mode": "public-library-smoke",
+      "note": "Proofs-Bibliothek und Atlas: exakte Zeile und Einzelseite, keine Kurationsvererbung auf Namenskopien, Deep Link, Kernel-Anzeige und echte Interaktionen.",
+      "passed": 31,
+      "path": "data/proof-atlas/qa/rh-endpoint-c-positive-library-smoke/report.json",
+      "portalCommit": "23d05ac5c525ff806850325232dd5db481a564a2",
+      "sha256": "cccf4d31f51491b08cfa898b968685da7238c60d39ca35468f0436103e683d54",
+      "total": 31
+    },
+    "post": {
+      "mode": "post",
+      "note": "Öffentliche Post-Deployment-Wiederholung am C2-Stand einschließlich publicEvidence, Desktop, Mobile, Parameter und Proof Player; Coordinator-Browser-Evidenz.",
+      "passed": 268,
+      "path": "data/proof-atlas/qa/rh-endpoint-c-positive-public-post/report.json",
+      "portalCommit": "23d05ac5c525ff806850325232dd5db481a564a2",
+      "sha256": "3a5dc39d7e399f7abd17b955fbba6572c563f6fad9143c185b4b4c53484af962",
+      "total": 268
+    },
     "pre": {
       "mode": "pre",
       "note": "Tatsächliche öffentliche Byte- und Chromium-Interaktionsprüfung vor Registration; Desktop, Mobile, freie Parameter, Presets und Proof Player.",
@@ -204,10 +258,10 @@
     "integrityBasis": "review-schema-2-eight-principles",
     "report": {
       "path": "data/proof-atlas/review/rh-endpoint-c-positive.md",
-      "sha256": "f47e0634864c9541ba90c0f3403b6ebaf7a017d3d5e463d3196373ca00bd7f82"
+      "sha256": "6e4d3a4100dacc40fac6b8e6c04447215e5227d1931d1e6a219901df77ae50a0"
     }
   },
-  "scopeNote": "VERIFIED nur für den lokalen deklarationsbezogenen L0-Scope von endpoint_C_positive und die gepinnten Artefakte. Öffentliche Pre-/Post-QA, publicEvidence und 14/14 sind offen. Kein RH-Vollbeweis, keine Zertifikatsherleitung, keine Empirie, keine allgemeine Hypothesenunabhängigkeit und kein Abschluss anderer Kopien-IDs.",
+  "scopeNote": "VERIFIED nur für den lokalen deklarationsbezogenen L0-Scope von endpoint_C_positive und die gepinnten Artefakte. Öffentliche Pre-/Post-QA, publicEvidence und 14/14 sind für diese eine Deklaration nachgewiesen; 6.868 andere Deklarationen bleiben vollständig aufzuarbeiten. Kein RH-Vollbeweis, keine Zertifikatsherleitung, keine Empirie, keine allgemeine Hypothesenunabhängigkeit und kein Abschluss anderer Kopien-IDs.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "132b188d2643eacb",
   "visualization": {

@@ -3,7 +3,10 @@
 
 The previous publicEvidence object is preserved in publicEvidenceHistory.  This
 script never copies an old content hash to a new page and never marks a page
-public from a local report alone.
+public from a local report alone. It revalidates records that already have
+publicEvidence; a first public registration needs a declaration-specific
+procedure. Pending drafts are excluded only when their IDs are explicitly
+passed with --allow-pending-id and are listed in the resulting report.
 """
 from __future__ import annotations
 
@@ -49,7 +52,17 @@ def main() -> int:
     parser.add_argument("--portal-commit", required=True)
     parser.add_argument("--browser-report", required=True, help="repository-relative green public qa_portal_shell.py report")
     parser.add_argument("--evidence-dir", required=True, help="repository-relative output directory")
+    parser.add_argument("--expected-records", type=int, default=41,
+                        help="expected records with previous publicEvidence (baseline: 41)")
+    parser.add_argument("--expected-pages", type=int, default=37,
+                        help="expected distinct pages with previous publicEvidence (baseline: 37)")
+    parser.add_argument("--allow-pending-id", action="append", default=[],
+                        help="explicit draft ID excluded from this baseline revalidation; repeatable")
     args = parser.parse_args()
+    if args.expected_records < 0 or args.expected_pages < 0:
+        parser.error("expected counts must be non-negative")
+    if len(set(args.allow_pending_id)) != len(args.allow_pending_id):
+        parser.error("--allow-pending-id must not contain duplicates")
     if not HEX40.fullmatch(args.portal_commit):
         parser.error("--portal-commit must be a full lowercase SHA-1")
     browser_path = relative_path(args.browser_report)
@@ -76,10 +89,11 @@ def main() -> int:
     }.items():
         if tested.get(key) != sha((ROOT / relative).read_bytes()):
             raise ValueError(f"browser report asset hash is stale: {key}")
-    if browser.get("pageCount") != 37 or browser.get("passedPageCount") != 37 or browser.get("failedLinks"):
-        raise ValueError("public browser report does not cover all 37 pages and links")
+    if (browser.get("pageCount") != args.expected_pages
+            or browser.get("passedPageCount") != args.expected_pages or browser.get("failedLinks")):
+        raise ValueError(f"public browser report does not cover all {args.expected_pages} expected pages and links")
     browser_pages = {row["path"]: row for row in browser["pages"]}
-    if len(browser_pages) != 37 or not all(row.get("ok") for row in browser_pages.values()):
+    if len(browser_pages) != args.expected_pages or not all(row.get("ok") for row in browser_pages.values()):
         raise ValueError("public browser report has a missing or failed page")
 
     deployment_status, deployment_bytes = fetch(DEPLOYMENT_URL)
@@ -95,20 +109,31 @@ def main() -> int:
         raise ValueError("invalid deployment publishedAt")
 
     records = []
+    pending_records = []
     for path in sorted((ROOT / "data/proof-atlas/curation").glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
         detail = record.get("detailPage") or {}
         relative = detail.get("path")
         if relative:
             previous = record.get("publicEvidence")
-            source_hash = previous.get("sourceHash") if isinstance(previous, dict) else None
+            if not isinstance(previous, dict):
+                if record.get("id") in args.allow_pending_id:
+                    pending_records.append(record.get("id"))
+                    continue
+                raise ValueError(f"missing previous publicEvidence for {record.get('id')}; "
+                                 "use an explicit --allow-pending-id only for a baseline revalidation")
+            source_hash = previous.get("sourceHash")
             if not isinstance(source_hash, str) or not record.get("fullSourceSha256", "").startswith(source_hash):
                 raise ValueError(f"source hash mismatch for {record.get('id')}")
             records.append((path, record, relative))
-    if len(records) != 41 or len({relative for _, _, relative in records}) != 37:
-        raise ValueError("expected 41 curation records on 37 distinct pages")
+    if set(pending_records) != set(args.allow_pending_id):
+        raise ValueError(f"allowed pending IDs do not match actual pending records: {pending_records}")
+    if (len(records) != args.expected_records
+            or len({relative for _, _, relative in records}) != args.expected_pages):
+        raise ValueError(f"expected {args.expected_records} public curation records on "
+                         f"{args.expected_pages} distinct pages")
     if set(browser_pages) != {relative for _, _, relative in records}:
-        raise ValueError("browser pages and curation detail pages differ")
+        raise ValueError("browser pages and public curation detail pages differ")
 
     def verify(item):
         path, record, relative = item
@@ -183,6 +208,9 @@ def main() -> int:
         "checkedAt": checked_at,
         "recordCount": len(rows),
         "distinctPageCount": len({row["path"] for row in rows}),
+        "expectedRecordCount": args.expected_records,
+        "expectedPageCount": args.expected_pages,
+        "pendingRecordsExcludedFromBaseline": sorted(pending_records),
         "browserReport": browser_relative,
         "browserReportSha256": sha(browser_path.read_bytes()),
         "browserCheckCount": browser["checkCount"],

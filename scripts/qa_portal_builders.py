@@ -11,6 +11,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/proof-atlas/qa/portal-shell-builders"
+BASELINE_BUILDER_COUNT = 12
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py"})
 
 
 def sha(data: bytes) -> str:
@@ -52,12 +54,17 @@ def main() -> int:
             row = {"builder": builder.relative_to(ROOT).as_posix(), "page": relative, "ok": False, "error": str(error), "restoredAfterFailure": True}
         rows.append(row)
         print(f"BUILDER {row['builder']} ok={row['ok']}", flush=True)
+    builder_names = {Path(row["builder"]).name for row in rows}
+    expected_count = BASELINE_BUILDER_COUNT + len(ADDED_BUILDERS)
     report = {
         "schemaVersion": 1,
-        "ok": len(rows) == 12 and all(row["ok"] for row in rows),
+        "ok": len(rows) == expected_count and ADDED_BUILDERS.issubset(builder_names) and all(row["ok"] for row in rows),
         "builderCount": len(rows),
+        "baselineBuilderCount": BASELINE_BUILDER_COUNT,
+        "addedBuilders": sorted(ADDED_BUILDERS),
+        "expectedBuilderCount": expected_count,
         "builders": rows,
-        "scope": "Byte-identical regeneration with the native shell; mathematical builder assertions must also pass. No public deployment claim.",
+        "scope": "Byte-identical regeneration with the native shell; mathematical builder assertions must also pass. No public deployment claim. The 12-builder baseline is preserved and explicit additions are listed separately.",
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

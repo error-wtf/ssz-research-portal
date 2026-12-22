@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "unit": "exp_bound_small-0fd7029226",
+  "declaration": "exp_bound_small",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourcePath": "eigen/riemann/lean-bridge/EndpointBounds.lean",
+  "sourceSha256": "132b188d2643eacb21e025ed2cb0b453256f4257fc6483398126cf0e4c33a430",
+  "theoremLines": "34-50",
+  "theoremBlockBytes": 872,
+  "theoremBlockSha256": "1ceb5b7e8a2af7dda8fe56bea66366f4b7f4b99c84c1f6c5fbdbfd3ea5c7f007",
+  "record": {
+    "name": "exp_bound_small",
+    "module": "EndpointBounds",
+    "kind": "theorem",
+    "typeDepCount": 28,
+    "proofDepCount": 236,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "elaboratedType": "∀ {M C R β ε : Real},\n  Real.instLT.lt 0 C →\n    Real.instLT.lt 0 β →\n      Real.instLT.lt 0 ε →\n        Real.instLE.le (instHDiv.hDiv (Real.log (instHDiv.hDiv C ε)) (instHMul.hMul 2 β)) R →\n          Real.instLE.le (abs M) (instHMul.hMul C (Real.exp (Real.instNeg.neg (instHMul.hMul (instHMul.hMul 2 β) R)))) →\n            Real.instLE.le (abs M) ε"
+  },
+  "pin": {
+    "path": "data/proof-atlas/kernel-exports/exp_bound_small.jsonl",
+    "sha256": "4fde57ea4a1c2be6cc7c9b3d47cb4c21393732a5e552e6a2d72bda9cee38beac"
+  },
+  "runs": [
+    {
+      "run": "run1",
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/kernel-export.raw.log",
+        "sha256": "6b66f1d2f5102fe7bc46d030525f400b665b30e22a49dd850cf97fc81f481269"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/reproduction.json",
+        "sha256": "5bebb0d6a963ca127203ea94bd467936789973eb16d53f1efd3538a1e5cceeaa"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/compile.log",
+        "sha256": "ee17fba81a17bbe9fb6206d58601545930d2a007b34a013957fbf7ac59d018bb"
+      },
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/axiom-probe.log",
+        "sha256": "af7ecbf801878845b88d14c8b4740e7179695cc8424c3614861ff685ac2d5be1"
+      }
+    },
+    {
+      "run": "run2",
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run2/kernel-export.raw.log",
+        "sha256": "6b66f1d2f5102fe7bc46d030525f400b665b30e22a49dd850cf97fc81f481269"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run2/reproduction.json",
+        "sha256": "5bebb0d6a963ca127203ea94bd467936789973eb16d53f1efd3538a1e5cceeaa"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run2/compile.log",
+        "sha256": "ee17fba81a17bbe9fb6206d58601545930d2a007b34a013957fbf7ac59d018bb"
+      },
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run2/axiom-probe.log",
+        "sha256": "af7ecbf801878845b88d14c8b4740e7179695cc8424c3614861ff685ac2d5be1"
+      }
+    }
+  ],
+  "recordsDeepEqual": true,
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "mathlibRevision": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+  "evidenceStatus": "existing-module-runs-record-extracted-not-a-new-kernel-replay",
+  "scope": "Die beiden vorhandenen EndpointBounds-Laeufe enthalten zwei Deklarationsrecords und wurden urspruenglich fuer endpoint_C_positive reproduzierbar gemacht. Ihre Byte-Identitaet belegt wiederholbare Artefakte, aber keine zeitlich oder prozessual unabhaengige Ausfuehrung. Fuer exp_bound_small wird nur der in beiden Raw-Logs deep-gleiche Record separat gepinnt. targetRecord/recordEqualsPin der Originalreports bezieht sich auf endpoint_C_positive, nicht auf diesen neuen Pin. Kein neuer Compile, kein Nanoda-Replay, kein RH-Fortschritt und keine Herleitung von hbound.",
+  "createdAt": "2026-12-22T20:07:02.786756+00:00"
+}

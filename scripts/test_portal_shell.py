@@ -15,6 +15,10 @@ from portal_shell import _inline_scripts, _structural_html, ensure_main_closed, 
 
 QA = ROOT / "data/proof-atlas/qa/portal-shell-migration"
 BASELINE = QA / "pre-migration"
+BASELINE_PAGE_COUNT = 37
+ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html"})
+BASELINE_BUILDER_COUNT = 12
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py"})
 MAIN_RE = re.compile(r"<main(?:\s[^>]*)?>(.*?)</main\s*>", re.DOTALL)
 
 
@@ -107,14 +111,17 @@ class PortalShellArtifactTest(unittest.TestCase):
         cls.migration_rows = {row["path"]: row for row in cls.migration["pages"]}
         cls.idempotence_rows = {row["path"]: row for row in cls.idempotence["pages"]}
 
-    def test_baseline_and_migration_cover_all_37_pages(self):
-        self.assertEqual(self.baseline["pageCount"], 37)
-        self.assertEqual(self.migration["pageCount"], 37)
+    def test_baseline_and_migration_cover_all_37_baseline_pages_plus_explicit_additions(self):
+        self.assertEqual(self.baseline["pageCount"], BASELINE_PAGE_COUNT)
+        self.assertEqual(self.migration["pageCount"], BASELINE_PAGE_COUNT)
         self.assertEqual(self.migration["mainClosureNormalizedCount"], 13)
         self.assertTrue(self.migration["ok"])
         self.assertTrue(self.idempotence["ok"])
-        self.assertEqual(self.idempotence["pageCount"], 37)
-        self.assertEqual(len(list((ROOT / "proofs").rglob("*.html"))), 37)
+        self.assertEqual(self.idempotence["pageCount"], BASELINE_PAGE_COUNT)
+        current_pages = {path.relative_to(ROOT).as_posix() for path in (ROOT / "proofs").rglob("*.html")}
+        baseline_pages = {row["path"] for row in self.baseline["pages"]}
+        self.assertEqual(current_pages, baseline_pages | ADDED_PAGES)
+        self.assertEqual(len(current_pages), BASELINE_PAGE_COUNT + len(ADDED_PAGES))
 
     def test_every_original_payload_and_inline_calculator_is_preserved(self):
         for row in self.baseline["pages"]:
@@ -185,7 +192,9 @@ class PortalShellArtifactTest(unittest.TestCase):
 
     def test_all_existing_page_builders_apply_the_shell(self):
         builders = [path for path in (ROOT / "scripts").glob("build_*page.py") if "proof-page.css" in path.read_text(encoding="utf-8")]
-        self.assertEqual(len(builders), 12)
+        builder_names = {path.name for path in builders}
+        self.assertEqual(len(builders), BASELINE_BUILDER_COUNT + len(ADDED_BUILDERS))
+        self.assertTrue(ADDED_BUILDERS.issubset(builder_names))
         for path in builders:
             with self.subTest(builder=path.name):
                 text = path.read_text(encoding="utf-8")

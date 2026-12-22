@@ -1,0 +1,16 @@
+import NegativeControls
+#print axioms EndpointControls.control_example_basic
+#print axioms EndpointControls.control_example_abs_neg
+#print axioms EndpointControls.control_example_abs_pos
+#print axioms EndpointControls.control_abs_sign_invariance
+#print axioms EndpointControls.control_example_doc_scale
+#print axioms EndpointControls.control_example_gap_blowup
+#print axioms EndpointControls.control_first_summand_pos
+#print axioms EndpointControls.control_bracket_pos
+#print axioms EndpointControls.control_second_summand_pos
+#print axioms EndpointControls.control_weaker_hypotheses_conclusion
+#print axioms EndpointControls.control_p0_negative_counterexample
+#print axioms EndpointControls.control_beta_nonpositive_second_zero
+#print axioms EndpointControls.control_p0_zero_totalized
+#print axioms EndpointControls.control_m_eq_beta_totalized
+#print axioms EndpointControls.control_stronger_lower_bound

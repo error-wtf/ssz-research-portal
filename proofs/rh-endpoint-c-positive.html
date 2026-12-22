@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico"><title>endpoint_C_positive – Positivität der Endpoint-Abschätzungskonstanten</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<nav class="small"><a href="../proofs.html">← Proofs-Bibliothek</a> · <a href="../proof-atlas.html#id=endpoint_c_positive-1552b4abf4">Proof Atlas: endpoint_C_positive</a> · <a href="../index.html">Portal-Übersicht</a> · <a href="../proof-atlas.html#id=exp_bound_small-0fd7029226">Schwester theorem exp_bound_small (separat)</a></nav>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · NUR DIESE DEKLARATION</span>
+<h1><code>endpoint_C_positive</code></h1>
+<p class="muted">Individuelle deutsche und englische Beweisseite · beweise@<code>0bf3722</code> · eigen/riemann/lean-bridge/EndpointBounds.lean:18–30<br>
+Quell-SHA-256: <code>132b188d2643eacb21e025ed2cb0b453256f4257fc6483398126cf0e4c33a430</code> · permanente Ziel-URL: <code>https://error-wtf.github.io/ssz-research-portal/proofs/rh-endpoint-c-positive.html</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/eigen/riemann/lean-bridge/EndpointBounds.lean#L18-L30">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/endpoint_c_positive.jsonl">Kernel-Pin</a> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/receipt.json">Prüf-Receipt</a> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/reproduction.json">Lauf 1</a> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run2/reproduction.json">Lauf 2</a> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/history-verification.json">Historienvergleich</a></p></header>
+
+<section class="panel"><h2>1. Exakte Aussage, Motivation und Voraussetzungen</h2>
+<p>Für reelle Parameter \(m,\beta,\alpha,p_0\) mit \(m&gt;\beta&gt;0\) und \(p_0&gt;0\) definiert die Quelle die Abschätzungskonstante</p>
+<p class="formula">C = 1/(m−β)² + (1/p₀)·(1 + m/(m−β) + |α|/(m−β))² &gt; 0.</p>
+<pre>theorem endpoint_C_positive (m β α p₀ : ℝ) (hm : m &gt; β) (hβ : β &gt; 0) (hp₀ : p₀ &gt; 0) :
+    0 &lt; 1 / (m - β) ^ 2 + 1 / p₀ * (1 + m / (m - β) + |α| / (m - β)) ^ 2 := by
+  have h1 : (0:ℝ) &lt; m - β := by linarith
+  have h2 : (0:ℝ) &lt; 1 / (m - β) ^ 2 :=
+    div_pos one_pos (pow_pos (sub_pos.mpr hm) 2)
+  have hpos : (0:ℝ) &lt; 1 + m / (m - β) + |α| / (m - β) := by
+    have hq : (0:ℝ) &lt; m / (m - β) := div_pos (by linarith) h1
+    have hq2 : (0:ℝ) ≤ |α| / (m - β) :=
+      div_nonneg (abs_nonneg α) h1.le
+    linarith
+  have h3 : (0:ℝ) &lt; 1 / p₀ * (1 + m / (m - β) + |α| / (m - β)) ^ 2 :=
+    mul_pos (div_pos one_pos hp₀) (pow_pos hpos 2)
+  linarith</pre>
+<p><strong>Motivation im Quellkontext:</strong> Der Modulheader verwendet C in einer exponentiellen Endpoint-Schranke der Form \(|M_+(R)|\le C e^{-2\beta R}\). Die hier bewiesene Positivität macht die Konstante als positive Schranke brauchbar. Der Header nennt außerdem \(m=8-B_{DR}\) und \(p_0=\inf P\); diese Zertifikatsherleitung und die weitere RH-Kette sind <strong>nicht</strong> Gegenstand dieses Beweises und wurden nicht unabhängig verifiziert.</p>
+<ul class="checklist"><li><code>hm : m &gt; β</code> liefert \(d=m−β&gt;0\).</li>
+<li><code>hβ : β &gt; 0</code> liefert zusammen mit hm \(m&gt;0\), benötigt für \(m/d&gt;0\) im ursprünglichen Beweisweg.</li>
+<li><code>hp₀ : p₀ &gt; 0</code> liefert \(1/p_0&gt;0\).</li>
+<li><code>α : ℝ</code> ist beliebig; nur \(|α|\ge0\) geht in die Formel ein.</li></ul>
+<p>Die Konstante ist endlich, solange \(d\ne0\) und \(p_0\ne0\). Die positiven Hypothesen schließen beide Nullnenner aus. Die Aussage beweist weder \(exp_bound_small\) noch die Riemannsche Vermutung.</p>
+<h3>Elaborierter Kernel-Typ (trustLevel 0, Normalform)</h3><pre>∀ (m β α p₀ : Real),
+  GT.gt m β →
+    GT.gt β 0 →
+      GT.gt p₀ 0 →
+        Real.instLT.lt 0
+          (instHAdd.hAdd (instHDiv.hDiv 1 (instHPow.hPow (instHSub.hSub m β) 2))
+            (instHMul.hMul (instHDiv.hDiv 1 p₀)
+              (instHPow.hPow
+                (instHAdd.hAdd (instHAdd.hAdd 1 (instHDiv.hDiv m (instHSub.hSub m β)))
+                  (instHDiv.hDiv (abs α) (instHSub.hSub m β)))
+                2)))</pre></section>
+
+<section id="visualization"><h2>2. Interaktive Berechnung: m, β, α und p₀ verändern</h2><div class="panel">
+<p>Alle Regler sind frei veränderbar – auch außerhalb der Theorem-Hypothesen. Die Anzeige trennt deshalb drei Fragen: <strong>sind die Originalvoraussetzungen erfüllt?</strong>, <strong>ist der Ausdruck mathematisch definiert?</strong> und <strong>welchen Wert liefert Leans totalisierte Division?</strong> Bei gültigen Parametern stimmen mathematischer und Lean-Wert überein.</p>
+<div class="controls"><label>m <input id="m" type="range" min="-2" max="8" step="0.001" value="1"> <output id="m-value">1</output></label>
+<label>β <input id="beta" type="range" min="-2" max="2" step="0.001" value="0.5"> <output id="beta-value">0.5</output></label></div>
+<div class="controls"><label>α <input id="alpha" type="range" min="-20" max="20" step="0.1" value="0"> <output id="alpha-value">0</output></label>
+<label>p₀ <input id="p0" type="range" min="-2" max="4" step="0.001" value="1"> <output id="p0-value">1</output></label></div>
+<div class="controls"><button data-preset="basic">Basis: C=13</button><button data-preset="absneg">α=−7: C=293</button><button data-preset="abspos">α=+7: C=293</button>
+<button data-preset="docscale">Doc-Skala: C=5576</button><button data-preset="gap">Gap 0.001: C=2002001</button><button data-preset="weaker">schwacher Fall: C=26</button></div>
+<div class="controls"><button data-preset="p0neg">Gegenbeispiel p₀=−1</button><button data-preset="betanonpos">β≤0: B=0</button><button data-preset="p0zero">p₀=0 totalisiert</button><button data-preset="meq">m=β totalisiert</button></div>
+<p><span id="valid-status" class="badge">Originalhypothesen: erfüllt</span> <span id="math-status" class="badge">mathematisch definiert: ja</span></p>
+<ul class="checklist"><li>hm (m&gt;β): <strong id="hm-status">erfüllt</strong></li><li>hβ (β&gt;0): <strong id="hbeta-status">erfüllt</strong></li><li>hp₀ (p₀&gt;0): <strong id="hp0-status">erfüllt</strong></li></ul>
+<div class="grid"><div class="panel"><h3>Summand 1</h3><p class="formula">T₁ = 1/d²</p><p id="term1-value" class="formula">4</p><p class="small">Positiv, wenn d≠0; im Originalbeweis folgt d&gt;0 aus hm.</p></div>
+<div class="panel"><h3>Klammerterm</h3><p class="formula">B = 1 + m/d + |α|/d</p><p>m/d = <span id="ratio-m-value">2</span> · |α|/d = <span id="ratio-a-value">0</span></p><p>B = <span id="bracket-value" class="formula">3</span></p></div>
+<div class="panel"><h3>Summand 2</h3><p class="formula">T₂ = (1/p₀)·B²</p><p id="term2-value" class="formula">9</p><p class="small">Im Originalbeweis: 1/p₀&gt;0 und B&gt;0, also B²&gt;0.</p></div>
+<div class="panel"><h3>Summe und Schluss</h3><p class="formula">C = T₁ + T₂</p><p id="c-value" class="formula">13</p><p id="conclusion" class="formula">C&gt;0: true · Originaltheorem anwendbar: true</p><p id="stronger-status" class="small">Zusatzkontrolle: C&gt;T₁+1/p₀</p></div></div>
+<svg viewBox="0 0 560 230" role="img" aria-label="Vorzeichen und relative Groesse beider Summanden">
+<text x="30" y="28" class="label">Getrennte Summandenbalken um die Nulllinie; Skala dynamisch, Zahlen oben maßgeblich</text>
+<line x1="280" y1="45" x2="280" y2="190" stroke="#ffcc66" stroke-width="2"/>
+<text x="286" y="55" class="label">0</text><text x="500" y="55" class="label">positiv →</text><text x="30" y="55" class="label">← negativ</text>
+<text x="30" y="82" class="label">T₁</text><rect id="term1-bar" x="280" y="66" width="160" height="24" fill="#7ee2a8"/><text id="term1-bar-label" x="300" y="83" class="label">T₁</text>
+<text x="30" y="152" class="label">T₂</text><rect id="term2-bar" x="280" y="136" width="360" height="24" fill="#78dce8"/><text id="term2-bar-label" x="300" y="153" class="label">T₂</text>
+<text id="bar-scale-label" x="30" y="205" class="label">Skala</text></svg>
+<pre id="calc" class="viz-output"></pre>
+<p class="small">Synchronisation mit dem Proof Player: <span id="step-formula" class="formula">Schritt 1: h1 – d=m−β&gt;0 aus hm</span></p>
+</div></section>
+
+<section id="proof-player" class="proof-player"><h2>3. Vollständige Herleitung mit Proof Player (5 Schritte)</h2><div class="panel">
+<p class="small muted"><strong>Ehrlichkeitsvermerk:</strong> Die fünf didaktischen Schritte gruppieren genau die Originalzeilen 20–30. Die Live-Status anzeigen, ob die jeweilige Voraussetzung im aktuellen Reglerstand erfüllt ist. Bei verletzten Hypothesen wird der Originalbeweis nicht als anwendbar ausgegeben.</p>
+<div class="controls"><button id="prev">◀ Zurück</button><button id="next">Weiter ▶</button><button id="play">Automatisch ▶</button><button id="reset">↺ Neustart</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="4" value="0" style="width:100%" aria-label="Beweisschritt">
+<article class="step" data-formula="Schritt 1: h1 – d=m−β&gt;0 aus hm"><h3>1. Positive Differenz</h3><p class="formula">d = m−β &gt; 0</p><p><code>have h1 : 0 &lt; m−β := by linarith</code> verwendet hm. Live: <strong id="proof-h1">erfüllt</strong>.</p><pre>have h1 : (0:ℝ) &lt; m - β := by linarith</pre></article>
+<article class="step" data-formula="Schritt 2: h2 – erster Summand 1/d²&gt;0"><h3>2. Erster Summand strikt positiv</h3><p class="formula">d&gt;0 ⇒ d²&gt;0 ⇒ 1/d²&gt;0</p><p><code>div_pos one_pos (pow_pos (sub_pos.mpr hm) 2)</code> kombiniert Positivität von 1, des Quadrats und der Division. Live: <strong id="proof-h2">erfüllt</strong>.</p><pre>have h2 : (0:ℝ) &lt; 1 / (m - β) ^ 2 :=
+  div_pos one_pos (pow_pos (sub_pos.mpr hm) 2)</pre></article>
+<article class="step" data-formula="Schritt 3: hpos – B&gt;0 aus m/d&gt;0 und |α|/d≥0"><h3>3. Klammerterm strikt positiv</h3><p class="formula">m&gt;0, d&gt;0 ⇒ m/d&gt;0; &nbsp; |α|/d≥0 ⇒ B=1+m/d+|α|/d&gt;0</p><p>Hier wird hβ über <code>by linarith</code> für \(m&gt;0\) gebraucht. <code>div_nonneg (abs_nonneg α) h1.le</code> liefert den nichtnegativen α-Anteil. Live hq/hq2/hpos: <strong id="proof-hpos">erfüllt</strong>.</p><pre>have hq : (0:ℝ) &lt; m / (m - β) := div_pos (by linarith) h1
+have hq2 : (0:ℝ) ≤ |α| / (m - β) :=
+  div_nonneg (abs_nonneg α) h1.le
+linarith</pre></article>
+<article class="step" data-formula="Schritt 4: h3 – zweiter Summand (1/p₀)·B²&gt;0"><h3>4. Zweiter Summand strikt positiv</h3><p class="formula">p₀&gt;0 ⇒ 1/p₀&gt;0; &nbsp; B&gt;0 ⇒ B²&gt;0; &nbsp; Produkt&gt;0</p><p><code>mul_pos (div_pos one_pos hp₀) (pow_pos hpos 2)</code>. Live: <strong id="proof-h3">erfüllt</strong>.</p><pre>have h3 : (0:ℝ) &lt; 1 / p₀ * (1 + m / (m - β) + |α| / (m - β)) ^ 2 :=
+  mul_pos (div_pos one_pos hp₀) (pow_pos hpos 2)</pre></article>
+<article class="step" data-formula="Schritt 5: linarith – Summe zweier strikt positiver Summanden ist positiv"><h3>5. Summe schließen</h3><p class="formula">T₁&gt;0 ∧ T₂&gt;0 ⇒ C=T₁+T₂&gt;0</p><p>Die letzte <code>linarith</code> addiert h2 und h3. Es werden keine zusätzlichen Annahmen über α, eine Produktionszelle oder die RH-Kette eingeführt. Live: <strong id="proof-conclusion">erfüllt</strong>.</p><pre>linarith</pre></article>
+</div></section>
+
+<section><h2>4. Exakte berechenbare Beispiele</h2><div class="panel">
+<table><tr><th>Fall</th><th>m</th><th>β</th><th>α</th><th>p₀</th><th>d</th><th>T₁</th><th>B</th><th>T₂</th><th>C</th><th>Lean-Kontrolle</th></tr>
+<tr><td>Basis</td><td>1</td><td>1/2</td><td>0</td><td>1</td><td>1/2</td><td>4</td><td>3</td><td>9</td><td><strong>13</strong></td><td><code>control_example_basic</code></td></tr>
+<tr><td>α negativ</td><td>1</td><td>1/2</td><td>−7</td><td>1</td><td>1/2</td><td>4</td><td>17</td><td>289</td><td><strong>293</strong></td><td><code>control_example_abs_neg</code></td></tr>
+<tr><td>α positiv</td><td>1</td><td>1/2</td><td>7</td><td>1</td><td>1/2</td><td>4</td><td>17</td><td>289</td><td><strong>293</strong></td><td><code>control_example_abs_pos</code></td></tr>
+<tr><td>Doc-Skala</td><td>3/5</td><td>1/2</td><td>3</td><td>1/4</td><td>1/10</td><td>100</td><td>37</td><td>5476</td><td><strong>5576</strong></td><td><code>control_example_doc_scale</code></td></tr>
+<tr><td>kleiner Gap</td><td>1</td><td>999/1000</td><td>0</td><td>1</td><td>1/1000</td><td>1000000</td><td>1001</td><td>1002001</td><td><strong>2002001</strong></td><td><code>control_example_gap_blowup</code></td></tr>
+<tr><td>p₀ negativ</td><td>2</td><td>1</td><td>0</td><td>−1</td><td>1</td><td>1</td><td>3</td><td>−9</td><td><strong>−8</strong></td><td><code>control_p0_negative_counterexample</code></td></tr>
+<tr><td>β≤0</td><td>−1</td><td>−2</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td><td><code>control_beta_nonpositive_second_zero</code></td></tr>
+<tr><td>schwächerer Fall</td><td>−1</td><td>−2</td><td>5</td><td>1</td><td>1</td><td>1</td><td>5</td><td>25</td><td><strong>26</strong></td><td>Zahlenwert; allgemeiner Schwachsatz separat</td></tr></table>
+<p>Bei gültigen Hypothesen gilt zusätzlich die separat formulierte und formal kontrollbewiesene verschärfte Schranke \(C&gt;T_1+1/p_0\), weil \(B&gt;1\) und damit \(B²&gt;1\). Sie ist <strong>nicht</strong> die Originalaussage und ersetzt sie nicht. Für \(d\to0^+\) zeigen die Beispiele den Blow-up; aus einzelnen Zahlen folgt kein universeller Beweis.</p></div></section>
+
+<section><h2>5. Grenzfälle, Gegenbeispiele und Totalisierung</h2><div class="grid">
+<div class="panel"><h3>Innerhalb und knapp außerhalb der Hypothesen</h3><ul>
+<li><strong>p₀=−1:</strong> m=2, β=1, α=0 ergibt C=1−9=−8. Die Konklusion wird falsch; hp₀ ist für sie essenziell.</li>
+<li><strong>β≤0:</strong> m=−1, β=−2, α=0, p₀=1 ergibt B=0, T₂=0 und C=1. Die Konklusion bleibt zufällig wahr, aber „beide Summanden &gt;0“ und der Originalbeweis gelten nicht.</li>
+<li><strong>Schwächere Hypothesen:</strong> Die separate Kontrolle <code>control_weaker_hypotheses_conclusion</code> beweist C&gt;0 bereits aus m≠β und p₀&gt;0: T₁&gt;0 und T₂≥0. hβ ist für diese abgeschwächte Konklusion also redundant, nicht für den ursprünglichen Weg über m&gt;0 und B&gt;0.</li>
+<li><strong>α-Vorzeichen:</strong> <code>control_abs_sign_invariance</code> beweist C(m,β,−α,p₀)=C(m,β,α,p₀).</li></ul></div>
+<div class="panel"><h3>Nullnenner: Mathematik versus Lean</h3><ul>
+<li><strong>p₀=0:</strong> mathematisch ist 1/p₀ undefiniert. Lean totalisiert 1/0=0; im Beispiel m=2, β=1, α=0 wird C=1. Das ist ein Totalisierungsartefakt, kein definierter Endpoint-Wert.</li>
+<li><strong>m=β:</strong> mathematisch sind 1/d², m/d und |α|/d undefiniert. Lean setzt diese Divisionen auf 0; im Beispiel m=β=1, α=7, p₀=1 wird B=1 und C=1. hm schließt diesen Fall im Theorem aus.</li>
+<li>Die Regler zeigen bei Nullnennern daher immer zusätzlich <strong>mathematisch definiert: nein</strong>. Ein endlicher Lean-Wert beweist keine Hypothesenunabhängigkeit.</li>
+<li><strong>Grenzwert:</strong> Für feste gültige m,α,p₀ und d→0⁺ wachsen die Terme typischerweise wie d⁻²; der Gap-Preset macht das zahlenmäßig sichtbar, beweist aber keine asymptotische Aussage.</li></ul></div></div>
+<p class="small"><strong>Formale Negativ- und Grenzkontrollen:</strong> 15 eigene Lean-Theoreme in <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/NegativeControls.lean">NegativeControls.lean</a> importieren nur Mathlib und verwenden weder <code>endpoint_C_positive</code> noch <code>exp_bound_small</code>, <code>Real.exp</code> oder <code>Real.log</code>. Zwei offizielle Läufe sind byte-identisch, 15/15 ohne <code>sorryAx</code>, Report-SHA-256 <code>499cc0d03f6df72520b1147c0655cbd3c5fcf7196949b4dbd30b1b8aeb5a3e61</code>: <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/run1/reproduction.json">Report</a> und <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/run1/axiom-probe.log">Axiomlog</a>. Der erste <code>noncomputable</code>-Fehllauf bleibt unter <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/preliminary-noncomputable-failure.log">preliminary-noncomputable-failure.log</a> sichtbar; frühe Lauf-Kandidaten vor der Public-Hygiene-Sanitisierung sind separat als <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/superseded-prepublic-hygiene/README.md">superseded</a> markiert.</p></section>
+
+<section><h2>6. Formale Abhängigkeiten, Axiome und Prüfbelege</h2><div class="panel">
+<p><strong>Importgraph:</strong> Die eigenständige Datei importiert nur <code>Mathlib</code>; es gibt keine lokale direkte Abhängigkeitsdatei. Der Pin enthält <strong>32 typeDeps</strong> und <strong>233 proofDeps</strong>. Direkt nachweisbar sind unter anderem <code>div_pos</code>, <code>one_pos</code>, <code>pow_pos</code>, <code>sub_pos</code>, <code>Iff.mpr</code>, <code>div_nonneg</code>, <code>abs_nonneg</code>, <code>mul_pos</code> und <code>Mathlib.Tactic.Linarith.lt_irrefl</code>. Die 233 Einträge enthalten zusätzlich Typklassen sowie von <code>linarith</code>/<code>ring</code> erzeugte Komponenten; die hohe-level Liste ist nicht die vollständige Liste.</p>
+<p><strong>Nicht direkte proofDeps:</strong> <code>endpoint_C_positive</code> selbst, <code>exp_bound_small</code>, <code>Real.exp</code> und <code>Real.log</code>. Das Schwester theorem wird nicht mitbewiesen.</p>
+<details><summary>typeDeps (32 Einträge, vollständig)</summary><ul><li><code>Real</code></li><li><code>GT.gt</code></li><li><code>Real.instLT</code></li><li><code>OfNat.ofNat</code></li><li><code>Zero.toOfNat0</code></li><li><code>Real.instZero</code></li><li><code>LT.lt</code></li><li><code>HAdd.hAdd</code></li><li><code>instHAdd</code></li><li><code>Real.instAdd</code></li><li><code>HDiv.hDiv</code></li><li><code>instHDiv</code></li><li><code>DivInvMonoid.toDiv</code></li><li><code>Real.instDivInvMonoid</code></li><li><code>One.toOfNat1</code></li><li><code>Real.instOne</code></li><li><code>HPow.hPow</code></li><li><code>Nat</code></li><li><code>instHPow</code></li><li><code>NPow.toPow</code></li><li><code>Monoid.toNPow</code></li><li><code>Real.instMonoid</code></li><li><code>HSub.hSub</code></li><li><code>instHSub</code></li><li><code>Real.instSub</code></li><li><code>instOfNatNat</code></li><li><code>HMul.hMul</code></li><li><code>instHMul</code></li><li><code>Real.instMul</code></li><li><code>abs</code></li><li><code>Real.lattice</code></li><li><code>Real.instAddGroup</code></li></ul></details>
+<details><summary>proofDeps (233 Einträge, vollständig)</summary><ul><li><code>Real</code></li><li><code>GT.gt</code></li><li><code>Real.instLT</code></li><li><code>OfNat.ofNat</code></li><li><code>Zero.toOfNat0</code></li><li><code>Real.instZero</code></li><li><code>LT.lt</code></li><li><code>HSub.hSub</code></li><li><code>instHSub</code></li><li><code>Real.instSub</code></li><li><code>lt_of_not_ge</code></li><li><code>Real.linearOrder</code></li><li><code>LE.le</code></li><li><code>Preorder.toLE</code></li><li><code>PartialOrder.toPreorder</code></li><li><code>LinearOrder.toPartialOrder</code></li><li><code>Mathlib.Tactic.Linarith.lt_irrefl</code></li><li><code>Real.instPreorder</code></li><li><code>Eq.mp</code></li><li><code>Preorder.toLT</code></li><li><code>Real.partialOrder</code></li><li><code>HAdd.hAdd</code></li><li><code>instHAdd</code></li><li><code>AddSemigroup.toAdd</code></li><li><code>AddMonoid.toAddSemigroup</code></li><li><code>Real.instAddMonoid</code></li><li><code>SubNegMonoid.toSub</code></li><li><code>AddGroup.toSubNegMonoid</code></li><li><code>AddGroupWithOne.toAddGroup</code></li><li><code>Ring.toAddGroupWithOne</code></li><li><code>Real.instRing</code></li><li><code>MulZeroClass.toZero</code></li><li><code>instMulZeroClassOfSemiring</code></li><li><code>Ring.toSemiring</code></li><li><code>congrArg</code></li><li><code>Mathlib.Tactic.Ring.of_eq</code></li><li><code>CommSemiring.toSemiring</code></li><li><code>Real.instCommSemiring</code></li><li><code>Mathlib.Tactic.Ring.Common.add_congr</code></li><li><code>Distrib.toAdd</code></li><li><code>instDistribOfSemiring</code></li><li><code>HMul.hMul</code></li><li><code>instHMul</code></li><li><code>Distrib.toMul</code></li><li><code>HPow.hPow</code></li><li><code>Nat</code></li><li><code>instHPow</code></li><li><code>NPow.toPow</code></li><li><code>Monoid.toNPow</code></li><li><code>Semiring.toMonoid</code></li><li><code>Nat.rawCast</code></li><li><code>AddCommMonoidWithOne.toAddMonoidWithOne</code></li><li><code>NonAssocSemiring.toAddCommMonoidWithOne</code></li><li><code>Semiring.toNonAssocSemiring</code></li><li><code>Nat.instCommSemiring</code></li><li><code>Int.rawCast</code></li><li><code>inferInstance</code></li><li><code>Ring</code></li><li><code>CommRing.toRing</code></li><li><code>Real.commRing</code></li><li><code>Int.negOfNat</code></li><li><code>Mathlib.Tactic.Ring.Common.sub_congr</code></li><li><code>Mathlib.Tactic.Ring.Common.atom_pf</code></li><li><code>rfl</code></li><li><code>Eq.mpr</code></li><li><code>Eq</code></li><li><code>id</code></li><li><code>Eq.symm</code></li><li><code>Eq.refl</code></li><li><code>Mathlib.Tactic.Ring.Common.sub_pf</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_add</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_mul</code></li><li><code>Mathlib.Meta.NormNum.IsInt.to_raw_eq</code></li><li><code>Neg.neg</code></li><li><code>NegZeroClass.toNeg</code></li><li><code>SubNegZeroMonoid.toNegZeroClass</code></li><li><code>SubtractionMonoid.toSubNegZeroMonoid</code></li><li><code>SubtractionCommMonoid.toSubtractionMonoid</code></li><li><code>AddCommGroup.toDivisionAddCommMonoid</code></li><li><code>Ring.toAddCommGroup</code></li><li><code>Mathlib.Meta.NormNum.isInt_neg</code></li><li><code>Int.ofNat</code></li><li><code>Mathlib.Meta.NormNum.IsNat.to_isInt</code></li><li><code>Mathlib.Meta.NormNum.IsNat.of_raw</code></li><li><code>Int</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_lt</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_zero_add</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_gt</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_zero</code></li><li><code>Mathlib.Tactic.Ring.cast_zero</code></li><li><code>Mathlib.Meta.NormNum.isNat_ofNat</code></li><li><code>AddGroupWithOne.toAddMonoidWithOne</code></li><li><code>Nat.cast_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_overlap_pf_zero</code></li><li><code>Mathlib.Meta.NormNum.IsInt.to_isNat</code></li><li><code>Mathlib.Meta.NormNum.isInt_add</code></li><li><code>Mathlib.Meta.NormNum.IsInt.of_raw</code></li><li><code>Mathlib.Tactic.Linarith.add_lt_of_neg_of_le</code></li><li><code>Real.semiring</code></li><li><code>Real.instIsStrictOrderedRing</code></li><li><code>Mathlib.Tactic.Linarith.sub_neg_of_lt</code></li><li><code>Real.instIsOrderedRing</code></li><li><code>Mathlib.Tactic.Linarith.sub_nonpos_of_le</code></li><li><code>HDiv.hDiv</code></li><li><code>instHDiv</code></li><li><code>DivInvMonoid.toDiv</code></li><li><code>Real.instDivInvMonoid</code></li><li><code>One.toOfNat1</code></li><li><code>Real.instOne</code></li><li><code>Real.instMonoid</code></li><li><code>instOfNatNat</code></li><li><code>div_pos</code></li><li><code>DivisionSemiring.toGroupWithZero</code></li><li><code>Semifield.toDivisionSemiring</code></li><li><code>Field.toSemifield</code></li><li><code>Real.instField</code></li><li><code>PosMulReflectLE.toPosMulReflectLT</code></li><li><code>PosMulStrictMono.toPosMulReflectLE</code></li><li><code>MulZeroClass.toMul</code></li><li><code>IsStrictOrderedRing.toPosMulStrictMono</code></li><li><code>one_pos</code></li><li><code>MulZeroOneClass.toMulZeroClass</code></li><li><code>MonoidWithZero.toMulZeroOneClass</code></li><li><code>GroupWithZero.toMonoidWithZero</code></li><li><code>Real.instZeroLEOneClass</code></li><li><code>NeZero.charZero_one</code></li><li><code>FloorSemiring.instCharZero</code></li><li><code>FloorRing.toFloorSemiring</code></li><li><code>Real.instFloorRing</code></li><li><code>pow_pos</code></li><li><code>Real.instMonoidWithZero</code></li><li><code>Real.instAddGroup</code></li><li><code>Iff.mpr</code></li><li><code>NegZeroClass.toZero</code></li><li><code>AddGroup.toSubtractionMonoid</code></li><li><code>sub_pos</code></li><li><code>IsRightCancelAdd.addRightStrictMono_of_addRightMono</code></li><li><code>AddZero.toAdd</code></li><li><code>AddZeroClass.toAddZero</code></li><li><code>AddMonoid.toAddZeroClass</code></li><li><code>SubNegMonoid.toAddMonoid</code></li><li><code>instIsRightCancelAddOfAddRightReflectLE</code></li><li><code>addRightReflectLE_of_addLeftReflectLE</code></li><li><code>Real.instAddCommSemigroup</code></li><li><code>IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT</code></li><li><code>AddCommMagma.toAdd</code></li><li><code>AddCommSemigroup.toAddCommMagma</code></li><li><code>AddLeftCancelSemigroup.toIsLeftCancelAdd</code></li><li><code>Real.instAddLeftCancelSemigroup</code></li><li><code>contravariant_lt_of_covariant_le</code></li><li><code>IsOrderedAddMonoid.toAddLeftMono</code></li><li><code>Real.instAddCommMonoid</code></li><li><code>Real.instIsOrderedAddMonoid</code></li><li><code>IsOrderedAddMonoid.toAddRightMono</code></li><li><code>Real.instAdd</code></li><li><code>abs</code></li><li><code>Real.lattice</code></li><li><code>Mathlib.Tactic.Linarith.add_neg</code></li><li><code>Real.instLE</code></li><li><code>div_nonneg</code></li><li><code>abs_nonneg</code></li><li><code>LT.lt.le</code></li><li><code>Real.instAddCommGroup</code></li><li><code>AddMonoidWithOne.toOne</code></li><li><code>DivisionRing.toRing</code></li><li><code>Field.toDivisionRing</code></li><li><code>Semifield.toCommSemiring</code></li><li><code>AddMonoidWithOne</code></li><li><code>Inv.inv</code></li><li><code>InvOneClass.toInv</code></li><li><code>DivInvOneMonoid.toInvOneClass</code></li><li><code>DivisionMonoid.toDivInvOneMonoid</code></li><li><code>DivisionCommMonoid.toDivisionMonoid</code></li><li><code>CommGroupWithZero.toDivisionCommMonoid</code></li><li><code>Semifield.toCommGroupWithZero</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_congr</code></li><li><code>Mathlib.Tactic.Ring.cast_pos</code></li><li><code>Nat.cast_one</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_congr</code></li><li><code>Mathlib.Tactic.Ring.Common.add_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.zero_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.div_congr</code></li><li><code>Mathlib.Tactic.Ring.Common.div_pf</code></li><li><code>Mathlib.Tactic.Ring.Common.atom_pf&#x27;</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_add</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pf_left</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pf_right</code></li><li><code>Mathlib.Meta.NormNum.IsNat.to_raw_eq</code></li><li><code>Mathlib.Meta.NormNum.isNat_mul</code></li><li><code>neg_neg_of_pos</code></li><li><code>Mathlib.Tactic.Linarith.zero_lt_one</code></li><li><code>Mathlib.Tactic.Linarith.without_one_mul</code></li><li><code>MulZeroOneClass.toMulOneClass</code></li><li><code>instMulZeroOneClassOfSemiring</code></li><li><code>Mathlib.Tactic.CancelDenoms.sub_subst</code></li><li><code>Mul</code></li><li><code>Mathlib.Tactic.CancelDenoms.add_subst</code></li><li><code>Real.instMul</code></li><li><code>mul_pos</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_congr</code></li><li><code>Nat.instAddMonoidWithOne</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_add</code></li><li><code>Mathlib.Meta.NormNum.instAddMonoidWithOne</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_nat</code></li><li><code>Mathlib.Tactic.Ring.Common.coeff_one</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat</code></li><li><code>Mathlib.Meta.NormNum.IsNat.mk</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_bit0</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_one</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap</code></li><li><code>Mathlib.Meta.NormNum.isNat_add</code></li><li><code>Mathlib.Meta.NormNum.isInt_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_overlap</code></li><li><code>Mathlib.Tactic.Ring.Common.add_overlap_pf</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.inv_single</code></li><li><code>Mathlib.Tactic.Ring.Common.inv_mul</code></li><li><code>Mathlib.Meta.NormNum.instAddMonoidWithOne&#x27;</code></li><li><code>DivisionSemiring.toSemiring</code></li><li><code>GroupWithZero.toDivisionMonoid</code></li><li><code>Mathlib.Meta.NormNum.IsNNRat.to_isNat</code></li><li><code>Mathlib.Meta.NormNum.isNNRat_inv_pos</code></li><li><code>Mathlib.Meta.NormNum.IsNat.to_isNNRat</code></li><li><code>Eq.rec</code></li><li><code>Mathlib.Tactic.CancelDenoms.mul_subst</code></li><li><code>Field.toCommRing</code></li><li><code>Mathlib.Tactic.CancelDenoms.pow_subst</code></li><li><code>Mathlib.Meta.NormNum.isNat_eq_true</code></li><li><code>Mathlib.Meta.NormNum.isNat_pow</code></li><li><code>Mathlib.Meta.NormNum.one_natPow</code></li></ul></details>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Frischer Compile</td><td>EndpointBounds mit <code>-DwarningAsError=true</code>, Exit 0, <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/compile.log">compile.log</a> mit <code>ENDE 0</code>; nur dieses Modul, nicht das Gesamt-Repository</td></tr>
+<tr><td>Kernel/Typ</td><td><a href="../data/proof-atlas/kernel-exports/endpoint_c_positive.jsonl">Pin</a> SHA-256 <code>619c4f1e12e7bba1ef4a0ad9d6667e16d87d761931faa958f042192405cf01a9</code>, trustLevel 0, exakte Normalform, 32/233 Dependencies</td></tr>
+<tr><td>Axiome</td><td>Genau <code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code>; Ziel-voran-Probe 2/2 ohne <code>sorryAx</code></td></tr>
+<tr><td>Reproduktion</td><td>Zwei Läufe von <a href="../scripts/reproduce_endpoint_c_positive_unit.py">reproduce_endpoint_c_positive_unit.py</a>: sechs Artefakte byte-identisch, Report <code>5bebb0d6a963ca127203ea94bd467936789973eb16d53f1efd3538a1e5cceeaa</code>, Olean-Hashes laut Reports identisch, <code>recordEqualsPin=true</code></td></tr>
+<tr><td>Fixed Inputs</td><td><a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/reproduction-inputs.json">reproduction-inputs.json</a> SHA-256 <code>a2545b856d9b2900666a9995f12e5dec7ea2a58da7058f9ecda14418c6c92f06</code>; Preliminary-Pin und Typformat-Fehllauf sind ausdrücklich keine offizielle Evidenz</td></tr>
+<tr><td>Kontrollen</td><td>15 unabhängige Lean-Theoreme, zwei byte-identische Läufe, Report <code>499cc0d03f6df72520b1147c0655cbd3c5fcf7196949b4dbd30b1b8aeb5a3e61</code></td></tr>
+<tr><td>Review</td><td>Status in der Kuration; <a href="../data/proof-atlas/review/rh-endpoint-c-positive.md">Schema-2-Review</a> und <a href="../data/proof-atlas/review/rh-endpoint-c-positive-principles.csv">achtzeiliges Goldset</a></td></tr></table>
+<p><strong>Weitere Belege:</strong> <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/receipt.json">Receipt</a> SHA-256 <code>196cd0c69e4cc04cc568bf4bb6d57d335dc53aef86f1d5f4027802b46e0d6183</code> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/kernel-export.raw.log">Raw-Export</a> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/axiom-probe.log">Axiomprobe</a> · <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/target.jsonl">Zielrecord</a>. <strong>Nicht behauptet:</strong> Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build, RH-Vollbeweis oder empirische Bestätigung.</p></div></section>
+
+<section><h2>7. Vollständiger Original-Lean-Code (byte-exakt)</h2><div class="panel">
+<p class="small">Gesamte Datei <code>EndpointBounds.lean</code>, 2413 Bytes, SHA-256 <code>132b188d2643eacb21e025ed2cb0b453256f4257fc6483398126cf0e4c33a430</code>, Commit <code>0bf3722</code>. Das Ziel steht in Zeilen 18–30; <code>exp_bound_small</code> beginnt erst in Zeile 34 und ist nicht Teil dieser Kuration.</p>
+<details><summary>Gesamte Quelle anzeigen</summary><pre>import Mathlib
+
+/-!
+# Endpoint-Bounds (Doc §5) — kernel-geprüft
+
+Die Doc-Kette (§5): Zertifikate geben m = 8 − B_DR &gt; 1/2 und p₀ = inf P &gt; 0;
+dann |M₊(R)| ≤ C_{α,β}·e^{−2βR} mit
+
+  C_{α,β} = 1/(m−β)² + (1/p₀)·(1 + m/(m−β) + |α|/(m−β))²  &lt; ∞.
+
+Hier kernel-geprüft: (a) C_{α,β} &gt; 0 für m &gt; β &gt; 0, p₀ &gt; 0; (b) die
+exponentielle Dominanz — |M(R)| ≤ C·e^{−2βR} für R ≥ log(C/ε)/(2β) erzwingt
+|M(R)| ≤ ε (das Verschwinden am Rande, das die Green-Limina braucht).
+-/
+
+/-- **C_{α,β} ist positiv**: für m &gt; β &gt; 0 und p₀ &gt; 0 gilt
+1/(m−β)² + (1/p₀)(1 + m/(m−β) + |α|/(m−β))² &gt; 0 (beide Summanden &gt; 0). -/
+theorem endpoint_C_positive (m β α p₀ : ℝ) (hm : m &gt; β) (hβ : β &gt; 0) (hp₀ : p₀ &gt; 0) :
+    0 &lt; 1 / (m - β) ^ 2 + 1 / p₀ * (1 + m / (m - β) + |α| / (m - β)) ^ 2 := by
+  have h1 : (0:ℝ) &lt; m - β := by linarith
+  have h2 : (0:ℝ) &lt; 1 / (m - β) ^ 2 :=
+    div_pos one_pos (pow_pos (sub_pos.mpr hm) 2)
+  have hpos : (0:ℝ) &lt; 1 + m / (m - β) + |α| / (m - β) := by
+    have hq : (0:ℝ) &lt; m / (m - β) := div_pos (by linarith) h1
+    have hq2 : (0:ℝ) ≤ |α| / (m - β) :=
+      div_nonneg (abs_nonneg α) h1.le
+    linarith
+  have h3 : (0:ℝ) &lt; 1 / p₀ * (1 + m / (m - β) + |α| / (m - β)) ^ 2 :=
+    mul_pos (div_pos one_pos hp₀) (pow_pos hpos 2)
+  linarith
+
+/-- **Exponentielle Dominanz**: |M(R)| ≤ C·e^{−2βR} für
+R ≥ log(C/ε)/(2β) erzwingt |M(R)| ≤ ε. -/
+theorem exp_bound_small {M C R β ε : ℝ} (hC : 0 &lt; C) (hβ : 0 &lt; β) (hε : 0 &lt; ε)
+    (hR : Real.log (C / ε) / (2 * β) ≤ R)
+    (hbound : |M| ≤ C * Real.exp (-(2 * β * R))) : |M| ≤ ε := by
+  have hkey : Real.log (C / ε) ≤ 2 * β * R := by
+    rw [div_le_iff₀ (by linarith : (0:ℝ) &lt; 2 * β)] at hR
+    exact hR.trans_eq (mul_comm R (2 * β))
+  have h2 : C / ε ≤ Real.exp (2 * β * R) := by
+    rw [← Real.exp_log (div_pos hC hε)]
+    exact Real.exp_le_exp.mpr hkey
+  have h3 : Real.exp (-(2 * β * R)) ≤ ε / C := by
+    rw [Real.exp_neg, ← one_div]
+    have hE : ε / C = 1 / (C / ε) := by field_simp
+    rw [hE]
+    exact (one_div_le_one_div (Real.exp_pos (2 * β * R)) (div_pos hC hε)).mpr h2
+  calc |M| ≤ C * Real.exp (-(2 * β * R)) := hbound
+    _ ≤ C * (ε / C) := mul_le_mul_of_nonneg_left h3 hC.le
+    _ = ε := by field_simp
+
+#print axioms endpoint_C_positive
+#print axioms exp_bound_small
+</pre></details></div></section>
+
+<section><h2>8. Wissenschaftliche Bedeutung, Gültigkeitsgrenzen und Historie</h2><div class="panel">
+<p>Die Positivität von C ist eine konkrete algebraisch-ordnungstheoretische Voraussetzung für die im Modulheader beschriebene exponentielle Endpoint-Abschätzung. Der Beweis zeigt separat, warum jeder der beiden Summanden unter den genannten Hypothesen strikt positiv ist. Er zeigt nicht, dass eine konkrete Produktionszelle m, β und p₀ tatsächlich die benötigten Zertifikate besitzt.</p>
+<p><strong>Gültigkeitsgrenzen:</strong> Keine RH-Aussage, keine Herleitung von \(m=8-B_{DR}\) oder \(p_0=\inf P\), kein Beweis von <code>exp_bound_small</code>, keine physikalische oder empirische Interpretation. Totalisierte Nulldivision ist kein mathematischer Grenzwert. Die separat bewiesene schwächere Hypothesenform und die stärkere untere Schranke werden nicht mit dem Originaltheorem verwechselt.</p>
+<p><strong>Historie:</strong> Der 688-Byte-Zielblock (SHA-256 <code>690cd8c09ecbad7320ff2d6eb9709f3ada23e935b3b2b829c0d1b8aed627f727</code>) und die 2.413-Byte-Gesamtdatei sind in drei Snapshots byte-identisch: <code>44bb88e</code> unter <strong>projekte/mathverify/Mathverify/EndpointBounds.lean</strong>, <code>7b90f3a</code> und HEAD unter <strong>eigen/riemann/lean-bridge/EndpointBounds.lean</strong>. Der frühere Pfad wird ausdrücklich nicht als früherer lean-bridge-Pfad ausgegeben; der exakte Zielpfad wurde in 7b90f3a eingeführt. Details: <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/history-verification.json">history-verification.json</a> SHA-256 <code>20e136ce4c633478ce366a30e87b421e58d3dd333acc699fcfb35c6d2d437e83</code> und <a href="../data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/history/README.md">Snapshots</a>.</p>
+<p>Vier Arbeitsbaum-Kopien sind separat hashed: drei getrackte Kopien und eine nicht getrackte <code>.audit</code>-Kopie. Ihre eigenen Queue-IDs werden durch diese eine Kuration nicht abgeschlossen. Die Modul-Doku nennt einen externen Blob <code>c8c7c5e…</code>; dieser wurde nicht gefetcht oder als verifiziert ausgegeben. Git-Herkunft und <code>workingTreeClean</code> bleiben Coordinator-Evidenz; keine allgemeine Versionsunabhängigkeit.</p></div></section>
+
+<section><h2>9. English documentation</h2><div class="panel">
+<h3>Statement, hypotheses, and motivation</h3><p>For real \(m,\beta,\alpha,p_0\) with \(m&gt;\beta&gt;0\) and \(p_0&gt;0\), the theorem proves
+\(C=1/(m−β)^2+(1/p_0)(1+m/(m−β)+|α|/(m−β))^2&gt;0\).
+The source uses C in an exponential endpoint bound. This page proves only the positivity declaration, not the derivation of \(m=8-B_{DR}\), \(p_0=\inf P\), the sibling theorem <code>exp_bound_small</code>, or the Riemann Hypothesis.</p>
+<h3>Complete derivation</h3><ol>
+<li><code>h1</code>: hm gives \(d=m−β&gt;0\) by <code>linarith</code>.</li>
+<li><code>h2</code>: <code>div_pos one_pos (pow_pos (sub_pos.mpr hm) 2)</code> gives \(1/d^2&gt;0\).</li>
+<li><code>hpos</code>: hβ and hm give \(m&gt;0\), hence \(m/d&gt;0\); <code>div_nonneg (abs_nonneg α) h1.le</code> gives \(|α|/d\ge0\). Therefore \(B=1+m/d+|α|/d&gt;0\).</li>
+<li><code>h3</code>: hp₀ gives \(1/p_0&gt;0\), and \(B&gt;0\) gives \(B^2&gt;0\); <code>mul_pos</code> proves the second summand positive.</li>
+<li>The final <code>linarith</code> adds the two strictly positive summands.</li></ol>
+<h3>Interactive mathematics</h3><p>The four sliders independently vary m, β, α, and p₀, including invalid values. The page computes d, both divisions in B, B itself, \(1/p_0\), both summands, and C. Signed bars visualize the summands; live badges show hm, hβ, hp₀, mathematical definability, and applicability of the original proof. Exact presets give C=13, 293 for α=±7, 5576, and 2002001 for gap 0.001. The α sign is irrelevant because only |α| occurs.</p>
+<h3>Counterexamples and totalization</h3><p>At m=2, β=1, α=0, p₀=−1, C=−8, so the conclusion fails. At m=−1, β=−2, α=0, p₀=1, B=0 and the second summand is zero while C=1: the conclusion may remain true outside hβ, but the original “both summands positive” route does not apply. A separate control proves the weaker conclusion from \(m\neβ\) and \(p_0&gt;0\). At p₀=0 or m=β, the mathematical expression is undefined; Lean's totalized division can still return a finite value, which is not a mathematical endpoint value or hypothesis independence.</p>
+<h3>Formal evidence and scope</h3><p>The trustLevel-0 record has 32 typeDeps and 233 proofDeps, including tactic- and typeclass-generated components, and exactly <code>Classical.choice</code>, <code>Quot.sound</code>, and <code>propext</code>. Self, sibling, <code>Real.exp</code>, and <code>Real.log</code> are not direct proofDeps. Evidence includes a fresh warning-as-error compile, target-first 2/2 axiom probe, two byte-identical official runs, and 15 independent Mathlib-only Lean controls in two byte-identical runs. A separate control proves the stronger bound \(C&gt;1/d^2+1/p_0\) under the original hypotheses; this is not the original statement. Three path-explicit history snapshots are byte-identical, but no general version independence, external blob verification, Nanoda replay, external third-party review, whole-repository build, physical prediction, or empirical confirmation is claimed.</p></div></section>
+</main><script>
+(function(){
+var ids=['m','beta','alpha','p0'],activeExact=null;
+var presets={
+ basic:{v:[1,0.5,0,1],exact:{t1:'4',B:'3',t2:'9',C:'13'}},
+ absneg:{v:[1,0.5,-7,1],exact:{t1:'4',B:'17',t2:'289',C:'293'}},
+ abspos:{v:[1,0.5,7,1],exact:{t1:'4',B:'17',t2:'289',C:'293'}},
+ docscale:{v:[0.6,0.5,3,0.25],exact:{t1:'100',B:'37',t2:'5476',C:'5576'}},
+ gap:{v:[1,0.999,0,1],exact:{t1:'1000000',B:'1001',t2:'1002001',C:'2002001'}},
+ weaker:{v:[-1,-2,5,1],exact:{t1:'1',B:'5',t2:'25',C:'26'}},
+ p0neg:{v:[2,1,0,-1],exact:{t1:'1',B:'3',t2:'-9',C:'-8'}},
+ betanonpos:{v:[-1,-2,0,1],exact:{t1:'1',B:'0',t2:'0',C:'1'}},
+ p0zero:{v:[2,1,0,0],exact:{t1:'1',B:'3',t2:'0',C:'1',totalized:true}},
+ meq:{v:[1,1,7,1],exact:{t1:'0',B:'1',t2:'1',C:'1',totalized:true}}
+};
+function el(id){return document.getElementById(id);}
+function value(id){return Number(el(id).value);}
+function leanDiv(a,b){return b===0?0:a/b;}
+function fmt(x){if(!Number.isFinite(x))return String(x);var nearest=Math.round(x);if(Math.abs(x-nearest)<=1e-9*Math.max(1,Math.abs(x)))return String(nearest);return x.toFixed(9).replace(/0+$/,'').replace(/\.$/,'');}
+function status(id,ok,yes,no){el(id).textContent=ok?yes:no;el(id).classList.toggle('ok',ok);el(id).classList.toggle('bad',!ok);}
+function setBar(id,labelId,value,max,y,label){
+ var zero=280,width=value/max*240,x=value>=0?zero:zero+width,rect=el(id);
+ rect.setAttribute('x',x);rect.setAttribute('width',Math.abs(width));rect.setAttribute('y',y);
+ rect.setAttribute('fill',value>0?'#7ee2a8':value<0?'#ff7b72':'#8ea4c7');
+ var text=el(labelId);text.setAttribute('x',Math.max(35,Math.min(420,x+8)));text.setAttribute('y',y+17);text.textContent=label+'='+fmt(value);
+}
+function update(){
+ var m=value('m'),b=value('beta'),a=value('alpha'),p=value('p0'),d=m-b;
+ var hm=m>b,hb=b>0,hp=p>0,valid=hm&&hb&&hp,defined=d!==0&&p!==0;
+ var t1=leanDiv(1,d*d),rm=leanDiv(m,d),ra=leanDiv(Math.abs(a),d),B=1+rm+ra,ip=leanDiv(1,p),t2=ip*B*B,C=t1+t2;
+ var both=t1>0&&t2>0,lower=t1+ip,stronger=valid&&lower<C;
+ ['m','beta','alpha','p0'].forEach(function(id){el(id+'-value').textContent=fmt(value(id));});
+ status('hm-status',hm,'erfüllt','verletzt');status('hbeta-status',hb,'erfüllt','verletzt');status('hp0-status',hp,'erfüllt','verletzt');
+ status('valid-status',valid,'Originalhypothesen: erfüllt','Originalhypothesen: verletzt');status('math-status',defined,'mathematisch definiert: ja','mathematisch definiert: nein');
+ el('term1-value').textContent='T₁ = '+fmt(t1);el('term2-value').textContent='T₂ = '+fmt(t2);el('c-value').textContent='C = '+fmt(C);
+ el('ratio-m-value').textContent=fmt(rm);el('ratio-a-value').textContent=fmt(ra);el('bracket-value').textContent=fmt(B);
+ el('conclusion').textContent='C>0: '+(C>0)+' · Originaltheorem anwendbar: '+valid;
+ el('stronger-status').textContent='Zusatzkontrolle (nicht Originalziel): C>T₁+1/p₀: '+stronger+' · T₁+1/p₀='+fmt(lower);
+ var max=Math.max(Math.abs(t1),Math.abs(t2),1e-12);setBar('term1-bar','term1-bar-label',t1,max,66,'T₁');setBar('term2-bar','term2-bar-label',t2,max,136,'T₂');
+ el('bar-scale-label').textContent='Skala max(|T₁|,|T₂|)='+fmt(max)+'; Nulllinie x=280; Balkenlänge ≤240';
+ status('proof-h1',hm,'live: erfüllt','live: nicht erfüllt');status('proof-h2',hm&&t1>0,'live: erfüllt','live: nicht erfüllt');
+ status('proof-hpos',hm&&hb&&rm>0&&ra>=0&&B>0,'live: hq/hq2/hpos erfüllt','live: hq/hq2/hpos nicht erfüllt');
+ status('proof-h3',valid&&t2>0,'live: erfüllt','live: nicht erfüllt');status('proof-conclusion',valid&&both&&C>0,'live: erfüllt','live: nicht erfüllt');
+ var lines=['Parameter: m='+fmt(m)+', β='+fmt(b)+', α='+fmt(a)+', p₀='+fmt(p),'d=m−β='+fmt(d),
+  'hm (m>β): '+hm+' · hβ (β>0): '+hb+' · hp₀ (p₀>0): '+hp,'Originaltheorem anwendbar: '+valid,
+  'mathematisch definiert (d≠0 und p₀≠0): '+defined,
+  'T₁=1/d²='+fmt(t1)+(d===0?'  [Lean totalisiert; mathematisch undefiniert]':''),
+  'm/d='+fmt(rm)+' · |α|/d='+fmt(ra)+' · |α|='+fmt(Math.abs(a)),
+  'B=1+m/d+|α|/d='+fmt(B),'1/p₀='+fmt(ip)+(p===0?'  [Lean totalisiert; mathematisch undefiniert]':''),
+  'T₂=(1/p₀)·B²='+fmt(t2),'C=T₁+T₂='+fmt(C),'berechneter Wert C>0: '+(C>0),
+  'beide Summanden strikt positiv: '+both+(valid?' · Originalroute bestätigt':' · nur Wertetest, kein Originalbeweis'),
+  'Zusatzkontrolle C>T₁+1/p₀: '+stronger+' · untere Vergleichsgröße='+fmt(lower)];
+ if(!valid)lines.push('Warnung: mindestens eine Originalhypothese ist verletzt; der Originalbeweis wird nicht angewendet.');
+ if(!defined)lines.push('Lean-Totalisierung: Division durch 0 wird als 0 ausgewertet; das ist keine mathematische Definiertheit und kein Grenzwert.');
+ if(activeExact){var e=activeExact;lines.push((e.totalized?'exakt (Lean-totalisiert): ':'exakt (rationales Preset): ')+'T₁='+e.t1+', B='+e.B+', T₂='+e.t2+', C='+e.C);}
+ el('calc').textContent=lines.join(String.fromCharCode(10));
+}
+document.querySelectorAll('[data-preset]').forEach(function(button){button.onclick=function(){
+ var preset=presets[button.getAttribute('data-preset')];ids.forEach(function(id,i){el(id).value=String(preset.v[i]);});activeExact=preset.exact;update();};});
+ids.forEach(function(id){el(id).oninput=function(){activeExact=null;update();};});
+document.querySelector('.proof-player').addEventListener('proofstep',function(event){el('step-formula').textContent=event.detail.step.getAttribute('data-formula');});
+activeExact=presets.basic.exact;update();})();
+</script></body></html>

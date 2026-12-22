@@ -1,0 +1,93 @@
+{
+  "acceptance": {
+    "allowSorryAx": false,
+    "forbiddenSourceSubstrings": [
+      "endpoint_C_positive",
+      "exp_bound_small",
+      "Real.exp",
+      "Real.log",
+      "import EndpointBounds"
+    ],
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalOleanHashesAcrossInvocations": true,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "AxiomProbe.lean",
+      "compile.log",
+      "axiom-probe.log",
+      "reproduction.json"
+    ],
+    "requireCompileExit0": true,
+    "requireCompleteCoverage": true,
+    "requireProbeExit0": true
+  },
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedExamples": [
+      "control_example_basic",
+      "control_example_abs_neg",
+      "control_example_abs_pos",
+      "control_abs_sign_invariance",
+      "control_example_doc_scale",
+      "control_example_gap_blowup",
+      "control_first_summand_pos",
+      "control_bracket_pos",
+      "control_second_summand_pos",
+      "control_weaker_hypotheses_conclusion",
+      "control_p0_negative_counterexample",
+      "control_beta_nonpositive_second_zero",
+      "control_p0_zero_totalized",
+      "control_m_eq_beta_totalized",
+      "control_stronger_lower_bound"
+    ],
+    "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/NegativeControls.lean",
+    "sha256": "d90b49b7aca87b4f4e4175a4a2a9f5195f1e0c601f8354ab91afc5bcf607eaeb"
+  },
+  "officialStatus": "FROZEN_BEFORE_FINAL_CONTROL_RUN1_RUN2",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "preliminary": {
+    "axiomProbeAfterFix": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/preliminary-axiom-probe.log",
+      "sha256": "63845e878d9c9d6ff309399fec6b1d11fd67f47e1dff3bf83ed07c411fb46b7c"
+    },
+    "compileAfterFix": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/preliminary-compile.log",
+      "sha256": "842f17780436bb3b31f16889afd39a47f64dd3d1e26e03feff16ab6f9a6253a0"
+    },
+    "noncomputableFailure": {
+      "note": "Öffentlich sanitisierte Preservation; der unsanitisierte Originalfehllauf liegt nicht im öffentlichen Evidenzbaum.",
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/preliminary-noncomputable-failure.log",
+      "sha256": "e403c95af297f07fd108ad8a17cd491bf3d4ea64a53ba0e7347dd9d316b77448"
+    },
+    "note": "Erster Kontroll-Compile scheiterte an fehlendem noncomputable für reelle Division; nach zwei expliziten noncomputable def erfolgreich. Fehllauf bleibt sichtbar und ist keine offizielle Evidenz."
+  },
+  "publicHygiene": {
+    "note": "Erste Kontrolllauf-Kandidaten wurden nach Sanitisierung nur des Preliminary-Fehllogs als superseded preserviert. Kontrollquelle und Reproduzierer blieben byte-identisch; neue offizielle Läufe verwenden die aktualisierten Inputs.",
+    "previousInputsSha256": "bac112a4c1e35dd0ed03d7715f72b5c1cde44018733910d1023d8f488c3915ac",
+    "previousReportSha256": "671d2014e22bfcec207a53f7bd4bf0a62f9e964815947b0b2f779c1e8576bb34",
+    "supersededDir": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/superseded-prepublic-hygiene"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "endpoint_c_positive-1552b4abf4"
+}

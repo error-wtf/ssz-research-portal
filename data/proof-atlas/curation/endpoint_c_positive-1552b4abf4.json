@@ -1,0 +1,197 @@
+{
+  "derivation": [
+    "Schritt 1: h1 beweist d=m−β>0 aus hm mit linarith.",
+    "Schritt 2: h2 beweist 1/d²>0 mit div_pos one_pos (pow_pos (sub_pos.mpr hm) 2).",
+    "Schritt 3: hpos beweist B=1+m/d+|α|/d>0 aus m/d>0 (hm+hβ) und |α|/d≥0 (div_nonneg/abs_nonneg).",
+    "Schritt 4: h3 beweist (1/p₀)B²>0 mit mul_pos (div_pos one_pos hp₀) (pow_pos hpos 2).",
+    "Schritt 5: Die abschließende linarith addiert die beiden strikt positiven Summanden zu C>0."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "VERIFIED lokaler L0-Scope durch endpoint-final-review: bestätigt sind die fünf Originalschritte in Zeilen 18–30 am HEAD 0bf3722, Pin 32 typeDeps/233 proofDeps mit nur Classical.choice/Quot.sound/propext, 15 unabhängige Controls, 10/10 rationale Presets, Hypothesen-/Totalisierungsgrenzen, 25/25 Review-Manifest-Dateien, 55/55 Receipt-Artefakte und die tatsächliche lokale QA 267/267 ohne Browserfehler. Der Reviewer führte kein Lean/Browser/Python/Git aus; diese Ausführungen und Olean-/Git-Herkunft bleiben Coordinator-Evidenz. Ausgeschlossen: RH-Vollbeweis, Zertifikatsherleitung, Empirie, allgemeine Hypothesenunabhängigkeit, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build, allgemeine Versionsunabhängigkeit, öffentliche QA und Abschluss anderer Kopien-IDs.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/rh-endpoint-c-positive.html"
+  },
+  "explanation": "endpoint_C_positive beweist die Positivität der Endpoint-Konstanten C unter m>β>0 und p₀>0. Die individuelle Seite berechnet mit freien m/β/α/p₀-Reglern d, beide Summanden und den Klammerterm B getrennt, visualisiert deren Vorzeichen und folgt fünf originalen Beweisschritten. Gegenbeispiele, schwächere Hypothesen und Lean-Totalisierung werden ausdrücklich unterschieden. Der lokale L0-Scope ist durch endpoint-final-review verifiziert; öffentliche QA und publicEvidence sind noch offen.",
+  "fullName": "endpoint_C_positive",
+  "fullSourceSha256": "132b188d2643eacb21e025ed2cb0b453256f4257fc6483398126cf0e4c33a430",
+  "historyEvidence": {
+    "note": "Nur Coordinator-Vorprüfung: 44bb88e unter anderem Pfad, 7b90f3a/HEAD unter exaktem Zielpfad; drei getrackte und eine nicht getrackte Arbeitsbaum-Kopie separat, keine fremden Queue-IDs abgeschlossen.",
+    "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/history-verification.json",
+    "sha256": "20e136ce4c633478ce366a30e87b421e58d3dd333acc699fcfb35c6d2d437e83",
+    "theoremBlockBytes": 688,
+    "theoremBlockSha256": "690cd8c09ecbad7320ff2d6eb9709f3ada23e935b3b2b829c0d1b8aed627f727",
+    "verifiedRevisions": [
+      "44bb88e216ed42abec5b0e4a33187cc266497aec",
+      "7b90f3a094611165c03202986d956c2f840e4dd2",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "endpoint_c_positive-1552b4abf4",
+  "independentReview": {
+    "delta": {
+      "manifest": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/review-delta-input/manifest.json",
+      "manifestSha256": "c9cad1729dc6eeb79d94c141e17a7937dddd8372e92572c5c878ea033ea422b1",
+      "note": "12/12 Delta-Manifesteinträge bestätigt; Delta-P2-1 durch byte-exakte externe Original-Backup-Prüfung geschlossen; nur fehlende QA-Zeitstempel als nicht blockierende Dokumentationslücke offen. Statusmetadaten danach durch Coordinator auf den eingefrorenen Eingangsstand angewendet.",
+      "p0": 0,
+      "p1": 0,
+      "remainingNonBlockingDocumentationNotes": 1,
+      "result": {
+        "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/review-delta-result.md",
+        "sha256": "fe178beb550eaddcb0ae57db82677bbea567243ed0c910248c765afe5551503e"
+      },
+      "scope": "Nur Public-Hygiene: sanitisiertes QA-Skript, drei aktuelle QA-Reports, Review- und Kurationsmetadaten sowie ehrliche Prozessnotiz; keine mathematische oder Seitenänderung.",
+      "status": "verified",
+      "verdict": "VERIFIED_DELTA_FINAL"
+    },
+    "manifest": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/review-input/manifest.json",
+      "sha256": "209446bde6d9daef25789ce3d51ad0844e9c5254f58019ffbbcacb918f1418d5"
+    },
+    "nonBlockingDocumentationNotes": 1,
+    "note": "Ursprüngliche Status-Notiz geschlossen; Delta-P2-1 durch unabhängige External-Backup-Prüfung geschlossen; ausschließlich fehlende QA-Zeitstempel bleiben als nicht blockierende Dokumentationslücke sichtbar.",
+    "p0": 0,
+    "p1": 0,
+    "verdict": "VERIFIED"
+  },
+  "integrityAudit": {
+    "auditor": "endpoint-final-review (Explore, read-only L0), unabhängige Mathematik- und Hash-Prüfung; plus koordinator-seitige Lean-, Browser-, Git- und Schema-Prüfung; keine externe Drittprüfung.",
+    "checkedAt": "2026-12-22T17:14:59.157000+00:00",
+    "goldSet": "data/proof-atlas/review/rh-endpoint-c-positive-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/rh-endpoint-c-positive.md",
+    "reproduction": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Coordinator-Evidenz: trustLevel-0-Export im Standalone-Modul EndpointBounds, Kernel-Normalform, 32 typeDeps/233 proofDeps und nur Classical.choice/Quot.sound/propext; durch ursprünglichen finalen Review bestätigt, Hygiene-Delta-Review VERIFIED_DELTA_FINAL.",
+    "path": "data/proof-atlas/kernel-exports/endpoint_c_positive.jsonl",
+    "recordName": "endpoint_C_positive",
+    "sha256": "619c4f1e12e7bba1ef4a0ad9d6667e16d87d761931faa958f042192405cf01a9"
+  },
+  "localQaEvidence": {
+    "earlierPending": {
+      "note": "Sanitisierte Preservation Copy des 264/267-Fehllaufs; Original extern mit SHA-256 699fe02c… erhalten, private Location nicht veröffentlicht; keine Byte-Identität der sanitisierten Copy behauptet.",
+      "originalPreservedOutsidePublicTree": true,
+      "originalSha256": "699fe02c6f14367823436ad76a8e43acbc33703c54d1f1c3b339c8cccb55384d",
+      "pageSha256": "5fc47a3485e5b06f467a88a7efc7871a1ed790085192109a1ebdd65dd289fd26",
+      "passed": 264,
+      "path": "data/proof-atlas/qa/rh-endpoint-c-positive-local-pending/report.json",
+      "sanitized": true,
+      "sha256": "30234acd3233dd6a3ec3b8f1bc3596e8b8a7c4b09504491b0ba5c137a3c9dc77",
+      "total": 267
+    },
+    "finalPending": {
+      "note": "Neu ausgeführter sanitisierter Report; ursprünglicher Hash vom Reviewer bestätigt, ursprüngliche Bytes nach Prozessfehlern nicht zuverlässig preserviert.",
+      "originalPreservedOutsidePublicTree": false,
+      "originalSha256": "7207f955572d60de801ad1bc62024df8e3f010d69adb30cb36d203d3e77e577c",
+      "pageSha256": "c2a681cc7ce78560b1dfc508a42853bf0333f99462a04dba3f79773faf16acb7",
+      "passed": 267,
+      "path": "data/proof-atlas/qa/rh-endpoint-c-positive-local-pending-final/report.json",
+      "sanitized": true,
+      "sha256": "aef81d00f14ca194cdeec0469650c90114767e2647d2974042b8ed7de7731e60",
+      "total": 267
+    },
+    "localPre": {
+      "mode": "pre",
+      "pageSha256": "c2a681cc7ce78560b1dfc508a42853bf0333f99462a04dba3f79773faf16acb7",
+      "passed": 267,
+      "path": "data/proof-atlas/qa/rh-endpoint-c-positive-local-pre/report.json",
+      "sanitized": true,
+      "sha256": "56ca59a2a2d389333eadb1bb1efb303cd1251ecbdc0638eb96bbbe5e0fbe7efb",
+      "total": 267
+    }
+  },
+  "negativeControlEvidence": {
+    "examples": 15,
+    "inputs": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/reproduction-inputs.json",
+      "sha256": "4aa6e9374c1e9b7cfbd0879989023a98ddfe883c206538e98c5a1f3657fa6c23"
+    },
+    "run1": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/run1/reproduction.json",
+      "sha256": "499cc0d03f6df72520b1147c0655cbd3c5fcf7196949b4dbd30b1b8aeb5a3e61"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/run2/reproduction.json",
+      "sha256": "499cc0d03f6df72520b1147c0655cbd3c5fcf7196949b4dbd30b1b8aeb5a3e61"
+    },
+    "script": {
+      "path": "scripts/reproduce_endpoint_c_positive_negative_controls.py",
+      "sha256": "21a21a8eb838eb326c25b1b043dd06794e47d83646be7ff0bca727d27872fe26"
+    },
+    "source": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/negative-controls/NegativeControls.lean",
+      "sha256": "d90b49b7aca87b4f4e4175a4a2a9f5195f1e0c601f8354ab91afc5bcf607eaeb"
+    }
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/rh-endpoint-c-positive.html"
+  },
+  "publicEvidence": null,
+  "qaScript": {
+    "hygiene": "Private ROOT-/tmp-/root-Pfade in Report-Details sanitisiert; unabhängiger Delta-Review VERIFIED_DELTA_FINAL.",
+    "path": "scripts/qa_rh_endpoint_c_positive_page.py",
+    "sha256": "c4c3ee39a73c757b4a6556baf4547e49385ea0ff2cb744ee1a390bb9c7a00d17"
+  },
+  "replayEvidence": {
+    "note": "Coordinator-Evidenz: frischer warning-as-error-Compile nur von EndpointBounds, Ziel-voran-Probe 2/2 ohne sorryAx, zwei byte-identische Läufe und 15 separate Kontrollen in zwei byte-identischen Läufen; kein Nanoda-Replay, Gesamt-Repository-Build oder externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/receipt.json",
+    "sha256": "196cd0c69e4cc04cc568bf4bb6d57d335dc53aef86f1d5f4027802b46e0d6183"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/reproduction-inputs.json",
+      "sha256": "a2545b856d9b2900666a9995f12e5dec7ea2a58da7058f9ecda14418c6c92f06"
+    },
+    "result": "VERIFIED lokaler L0-Scope durch endpoint-final-review; Coordinator: sechs Artefakte byte-identisch, Olean-Hashes laut Reports identisch, recordEqualsPin=true, noSorryAx=true, Exit 0/0/0; 15 Kontrollen ebenfalls in zwei byte-identischen Läufen. Hygiene-Delta-Review VERIFIED_DELTA_FINAL.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run1/reproduction.json",
+      "sha256": "5bebb0d6a963ca127203ea94bd467936789973eb16d53f1efd3538a1e5cceeaa"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/run2/reproduction.json",
+      "sha256": "5bebb0d6a963ca127203ea94bd467936789973eb16d53f1efd3538a1e5cceeaa"
+    },
+    "script": {
+      "path": "scripts/reproduce_endpoint_c_positive_unit.py",
+      "sha256": "27b761c20bb566b5bebf55e87bf43dcad02b4c279cf3a28a5e68872f3abd4a23"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/rh-endpoint-c-positive.md",
+    "reviewer": "endpoint-final-review (Explore, strikt read-only): ursprünglicher Final-Review VERIFIED für lokalen L0-Scope und Artefaktintegrität; Hygiene-Delta VERIFIED_DELTA_FINAL mit 12/12 Manifesteinträgen und 0 P0/0 P1. Eine nicht blockierende Dokumentationsnotiz (fehlende QA-Zeitstempel) bleibt sichtbar. Kein Lean/Browser/Python/Git durch Reviewer; öffentliche Freigabe nicht erfolgt.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "deltaResult": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/review-delta-result.md",
+      "sha256": "fe178beb550eaddcb0ae57db82677bbea567243ed0c910248c765afe5551503e"
+    },
+    "goldSet": {
+      "path": "data/proof-atlas/review/rh-endpoint-c-positive-principles.csv",
+      "sha256": "adfda1938a7efde4e6e6828f6e6fb96a62a81945169cb4b4395c40c04fa2178d"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/endpoint_c_positive_132b188d_0bf3722/history-verification.json",
+      "sha256": "20e136ce4c633478ce366a30e87b421e58d3dd333acc699fcfb35c6d2d437e83"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/rh-endpoint-c-positive.md",
+      "sha256": "f47e0634864c9541ba90c0f3403b6ebaf7a017d3d5e463d3196373ca00bd7f82"
+    }
+  },
+  "scopeNote": "VERIFIED nur für den lokalen deklarationsbezogenen L0-Scope von endpoint_C_positive und die gepinnten Artefakte. Öffentliche Pre-/Post-QA, publicEvidence und 14/14 sind offen. Kein RH-Vollbeweis, keine Zertifikatsherleitung, keine Empirie, keine allgemeine Hypothesenunabhängigkeit und kein Abschluss anderer Kopien-IDs.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "132b188d2643eacb",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/rh-endpoint-c-positive.html"
+  }
+}

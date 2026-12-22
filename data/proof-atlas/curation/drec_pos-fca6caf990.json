@@ -1,0 +1,123 @@
+{
+  "derivation": [
+    "Schritt 1 (rw [dRec_eq_div R]): 0 < dRec R wird zu 0 < 2f₀/(f₊+f₋) umgeschrieben.",
+    "Schritt 2 (Argumente des exact-Terms): by linarith [R.hf0] beweist 0 < 2f₀; fSum_pos R beweist 0 < f₊+f₋ aus hfPlus/hfMinus. Dies ist nur die gekennzeichnete Argument-Zerlegung, keine zusätzliche Taktik.",
+    "Schritt 3 (exact div_pos …): Aus 0 < Zähler und 0 < Nenner folgt 0 < 2f₀/(f₊+f₋), also 0 < dRec R."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Unabhängig verifiziert sind genau 0 < dRec R, die nicht zirkuläre Herleitung aus rw [dRec_eq_div R] und exact div_pos (by linarith [R.hf0]) (fSum_pos R), die Positivität von N=2f₀ und S=f₊+f₋, die Identität D=N/S=2√u/(u+1)>0, acht exakte Tabellenbeispiele, rationale/irrationale Presets, die offene Null und die dokumentierten Gegenbeispiele einschließlich der negativen-f₀-Rewrite-Unterscheidung. Reviewer Turn 1 und Turn 2 des Read-only-Reviewers bestätigten Mathematik, Hashes und Diff-Rekonstruktionen ohne P0/P1; die Freigabe gilt ausdrücklich für Seite SHA c9717b81c2f07fecf332aada0aa620d9655abfe047d744c1424181e90b3d7ffc. Die vollständige lokale pending-QA 174/174 ohne Konsolen-, Seiten- oder Response-Fehler schloss F2-full-local-QA (Report-SHA 5c01b969b693fe733032a8e0c103c21cbffbb6aed6cf984e13adf3736f0aa47e); der frühere 174/174-Lauf 217871fa und der Fehllauf 173/174 3d098afc bleiben versioniert. Formal am HEAD 0bf3722: Pin 8 typeDeps/153 proofDeps, nur drei Standardaxiome, zwei byte-identische Ziel-Läufe und zwei byte-identische Control-Läufe mit 16 echten Lean-Negativkontrollen, Probes ohne sorryAx, Exit 0/0/0. Compile-Ausführung, Olean-Hashes und Git-Herkunft bleiben Coordinator-Evidenz; der Reviewer führte kein Lean/Browser/Git aus. Öffentliche Pre/Post-QA und publicEvidence bleiben ausstehend und werden nicht vorweggenommen. Ausgeschlossen: Uhrenselektion, Messanordnung, Empirie, allgemeine Hypothesenunabhängigkeit, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-drec-pos.html"
+  },
+  "explanation": "Die Positivität 0 < dRec R folgt nach rw [dRec_eq_div R] aus div_pos: linarith [R.hf0] liefert den positiven Zähler 2f₀ und fSum_pos R den positiven Nenner f₊+f₋. Die eigene Seite visualisiert N>0, S>0 und D=N/S>0 sowie unabhängig D(u)=2√u/(u+1). Acht exakte Tabellenbeispiele, rationale und irrationale Presets, ein ehrlicher Player aus zwei Taktikzeilen plus gekennzeichneter Argument-Zerlegung und 16 echte Lean-Negativkontrollen sind vorhanden und lokal 174/174 browsergeprüft. gammaRec_pos, dRec_eq_inv_gammaRec und one_le_gammaRec werden nicht benutzt. Der optionale Sister-Check ist default-off, rechnet nur numerisch aus der u-Formel und führt keine Lean-Schwester-Theoreme aus. Der negative-f₀-Fall wird ausdrücklich als ungültige Rewrite-Formel außerhalb hf0, nicht als Gegenbeispiel zur ursprünglichen Positivität bei positiven Frequenzen, dokumentiert.",
+  "fullName": "SSZ.V26.Freq.dRec_pos",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "13b7600a28d6c17db54feb45e4fa0bf14bbb216c055bd248b8f090f3a6bddca9",
+    "theoremBlockSha256": "2a0e00055afb938be5d04f54f7329b16c42fb485d3bd7436005aa751224869fc",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "drec_pos-fca6caf990",
+  "integrityAudit": {
+    "auditor": "v26-drec-pos-reviewer (Explore, read-only L0), Turn 1 und Turn 2 mit unabhängigen TS-Hashes und exakter Mathematik; plus koordinierte Schema-/Hash-, Lean-, Git- und Browser-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T14:23:34.291000+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-drec-pos-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-drec-pos.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am HEAD 0bf3722: elaborierter Typ ∀ (R : SSZ.V26.Freq.RecipDoppler), Real.instLT.lt 0 (SSZ.V26.Freq.dRec R), 8 typeDeps/153 proofDeps, Axiome genau Classical.choice/Quot.sound/propext. Direkt dRec_eq_div, div_pos, fSum_pos und RecipDoppler.hf0; gammaRec_pos/dRec_eq_inv_gammaRec/hfPlus/hfMinus/hprod/sqrt_fPlus_fMinus/one_le_gammaRec nicht direkt.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_drec_pos.jsonl",
+    "recordName": "SSZ.V26.Freq.dRec_pos",
+    "sha256": "603e1703907ebd2beae755c0ba4fb6172f8ffc836201be5be8f040fe5706ee17"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-drec-pos.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Coordinator-Evidenz: frischer Compile mit -DwarningAsError=true, trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe. Separate Negative Controls: 16 benannte theorem-Deklarationen in zwei byte-identischen Läufen, Exit 0/0/0 ohne sorryAx; zwei Fehlversuche bleiben versioniert. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "8ede839f9afe6e0aef64b539bcebc79fb1d04b3b9c14776deb2806f00bde608a"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "dd889a9a1a2663981160a3eb3531c4ce5e2bf48d22c6942454a17e11b5551a96"
+    },
+    "result": "Zwei unabhängige Invocationen laut Coordinator: sechs Artefakte byte-identisch; Olean-Hashes laut Reports identisch; recordEqualsPin=true, noSorryAx=true, Exit 0/0/0. Negative Controls separate Evidence mit Revision 3 und zwei preserved Fehlversuchen.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "e379d7a51532f47f9e1dd6d3cd16dff818523585f9db576605a37f723bc0d6ca"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "e379d7a51532f47f9e1dd6d3cd16dff818523585f9db576605a37f723bc0d6ca"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_drec_pos_unit.py",
+      "sha256": "122acf09892e4fc00bdb877e13806fca6becc44ac142903077d96d7333d4dbe6"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-drec-pos.md",
+    "reviewer": "v26-drec-pos-reviewer (Explore, read-only L0): Turn 1 FREIGABE ohne P0/P1; Turn 2 bestätigt die Freigabe ausdrücklich für finale Seite c9717b81, Builder 0bc99654, QA c4be5bef und Report 5c01b969 (174/174). SHA-Rekonstruktionen grenzen die Sister-Textrevision nachweislich ein. Compile/Browser/Git-Ausführung durch Reviewer nicht behauptet; öffentliche Pre/Post-QA bleibt ausstehend.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-drec-pos-principles.csv",
+      "sha256": "7eb7e845e53346c0ff6930e57fdb80ffc21672ca0110e2fa95fe02434881b711"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_drec_pos_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "13b7600a28d6c17db54feb45e4fa0bf14bbb216c055bd248b8f090f3a6bddca9"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-drec-pos.md",
+      "sha256": "7fd53bf182ea5564215f94450d3363b0a5988e3a18f65761c235d61592555d44"
+    }
+  },
+  "scopeNote": "Exakte Positivität 0 < dRec R unter RecipDoppler; direkter Beweis aus dRec_eq_div, fSum_pos, hf0 und div_pos, keine Selbstreferenz und keine Verwendung von gammaRec_pos, dRec_eq_inv_gammaRec oder one_le_gammaRec. Negative Controls belegen Semantiken und Gegenbeispiele außerhalb der Struktur. Negatives f0 kann die vereinfachte Rewrite-Formel ungültig machen, während die ursprüngliche Wurzeldefinition positiv bleibt. Keine physikalische Uhrenselektion, Messanordnung, empirische Bestätigung.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-drec-pos.html"
+  },
+  "localQaEvidence": {
+    "finalPending": {
+      "path": "data/proof-atlas/qa/v26-freq-drec-pos-local-pending-final/report.json",
+      "sha256": "5c01b969b693fe733032a8e0c103c21cbffbb6aed6cf984e13adf3736f0aa47e",
+      "passed": 174,
+      "total": 174
+    },
+    "earlierPending": {
+      "path": "data/proof-atlas/qa/v26-freq-drec-pos-local-pending/report.json",
+      "sha256": "217871faccdabd663505fcd7cc5f51f3dea378997d7b9858a90cc448e33b4917",
+      "passed": 174,
+      "total": 174
+    },
+    "preservedFailed": {
+      "path": "data/proof-atlas/qa/v26-freq-drec-pos-local-pending-failed-source-order/report.json",
+      "sha256": "3d098afcb83f232fdb2bfc53c3ace27ff8641480b9707fd1ae8481c214011b66",
+      "passed": 173,
+      "total": 174
+    },
+    "publicPrePost": "not-run"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "derivation": [
+    "Schritt 1 (Set.Ioo und And.intro): Die Mitgliedschaft betaRec R ∈ Set.Ioo (-1 : ℝ) 1 verlangt genau ein Paar aus -1 < betaRec R und betaRec R < 1. Der Zielterm ⟨neg_one_lt_betaRec R, betaRec_lt_one R⟩ setzt genau diese beiden Komponenten zusammen; es werden keine zusätzlichen Taktiken erfunden.",
+    "Schritt 2 (untere Schranke): neg_one_lt_betaRec R entfaltet betaRec und formt mit lt_div_iff₀ (fSum_pos R) die Ungleichung -1 < (f₊-f₋)/(f₊+f₋) in -(f₊+f₋) < f₊-f₋ um. Das ist äquivalent zu 0 < 2f₊ und wird von linarith [R.hfPlus] geschlossen.",
+    "Schritt 3 (obere Schranke): betaRec_lt_one R entfaltet betaRec und reduziert mit div_lt_one (fSum_pos R) die Ungleichung (f₊-f₋)/(f₊+f₋) < 1 auf f₊-f₋ < f₊+f₋. Das ist äquivalent zu 0 < 2f₋ und wird von linarith [R.hfMinus] geschlossen. Zusammen mit Schritt 2 entsteht genau das von Set.Ioo verlangte Paar."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Verifiziert sind genau die Theoremaussage betaRec R ∈ Set.Ioo (-1 : ℝ) 1, ihre Herleitung aus den beiden Komponententheoremen, die exakten Beispiele und die Symmetrie beta(1/u)=-beta(u), die offenen Grenzfälle, die drei dokumentierten Gegenbeispiele/Degenerationsfälle, die deklarationsbezogenen Kernel-/Axiom-Fakten am HEAD 0bf3722 (Pin deep-JSON-gleich, nur drei Standardaxiome, Probe 41/41 ohne sorryAx), die Zwei-Lauf-Reproduktion mit Pin-Gleichheit sowie die Byte-Identität der Zeilen 73–74 in genau den drei per git show geprüften Fassungen e033990, 2dc7467 und 0bf3722. Die Seiten-Interaktionen werden separat versioniert browser-geprüft. Der unabhängige Read-only-Review bestätigte R1–R6 mit pure-TS-Hashes; seinen allein wegen fehlenden Git-Zugriffs offenen Historie-Unterpunkt schloss der Koordinator mit direktem git show. Olean-Hashes bleiben als Coordinator-Angaben gekennzeichnet. Ausgeschlossen: physikalische Uhrenselektion, Messanordnung, empirische Vorhersage oder Bestätigung, allgemeine Hypothesenunabhängigkeit, spätere Rapiditätstheoreme, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und Versionsunabhängigkeit über die drei geprüften Fassungen hinaus.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-betarec-mem-ioo.html"
+  },
+  "explanation": "Die offene Intervallmitgliedschaft -1 < betaRec R < 1 folgt aus zwei elementaren Schranken für betaRec=(f₊-f₋)/(f₊+f₋): Die untere Schranke reduziert sich bei positivem Nenner auf 0 < 2f₊, die obere auf 0 < 2f₋; Set.Ioo verlangt genau dieses Paar strikter Ungleichungen. Mit u=f₊/f₋>0 gilt beta=(u-1)/(u+1), unabhängig von f₀. Die individuelle Seite zeigt das offene Intervall mit nicht ausgefüllten Endpunktmarken bei -1 und +1, berechnet beta sowohl aus den Frequenzen als auch aus u und gibt beide Abstände beta+1 und 1-beta live aus. Exakte Presets umfassen u=4 (beta=3/5, Abstände 8/5 und 2/5), u=2 (1/3), u=1 (0), u=1/2 (-1/3) und u=1/4 (-3/5); beta(1/u)=-beta(u). Der Proof Player bildet den kurzen Originalterm und die beiden Komponententheoreme in drei didaktischen Schritten ab, ohne Taktiken zu erfinden. Als Falsifikationskontrolle dokumentiert die Seite echte Gegenbeispiele außerhalb der Struktur: (f₊,f₋)=(2,-1) ergibt beta=3 und verletzt die obere Schranke, (-1,2) ergibt beta=-3 und verletzt die untere; (1,-1) ergibt durch Leans totalisierte Division 2/0=0 nur eine degenerative Mitgliedschaft ohne RecipDoppler-Instanz und beweist keine allgemeine Hypothesenunabhängigkeit.",
+  "fullName": "SSZ.V26.Freq.betaRec_mem_Ioo",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "dc5676b5437d5f70012252878d25c2c1b902c1ba2107dafc6e0f657c3779c244",
+    "theoremBlockSha256": "e9d579b118f58717cfd2c882f6d3ccbbe9003e140518424aa593862050a35d5e",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "betarec_mem_ioo-04263ec48b",
+  "integrityAudit": {
+    "auditor": "v26-betarec-mem-ioo-reviewer (read-only L0, pure-TS-Hashes) plus koordinierte Schema-/Hash- und Git-Historie-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T12:41:30.100000+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-betarec-mem-ioo-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-betarec-mem-ioo.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am Quell-HEAD 0bf3722: genau ein Record, kind=theorem, module=DynamicReciprocalFrequencyReconstruction, öffentlich/nicht intern, elaborierter Typ ∀ (R : SSZ.V26.Freq.RecipDoppler), Set.instMembership.mem (Set.Ioo (-1) 1) (SSZ.V26.Freq.betaRec R), typeDeps 13 und proofDeps 14 echte Export-Arrays, Axiome genau Classical.choice/Quot.sound/propext. Der Zielrecord ist in beiden Reproduktionsläufen deep-JSON-gleich mit diesem Pin. proofDeps enthalten betaRec, neg_one_lt_betaRec, betaRec_lt_one und And.intro; hfPlus, hfMinus, hf0, hprod und fSum_pos sind keine direkten proofDeps dieses Zielrecords, sondern wirken in den Komponententheoremen. Die Produktidentität hprod wird für diese Schranken nicht benötigt.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_betarec_mem_ioo.jsonl",
+    "recordName": "SSZ.V26.Freq.betaRec_mem_Ioo",
+    "sha256": "a021c7cd09557501a9a9b333585397f9c3d26f4b70c3c91a9c8b5f853b8338ef"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-betarec-mem-ioo.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhängigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe mit identischen Olean-Hashes und Pin-Gleichheit. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "cf4d01840bf5aa1740f9be42a6f74480f6dfd1565edc42d8ad76c47816a8a8fb"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "8cd2bdabf5f94eb5777234aca05a2f3a713e6cf1f5309c97a602f5bc96332217"
+    },
+    "result": "Zwei unabhängige Invocationen: AxiomProbe.lean, compile.log, kernel-export.raw.log, axiom-probe.log, target.jsonl und reproduction.json jeweils byte-identisch; beide Olean-Hashes identisch; recordEqualsPin=true, noSorryAx=true, exitCodes compile=0/kernelExport=0/axiomProbe=0. Der Pin stammt aus einem preliminären Exportlauf (--allow-missing-pin, außerhalb des Evidence-Baums, keine Evidenz); die offiziellen Läufe prüfen jeweils deep-JSON-Gleichheit mit ihm (in Review P06 offengelegt). Fixed Inputs unverändert.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "adf4b05da1e45ec074e37c9420e6ad7cbd348e4d77cc070492c9313072c39c76"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "adf4b05da1e45ec074e37c9420e6ad7cbd348e4d77cc070492c9313072c39c76"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_betarec_mem_ioo_unit.py",
+      "sha256": "1e49be655d0ae6a136520518302a6d4cac090146b42bd449e8693f8dcd930b85"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-betarec-mem-ioo.md",
+    "reviewer": "v26-betarec-mem-ioo-reviewer (Explore, read-only L0): R1–R6 alle PASS, keine P0/P1; Dateien mit read_file und SHA-256 unabhängig in pure TypeScript gegen FIPS-Vektor und Empty-Vector validiert, kein bash, kein Lean-Lauf, kein Git und keine externe Drittprüfung. Olean-Hashes bleiben als Coordinator-Angaben gekennzeichnet. Der allein wegen fehlenden Git-Zugriffs offene Historie-Unterpunkt wurde durch direkten Coordinator-git-show für e033990, 2dc7467 und HEAD geschlossen: Zeilen 73–74 byte-identisch, 111 Bytes, Block-SHA-256 e9d579b118f58717cfd2c882f6d3ccbbe9003e140518424aa593862050a35d5e; kein Anspruch auf allgemeine Versionsunabhängigkeit.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-mem-ioo-principles.csv",
+      "sha256": "62410c7367ac11857346448f9ba52953a6586296dd54cf655cd5fdf13caea92c"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "dc5676b5437d5f70012252878d25c2c1b902c1ba2107dafc6e0f657c3779c244"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-mem-ioo.md",
+      "sha256": "b36d2e12f805242e1c46cfaf16f8ed68894c3df9b35cc9a907ad8b86d9b773bb"
+    }
+  },
+  "scopeNote": "Exakte offene Intervallmitgliedschaft für die definierte Frequenzgröße betaRec unter den RecipDoppler-Voraussetzungen; die beiden Schranken verwenden hfPlus/hfMinus und fSum_pos in den Komponententheoremen, nicht die Produktidentität hprod. Keine unabhängige physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung. Für u→∞ oder u→0⁺ nähert sich beta den offenen Grenzen +1 beziehungsweise -1, ohne sie für endliches positives u zu erreichen. Die Gegenbeispiele (2,-1) und (-1,2) sind keine zulässigen RecipDoppler-Instanzen; der Fall (1,-1) erläutert nur Leans totalisierte Division und beweist keine allgemeine Hypothesenunabhängigkeit. Spätere Rapiditätstheoreme werden durch diese Kuration nicht mitverifiziert.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-betarec-mem-ioo.html"
+  }
+}

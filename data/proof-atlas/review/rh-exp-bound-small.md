@@ -1,6 +1,6 @@
-# Review `exp_bound_small-0fd7029226` — lokaler Finalstand, öffentliche Prüfung offen
+# Review `exp_bound_small-0fd7029226` — verifizierter öffentlicher Stand
 
-Stand: 2026-12-22T20:18:52.967Z
+Stand: 2026-12-22T20:32:52.430Z
 
 Reviewer: `exp-bound-small-review` (Explore, strikt read-only), drei Review-Turns, plus Coordinator-Nachprüfungen.
 
@@ -61,6 +61,14 @@ Die erweiterten Shell-Tests bestehen 11/11; `scripts/qa_portal_builders.py` best
 
 Der Reviewer führte kein Lean, Lake, Git oder Chromium aus. Die Coordinator-QA ersetzte diesen Review nicht. Die Turns 1–3 prüften Mathematik und Artefakte read-only; die letzten rein metadatenhaften Hash-Korrekturen wurden durch den finalen Ingest und die Coordinator-Validatoren geschlossen und werden nicht als eine weitere unabhängige Review-Ausführung ausgegeben. Keine RH-, M1/T09- oder SSZ-Probleme werden als gelöst ausgegeben; keine Herleitung von `hbound`, keine physikalische Auswahl, keine empirische Bestätigung, kein Nanoda-Replay und kein Gesamt-Repository-Build werden behauptet.
 
-## 6. Finaler Status
+## 6. Öffentliche Coordinator-Nachprüfung
 
-**VERIFIED_LOCAL_13_OF_14_PUBLIC_PENDING.** Die deklarationsbezogenen lokalen Felder einschließlich unabhängiger Herleitungsprüfung und Schema-2-Integritätsaudit sind für diesen einen Datensatz nachgewiesen. `publicEvidence` bleibt `null`; `publicly_reachable` ist false und `deploy_and_http_verify` bleibt die nächste Aktion. Dies ist kein öffentlicher 14/14-Abschluss, kein RH-Fortschritt und kein Abschluss der anderen `exp_bound_small`-Kopien-IDs.
+Die öffentliche C1-Bereitstellung `b885703718908acc8c67f74c60d9d7ed1e656331` (Pages-Lauf `51161089291`, `publishedAt=2026-12-22T20:24:39Z`) wurde vor der Registration byte-weise und mit **198/198 öffentlichen Pre-QA-Checks** verifiziert. Die erste `publicEvidence`-Registration erfolgte anschließend fail-closed aus den tatsächlichen öffentlichen Bytes.
+
+Die öffentliche C2-Bereitstellung `b015c61a8a985d88f984257c3e41b474402cd088` (Pages-Lauf `51161648443`, `publishedAt=2026-12-22T20:27:23Z`) wurde erneut geprüft: Seite, Curation, `work-queue.json` und `queue-items.json` sind byte-identisch; die deklarationsspezifische Post-QA ist **198/198**, die vollständige öffentliche Shell **38/38 Seiten mit 1.058 Checks und 407 Links**, die öffentliche Proofs-Bibliothek **210/210 Checks mit 42 Datensätzen auf 38 Seiten und 6.909/6.909 Zeilen**, und der öffentliche Proofs→Atlas→Einzelseiten-Deep-Link **9/9**. Die Berichte liegen unter `data/proof-atlas/qa/rh-exp-bound-small-public-c2-post/`, `portal-shell-public-c2-exp/`, `proofs-library-public-c2-exp/` und `rh-exp-bound-small-public-c2-atlas/`.
+
+Diese öffentlichen Läufe sind Coordinator-Evidenz und werden nicht als weitere unabhängige Review-Ausführung ausgegeben. Die lokale `deployment.json` bleibt absichtlich ein null-Platzhalter; maßgeblich ist die tatsächlich abgerufene öffentliche Deployment-Datei.
+
+## 7. Finaler Status
+
+**VERIFIED_PUBLIC_14_OF_14_EXISTING_QUEUE_MODEL.** Für genau diesen Datensatz sind lokale Mathematik-/Integritätsnachweise und tatsächliche öffentliche Bytes sowie Interaktionen nachgewiesen. Die Zahl 42 bezeichnet ausschließlich das vorhandene 14-Felder-Modell, nicht die Vollabdeckung der 6.909 Deklarationen. Es bleibt kein RH-Fortschritt, keine hbound-Herleitung, kein Nanoda-Replay, kein Gesamt-Repository-Build und kein Abschluss der anderen `exp_bound_small`-Kopien-IDs. RH, M1/T09 und offene SSZ-Probleme bleiben offen.

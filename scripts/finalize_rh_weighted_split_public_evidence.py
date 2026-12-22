@@ -21,6 +21,7 @@ UNIT = "weighted_split-59b5a4963b"
 PAGE_REL = "proofs/rh-weighted-split.html"
 CURATION_REL = f"data/proof-atlas/curation/{UNIT}.json"
 REVIEW_REL = "data/proof-atlas/review/rh-weighted-split.md"
+PUBLIC_REVIEW_REL = "data/proof-atlas/review/rh-weighted-split-public-c2.md"
 PUBLIC_PREFIX = "https://error-wtf.github.io/ssz-research-portal/"
 PAGE_SHA = "8943c11f16b8791d09f066da808c0ed5df0a22a3227bc40ca6abaad68b57a52f"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -152,6 +153,11 @@ def main() -> int:
     if atlas.get("base") != PUBLIC_PREFIX.rstrip("/") or atlas.get("consoleErrors") or atlas.get("pageErrors") or atlas.get("responseErrors"):
         raise ValueError("public atlas browser errors")
 
+    public_review_path = ROOT / PUBLIC_REVIEW_REL
+    public_review_text = public_review_path.read_text(encoding="utf-8")
+    if args.portal_commit not in public_review_text or "VERIFIED_PUBLIC_C2_POST_REPEAT" not in public_review_text:
+        raise ValueError("public C2 appendix is missing or stale")
+
     curation_path = ROOT / CURATION_REL
     curation = json.loads(curation_path.read_text(encoding="utf-8"))
     if curation.get("id") != UNIT or curation.get("detailPage", {}).get("path") != PAGE_REL:
@@ -220,6 +226,7 @@ def main() -> int:
         "result": "PASS_PUBLIC_C2", "evidencePath": ATLAS_REL, "error": None,
     }
     curation["reviewArtifacts"]["report"]["sha256"] = sha_file(ROOT / REVIEW_REL)
+    curation["publicReviewArtifacts"] = {"report": artifact(public_review_path)}
     curation["integrityAudit"]["checkedAt"] = checked_at
     curation_path.write_text(json.dumps(curation, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -231,7 +238,8 @@ def main() -> int:
         "publicEvidencePreserved": previous_public, "byteVerification": artifact(byte_path),
         "reports": {"pre": artifact(pre_path), "post": artifact(post_path), "repeat": artifact(repeat_path),
                     "publicShell": artifact(shell_path), "publicLibrary": artifact(library_path),
-                    "publicLibraryBaseline": artifact(baseline_path), "atlasDeepLink": artifact(atlas_path)},
+                    "publicLibraryBaseline": artifact(baseline_path), "atlasDeepLink": artifact(atlas_path),
+                    "publicReview": artifact(public_review_path)},
         "scope": "Actual C2 deployment and byte comparisons plus public post/repeat/shell/library/atlas evidence. C1 publicEvidence is preserved; later metadata does not change page bytes. No new kernel replay, Nanoda, external review or RH/M1/T09/SSZ closure is claimed.",
     }
     (evidence_dir / "registration.json").write_text(json.dumps(registration, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

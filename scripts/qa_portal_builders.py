@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/proof-atlas/qa/portal-shell-builders"
 BASELINE_BUILDER_COUNT = 12
-ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py"})
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py"})
 
 
 def sha(data: bytes) -> str:

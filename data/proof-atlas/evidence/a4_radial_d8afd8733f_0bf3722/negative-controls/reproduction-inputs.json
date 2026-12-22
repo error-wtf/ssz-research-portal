@@ -1,0 +1,116 @@
+{
+  "acceptance": {
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalOleanHashesAcrossInvocations": true,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "target-for-controls-compile.log",
+      "counterexamples-compile.log",
+      "construction-axiom-probe.log",
+      "contamination-compile.log",
+      "contamination-axiom-probe.log",
+      "sorryControl-compile.log",
+      "brokenTarget-compile.log",
+      "reproduction.json"
+    ],
+    "scope": "OFFICIAL FROZEN INPUTS: five actual-target construction checks, exact standard axiom sets, altered-without-/2 distinction, injected-axiom rejection, strict sorry rejection and strict self-reference rejection fixed before official control run1/run2."
+  },
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "constructionChecksImportActualTargetOlean": true,
+    "counterexamplesToDefinitionClaimed": false,
+    "expectedConstructionCheckAxioms": {
+      "altered_without_div_two_distinct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "construction_negative_F": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "construction_negative_radicand_totalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "construction_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "construction_zero_product": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "expectedConstructionCheckNames": [
+      "construction_unit",
+      "construction_negative_F",
+      "construction_zero_product",
+      "construction_negative_radicand_totalized",
+      "altered_without_div_two_distinct"
+    ],
+    "requireContaminationDetectedAndWhitelistRejected": true,
+    "requireStrictCompileRejected": [
+      "sorryControl",
+      "brokenTarget"
+    ]
+  },
+  "fixedExpectationBasis": {
+    "failedAttempt": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/preliminary-control-validation/counterexamples-compile.log",
+    "failedAttemptSha256": "4f3c0e1a00ba26cc3877fdde8a5db8689ac082aa9653bcc354149894b1a8349b",
+    "note": "Fresh preliminary control validation only; not official evidence. First syntax-failed attempt is preserved separately and disclosed.",
+    "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/preliminary-control-validation-02/reproduction.json",
+    "sha256": "4fc929faca796a113cbd502f5cc26697ff615c86b92da461a18b2350dbe05821"
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "f934e94ec52ee208b2d553e30e2b6046d9aa8496e9ddb48a5ed83f3885c8c48c",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "brokenTarget": {
+      "file": "BrokenTarget.lean",
+      "sha256": "761c85ad36de6092e18d6f17c68278a9fea7c6875f20f51f879ac3de4d0734fb"
+    },
+    "contamination": {
+      "file": "Contamination.lean",
+      "sha256": "dfd4c3dc7e7af006567be5f603721f7fdca7be4e2de7f4ea138401172e2e2ea5"
+    },
+    "counterexamples": {
+      "file": "Counterexamples.lean",
+      "sha256": "c905bd1c8b40ae8a1dc7a4bc5fce28247954e2dba6db388e477fc4844aa40534"
+    },
+    "sorryControl": {
+      "file": "SorryControl.lean",
+      "sha256": "ffdf11478567e043ac805a7df1f343cfdd013e1bb13310a4dd05262c12682525"
+    }
+  },
+  "targetInputsSha256": "398baa89ba17f602af33be7816e93b7bf7c3ccfa406fb8d05920ade253a1d54a",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "a4-d8afd8733f"
+}

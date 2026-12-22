@@ -1,0 +1,6 @@
+import Counterexamples
+#print axioms RadialA4Controls.construction_unit
+#print axioms RadialA4Controls.construction_negative_F
+#print axioms RadialA4Controls.construction_zero_product
+#print axioms RadialA4Controls.construction_negative_radicand_totalized
+#print axioms RadialA4Controls.altered_without_div_two_distinct

@@ -1,0 +1,114 @@
+{
+  "alteredStatementChecks": [
+    "altered_without_div_two_distinct"
+  ],
+  "artifactSha256": {
+    "brokenTargetCompileLog": "12658a358e49e27aad61ce1026f66e1f71c5e871be404fe3dd915b69709158d1",
+    "brokenTargetSource": "761c85ad36de6092e18d6f17c68278a9fea7c6875f20f51f879ac3de4d0734fb",
+    "constructionAxiomProbeLog": "e3aad405fc283b00ecacc9f2ab922efa5cead234ceb9e1f3d518372f842052f7",
+    "constructionProbeSource": "8cf45f1309fed0d9d0d2bfd1740ab6874a003d25422d7e95f3e93a8b00047edd",
+    "contaminationAxiomProbeLog": "9679dc8cc179517e0d8eece60b80044cd7fb791517a2469aa2f9eb80c34b778b",
+    "contaminationCompileLog": "a3f37cbaa93e13d9cb6a9d13efc8bf55bef6c2efa26bc3cdcafb261bb6ade321",
+    "contaminationProbeSource": "1ad57abc39a5d1c244998648baffc0e0d32e0bab57dc0e963d5a5ed1bcb12de2",
+    "contaminationSource": "dfd4c3dc7e7af006567be5f603721f7fdca7be4e2de7f4ea138401172e2e2ea5",
+    "counterexamplesCompileLog": "33b1abc810b01ecd35ef60a5e3a4747d04c35e69bf37b3dc9ea24b2e56dd3dca",
+    "counterexamplesOlean": "ef87361ffa6e8aa1f275254d09beba7d7330baca06bf3d714fc1553470347dcc",
+    "counterexamplesSource": "c905bd1c8b40ae8a1dc7a4bc5fce28247954e2dba6db388e477fc4844aa40534",
+    "sorryControlCompileLog": "5a0ba9e0344d76339b3d4cfee043fe710dd2fe9c5cf1940e7c5b7b9d1ab394d7",
+    "sorryControlSource": "ffdf11478567e043ac805a7df1f343cfdd013e1bb13310a4dd05262c12682525",
+    "targetForControlsCompileLog": "c52b3683e520c23501ab3df25f5ce1d0c7d80d676a5bf78d53d177fd0f8a81d5",
+    "targetForControlsOlean": "0341da55877016a5044ac012d3b27eb9ef5dc992347efa0e8d7c1bf1ccbe9372"
+  },
+  "boundaries": [
+    "The five checks evaluate or distinguish the actual imported definition; they are constructionChecks, not counterexamples to a definition.",
+    "altered_without_div_two_distinct applies only to the altered expression without the final division by two and does not alter the target source, pin, or official runs.",
+    "The negative-radicand check documents Lean's total Real.sqrt convention (sqrt x = 0 for x ≤ 0), not a physical domain validation.",
+    "Contamination, sorry and broken-target modules are isolated intentional failures and are never imported by target evidence. BrokenTarget tests strict rejection of a self-referential definition mutation.",
+    "No Nanoda replay, RH proof, M1/T09 closure, SSZ validation, physical clock selection, empirical validation, or external third-party review is claimed."
+  ],
+  "brokenTarget": {
+    "oleanProduced": false,
+    "selfReferentialDefinitionMutation": "F φ r -> a4 f h φ r",
+    "strictCompileRejected": true
+  },
+  "constructionCheckAxioms": {
+    "altered_without_div_two_distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "construction_negative_F": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "construction_negative_radicand_totalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "construction_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "construction_zero_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "constructionChecks": [
+    "construction_unit",
+    "construction_negative_F",
+    "construction_zero_product",
+    "construction_negative_radicand_totalized",
+    "altered_without_div_two_distinct"
+  ],
+  "contamination": {
+    "detected": true,
+    "detectedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "radialA4ArchiveContamination"
+    ],
+    "injectedAxiom": "radialA4ArchiveContamination",
+    "whitelistRejected": true
+  },
+  "exitCodes": {
+    "brokenTarget": 1,
+    "constructionProbe": 0,
+    "contamination": 0,
+    "contaminationProbe": 0,
+    "counterexamples": 0,
+    "sorryControl": 1,
+    "targetForControls": 0
+  },
+  "inputsSha256": "a21dfe388ab5ddbafc24f527794dbb9c19c179cb042fe8b2c9d53996779e3700",
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "ok": true,
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "purpose": "Construction and audit controls for a noncomputable definition; no counterexample to the definition is claimed.",
+  "schemaVersion": 1,
+  "scriptSha256": "f934e94ec52ee208b2d553e30e2b6046d9aa8496e9ddb48a5ed83f3885c8c48c",
+  "sorryControl": {
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "targetInputsSha256": "398baa89ba17f602af33be7816e93b7bf7c3ccfa406fb8d05920ade253a1d54a",
+  "targetPinSha256": "c0dc3feaff9615a0892c2c41d0dd50c2b5a4574143061a84ba3d21c48d9fdb8c",
+  "targetSourceSha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
+  "unit": "a4-d8afd8733f"
+}

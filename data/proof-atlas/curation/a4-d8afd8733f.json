@@ -1,0 +1,411 @@
+{
+  "constructionExplorer": {
+    "anchor": "visualization",
+    "mode": "individual-definition-construction-explorer",
+    "path": "proofs/e067b2a3radial-a4.html",
+    "queueFieldScope": "proofPlayer und derivation sind historische Queue-Feldnamen; inhaltlich nur Konstruktion, kein Theorem-Beweis."
+  },
+  "derivation": [
+    "Konstruktion 1 — Profile und Punkt: Für f,h,φ:ℝ→ℝ und r:ℝ werden f(r),h(r),φ(r) ausgewertet; es gibt keine Theorem-Voraussetzungen.",
+    "Konstruktion 2 — F: gemäß Zeile 11 wird F=2−φ(r) gebildet; sein Vorzeichen ist frei.",
+    "Konstruktion 3 — q: gemäß Zeile 12 wird q=Real.sqrt(f(r)·h(r)) gebildet; für x≤0 liefert Lean totalisiert 0, was keine physikalische Domain-Aussage ist.",
+    "Konstruktion 4 — a4: gemäß Zeile 14 wird a4=F·q/2 gebildet; der alteredStatementCheck unterscheidet dies von F·q ohne /2.",
+    "Konstruktion 5 — Scope: a3 in Zeile 16 und a3_eq_closed in Zeile 21 sind interne Consumer; keine Ableitung, Clock-Auswahl oder Physik folgt aus der Definition."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "VERIFIED_LOCAL_L0 nur für a4-d8afd8733f als CONSTRUCTION, nicht als Theorem-Derivation: unabhängiger read-only Explore-Review VALID, exakte Quelle/Zielzeile und Pin, 1 typeDep/14 proofDeps, nur Classical.choice/Quot.sound/propext, zwei frische byte-identische Coordinator-Lean-Läufe mit 11/11-Probe, zwei Kontrollläufe, Schema-2-Goldset sowie Coordinator-QA 323/323, Shell 41/41 und Builder 16/16. Nicht verifiziert oder behauptet: Theorem-Herleitung, Ableitung/Regularität, Profilherleitung aus einer Wirkung, Clock-Auswahl, RH/M1/T09/SSZ-Abschluss, Nanoda, Gesamt-Repository-Build, externe Drittprüfung, InfoTree-Ziele, öffentliche Erreichbarkeit und andere Kopien-IDs. Reviewer-Grenzen: kein eigener Lean-/Git-/Chromium-Lauf; vollständige Git-Inventur und olean-Bytes bleiben Coordinator-Evidenz.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/e067b2a3radial-a4.html"
+  },
+  "explanation": "E067B2A3Radial.a4 ist eine noncomputable def, kein Theorem: a4(f,h,φ)(r)=F(φ)(r)·q(f,h)(r)/2 mit F=2−φ(r) und q=Real.sqrt(f(r)·h(r)). Die individuelle deutsch/englische Seite erklärt die fünf Konstruktionsschritte, den exakten elaborierten Typ, 1 typeDep/14 proofDeps, die internen Consumer a3/a3_eq_closed und Leans Totalisierung Real.sqrt(x)=0 für x≤0. Ein individueller Explorer variiert lineare Profile f=ar+b,h=cr+d,φ=er+g und r, berechnet F,q,a4 sowie die veränderte Formel Fq ohne /2 und zeichnet q/a4 an 81 Radialpunkten. Fünf synchronisierte Schritte sind ein Konstruktionsexplorer, keine erfundenen InfoTree-Ziele. Keine Ableitung, Clock-Auswahl, P5-Numerik, RH/M1/T09/SSZ-Aussage, Nanoda oder externe Drittprüfung wird behauptet. Zwei frische offizielle Coordinator-Läufe und zwei Kontrollläufe sind von Sister-Evidenz und öffentlichem Nachweis getrennt.",
+  "finalization": {
+    "finalizedAt": "2026-12-22T22:29:20.557364+00:00",
+    "independentReviewTurns": 1,
+    "note": "Ein read-only Review-Turn VALID; zwei nicht blockierende kosmetische Beobachtungen dokumentiert. Lokale und öffentliche Coordinator-Evidenz getrennt. Public Evidence bewusst null. Kein Nanoda, keine externe Drittprüfung und keine Vollabdeckung der 6.909 Deklarationen.",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "openP3": 0,
+    "publicEvidence": null,
+    "status": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING"
+  },
+  "fullName": "E067B2A3Radial.a4",
+  "fullSourceSha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
+  "historyEvidence": {
+    "note": "Zwei per git show erzeugte byte-identische Snapshots (16568c2 und HEAD), genau eine getrackte Zieldatei; Coordinator-Evidenz.",
+    "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/history-verification.json",
+    "sha256": "51a4c6d059f068caafac802e682a1b157ab12e142f16317b1cacff751039dba1"
+  },
+  "id": "a4-d8afd8733f",
+  "integrityAudit": {
+    "auditor": "radial-a4-independent-review (read-only Mathematik/Artefakte, Turn 1) plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+    "goldSet": "data/proof-atlas/review/e067b2a3radial-a4-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/e067b2a3radial-a4.md",
+    "reproduction": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified",
+    "turn1Binding": "data/proof-atlas/review/e067b2a3radial-a4-binding.md"
+  },
+  "kernelEvidence": {
+    "note": "TrustLevel-0-Record aus zwei frischen offiziellen Läufen; def, 1 typeDep/14 proofDeps; nur Standardaxiome; kein Nanoda-Replay.",
+    "path": "data/proof-atlas/kernel-exports/e067b2a3radial_a4.jsonl",
+    "recordName": "E067B2A3Radial.a4",
+    "sha256": "c0dc3feaff9615a0892c2c41d0dd50c2b5a4574143061a84ba3d21c48d9fdb8c"
+  },
+  "localQaEvidence": {
+    "atlas": {
+      "path": "data/proof-atlas/qa/e067b2a3radial-a4-local-atlas-final/report.json",
+      "sha256": "639866da3597fb18d52c1e294c9f746159ce2876b813f710a2ef2e348fd27690"
+    },
+    "builder": {
+      "path": "scripts/build_e067b2a3radial_a4_page.py",
+      "sha256": "dbf665f27a532bae0fc2c7b46ef0034eeaa3b3b715558fafa60f56828d4d825b"
+    },
+    "builders": {
+      "byteIdentical": 16,
+      "count": 16,
+      "path": "data/proof-atlas/qa/portal-shell-builders/report.json",
+      "sha256": "17268059844c2abef3f74848e379a030704b8e659b11fa514bbb828b4100d639"
+    },
+    "finalizationScript": {
+      "path": "scripts/finalize_e067b2a3radial_a4_local.py",
+      "sha256": "bd7f0a32abade3184b435a23f3bfd8e878a5c6ed18c8e136656aa119d06b28f7"
+    },
+    "library": {
+      "path": "data/proof-atlas/qa/proofs-library-local-a4/report.json",
+      "sha256": "0bed93eacb6e63b1aa4d65736bc05fbd2bdd0cdfea97d8c083eb076379194418"
+    },
+    "mode": "local-registered-current-page-bytes",
+    "pageSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+    "passed": 323,
+    "path": "data/proof-atlas/qa/e067b2a3radial-a4-local/report.json",
+    "qaScript": {
+      "path": "scripts/qa_e067b2a3radial_a4_page.py",
+      "sha256": "c6c9035d8cc912083030929a5d9727f3995335764926cbaa428ed5c5ba998e10"
+    },
+    "revisionRecord": {
+      "path": "data/proof-atlas/review/e067b2a3radial-a4-binding.md",
+      "sha256": "de77bc496ccf32f2ad87cdcde5871bbd40e5a281c70a391793d58928cc2c4e92"
+    },
+    "sha256": "213f9a1f95127448922fc2396438756e34fd95409fc7c5f66d7c9acfd3598d99",
+    "shell": {
+      "checks": 1144,
+      "failedLinks": 0,
+      "links": 435,
+      "pages": 41,
+      "path": "data/proof-atlas/qa/portal-shell-local-a4/report.json",
+      "sha256": "95a47603959bdf37ab6ae393d3e0bcb01668b6045b7d283446ff76373685f3a8"
+    },
+    "total": 323
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/e067b2a3radial-a4.html"
+  },
+  "publicEvidence": null,
+  "publicEvidenceHistory": [],
+  "publicQaEvidence": {},
+  "qualityEvidence": {
+    "atlas_deep_link_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "639866da3597fb18d52c1e294c9f746159ce2876b813f710a2ef2e348fd27690",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-local-atlas-final/report.json",
+      "procedure": "Lokaler Proofs → Atlas → Einzelseiten-Deep-Link",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "axioms_checked": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Lean + Coordinator-QA",
+      "contentSha256": "e6f87649fe0d90a2b9a96c7bcca71eb3faad0d73698b3b9c1179cdc5d0f59429",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-run1/axiom-probe.log",
+      "procedure": "Target-first Axiomprobe aller 11 Modulkonstanten",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "deps_checked": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Lean Export + Read-only Review + QA",
+      "contentSha256": "c0dc3feaff9615a0892c2c41d0dd50c2b5a4574143061a84ba3d21c48d9fdb8c",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/e067b2a3radial_a4.jsonl",
+      "procedure": "Vollständige 1 typeDep/14 proofDeps und Negativliste",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_complete": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Read-only Review + Coordinator-QA",
+      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "error": null,
+      "evidencePath": "proofs/e067b2a3radial-a4.html",
+      "procedure": "Fünf typgerechte Konstruktionsschritte vollständig",
+      "result": "PASS_CONSTRUCTION_NOT_THEOREM",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "radial-a4-independent-review + Coordinator-Bindung",
+      "contentSha256": "de77bc496ccf32f2ad87cdcde5871bbd40e5a281c70a391793d58928cc2c4e92",
+      "error": null,
+      "evidencePath": "data/proof-atlas/review/e067b2a3radial-a4-binding.md",
+      "procedure": "Unabhängige Konstruktions- und Artefaktprüfung",
+      "result": "PASS_LOCAL_L0_CONSTRUCTION",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "detail_page": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "error": null,
+      "evidencePath": "proofs/e067b2a3radial-a4.html",
+      "procedure": "Individuelle Definitionsseite lokal gerendert",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "explanation_present": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Read-only Review + Coordinator-QA",
+      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "error": null,
+      "evidencePath": "proofs/e067b2a3radial-a4.html",
+      "procedure": "Individuelle deutsche/englische Konstruktionserklärung",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "indexed": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator/Ingest",
+      "contentSha256": "6eed1846b7f3b216fe0448a1e8c20387c19e3407c41955ad8a2da78ed0a3ac3a",
+      "error": null,
+      "evidencePath": "data/proof-atlas/domains/ssz-versions.json",
+      "procedure": "Atlas-Inventar",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "kernel_receipt": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-Lean",
+      "contentSha256": "bd10c01ddaec1d6092a9111543e29d2d7ad3c7554fea30c09c8134718cb80f4c",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-run1/reproduction.json",
+      "procedure": "Zwei frische Compile/Export/Probe-Reports",
+      "result": "PASS_COORDINATOR",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "nanoda_receipt": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Kein neuer deklarationsspezifischer Nanoda-Nachweis; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Nanoda nicht ausgeführt",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "navigation_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "95a47603959bdf37ab6ae393d3e0bcb01668b6045b7d283446ff76373685f3a8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a4/report.json",
+      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "portal_shell_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "95a47603959bdf37ab6ae393d3e0bcb01668b6045b7d283446ff76373685f3a8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a4/report.json",
+      "procedure": "Native Shell 41/41 mit 1.144 Checks und 435 Links",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "error": null,
+      "evidencePath": "proofs/e067b2a3radial-a4.html#proof-player",
+      "procedure": "Fünf individuelle Konstruktionsschritte, kein generischer Player",
+      "result": "PASS_CONSTRUCTION_EXPLORER",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player_complete": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "213f9a1f95127448922fc2396438756e34fd95409fc7c5f66d7c9acfd3598d99",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-local/report.json",
+      "procedure": "Direktauswahl/Auto/Pause/Timeline/Tastatur/Fullscreen/Mobile",
+      "result": "PASS_CONSTRUCTION_EXPLORER",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_content_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch keine öffentliche Browser-QA; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Öffentliche Inhalts- und Interaktionsprüfung ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_library_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "0bed93eacb6e63b1aa4d65736bc05fbd2bdd0cdfea97d8c083eb076379194418",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/proofs-library-local-a4/report.json",
+      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "publicly_reachable": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch kein Deployment und keine öffentliche HTTP-Prüfung; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Öffentlicher Nachweis ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "revision_current": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Git",
+      "contentSha256": "93f2078caaf8f67d92bd8d62206841d52be5f5159ff587952640718eb6daa0bd",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/source-record.json",
+      "procedure": "Source Commit, voller Hash und Zielzeile",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "source_linked": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "error": null,
+      "evidencePath": "proofs/e067b2a3radial-a4.html",
+      "procedure": "GitHub-Quelllink und voller Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "type_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Lean Kernel Export + Coordinator-QA",
+      "contentSha256": "c0dc3feaff9615a0892c2c41d0dd50c2b5a4574143061a84ba3d21c48d9fdb8c",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/e067b2a3radial_a4.jsonl",
+      "procedure": "TrustLevel-0 elaborierter Typ",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_browser_tested": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "213f9a1f95127448922fc2396438756e34fd95409fc7c5f66d7c9acfd3598d99",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-local/report.json",
+      "procedure": "Presets/Eingaben/SVG/Desktop/Mobile/Ungültig/Overflow",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_implemented": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "error": null,
+      "evidencePath": "proofs/e067b2a3radial-a4.html#visualization",
+      "procedure": "Individueller Profil-/Funktionsgraph-Explorer",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_math_verified": {
+      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
+      "checker": "Fraction/math.sqrt + Read-only Review + QA",
+      "contentSha256": "213f9a1f95127448922fc2396438756e34fd95409fc7c5f66d7c9acfd3598d99",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-local/report.json",
+      "procedure": "Exakte Fixtures, √21 und unabhängige Neuberechnung",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    }
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/reproduction-inputs.json",
+      "sha256": "398baa89ba17f602af33be7816e93b7bf7c3ccfa406fb8d05920ade253a1d54a"
+    },
+    "negativeControls": {
+      "inputs": {
+        "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/negative-controls/reproduction-inputs.json",
+        "sha256": "a21dfe388ab5ddbafc24f527794dbb9c19c179cb042fe8b2c9d53996779e3700"
+      },
+      "revision": 2,
+      "run1": {
+        "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-control-run1/reproduction.json",
+        "sha256": "b7c95cceca6a1f51c48aead04a06cfa442c10e9611de4954488470e22f923704"
+      },
+      "run2": {
+        "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-control-run2/reproduction.json",
+        "sha256": "b7c95cceca6a1f51c48aead04a06cfa442c10e9611de4954488470e22f923704"
+      },
+      "script": {
+        "path": "scripts/reproduce_e067b2a3radial_a4_negative_controls.py",
+        "sha256": "f934e94ec52ee208b2d553e30e2b6046d9aa8496e9ddb48a5ed83f3885c8c48c"
+      }
+    },
+    "note": "Beide offiziellen Reports recordEqualsPin=true/noSorryAx=true und Exit 0 für Compile/Export/Axiomprobe; 11/11 Konstanten target-first, sechs Textartefakte und olean byte-identisch. Strikter Compile warnungsfrei; Probe bewusst ohne warningAsError mit erhaltener auxLemma-Warnung für F._proof_1. Fünf constructionChecks, kein Gegenbeispiel zur Definition. Kein Nanoda und keine externe Drittprüfung.",
+    "result": "FRESH_TWO_OFFICIAL_LEAN_COMPILES_KERNEL_EXPORT_AND_AXIOM_PROBES_PLUS_TWO_CONTROL_RUNS",
+    "run1": {
+      "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-run1/reproduction.json",
+      "sha256": "bd10c01ddaec1d6092a9111543e29d2d7ad3c7554fea30c09c8134718cb80f4c"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/a4_radial_d8afd8733f_0bf3722/official-run2/reproduction.json",
+      "sha256": "bd10c01ddaec1d6092a9111543e29d2d7ad3c7554fea30c09c8134718cb80f4c"
+    },
+    "script": {
+      "path": "scripts/reproduce_e067b2a3radial_a4_unit.py",
+      "sha256": "ff0e3969f372f90bdf34a7fcbf59404a7c4563d540cf1a02e8e92271841bb4aa"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/e067b2a3radial-a4.md",
+    "reviewer": "radial-a4-independent-review (Explore, strikt read-only, Turn 1, VALID LOCAL_L0); finale Metadaten-Hashbindung durch Coordinator-Ingest und Validatoren",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/e067b2a3radial-a4-principles.csv",
+      "sha256": "e07a8cb2104ddce94f0cbabf593fe46d17791d892fca71a75db96dbb70ac2980"
+    },
+    "report": {
+      "path": "data/proof-atlas/review/e067b2a3radial-a4.md",
+      "sha256": "5b045c4d7380a3837f54a4f42a894e67f82f609a1f2b525f8eff294bb046203c"
+    },
+    "turn1Binding": {
+      "path": "data/proof-atlas/review/e067b2a3radial-a4-binding.md",
+      "sha256": "de77bc496ccf32f2ad87cdcde5871bbd40e5a281c70a391793d58928cc2c4e92"
+    }
+  },
+  "scopeNote": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING nur für a4-d8afd8733f/E067B2A3Radial.a4 als noncomputable def und CONSTRUCTION. Lokale Deklarations-QA 323/323, Shell 41/41, Builder 16/16, Bibliothek und Atlas 10/10. publicEvidence ist bewusst null bis zur tatsächlichen öffentlichen Prüfung. Kein RH-Fortschritt, keine Ableitung/Clock-Auswahl/Physik, kein Nanoda-Replay, keine externe Drittprüfung und kein Abschluss anderer Kopien-IDs.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "5be7d44901c9600f",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/e067b2a3radial-a4.html"
+  }
+}

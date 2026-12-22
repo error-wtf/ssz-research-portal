@@ -1,0 +1,915 @@
+{
+  "base": "http://127.0.0.1:46065",
+  "checks": [
+    {
+      "name": "source sha256 matches queue pin",
+      "ok": true,
+      "detail": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a"
+    },
+    {
+      "name": "exactly one declaration kernel record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "exact public kernel name",
+      "ok": true,
+      "detail": "TotDeriv.a3_eq_closed"
+    },
+    {
+      "name": "exact module",
+      "ok": true,
+      "detail": "E067B2A3Derivative"
+    },
+    {
+      "name": "kernel kind is theorem (lemma/theorem elaborates as thmInfo)",
+      "ok": true,
+      "detail": "theorem"
+    },
+    {
+      "name": "exact elaborated type",
+      "ok": true,
+      "detail": "∀ (r p F q : Real), Eq (TotDeriv.a3 r p F q) (TotDeriv.a3closed r p F q)"
+    },
+    {
+      "name": "typeDeps [Real, Eq, TotDeriv.a3, TotDeriv.a3closed]",
+      "ok": true,
+      "detail": "['Real', 'Eq', 'TotDeriv.a3', 'TotDeriv.a3closed']"
+    },
+    {
+      "name": "standard axioms only",
+      "ok": true,
+      "detail": "['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "public non-internal record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proof deps contain a3/a3closed",
+      "ok": true,
+      "detail": "['Real', 'id', 'Eq', 'TotDeriv.a3', 'TotDeriv.a3closed', 'Mathlib.Tactic.Ring.of_eq', 'HSub.hSub', 'instHSub', 'Real.instSub', 'HDiv.hDiv', 'instHDiv', 'DivInvMonoid.toDiv', 'Real.instDivInvMonoid', 'HMul.hMul', 'instHMul', 'Real.instMul', 'Neg.neg', 'Real.instNeg', 'HPow.hPow', 'Nat', 'instHPow', 'NPow.toPow', 'Monoid.toNPow', 'Real.instMonoid', 'OfNat.ofNat', 'instOfNatNat', 'instOfNatAtLeastTwo', 'Real.instNatCast', 'TotDeriv.a1._proof_1', 'TotDeriv.a3closed._proof_1', 'HAdd.hAdd', 'instHAdd', 'Distrib.toAdd', 'instDistribOfSemiring', 'CommSemiring.toSemiring', 'Real.instCommSemiring', 'Distrib.toMul', 'Semiring.toMonoid', 'Nat.rawCast', 'AddCommMonoidWithOne.toAddMonoidWithOne', 'NonAssocSemiring.toAddCommMonoidWithOne', 'Semiring.toNonAssocSemiring', 'Nat.instCommSemiring', 'NNRat.rawCast', 'DivisionRing.toDivisionSemiring', 'Real.instDivisionRing', 'Rat.rawCast', 'Int.negOfNat', 'Zero.toOfNat0', 'MulZeroClass.toZero', 'instMulZeroClassOfSemiring', 'Mathlib.Tactic.Ring.Common.sub_congr', 'Real.commRing', 'Semifield.toDivisionSemiring', 'Field.toSemifield', 'Real.instField', 'Mathlib.Tactic.Ring.Common.div_congr', 'Mathlib.Tactic.Ring.Common.mul_congr', 'Int.rawCast', 'inferInstance', 'Ring', 'CommRing.toRing', 'Mathlib.Tactic.Ring.Common.neg_congr', 'Mathlib.Tactic.Ring.Common.atom_pf', 'rfl', 'Eq.mpr', 'congrArg', 'Eq.symm', 'Eq.refl', 'Mathlib.Tactic.Ring.Common.neg_add', 'Mathlib.Tactic.Ring.Common.neg_mul', 'Mathlib.Meta.NormNum.IsInt.to_raw_eq', 'NegZeroClass.toNeg', 'SubNegZeroMonoid.toNegZeroClass', 'SubtractionMonoid.toSubNegZeroMonoid', 'SubtractionCommMonoid.toSubtractionMonoid', 'AddCommGroup.toDivisionAddCommMonoid', 'Ring.toAddCommGroup', 'Mathlib.Meta.NormNum.isInt_neg', 'Int.ofNat', 'Mathlib.Meta.NormNum.IsNat.to_isInt', 'Mathlib.Meta.NormNum.IsNat.of_raw', 'Int', 'Mathlib.Tactic.Ring.Common.neg_zero', 'Mathlib.Tactic.Ring.Common.pow_congr', 'Mathlib.Tactic.Ring.cast_pos', 'Mathlib.Meta.NormNum.isNat_ofNat', 'Nat.instAddMonoidWithOne', 'Mathlib.Tactic.Ring.Common.pow_add', 'Mathlib.Tactic.Ring.Common.single_pow', 'Mathlib.Tactic.Ring.Common.mul_pow_mul', 'Mathlib.Meta.NormNum.IsNat.to_raw_eq', 'Mathlib.Meta.NormNum.isNat_mul', 'Mathlib.Tactic.Ring.Common.one_pow', 'Mathlib.Meta.NormNum.IsNat.mk', 'Mathlib.Tactic.Ring.Common.mul_pf_left', 'Mathlib.Tactic.Ring.Common.pow_zero', 'Mathlib.Tactic.Ring.Common.add_mul', 'Mathlib.Tactic.Ring.Common.mul_add', 'Mathlib.Tactic.Ring.Common.mul_zero', 'Mathlib.Tactic.Ring.Common.add_pf_add_zero', 'Mathlib.Tactic.Ring.Common.zero_mul', 'Mathlib.Tactic.Ring.Common.mul_pf_right', 'Mathlib.Meta.NormNum.isInt_mul', 'Ring.toSemiring', 'Mathlib.Meta.NormNum.IsInt.of_raw', 'AddGroupWithOne.toAddMonoidWithOne', 'Ring.toAddGroupWithOne', 'Real.instRing', 'AddMonoidWithOne.toNatCast', 'Mathlib.Meta.NormNum.instAtLeastTwo', 'Mathlib.Tactic.Ring.Common.div_pf', 'Mathlib.Tactic.Ring.Common.inv_single', 'Mathlib.Meta.NormNum.IsNNRat.to_raw_eq', 'Inv.inv', 'InvOneClass.toInv', 'DivInvOneMonoid.toInvOneClass', 'DivisionMonoid.toDivInvOneMonoid', 'GroupWithZero.toDivisionMonoid', 'DivisionSemiring.toGroupWithZero', 'Mathlib.Meta.NormNum.isNNRat_inv_pos', 'FloorSemiring.instCharZero', 'Real.semiring', 'Real.partialOrder', 'FloorRing.toFloorSemiring', 'Real.linearOrder', 'Real.instFloorRing', 'Mathlib.Meta.NormNum.IsNat.to_isNNRat', 'DivisionSemiring.toSemiring', 'Mathlib.Meta.NormNum.IsRat.to_raw_eq', 'Mathlib.Meta.NormNum.isRat_mul', 'DivisionRing.toRing', 'Mathlib.Meta.NormNum.IsInt.to_isRat', 'Mathlib.Meta.NormNum.IsNNRat.to_isRat', 'Mathlib.Meta.NormNum.IsNNRat.of_raw', 'Mathlib.Meta.NormNum.IsNNRat.den_nz', 'Int.mul', 'Mathlib.Meta.NormNum.IsRat.to_isNNRat', 'Mathlib.Meta.NormNum.IsRat.of_raw', 'Mathlib.Meta.NormNum.IsRat.den_nz', 'Mathlib.Meta.NormNum.isNNRat_mul', 'Nat.mul', 'Mathlib.Tactic.Ring.Common.sub_pf', 'Mathlib.Meta.NormNum.isRat_neg', 'Mathlib.Tactic.Ring.Common.add_pf_add_lt', 'Mathlib.Tactic.Ring.Common.add_pf_zero_add']"
+    },
+    {
+      "name": "curation id and fullName",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation sourceHash prefix",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation kernelEvidence sha matches file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation replayEvidence sha matches file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation compileAttemptLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log"
+    },
+    {
+      "name": "curation minimalExcerptCompileLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/minimal-excerpt-compile-E067B2A3Derivative.log"
+    },
+    {
+      "name": "curation excerptKernelExportLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/minimal-excerpt-kernel-export.raw.log"
+    },
+    {
+      "name": "curation excerptAxiomProbeLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/axiom-probe-excerpt-a3eqclosed.log"
+    },
+    {
+      "name": "curation korrekturCompileLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/korrektur-compile-E067B2A3Derivative.log"
+    },
+    {
+      "name": "curation korrekturKernelExportLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/korrektur-kernel-export.raw.log"
+    },
+    {
+      "name": "curation strictReplayExcerpt sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/strict-replay-quittung-excerpt.json"
+    },
+    {
+      "name": "curation statementComparisonEntry sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/statement-comparison-entry.json"
+    },
+    {
+      "name": "curation statementComparisonCheckLog sha matches file",
+      "ok": true,
+      "detail": "data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/compare-statements-check.log"
+    },
+    {
+      "name": "curation detailPage/proofPlayer/visualization anchors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation derivation is a nonempty list of strings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation explanation present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation kernelEvidence note present (ehrliche theorem-Annotation)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation replayEvidence note documents VORLAGE_GEPRUEFT only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation derivationVerified true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "curation publicEvidence still null pre-deployment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "receipt has no self-referential self-hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no soft hyphens in page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no absolute local paths in page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no cyrillic characters in page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CJK characters in page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no soft hyphens in curation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no absolute local paths in curation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lean-proof block present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded Lean source byte-exact AND complete (incl. module comment and #print tail)",
+      "ok": true,
+      "detail": "{'embedded_len': 6586, 'source_len': 6586}"
+    },
+    {
+      "name": "embedded source includes the #print axioms tail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded source includes the full module comment (Kernsaetze)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"theorem-detail\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"version-status\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"definition-panel\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"visualization\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"explorer-panel\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"expansion-panel\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"proof-player\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"lean-proof\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"review-status\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"identity-calc\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"expansion-calc\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor present: id=\"sync-note\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "review link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sister page link present (def unit, same version)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sister page link present (korrektur version)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "evidence receipt link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "four individually authored steps",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "original Lean snippet preserved: theorem a3_eq_closed (r p F q : ℝ) : a3 r p ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved:   simp only [a3, a1, a4, a3closed]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: noncomputable def a3 (r p F q : ℝ) : ℝ := -p",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: noncomputable def a3closed (r p F q : ℝ) : ℝ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: theorem deriv_a3_eq_closed (T : TotDeriv) (r",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "original Lean snippet preserved: Extern, NICHT hier bewiesen: die numerische ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LaTeX details block present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LaTeX block has no double backslashes",
+      "ok": true,
+      "detail": "'\\\\[\\n\\\\forall r,p,F,q \\\\in \\\\mathbb{R}:\\\\quad\\na_3(r,p,F,q) = -\\\\frac{p\\\\,a_1(r,q)}{2} - '"
+    },
+    {
+      "name": "LaTeX block contains single-backslash commands",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page documents the 9 compile errors of the whole file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states VORLAGE_GEPRUEFT (not STRENG_NANODA) for the whole file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states STRENG_NANODA only bound to the korrektur version",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "badge marks whole file as not compiling but theorem intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states sorryAx delimitation (other theorems affected, this one not)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record comparison convention documented (deep-JSON, not byte-wise)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page documents the genuine excerpt compile with proof (exit 0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inline JS block present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inline JS does not double-bind player controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inline JS listens to the proofstep event",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "link target exists: ../favicon.ico",
+      "ok": true,
+      "detail": "../favicon.ico"
+    },
+    {
+      "name": "link target exists: ../assets/css/proof-page.css",
+      "ok": true,
+      "detail": "../assets/css/proof-page.css"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/kernel-exports/totderiv_a3_eq_closed.jsonl",
+      "ok": true,
+      "detail": "../data/proof-atlas/kernel-exports/totderiv_a3_eq_closed.jsonl"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/receipt.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/receipt.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/receipt.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/receipt.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/axiom-probe-excerpt-a3eqclosed.log",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/axiom-probe-excerpt-a3eqclosed.log"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/kernel-exports/totderiv_a3_eq_closed.jsonl",
+      "ok": true,
+      "detail": "../data/proof-atlas/kernel-exports/totderiv_a3_eq_closed.jsonl"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/statement-comparison-entry.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/statement-comparison-entry.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/strict-replay-quittung-excerpt.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/strict-replay-quittung-excerpt.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/review/totderiv-a3-eq-closed-3195a7bc-projekte.md",
+      "ok": true,
+      "detail": "../data/proof-atlas/review/totderiv-a3-eq-closed-3195a7bc-projekte.md"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/review/totderiv-a3-eq-closed-3195a7bc-projekte.md",
+      "ok": true,
+      "detail": "../data/proof-atlas/review/totderiv-a3-eq-closed-3195a7bc-projekte.md"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/kernel-exports/totderiv_a3_eq_closed.jsonl",
+      "ok": true,
+      "detail": "../data/proof-atlas/kernel-exports/totderiv_a3_eq_closed.jsonl"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/receipt.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/receipt.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/strict-replay-quittung-excerpt.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/strict-replay-quittung-excerpt.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/statement-comparison-entry.json",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/statement-comparison-entry.json"
+    },
+    {
+      "name": "link target exists: ../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/axiom-probe-excerpt-a3eqclosed.log",
+      "ok": true,
+      "detail": "../data/proof-atlas/evidence/a3_eq_closed_projekte_3195a7bc_91657a9/axiom-probe-excerpt-a3eqclosed.log"
+    },
+    {
+      "name": "four steps render",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "page shows exact kernel name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page badge marks version status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page documents name collision transparently",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states browser values are approximations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page states strict replay status VORLAGE_GEPRUEFT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default: identity a1 matches reference",
+      "ok": true,
+      "detail": "{'browser': -8.0, 'ref': '-8'}"
+    },
+    {
+      "name": "default: identity a4 matches reference",
+      "ok": true,
+      "detail": "{'browser': 2.0, 'ref': '2'}"
+    },
+    {
+      "name": "default: identity a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': 8.0, 'ref': '8'}"
+    },
+    {
+      "name": "default: identity a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': 8.0, 'ref': '8'}"
+    },
+    {
+      "name": "default: identity resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "default: expansion t1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 12.0, 'ref': '12'}"
+    },
+    {
+      "name": "default: expansion t2 matches reference",
+      "ok": true,
+      "detail": "{'browser': -4.0, 'ref': '-4'}"
+    },
+    {
+      "name": "default: expansion a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': 8.0, 'ref': '8'}"
+    },
+    {
+      "name": "default: expansion a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': 8.0, 'ref': '8'}"
+    },
+    {
+      "name": "default: expansion e1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 12.0, 'ref': '12'}"
+    },
+    {
+      "name": "default: expansion e2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 4.0, 'ref': '4'}"
+    },
+    {
+      "name": "default: expansion expanded matches reference",
+      "ok": true,
+      "detail": "{'browser': 8.0, 'ref': '8'}"
+    },
+    {
+      "name": "default: expansion resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "default: expansion resid2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "default: exact values a1=-8, a4=2, a3=8, a3closed=8, residual=0",
+      "ok": true,
+      "detail": "Parameter: r = 2.000000000000, p = 3.000000000000, F = 1.000000000000, q = 4.000000000000\nlinke Seite  (Definition):  a3 = -p*a1/2 - r*a4\n  a1 = -r^2*q/2 = -8.000000000000\n  a4 = F*q/2   = 2.000000000000\n  a3 = 8.000000000000\nrechte Seite (geschlossene Form): a3closed = q*(p*r^2/4 - r*F/2)\n  a3closed = 8.000000000000\nResiduum a3 - a3closed = 0.000000000000   (Theorem: muss 0 sein)\n"
+    },
+    {
+      "name": "default: expansion Term1=12, Term2=-4, a3=8, e1=12, e2=4, expanded=8",
+      "ok": true,
+      "detail": "Nach simp only [a3, a1, a4, a3closed]:\nTerm1 = -p*a1/2 = 12.000000000000\nTerm2 = -r*a4   = -4.000000000000\na3 = Term1 + Term2 = 8.000000000000\na3closed = q*(p*r^2/4 - r*F/2) = 8.000000000000\nRing-Normalform (ring): p*r^2*q/4 - r*F*q/2\n  p*r^2*q/4 = 12.000000000000\n  r*F*q/2   = 4.000000000000\n  expandiert = 8.000000000000\nResiduum a3 - a3closed = 0.000000000000\nResiduum expandiert - a3closed = 0.000000000000\n"
+    },
+    {
+      "name": "preset phi: residual still ~0 (identity holds for all F)",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "preset phi: F shown as 2−φ approximation",
+      "ok": true,
+      "detail": "0.38196601125"
+    },
+    {
+      "name": "preset zero (q=0): identity a1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): identity a4 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): identity a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): identity a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): identity resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion t1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion t2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion e1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion e2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion expanded matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero (q=0): expansion resid2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "preset zero: all slots 0",
+      "ok": true,
+      "detail": "Parameter: r = 2.000000000000, p = 3.000000000000, F = 1.000000000000, q = 0.000000000000\nlinke Seite  (Definition):  a3 = -p*a1/2 - r*a4\n  a1 = -r^2*q/2 = 0.000000000000\n  a4 = F*q/2   = 0.000000000000\n  a3 = 0.000000000000\nrechte Seite (geschlossene Form): a3closed = q*(p*r^2/4 - r*F/2)\n  a3closed"
+    },
+    {
+      "name": "free slider r=1: identity a1 matches reference",
+      "ok": true,
+      "detail": "{'browser': -2.0, 'ref': '-2'}"
+    },
+    {
+      "name": "free slider r=1: identity a4 matches reference",
+      "ok": true,
+      "detail": "{'browser': 2.0, 'ref': '2'}"
+    },
+    {
+      "name": "free slider r=1: identity a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': 1.0, 'ref': '1'}"
+    },
+    {
+      "name": "free slider r=1: identity a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': 1.0, 'ref': '1'}"
+    },
+    {
+      "name": "free slider r=1: identity resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "free slider r=1: expansion t1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 3.0, 'ref': '3'}"
+    },
+    {
+      "name": "free slider r=1: expansion t2 matches reference",
+      "ok": true,
+      "detail": "{'browser': -2.0, 'ref': '-2'}"
+    },
+    {
+      "name": "free slider r=1: expansion a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': 1.0, 'ref': '1'}"
+    },
+    {
+      "name": "free slider r=1: expansion a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': 1.0, 'ref': '1'}"
+    },
+    {
+      "name": "free slider r=1: expansion e1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 3.0, 'ref': '3'}"
+    },
+    {
+      "name": "free slider r=1: expansion e2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 2.0, 'ref': '2'}"
+    },
+    {
+      "name": "free slider r=1: expansion expanded matches reference",
+      "ok": true,
+      "detail": "{'browser': 1.0, 'ref': '1'}"
+    },
+    {
+      "name": "free slider r=1: expansion resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "free slider r=1: expansion resid2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "slider r=1: a3 matches exact reference",
+      "ok": true,
+      "detail": "{'a3': '1'}"
+    },
+    {
+      "name": "second set (1,2,3,5): identity a1 matches reference",
+      "ok": true,
+      "detail": "{'browser': -2.5, 'ref': '-5/2'}"
+    },
+    {
+      "name": "second set (1,2,3,5): identity a4 matches reference",
+      "ok": true,
+      "detail": "{'browser': 7.5, 'ref': '15/2'}"
+    },
+    {
+      "name": "second set (1,2,3,5): identity a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': -5.0, 'ref': '-5'}"
+    },
+    {
+      "name": "second set (1,2,3,5): identity a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': -5.0, 'ref': '-5'}"
+    },
+    {
+      "name": "second set (1,2,3,5): identity resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion t1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 2.5, 'ref': '5/2'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion t2 matches reference",
+      "ok": true,
+      "detail": "{'browser': -7.5, 'ref': '-15/2'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion a3 matches reference",
+      "ok": true,
+      "detail": "{'browser': -5.0, 'ref': '-5'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion a3c matches reference",
+      "ok": true,
+      "detail": "{'browser': -5.0, 'ref': '-5'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion e1 matches reference",
+      "ok": true,
+      "detail": "{'browser': 2.5, 'ref': '5/2'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion e2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 7.5, 'ref': '15/2'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion expanded matches reference",
+      "ok": true,
+      "detail": "{'browser': -5.0, 'ref': '-5'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion resid matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "second set (1,2,3,5): expansion resid2 matches reference",
+      "ok": true,
+      "detail": "{'browser': 0.0, 'ref': '0'}"
+    },
+    {
+      "name": "second set: a3=-5, a3closed=-5 exact",
+      "ok": true,
+      "detail": "Parameter: r = 1.000000000000, p = 2.000000000000, F = 3.000000000000, q = 5.000000000000\nlinke Seite  (Definition):  a3 = -p*a1/2 - r*a4\n  a1 = -r^2*q/2 = -2.500000000000\n  a4 = F*q/2   = 7.500000000000\n  a3 = -5.000000000000\nrechte Seite (geschlossene Form): a3closed = q*(p*r^2/4 - r*F/2)\n  a3clos"
+    },
+    {
+      "name": "player starts at step one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "step 1: sync note names step 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "step 1: default preset applied (a3=8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player advances to step 2 (simp only)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player reaches step 3 with second parameter set (a3=-5)",
+      "ok": true,
+      "detail": "Parameter: r = 1.000000000000, p = 2.000000000000, F = 3.000000000000, q = 5.000000000000\nlinke Seite  (Definition):  a3 = -p*a1/2 - r*a4\n  a1 = -r^2*q/2 = -2.500000000000\n  a4 = F*q/2   = 7.500000000000\n  a3 = -5.000000000000\nrechte Seite (geschlossene Form): a3closed = q*(p*r^2/4 - r*F/2)\n  a3clos"
+    },
+    {
+      "name": "player reaches step 4 (back to default preset, a3=8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player moves backwards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual r is not overwritten by player preset",
+      "ok": true,
+      "detail": "Parameter: r = 5.000000000000, p = 3.000000000000, F = 1.000000000000, q = 4.000000000000\nlinke Seite  (Definition):  a3"
+    },
+    {
+      "name": "manual note shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player reset works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reset restores default preset (r=2, a3=8)",
+      "ok": true,
+      "detail": "Parameter: r = 2.000000000000, p = 3.000000000000, F = 1.000000000000, q = 4.000000000000\nlinke Seite  (Definition):  a3 = -p*a1/2 - r*a4\n  a1 = -r^2*q/2 = -8.000000000000\n  a4 = F*q/2   = 2.000000000"
+    },
+    {
+      "name": "step slider jumps to step 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard ArrowRight advances",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard ArrowLeft goes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile has no horizontal overflow",
+      "ok": true,
+      "detail": "{'scroll': 390, 'inner': 390}"
+    },
+    {
+      "name": "mobile preset updates mathematics",
+      "ok": true,
+      "detail": "Parameter: r = 2.000000000000, p = 3.000000000000, F = 1.000000000000, q = 0.000000000000\nlinke Seite  (Definition):  a3 = -p*a1/2 - r*a4\n  a1 = -r^2*q/2 = 0.000000000000\n  a4 = F*q/2   = 0.0000000000"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responseErrors": [],
+  "screenshots": [
+    "totderiv-a3-eq-closed-3195a7bc-explorer-desktop.png",
+    "totderiv-a3-eq-closed-3195a7bc-expansion-desktop.png",
+    "totderiv-a3-eq-closed-3195a7bc-version-status-desktop.png",
+    "totderiv-a3-eq-closed-3195a7bc-mobile.png"
+  ],
+  "ok": true
+}

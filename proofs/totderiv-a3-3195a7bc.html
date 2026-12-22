@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>TotDeriv.a3 – Dateifassung 3195a7bc… (Originalvorlage, Gesamtdatei kompiliert nicht)</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHE DEFINITION · ORIGINALVORLAGE 3195a7bc… · GESAMTDATEI KOMPILIERT NICHT · DEKLARATION BYTE-IDENTISCH ZUR STRENG GEPRÜFTEN KORREKTURFASSUNG</span>
+<h1><code>TotDeriv.a3</code> <span class="muted">— Dateifassung <code>3195a7bc…</code> (Originalvorlage)</span></h1>
+<p class="muted">Individuelle Definitionsseite · Queue-Item <code>a3-e924cab95c</code> · beweise@<code>91657a9</code> · <code>eigen/ssz/Mathverify/E067B2A3Derivative.lean:101</code> (Namespace <code>TotDeriv</code>)<br>
+Quell-SHA-256: <code>3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a</code><br>
+Byte-identische Kopie derselben Dateifassung: <code>projekte/mathverify/Mathverify/E067B2A3Derivative.lean</code> (Queue-Item <code>a3-43f9fddf88</code>, derzeit mit dokumentiertem Compile-Blocker im Worker-State; kann in einer künftigen Einheit an diese geteilte Seite angehängt werden)<br>
+Kernel-Name: <code>TotDeriv.a3</code> (öffentlich, exakter FullName-Abgleich; <strong>versionsunabhängiger Record</strong>, siehe Versionsstatus unten)</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/eigen/ssz/Mathverify/E067B2A3Derivative.lean#L101">Original-Lean-Quelle (GitHub, Zeile 101)</a> ·
+<a href="../data/proof-atlas/kernel-exports/totderiv_a3.jsonl">Deklarations-Kernel-Export (versionsunabhängig)</a> ·
+<a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/receipt.json">Evidenz-Receipt</a> ·
+<a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log">Compile-Versuch dieser Fassung (Fehler-Log)</a> ·
+<a href="../data/proof-atlas/evidence/a3_derivative_projekte_compileprobe_91657a9/probe.json">Compile-Probe (projekte, byte-identisch)</a> ·
+<a href="totderiv-a3.html">Schwesterseite: Korrekturfassung 7d005c89… (streng geprüft)</a></p></header>
+
+<section class="panel" id="version-status"><h2>Versionsstatus dieser Datei — verbindlich lesen</h2>
+<p>Diese Seite kuratiert die Deklaration <code>TotDeriv.a3</code> so, wie sie aus der Dateifassung <code>eigen/ssz/Mathverify/E067B2A3Derivative.lean</code> (SHA-256 <code>3195a7bc…</code>) indexiert wurde. Diese Fassung ist die <strong>Originalvorlage</strong>, aus der die Korrekturfassung <code>7d005c89…</code> hervorging. Der ehrliche Status ist:</p>
+<table><tr><th>Aspekt</th><th>Status und Evidenz</th></tr>
+<tr><td><strong>Gesamtdatei kompiliert nicht</strong></td><td>Ein frischer Compile dieser Datei mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4) <strong>scheitert mit 9 Fehlern</strong> in den Zeilen 78, 80, 88, 116, 128, 131, 151, 168, 186 — <strong>ausschließlich in Theorem-Beweisskripten</strong>. <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log">Vollständiges Fehler-Log</a> (byte-identisch mit dem bereits veröffentlichten projekte-Probe-Log, deterministische Ausgabe bei byte-identischer Datei). Es wird <strong>kein</strong> Compile-, Replay- oder Nanoda-Erfolg für diese Dateifassung behauptet.</td></tr>
+<tr><td>Slot-Definitionen fehlerfrei</td><td>Kein einziger Compile-Fehler betrifft die Zeilen 99–102 (<code>a1</code>, <code>a4</code>, <code>a3</code>, <code>a3closed</code>) selbst; die Fehler liegen davor (78–88) und danach (116–186), und die Fehler nach Zeile 102 belegen, dass die Elaborierung über die Definitionen hinaus lief. Ein <strong>Minimal-Auszug</strong> aus byte-exakten Zeilenbereichen der Originaldatei (Zeilen 1, 21–28, 98–102, 189: Import, Struktur, Namespace, die vier Slot-Definitionen inkl. <code>a3</code>, <code>end</code>) <strong>kompiliert fehlerfrei</strong> mit <code>-DwarningAsError=true</code> (Exit 0, olean-Hash im <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/receipt.json">Receipt</a>; dokumentierter Auszug, kein Ersatz für den Gesamt-Compile).</td></tr>
+<tr><td>Byte-Identität der Deklaration</td><td><code>structure TotDeriv</code> und alle vier Slot-Definitionen sind in <strong>allen drei Dateifassungen byte-identisch</strong> (zeilenweise SHA-256 im Receipt); die Dateien <code>eigen/ssz/…</code> und <code>projekte/…</code> sind als ganze Dateien byte-identisch (cmp).</td></tr>
+<tr><td>Kernel-Record versionsunabhängig</td><td>Der aus dem Minimal-Auszug <em>dieser</em> Fassung exportierte Kernel-Record <code>TotDeriv.a3</code> ist <strong>inhaltlich identisch</strong> mit dem gepinnten Einzelrecord <a href="../data/proof-atlas/kernel-exports/totderiv_a3.jsonl">totderiv_a3.jsonl</a> (der aus der streng geprüften Korrekturfassung kompiliert wurde) — empirischer Beweis, dass Typ, Wertterm, Abhängigkeiten und Axiome der Deklaration versionsunabhängig sind. Vergleichskonvention (im Receipt dokumentiert): <strong>deep-JSON-Gleichheit nach Kanonisierung</strong> (alle Felder, Werte und Array-Reihenfolgen identisch); die Records sind <strong>nicht byte-weise identisch</strong>, da die JSON-Separatoren differieren (kompakte Ausgabe im Roh-Log vs. <code>": "</code>/<code>", "</code> in der jsonl-Datei). Die Kernel-Felder dieses Queue-Items ruhen auf diesem Record, <strong>nicht</strong> auf einem Compile dieser Datei.</td></tr>
+<tr><td>sorryAx in dieser Fassung (ausdrücklich)</td><td>Wegen der defekten Beweisskripte existieren <code>deriv_a3_prule</code>, <code>deriv_a3closed_explicit</code> und <code>deriv_forms_consistent</code> in <strong>dieser</strong> Fassung nur als <strong>sorryAx-admittierte, unbewiesene Deklarationen</strong> (Lean-Fehlerrecovery; <code>#print axioms</code>-Ausgabe im <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/compile-attempt-E067B2A3Derivative.log">Compile-Log</a>, Zeilen 46/48/49: <code>[propext, sorryAx, Classical.choice, Quot.sound]</code>). Die „nur Standardaxiome"-Aussagen auf dieser Seite gelten ausdrücklich nur für den Kernel-Record von <code>a3</code>, die Excerpt-Probe (<code>a3</code>, <code>a1</code>, <code>a4</code>, <code>a3closed</code>) und die Korrekturfassung — <strong>nicht</strong> für jene drei Theoreme in dieser Fassung. Deren verifizierte Beweise liegen in der Korrekturfassung <code>7d005c89…</code>.</td></tr>
+<tr><td>Aussagen-Abgleich</td><td><code>tools/compare_statements.py --check</code> (frisch ausgeführt, <code>STATEMENT_COMPARE_OK</code>): Für dieses Modulpaar verzeichnet der abgelegte Abgleich <strong>21 Deklarationen, 0 Aussage-Abweichungen</strong>, keine entfernten/hinzugefügten Deklarationen, Korrekturart ausschließlich <strong>„Beweis"</strong> (Beweistexte). Der abgelegte Eintrag referenziert die byte-identische projekte-Datei; er gilt daher auch für diese eigen/ssz-Fassung. <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/statement-comparison-entry.json">Eintrag-Kopie</a>.</td></tr>
+<tr><td>Strenger Replay</td><td>Diese Fassung ist im hash-gepinnten Volld-Replay nur als <code>VORLAGE_GEPRUEFT</code> registriert (Einträge <code>Mathverify-Arbeitsbestand/…</code> und <code>Mathverify-Vorlagen/…</code>); die Korrekturfassung <code>7d005c89…</code> ist dort <code>STRENG_NANODA</code> (exit 0) und hat ihre eigene kuratierte Seite <a href="totderiv-a3.html">proofs/totderiv-a3.html</a>. <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/strict-replay-quittung-excerpt.json">Quittungs-Auszug</a>.</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/totderiv-a3-3195a7bc-eigen-ssz.md">Review-Dokument</a></td></tr></table></section>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<pre>/-- Abstrakter Ableitungsoperator: Additivitaet + Leibniz. -/
+structure TotDeriv where
+  D : ℝ → ℝ
+  hadd : ∀ x y : ℝ, D (x + y) = D x + D y
+  hmul : ∀ x y : ℝ, D (x * y) = D x * y + x * D y
+
+/-- Slot-Definitionen. -/
+noncomputable def a1 (r q : ℝ) : ℝ := -r ^ 2 * q / 2
+noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2
+noncomputable def a3 (r p F q : ℝ) : ℝ := -p * a1 r q / 2 - r * a4 F q
+noncomputable def a3closed (r p F q : ℝ) : ℝ := q * (p * r ^ 2 / 4 - r * F / 2)</pre>
+<p class="formula">a1(r, q) = −r²·q/2 (Zeile 99), &nbsp; a4(F, q) = F·q/2 (Zeile 100),<br>
+<strong>a3(r, p, F, q) = −p·a1(r,q)/2 − r·a4(F,q)</strong> &nbsp; (Zeile 101, diese Definition),<br>
+a3closed(r, p, F, q) = q·(p·r²/4 − r·F/2) (Zeile 102).</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+a_1(r,q)=-\frac{r^2 q}{2},\qquad
+a_4(F,q)=\frac{F q}{2},\qquad
+\boxed{a_3(r,p,F,q)=-\frac{p\,a_1(r,q)}{2}-r\,a_4(F,q)},\qquad
+a_3^{\text{closed}}=q\Big(\frac{p r^2}{4}-\frac{r F}{2}\Big).
+\]
+Die Repo-Konvention (Modulkommentar E-067c-B2b) setzt in der konkreten
+P5-Kette \(q=\sqrt{f\cdot h}\) und \(F=2-\varphi\); im formalisierten Modul
+sind \(q\), \(F\), \(p\) dagegen <em>freie</em> reelle Parameter. Die
+Kernsätze des Moduls gelten für EINEN beliebigen Leibniz-Operator
+\(D\) (TotDeriv: Additivität + Produktregel).</pre></details>
+<p><code>a3</code> ist der <strong>zusammengesetzte Slot</strong> der E-067-Slot-Konvention: er kombiniert den kinetischen Term <code>a1 = −r²·q/2</code> (mit dem Profil <code>p</code> als Vorfaktor) und den Feldterm <code>a4 = F·q/2</code> (mit dem Radialfaktor <code>r</code>) zu <code>a3 = −p·a1/2 − r·a4</code>. Das Modul stellt die Ring-Identität <code>a3 = a3closed</code> (<code>a3_eq_closed</code>, Zeile 105) sowie für jeden abstrakten Leibniz-Operator <code>D</code> die Ableitungsidentitäten <code>deriv_a3_prule</code> (Zeile 135, Weg A), <code>deriv_a3_eq_closed</code> (Zeile 157, Weg A ≡ Weg C), <code>deriv_a3closed_explicit</code> (Zeile 163, Weg B) und <code>deriv_forms_consistent</code> (Zeile 177) auf. <strong>Achtung Versionsstatus:</strong> In dieser 3195a7bc-Fassung sind einige dieser Beweisskripte defekt (siehe Versionsstatus oben); die verifizierten Beweise liegen in der Korrekturfassung <code>7d005c89…</code> (eigene Seite). Die <em>Aussagen</em> sind in allen Fassungen identisch (Aussagen-Abgleich: 0 Abweichungen).</p>
+<p>Die Definition selbst verlangt keine Voraussetzung. <code>a3</code> ist eine vierstellige reelle Funktion (Kernel-Typ <code>Real → Real → Real → Real → Real</code>, curried). Das <code>noncomputable</code> ist Repo-Konvention der Slot-Definitionen; der Wertterm ist reine reelle Arithmetik.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>Real → Real → Real → Real → Real</code>; <code>typeDeps=[Real]</code> im deklarationsbezogenen Export (Kernel-<code>trustLevel=0</code>). Der Record ist <strong>versionsunabhängig</strong>: aus dem Minimal-Auszug dieser Fassung exportiert und inhaltlich identisch (deep-JSON-gleich nach Kanonisierung, nicht byte-weise) mit dem gepinnten <a href="../data/proof-atlas/kernel-exports/totderiv_a3.jsonl">Einzelrecord</a>.</td></tr>
+<tr><td>Namensbindung</td><td>Öffentlicher exakter FullName <code>TotDeriv.a3</code>; Modul <code>E067B2A3Derivative</code> (Dateistem), Kind <code>def</code> (noncomputable def).</td></tr>
+<tr><td>Namenskollision (transparent)</td><td>Der FullName <code>TotDeriv.a3</code> wird von drei Queue-Items geteilt (<code>a3-e924cab95c</code> diese eigen/ssz-Fassung; <code>a3-43f9fddf88</code> projekte, byte-identische Datei, derzeit blockiert; <code>a3-a9227694a0</code> Korrekturfassung <code>7d005c89…</code> mit eigener Seite <a href="totderiv-a3.html">proofs/totderiv-a3.html</a>). Die <code>a3</code>-Deklarationszeile ist in allen drei Dateien <strong>byte-identisch</strong> (Line-SHA-256 <code>6a918237…</code> im Receipt); der Kernel-Record ist damit versionsunabhängig.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — im Kernel-Record von <code>a3</code>, in der Excerpt-<code>#print axioms</code>-Probe (a3, a1, a4, a3closed) und in der modulweiten Probe der Korrekturfassungs-Evidenz (20/20 Deklarationen, kein sorryAx). <strong>Ausnahme in dieser Fassung:</strong> <code>deriv_a3_prule</code>, <code>deriv_a3closed_explicit</code> und <code>deriv_forms_consistent</code> hängen hier wegen der defekten Beweisskripte von <code>sorryAx</code> ab (Compile-Log, Fehlerrecovery) — siehe Versionsstatus oben.</td></tr>
+<tr><td>Compile-Status dieser Fassung</td><td><strong>Gesamtdatei kompiliert nicht</strong> (9 Fehler in Beweisskripten, siehe Versionsstatus); Minimal-Auszug der Definitionszeilen kompiliert fehlerfrei (Exit 0). Es wird kein Compile-/Replay-Erfolg für diese Fassung behauptet.</td></tr>
+<tr><td>Mathematischer Review</td><td><span class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/totderiv-a3-3195a7bc-eigen-ssz.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktiver Slot-Explorer, Expansions-Labor und Ableitungs-Labor</h2>
+<p class="small muted">Die Labore sind versionsunabhängig: die Deklarationszeile von <code>a3</code> (und die Slot-Definitionen) ist in allen drei Dateifassungen byte-identisch, deshalb gelten dieselben Definitionsformeln wie auf der Korrekturfassungs-Seite. Transparenz: Die Labor-Engine ist bis auf zwei adaptierte Zeilennummern-Labels in der Ausgabe byte-identisch mit der Korrekturseite übernommen (dort a3 = Zeile 100, a3closed = 101; in dieser Fassung a3 = Zeile 101, a3closed = 102 — die Labels wurden entsprechend angepasst, Review-Befund beider unabhängiger Reviews). Alle angezeigten Zahlen sind Gleitkomma-Approximationen im Browser; sie sind keine Beweise.</p>
+<div class="panel" id="explorer-panel"><h3>Slot-Explorer: a1, a4, a3 und die Ring-Identität a3 = a3closed</h3>
+<p>Verändere die freien reellen Parameter <code>r</code>, <code>p</code>, <code>F</code>, <code>q</code>. Die Anzeige berechnet alle Slots aus denselben Definitionsformeln; das Residuum <code>a3 − a3closed</code> muss (bis auf Gleitkomma-Rundung) null sein — das ist genau die Aussage der Identität <code>a3_eq_closed</code> (in dieser Fassung Zeile 105; Beweisskript dort intakt).</p>
+<div class="controls"><label>r <input id="r" type="range" min="-10" max="10" step="any" value="2"></label>
+<label>p <input id="p" type="range" min="-10" max="10" step="any" value="3"></label></div>
+<div class="controls"><label>F <input id="F" type="range" min="-10" max="10" step="any" value="1"></label>
+<label>q <input id="q" type="range" min="-10" max="10" step="any" value="4"></label></div>
+<div class="controls"><button id="preset-default" type="button">Default r=2, p=3, F=1, q=4</button><button id="preset-phi" type="button">F = 2−φ (Repo-Konvention)</button><button id="preset-zero" type="button">q = 0 (degeneriert)</button></div>
+<pre id="slot-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="expansion-panel"><h3>Expansions-Labor: der Ring-Mechanismus von a3 = a3closed Schritt für Schritt</h3>
+<p>Das Labor zerlegt <code>a3</code> in seine beiden Definitions-Terme und expandiert beide Seiten der Identität <code>a3 = a3closed</code> vollständig: <code>−p·(−r²q/2)/2 = p·r²·q/4</code> und <code>−r·(F·q/2) = −r·F·q/2</code>, während <code>a3closed = q·(p·r²/4 − r·F/2)</code> dieselben zwei Summanden liefert. Beide Residuen müssen null sein — genau das beweist <code>ring</code> im Satz <code>a3_eq_closed</code> (in der Korrekturfassung verifiziert; Aussage in allen Fassungen identisch).</p>
+<pre id="expansion-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="deriv-panel"><h3>Ableitungs-Labor: Weg A (Produktregel) gegen Weg B (geschlossene Form)</h3>
+<p>Die Ableitungs<em>aussagen</em> gelten für <strong>jeden</strong> TotDeriv-Operator <code>D</code> (Aussagen in allen Fassungen identisch; verifizierte Beweise in der Korrekturfassung). Das Labor instanziiert <code>D</code> konkret als gewöhnliche Ableitung <code>d/dx</code> mit <strong>linearen Slot-Funktionen</strong> <code>r(x)=r₀+r₁·x</code> usw. (polynomiale Instanz; Typ-Mismatch ℝ→ℝ vs. ℝ[x] offengelegt). <strong>Weg A</strong> berechnet <code>D(a3)</code> über die Produktregel-Kette der Definition (<code>deriv_a3_prule</code>); <strong>Weg B</strong> berechnet <code>D(a3closed)</code> über die geschlossene Form (<code>deriv_a3closed_explicit</code>) — beide unabhängig voneinander. Ihre Differenz muss null sein (<code>deriv_forms_consistent</code>). Numerische Übereinstimmung ist eine Illustration des Mechanismus, <strong>kein</strong> Beweis der abstrakten Sätze.</p>
+<div class="controls"><label>r₁ <input id="r1" type="range" min="-10" max="10" step="any" value="1"></label>
+<label>p₁ <input id="p1" type="range" min="-10" max="10" step="any" value="2"></label></div>
+<div class="controls"><label>F₁ <input id="F1" type="range" min="-10" max="10" step="any" value="-1"></label>
+<label>q₁ <input id="q1" type="range" min="-10" max="10" step="any" value="3"></label></div>
+<div class="controls"><label>x₀ <input id="x0" type="range" min="-5" max="5" step="any" value="1"></label>
+<button id="preset-deriv" type="button">Default-Ableitung</button></div>
+<pre id="deriv-calc" class="viz-output" aria-live="polite"></pre></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die sechs Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen dieser 3195a7bc-Fassung verbunden (Zeilen 99–187). Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind Originalquelltext (mehrzeilige Taktikblöcke teils als Semikolon-Einzeiler komprimiert, Inhalt identisch; Volltext im Quellenblock unten). <strong>Versionshinweis:</strong> Einige Beweisskripte dieser Fassung sind defekt (siehe Versionsstatus); die Schritte zeigen die <em>Aussagen</em> (in allen Fassungen identisch) und verweisen auf die verifizierten Beweise der Korrekturfassung.</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="5" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<article class="step active"><h3>1. Die Slot-Konvention und die Definition von a3</h3>
+<p><code>a3(r,p,F,q) = −p·a1(r,q)/2 − r·a4(F,q)</code> ist der zusammengesetzte Slot der E-067-Konvention (Zeile 101; Modulkommentar: <code>a1 = -r^2*q/2</code>, <code>a4 = F*q/2</code>, <code>a3 = -p*a1/2 - r*a4</code>, <code>q = sqrt(f*h)</code>, <code>F = 2 - phi</code> — im Modul sind <code>q</code>, <code>F</code>, <code>p</code> frei). Er kombiniert <code>a1</code> (Zeile 99) mit Vorfaktor <code>p</code> und <code>a4</code> (Zeile 100) mit Radialfaktor <code>r</code>. Der Slot-Explorer zeigt genau diese Definition mit veränderbaren Parametern.</p>
+<pre>noncomputable def a1 (r q : ℝ) : ℝ := -r ^ 2 * q / 2
+noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2
+noncomputable def a3 (r p F q : ℝ) : ℝ := -p * a1 r q / 2 - r * a4 F q</pre></article>
+<article class="step"><h3>2. Die geschlossene Form a3closed und die Ring-Identität a3 = a3closed</h3>
+<p><code>a3closed = q·(p·r²/4 − r·F/2)</code> (Zeile 102). Das Modul stellt <code>a3_eq_closed</code> (Zeile 105) durch Ausmultiplizieren (<code>simp only [a3, a1, a4, a3closed]; ring</code>) auf: beide Seiten sind dasselbe Polynom in r, p, F, q. Das Beweisskript ist in dieser Fassung intakt; das Expansions-Labor zeigt den Mechanismus mit beiden Residuen.</p>
+<pre>noncomputable def a3closed (r p F q : ℝ) : ℝ := q * (p * r ^ 2 / 4 - r * F / 2)
+
+theorem a3_eq_closed (r p F q : ℝ) : a3 r p F q = a3closed r p F q := by
+  simp only [a3, a1, a4, a3closed]
+  ring</pre></article>
+<article class="step"><h3>3. TotDeriv: der abstrakte Leibniz-Operator und seine Hilfssätze</h3>
+<p><code>TotDeriv</code> bündelt einen Operator <code>D : ℝ → ℝ</code> mit Additivität (<code>hadd</code>) und Produktregel (<code>hmul</code>) (Zeilen 22–25). Aus diesen beiden Axiomen allein leitet das Modul ab: <code>D 0 = 0</code> (<code>zero'</code>, Zeile 29), <code>D 1 = 0</code> (<code>one</code>, 34), <code>D n = 0</code> für natürliche Konstanten (<code>nat_const</code>, 39), <code>D(−1) = 0</code> (<code>neg_one</code>, 49), <code>D(c·x) = c·D x</code> (<code>const_mul</code>, 57), <code>D(c⁻¹) = 0</code> bei <code>D c = 0</code> (<code>inv_const</code>, 63), <code>D(x/2) = D x/2</code> (<code>div_two</code>, 74), <code>D(x/4) = D x/4</code> (<code>div_four</code>, 84) und <code>D(x²) = 2x·D x</code> (<code>sq</code>, 93). <strong>Versionshinweis:</strong> In dieser Fassung sind die Beweisskripte von <code>div_two</code>/<code>div_four</code> defekt (Compile-Fehler Zeilen 78/80/88); die verifizierten Beweise liegen in der Korrekturfassung. Auch der Null-Operator ist eine wörtliche ℝ→ℝ-Instanz; <code>d/dx</code> nur polynomial instanziiert.</p>
+<pre>structure TotDeriv where
+  D : ℝ → ℝ
+  hadd : ∀ x y : ℝ, D (x + y) = D x + D y
+  hmul : ∀ x y : ℝ, D (x * y) = D x * y + x * D y
+
+theorem sq (T : TotDeriv) (x : ℝ) : T.D (x ^ 2) = 2 * x * T.D x := by
+  have hxx : x ^ 2 = x * x := pow_two x
+  rw [hxx, T.hmul x x]
+  ring</pre></article>
+<article class="step"><h3>4. deriv_a3_prule (Weg A): Produktregel-Expansion der a3-Definition</h3>
+<p>Auf der Definition <code>a3 = −p·a1/2 − r·a4</code> lautet die Aussage (Zeile 135): <code>D(a3) = −(D p·a1 + p·D(a1))/2 − (D r·a4 + r·D(a4))</code>. <strong>Versionshinweis:</strong> Das Beweisskript dieser Fassung ist defekt (Compile-Fehler Zeile 151: <code>rw</code> mit <code>T.hadd</code> scheitert an der Subtraktion im Ziel); die Korrekturfassung ergänzt die Zwischenschritte <code>hsplit</code>/<code>hneg</code> und ist dort verifiziert (Seite <a href="totderiv-a3.html">proofs/totderiv-a3.html</a>). Weg A im Ableitungs-Labor rechnet die Kette.</p>
+<pre>theorem deriv_a3_prule (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q)
+      = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+        - (T.D r * a4 F q + r * T.D (a4 F q)) := by
+  ... (Beweisskript dieser Fassung defekt, siehe Versionsstatus)</pre></article>
+<article class="step"><h3>5. deriv_a3_eq_closed (Weg A ≡ Weg C) und die Skalen-Hilfssätze</h3>
+<p>Da <code>a3 = a3closed</code> (Schritt 2), gilt auch <code>D(a3) = D(a3closed)</code> (Zeile 157) — der B2b-Kernbefund „Weg A ≡ Weg C"; das Beweisskript (<code>rw [← h]</code>) ist in dieser Fassung intakt. Die Hilfssätze <code>deriv_scale_q1</code>/<code>deriv_scale_q2</code> (Zeilen 110/122) expandieren die gemischten Terme; ihre Beweisskripte sind in dieser Fassung defekt (Fehler Zeilen 116/128/131), in der Korrekturfassung verifiziert.</p>
+<pre>theorem deriv_a3_eq_closed (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q) = T.D (a3closed r p F q) := by
+  have h := a3_eq_closed r p F q
+  rw [← h]</pre></article>
+<article class="step"><h3>6. deriv_a3closed_explicit (Weg B) und deriv_forms_consistent</h3>
+<p>Weg B (Zeile 163): <code>D(a3closed) = D q·(p·r²/4 − r·F/2) + q·(D p·r²/4 + p·r·D r/2 − D F·r/2 − F·D r/2)</code>. <code>deriv_forms_consistent</code> (Zeile 177) stellt die Gleichheit beider Expansionen auf. <strong>Versionshinweis:</strong> Beide Beweisskripte sind in dieser Fassung defekt (Fehler Zeilen 168/186); verifiziert in der Korrekturfassung. Das Ableitungs-Labor zeigt beide Wege mit unabhängiger Rechnung und ihrer Differenz.</p>
+<pre>theorem deriv_forms_consistent (T : TotDeriv) (r p F q : ℝ) :
+    (-(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+      - (T.D r * a4 F q + r * T.D (a4 F q)))
+      = (T.D q * (p * r ^ 2 / 4 - r * F / 2)
+        + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)) := by
+  ... (Beweisskript dieser Fassung defekt, siehe Versionsstatus)</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele (exakte rationale Werte)</h3>
+<table><tr><th>Größe</th><th>Wert</th><th>Formaler Bezug</th></tr>
+<tr><td>a1(2, 4) = −2²·4/2</td><td>−8 (exakt)</td><td><code>a1</code> (Zeile 99, Zutat zu a3)</td></tr>
+<tr><td>a4(1, 4) = 1·4/2</td><td>2 (exakt)</td><td><code>a4</code> (Zeile 100, Zutat zu a3)</td></tr>
+<tr><td>Term1 = −p·a1/2 bei (r,p,F,q)=(2,3,1,4)</td><td>12 (exakt)</td><td>erster Term der <code>a3</code>-Definition (Zeile 101)</td></tr>
+<tr><td>Term2 = −r·a4 bei (2,3,1,4)</td><td>−4 (exakt)</td><td>zweiter Term der <code>a3</code>-Definition</td></tr>
+<tr><td>a3(2, 3, 1, 4) = 12 − 4</td><td>8 (exakt)</td><td><code>a3</code> (diese Seite)</td></tr>
+<tr><td>a3closed(2, 3, 1, 4) = 4·(3−1)</td><td>8 (exakt)</td><td><code>a3closed</code> (Zeile 102); <code>a3_eq_closed</code>: 8 = 8</td></tr>
+<tr><td>a3(1, 2, 3, 5) = 5/2 − 15/2</td><td>−5 (exakt)</td><td><code>a3</code>; <code>a3closed</code>(1,2,3,5) = −5, Residuum 0</td></tr>
+<tr><td>D(a1) bei r(x)=2+x, q(x)=4+3x, x₀=1</td><td>−69/2 (exakt)</td><td><code>sq</code>/<code>div_two</code>/<code>const_mul</code>-Kette (Aussagen versionsunabhängig)</td></tr>
+<tr><td>D(a3) Weg A (Default-Labor)</td><td>513/4 = 128,25 (exakt)</td><td><code>deriv_a3_prule</code> (Aussage; Beweis in Korrekturfassung verifiziert)</td></tr>
+<tr><td>D(a3closed) Weg B (Default-Labor)</td><td>513/4 = 128,25 (exakt)</td><td><code>deriv_a3closed_explicit</code>; <code>deriv_forms_consistent</code>: beide Wege gleich, Differenz 0</td></tr></table>
+<p>Diese Werte sind exakte rationale Rechnungen (Brüche, im Generator mit <code>Fraction</code> nachgerechnet und assertiert), keine Gleitkomma-Näherungen; die Browser-Anzeige rundet auf 12 Stellen. Sie sind Beispiele, keine zusätzlichen formalen Beweise.</p></div>
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><strong>r = 0:</strong> <code>a1 = 0</code> und <code>Term2 = −r·a4 = 0</code>, also <code>a3 = 0</code> und <code>a3closed = 0</code> — die Identität bleibt trivial erfüllt.</li>
+<li><strong>q = 0:</strong> alle vier Slots verschwinden (<code>a1 = a4 = a3 = a3closed = 0</code>); Preset „q = 0" zeigt das.</li>
+<li><strong>Null-Operator:</strong> <code>D ≡ 0</code> erfüllt <code>hadd</code> und <code>hmul</code> wörtlich als Abbildung ℝ→ℝ und ist damit eine gültige TotDeriv-Instanz; alle Ableitungssätze werden dann zu 0 = 0.</li>
+<li><strong>Negative Parameter:</strong> die Definitionen sind für alle reellen r, p, F, q definiert; Vorzeichenwechsel ändern nur die Slot-Werte, nicht die Identitäten.</li>
+<li><strong>F = 2−φ:</strong> die Repo-Konvention der konkreten P5-Kette (Preset-Button); im Modul ist F frei — die Konvention ist keine formale Voraussetzung.</li></ul></div>
+</div>
+<div class="panel"><h3>Scope: Originalvorlage mit dokumentiertem Compile-Defekt, kein P5-Numerik-Nachweis</h3>
+<p>Diese Seite kuratiert <code>TotDeriv.a3</code> aus der Originalvorlage <code>3195a7bc…</code> (eigen/ssz, byte-identisch mit projekte). Deren <strong>Gesamtdatei kompiliert nicht</strong> (9 Taktik-Fehler in Theorem-Beweisskripten; Slot-Definitionen inkl. <code>a3</code> fehlerfrei) — das ist auf dieser Seite ausdrücklich dokumentiert und wird <strong>nicht</strong> als verifiziert ausgegeben; es wird kein Compile-, Replay- oder Nanoda-Status für diese Fassung behauptet (im strengen Replay nur <code>VORLAGE_GEPRUEFT</code>). Die Kernel-Fakten der Deklaration ruhen auf dem versionsunabhängigen Record (byte-identische Deklarationszeile; Excerpt-Record inhaltlich identisch — deep-JSON-gleich — mit dem gepinnten Export). Die <strong>verifizierten Beweise</strong> der Modul-Aussagen liegen in der Korrekturfassung <code>7d005c89…</code> (STRENG_NANODA, eigene Seite <a href="totderiv-a3.html">proofs/totderiv-a3.html</a>). Der Modulkommentar erklärt die numerische Abdeckung der konkreten P5-Kette ausdrücklich für <strong>extern und hier nicht bewiesen</strong>; diese Seite behauptet keine P5-Numerik, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; das Ableitungs-Labor ist eine polynomiale Instanz-Illustration.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Quelltext kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">import Mathlib
+
+/-!
+# E-067c-B2b: a3'-Ableitungsidentitaeten (Lean-Zertifikat)
+
+Slot-Definitionen (Repo-Konvention): a1 = -r^2*q/2, a4 = F*q/2,
+a3 = -p*a1/2 - r*a4, q = sqrt(f*h), F = 2 - phi (abstrakt: q, F, p frei).
+
+Kernsaetze (fuer EINEN beliebigen Leibniz-Operator D = totale Ableitung):
+  (1) a3 = q*(p*r^2/4 - r*F/2)            geschlossene Form
+  (2) D(a3) = D(a3closed)                 Weg A ≡ Weg C (B2b-Kernbefund)
+  (3) D(a3) = Produktregel-Expansion      Weg A
+  (4) explizite geschlossene D-Form       Weg B
+  (5) Konsistenz (3)=(4)
+
+Extern, NICHT hier bewiesen: die numerische Abdeckung der konkreten
+P5-Kette (B2b-Forensik: Stream-a3 ≡ Definition bit-genau; alle vier
+analytischen Wege -0.250002 @r=44.34; jet9d8 -11.086 = 44x Fehler).
+-/
+
+/-- Abstrakter Ableitungsoperator: Additivitaet + Leibniz. -/
+structure TotDeriv where
+  D : ℝ → ℝ
+  hadd : ∀ x y : ℝ, D (x + y) = D x + D y
+  hmul : ∀ x y : ℝ, D (x * y) = D x * y + x * D y
+
+namespace TotDeriv
+
+theorem zero' (T : TotDeriv) : T.D 0 = 0 := by
+  have h := T.hadd 0 0
+  simp only [add_zero] at h
+  linarith
+
+theorem one (T : TotDeriv) : T.D 1 = 0 := by
+  have h := T.hmul 1 1
+  simp [one_mul, mul_one] at h
+  linarith
+
+theorem nat_const (T : TotDeriv) (n : ℕ) : T.D (n : ℝ) = 0 := by
+  induction n with
+  | zero =&gt; simpa using T.zero'
+  | succ k ih =&gt;
+      have hcast : ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 := by push_cast; ring
+      have h := T.hadd (k : ℝ) 1
+      rw [T.one, ih] at h
+      rw [hcast]
+      simpa using h
+
+theorem neg_one (T : TotDeriv) : T.D (-1 : ℝ) = 0 := by
+  have h : (-1 : ℝ) = -(1 : ℝ) := by ring
+  rw [h]
+  have h2 := T.hadd 1 (-1)
+  rw [T.one] at h2
+  simp only [add_neg_cancel] at h2
+  linarith [T.zero']
+
+theorem const_mul (T : TotDeriv) (c x : ℝ) (hc : T.D c = 0) :
+    T.D (c * x) = c * T.D x := by
+  have h := T.hmul c x
+  rw [hc] at h
+  linarith
+
+theorem inv_const (T : TotDeriv) (c : ℝ) (hc : T.D c = 0) (hne : c ≠ 0) :
+    T.D (c⁻¹) = 0 := by
+  have h2 := T.hmul c (c⁻¹)
+  rw [mul_inv_cancel₀ hne, T.one] at h2
+  have h4 : T.D c * c⁻¹ = 0 := by rw [hc, zero_mul]
+  rw [h4] at h2
+  have h3 : c * T.D (c⁻¹) = 0 := by linarith
+  rcases mul_eq_zero.mp h3 with h | h
+  · exact absurd h hne
+  · exact h
+
+theorem div_two (T : TotDeriv) (x : ℝ) : T.D (x / 2) = T.D x / 2 := by
+  have h2c : T.D ((2 : ℝ)) = 0 := by simpa using T.nat_const 2
+  have hinv := T.inv_const 2 h2c (by norm_num)
+  have h := T.hmul x (2⁻¹)
+  have hh : x / 2 = x * (2⁻¹) := by field_simp; ring
+  rw [hh, T.hmul x (2⁻¹), hinv]
+  simp only []
+  field_simp
+  ring
+
+theorem div_four (T : TotDeriv) (x : ℝ) : T.D (x / 4) = T.D x / 4 := by
+  have h4c : T.D ((4 : ℝ)) = 0 := by simpa using T.nat_const 4
+  have hinv := T.inv_const 4 h4c (by norm_num)
+  have h := T.hmul x (4⁻¹)
+  have hh : x / 4 = x * (4⁻¹) := by field_simp; ring
+  rw [hh, T.hmul x (4⁻¹), hinv]
+  field_simp
+  ring
+
+theorem sq (T : TotDeriv) (x : ℝ) : T.D (x ^ 2) = 2 * x * T.D x := by
+  have hxx : x ^ 2 = x * x := pow_two x
+  rw [hxx, T.hmul x x]
+  ring
+
+/-- Slot-Definitionen. -/
+noncomputable def a1 (r q : ℝ) : ℝ := -r ^ 2 * q / 2
+noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2
+noncomputable def a3 (r p F q : ℝ) : ℝ := -p * a1 r q / 2 - r * a4 F q
+noncomputable def a3closed (r p F q : ℝ) : ℝ := q * (p * r ^ 2 / 4 - r * F / 2)
+
+/-- (1) urspruengliche Definition = geschlossene Form. -/
+theorem a3_eq_closed (r p F q : ℝ) : a3 r p F q = a3closed r p F q := by
+  simp only [a3, a1, a4, a3closed]
+  ring
+
+/-- Hilfssatz: D(q * (p*r^2/4)) — der erste gemischte Term. -/
+theorem deriv_scale_q1 (T : TotDeriv) (r p q : ℝ) :
+    T.D (q * (p * r ^ 2 / 4))
+      = T.D q * (p * r ^ 2 / 4) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2) := by
+  rw [T.hmul q (p * r ^ 2 / 4)]
+  have h2 : T.D (p * r ^ 2 / 4) = (T.D p * r ^ 2 + p * (2 * r * T.D r)) / 4 := by
+    rw [T.div_four (p * r ^ 2), T.hmul p (r ^ 2), T.sq r]
+    ring
+  rw [h2]
+  field_simp
+  ring
+
+/-- Hilfssatz: D(q * (r*F/2)) — der zweite gemischte Term. -/
+theorem deriv_scale_q2 (T : TotDeriv) (r F q : ℝ) :
+    T.D (q * (r * F / 2))
+      = T.D q * (r * F / 2) + q * (T.D r * F / 2 + r * T.D F / 2) := by
+  rw [T.hmul q (r * F / 2)]
+  have h2 : T.D (r * F / 2) = (T.D r * F + r * T.D F) / 2 := by
+    rw [T.div_two (r * F), T.hmul r F]
+    ring
+  rw [h2]
+  field_simp
+  ring
+
+/-- (3) Totale Ableitung der a3-DEFINITION == Produktregel-Expansion
+(Weg A = Weg C der B2b-Forensik). -/
+theorem deriv_a3_prule (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q)
+      = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+        - (T.D r * a4 F q + r * T.D (a4 F q)) := by
+  have h1 : T.D (p * a1 r q) = T.D p * a1 r q + p * T.D (a1 r q) :=
+    T.hmul p (a1 r q)
+  have h2 : T.D (r * a4 F q) = T.D r * a4 F q + r * T.D (a4 F q) :=
+    T.hmul r (a4 F q)
+  have h3 : a3 r p F q = -(p * a1 r q) / 2 - r * a4 F q := by
+    simp only [a3, a1, a4]
+    ring
+  have hs : T.D (-(p * a1 r q) / 2) = -(T.D (p * a1 r q)) / 2 := by
+    have hn : -(p * a1 r q) / 2 = (-1 : ℝ) * ((p * a1 r q) / 2) := by ring
+    have hcm := T.const_mul (-1) ((p * a1 r q) / 2) (T.neg_one)
+    rw [hn, hcm, T.div_two]
+    ring
+  rw [h3, T.hadd, hs, h1, h2]
+  simp only [a1, a4]
+  ring
+
+/-- (2) Kernsatz: D(a3-DEFINITION) = D(a3-GESCHLOSSEN)
+(Weg A ≡ Weg C der B2b-Forensik). -/
+theorem deriv_a3_eq_closed (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q) = T.D (a3closed r p F q) := by
+  have h := a3_eq_closed r p F q
+  rw [← h]
+
+/-- (4) Explizite geschlossene Ableitungsform (Weg B). -/
+theorem deriv_a3closed_explicit (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3closed r p F q)
+      = T.D q * (p * r ^ 2 / 4 - r * F / 2)
+        + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2) := by
+  rw [a3closed]
+  rw [T.hadd]
+  rw [T.hmul q (p * r ^ 2 / 4)]
+  rw [deriv_scale_q1]
+  rw [T.hmul q (r * F / 2)]
+  rw [deriv_scale_q2]
+  rw [T.hadd]
+  ring
+
+/-- (5) Konsistenz der Expansionen. -/
+theorem deriv_forms_consistent (T : TotDeriv) (r p F q : ℝ) :
+    (-(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+      - (T.D r * a4 F q + r * T.D (a4 F q)))
+      = (T.D q * (p * r ^ 2 / 4 - r * F / 2)
+        + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)) := by
+  have h1 := deriv_a3_prule T r p F q
+  have h2 := deriv_a3_eq_closed T r p F q
+  have h3 := deriv_a3closed_explicit T r p F q
+  rw [← h2] at h3
+  rw [h1]
+  exact h3
+
+end TotDeriv
+
+#print axioms TotDeriv.a3_eq_closed
+#print axioms TotDeriv.sq
+#print axioms TotDeriv.deriv_a3_prule
+#print axioms TotDeriv.deriv_a3_eq_closed
+#print axioms TotDeriv.deriv_a3closed_explicit
+#print axioms TotDeriv.deriv_forms_consistent
+#print axioms TotDeriv.one
+</pre>
+<p><strong>Axiome:</strong> nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (Kernel-Record von <code>a3</code>; Excerpt-<code>#print axioms</code>-Probe für a3, a1, a4, a3closed; modulweite Probe der Korrekturfassungs-Evidenz 20/20, kein sorryAx). <strong>Ausnahme in dieser Fassung:</strong> <code>deriv_a3_prule</code>, <code>deriv_a3closed_explicit</code> und <code>deriv_forms_consistent</code> hängen hier von <code>sorryAx</code> ab (defekte Beweisskripte, Lean-Fehlerrecovery im Compile-Log) — sie sind in dieser Fassung unbewiesene Admit-Deklarationen; verifiziert in der Korrekturfassung. <strong>Hinweis:</strong> Die <code>#print axioms</code>-Zeilen am Dateiende (191–197) gehören zum Originalquelltext dieser Fassung und sind oben byte-exakt eingebettet.</p>
+<p>Die unmittelbaren mathematischen Nachbarn sind die Slot-Definitionen <code>a1</code> (Zeile 99), <code>a4</code> (100), <code>a3closed</code> (102), die Operator-Hilfssätze und die Kernsätze des Moduls. Einziger Import ist Mathlib (externe Abhängigkeit, kein eigenes Resultat). Der Kernel-Record von <code>a3</code> listet als Beweisabhängigkeiten u. a. <code>TotDeriv.a1</code>, <code>TotDeriv.a4</code> und das compiler-erzeugte Literal-Prüflemma <code>TotDeriv.a1._proof_1</code> sowie die reellen Instanzen für Division/Multiplikation/Negation. Die Kernel-Felder dieses Items ruhen auf diesem versionsunabhängigen Record, <strong>nicht</strong> auf einem Compile dieser Datei.</p></div></section>
+
+<section><div class="panel"><h3>Verifikation</h3>
+<p>Frischer Compile-Versuch dieser Fassung mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4): <strong>scheitert dokumentiert</strong> (9 Fehler, Fehler-Log oben verlinkt). Minimal-Auszug der Definitionszeilen: kompiliert fehlerfrei (Exit 0); Kernel-Export aus dem Excerpt-olean (trustLevel 0): Record <code>TotDeriv.a3</code> <strong>inhaltlich identisch</strong> (deep-JSON-gleich nach Kanonisierung; nicht byte-weise, differingSeparators) mit dem gepinnten <a href="../data/proof-atlas/kernel-exports/totderiv_a3.jsonl">Einzelrecord</a> (aus der STRENG_NANODA-Korrekturfassung kompiliert). Aussagen-Abgleich frisch <code>STATEMENT_COMPARE_OK</code> (21 Deklarationen, 0 Abweichungen, nur Beweis-Korrektur). Strenger Replay: diese Fassung nur <code>VORLAGE_GEPRUEFT</code>. Evidenz: <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/receipt.json">receipt.json</a> · <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/strict-replay-quittung-excerpt.json">Replay-Quittung (Auszug)</a> · <a href="../data/proof-atlas/evidence/a3_totderiv_3195a7bc_91657a9/statement-comparison-entry.json">Aussagen-Abgleich (Eintrag)</a>.</p>
+</div></section>
+
+<script>
+(function(){
+  'use strict';
+  const PHI=(1+Math.sqrt(5))/2;
+  const $=id=>document.getElementById(id);
+  const inputs={r:$('r'),p:$('p'),F:$('F'),q:$('q'),r1:$('r1'),p1:$('p1'),F1:$('F1'),q1:$('q1'),x0:$('x0')};
+  let manual=false,currentStep=0;
+  function fmt(v){if(!isFinite(v))return String(v);if(v!==0&&(Math.abs(v)<1e-3||Math.abs(v)>=1e5))return v.toExponential(12);return v.toFixed(12);}
+  function num(v){return Number(Number(v).toPrecision(12));}
+  function slots(r,p,F,q){
+    const a1=-r*r*q/2, a4=F*q/2;
+    const t1=-p*a1/2, t2=-r*a4;
+    const a3=t1+t2, a3c=q*(p*r*r/4-r*F/2);
+    const e1=p*r*r*q/4, e2=r*F*q/2;
+    return {a1,a4,t1,t2,a3,a3c,e1,e2,expanded:e1-e2,resid:a3-a3c,resid2:(e1-e2)-a3c};
+  }
+  // Concrete instance D = d/dx with linear slot functions (derivative = slope).
+  // Weg A: product-rule chain on the definition (deriv_a3_prule) with
+  // D(a1), D(a4) from the helper lemmas (sq/div_two/const_mul).
+  // Weg B: closed form (deriv_a3closed_explicit). Computed independently.
+  function derivLab(r0,p0,F0,q0,r1,p1,F1,q1,x0){
+    const r=r0+r1*x0, p=p0+p1*x0, F=F0+F1*x0, q=q0+q1*x0;
+    const Dr=r1, Dp=p1, DF=F1, Dq=q1;
+    const a1=-r*r*q/2, a4=F*q/2;
+    const D_a1=-(2*r*Dr*q+r*r*Dq)/2;
+    const D_a4=(DF*q+F*Dq)/2;
+    const wegA=-(Dp*a1+p*D_a1)/2-(Dr*a4+r*D_a4);
+    const wegB=Dq*(p*r*r/4-r*F/2)+q*(Dp*r*r/4+p*r*Dr/2-DF*r/2-F*Dr/2);
+    return {r,p,F,q,Dr,Dp,DF,Dq,a1,a4,D_a1,D_a4,wegA,wegB,diff:wegA-wegB};
+  }
+  function vals(){const o={};for(const k in inputs)o[k]=Number(inputs[k].value);return o;}
+  const notes=[
+    'Schritt 1: a3(r,p,F,q) = −p·a1/2 − r·a4 ist die Zieldefinition; der Slot-Explorer zeigt sie mit freien Parametern.',
+    'Schritt 2: a3_eq_closed beweist a3 = a3closed durch ring; das Expansions-Labor zeigt den Mechanismus mit beiden Residuen.',
+    'Schritt 3: Aus hadd/hmul allein folgen zero\', one, const_mul, div_two, div_four, sq — das Labor instanziiert D als d/dx (polynomial).',
+    'Schritt 4: deriv_a3_prule expandiert D(a3) über die Produktregel der Definition (Weg A im Labor).',
+    'Schritt 5: deriv_a3_eq_closed macht Weg A ≡ Weg C; deriv_scale_q1/q2 expandieren die gemischten Terme.',
+    'Schritt 6: Weg B (geschlossene Form) und deriv_forms_consistent: beide Labor-Wege müssen übereinstimmen.'
+  ];
+  const stepPanel=[1,2,0,3,3,3];
+  const panels=['definition-panel','explorer-panel','expansion-panel','deriv-panel'];
+  function update(){
+    const v=vals(), s=slots(v.r,v.p,v.F,v.q), d=derivLab(v.r,v.p,v.F,v.q,v.r1,v.p1,v.F1,v.q1,v.x0);
+    $('slot-calc').textContent=
+      'r = '+num(v.r)+'              (freier Parameter)\n'+
+      'p = '+num(v.p)+'              (freier Parameter)\n'+
+      'F = '+num(v.F)+'              (freier Parameter; Repo-Konvention F=2−φ≈'+fmt(2-PHI)+')\n'+
+      'q = '+num(v.q)+'              (freier Parameter; Repo-Konvention q=√(f·h))\n'+
+      'a1 = '+fmt(s.a1)+'        (−r²·q/2)\n'+
+      'a4 = '+fmt(s.a4)+'        (F·q/2)\n'+
+      'a3 = '+fmt(s.a3)+'        (−p·a1/2 − r·a4; diese Definition)\n'+
+      'a3closed = '+fmt(s.a3c)+'   (q·(p·r²/4 − r·F/2))\n'+
+      'residual = '+fmt(s.resid)+'   (a3 − a3closed; a3_eq_closed beweist = 0)';
+    $('expansion-calc').textContent=
+      'a3 = −p·a1/2 − r·a4   (Definition, Zeile 101)\n'+
+      'Term1 = −p·a1/2 = '+fmt(s.t1)+'   (mit a1 = −r²·q/2 = '+fmt(s.a1)+')\n'+
+      'Term2 = −r·a4   = '+fmt(s.t2)+'   (mit a4 = F·q/2 = '+fmt(s.a4)+')\n'+
+      'a3 = Term1 + Term2 = '+fmt(s.a3)+'\n'+
+      'a3 voll expandiert: p·r²·q/4 − r·F·q/2 = '+fmt(s.e1)+' − '+fmt(s.e2)+' = '+fmt(s.expanded)+'\n'+
+      'a3closed = q·(p·r²/4 − r·F/2) = '+fmt(s.a3c)+'   (Zeile 102)\n'+
+      'Residuum a3 − a3closed = '+fmt(s.resid)+'   (a3_eq_closed beweist = 0; ring)\n'+
+      'Residuum expandiert − a3closed = '+fmt(s.resid2)+'   (muss ebenfalls 0 sein)';
+    $('deriv-calc').textContent=
+      'x0 = '+num(v.x0)+'             (Auswertepunkt; Slots linear in x)\n'+
+      'r(x0) = '+fmt(d.r)+'        (r₀+r₁·x₀; D r = r₁ = '+num(v.r1)+')\n'+
+      'p(x0) = '+fmt(d.p)+'        (D p = p₁ = '+num(v.p1)+')\n'+
+      'F(x0) = '+fmt(d.F)+'        (D F = F₁ = '+num(v.F1)+')\n'+
+      'q(x0) = '+fmt(d.q)+'        (D q = q₁ = '+num(v.q1)+')\n'+
+      'D_a1 = '+fmt(d.D_a1)+'      (−(2r·Dr·q + r²·Dq)/2; sq/div_two/const_mul)\n'+
+      'D_a4 = '+fmt(d.D_a4)+'      ((DF·q + F·Dq)/2; div_two/hmul)\n'+
+      'deriv_wegA = '+fmt(d.wegA)+'   (Produktregel auf der Definition, deriv_a3_prule)\n'+
+      'deriv_wegB = '+fmt(d.wegB)+'   (geschlossene Form, deriv_a3closed_explicit)\n'+
+      'deriv_diff = '+fmt(d.diff)+'   (Weg A − Weg B; deriv_forms_consistent beweist = 0)';
+    panels.forEach((id,i)=>{$(id).style.borderColor=i===stepPanel[currentStep]?'#78dce8':'#31405e';});
+    $('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+  }
+  function preset(o){for(const k in o)inputs[k].value=String(o[k]);manual=true;update();}
+  for(const k in inputs)inputs[k].oninput=()=>{manual=true;update();};
+  $('preset-default').onclick=()=>preset({r:2,p:3,F:1,q:4});
+  $('preset-phi').onclick=()=>preset({F:2-PHI});
+  $('preset-zero').onclick=()=>preset({q:0});
+  $('preset-deriv').onclick=()=>preset({r1:1,p1:2,F1:-1,q1:3,x0:1});
+  const player=document.querySelector('.proof-player');
+  player.addEventListener('proofstep',event=>{
+    const presets=[{r:2,p:3,F:1,q:4},{r:2,p:3,F:1,q:4},{r:2,p:3,F:1,q:4,r1:1,p1:0,F1:0,q1:1,x0:0},
+                   {r1:1,p1:2,F1:-1,q1:3,x0:1},{r1:1,p1:2,F1:-1,q1:3,x0:1},{r1:1,p1:2,F1:-1,q1:3,x0:1}];
+    const detail=event.detail||{};
+    const raw=Number(detail.index);
+    const requested=Number.isFinite(raw)?Math.round(raw):0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    if(!manual){const o=presets[currentStep];for(const k in o)inputs[k].value=String(o[k]);}
+    update();
+  });
+  // Reset-Hook: umhuellt den von proof-page.js assigned onclick-Handler,
+  // sodass manual=false vor go(0) gesetzt wird — unabhaengig von der
+  // Registrierungsreihenfolge der Skripte (DOMContentLoaded laeuft nach
+  // allen defer-Skripten).
+  document.addEventListener('DOMContentLoaded',()=>{
+    const btn=$('reset');
+    const orig=btn.onclick;
+    btn.onclick=(ev)=>{manual=false;if(typeof orig==='function')orig.call(btn,ev);};
+  });
+  $('copy-proof').onclick=async()=>{
+    const status=$('copy-status');
+    try{await navigator.clipboard.writeText($('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  update();
+})();
+</script></body></html>

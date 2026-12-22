@@ -70,3 +70,22 @@ against the frozen manuscript and the JSON artifacts.
 The candidate should be reviewed independently by specialists in analytic
 number theory, first-order ODE/Green identities, and computer-assisted proof.
 No single green test or repository status is a substitute for that review.
+
+## Mandatory eight-principle integrity audit
+
+Every new or changed review must apply the binding
+[`scientific integrity policy`](../../docs/SCIENTIFIC_INTEGRITY.md) and record one row for each of:
+Zero Fitting, Anti-Circularity, Independent Derivation, Fixed-Input Validation,
+Predictive Validation, No Post-hoc Adjustment, Independent Verification, and
+Falsification First. “Fitness” means mathematical and methodological soundness, never
+parameter fitting.
+
+For portal curations, set `review.schemaVersion: 2`, provide a nonempty
+`derivationVerifiedScope`, and attach an `integrityAudit` with the policy, report,
+machine-readable gold set, auditor, timestamp, and any clean-room reproduction report.
+Each gold-set row needs status, P0–P2 severity, L0/L1/L2 evidence level, an exact primary
+artifact reference, required action, and resolution. L2 alone cannot support `PASS`;
+negative final verdicts and open P0/P1 findings fail closed. Predictive validation may be
+`JUDGMENT` with `not-applicable` only for a justified non-empirical scope; this must not be
+presented as predictive success. Coordinator reproduction, read-only subagents, and external
+third-party review must be named distinctly.

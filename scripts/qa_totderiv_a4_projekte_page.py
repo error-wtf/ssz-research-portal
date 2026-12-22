@@ -3,7 +3,7 @@
 a4-2ec5c2e4eb projekte + a4-2fa23dbcce eigen/ssz, TotDeriv.a4 aus
 projekte/mathverify/Mathverify/E067B2A3Derivative.lean:100, 3195a7bc…).
 Excerpt-Ansatz: Gesamtdatei kompiliert nicht (Exit 1, 9 Fehler), Excerpt Exit 0,
-Record-Versionunabhaengigkeit per Excerpt-Deep-Equal bewiesen.
+Deklarationsbezogener A4-Recordabgleich, versionierte Clean-room-Reproduktion und Acht-Prinzipien-Audit.
 
 Usage: python3 scripts/qa_totderiv_a4_projekte_page.py BASE_URL OUT_DIR
 Run as user error. Browser: Playwright/Chromium (CHROMIUM_BIN, default
@@ -18,10 +18,11 @@ from fractions import Fraction
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from proof_queue_evidence import integrity_audit_evidence
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE_REL = "proofs/totderiv-a4.html"
-PAGE_SHA = "fbbfa62d69f3db0caa3bcf8cc0da7e8e3f76659d42cbca826c0561de4311f4c8"
+PAGE_SHA = "5ac8084a386289e18e8559b94eacafe4849674d186fd7e6ae02feb89a107fa87"
 SOURCE_REL = "projekte/mathverify/Mathverify/E067B2A3Derivative.lean"
 EIGEN_REL = "eigen/ssz/Mathverify/E067B2A3Derivative.lean"
 SOURCE_SHA = "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a"
@@ -146,8 +147,9 @@ def main():
           and "0fd9dfb" in curation["headMoveNote"])
     check("curation kernelEvidence sha matches file",
           curation["kernelEvidence"]["sha256"] == sha(ROOT / KERNEL_REL))
-    check("curation kernelEvidence note claims PROVEN version-independence",
-          "BEWIESEN" in curation["kernelEvidence"]["note"])
+    check("curation kernelEvidence note has precise record and value-term scope",
+          "kein Wertterm-Feld" in curation["kernelEvidence"]["note"]
+          and "Keine allgemeine Versionunabhängigkeit" in curation["kernelEvidence"]["note"])
     check("curation replayEvidence sha matches file",
           curation["replayEvidence"]["sha256"] == sha(ROOT / RECEIPT_REL))
     for fname in EVIDENCE_FILES:
@@ -167,20 +169,27 @@ def main():
           isinstance(curation.get("sharedPageNote"), str)
           and SISTER_EIGEN in curation["sharedPageNote"]
           and EIGEN_REL in curation["sharedPageNote"]
-          and "OHNE Seitenaenderung" in curation["sharedPageNote"])
-    check("curation derivation is 5 nonempty strings",
-          isinstance(curation.get("derivation"), list) and len(curation["derivation"]) == 5
+          and "eigene öffentliche Evidenz" in curation["sharedPageNote"])
+    check("curation derivation has four scoped nonempty strings",
+          isinstance(curation.get("derivation"), list) and len(curation["derivation"]) == 4
           and all(isinstance(s, str) and s.strip() for s in curation["derivation"]))
+    check("curation derivationVerifiedScope excludes product-rule laboratory",
+          isinstance(curation.get("derivationVerifiedScope"), str)
+          and "Produktregel-Labor" in curation["derivationVerifiedScope"]
+          and "nicht Gegenstand" in curation["derivationVerifiedScope"])
     check("curation explanation present", isinstance(curation.get("explanation"), str)
           and curation["explanation"].strip())
     check("curation derivationVerified true", curation.get("derivationVerified") is True)
     check("curation review block complete",
           curation.get("review", {}).get("status") == "verified"
+          and curation.get("review", {}).get("schemaVersion") == 2
           and isinstance(curation.get("review", {}).get("reviewer"), str)
           and curation["review"]["reviewer"].strip()
           and curation.get("review", {}).get("evidence") == REVIEW_REL
           and (ROOT / REVIEW_REL).is_file())
-    check("curation publicEvidence still null pre-deployment", curation.get("publicEvidence") is None)
+    check("curation publicEvidence is pending or matches the current page",
+          curation.get("publicEvidence") is None
+          or curation["publicEvidence"].get("contentSha256") == PAGE_SHA)
     check("curation scopeNote marks sorryAx status",
           "sorryAx-admittiert" in curation.get("scopeNote", ""))
 
@@ -194,7 +203,7 @@ def main():
           and fca["errorCount"] == 9)
     me = receipt["minimalExcerpt"]
     check("receipt excerpt exit 0", me["exitCode"] == 0)
-    check("receipt recordEqualsPin TRUE (version-independence proven)",
+    check("receipt recordEqualsPin TRUE (declaration-specific record comparison)",
           me["recordEqualsPin"] is True)
     check("receipt excerpt target record matches pin file",
           me["kernelExport"]["targetRecord"] == record)
@@ -232,6 +241,27 @@ def main():
     check("probe log byte-identical with korrektur probe log",
           probe_log == (ROOT / "data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/axiom-probe-a4.log").read_text(encoding="utf-8"))
 
+    integrity = integrity_audit_evidence(ROOT, curation)
+    check("schema-2 eight-principle integrity audit passes", integrity["ok"], integrity["errors"])
+    reproduction_rel = EVIDENCE_DIR + "/reproduction/reproduction.json"
+    reproduction = json.loads((ROOT / reproduction_rel).read_text(encoding="utf-8"))
+    check("clean-room reproduction report passes with positive exit codes",
+          reproduction.get("ok") is True
+          and reproduction.get("recordEqualsPin") is True
+          and reproduction.get("noSorryAx") is True
+          and reproduction.get("exitCodes") == {"compile": 0, "kernelExport": 0, "axiomProbe": 0})
+    check("curation reproduction report hash matches artifact",
+          curation["reproductionEvidence"]["report"]["sha256"] == sha(ROOT / reproduction_rel))
+    excerpt_source = ROOT / EVIDENCE_DIR / "minimal-excerpt-E067B2A3Derivative.lean"
+    excerpt_parts = []
+    for start, end in [(1, 1), (21, 28), (98, 100), (189, 189)]:
+        excerpt_parts.extend(src_lines[start - 1:end])
+    check("versioned excerpt regenerates byte-exactly from pinned source",
+          excerpt_source.read_text(encoding="utf-8") == "\n".join(excerpt_parts) + "\n")
+    check("reproduction script and inputs are versioned",
+          (ROOT / "scripts/reproduce_a4_projekte_excerpt.py").is_file()
+          and (ROOT / EVIDENCE_DIR / "reproduction-inputs.json").is_file())
+
     page_path = ROOT / PAGE_REL
     check("page sha matches generator output", sha(page_path) == PAGE_SHA, sha(page_path))
     page_text = page_path.read_text(encoding="utf-8")
@@ -259,8 +289,13 @@ def main():
     check("page marks excerpt approach", "EXCERPT-ANSATZ" in page_text)
     check("page marks deriv theorems sorryAx-admitted for this version",
           "sorryAx-admittiert" in page_text)
-    check("page states record version-independence PROVEN",
-          "bewiesen" in page_text and "Excerpt" in page_text)
+    check("page states precise declaration-specific record comparison",
+          "A4-Recordabgleich nachgewiesen" in page_text
+          and "Keine allgemeine Versionunabhängigkeit" in page_text
+          and "Record versionsunabhaengig bewiesen" not in page_text)
+    check("page attributes value term to source, not kernel record",
+          "Der Kernel-Record enthält <strong>kein Wertterm-Feld</strong>" in page_text
+          and "Elaborierter Wertterm</strong> (Kernel-Record)" not in page_text)
     m = re.search(r'<pre id="lean-proof">(.*?)</pre>', page_text, re.DOTALL)
     check("lean-proof block present", m is not None)
     import html as _html
@@ -289,7 +324,7 @@ def main():
         check("page shows exact kernel name", NAME in body)
         check("page badge marks version status", "GESAMTDATEI KOMPILIERT NICHT" in body)
         check("page documents name collision transparently", "Namenskollision" in body)
-        check("page states record version-independence proven", "bewiesen" in body)
+        check("page states precise record comparison", "A4-RECORDABGLEICH NACHGEWIESEN" in body)
         check("page states sorryAx status honestly", "sorryAx-admittiert" in body)
         check("page states dyadic exactness", "dyadisch" in body)
 

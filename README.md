@@ -48,6 +48,7 @@ BEWEISE_REPO=../beweise-repo python3 scripts/build_proof_atlas.py
 python3 scripts/build_atlas_queue.py
 BEWEISE_REPO=../beweise-repo python3 scripts/ingest_kernel_and_run_worker.py
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
+python3 scripts/check_scientific_integrity.py
 node scripts/test_proof_atlas_utils.js
 node --check assets/js/proof-atlas-utils.js
 node --check assets/js/home-atlas.js
@@ -95,5 +96,7 @@ The source inventory uses public, neutral project-relative path references. It n
 `data/public-repositories-all.json` records the public repositories in the latest API snapshot. `data/public-research-repositories.json` selects the classified physics and mathematics projects. The generated browser catalogue needs no GitHub token.
 
 ## Scientific scope
+
+The binding [scientific integrity policy](docs/SCIENTIFIC_INTEGRITY.md) requires an explicit eight-principle audit for every new or changed proof curation: Zero Fitting, Anti-Circularity, Independent Derivation, Fixed-Input Validation, Predictive Validation, No Post-hoc Adjustment, Independent Verification, and Falsification First. “Fitness” means mathematical and methodological soundness, never parameter fitting. New curations use review schema 2 with a scoped derivation verdict and a machine-readable evidence gold set; open P0/P1 findings block `verified`. Pure mathematics may mark predictive validation as not applicable, but must not claim empirical prediction.
 
 SSZ is treated as a mathematically concrete and falsifiable strong-field research programme, not as a completed or empirically confirmed fundamental theory. The P0 correction has priority: finite horizon time dilation is retained, while complete central regularity and singularity freedom are not claimed.

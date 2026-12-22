@@ -1,5 +1,7 @@
 # Review-Dokument — Einheit a4-2ec5c2e4eb (geteilte Seite mit a4-2fa23dbcce)
 
+> **Nachtrag vom 22.12.2026:** Abschnitt 5 enthält das verbindliche Acht-Prinzipien-Audit und hat bei abweichenden Formulierungen Vorrang vor den historischen Abschnitten 1–4. Insbesondere werden „allgemeine Record-Versionunabhängigkeit“, „empirisch bewiesen“ und eine Wertterm-Attribution an den Kernel-Record dort präzisiert beziehungsweise korrigiert. Das originale Receipt bleibt als historisches Artefakt unverändert; `integrity-addendum.json` ergänzt seine Interpretation.
+
 **Gegenstand:** TotDeriv.a4, 3195a7bc-Fassung `projekte/mathverify/Mathverify/E067B2A3Derivative.lean` (SHA-256 `3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a`, 197 Zeilen, Zeile 100; eigen/ssz-Datei byte-identisch), Queue-Pin beweise@b5b44c4. Geteilte Seite für die Queue-Items `a4-2ec5c2e4eb` (projekte) und `a4-2fa23dbcce` (eigen/ssz) nach Muster 2g/2h.
 **Seite:** `proofs/totderiv-a4.html` — SHA-256 `fbbfa62d69f3db0caa3bcf8cc0da7e8e3f76659d42cbca826c0561de4311f4c8` (nach Einarbeitung aller Review-Hinweise; Stand vor den Reviews: `e4b920dd1fc341ddc89fac2e4e59eddb7a128b2e36c25092b1b35910270f76ea`).
 **Evidenz:** `data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/` (Receipt-SHA-256 `09d2e6cee65b349fcda59d194471066f7ef3f51a941851f4c1e183d683a944e3`), Kernel-Pin `data/proof-atlas/kernel-exports/totderiv_a4.jsonl` (SHA-256 `be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729`).
@@ -46,3 +48,62 @@ Konsistent verifiziert: Exit 1 mit exakt 9 Fehlerzeilen 78/80/88/116/128/131/151
 Beide Reviews PASS; alle Hinweise (3 math, 9 fitness) abgearbeitet und deterministisch verifiziert, zusätzlich die zwischenzeitliche Head-Bewegung abgesichert. Keine offenen Befunde; keine Übertreibung auf der Seite (kein Compile-Erfolg der Gesamtdatei, sorryAx-Status präzise auf die drei betroffenen Theoreme gescopt, Labor als Veranschaulichung deklariert, keine physikalischen Aussagen, kein RH-Bezug der Mathematik).
 
 **Status: verified** (Reviewer: a4-projekte-math-review + a4-projekte-fitness-review, Read-only-Subagenten; deterministische Abschlussprüfungen durch den Koordinator, siehe Abschnitt 3).
+
+## 5. Nachtrag: verbindliches Audit gegen die acht wissenschaftlichen Grundprinzipien
+
+**Auditdatum:** 2026-12-22, 08:12 UTC
+**Geprüfter Stand:** ursprünglich veröffentlichter C1 `2abb1631f069a119bd9e3d507cd4f75ecc65c3fc` und öffentliche Evidenz C2 `c11d68d`; dieser Nachtrag korrigiert in einer neuen Revision, ohne Git-History umzuschreiben.
+**Korrigierte lokale Seite:** `proofs/totderiv-a4.html`, SHA-256 `5ac8084a386289e18e8559b94eacafe4849674d186fd7e6ae02feb89a107fa87`.
+**Maschinenlesbares Regression-Goldset:** `data/proof-atlas/review/totderiv-a4-projekte-principles.csv`, acht Zeilen, SHA-256 `ab54e3ef1c9fc8e41c9ea92812514da3a9bc3ef7cf2e327dd55d1a9406bd5458`.
+
+### 5.1 Methode und Evidenzstufen
+
+Ein frischer Read-only-Subagent (`c1-principles-auditor`) prüfte die Claims unabhängig gegen Quelle, Receipt, Logs, Pin, Kuration, Generator und QA. Er rechnete zehn Artefakt-Hashes sowie die Deep-JSON-Gleichheit selbst nach. Lean-Ausführung war ihm in seiner Read-only-Umgebung nicht erlaubt; sein Bericht wird deshalb nicht als Lean-Replay ausgegeben. Ergänzend führte der Koordinator einen tatsächlichen frischen Clean-room-Lauf mit Lean `4.35.0-rc4` aus. Alle für ein PASS verwendeten Nachweise sind **L0-Primärartefakte** aus Quelle, Logs, versionierten Skripten und frisch erzeugten Reports. L2 wurde für kein PASS verwendet.
+
+„Fitness“ bedeutet in diesem Review ausschließlich mathematische und methodische Tragfähigkeit, **nicht Parameter-Fitting**.
+
+### 5.2 Einzelurteilung der acht Prinzipien
+
+| ID | Prinzip | Ausgangsbefund | Finaler Status | Severity | L0-Hauptbeleg und erforderliche Maßnahme |
+|---|---|---|---|---|---|
+| P01 | Zero Fitting | PASS | **PASS** | P2 | Quellzeile 100 und feste dyadische QA-Eingaben mit unabhängiger `Fraction`-Referenz; keine Beobachtungsdaten, keine Parameteroptimierung. Slider bleiben Veranschaulichung. |
+| P02 | Anti-Circularity | **PARTIAL, P1** | **PASS nach Korrektur** | P2 | Der Claim „Versionunabhängigkeit über alle drei Fassungen/empirisch bewiesen“ war weiter als der konkrete Vergleich. Seite, Kuration, Generator und Addendum wurden auf genau den `TotDeriv.a4`-Recordabgleich begrenzt; die Definition selbst stammt aus der gepinnten Quelle. |
+| P03 | Independent Derivation | PASS mit P2-Hinweis | **PASS** | P2 | Definition und Ring-Identität aus `E067B2A3Derivative.lean` Zeilen 98–107. Der Record enthält kein Wertterm-Feld; der Rumpf `fun F q => F * q / 2` wird jetzt ausdrücklich aus der byte-identischen Quellzeile attribuiert. |
+| P04 | Fixed-Input Validation | PASS | **PASS** | P2 | `reproduction-inputs.json` fixiert vor dem Lauf Quellen-, Excerpt-, Probe-, Exporter- und Pin-Hashes, Lean-Version, neun Paketrevisionen und erwartete Ergebnis-Hashes. Das Skript bricht bei jeder Abweichung ab. |
+| P05 | Predictive Validation | nicht anwendbar | **JUDGMENT / not-applicable** | P2 | Reine Definition ohne empirisches Modell, Beobachtungsdaten oder Uhrenselektion. „Empirisch bewiesen“ wurde entfernt. Es wird keine prädiktive Validierung behauptet. |
+| P06 | No Post-hoc Adjustment | PASS | **PASS** | P2 | Die Revision engt Claims ein und korrigiert Attributionen; keine Konstante, Gewichtung, Randbedingung oder Auswahlregel wurde an ein Wunschergebnis angepasst. Fehler und sorryAx-Status bleiben dokumentiert. |
+| P07 | Independent Verification | **PARTIAL, P1** | **PASS nach Korrektur, begrenzt auf den deklarierten Scope** | P2 | Zunächst fehlten versionierte Excerpt-Quelle, Build-Skript und Toolchain-Pins. Jetzt sind sie versioniert; ein frischer Lauf belegt Exit-Codes und identische Hashes. Der Read-only-Audit rechnete Hashes und Record-Gleichheit unabhängig nach. Keine externe Drittprüfung wird behauptet. |
+| P08 | Falsification First | PASS | **PASS** | P2 | Gesamtdatei-Exit 1 mit genau neun Fehlerzeilen `78/80/88/116/128/131/151/168/186`; sorryAx präzise auf drei Theoreme begrenzt. Der Negativstatus bleibt prominent und wird nicht wegadjustiert. |
+
+### 5.3 Zusätzliche Befunde und ihre Erledigung
+
+- **F3 / Wertterm (P2):** Der Kernel-Record besitzt die Felder `axioms`, `elaboratedType`, `isInternal`, `isPrivate`, `kind`, `module`, `name`, `proofDeps` und `typeDeps`, aber kein Wertterm-Feld. Die öffentliche Seite, Kuration und der versionierte Generator trennen jetzt Record-Felder und Definitionsrumpf aus der Quellzeile.
+- **F4 / HEAD-Semantik (P2):** `0fd9dfb` bezeichnet den Evidenz-HEAD, `bda643b` einen zwischenzeitlichen Review-Stand, `78491b6` die ursprüngliche Kuration und `2dc7467` den Integritätsaudit-Stand. Das sind verschiedene Zeitpunkte, keine widersprüchlichen Content-Pins. Für die Currentness bleiben die Content-Hashes maßgeblich; die drei gepinnten Dateien wurden am Audit-HEAD erneut byte- und hashgleich geprüft.
+- **F5 / Herleitungsscope (P2):** Das Produktregel-Labor ist in dieser Fassung kein verifiziertes Theorem. Es wurde aus der kuratierten `derivation`-Liste entfernt. `derivationVerifiedScope` lautet jetzt: „Verifiziert sind die Definition a4, ihre Slot-Einbettung, die intakte Ring-Identität a3_eq_closed, die deklarationsbezogenen Kernel-/Axiom-Fakten und die ausdrücklich gekennzeichneten Statusgrenzen. Das Produktregel-Labor und die sorryAx-tragenden Ableitungstheoreme dieser Fassung sind nicht Gegenstand des Verifikationsflags.“ Der fünfschrittige Player bleibt als didaktische Darstellung erhalten, kennzeichnet Schritt 4 aber weiterhin als nicht verifizierten Kontext.
+
+### 5.4 Reproduktions- und Korrekturartefakte
+
+| Artefakt | SHA-256 / Ergebnis |
+|---|---|
+| `scripts/reproduce_a4_projekte_excerpt.py` | `fadebeda5882de5a10a9b3e6c10c83cb11a0689d0d838c79e2224a566a5464c9` |
+| `scripts/build_totderiv_a4_projekte_page.py` | `30d930634a11ff2f501172a8fcefd75fc9ca1e525e197be60fe6cdcd0692a9bf` |
+| `reproduction-inputs.json` | `797ce686c04af84613f32becc8c4664e564c997e1e4abed3d62729b15f4ee51f` |
+| versionierte Excerpt-Quelle | `3be697dc6976ebcc9b4d17086f2958a6df63d7523136111a030c5e952c610a45` |
+| `integrity-addendum.json` | `e442d9c5d48e302f8085f37531c385775eb215985dfb06bcc9aca0c386f71bec` |
+| `reproduction/reproduction.json` | `7e7f4ec5ac0134442a5b208122fdd120f497f17876bd0a0a315e11cb61c6f7d6` |
+| frischer Clean-room-Lauf | Compile/Export/Axiom-Probe jeweils Exit 0; 21 Records; Zielrecord deep-JSON-gleich; Olean `2203e304…`; Export-Log `2e5077a4…`; Probe-Log `a88df1dc…`; nur Standardaxiome |
+
+Das leere ursprüngliche Compile-Log wird nicht mehr allein als positiver Exit-Nachweis verwendet. Der frische Report enthält die tatsächlich vom Runner beobachteten Exit-Codes. Das binäre Olean wird weiterhin nicht veröffentlicht; sein Hash wurde im frischen Lauf unabhängig neu erzeugt und verglichen.
+
+### 5.5 Zusammenfassung, Regression und öffentliche Prüfung
+
+- Final: **7 × PASS, 1 × JUDGMENT (begründet nicht anwendbar), 0 × PARTIAL, 0 × MISSING, 0 × ERROR**.
+- Ausgangsbefunde: **2 × P1** (P02 und P07), beide mit konkreter Korrektur und frischer Prüfung geschlossen. **Kein P0** und kein erfundener Beleg festgestellt.
+- Das CSV-Goldset enthält dieselben acht IDs und Urteile wie diese Tabelle und dient künftigen Regression-Läufen. Früher bestandene Claims dürfen nicht stillschweigend kippen.
+- Die alte öffentliche Seite mit Hash `fbbfa62d…` ist durch die korrigierte Revision ersetzt. Bis zur neuen Live-Prüfung wird `publicEvidence` auf `null` gesetzt; der frühere Nachweis bleibt als `previousPublicEvidence` historisiert. Ein alter HTTP-200-Nachweis wird nicht auf den neuen Seitenhash übertragen.
+- **Lokale Browser-QA bereits bestanden:** `data/proof-atlas/qa/local-integrity-a4/report.json` meldet **179/179 Checks**, `ok=true`, keine Console-, Page- oder Response-Fehler; Desktop, Mobile, Slider, Proof Player, Links, Reproduktionsartefakte und Schema-2-Audit wurden tatsächlich ausgeführt.
+- **Offener Veröffentlichungsschritt zum Zeitpunkt dieses Eintrags:** Deployment der korrigierten Seite, anschließend HTTP-Content-Hash, Desktop-/Mobile-Browserinteraktionen und Links gegen die tatsächlich ausgelieferte URL prüfen. Das Ergebnis wird in Abschnitt 6 ergänzt.
+
+### 5.6 Integritätsentscheidung und Grenzen
+
+Für den ausdrücklich begrenzten mathematischen Scope ist das Acht-Prinzipien-Audit nach den dokumentierten Korrekturen **PASS**. `verified` bezieht sich auf die in `derivationVerifiedScope` genannten Inhalte und Statusgrenzen, nicht auf die sorryAx-tragenden Produktregeltheoreme dieser Fassung. Es werden weiterhin **keine** allgemeine Versionunabhängigkeit, kein Gesamtdatei-Compile-Erfolg, kein unabhängiger Nanoda-Replay dieser Gesamtdatei, keine externe Drittprüfung, keine physikalische Uhrenselektion und keine empirische Vorhersage behauptet.

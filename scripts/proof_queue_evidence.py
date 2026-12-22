@@ -22,6 +22,7 @@ export or declaration-specific compile-log evidence (``axiomsEvidence ==
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
@@ -177,6 +178,127 @@ def _basis(ok: bool, present: str, missing: str = "missing") -> str:
     return present if ok else missing
 
 
+INTEGRITY_PRINCIPLES = {
+    "P01": "Zero Fitting",
+    "P02": "Anti-Circularity",
+    "P03": "Independent Derivation",
+    "P04": "Fixed-Input Validation",
+    "P05": "Predictive Validation",
+    "P06": "No Post-hoc Adjustment",
+    "P07": "Independent Verification",
+    "P08": "Falsification First",
+}
+INTEGRITY_STATUSES = {"PASS", "PARTIAL", "MISSING", "ERROR", "JUDGMENT"}
+INTEGRITY_RESOLUTIONS = {"closed", "open", "not-applicable"}
+
+
+def integrity_audit_evidence(root: Path, curation: dict[str, Any]) -> dict[str, Any]:
+    """Fail-closed format/evidence check for review schema 2.
+
+    Semantic mathematical judgment remains with the reviewer.  This check makes
+    the eight-principle audit, its primary evidence and its resolution explicit;
+    negative final verdicts and open P0/P1 findings cannot pass as verified.
+    """
+    errors: list[str] = []
+    audit = curation.get("integrityAudit")
+    if not isinstance(audit, dict):
+        return {"ok": False, "basis": "missing-integrity-audit", "errors": ["missing-integrity-audit"]}
+    if audit.get("schemaVersion") != 1:
+        errors.append("unsupported-integrity-audit-schema")
+    if audit.get("status") != "verified":
+        errors.append("integrity-audit-not-verified")
+    if not isinstance(audit.get("auditor"), str) or not audit.get("auditor", "").strip():
+        errors.append("missing-integrity-auditor")
+    if not is_iso8601_timestamp(audit.get("checkedAt")):
+        errors.append("invalid-integrity-checked-at")
+    if audit.get("openFindings") != []:
+        errors.append("open-integrity-findings")
+
+    policy = evidence_file(root, audit.get("policy"))
+    if not policy:
+        errors.append("missing-integrity-policy")
+    else:
+        policy_text = (root / policy["path"]).read_text(encoding="utf-8")
+        for principle in INTEGRITY_PRINCIPLES.values():
+            if principle not in policy_text:
+                errors.append(f"policy-missing-{principle}")
+    report = evidence_file(root, audit.get("report"))
+    if not report:
+        errors.append("missing-integrity-report")
+    reproduction = evidence_file(root, audit.get("reproduction"))
+    if audit.get("reproduction") is not None:
+        if not reproduction:
+            errors.append("missing-integrity-reproduction")
+        else:
+            try:
+                reproduction_data = json.loads((root / reproduction["path"]).read_text(encoding="utf-8"))
+                if reproduction_data.get("ok") is not True:
+                    errors.append("integrity-reproduction-not-ok")
+                if reproduction_data.get("recordEqualsPin") is not True:
+                    errors.append("integrity-reproduction-record-mismatch")
+                if reproduction_data.get("noSorryAx") is not True:
+                    errors.append("integrity-reproduction-sorryax")
+                if reproduction_data.get("exitCodes") != {"compile": 0, "kernelExport": 0, "axiomProbe": 0}:
+                    errors.append("integrity-reproduction-exit-codes")
+            except (json.JSONDecodeError, UnicodeError) as error:
+                errors.append(f"invalid-integrity-reproduction:{error}")
+    gold = evidence_file(root, audit.get("goldSet"))
+    if not gold:
+        errors.append("missing-integrity-goldset")
+
+    if gold:
+        try:
+            rows = list(csv.DictReader((root / gold["path"]).read_text(encoding="utf-8").splitlines()))
+        except (csv.Error, UnicodeError) as error:
+            rows = []
+            errors.append(f"invalid-integrity-goldset:{error}")
+        required_columns = {
+            "claim-id", "article", "principle", "claim-text", "status", "severity",
+            "evidence-level", "evidence-summary", "required-action", "resolution",
+        }
+        if rows and not required_columns.issubset(rows[0]):
+            errors.append("incomplete-integrity-goldset-columns")
+        ids = [row.get("claim-id", "") for row in rows]
+        if len(rows) != 8 or set(ids) != set(INTEGRITY_PRINCIPLES) or len(set(ids)) != 8:
+            errors.append("integrity-goldset-must-contain-P01-through-P08-exactly-once")
+        for row in rows:
+            cid = row.get("claim-id", "?")
+            if row.get("principle") != INTEGRITY_PRINCIPLES.get(cid):
+                errors.append(f"principle-mismatch-{cid}")
+            status = row.get("status", "")
+            severity = row.get("severity", "")
+            level = row.get("evidence-level", "")
+            resolution = row.get("resolution", "")
+            if status not in INTEGRITY_STATUSES:
+                errors.append(f"invalid-status-{cid}")
+            if severity not in {"P0", "P1", "P2"}:
+                errors.append(f"invalid-severity-{cid}")
+            if level not in {"L0", "L1", "L2"}:
+                errors.append(f"invalid-evidence-level-{cid}")
+            if resolution not in INTEGRITY_RESOLUTIONS:
+                errors.append(f"invalid-resolution-{cid}")
+            for column in ("article", "claim-text", "evidence-summary", "required-action"):
+                if not row.get(column, "").strip():
+                    errors.append(f"missing-{column}-{cid}")
+            if status == "PASS" and level not in {"L0", "L1"}:
+                errors.append(f"pass-requires-L0-or-L1-{cid}")
+            if status in {"PARTIAL", "MISSING", "ERROR"}:
+                errors.append(f"negative-final-verdict-{cid}")
+            if resolution == "open" and severity in {"P0", "P1"}:
+                errors.append(f"open-blocking-finding-{cid}")
+            if status == "JUDGMENT" and resolution == "not-applicable" and not row.get("required-action", "").strip():
+                errors.append(f"unjustified-not-applicable-{cid}")
+    return {
+        "ok": not errors,
+        "basis": "review-schema-2-eight-principles" if not errors else "integrity-audit-failed",
+        "errors": list(dict.fromkeys(errors)),
+        "policySha256": policy["sha256"] if policy else None,
+        "reportSha256": report["sha256"] if report else None,
+        "reproductionSha256": reproduction["sha256"] if reproduction else None,
+        "goldSetSha256": gold["sha256"] if gold else None,
+    }
+
+
 def evaluate_item(
     root: Path,
     declaration: dict[str, Any],
@@ -211,6 +333,23 @@ def evaluate_item(
         and isinstance(review.get("reviewer"), str) and review["reviewer"].strip()
         and review_file
     )
+    try:
+        review_schema = int(review.get("schemaVersion", 1))
+    except (TypeError, ValueError):
+        review_schema = 0
+    integrity: dict[str, Any]
+    if review_schema >= 2 and curation:
+        integrity = integrity_audit_evidence(root, curation)
+        scope = curation.get("derivationVerifiedScope")
+        derivation_verified = bool(
+            derivation_verified and integrity["ok"]
+            and isinstance(scope, str) and scope.strip()
+        )
+    elif review_schema == 1:
+        integrity = {"ok": None, "basis": "legacy-review-schema-1-not-integrity-assessed", "errors": []}
+    else:
+        integrity = {"ok": False, "basis": "invalid-review-schema", "errors": ["invalid-review-schema"]}
+        derivation_verified = False
 
     public = False
     public_evidence = curation.get("publicEvidence") if current and curation else None
@@ -261,7 +400,15 @@ def evaluate_item(
         "type_verified": _basis(elaborated_type, "kernel-export", "no-elaborated-type"),
         "explanation_present": _basis(explanation, "curated-file", "no-declaration-explanation"),
         "derivation_complete": _basis(derivation, "curated-file", "no-declaration-derivation"),
-        "derivation_verified": _basis(derivation_verified, "independent-review", "not-independently-reviewed"),
+        "derivation_verified": (
+            "independent-review+integrity-schema-2"
+            if derivation_verified and review_schema >= 2
+            else _basis(
+                derivation_verified,
+                "independent-review",
+                "integrity-audit-failed" if review_schema >= 2 else "not-independently-reviewed",
+            )
+        ),
         "proof_player": _basis(flags["proof_player"], "curated-file", "source-stepper-not-curated"),
         "visualization": _basis(flags["visualization"], "curated-file", "suggestion-not-individual"),
         "source_linked": _basis(source_linked, "source-index", "missing-source-hash"),
@@ -303,6 +450,8 @@ def evaluate_item(
         actions.append("mathematical_curation")
     if derivation and not derivation_verified:
         actions.append("independent_derivation_review")
+    if review_schema >= 2 and not integrity["ok"]:
+        actions.append("scientific_integrity_audit")
     if detail and not public:
         actions.append("deploy_and_http_verify")
 
@@ -314,4 +463,6 @@ def evaluate_item(
         "nextActions": list(dict.fromkeys(actions)),
         "curationCurrent": current,
         "detailSha256": detail["sha256"] if detail else None,
+        "reviewSchemaVersion": review_schema,
+        "integrityAudit": integrity,
     }

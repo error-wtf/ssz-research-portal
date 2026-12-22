@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "unit": "a4-2ec5c2e4eb",
+  "declaration": "TotDeriv.a4",
+  "checkedAt": "2026-12-22T08:12:25Z",
+  "historicalReceipt": {
+    "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/receipt.json",
+    "sha256": "09d2e6cee65b349fcda59d194471066f7ef3f51a941851f4c1e183d683a944e3",
+    "note": "Unveraendertes historisches Artefakt. Seine weiter gefasste recordComparisonNote wird durch dieses Addendum und das Review präzisiert, nicht nachtraeglich umgeschrieben."
+  },
+  "correctedInterpretation": "Deep-JSON-Gleichheit ist fuer genau den Record TotDeriv.a4 zwischen dem Minimal-Excerpt-Export der projekte-Fassung und dem Pin aus dem Ganzdatei-Export der Korrekturfassung nachgewiesen und frisch reproduziert. eigen/ssz ist ueber die hash-verifizierte Byte-Identitaet der Quelldatei abgedeckt, nicht durch einen eigenen Record-Export. Der Record enthaelt kein Wertterm-Feld; der Definitionsrumpf folgt aus der byte-identischen Quellzeile. Keine allgemeine Versionunabhaengigkeit, kein Gesamtdatei-Erfolg und keine empirische Vorhersage werden behauptet.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P1",
+      "initialStatus": "PARTIAL",
+      "finding": "Record-Versionunabhaengigkeit ueber alle drei Fassungen war weiter formuliert als der konkrete Vergleich trug.",
+      "resolution": "closed",
+      "action": "Oeffentliche Seite, Kuration und versionierter Generator auf den deklarationsbezogenen Recordabgleich begrenzt."
+    },
+    {
+      "id": "F2",
+      "severity": "P1",
+      "initialStatus": "PARTIAL",
+      "finding": "Excerpt-Quelle, Build-Skript, Toolchain-Pins und positiver Exit-Nachweis waren nicht ausreichend versioniert; fruehere Reviews konnten keine Hashes nachrechnen.",
+      "resolution": "closed",
+      "action": "Versionierte Excerpt-/Probe-Quellen, reproduction-inputs.json und reproduzierbares Skript ergaenzt; frischer Lauf mit Exit-Codes und identischen Hashes; unabhaengiger Read-only-Audit hat Artefakt-Hashes und Record-Gleichheit nachgerechnet."
+    },
+    {
+      "id": "F3",
+      "severity": "P2",
+      "initialStatus": "PASS",
+      "finding": "Der Definitionsrumpf war an einzelnen Stellen faelschlich als Feld des Kernel-Records attribuiert.",
+      "resolution": "closed",
+      "action": "Wertterm nunmehr ausdruecklich aus der byte-identischen Quellzeile attribuiert; Record-Felder getrennt ausgewiesen."
+    },
+    {
+      "id": "F4",
+      "severity": "P2",
+      "initialStatus": "PASS",
+      "finding": "HEAD-Angaben vermischten Evidenz-, Review- und Kurationszeitpunkte.",
+      "resolution": "closed",
+      "action": "0fd9dfb (Evidenz), bda643b (zwischenzeitlicher Review-Stand), 78491b6 (urspruengliche Kuration) und 2dc7467 (Integritätsaudit) werden als verschiedene Zeitpunkte gefuehrt; Content-Hashes bleiben massgeblich."
+    },
+    {
+      "id": "F5",
+      "severity": "P2",
+      "initialStatus": "PASS",
+      "finding": "derivationVerified konnte als Verifikation des sorryAx-tragenden Produktregel-Kontexts missverstanden werden.",
+      "resolution": "closed",
+      "action": "Produktregel-Labor aus der verifizierten Herleitungsliste entfernt und durch derivationVerifiedScope explizit begrenzt; es bleibt als gekennzeichnete Veranschaulichung auf der Seite."
+    }
+  ],
+  "reproduction": {
+    "report": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction/reproduction.json",
+    "sha256": "7e7f4ec5ac0134442a5b208122fdd120f497f17876bd0a0a315e11cb61c6f7d6",
+    "script": "scripts/reproduce_a4_projekte_excerpt.py",
+    "inputs": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction-inputs.json",
+    "result": "Compile, Kernel-Export und Axiom-Probe jeweils Exit 0; 21 Records; Zielrecord deep-JSON-gleich; nur propext, Classical.choice und Quot.sound."
+  },
+  "boundaries": [
+    "Keine externe Drittpruefung behauptet.",
+    "Kein unabhaengiger Nanoda- oder Gesamtdatei-Kernel-Replay dieser Fassung behauptet.",
+    "Keine physikalische Uhrenselektion und keine empirische Modellvalidierung.",
+    "Die oeffentliche Live-Pruefung der korrigierten Seite ist nach dem Deployment gesondert zu belegen."
+  ]
+}

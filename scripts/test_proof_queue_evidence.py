@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from proof_queue_evidence import (
     STATUS_FIELDS,
+    INTEGRITY_PRINCIPLES,
     curation_is_current,
     declaration_hashes,
     evaluate_item,
@@ -191,6 +193,115 @@ class ProofQueueEvidenceTest(unittest.TestCase):
         (directory / "b.json").write_text(json.dumps(record), encoding="utf-8")
         with self.assertRaises(ValueError):
             load_curation(self.root)
+
+    def enable_integrity_schema_2(self, record):
+        policy = self.root / "docs" / "SCIENTIFIC_INTEGRITY.md"
+        policy.parent.mkdir()
+        policy.write_text("\n".join(INTEGRITY_PRINCIPLES.values()), encoding="utf-8")
+        gold = self.root / "integrity.csv"
+        fields = [
+            "claim-id", "article", "principle", "claim-text", "status", "severity",
+            "evidence-level", "evidence-summary", "required-action", "resolution",
+        ]
+        with gold.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            for cid, principle in INTEGRITY_PRINCIPLES.items():
+                writer.writerow({
+                    "claim-id": cid,
+                    "article": "item",
+                    "principle": principle,
+                    "claim-text": principle + " checked",
+                    "status": "JUDGMENT" if cid == "P05" else "PASS",
+                    "severity": "P2",
+                    "evidence-level": "L0",
+                    "evidence-summary": "primary artifact",
+                    "required-action": "none; not applicable to pure mathematics" if cid == "P05" else "none",
+                    "resolution": "not-applicable" if cid == "P05" else "closed",
+                })
+        record["derivationVerified"] = True
+        record["derivationVerifiedScope"] = "definition and documented status boundaries only"
+        record["review"] = {
+            "status": "verified",
+            "schemaVersion": 2,
+            "reviewer": "independent-reviewer",
+            "evidence": "review.md",
+        }
+        record["integrityAudit"] = {
+            "schemaVersion": 1,
+            "status": "verified",
+            "auditor": "independent-reviewer",
+            "checkedAt": "2026-12-22T00:00:00Z",
+            "openFindings": [],
+            "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+            "report": "review.md",
+            "goldSet": "integrity.csv",
+        }
+        return gold
+
+    def rewrite_gold_row(self, gold, cid, **changes):
+        rows = list(csv.DictReader(gold.read_text(encoding="utf-8").splitlines()))
+        fields = list(rows[0])
+        for row in rows:
+            if row["claim-id"] == cid:
+                row.update(changes)
+        with gold.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_review_schema_2_requires_and_validates_eight_principles(self):
+        record = self.curation()
+        self.enable_integrity_schema_2(record)
+        result = evaluate_item(self.root, self.declaration, record, self.kernel)
+        self.assertTrue(result["flags"]["derivation_verified"], result["integrityAudit"])
+        self.assertTrue(result["integrityAudit"]["ok"])
+        self.assertEqual(result["reviewSchemaVersion"], 2)
+        self.assertEqual(
+            result["fieldEvidence"]["derivation_verified"],
+            "independent-review+integrity-schema-2",
+        )
+
+    def test_review_schema_2_open_p1_and_L2_pass_fail_closed(self):
+        record = self.curation()
+        gold = self.enable_integrity_schema_2(record)
+        self.rewrite_gold_row(gold, "P07", severity="P1", resolution="open")
+        result = evaluate_item(self.root, self.declaration, record, self.kernel)
+        self.assertFalse(result["flags"]["derivation_verified"])
+        self.assertIn("open-blocking-finding-P07", result["integrityAudit"]["errors"])
+        self.assertIn("scientific_integrity_audit", result["nextActions"])
+
+        self.rewrite_gold_row(gold, "P07", severity="P2", resolution="closed")
+        self.rewrite_gold_row(gold, "P01", **{"evidence-level": "L2"})
+        result = evaluate_item(self.root, self.declaration, record, self.kernel)
+        self.assertFalse(result["flags"]["derivation_verified"])
+        self.assertIn("pass-requires-L0-or-L1-P01", result["integrityAudit"]["errors"])
+
+    def test_review_schema_2_negative_final_verdict_and_missing_scope_fail(self):
+        record = self.curation()
+        gold = self.enable_integrity_schema_2(record)
+        self.rewrite_gold_row(gold, "P02", status="PARTIAL", severity="P1")
+        result = evaluate_item(self.root, self.declaration, record, self.kernel)
+        self.assertFalse(result["flags"]["derivation_verified"])
+        self.assertIn("negative-final-verdict-P02", result["integrityAudit"]["errors"])
+
+        self.rewrite_gold_row(gold, "P02", status="PASS", severity="P2")
+        del record["derivationVerifiedScope"]
+        result = evaluate_item(self.root, self.declaration, record, self.kernel)
+        self.assertFalse(result["flags"]["derivation_verified"])
+
+    def test_legacy_review_is_compatible_but_not_integrity_assessed(self):
+        record = self.curation()
+        record["derivationVerified"] = True
+        record["review"] = {
+            "status": "verified",
+            "reviewer": "independent-reviewer",
+            "evidence": "review.md",
+        }
+        result = evaluate_item(self.root, self.declaration, record, self.kernel)
+        self.assertTrue(result["flags"]["derivation_verified"])
+        self.assertIsNone(result["integrityAudit"]["ok"])
+        self.assertEqual(result["integrityAudit"]["basis"], "legacy-review-schema-1-not-integrity-assessed")
 
 
 class FailClosedHashTest(unittest.TestCase):

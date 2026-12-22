@@ -1,0 +1,50 @@
+E067B2A3Derivative.lean:78:48: error: No goals to be solved
+E067B2A3Derivative.lean:80:2: error: `simp` made no progress
+E067B2A3Derivative.lean:88:48: error: No goals to be solved
+E067B2A3Derivative.lean:116:4: error: No goals to be solved
+E067B2A3Derivative.lean:128:4: error: No goals to be solved
+E067B2A3Derivative.lean:131:2: error: No goals to be solved
+E067B2A3Derivative.lean:151:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T.D (?x + ?y)
+in the target expression
+  T.D (-(p * a1 r q) / 2 - r * a4 F q) = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2 - (T.D r * a4 F q + r * T.D (a4 F q))
+
+T : TotDeriv
+r p F q : ℝ
+h1 : T.D (p * a1 r q) = T.D p * a1 r q + p * T.D (a1 r q)
+h2 : T.D (r * a4 F q) = T.D r * a4 F q + r * T.D (a4 F q)
+h3 : a3 r p F q = -(p * a1 r q) / 2 - r * a4 F q
+hs : T.D (-(p * a1 r q) / 2) = -T.D (p * a1 r q) / 2
+⊢ T.D (-(p * a1 r q) / 2 - r * a4 F q) = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2 - (T.D r * a4 F q + r * T.D (a4 F q))
+E067B2A3Derivative.lean:168:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T.D (?x + ?y)
+in the target expression
+  T.D (q * (p * r ^ 2 / 4 - r * F / 2)) =
+    T.D q * (p * r ^ 2 / 4 - r * F / 2) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)
+
+T : TotDeriv
+r p F q : ℝ
+⊢ T.D (q * (p * r ^ 2 / 4 - r * F / 2)) =
+    T.D q * (p * r ^ 2 / 4 - r * F / 2) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)
+E067B2A3Derivative.lean:186:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T.D (a3 r p F q)
+in the target expression
+  -(T.D p * a1 r q + p * T.D (a1 r q)) / 2 - (T.D r * a4 F q + r * T.D (a4 F q)) =
+    T.D q * (p * r ^ 2 / 4 - r * F / 2) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)
+
+T : TotDeriv
+r p F q : ℝ
+h1 : T.D (a3 r p F q) = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2 - (T.D r * a4 F q + r * T.D (a4 F q))
+h2 : T.D (a3 r p F q) = T.D (a3closed r p F q)
+h3 :
+  T.D (a3 r p F q) =
+    T.D q * (p * r ^ 2 / 4 - r * F / 2) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)
+⊢ -(T.D p * a1 r q + p * T.D (a1 r q)) / 2 - (T.D r * a4 F q + r * T.D (a4 F q)) =
+    T.D q * (p * r ^ 2 / 4 - r * F / 2) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)
+'TotDeriv.a3_eq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TotDeriv.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TotDeriv.deriv_a3_prule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TotDeriv.deriv_a3_eq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TotDeriv.deriv_a3closed_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TotDeriv.deriv_forms_consistent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TotDeriv.one' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,54 @@
+{
+  "id": "a1-3949f7f4d5",
+  "fullName": "TotDeriv.a1",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "3195a7bce959c8f5",
+  "fullSourceSha256": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/totderiv_a1.jsonl",
+    "recordName": "TotDeriv.a1",
+    "sha256": "cfbde051299ba71130c9cc11c915277dd60feae11effe17a48d61ee994e309fa",
+    "note": "Versionsunabhaengiger Deklarations-Record (byte-identische Deklarationszeile in allen drei Dateifassungen): elaborierter Typ Real → Real → Real, typeDeps [Real], proofDeps u. a. TotDeriv.a1._proof_1, Axiome nur propext/Classical.choice/Quot.sound. Empirisch bestaetigt: der aus dem Minimal-Auszug DIESER Fassung exportierte Record ist objektidentisch mit diesem gepinnten Export (siehe replayEvidence/receipt.json, minimalExcerpt.kernelExport). Die Kernel-Felder dieses Items ruhen auf diesem Record, NICHT auf einem Compile der projekte-Gesamteakte (die scheitert an den Beweisskripten)."
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/a1_totderiv_projekte_91657a9/receipt.json",
+    "sha256": "9edd3dbd248fd71a3431e132411d37cca6a81bafcae50d9c7308a676f15aa231",
+    "note": "Ehrlicher Versionsstatus: frischer Compile der projekte-Gesamteakte mit -DwarningAsError=true SCHEITERT (9 Fehler, Zeilen 78-186, ausschliesslich Theorem-Beweisskripte, keiner in den Definitionszeilen 99-102; Log versioniert). Minimal-Auszug der Definitionszeilen kompiliert fehlerfrei; Aussagen-Abgleich frisch STATEMENT_COMPARE_OK mit paarspezifischem Eintrag (21 Deklarationen, 0 Abweichungen, nur Beweis-Korrektur). Diese Fassung ist im strengen Replay nur VORLAGE_GEPRUEFT; die Korrekturfassung 7d005c89… ist STRENG_NANODA (exit 0, 55 Theoreme).",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a1_totderiv_projekte_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "c376f232704dca2f74c7402288c0e454df68db6b0ea8365ce105a189862f7a1e"
+    },
+    "statementComparisonEntry": {
+      "path": "data/proof-atlas/evidence/a1_totderiv_projekte_91657a9/statement-comparison-entry.json",
+      "sha256": "1250a2ef28ee85e0764a214c4c83008b2dec61d4063a824e2bf48e392ebab821"
+    }
+  },
+  "detailPage": {
+    "path": "proofs/totderiv-a1-3195a7bc.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/totderiv-a1-3195a7bc.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/totderiv-a1-3195a7bc.html",
+    "anchor": "visualization"
+  },
+  "explanation": "a1(r,q) = −r²·q/2 ist der erste Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), indexiert aus der Originalvorlage projekte/mathverify/Mathverify/E067B2A3Derivative.lean (SHA-256 3195a7bc…, Zeile 99; byte-identische Kopie unter eigen/ssz). Zusammen mit a4 = F·q/2 baut das Modul a3 = −p·a1/2 − r·a4 und stellt die Ring-Identität a3 = a3closed (a3_eq_closed) sowie fuer jeden abstrakten Leibniz-Operator D (TotDeriv: hadd/hmul) die Ableitungsidentitaeten deriv_a3_prule (Weg A), deriv_a3_eq_closed (Weg A ≡ Weg C), deriv_a3closed_explicit (Weg B) und deriv_forms_consistent auf. Ehrlicher Versionsstatus: Diese Dateifassung kompiliert als Ganzes NICHT (frischer Compile mit -DwarningAsError=true scheitert mit 9 Fehlern ausschliesslich in Theorem-Beweisskripten, Zeilen 78-186; keiner in den Definitionszeilen 99-102). Struktur TotDeriv und alle vier Slot-Definitionen sind in allen drei Dateifassungen byte-identisch; der Kernel-Record von TotDeriv.a1 ist versionsunabhaengig (empirisch bestaetigt: Record aus dem Minimal-Auszug dieser Fassung objektidentisch mit dem gepinnten Export). Der Aussagen-Abgleich (tools/compare_statements.py, frisch STATEMENT_COMPARE_OK) verzeichnet fuer dieses Modulpaar 21 Deklarationen mit 0 Aussage-Abweichungen und Korrekturart ausschliesslich \"Beweis\" — die Aussagen aller Saetze sind in beiden Fassungen identisch, nur die Beweisskripte unterscheiden sich. Diese Fassung ist im strengen Replay nur VORLAGE_GEPRUEFT; die Korrekturfassung 7d005c89… ist STRENG_NANODA und hat ihre eigene kuratierte Seite (proofs/totderiv-a1.html). Im Modul sind q, F, p freie reelle Parameter; die Repo-Konvention q = √(f·h), F = 2−φ gehoert zur konkreten P5-Kette, deren numerische Abdeckung laut Modulkommentar extern und hier nicht bewiesen ist. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "derivation": [
+    "Slot-Konvention und Zieldefinition: a1(r,q) = −r²·q/2 (projekte/mathverify/Mathverify/E067B2A3Derivative.lean:99, noncomputable def, Namespace TotDeriv); die uebrigen Slots a4 = F·q/2, a3 = −p·a1/2 − r·a4, a3closed = q·(p·r²/4 − r·F/2) stehen in den Zeilen 100-102; Struktur und alle vier Definitionen sind in allen drei Dateifassungen byte-identisch (Zeilen-SHA-256 im Evidenz-Receipt) und elaborieren fehlerfrei (kein Compile-Fehler in Zeilen 99-102; Minimal-Auszug kompiliert mit -DwarningAsError=true, Exit 0).",
+    "Ring-Identitaet a3_eq_closed (Zeilen 105-107): Aussage a3 r p F q = a3closed r p F q in beiden Fassungen identisch (Aussagen-Abgleich: 0 Abweichungen); Beweisskript dieser Fassung intakt (simp only [a3, a1, a4, a3closed]; ring — kein Compile-Fehler); das Residuum im Slot-Explorer ist die numerische Entsprechung der Aussage, kein Beweis.",
+    "TotDeriv-Hilfssaetze aus hadd/hmul allein (Aussagen in beiden Fassungen identisch): zero' (D 0 = 0), one (D 1 = 0), nat_const, neg_one, const_mul, inv_const, div_two, div_four, sq (D(x²) = 2x·D x). Versionsstatus dieser Fassung: div_two/div_four-Beweisskripte defekt (Compile-Fehler Zeilen 78, 80, 88: ueberzaehliges ring nach field_simp bzw. simp only [] ohne Lemmas); sq und die uebrigen intakt; verifizierte Beweise in der Korrekturfassung 7d005c89… (STRENG_NANODA).",
+    "deriv_a3_prule (Weg A, Zeilen 135-153): Aussage D(a3) = −(D p·a1 + p·D(a1))/2 − (D r·a4 + r·D(a4)) in beiden Fassungen identisch; Beweisskript dieser Fassung defekt (Compile-Fehler Zeile 151: rw [h3, T.hadd, hs, h1, h2] scheitert, weil das Argument von T.D auf oberster Ebene eine Subtraktion ist und T.hadd eine Addition erwartet); die Korrekturfassung ergaenzt die Zwischenschritte hsplit/hneg und ist dort verifiziert.",
+    "deriv_a3_eq_closed (Weg A ≡ Weg C, Zeilen 157-160) und deriv_scale_q1/q2 (Zeilen 110-131): Aussagen in beiden Fassungen identisch; deriv_a3_eq_closed-Beweisskript dieser Fassung intakt (rw [← h]); deriv_scale_q1/q2 defekt (Compile-Fehler Zeilen 116, 128, 131: ueberzaehlige ring-Schritte nach bereits schliessendem rw/field_simp).",
+    "deriv_a3closed_explicit (Weg B, Zeilen 163-174) und deriv_forms_consistent (Zeilen 177-187): Aussagen in beiden Fassungen identisch; beide Beweisskripte dieser Fassung defekt (Compile-Fehler Zeile 168: rw [T.hadd] scheitert, weil das Argument von T.D nach rw [a3closed] ein Produkt ist und die Subtraktion nur im zweiten Faktor steht; Zeile 186: rw [h1] in falscher Richtung — Korrekturfassung: rw [← h1]); verifizierte Beweise und interaktives Ableitungs-Labor in der Korrekturfassungs-Seite proofs/totderiv-a1.html."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "projekte-math-review + projekte-math-review-compact (unabhaengige mathematische Read-only-Subagenten, jeweils derivationVerified=true; Compile-Befund byte-identisch reproduziert, Mathematik symbolisch ueber Q nachgerechnet) und projekte-code-review (technisch, Turn 1 mit Befunden, alle eingearbeitet, Follow-up siehe Review-Dokument); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/totderiv-a1-3195a7bc.md",
+    "evidence": "data/proof-atlas/review/totderiv-a1-3195a7bc.md"
+  },
+  "scopeNote": "Abstrakte algebraische Identitaeten (Slot-Definitionen und Leibniz-Operator-Aussagen) im mathverify-Zweig E-067c-B2b. Kuratiert wird ausschliesslich die Originalvorlage 3195a7bc… (projekte/mathverify, byte-identisch mit eigen/ssz, Queue-Item a1-3949f7f4d5); deren Gesamt-Compile scheitert an den Beweisskripten — das wird auf der Seite ausdruecklich dokumentiert und nicht als verifiziert ausgegeben. Die streng gepruefte Korrekturfassung 7d005c89… (STRENG_NANODA) hat ihre eigene Seite (proofs/totderiv-a1.html, Item a1-0804667fad). Der Modulkommentar erklaert die numerische Abdeckung der konkreten P5-Kette ausdruecklich fuer extern und hier nicht bewiesen; diese Kuration behauptet keine P5-Numerik, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise."
+}

@@ -1,0 +1,86 @@
+{
+  "base": "http://127.0.0.1:9",
+  "checks": [
+    {
+      "name": "compile log error lines match independent expectation",
+      "ok": true,
+      "detail": "{'log': [78, 80, 88, 116, 128, 131, 151, 168, 186], 'expected': [78, 80, 88, 116, 128, 131, 151, 168, 186]}"
+    },
+    {
+      "name": "no compile error in slot definition lines 99-102",
+      "ok": true,
+      "detail": "[78, 80, 88, 116, 128, 131, 151, 168, 186]"
+    },
+    {
+      "name": "compile errors exist after the slot definitions (processing continued)",
+      "ok": true,
+      "detail": "[78, 80, 88, 116, 128, 131, 151, 168, 186]"
+    },
+    {
+      "name": "statement-comparison entry: 21 declarations, 0 deviations, proof-only",
+      "ok": true,
+      "detail": "{'deklarationen': 21, 'abweichungen': [], 'korrekturarten': ['Beweis']}"
+    },
+    {
+      "name": "statement-comparison entry: original hash matches this file version",
+      "ok": true,
+      "detail": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a"
+    },
+    {
+      "name": "minimal-excerpt positive evidence note documents exit code 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "minimal-excerpt note states it is no replacement for the full compile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exactly one declaration kernel record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "exact public kernel name",
+      "ok": true,
+      "detail": "TotDeriv.a1"
+    },
+    {
+      "name": "exact module and kind",
+      "ok": true,
+      "detail": "{'module': 'E067B2A3Derivative', 'kind': 'def'}"
+    },
+    {
+      "name": "exact elaborated type",
+      "ok": true,
+      "detail": "Real → Real → Real"
+    },
+    {
+      "name": "exact type dependencies",
+      "ok": true,
+      "detail": "['Real']"
+    },
+    {
+      "name": "standard axioms only",
+      "ok": true,
+      "detail": "['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "public non-internal record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proof deps contain the compiler literal proof and Real instances",
+      "ok": true,
+      "detail": "['Real', 'HDiv.hDiv', 'instHDiv', 'DivInvMonoid.toDiv', 'Real.instDivInvMonoid', 'HMul.hMul', 'instHMul', 'Real.instMul', 'Neg.neg', 'Real.instNeg', 'HPow.hPow', 'Nat', 'instHPow', 'NPow.toPow', 'Monoid.toNPow', 'Real.instMonoid', 'OfNat.ofNat', 'instOfNatNat', 'instOfNatAtLeastTwo', 'Real.instNatCast', 'TotDeriv.a1._proof_1']"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responseErrors": [],
+  "screenshots": [],
+  "ok": false,
+  "failure": "unexpected Error: Page.goto: net::ERR_UNSAFE_PORT at http://127.0.0.1:9/proofs/totderiv-a1-3195a7bc.html\nCall log:\n  - navigating to \"http://127.0.0.1:9/proofs/totderiv-a1-3195a7bc.html\", waiting until \"domcontentloaded\"\n"
+}

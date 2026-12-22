@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "unit": "neg_one_lt_betarec-cc139fe721",
+  "declaration": "SSZ.V26.Freq.neg_one_lt_betaRec",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "target": {
+      "path": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean",
+      "sha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+      "module": "DynamicReciprocalFrequencyReconstruction",
+      "targetLine": 68,
+      "targetSignature": "theorem neg_one_lt_betaRec : -1 < betaRec R := by",
+      "targetEndLine": 71,
+      "targetProofSignature": "  linarith [R.hfPlus]",
+      "targetBlock": [
+        "theorem neg_one_lt_betaRec : -1 < betaRec R := by",
+        "  unfold betaRec",
+        "  rw [lt_div_iff₀ (fSum_pos R)]",
+        "  linarith [R.hfPlus]"
+      ]
+    },
+    "directDependency": {
+      "path": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean",
+      "sha256": "6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60",
+      "module": "DiscreteSagnacTicks"
+    }
+  },
+  "toolchain": {
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true,
+    "jobs": 1
+  },
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "exporter": {
+    "path": "scripts/export_kernel_deps.lean",
+    "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+    "trustLevel": 0
+  },
+  "probe": {
+    "targetFirst": true,
+    "expectedTheoremLemmaCount": 41,
+    "requireUniqueNames": true,
+    "requireCompleteCoverage": true,
+    "allowSorryAx": false,
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "acceptance": {
+    "network": false,
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "requireDirectDependencyCompileExit0": true,
+    "requireTargetCompileExit0": true,
+    "requireExporterExit0": true,
+    "requireProbeExit0": true,
+    "requireExactTargetFullName": true,
+    "requireTargetKind": "theorem",
+    "requireNonemptyElaboratedType": true,
+    "elaboratedTypeSubstrings": [
+      "Real.instLT.lt",
+      "betaRec",
+      "-1"
+    ],
+    "requireProofDeps": [
+      "SSZ.V26.Freq.fSum_pos",
+      "SSZ.V26.Freq.RecipDoppler.hfPlus",
+      "lt_div_iff₀"
+    ],
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "compile.log",
+      "kernel-export.raw.log",
+      "axiom-probe.log",
+      "target.jsonl",
+      "reproduction.json"
+    ],
+    "requireByteIdenticalOleanHashesAcrossInvocations": true,
+    "scope": "Frischer Ganzdatei-Compile des Ziels und seiner direkten Importabhängigkeit, deklarationsbezogener Kernel-Export und Axiomprobe. Keine physikalische Uhrenselektion, keine empirische Validierung und kein unabhängiger Nanoda-Replay.",
+    "expectedTypeDepCount": 10,
+    "expectedProofDepCount": 162
+  }
+}

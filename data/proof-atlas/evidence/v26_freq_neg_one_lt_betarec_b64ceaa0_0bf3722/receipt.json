@@ -1,0 +1,149 @@
+{
+  "axiomProbe": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coveredCount": 41,
+    "log": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/axiom-probe.log",
+    "logSha256": "2a31c197bc5e634b02b00816e675c629260825dfc283c4d184aa36317075dfcc",
+    "noSorryAx": true,
+    "source": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/AxiomProbe.lean",
+    "sourceSha256": "091a9ef43b9e28fd725a8991379e32c3201704f3e708f495c926bb30b1bdc18e",
+    "targetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetFirst": true,
+    "theoremLemmaCount": 41
+  },
+  "boundaries": [
+    "Deklarationsbezogener Beleg für genau SSZ.V26.Freq.neg_one_lt_betaRec am Quell-HEAD 0bf3722a4e9bb07344f3b615fa00cf148182b36c; keine allgemeine Versionsunabhängigkeit.",
+    "Frischer Compile umfasst Zielmodul und direkte Importabhängigkeit, nicht das gesamte beweise-Repository.",
+    "Kein unabhängiger Nanoda-Replay und keine externe Drittprüfung in dieser Einheit.",
+    "Aus der unteren Schranke folgt keine physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung; die Doppler-Produktidentität bleibt Strukturhypothese.",
+    "Der Beweis verwendet unfold betaRec, lt_div_iff₀ (fSum_pos R) und linarith [R.hfPlus]; die Dokumentation erfindet keine zusätzlichen Taktiken."
+  ],
+  "createdAt": "2026-12-22T13:17:00.382103+00:00",
+  "declaration": "SSZ.V26.Freq.neg_one_lt_betaRec",
+  "dependencyNote": "Der Zielrecord enthält betaRec, lt_div_iff₀, fSum_pos und RecipDoppler.hfPlus sowie die tatsächlichen Linarith-/Ordnungsschritte in proofDeps. hfMinus, hf0, hprod, betaRec_lt_one und betaRec_mem_Ioo sind keine direkten proofDeps dieses Zielrecords; hfMinus wirkt transitiv über fSum_pos.",
+  "directDependency": {
+    "module": "DiscreteSagnacTicks",
+    "path": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean",
+    "sha256": "6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60"
+  },
+  "freshCompile": {
+    "endsWith": "ENDE 0",
+    "exitCodes": {
+      "axiomProbe": 0,
+      "directDependencyCompile": 0,
+      "kernelExport": 0,
+      "targetCompile": 0
+    },
+    "log": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/compile.log",
+    "scope": "Frischer Ganzdatei-Compile nur von DynamicReciprocalFrequencyReconstruction.lean und seiner direkten Importabhängigkeit DiscreteSagnacTicks.lean in einem frischen temporären Verzeichnis; kein Gesamt-Repository-Build.",
+    "sha256": "16da515fb830b87743aefd634d487000ab3c7791cbfcf996ca1d4ce083e6be3e"
+  },
+  "kernelExport": {
+    "exporter": {
+      "path": "scripts/export_kernel_deps.lean",
+      "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+      "trustLevel": 0
+    },
+    "pin": {
+      "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_neg_one_lt_betarec.jsonl",
+      "sha256": "adb7e4b977643f5a998f94053d56644eab91203a18166c66e7aaa0e973522654"
+    },
+    "rawLog": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/kernel-export.raw.log",
+    "rawLogSha256": "dc8583ef28a3e417b3b8137acfe87df977832c6ed99fcbdd07e80f52d5457729",
+    "recordCount": 162,
+    "recordEqualsPin": true,
+    "targetRecord": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "elaboratedType": "∀ (R : SSZ.V26.Freq.RecipDoppler), Real.instLT.lt (-1) (SSZ.V26.Freq.betaRec R)",
+      "isInternal": false,
+      "isPrivate": false,
+      "kind": "theorem",
+      "module": "DynamicReciprocalFrequencyReconstruction",
+      "name": "SSZ.V26.Freq.neg_one_lt_betaRec",
+      "proofDepsCount": 162,
+      "typeDepsCount": 10
+    }
+  },
+  "kernelTrustLevel": 0,
+  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "reproduction": {
+    "byteIdenticalArtifacts": [
+      "AxiomProbe.lean",
+      "compile.log",
+      "kernel-export.raw.log",
+      "axiom-probe.log",
+      "target.jsonl",
+      "reproduction.json"
+    ],
+    "dependencyOleanSha256": "7117ba3acdb16ba2a4b1649ee24e62f743085595baae297a68e8c7b9033bedaf",
+    "exitCodes": {
+      "axiomProbe": 0,
+      "compile": 0,
+      "kernelExport": 0
+    },
+    "independentInvocations": 2,
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "8618ee8d03d56a8dcbe42c28cc768f8521fe7eee2132b670ebc2f8dc52bac2f3"
+    },
+    "noSorryAx": true,
+    "oleanHashesIdenticalAcrossRuns": true,
+    "pinCreationNote": "Der Pin wurde aus einem preliminären Exportlauf erstellt (--allow-missing-pin, temporäres Ausgabeverzeichnis außerhalb des Evidence-Baums, recordEqualsPin=false, keine Evidenz); die beiden offiziellen Läufe run1/run2 prüfen jeweils deep-JSON-Gleichheit mit diesem Pin. Fixed Inputs blieben unverändert.",
+    "recordEqualsPin": true,
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "ef199e53206d341f6c564b9b8dbb159e4c58aa7dcbffe866a2d65d2657cf3581"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "ef199e53206d341f6c564b9b8dbb159e4c58aa7dcbffe866a2d65d2657cf3581"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_neg_one_lt_betarec_unit.py",
+      "sha256": "acb94ab25c3d21db1d7d47cb115f0cf9d29faf959bebe9db97020bcb043ca57c"
+    },
+    "targetOleanSha256": "546a6561483a8f8cadad35fd3a99ebf34ac134862b5b288d196e0af8a17fde85"
+  },
+  "source": {
+    "module": "DynamicReciprocalFrequencyReconstruction",
+    "path": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean",
+    "sha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+    "targetBlock": [
+      "theorem neg_one_lt_betaRec : -1 < betaRec R := by",
+      "  unfold betaRec",
+      "  rw [lt_div_iff₀ (fSum_pos R)]",
+      "  linarith [R.hfPlus]"
+    ],
+    "targetEndLine": 71,
+    "targetLine": 68,
+    "targetProofSignature": "  linarith [R.hfPlus]",
+    "targetSignature": "theorem neg_one_lt_betaRec : -1 < betaRec R := by"
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "statement": "-1 < betaRec R",
+  "unit": "neg_one_lt_betarec-cc139fe721",
+  "warningAsError": true
+}

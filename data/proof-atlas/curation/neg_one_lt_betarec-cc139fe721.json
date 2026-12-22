@@ -1,0 +1,102 @@
+{
+  "derivation": [
+    "Schritt 1 (unfold betaRec): -1 < betaRec R wird zu -1 < (f₊-f₋)/(f₊+f₋) entfaltet.",
+    "Schritt 2 (lt_div_iff₀): fSum_pos R beweist 0 < f₊+f₋. rw [lt_div_iff₀ (fSum_pos R)] formt das Ziel in -(f₊+f₋) < f₊-f₋ um.",
+    "Schritt 3 (linarith): Die Ungleichung ist äquivalent zu 0 < 2f₊ und wird aus R.hfPlus geschlossen. Äquivalent gilt beta+1 = 2f₊/(f₊+f₋) = 2u/(u+1) > 0 für u=f₊/f₋>0."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Unabhängig verifiziert sind genau -1 < betaRec R, die nicht zirkuläre Herleitung aus unfold betaRec, rw [lt_div_iff₀ (fSum_pos R)] und linarith [R.hfPlus], die Identität beta+1=2f₊/(f₊+f₋)=2u/(u+1)>0, sieben exakte Beispiele, die Grenzannäherung an -1 ohne Erreichen und die unteren Gegenbeispiele/Degeneration. Der Read-only-Reviewer bestätigte R1/R2/R3/R4/R6 und die Hash-/Text-Fakten mit eigener pure-TS-SHA-256; R5 QA-Design ist PASS, aber der Lauf fehlte in Turn 1 (P2-3). P2-1 ist durch Review-Artefakte geschlossen; P2-2/P2-3 sind nach Curation+Ingest und der versionierten lokalen End-to-end-QA 134/134 (Report-SHA e3b396d6bfd6219f28b89e68160d29f172fd0282c610ee00758227a8c99c89b3) lokal geschlossen. Öffentliche pre/post-QA bleibt ausstehend und wird nicht vorweggenommen. Formal am HEAD 0bf3722: Pin deep-JSON-gleich, 10 typeDeps/162 proofDeps, nur drei Standardaxiome, Probe 41/41 ohne sorryAx, zwei byte-identische Läufe. Olean-Hashes und Alt-Revisionen bleiben Coordinator-Evidenz. Ausgeschlossen: Uhrenselektion, Messanordnung, Empirie, allgemeine Hypothesenunabhängigkeit, obere Schranke als Mitbeweis, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-neg-one-lt-betarec.html"
+  },
+  "explanation": "Die untere Schranke -1 < betaRec R folgt für betaRec=(f₊-f₋)/(f₊+f₋) aus fSum_pos und der direkten Voraussetzung 0 < f₊: Nach unfold betaRec formt rw [lt_div_iff₀ (fSum_pos R)] das Ziel in -(f₊+f₋) < f₊-f₋ um, äquivalent zu 0 < 2f₊; linarith [R.hfPlus] schließt es. Mit u=f₊/f₋>0 gilt beta=(u-1)/(u+1) und beta+1=2f₊/(f₊+f₋)=2u/(u+1)>0. Die eigene Seite visualisiert diesen positiven Restabstand zur offenen Grenze -1 mit u-/f₀-Slidern und zwei Rechenwegen. Sieben exakte Beispiele umfassen u=4 (3/5, 8/5), u=2 (1/3, 4/3), u=1 (0, 1), u=1/4 (-3/5, 2/5), u=16 (15/17, 32/17), u=256 (255/257, 512/257) und u=1/256 (-255/257, 2/257). Der Player folgt nur unfold/rw/linarith. Gegenbeispiele (-1,2) und (1,-2) ergeben beta=-3; (1,-1) ist nur totalisierte Divisionsdegeneration.",
+  "fullName": "SSZ.V26.Freq.neg_one_lt_betaRec",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "ce98a447ce1308ad97348f55c5f526e9ec31bf1965d41bfe2a13877d1d0c7340",
+    "theoremBlockSha256": "63f24cac675981d666450fbc51ae10c1e3c3838ffc31f7b1c6a54849573bb714",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "neg_one_lt_betarec-cc139fe721",
+  "integrityAudit": {
+    "auditor": "v26-neg-one-lt-betarec-reviewer (read-only L0, pure-TS-Hashes) plus koordinierte Schema-/Hash- und Git-Historie-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T13:27:23.400072+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-neg-one-lt-betarec-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-neg-one-lt-betarec.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am HEAD 0bf3722: genau ein Record, elaborierter Typ ∀ (R : SSZ.V26.Freq.RecipDoppler), Real.instLT.lt (-1) (SSZ.V26.Freq.betaRec R), 10 typeDeps/162 proofDeps, Axiome genau Classical.choice/Quot.sound/propext. proofDeps enthalten betaRec, lt_div_iff₀, fSum_pos und RecipDoppler.hfPlus; hfMinus/hf0/hprod/betaRec_lt_one/betaRec_mem_Ioo sind nicht direkt. hfMinus wirkt transitiv über fSum_pos; keine Selbstreferenz.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_neg_one_lt_betarec.jsonl",
+    "recordName": "SSZ.V26.Freq.neg_one_lt_betaRec",
+    "sha256": "adb7e4b977643f5a998f94053d56644eab91203a18166c66e7aaa0e973522654"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-neg-one-lt-betarec.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhängigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe mit laut Reports identischen Olean-Hashes und Pin-Gleichheit. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "4d23cb829d64f1e7333097e6d3ef32c050bfcaf01e2613c17c6844a2ea77e751"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "8618ee8d03d56a8dcbe42c28cc768f8521fe7eee2132b670ebc2f8dc52bac2f3"
+    },
+    "result": "Zwei unabhängige Invocationen: AxiomProbe.lean, compile.log, kernel-export.raw.log, axiom-probe.log, target.jsonl und reproduction.json jeweils byte-identisch; Olean-Hashes laut Reports identisch; recordEqualsPin=true, noSorryAx=true, exitCodes compile=0/kernelExport=0/axiomProbe=0. Der Pin stammt aus einem preliminären Exportlauf (--allow-missing-pin, außerhalb des Evidence-Baums, keine Evidenz); Fixed Inputs unverändert.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "ef199e53206d341f6c564b9b8dbb159e4c58aa7dcbffe866a2d65d2657cf3581"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "ef199e53206d341f6c564b9b8dbb159e4c58aa7dcbffe866a2d65d2657cf3581"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_neg_one_lt_betarec_unit.py",
+      "sha256": "acb94ab25c3d21db1d7d47cb115f0cf9d29faf959bebe9db97020bcb043ca57c"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-neg-one-lt-betarec.md",
+    "reviewer": "v26-neg-one-lt-betarec-reviewer (Explore, read-only L0): Turn 1 R1/R2/R3/R4/R6 PASS, R5 QA-Design PASS aber Lauf fehlt (P2-3); P2-1 tote Review-Links und P2-2 fehlende Curation; keine P0/P1, FREIGABE mit drei Prozessauflagen. Eigene pure-TS-SHA-256 gegen abc; kein Lean-Replay/Git/externe Drittprüfung. P2-1 durch Review-Artefakte geschlossen; Coordinator-Nachtrag: P2-2/P2-3 nach Curation+Ingest und lokaler End-to-end-QA 134/134 lokal geschlossen (Report-SHA e3b396d6bfd6219f28b89e68160d29f172fd0282c610ee00758227a8c99c89b3); öffentliche pre/post-QA bleibt ausstehend. Turn 2 bestätigte die lokalen Schließungen und keine neuen P0/P1; P2-4 (historyEvidence.sha256) wurde vor C1 auf ce98a447ce1308ad97348f55c5f526e9ec31bf1965d41bfe2a13877d1d0c7340 korrigiert und ist geschlossen.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-neg-one-lt-betarec-principles.csv",
+      "sha256": "fde8080f4393dc13b6bfab10a7f63104a00222962c918d655ffece79a6378a78"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_neg_one_lt_betarec_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "ce98a447ce1308ad97348f55c5f526e9ec31bf1965d41bfe2a13877d1d0c7340"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-neg-one-lt-betarec.md",
+      "sha256": "0d90db7fa9109b4882e305c2b3dfbe581cca67f8273f87b20093af540f2445f9"
+    }
+  },
+  "scopeNote": "Exakte untere Schranke -1 < betaRec R unter RecipDoppler; direkter Beweis aus fSum_pos und hfPlus, keine Selbstreferenz und keine Verwendung der oberen Schranke oder des Intervalltheorems. Für u→0⁺ nähert sich beta der offenen Grenze -1 ohne sie für endliches positives u zu erreichen. Keine physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung; die obere Schranke und Intervallmitgliedschaft werden nicht mitverifiziert.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-neg-one-lt-betarec.html"
+  }
+}

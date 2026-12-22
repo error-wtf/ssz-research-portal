@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QA for unit betarec_sq_add_drec_sq-eccf303f41 and its individual proof page.
 
-Usage: python3 scripts/qa_v26_freq_betarec_page.py BASE_URL OUT_DIR
+Usage: python3 scripts/qa_v26_freq_betarec_page.py BASE_URL OUT_DIR [pre|post]
 
 Local run (http://127.0.0.1:PORT) expects the pre-deployment state:
 curation record with publicEvidence=null and queue item 13/14 with only
@@ -49,6 +49,10 @@ def main() -> int:
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     public = base.startswith("https://")
+    # expect: "pre" = vor publicEvidence (13/14), "post" = nach Registrierung (14/14).
+    # Default: https -> post, lokal -> pre; optional drittes Argument überschreibt.
+    expect = sys.argv[3] if len(sys.argv) > 3 else ("post" if public else "pre")
+    assert expect in ("pre", "post")
     page_sha = sha(ROOT / PAGE_REL)
     report = {"unit": UNIT, "base": base, "public": public, "pageSha256": page_sha,
               "checks": [], "consoleErrors": [], "pageErrors": [], "responseErrors": [],
@@ -140,7 +144,7 @@ def main() -> int:
     items = queue["items"] if isinstance(queue, dict) and "items" in queue else queue
     item = next(it for it in items if it.get("id") == UNIT)
     flags = item["fields"]
-    if public:
+    if expect == "post":
         check("public queue item complete 14/14", item["complete"] is True
               and all(flags.values()) and item["nextActions"] == [], flags)
         pe = curation.get("publicEvidence")
@@ -165,7 +169,7 @@ def main() -> int:
         if rel == PAGE_REL and status == 200:
             check("served page byte-identical to local",
                   hashlib.sha256(body).hexdigest() == page_sha)
-        if rel == CURATION_REL and status == 200 and public:
+        if rel == CURATION_REL and status == 200 and expect == "post":
             served = json.loads(body)
             check("served curation record byte-identical",
                   hashlib.sha256(body).hexdigest() == sha(ROOT / CURATION_REL))

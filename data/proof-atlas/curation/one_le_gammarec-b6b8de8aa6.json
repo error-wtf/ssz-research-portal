@@ -1,0 +1,90 @@
+{
+  "derivation": [
+    "Schritt 1 (Real.sqrt_mul (le_of_lt R.hfPlus) R.fMinus): √(f₊·f₋)=√f₊·√f₋ — die Wurzelprodukt-Regel, zulässig wegen 0≤f₊.",
+    "Schritt 2 (Real.sq_sqrt zweimal): (√f₊)²=f₊ und (√f₋)²=f₋; diese Identitäten verbraucht nlinarith im nächsten Schritt.",
+    "Schritt 3 (hamgm): nach rw [hsqrt_mul] lautet das Ziel 2·√f₊·√f₋≤f₊+f₋; mit hnonneg : 0≤(√f₊−√f₋)² (positivity) und nlinarith folgt es aus (√f₊−√f₋)²=f₊+f₋−2√f₊√f₋≥0 — genau die AM-GM-Ungleichung, die der Balkenvergleich visualisiert.",
+    "Schritt 4 (rw [gammaRec_eq_div R]; apply (one_le_div (by linarith [R.hf0] : 0<2*R.f0)).mpr): γ wird zu (f₊+f₋)/(2·f₀) umgeformt und 1≤γ auf 2·f₀≤f₊+f₋ reduziert; hier gehen hf0 und (ueber gammaRec_eq_div/sqrt_fPlus_fMinus) die Produktidentität transitiv ein — Unterschied zur Schwester-Einheit betaRec_sq_add_dRec_sq.",
+    "Schritt 5 (calc): 2·f₀=2·√(f₊·f₋) (sqrt_fPlus_fMinus, dessen Beweis R.hprod benutzt) ≤ f₊+f₋ (hamgm). Gleichheit genau bei √f₊=√f₋, also f₊=f₋ (u=1). fSum_pos wird nicht verwendet (in den Pin-proofDeps nicht enthalten)."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Verifiziert sind genau die Theoremaussage 1 ≤ gammaRec R, ihre fünf Herleitungsschritte entlang der tatsächlichen Taktiken, die exakten Beispiele (u=1, 4, 1/4, 2) und Gegenbeispiele, die deklarationsbezogenen Kernel-/Axiom-Fakten am HEAD 0bf3722 (Pin deep-JSON-gleich, nur drei Standardaxiome, Probe 41/41 ohne sorryAx), die Zwei-Lauf-Reproduktion mit Pin-Gleichheit und die Seiten-Interaktionen (Browser-QA separat versioniert). Ausgeschlossen: physikalische Uhrenselektion, Messanordnung, empirische Vorhersage, Beschleunigungsrekonstruktion/Eigenzeitintegral (andere Einheiten), Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit. Der Zeilenverweis gammaRec=Zeile 50 wurde nach unabhängigem Review-Befund korrigiert (vorher 51) und dem Reviewer zur Nachprüfung vorgelegt.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-one-le-gammarec.html"
+  },
+  "explanation": "Die Lorentzfaktor-Schranke 1 ≤ gammaRec als saubere AM-GM-Formalisierung: fuer ein RecipDoppler-Paar positiver Frequenzen ist γ=(f₊+f₋)/(2√(f₊·f₋)) genau das Verhältnis arithmetisches zu geometrischem Mittel, und (√f₊−√f₋)²≥0 liefert 2√(f₊·f₋)≤f₊+f₋, also γ≥1 mit Gleichheit genau bei f₊=f₋. Die interaktive Seite vergleicht die Balken 2G und f₊+f₋ mit u/f₀-Slidern, rechnet A, G, γ, γ−1 und die Quadrat-Differenz live aus den Frequenzen und liefert bei dyadischen Presets exakte rationale Werte (u=4,f₀=10: f₊=20,f₋=5,A=25/2,G=10,γ=5/4,A−G=5/2). Fuenf-Schritt-Player entlang der tatsaechlichen Taktiken (Real.sqrt_mul, Real.sq_sqrt, positivity/nlinarith, gammaRec_eq_div/one_le_div mit hf0, calc mit sqrt_fPlus_fMinus); byte-exakte Gesamtquelle; Gegenbeispiele bei verletzter Positivitaet (f₊=2,f₋=−1 → γ=1/0=0 in Lean).",
+  "fullName": "SSZ.V26.Freq.one_le_gammaRec",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "id": "one_le_gammarec-b6b8de8aa6",
+  "integrityAudit": {
+    "auditor": "v26-onele-reviewer (read-only L0) plus koordinierte Schema-/Hash-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T09:22:43.347636+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-onele-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-onele.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am Quell-HEAD 0bf3722: genau ein Record, kind=theorem, module=DynamicReciprocalFrequencyReconstruction, oeffentlich/nicht intern, elaborierter Typ ∀ (R : RecipDoppler), Real.instLE.le 1 (gammaRec R), typeDeps 8 und proofDeps 211 echte Export-Arrays, Axiome genau Classical.choice/Quot.sound/propext. Frischer Zielrecord deep-JSON-gleich mit diesem Pin (recordEqualsPin=true in beiden Reproduktionslaeufen). proofDeps bestaetigen die ehrliche Abgrenzung: hf0/hfPlus/hfMinus/gammaRec_eq_div/sqrt_fPlus_fMinus enthalten, hprod und fSum_pos nicht enthalten (hprod wirkt transitiv ueber sqrt_fPlus_fMinus).",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_one_le_gammarec.jsonl",
+    "recordName": "SSZ.V26.Freq.one_le_gammaRec",
+    "sha256": "b920a1d33bfddf1e57091aa5c0d85361e296da51e6534cf899d7e5660d078a5b"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-one-le-gammarec.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhaengigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx, zwei byte-identische Reproduktionslaeufe mit identischen Olean-Hashes und Pin-Gleichheit. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittpruefung.",
+    "path": "data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "13000e64158343565d328360714c5a312f97e79b6e460abff16fc786864db3d8"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "40b728164076a4fc1482b2c63943055925c7eaedc0caf6067ce7aacdc608d7ad"
+    },
+    "result": "Zwei unabhaengige Invocationen: compile.log, kernel-export.raw.log, axiom-probe.log, target.jsonl und reproduction.json jeweils byte-identisch; beide Olean-Hashes identisch; recordEqualsPin=true, noSorryAx=true, exitCodes compile=0/kernelExport=0/axiomProbe=0. Der Pin stammt aus einem preliminaeren Exportlauf (--allow-missing-pin, ausserhalb des Evidence-Baums, keine Evidenz); die offiziellen Laeufe pruefen jeweils deep-JSON-Gleichheit mit ihm (in Review P06 offengelegt). Fixed Inputs unveraendert.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "90a2dfa04ed545bad952a0c62fbdae0a2a9b83831bc805c3f1193f52f85ba64e"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "90a2dfa04ed545bad952a0c62fbdae0a2a9b83831bc805c3f1193f52f85ba64e"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_onele_unit.py",
+      "sha256": "829846219a3c6c3e06f07f94c9f3d2fa72bd9a8a175a7ca908a3c3514b865a51"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-onele.md",
+    "reviewer": "v26-onele-reviewer (Explore, read-only L0-Hash/Text-Audit): R1-R6 alle PASS, keine P0/P1; Zeilenverweis-Korrektur gammaRec Zeile 50 (statt 51) nach Review in beiden Seiten behoben und dem Reviewer zur Nachpruefung vorgelegt; keine Lean-Ausfuehrung im Review, keine externe Drittpruefung; frische Kompilierung/Reproduktion durch Coordinator",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-onele-principles.csv",
+      "sha256": "9b178868f802beed8102d39f948d49ea9645802643bfef516e870cdf9aa1ab7b"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-onele.md",
+      "sha256": "abac80bb772f1681b218ec94b78dc157ab43fd5f01ba2d194c54a55b64843974"
+    }
+  },
+  "scopeNote": "Exakte AM-GM-Ungleichung für die definierte Frequenzgröße gammaRec unter der Strukturhypothese f₊·f₋=f₀² (die hier über sqrt_fPlus_fMinus transitiv eingeht); keine unabhängige physikalische Uhrenselektion, keine Messanordnung, keine empirische Bestätigung. Gleichheit genau bei f₊=f₋; γ ist für u→∞/u→0⁺ unbeschränkt (im Gegensatz zu β). Gegenbeispiele bei verletzter Positivität: f₊=2,f₋=−1 ergibt in Lean γ=1/0=0, also wäre 1≤γ falsch.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-one-le-gammarec.html"
+  }
+}

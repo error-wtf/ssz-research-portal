@@ -1,0 +1,104 @@
+{
+  "derivation": [
+    "Schritt 1 (hsum): fSum_pos R beweist 0 < f₊+f₋ aus hfPlus/hfMinus und sichert S≠0.",
+    "Schritt 2 (hnum): unfold betaRec, field_simp [ne_of_gt hsum] und ring leiten 1+β=2f₊/S her.",
+    "Schritt 3 (hden): dieselben drei tatsächlichen Taktiken leiten 1−β=2f₋/S her.",
+    "Schritt 4 (rw [hnum, hden]): beide lokalen Identitäten werden in das Ziel eingesetzt.",
+    "Schritt 5 (field_simp [ne_of_gt R.hfMinus, ne_of_gt hsum]): S≠0 und f₋≠0 kürzen den Doppelbruch zu f₊/f₋."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "VERIFIED lokaler L0-Scope nach Turn 1 und Turn 2 des Read-only-Reviewers ratio-eq-reviewer-b: unabhängig bestätigt sind genau die ratio_eq-Identität aus hsum/hnum/hden/rw/field_simp, β=(u−1)/(u+1), (1+β)/(1−β)=u, acht exakte Tabellenbeispiele, Skaleninvarianz, offene Grenzfälle und die unterschiedenen Nullfälle. Turn 2 erteilte APPROVE ohne neue P0/P1/P2 für Seite f175fafe02aea687370957a8b0476f9a04b23f618fd12cf9d1240f6cfdc66660, Builder a612b3c4366544d7ea3dc9b88963d9184b0897c2742035ffb6d0a9ec2a68471a, QA 1e90a22930d21a6240ef4cb6cdd2b6f01f0fa7d716f635af3a7d19abd982207a und lokalen Report f273298371cc8603d4ff805789a89a8aaf235cf460892ed6f6677628b51ca8f7 (165/165). F1/F2/F3 sind geschlossen; P06-Revisionen und superseded Bytes sind versioniert. Formal am HEAD 0bf3722: Pin 19 typeDeps/199 proofDeps, nur drei Standardaxiome, zwei byte-identische Ziel-Läufe und 17 echte Lean-Negativkontrollen in zwei byte-identischen Läufen, Probes ohne sorryAx, Exit 0/0/0. Compile-, Olean-, Git-Herkunfts- und Browser-Ausführung bleiben Coordinator-Evidenz; der Reviewer führte kein Lean/Browser/Git aus. ratio_eq selbst, gammaRec/dRec, hf0/hprod/Wurzel, separate β-Schranken und artanh_betaRec sind ausgeschlossen. Öffentliche Pre/Post-QA, publicEvidence und 14/14 bleiben ausstehend und werden nicht vorweggenommen. Ausgeschlossen: Uhrenselektion, Messanordnung, Empirie, allgemeine Hypothesenunabhängigkeit, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-ratio-eq.html"
+  },
+  "explanation": "ratio_eq folgt aus betaRec=(f₊−f₋)/S: hsum sichert S>0, hnum und hden leiten 1+β=2f₊/S und 1−β=2f₋/S her, rw setzt beide ein und field_simp kürzt mit hfMinus und hsum zu f₊/f₋. Die Seite visualisiert β=(u−1)/(u+1) und (1+β)/(1−β)=u mit acht exakten Presets und Skaleninvarianz. Turn 1 und Turn 2 bestätigten Mathematik und Artefakte unabhängig auf L0; die finale lokale Browser-QA ist 165/165. Nullsumme/Doppelnull sind echte Gegenbeispiele, fMinus=0 ist ein totalisierter Maskierungsfall ohne gültigen field_simp-Beweis. Öffentliche Erreichbarkeit wird erst nach Deployment und öffentlicher Browser-QA registriert.",
+  "fullName": "SSZ.V26.Freq.ratio_eq",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "e345c7198809cee9e988c20221c3275bd552dc2af0e776325b49ad3b2d3b3024",
+    "theoremBlockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "ratio_eq-a440f61fa6",
+  "integrityAudit": {
+    "auditor": "ratio-eq-reviewer-b (Explore, read-only L0), Turn 1 und Turn 2 mit unabhängigen TS-Hashes und exakter Mathematik; Turn 2 APPROVE ohne neue Befunde für die finalen Bytes; plus koordinierte Schema-/Hash-, Lean-, Git- und Browser-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T15:29:24.731134+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-ratio-eq-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-ratio-eq.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am HEAD 0bf3722: elaborierter Typ der ratio_eq-Gleichheit, 19 typeDeps/199 proofDeps, Axiome genau Classical.choice/Quot.sound/propext. Direkt fSum_pos, betaRec, RecipDoppler.hfMinus, ne_of_gt sowie FieldSimp/Ring; ratio_eq selbst, gammaRec/dRec, hf0/hfPlus/hprod/sqrt_fPlus_fMinus, separate β-Schranken und artanh_betaRec nicht direkt.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_ratio_eq.jsonl",
+    "recordName": "SSZ.V26.Freq.ratio_eq",
+    "sha256": "f7d1f51f9ca91431a8356af6cf3c7e8871c191a326c3c68dc6797695ad49e2ad"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-ratio-eq.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Coordinator-Evidenz: frischer Compile mit -DwarningAsError=true, trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe. Separate Negative Controls: 17 benannte theorem-Deklarationen in zwei byte-identischen Läufen, Exit 0/0/0 ohne sorryAx; Nat-Inferenz-Fehlversuch bleibt versioniert. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "d9fefceae6a8f19d423cbb1b614dcbed3b45252a56ad41a4cdeaf729354d0d18"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "0217d081d53dc1168254fc834c07eab390fb8c767fdc903b5fd8691eada0e7ff"
+    },
+    "result": "Zwei unabhängige Invocationen laut Coordinator: sechs Artefakte byte-identisch; Olean-Hashes laut Reports identisch; recordEqualsPin=true, noSorryAx=true, Exit 0/0/0. Negative Controls separate Evidence mit Revision 2 und preserved Nat-Fehlversuch.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "905dddb3a9f62f3ec25d42e7e593e0dfa50874782c9a3721b196ce2178c840a3"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "905dddb3a9f62f3ec25d42e7e593e0dfa50874782c9a3721b196ce2178c840a3"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_ratio_eq_unit.py",
+      "sha256": "c0b3cf4a47292807adbe34b1ef15b279fb6c6f43c6a85ff883e539f686bb266b"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-ratio-eq.md",
+    "reviewer": "ratio-eq-reviewer-b (Explore, read-only L0): Turn 1 bedingte APPROVE mit F1/F2-Auflagen und F3-Hinweis; Turn 2 APPROVE ohne neue P0/P1/P2 für genau Seite f175fafe…, Builder a612b3c…, QA 1e90a229…, Report f2732983… (165/165), Review-Eingangsstand 3f486efe… und CSV a04f8a02…. F1/F2/F3 nachweislich geschlossen. Compile/Browser/Git-Ausführung durch Reviewer nicht behauptet; öffentliche Pre/Post-QA bleibt ausstehend.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-ratio-eq-principles.csv",
+      "sha256": "5280e78705f0e37a9fc7b56e089f1f25b61d67ccae85a06507cf27a4221b0547"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "e345c7198809cee9e988c20221c3275bd552dc2af0e776325b49ad3b2d3b3024"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-ratio-eq.md",
+      "sha256": "28c598c8b8667ab267a49d00a4667e86b9f330c410d6591a50a66ab45c912cb0"
+    }
+  },
+  "scopeNote": "Exakte algebraische Identität (1+β)/(1−β)=f₊/f₋ unter RecipDoppler; direkter Beweis aus betaRec, fSum_pos, hfMinus, ne_of_gt sowie FieldSimp/Ring, keine Selbstreferenz und keine Gamma/DRec-/Wurzel- oder separate β-Schranken-Prämissen. Negative Controls unterscheiden echte Gegenbeispiele von totalisierter Maskierung. Keine physikalische Uhrenselektion, Messanordnung, empirische Bestätigung oder öffentliche Erreichbarkeit behauptet.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-ratio-eq.html"
+  }
+}

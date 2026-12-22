@@ -1,0 +1,103 @@
+{
+  "declaration": "SSZ.V26.Freq.ratio_eq",
+  "sourcePath": "forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean",
+  "head": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "workingTreeClean": true,
+  "method": "volltext-Snapshots direkt aus Coordinator-git-show; exakte UTF-8-Zeilen 129-140 einschließlich Zeilenenden; SHA-256-Vergleich des Zielblocks",
+  "results": [
+    {
+      "revision": "e033990",
+      "commit": "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "lineRange": "129-140",
+      "lines": [
+        "theorem ratio_eq : (1 + betaRec R) / (1 - betaRec R) = R.fPlus / R.fMinus := by",
+        "  have hsum : 0 < R.fPlus + R.fMinus := fSum_pos R",
+        "  have hnum : 1 + betaRec R = 2 * R.fPlus / (R.fPlus + R.fMinus) := by",
+        "    unfold betaRec",
+        "    field_simp [ne_of_gt hsum]",
+        "    ring",
+        "  have hden : 1 - betaRec R = 2 * R.fMinus / (R.fPlus + R.fMinus) := by",
+        "    unfold betaRec",
+        "    field_simp [ne_of_gt hsum]",
+        "    ring",
+        "  rw [hnum, hden]",
+        "  field_simp [ne_of_gt R.hfMinus, ne_of_gt hsum]"
+      ],
+      "blockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3",
+      "blockBytes": 459,
+      "sourceSha256": "de171dbb0f894e2cc27c44eb2e4a92a4310c2062b8dec2acf88482ec279c8cbf",
+      "byteIdenticalToE033990": true
+    },
+    {
+      "revision": "2dc7467",
+      "commit": "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "lineRange": "129-140",
+      "lines": [
+        "theorem ratio_eq : (1 + betaRec R) / (1 - betaRec R) = R.fPlus / R.fMinus := by",
+        "  have hsum : 0 < R.fPlus + R.fMinus := fSum_pos R",
+        "  have hnum : 1 + betaRec R = 2 * R.fPlus / (R.fPlus + R.fMinus) := by",
+        "    unfold betaRec",
+        "    field_simp [ne_of_gt hsum]",
+        "    ring",
+        "  have hden : 1 - betaRec R = 2 * R.fMinus / (R.fPlus + R.fMinus) := by",
+        "    unfold betaRec",
+        "    field_simp [ne_of_gt hsum]",
+        "    ring",
+        "  rw [hnum, hden]",
+        "  field_simp [ne_of_gt R.hfMinus, ne_of_gt hsum]"
+      ],
+      "blockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3",
+      "blockBytes": 459,
+      "sourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+      "byteIdenticalToE033990": true
+    },
+    {
+      "revision": "HEAD",
+      "commit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+      "lineRange": "129-140",
+      "lines": [
+        "theorem ratio_eq : (1 + betaRec R) / (1 - betaRec R) = R.fPlus / R.fMinus := by",
+        "  have hsum : 0 < R.fPlus + R.fMinus := fSum_pos R",
+        "  have hnum : 1 + betaRec R = 2 * R.fPlus / (R.fPlus + R.fMinus) := by",
+        "    unfold betaRec",
+        "    field_simp [ne_of_gt hsum]",
+        "    ring",
+        "  have hden : 1 - betaRec R = 2 * R.fMinus / (R.fPlus + R.fMinus) := by",
+        "    unfold betaRec",
+        "    field_simp [ne_of_gt hsum]",
+        "    ring",
+        "  rw [hnum, hden]",
+        "  field_simp [ne_of_gt R.hfMinus, ne_of_gt hsum]"
+      ],
+      "blockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3",
+      "blockBytes": 459,
+      "sourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+      "byteIdenticalToE033990": true
+    }
+  ],
+  "allByteIdentical": true,
+  "snapshots": [
+    {
+      "revision": "e033990",
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/history/e033990.DynamicReciprocalFrequencyReconstruction.lean",
+      "sha256": "de171dbb0f894e2cc27c44eb2e4a92a4310c2062b8dec2acf88482ec279c8cbf",
+      "bytes": 14773,
+      "blockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3"
+    },
+    {
+      "revision": "2dc7467",
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/history/2dc7467.DynamicReciprocalFrequencyReconstruction.lean",
+      "sha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+      "bytes": 21582,
+      "blockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3"
+    },
+    {
+      "revision": "HEAD",
+      "path": "data/proof-atlas/evidence/v26_freq_ratio_eq_b64ceaa0_0bf3722/history/HEAD.DynamicReciprocalFrequencyReconstruction.lean",
+      "sha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+      "bytes": 21582,
+      "blockSha256": "e1ed2d95bf6d5fbd513f5667f4cbf4bfb764eba8346ba97b7276501a68bcddd3"
+    }
+  ],
+  "provenanceNote": "Snapshots wurden für ratio_eq direkt per git show aus e033990, 2dc7467 und HEAD erzeugt. Textinhalte und Block-Hashes sind unabhängig nachrechenbar; die Git-Objekt-Herkunft bleibt Coordinator-Evidenz. allByteIdentical bezieht sich auf den Zielblock 129-140, nicht auf die gesamte Datei."
+}

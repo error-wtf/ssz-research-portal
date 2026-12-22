@@ -22,7 +22,7 @@
   "finalization": {
     "finalizedAt": "2026-12-22T22:29:20.557364+00:00",
     "independentReviewTurns": 1,
-    "note": "Ein read-only Review-Turn VALID; zwei nicht blockierende kosmetische Beobachtungen dokumentiert. Lokale und öffentliche Coordinator-Evidenz getrennt. Public Evidence bewusst null. Kein Nanoda, keine externe Drittprüfung und keine Vollabdeckung der 6.909 Deklarationen.",
+    "note": "C1-Registration plus öffentliche C2-Post/Repeat/Shell/Bibliotheks-/Atlas-Evidenz. Mathematische Konstruktion bleibt LOCAL_L0; öffentliche Coordinator-Prüfung ist keine externe Drittprüfung. Kein Nanoda, kein RH/M1/T09/SSZ-Abschluss und keine Vollabdeckung der 6.909 Deklarationen.",
     "openP0": 0,
     "openP1": 0,
     "openP2": 0,
@@ -42,7 +42,8 @@
       "sourceHash": "5be7d44901c9600f",
       "url": "https://error-wtf.github.io/ssz-research-portal/proofs/e067b2a3radial-a4.html"
     },
-    "status": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING"
+    "publicVerifiedAt": "2026-12-22T22:39:13.037312+00:00",
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0_CONSTRUCTION"
   },
   "fullName": "E067B2A3Radial.a4",
   "fullSourceSha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
@@ -137,6 +138,25 @@
   },
   "publicEvidenceHistory": [],
   "publicQaEvidence": {
+    "atlasDeepLink": {
+      "mode": "public-c2-atlas",
+      "passed": 10,
+      "path": "data/proof-atlas/qa/e067b2a3radial-a4-public-atlas/report.json",
+      "sha256": "935a117e1fb1d7824571f165dd7a1157b5dd558c03029d4dfaba6dbbb38370c4",
+      "total": 10
+    },
+    "finalizationScript": {
+      "path": "scripts/finalize_e067b2a3radial_a4_public.py",
+      "sha256": "61d570d297c7b5a396d92a3e40440945ff3b5acd6c34e6d6fba7200573b88249"
+    },
+    "post": {
+      "mode": "public-c2-post",
+      "pageSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "passed": 323,
+      "path": "data/proof-atlas/qa/e067b2a3radial-a4-public-c2-post/report.json",
+      "sha256": "2705ba2ae9087dcef3bcf0864cf07552c2e65fad449170f619587101d69af93f",
+      "total": 323
+    },
     "pre": {
       "mode": "public-c1-pre",
       "pageSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
@@ -144,17 +164,47 @@
       "path": "data/proof-atlas/qa/e067b2a3radial-a4-public-c1-pre/report.json",
       "sha256": "2705ba2ae9087dcef3bcf0864cf07552c2e65fad449170f619587101d69af93f",
       "total": 323
+    },
+    "publicLibrary": {
+      "checks": 210,
+      "curatedHtmlPages": 41,
+      "curationRecords": 45,
+      "knownSampleErrorsCount": 9,
+      "knownSampleErrorsScope": "theory/metric/evidence only; open maintenance, no new a4 regression",
+      "mode": "public-c2-library",
+      "pagesVisited": 70,
+      "path": "data/proof-atlas/qa/proofs-library-public-a4/report.json",
+      "rowsCollected": 6909,
+      "sha256": "85c7e28d938976fd917e0c2b7d039b73579a72e2a627a0e57cc2db8727f28073"
+    },
+    "publicShell": {
+      "checks": 1144,
+      "failedLinks": 0,
+      "links": 435,
+      "mode": "public-c2-shell",
+      "pages": 41,
+      "path": "data/proof-atlas/qa/portal-shell-public-a4/report.json",
+      "sha256": "06c5fa569e22293f1abc35cfe0265bca400969c4b506ec56737b49709ef8d1a7"
+    },
+    "repeat": {
+      "mode": "public-c2-repeat-byte-identical-to-post",
+      "pageSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "passed": 323,
+      "path": "data/proof-atlas/qa/e067b2a3radial-a4-public-c2-repeat/report.json",
+      "sha256": "2705ba2ae9087dcef3bcf0864cf07552c2e65fad449170f619587101d69af93f",
+      "total": 323
     }
   },
+  "publicVerificationScope": "PUBLIC_COORDINATOR_C2: tatsächliche öffentliche Bytes und Chromium-Interaktionen; C1 publicEvidence bindet weiterhin die geprüfte Content-Revision. Post/Repeat 323/323 byte-identisch, Shell 41/41, Bibliothek 210/210 und Atlas 10/10. Mathematischer Reviewstatus bleibt LOCAL_L0; Nanoda, Gesamt-Repository-Build und externe Drittprüfung bleiben NOT_RUN. Neun bekannte Bestands-samplePageErrors bleiben offener Wartungsbedarf.",
   "qualityEvidence": {
     "atlas_deep_link_verified": {
-      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "639866da3597fb18d52c1e294c9f746159ce2876b813f710a2ef2e348fd27690",
+      "checkedAt": "2026-12-22T22:39:13.037312+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "935a117e1fb1d7824571f165dd7a1157b5dd558c03029d4dfaba6dbbb38370c4",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-local-atlas-final/report.json",
-      "procedure": "Lokaler Proofs → Atlas → Einzelseiten-Deep-Link",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-public-atlas/report.json",
+      "procedure": "Public Proofs → Atlas → individual page and interaction",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "axioms_checked": {
@@ -248,23 +298,23 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "navigation_verified": {
-      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "95a47603959bdf37ab6ae393d3e0bcb01668b6045b7d283446ff76373685f3a8",
+      "checkedAt": "2026-12-22T22:39:13.037312+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "06c5fa569e22293f1abc35cfe0265bca400969c4b506ec56737b49709ef8d1a7",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a4/report.json",
-      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/portal-shell-public-a4/report.json",
+      "procedure": "Public navigation/breadcrumbs/theme/mobile",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "portal_shell_verified": {
-      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "95a47603959bdf37ab6ae393d3e0bcb01668b6045b7d283446ff76373685f3a8",
+      "checkedAt": "2026-12-22T22:39:13.037312+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "06c5fa569e22293f1abc35cfe0265bca400969c4b506ec56737b49709ef8d1a7",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a4/report.json",
-      "procedure": "Native Shell 41/41 mit 1.144 Checks und 435 Links",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/portal-shell-public-a4/report.json",
+      "procedure": "Public native shell 41/41, 1.144 checks, 435 links",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "proof_player": {
@@ -288,33 +338,33 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_content_verified": {
-      "checkedAt": "2026-12-22T22:32:28.251195+00:00",
+      "checkedAt": "2026-12-22T22:39:13.037312+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
-      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "contentSha256": "2705ba2ae9087dcef3bcf0864cf07552c2e65fad449170f619587101d69af93f",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-public-c1-pre/report.json",
-      "procedure": "Declaration-specific public Chromium interactions and served artifacts",
-      "result": "PASS_C1_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-public-c2-post/report.json",
+      "procedure": "Public post/repeat Chromium interactions, byte-identical reports",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_library_verified": {
-      "checkedAt": "2026-12-22T22:29:20.557364+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "0bed93eacb6e63b1aa4d65736bc05fbd2bdd0cdfea97d8c083eb076379194418",
+      "checkedAt": "2026-12-22T22:39:13.037312+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "85c7e28d938976fd917e0c2b7d039b73579a72e2a627a0e57cc2db8727f28073",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/proofs-library-local-a4/report.json",
-      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/proofs-library-public-a4/report.json",
+      "procedure": "Public pagination, all 6.909 rows, 45 records/41 pages",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
-      "checkedAt": "2026-12-22T22:32:28.251195+00:00",
+      "checkedAt": "2026-12-22T22:39:13.037312+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
-      "contentSha256": "0ac9d53642526ad82d0f55346aae26c967e5b13160a43dae9fe98b3b924024be",
+      "contentSha256": "e78b42856b7a09864f5df2e32ac45ecf15f74b5cb566d658ca57569f9b58c77d",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-public-c1-pre/report.json",
-      "procedure": "Actual canonical public URL, deployment metadata and byte identity",
-      "result": "PASS_C1_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/e067b2a3radial-a4-public-c1-pre/registration.json",
+      "procedure": "Canonical public URL, C1 deployment metadata and byte identity",
+      "result": "PASS_PUBLIC_C1_BYTE_IDENTICAL",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "revision_current": {
@@ -438,7 +488,7 @@
       "sha256": "de77bc496ccf32f2ad87cdcde5871bbd40e5a281c70a391793d58928cc2c4e92"
     }
   },
-  "scopeNote": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING nur für a4-d8afd8733f/E067B2A3Radial.a4 als CONSTRUCTION. Die tatsächliche öffentliche C1-Seite ist byte-identisch und die öffentliche Pre-QA ist 323/323 grün; publicEvidence ist deshalb erstmals registriert. Der öffentliche Post-/Repeat-Lauf bleibt als separater Nachweis ausstehend. Keine Theorem-Herleitung, Ableitung, Clock-Auswahl, RH/M1/T09/SSZ-Aussage, Nanoda oder andere Kopien-ID-Vollständigkeit wird behauptet.",
+  "scopeNote": "VERIFIED_PUBLIC_C2_LOCAL_L0_CONSTRUCTION nur für a4-d8afd8733f/E067B2A3Radial.a4 als noncomputable def. Öffentliche Seite byte-identisch, Post/Repeat 323/323, Shell 41/41, Bibliothek 45 Datensätze/41 Seiten mit 6.909/6.909 Zeilen und Atlas 10/10. Keine Theorem-Herleitung, Ableitung, Clock-Auswahl, RH/M1/T09/SSZ-Aussage, Nanoda, externe Drittprüfung oder andere Kopien-ID-Vollständigkeit.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "5be7d44901c9600f",
   "visualization": {

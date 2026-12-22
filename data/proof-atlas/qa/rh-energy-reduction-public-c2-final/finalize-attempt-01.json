@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "unit": "energy_reduction-1aed8cb6e3",
+  "status": "FAILED_CLOSED_BASELINE_ASSERTION_TOO_STRICT",
+  "step": "finalize_rh_energy_reduction_public_evidence.py initial run",
+  "error": "ValueError: public library browser errors: samplePageErrors",
+  "finding": "The main public proofs page has zero consoleErrors, pageErrors and responseErrors. Nine optional-sample messages concern theory.html, metric.html and evidence.html. The same nine entries are present in the preserved reference report proofs-library-public-c2-exp/report.json and in the local energy baseline; the library report itself is ok=true with 210/210 checks.",
+  "impact": "No curation or registration file was written by the failed run. Public page, formal evidence and queue state are unchanged. This is not a mathematical counterexample or a new energy-page browser failure.",
+  "correction": "Require the optional sample error list to be exactly byte-equivalent as JSON to the preserved nine-entry public reference baseline and record that baseline explicitly. Do not hide the messages and do not modify unrelated pages in this unit.",
+  "resume": "Rerun finalize_rh_energy_reduction_public_evidence.py with the same C2 commit and evidence directory after the baseline-aware assertion is reviewed."
+}

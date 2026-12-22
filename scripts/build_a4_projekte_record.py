@@ -185,7 +185,8 @@ def main() -> int:
         require(public.get("contentSha256") == PAGE_SHA,
                 "stale public evidence; perform and record a fresh HTTP check first")
 
-    record["repoHeadAtIntegrityAuditTime"] = head
+    record.setdefault("repoHeadAtIntegrityAuditTime", head)
+    record["repoHeadAtLastValidationTime"] = head
     record["kernelEvidence"]["sha256"] = sha(pin_path)
     record["replayEvidence"]["sha256"] = sha(receipt_path)
     record["reproductionEvidence"] = {

@@ -107,3 +107,15 @@ Das leere ursprüngliche Compile-Log wird nicht mehr allein als positiver Exit-N
 ### 5.6 Integritätsentscheidung und Grenzen
 
 Für den ausdrücklich begrenzten mathematischen Scope ist das Acht-Prinzipien-Audit nach den dokumentierten Korrekturen **PASS**. `verified` bezieht sich auf die in `derivationVerifiedScope` genannten Inhalte und Statusgrenzen, nicht auf die sorryAx-tragenden Produktregeltheoreme dieser Fassung. Es werden weiterhin **keine** allgemeine Versionunabhängigkeit, kein Gesamtdatei-Compile-Erfolg, kein unabhängiger Nanoda-Replay dieser Gesamtdatei, keine externe Drittprüfung, keine physikalische Uhrenselektion und keine empirische Vorhersage behauptet.
+
+## 6. Öffentliche Live-Verifikation der korrigierten Revision
+
+**Deployment:** Workflow `51009726986` für Portal-Commit `1021e633ffe850fce08bca2d960070415a6bf0c3` erfolgreich; Build und Deploy jeweils grün, einschließlich `Verify scientific integrity and evidence rules`. Die öffentlich gelesene `data/proof-atlas/deployment.json` nennt `publishedAt = 2026-12-22T08:22:23Z` und denselben Portal-Commit.
+
+**Tatsächlich ausgelieferte Inhalte:** `GET https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a4.html` lieferte HTTP 200 mit 48.028 Bytes und SHA-256 `5ac8084a386289e18e8559b94eacafe4849674d186fd7e6ae02feb89a107fa87`, byte-identisch zur lokalen korrigierten Seite. Das neue Badge `A4-RECORDABGLEICH NACHGEWIESEN` ist vorhanden, das alte Versionunabhängigkeits-Badge nicht. Der öffentliche Reproduktionsreport hat ebenfalls den erwarteten SHA-256 `7e7f4ec5ac0134442a5b208122fdd120f497f17876bd0a0a315e11cb61c6f7d6`.
+
+**Öffentliche Browser-QA:** `scripts/qa_totderiv_a4_projekte_page.py` wurde gegen die öffentliche Base-URL ausgeführt. `data/proof-atlas/qa/public-1021e63/report.json` meldet **179/179 Checks**, `ok=true` sowie null Console-, Page- und Response-Fehler; Report-SHA-256 `e912d5e9a8ac7a5c7bded97978e0da2b3e57f0c7c68748fe6a45e1aad9456304`. Desktop und Mobile, Slider und Neuberechnung, Proof Player vor/zurück/reset, Links, Formeln, Reproduktionsnachweise und Schema-2-Audit wurden gegen die Live-Seite geprüft. Screenshots: `desktop.png` SHA-256 `07eabad8dd70a9f30cb9a1f5799a1d17bb7fda8f243200047f4db36208404103`, `mobile.png` SHA-256 `0d8df6a97e9c212f45b9f94c386b8f9b36aedd34f5e55e57f4d9884e6ff8bb06`.
+
+**Cross-platform-Vergleich und Regression:** Lokale und öffentliche Fassung sind bei Seite, Record-Scope, Wertterm-Attribution, Reproduktionsreport und Interaktionen konsistent. Der frühere öffentliche Nachweis `fbbfa62d…` bleibt nur als `previousPublicEvidence` historisiert und wurde nicht auf die neue Revision übertragen. Das achtzeilige CSV-Goldset bleibt unverändert; keine zuvor bestandene Claim wurde stillschweigend abgeschwächt.
+
+**Finaler Status für diese Einheit:** `publicly_reachable` und `public_content_verified` sind für Portal-Commit `1021e63…` und Seiten-Hash `5ac8084a…` belegt; die 14/14-Zählung kann deshalb wieder auf 29 gesetzt werden. Das ist kein Pauschalnachweis für andere Seiten, kein Gesamtdatei-Compile, keine externe Drittprüfung und kein Abschluss offener RH-, M1/T09- oder SSZ-Probleme.

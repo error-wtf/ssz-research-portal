@@ -1,0 +1,60 @@
+{
+  "id": "a3-a9227694a0",
+  "fullName": "TotDeriv.a3",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "7d005c8948c1d7ac",
+  "fullSourceSha256": "7d005c8948c1d7ace968862b60d2a80481004121db257f4c82dfaacb8a1771ca",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/totderiv_a3.jsonl",
+    "recordName": "TotDeriv.a3",
+    "sha256": "9960d532967847fc19108ffd9b2f586bd00d27251b7c9eaf27bb0a6b9f7baa77",
+    "fullExportPath": "data/proof-atlas/evidence/a3_totderiv_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "17878d2a57dfcf8e56a2f465b91abf9d5c282f6308cd30c23e8419f740ea3dd2",
+    "kernelKindNote": "Der Kernel-Export meldet kind='def': eine noncomputable def bleibt im Export eine def (anders als lemma/theorem, die als thmInfo zu kind='theorem' elaborieren). Das Queue-kind 'def' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record, isPrivate/isInternal false). Elaborierter Typ wörtlich 'Real → Real → Real → Real → Real', typeDeps [Real], proofDeps u. a. TotDeriv.a1, TotDeriv.a4, TotDeriv.a1._proof_1.",
+    "sharedArtifactNote": "fullExportSha256 (17878d2a…) ist mit der Schwester-Einheit a1-0804667fad (TotDeriv.a1, gleiches Modul E067B2A3Derivative, gleiche Quelldatei 7d005c89…) identisch, weil es sich um einen modulweiten, deterministischen Export derselben Quelldatei und gepinnten Toolchain handelt. strictReplayExcerpt.sha256 hat einen eigenen Hash (der Auszug dieser Einheit enthält zusätzlich das Feld originalLogSha256 mit den Original-Hashes der Strict-Replay-Logs). kernelExportReceipt.sha256 hat einen eigenen Hash: die Export-Quittung dieser Einheit trägt von Anfang an eine commandRedactionNote (Privacy-Redaktion der <lean-toolchain>/<portal>-Platzhalter im export.command), die die Schwester-Quittung nicht hat — laut diff das einzige Unterschiedsfeld zwischen beiden Export-Quittungen (modules-Listen, Paket-Pins und Compile-Hashes sind identisch, da gleicher Quell-Hash und gleiche Toolchain). Die deklarationsspezifischen Artefakte (Einzelrecord totderiv_a3.jsonl, receipt.json, axiom-probe-a3.log) haben eigene, von der Schwester-Einheit verschiedene Hashes. Namenskollision transparent: der FullName TotDeriv.a3 wird von drei Queue-Items geteilt (a3-a9227694a0 diese Korrekturfassung; a3-e924cab95c und a3-43f9fddf88, beide 3195a7bc…); die a3-Deklarationszeile ist in allen drei Dateifassungen byte-identisch (Line-SHA-256 im Receipt verifiziert), der Kernel-Record ist damit versionsunabhängig. Die 3195a7bc-Gesamtdateien kompilieren nicht als Ganzes (9 Taktik-Fehler in Beweisskripten, frisch dokumentiert in data/proof-atlas/evidence/a3_derivative_projekte_compileprobe_91657a9/); fuer sie wird hier kein Compile- oder Replay-Status behauptet, ihre Items bleiben unkuratiert."
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/a3_totderiv_replay_91657a9/receipt.json",
+    "sha256": "8629678bdbddf852f52168dc3677f82810ac767fd01f9571459465a1164b5727",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a3_totderiv_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "170996b5351bf899a6b965400dedf74a11c4c79b303bd8cbd23589d353bcd6f9"
+    },
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus der Korrekturfassung forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean (einziger Import Mathlib; exit 0; Quell-Hash byte-identisch mit Queue-Pin und Strict-Replay-Eintrag Mathverify/Mathverify.E067B2A3Derivative, STRENG_NANODA auf Modul-Ebene, exit 0, 55 Deklarationen nanoda; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer TotDeriv.a3 stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a3.log): VOLLSTAENDIGE Abdeckung — alle 20 per Source-Parsing geparsten Deklarationen des Moduls (a1, a4, a3, a3closed, zero', one, nat_const, neg_one, const_mul, inv_const, div_two, div_four, sq, a3_eq_closed, deriv_scale_q1, deriv_scale_q2, deriv_a3_prule, deriv_a3_eq_closed, deriv_a3closed_explicit, deriv_forms_consistent; Structure TotDeriv und ihre Projektionen wie in der a1-Praezedenz ausgenommen), Ziel a3 voran und genau einmal; die vollstaendige Abdeckung ist per Source-Parsing im Evidenz-Skript assertiert (PROBE_NAMES == alle geparsten Deklarationen, Duplikat-Assertion); 20/20 nur propext/Classical.choice/Quot.sound, kein sorryAx; modulweite Axiom-Sauberkeit zusaetzlich ueber den vollstaendigen Kernel-Export belegt (72 Records, Axiom-Union nur die drei Standardaxiome, im Receipt als moduleWideAxiomUnion dokumentiert). Die Normalisierungsnotizen im Receipt sind von Anfang an programmgesteuert aus den verifizierten Byte-Beziehungen berechnet (fuer dieses Modul: compile-Log und audit-Log unveraendert byte-identisch, export-Log leeres Original plus ein hinzugefuegter Newline, nano-Log trailing Leerzeilen am Dateiende entfernt; Original-Hashes im Excerpt gepinnt)."
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a3_totderiv_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "e66901cb235683b4cca8f408f56300e04fbd695b8278d7e095ed58fa514baee2"
+  },
+  "detailPage": {
+    "path": "proofs/totderiv-a3.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/totderiv-a3.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/totderiv-a3.html",
+    "anchor": "visualization"
+  },
+  "explanation": "a3(r,p,F,q) = −p·a1(r,q)/2 − r·a4(F,q) ist der zusammengesetzte Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b, Korrekturfassung forschung/mathverify-korrektur, Zeile 100, Namespace TotDeriv): er kombiniert den kinetischen Term a1 = −r²·q/2 (mit dem Profil p als Vorfaktor) und den Feldterm a4 = F·q/2 (mit dem Radialfaktor r). Das Modul beweist die Ring-Identität a3 = a3closed (a3_eq_closed, durch simp only + ring: beide Seiten sind dasselbe Polynom) sowie für jeden abstrakten Leibniz-Operator D (TotDeriv: Additivität hadd + Produktregel hmul) die Ableitungsidentitäten deriv_a3_prule (Weg A: Produktregel auf der Definition), deriv_a3_eq_closed (Weg A ≡ Weg C, der B2b-Kernbefund), deriv_a3closed_explicit (Weg B: geschlossene Form) und deriv_forms_consistent (Konsistenz). Die Seite bietet drei individuelle Labore: den Slot-Explorer (freie Parameter r, p, F, q; alle Slots und das Residuum a3 − a3closed), das Expansions-Labor (Term1/Term2-Zerlegung von a3 und der vollstaendig expandierte Ring-Mechanismus von a3_eq_closed mit zwei Residuen) und das Ableitungs-Labor (D konkret als d/dx mit linearen Slot-Funktionen, polynomial instanziiert; Weg A und Weg B unabhängig gerechnet, Differenz muss 0 sein). Im Modul sind q, F, p freie reelle Parameter; die Repo-Konvention q = √(f·h), F = 2−φ gehört zur konkreten P5-Kette, deren numerische Abdeckung laut Modulkommentar extern und hier nicht bewiesen ist. Namenskollision transparent: der FullName TotDeriv.a3 wird von drei Queue-Items geteilt, die a3-Deklarationszeile ist in allen drei Dateifassungen byte-identisch (im Evidenz-Receipt verifiziert), der Kernel-Record ist daher versionsunabhängig; die beiden 3195a7bc…-Gesamtdateien kompilieren jedoch nicht als Ganzes (frisch dokumentiert in der Compile-Probe) und sind nicht Gegenstand dieser Seite. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "derivation": [
+    "Slot-Konvention und Zieldefinition: a3(r,p,F,q) = −p·a1(r,q)/2 − r·a4(F,q) (E067B2A3Derivative.lean:100, noncomputable def, Namespace TotDeriv, Korrekturfassung 7d005c89…); die Zutaten a1 = −r²·q/2 (Zeile 98) und a4 = F·q/2 (Zeile 99) sowie a3closed = q·(p·r²/4 − r·F/2) (Zeile 101); im Modul sind q, F, p freie reelle Parameter (Repo-Konvention q = √(f·h), F = 2−φ nur für die konkrete P5-Kette).",
+    "Term-Zerlegung der Definition: a3 = Term1 + Term2 mit Term1 = −p·a1/2 und Term2 = −r·a4; voll expandiert ist Term1 = −p·(−r²q/2)/2 = p·r²·q/4 und Term2 = −r·(F·q/2) = −r·F·q/2, also a3 = p·r²·q/4 − r·F·q/2 (im Expansions-Labor mit zwei Residuen sichtbar; Default (2,3,1,4): Term1 = 12, Term2 = −4, a3 = 8 exakt).",
+    "Ring-Identität a3_eq_closed (Zeile 104): a3 r p F q = a3closed r p F q durch simp only [a3, a1, a4, a3closed] und ring — beide Seiten sind dasselbe Polynom in r, p, F, q, denn q·(p·r²/4 − r·F/2) = q·p·r²/4 − q·r·F/2 = p·r²·q/4 − r·F·q/2; das Residuum im Slot-Explorer ist die numerische Entsprechung (exakt 0 in rationaler Arithmetik).",
+    "TotDeriv-Hilfssätze aus hadd/hmul allein: zero' (D 0 = 0), one (D 1 = 0), nat_const (D n = 0 für n : ℕ), neg_one, const_mul (D(c·x) = c·D x bei D c = 0), inv_const, div_two (D(x/2) = D x/2), div_four, sq (D(x²) = 2x·D x); auch der Null-Operator (wörtlich ℝ→ℝ) und d/dx (polynomial instanziiert) sind gültige Instanzen.",
+    "deriv_a3_prule (Weg A, Zeile 131): D(a3) = −(D p·a1 + p·D(a1))/2 − (D r·a4 + r·D(a4)) durch Additivität und Produktregel auf der Definition, mit D(a1) = −(2r·Dr·q + r²·Dq)/2 und D(a4) = (DF·q + F·Dq)/2 aus den Hilfssätzen; die Vorzeichen-/Halbierungsschritte nutzen const_mul mit neg_one und div_two; im Ableitungs-Labor als Weg A nachgerechnet.",
+    "deriv_a3_eq_closed (Weg A ≡ Weg C, Zeile 159): aus a3_eq_closed folgt D(a3) = D(a3closed) durch rw [← h] — der B2b-Kernbefund; die Hilfssätze deriv_scale_q1/deriv_scale_q2 (Zeilen 109/120) expandieren die gemischten Terme D(q·(p·r²/4)) und D(q·(r·F/2)) mit der Produktregel.",
+    "deriv_a3closed_explicit (Weg B, Zeile 165) und deriv_forms_consistent (Zeile 183): D(a3closed) = D q·(p·r²/4 − r·F/2) + q·(D p·r²/4 + p·r·D r/2 − D F·r/2 − F·D r/2); deriv_forms_consistent beweist die Gleichheit beider Expansionen — im Labor müssen wegA und wegB übereinstimmen (Default: beide exakt 513/4 = 128,25, Differenz 0)."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "totderiv-a3-math-review + totderiv-a3-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/totderiv-a3.md",
+    "evidence": "data/proof-atlas/review/totderiv-a3.md"
+  },
+  "scopeNote": "Abstrakte algebraische Identitäten (zusammengesetzter Slot a3 und Leibniz-Operator-Ableitungsketten) im mathverify-Korrekturzweig E-067c-B2b. Der Modulkommentar erklärt die numerische Abdeckung der konkreten P5-Kette ausdrücklich für extern und hier nicht bewiesen; diese Kuration behauptet keine P5-Numerik, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Kuratiert wird ausschließlich die Korrekturfassung 7d005c89… (STRENG_NANODA im Volld-Replay als Modul-Status); die zwei weiteren Fassungen 3195a7bc… (projekte und eigen/ssz, zueinander byte-identisch) kompilieren nicht als Ganzes (9 Taktik-Fehler in Theorem-Beweisskripten, Zeilen 78–186; Slot-Definitionen inkl. a3 fehlerfrei) — frisch dokumentiert in data/proof-atlas/evidence/a3_derivative_projekte_compileprobe_91657a9/ — und sind nicht Gegenstand dieser Seite; ihre Kuratierung ist über den Minimal-Excerpt-Ansatz der Präzedenz-Einheit a1-3949f7f4d5 vorgemerkt (a3-43f9fddf88 trägt einen dokumentierten Blocker-Eintrag im Worker-State). Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; das Ableitungs-Labor ist eine polynomiale Instanz-Illustration, kein Beweis der abstrakten Sätze.",
+  "publicEvidence": null
+}

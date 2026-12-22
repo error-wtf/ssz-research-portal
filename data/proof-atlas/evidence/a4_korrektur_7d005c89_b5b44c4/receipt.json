@@ -1,0 +1,92 @@
+{
+  "unit": "a4-0d6546b1a1",
+  "declaration": "TotDeriv.a4",
+  "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
+  "sourceHash": "7d005c8948c1d7ac",
+  "fullSourceSha256": "7d005c8948c1d7ace968862b60d2a80481004121db257f4c82dfaacb8a1771ca",
+  "sourceRel": "forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean",
+  "targetLine": 99,
+  "signature": "noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2",
+  "declarationLine": {
+    "sha256": "8653936835e4e9d918a9696af344555587f98c00033d4f7de27fb6f308f3565a",
+    "byteIdenticalAcrossVersions": true,
+    "lineNumbers": {
+      "forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean": 99,
+      "eigen/ssz/Mathverify/E067B2A3Derivative.lean": 100,
+      "projekte/mathverify/Mathverify/E067B2A3Derivative.lean": 100
+    },
+    "note": "Deklarationszeile in allen drei Fassungen byte-identisch (gleicher Text, gleicher Zeilen-SHA); Zeilennummern unterscheiden sich (Korrektur 99, eigen/ssz und projekte 100). eigen/ssz und projekte sind byte-identisch untereinander, die Korrekturfassung nicht. Eine deep-JSON-Gleichheit der Kernel-Records ueber Fassungen hinweg wird fuer a4 NICHT behauptet (anders als bei a3closed in Einheit 2g/2i); die Schwester-Einheiten a4-2fa23dbcce/a4-2ec5c2e4eb kuratieren ihre eigenen Fassungen."
+  },
+  "kernelPin": {
+    "path": "data/proof-atlas/kernel-exports/totderiv_a4.jsonl",
+    "sha256": "be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729",
+    "record": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "elaboratedType": "Real → Real → Real",
+      "isInternal": false,
+      "isPrivate": false,
+      "kind": "def",
+      "module": "E067B2A3Derivative",
+      "name": "TotDeriv.a4",
+      "proofDeps": [
+        "Real",
+        "HDiv.hDiv",
+        "instHDiv",
+        "DivInvMonoid.toDiv",
+        "Real.instDivInvMonoid",
+        "HMul.hMul",
+        "instHMul",
+        "Real.instMul",
+        "OfNat.ofNat",
+        "instOfNatAtLeastTwo",
+        "Real.instNatCast",
+        "TotDeriv.a1._proof_1"
+      ],
+      "typeDeps": [
+        "Real"
+      ]
+    },
+    "extraction": {
+      "sourceLog": "data/proof-atlas/evidence/a3closed_korrektur_7d005c89_b5b44c4/whole-file-kernel-export.raw.log",
+      "sourceLogSha256": "17878d2a57dfcf8e56a2f465b91abf9d5c282f6308cd30c23e8419f740ea3dd2",
+      "recordCount": 72,
+      "fullNameMatch": "exakt (genau 1 Record mit name == TotDeriv.a4)",
+      "deepJsonEqualAgainstRawLogEntry": true,
+      "note": "Record aus dem Ganzdatei-Kernel-Export der Einheit a3closed-fada94f6f5 (gleiche Quelldatei, gleiches Commit b5b44c4; Export-Kommando mit trustLevel 0 ist dort im Receipt dokumentiert). Pin-Format byte-identisch zum Muster totderiv_a3closed.jsonl (KERNEL_EXPORT_BEGIN/END, sortierte Keys). proofDeps enthalten TotDeriv.a1._proof_1 — auto-generiertes OfNat-Literal-2-Hilfslemma (zuerst benoetigt im Rumpf von a1), KEINE fachliche Abhaengigkeit von a1: der Wertterm von a4 referenziert nur F, q und Ring-Operationen."
+    }
+  },
+  "freshWholeFileCompile": {
+    "command": "lean -j1 -DwarningAsError=true -o E067B2A3Derivative.olean E067B2A3Derivative.lean (Korrekturfassung 7d005c89…, byte-identische Kopie im Build-Verzeichnis)",
+    "exitCode": 0,
+    "oleanSha256": "cb7d7390a9e5a3b2bd52c9f06a48f10ce0c7afb19bb76063232b6aa76d7cabf4",
+    "logSha256": "7c9542bd9e6592da944c66764a405a5241c9aa1f9e38b48eb5b52a09bda100ad",
+    "log": "data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/whole-file-compile-E067B2A3Derivative.log",
+    "leanVersion": "v4.35.0-rc4",
+    "packageRevisionsVerifiedAgainst": "packageRevisions der Einheit a3closed-fada94f6f5 (Quittung 6c34e772…), frisch per git rev-parse gegengeprueft",
+    "note": "Frischer Ganzdatei-Compile dieser Einheit in frischer Build-Umgebung (LEAN_PATH aus Mathlib-Package-Caches; Paket-Pins gegen Quittung 6c34e772… in Einheit a3closed-fada94f6f5 verifiziert, gleiches Repo-Commit). Exit 0 mit -DwarningAsError=true: kein sorry irgendwo in der Datei."
+  },
+  "declarationAxiomProbe": {
+    "command": "lean -DwarningAsError=true AxiomProbeA4.lean (import E067B2A3Derivative; #print axioms TotDeriv.a4)",
+    "exitCode": 0,
+    "logSha256": "a88df1dcbff8435f809184b7a221583c7a2931111088fb23211ace8b411bff2a",
+    "log": "data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/axiom-probe-a4.log",
+    "targetFirst": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noSorryAx": true,
+    "note": "Deklarationsbezogene Probe nur fuer TotDeriv.a4 (Ziel voran); kein sorryAx, nur Standardaxiome."
+  },
+  "moduleLevelEvidence": {
+    "sharedWith": "a3closed-fada94f6f5",
+    "evidenceDir": "data/proof-atlas/evidence/a3closed_korrektur_7d005c89_b5b44c4",
+    "receiptSha256": "303e304e6a893599c8aa01756105135061b8c047aa8fba10c6884439e1dcc35d",
+    "note": "Modulweite Fakten (Ganzdatei-Compile Exit 0 mit 7 eigenen #print-Ausgaben, modulweite Axiom-Probe 20/20, Ganzdatei-Kernel-Export 72 Records, STATEMENT_COMPARE_OK 21 Deklarationen/0 Abweichungen, STRENG_NANODA im hash-gepinnten Volld-Replay Quittung 6c34e772…) sind in der Evidenz der Einheit a3closed-fada94f6f5 dokumentiert — gleiche Quelldatei, gleiches Commit. Diese Einheit referenziert sie ehrlich, statt sie als eigene Neu-Erhebung auszugeben; deklarationsbezogene Fakten (Kernel-Pin, Axiom-Probe, frischer Compile) sind hier eigenstaendig frisch erhoben."
+  }
+}

@@ -74,7 +74,7 @@ Phase 1 veröffentlicht den lokal geprüften Shell-Stand mit öffentlichem Statu
 
 ## 7. Verbleibende Grenzen
 
-- Noch keine tatsächliche öffentliche Prüfung der neuen Bytes; kein öffentlicher Vollständigkeitsclaim.
+- Phase 1 ist öffentlich byte- und interaktiv geprüft; die Phase-2-Registration mit den neuen Public-Hashes ist noch nicht committed/deployt und muss erneut öffentlich geprüft werden. Kein Gesamtvollständigkeitsclaim.
 - 41 kuratierte Datensätze auf 37 Seiten bleiben ein kleiner Bestand gegenüber 6.909 Produktions-Legacy-Deklarationen; der separate 8.639-Vorkommen-Kandidat ist noch keine freigegebene Produktionsablösung.
 - Elaborierte Gesamtinventur, 467 Provenienzprüfungen und nicht kompilierbare historische Fassungen bleiben offen beziehungsweise ausdrücklich historisch gekennzeichnet.
 - Dieses Delta enthält keinen neuen Lean-Kernel-Replay und keinen neuen mathematischen Satz. RH, der unbedingte arithmetische Producer, Poisson–Fourier, M1/T09 und offene SSZ-Verpflichtungen bleiben offen.
@@ -88,4 +88,15 @@ Phase 1 veröffentlicht den lokal geprüften Shell-Stand mit öffentlichem Statu
 
 ## 9. Öffentliche Phase 1/2
 
-**PENDING — keine öffentliche Erreichbarkeit der neuen Bytes bis zum tatsächlichen Abruf behauptet.**
+**Phase 1 committed und gepusht:** `250b99059d0c3f2ef176d4635f7875790f84b793`; Pages-Workflow `51151773772` (https://github.com/error-wtf/ssz-research-portal/actions/runs/51151773772). Der Commit enthält den fail-closed Stand `publicly_reachable=0` und ausdrücklich superseded alte Public-Nachweise.
+
+- **Öffentliche Phase-1-QA:** 37/37 Seiten, 1.029 Checks und 402/402 Links ohne fehlgeschlagene Links; Report `data/proof-atlas/qa/portal-shell-public-250b990/report.json`, SHA-256 `8e63cf4704d4fb02f26f308604038eb31ab0070cc3107e9bf651fc24559af5f2`. Die öffentliche `deployment.json` nennt Commit `250b990…` und `publishedAt=2026-12-22T19:40:38Z`.
+- **Öffentliche Proofs-Bibliothek:** 210/210 Checks, 70/70 Paginierungsseiten und 6.909/6.909 Zeilen; Report `data/proof-atlas/qa/portal-shell-public-proofs-250b990/report.json`, SHA-256 `77a0265dba007b07b157056e2afa33fdda38c8e4e1a343e395c3c7c6e172dbd1`. Hauptliste ohne Konsolen-/Seiten-/Responsefehler; neun separate `samplePageErrors` auf Bestandsseiten bleiben als offener Altbefund sichtbar.
+- **Hash-Registration aus öffentlichen Bytes:** 41 Datensätze auf 37 Seiten, checkedAt `2026-12-22T19:46:02.906793+00:00`; `data/proof-atlas/qa/portal-shell-public-250b990/content-hashes.json`, SHA-256 `2431d3b54d33b4930282e9de3633de2d7a4ba6fadc49a965d6b47dedc319e159`. Alle 41 alten Nachweise sind je einmal in `publicEvidenceHistory` preserviert; kein alter Content-Hash wurde auf neue Bytes übertragen.
+- **Neu gebaute Queue:** `publicly_reachable=41` und im vorhandenen 14-Felder-Modell `fullyComplete14of14=41`; `data/proof-atlas/work-queue.json`, SHA-256 `3ec9a41abe7cf3f8ad6c443fa2aa0d58c857fb7338a01025a66128aed66d6032`. Das ist keine Aussage über die übrigen Legacy-Deklarationen, den Kandidatenbestand oder offene RH/M1/SSZ-Probleme.
+
+- **Unabhängiges Phase-2-Review:** `shell-review` erteilte **GO ohne P0/P1**. Ein veralteter current `scopeNote` wurde korrigiert; bei sechs Records mit zeitbezogenen Public-Texten wurde ein datierter `publicStatusNote` ergänzt, ohne historische Reviewer-Texte oder Public-Evidence-Objekte zu verändern. Nachweis: `data/proof-atlas/qa/portal-shell-public-250b990/scope-note-reconciliation.json`.
+- **Offenes Folge-Ticket außerhalb dieses Shell-Batches:** Der öffentliche `metric.html`-Pageerror ist mit unguarded `ruleForFormula`/`decorateFormula` in `assets/js/site.js` lokalisiert; acht CSP-Hinweise betreffen `theory.html`/`evidence.html`. Diese Befunde werden nicht mehr ohne Prä-Migrations-Browsernachweis als bewiesener „Altbefund“ etikettiert. Sie sind nicht durch die 37 migrierten Seiten oder `proofs.html` verursacht und bleiben ausdrücklich offen. Der Check `no page errors` im Bibliotheksreport ist main-page-scoped; die separaten `samplePageErrors` bleiben ungated sichtbar.
+- **Zeitlicher Scope:** Abschnitte 4 und 6 beschreiben den lokalen Phase-1-Zustand; Abschnitt 9 ist der aktuelle öffentliche Stand. Der öffentliche Bibliotheksreport von Phase 1 pinnt noch die Queue mit `public=0`; die 41/41-Darstellung ist derzeit lokal im Phase-2-Report gepinnt und muss nach dem Push öffentlich wiederholt werden.
+
+**Phase 2 PENDING — dieser registrierte Stand ist noch nicht committed/deployt und muss nach dem Push erneut öffentlich byte- und interaktiv geprüft werden.**

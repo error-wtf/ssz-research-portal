@@ -1,0 +1,102 @@
+{
+  "derivation": [
+    "Schritt 1 (rw [gammaRec_eq_div R]): 0 < gammaRec R wird zu 0 < (f₊+f₋)/(2f₀) umgeschrieben.",
+    "Schritt 2 (Argumente des exact-Terms): fSum_pos R beweist 0 < f₊+f₋ aus hfPlus/hfMinus; by linarith [R.hf0] beweist 0 < 2f₀. Dies ist nur die gekennzeichnete Argument-Zerlegung, keine zusätzliche Taktik.",
+    "Schritt 3 (exact div_pos …): Aus 0 < Zähler und 0 < Nenner folgt 0 < (f₊+f₋)/(2f₀), also 0 < gammaRec R."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Unabhängig verifiziert sind genau 0 < gammaRec R, die nicht zirkuläre Herleitung aus rw [gammaRec_eq_div R] und exact div_pos (fSum_pos R) (by linarith [R.hf0]), die Positivität von S=f₊+f₋ und N=2f₀, die Identität γ=S/N=(u+1)/(2√u)>0, acht exakte Tabellenbeispiele, rationale/irrationale Presets und die dokumentierten Gegenbeispiele einschließlich der negativen-f₀-Rewrite-Unterscheidung. Turn 1/Turn 2 des Read-only-Reviewers bestätigten Mathematik und Text-Hashes ohne P0/P1; F1/F3/F4/F5/F6 sind geschlossen. Die vollständige lokale pending-QA 162/162 ohne Konsolen-, Seiten- oder Response-Fehler schloss F2-full-local-QA (Report-SHA e6074aeabe33dbc9c12f0189973c00c7ae361a3d26b2dc67e25d270976ec23f9). Turn 3 prüft die finalen Hashes vor C1; öffentliche Pre/Post-QA bleibt ausstehend und wird nicht vorweggenommen. Formal am HEAD 0bf3722: Pin 8 typeDeps/153 proofDeps, nur drei Standardaxiome, zwei byte-identische Ziel-Läufe und zwei byte-identische Control-Läufe mit 13 echten Lean-Negativkontrollen, Probes ohne sorryAx, Exit 0/0/0. Compile-Ausführung, Olean-Hashes und Git-Herkunft bleiben Coordinator-Evidenz; der Reviewer führte kein Lean/Browser/Git aus. Ausgeschlossen: Uhrenselektion, Messanordnung, Empirie, allgemeine Hypothesenunabhängigkeit, Nanoda-Replay, externe Drittprüfung, Gesamt-Repository-Build und allgemeine Versionsunabhängigkeit.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-gammarec-pos.html"
+  },
+  "explanation": "Die Positivität 0 < gammaRec R folgt nach rw [gammaRec_eq_div R] aus div_pos: fSum_pos R liefert den positiven Zähler f₊+f₋ und linarith [R.hf0] den positiven Nenner 2f₀. Die eigene Seite visualisiert S=f₊+f₋>0, N=2f₀>0 und γ=S/N>0 sowie unabhängig γ(u)=(u+1)/(2√u). Acht exakte Tabellenbeispiele, rationale und irrationale Presets, ein ehrlicher Player aus zwei Taktikzeilen plus gekennzeichneter Argument-Zerlegung und 13 echte Lean-Negativkontrollen sind vorhanden. one_le_gammaRec und dRec_pos werden nicht benutzt. Der negative-f₀-Fall wird ausdrücklich als ungültige Rewrite-Formel außerhalb hf0, nicht als Gegenbeispiel zur ursprünglichen Positivität bei positiven Frequenzen, dokumentiert.",
+  "fullName": "SSZ.V26.Freq.gammaRec_pos",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "historyEvidence": {
+    "path": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/history-verification.json",
+    "sha256": "d73b238f28ffbc024663c1da212ff99868b65ddce8b390d791ca4bdd1e8985c6",
+    "theoremBlockSha256": "59de39f210a04aa1e6a3c12178419ef9ae4a93dbc7d98a689421504b6c8b64fc",
+    "verifiedRevisions": [
+      "e033990af3ba34e1dca1d2f21a4570ee6141f190",
+      "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+      "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    ]
+  },
+  "id": "gammarec_pos-cfb1586c10",
+  "integrityAudit": {
+    "auditor": "v26-gammarec-pos-reviewer (Explore, read-only L0, pure-TS-Hashes) plus koordinierte Schema-/Hash-, Lean- und Git-Prüfung; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T13:54:37.830000+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-gammarec-pos-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-gammarec-pos.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am HEAD 0bf3722: elaborierter Typ ∀ (R : SSZ.V26.Freq.RecipDoppler), Real.instLT.lt 0 (SSZ.V26.Freq.gammaRec R), 8 typeDeps/153 proofDeps, Axiome genau Classical.choice/Quot.sound/propext. Direkt enthalten sind gammaRec_eq_div, div_pos, fSum_pos und RecipDoppler.hf0; hfPlus/hfMinus/hprod/sqrt_fPlus_fMinus/one_le_gammaRec/dRec_pos sind nicht direkt. hfPlus/hfMinus wirken transitiv über fSum_pos, hprod/sqrt_fPlus_fMinus über gammaRec_eq_div.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_gammarec_pos.jsonl",
+    "recordName": "SSZ.V26.Freq.gammaRec_pos",
+    "sha256": "99a8dccaaba1cc337001660d408ae1eaec0a1f685bd76d996ac4d5694ad47fbf"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-gammarec-pos.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhängigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx und zwei byte-identische Reproduktionsläufe. Separate Negative Controls: 13 benannte theorem-Deklarationen in zwei byte-identischen Läufen, Exit 0/0/0 ohne sorryAx; der erste Syntaxfehlversuch bleibt versioniert. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittprüfung.",
+    "path": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "180b79cb8b326587a6deb1447cf294369e8a955488a2456a818023bb8bcc24cc"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "9dcfa253f7a5f71a0460c048e15b41605bf9367cabb841943899d0b093638b4c"
+    },
+    "result": "Zwei unabhängige Invocationen: AxiomProbe.lean, compile.log, kernel-export.raw.log, axiom-probe.log, target.jsonl und reproduction.json jeweils byte-identisch; Olean-Hashes laut Reports identisch; recordEqualsPin=true, noSorryAx=true, exitCodes compile=0/kernelExport=0/axiomProbe=0. Der Pin stammt aus einem preliminären Exportlauf (--allow-missing-pin, außerhalb des Evidence-Baums, keine Evidenz); Fixed Inputs unverändert. Negative Controls sind separate Evidence mit eigener Revision und ändern diese Ziel-Inputs nicht.",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "7675342492252dc140dd9a0211f65fa8408cc488501555af36991adb7e24e8d5"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "7675342492252dc140dd9a0211f65fa8408cc488501555af36991adb7e24e8d5"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_gammarec_pos_unit.py",
+      "sha256": "14e24772205cc5f03175e0f4e3bbdfba1fa2b656345b79ca259239f3d323ab8d"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-gammarec-pos.md",
+    "reviewer": "v26-gammarec-pos-reviewer (Explore, read-only L0): Turn 1 R1/R2/R4 PASS, keine P0/P1; F1–F6 dokumentiert. Turn 2 bestätigte F1/F3/F4/F5/F6 und erteilte Freigabe mit Auflagen. Die vollständige lokale pending-QA 162/162 schloss F2-full-local-QA; Review/Kuration jetzt verified. Turn 3 prüft finale Hashes vor C1; öffentliche Pre/Post-QA bleibt ausstehend. Compile/Browser/Git-Ausführung durch Reviewer nicht behauptet.",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-gammarec-pos-principles.csv",
+      "sha256": "d8c4bb29bbe71fed547a6835b0b75395519fa8e81514a7a65d2027fa2c101da8"
+    },
+    "historyVerification": {
+      "path": "data/proof-atlas/evidence/v26_freq_gammarec_pos_b64ceaa0_0bf3722/history-verification.json",
+      "sha256": "d73b238f28ffbc024663c1da212ff99868b65ddce8b390d791ca4bdd1e8985c6"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-gammarec-pos.md",
+      "sha256": "409a4e3be92f06ac62a0051c405e4d65541a9bce8fd4c6c6f3e973fa547dea4b"
+    }
+  },
+  "scopeNote": "Exakte Positivität 0 < gammaRec R unter RecipDoppler; direkter Beweis aus gammaRec_eq_div, fSum_pos, hf0 und div_pos, keine Selbstreferenz und keine Verwendung von one_le_gammaRec oder dRec_pos. Negative Controls belegen Semantiken und Gegenbeispiele außerhalb der Struktur. Negatives f0 kann die vereinfachte Rewrite-Formel ungültig machen, während die ursprüngliche Wurzeldefinition positiv bleibt. Keine physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-gammarec-pos.html"
+  }
+}

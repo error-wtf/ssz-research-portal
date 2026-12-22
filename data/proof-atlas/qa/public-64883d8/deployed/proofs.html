@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico">
+<meta name="description" content="Mathematical Proof Library des ERROR.WTF-Forschungsprojekts: vollständiger, durchsuchbarer Bestand aller indexierten Lean-Deklarationen aus error-wtf/beweise mit ehrlich getrennten Qualitätsstufen, kuratierten Einzelseiten und offenen Verpflichtungen.">
+<title>Proofs — Mathematical Proof Library — ERROR.WTF / SSZ Research Portal</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<script defer src="assets/js/site.js?v=20261222.2"></script>
+<script defer src="assets/js/proof-atlas-utils.js?v=20261221.1"></script>
+<style>
+  .pl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+  .pl-stat { background: rgba(88,166,255,0.06); border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; padding: 12px 14px; }
+  .pl-stat .pl-num { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pl-stat .pl-lab { font-size: 0.78rem; color: var(--muted, #9fb0c8); margin-top: 4px; line-height: 1.35; }
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+  .pl-card { background: rgba(88,166,255,0.05); border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .pl-card h3 { margin: 0; font-size: 1rem; }
+  .pl-card p { margin: 0; font-size: 0.85rem; color: var(--muted, #9fb0c8); line-height: 1.45; }
+  .pl-card .pl-count { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .pl-card .pl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .pl-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 10px; }
+  .pl-controls input[type="search"] { flex: 1 1 280px; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(140,160,190,0.3); background: rgba(10,14,20,0.6); color: inherit; font-size: 0.95rem; }
+  .pl-controls select { padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(140,160,190,0.3); background: rgba(10,14,20,0.6); color: inherit; font-size: 0.9rem; min-width: 0; max-width: 100%; }
+  .pl-table-wrap { overflow-x: auto; border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; }
+  .pl-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .pl-table th, .pl-table td { padding: 8px 10px; border-bottom: 1px solid rgba(140,160,190,0.14); text-align: left; vertical-align: top; }
+  .pl-table tr:hover td { background: rgba(88,166,255,0.08); }
+  .pl-table code { font-size: 0.8rem; word-break: break-all; }
+  .pl-status { font-size: 0.85rem; color: var(--muted, #9fb0c8); margin: 8px 0; min-height: 1.2em; }
+  .pl-warn { border: 1px solid rgba(255,190,90,0.45); background: rgba(255,190,90,0.08); border-radius: 10px; padding: 12px 16px; margin-top: 14px; font-size: 0.9rem; line-height: 1.5; }
+  .pl-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(140,160,190,0.35); margin-right: 6px; white-space: nowrap; }
+  .pl-badge.ok { border-color: rgba(90,220,150,0.5); color: #7ee2a8; }
+  .pl-badge.open { border-color: rgba(255,140,140,0.5); color: #ff9d9d; }
+  .pl-levels { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 12px; }
+  .pl-levels th, .pl-levels td { padding: 8px 10px; border-bottom: 1px solid rgba(140,160,190,0.14); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .pl-card h3 code, .pl-card p code { word-break: break-word; overflow-wrap: anywhere; }
+  .pl-levels td.pl-num { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  .pl-ob { border: 1px solid rgba(255,140,140,0.3); background: rgba(255,140,140,0.05); border-radius: 10px; padding: 12px 16px; margin-top: 10px; overflow-wrap: anywhere; }
+  .pl-ob h3 { margin: 0 0 6px; font-size: 0.98rem; overflow-wrap: anywhere; }
+  .pl-ob p { margin: 6px 0 0; font-size: 0.86rem; line-height: 1.5; color: var(--muted, #9fb0c8); overflow-wrap: anywhere; }
+  .pl-ob code { font-size: 0.82rem; word-break: break-word; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="evidence.html">Evidence</a><a href="reproducibility.html">Reproduce</a><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a><a href="atlas.html">Repository Atlas</a></div></details>
+      <a href="strong-field.html">Strong field</a>
+      <a href="tests.html">Tests</a>
+      <a href="repositories.html">Repositories</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <a href="glossary.html">Glossary</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Quelle: <a href="https://github.com/error-wtf/beweise" target="_blank" rel="noopener">error-wtf/beweise</a> · Index-Commit <a id="pl-commit-link" href="proof-atlas.html"><code id="pl-commit">wird geladen …</code></a></span>
+      <h1>Mathematical<br><span class="gradient-text">Proof Library</span></h1>
+      <p class="lead">Zentraler Zugang zu sämtlichen indexierten Lean-Deklarationen des ERROR.WTF-Forschungsprojekts: durchsuchen, nach Fachgebiet und Prüfstatus filtern, kuratierte individuelle Beweisseiten öffnen und offene mathematische Verpflichtungen einsehen. Die Zahlen auf dieser Seite werden beim Laden aus den versionierten JSON-Dateien unter <a href="data/proof-atlas/manifest.json">data/proof-atlas/</a> gerendert; indexierte Deklarationen, automatische Quellcode-Stepper und individuell kuratierte Beweise werden ausdrücklich getrennt ausgewiesen.</p>
+      <div class="actions">
+        <a class="button primary" href="proof-atlas.html">Interactive Proof Atlas öffnen</a>
+        <a class="button" href="#curated">Kuratierte Einzelseiten</a>
+        <a class="button" href="#open">Offene Verpflichtungen</a>
+      </div>
+    </div>
+    <div class="hero-orbit"><span class="orbit-core" id="pl-orbit-count">—</span></div>
+  </header>
+
+  <section id="stats" class="section" aria-labelledby="pl-stats-title">
+    <div class="section-head">
+      <span class="section-kicker">Verifikationsdashboard</span>
+      <h2 id="pl-stats-title">Streng getrennte Prüfzahlen</h2>
+      <p>Indexierung, Kernel-Prüfung, Axiomprüfung, individuelle Kuration und öffentliche Erreichbarkeit sind verschiedene Nachweisstufen. Eine hohe Indexierungszahl ist kein Beweisabschluss; offene Probleme bleiben offen. Maschinenlesbare Quelle: <a href="data/proof-atlas/work-queue.json">work-queue.json</a> · <a href="data/proof-atlas/manifest.json">manifest.json</a>.</p>
+    </div>
+    <div class="pl-stats">
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-indexed">—</div><div class="pl-lab">indexierte Deklarationen (<span id="pl-stat-files">—</span> Lean-Dateien)</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-thmlemma">—</div><div class="pl-lab">Theoreme &amp; Lemmata im Index</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-curated">—</div><div class="pl-lab">individuell kuratiert, 14/14 öffentlich verifiziert</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-typeverified">—</div><div class="pl-lab">Kernel-Typ verifiziert (type_verified)</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-axioms">—</div><div class="pl-lab">Axiom-geprüft (axioms_checked)</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-public">—</div><div class="pl-lab">öffentlich per HTTP 200 + Content-Hash verifiziert</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-nanoda">—</div><div class="pl-lab">Nanoda-geprüfte Theoreme im Replay-Receipt</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-open">—</div><div class="pl-lab">offene mathematische Verpflichtungen</div></div>
+    </div>
+    <noscript><p class="pl-status">Diese Übersicht rendert ihre Zahlen beim Laden aus den versionierten JSON-Dateien. Ohne JavaScript sind <a href="data/proof-atlas/manifest.json">manifest.json</a>, <a href="data/proof-atlas/work-queue.json">work-queue.json</a> und <a href="data/proof-atlas/curation-index.json">curation-index.json</a> die maßgebliche Quelle.</p></noscript>
+  </section>
+
+  <section id="search" class="section" aria-labelledby="pl-search-title">
+    <div class="section-head">
+      <span class="section-kicker">Beweisbibliothek</span>
+      <h2 id="pl-search-title">Alle indexierten Deklarationen durchsuchen</h2>
+      <p>Suche über Name, qualifizierten Lean-Namen und Quelldatei aus dem vollständigen Index aller Fachgebiete. Jeder Treffer verlinkt in den interaktiven Proof Atlas (Deep-Link), zur Originalquelle auf GitHub und — sofern vorhanden — zur individuell kuratierten Einzelseite.</p>
+      <p class="pl-status" id="pl-registers">Vollständige maschinenlesbare Register: <a href="data/proof-atlas/modules.json">Modulbestand inklusive Dateien ohne Deklarationen</a> · <a href="data/proof-atlas/source-coverage.json">Source-Coverage-Abgleich</a> · <a href="data/proof-atlas/domains/ssz-versions.json">historische Versionsdomain</a> · <a href="data/proof-atlas/manifest.json">Manifest</a>.</p>
+    </div>
+    <div class="pl-controls">
+      <input type="search" id="pl-q" placeholder="Theorem, Formel, Lemma oder Datei suchen …" aria-label="Deklarationen durchsuchen" autocomplete="off">
+      <select id="pl-kind" aria-label="Deklarationsart filtern">
+        <option value="">Alle Arten</option>
+        <option value="theorem">theorem</option>
+        <option value="lemma">lemma</option>
+        <option value="def">def</option>
+        <option value="structure">structure</option>
+        <option value="inductive">inductive</option>
+        <option value="abbrev">abbrev</option>
+      </select>
+      <select id="pl-domain" aria-label="Fachgebiet filtern">
+        <option value="">Alle Fachgebiete</option>
+        <option value="rh">rh — Riemann &amp; Zahlentheorie</option>
+        <option value="ssz-core">ssz-core — Segmented Spacetime Kern</option>
+        <option value="ssz-m1">ssz-m1 — M1 &amp; Variationsrechnung</option>
+        <option value="ssz-v26-v27">ssz-v26-v27 — Euler &amp; Sagnac</option>
+        <option value="ssz-versions">ssz-versions — Historische Fassungen</option>
+        <option value="mathverify">mathverify — Mathverify-Arbeitsbestand</option>
+        <option value="other">other — Weitere Bereiche</option>
+      </select>
+      <select id="pl-module" aria-label="Modul/Datei filtern">
+        <option value="">Alle Module</option>
+      </select>
+      <select id="pl-curation" aria-label="Kurationsstatus filtern">
+        <option value="">Alle Status</option>
+        <option value="curated">Individuell kuratiert</option>
+        <option value="open">Kuration noch offen</option>
+      </select>
+      <select id="pl-pagesize" aria-label="Einträge pro Seite">
+        <option value="50">50 / Seite</option>
+        <option value="100" selected>100 / Seite</option>
+        <option value="250">250 / Seite</option>
+        <option value="500">500 / Seite</option>
+      </select>
+    </div>
+    <p class="pl-status" id="pl-search-status">Vollständiger Index wird geladen — alle Deklarationen werden durchblätterbar bereitgestellt …</p>
+    <div id="pl-pager-top" class="pl-controls" style="align-items:center;margin:0.5rem 0;" hidden>
+      <button type="button" class="nav-button" id="pl-first" aria-label="Erste Seite">⏮</button>
+      <button type="button" class="nav-button" id="pl-prev" aria-label="Vorherige Seite">◀ Zurück</button>
+      <span id="pl-page-info" class="pl-status" style="margin:0;">Seite 1 / 1</span>
+      <input type="number" id="pl-page-input" min="1" value="1" aria-label="Seitenzahl" style="width:5.5rem;">
+      <button type="button" class="nav-button" id="pl-next" aria-label="Nächste Seite">Weiter ▶</button>
+      <button type="button" class="nav-button" id="pl-last" aria-label="Letzte Seite">⏭</button>
+    </div>
+    <div class="pl-table-wrap" id="pl-results-wrap" hidden>
+      <table class="pl-table">
+        <thead><tr><th>Deklaration</th><th>Art</th><th>Gebiet</th><th>Status</th><th>Quelle</th><th>Zugänge</th></tr></thead>
+        <tbody id="pl-results"></tbody>
+      </table>
+    </div>
+    <div id="pl-pager-bottom" class="pl-controls" style="align-items:center;margin:0.75rem 0 0;" hidden>
+      <button type="button" class="nav-button" id="pl-prev-b" aria-label="Vorherige Seite">◀ Zurück</button>
+      <span id="pl-page-info-b" class="pl-status" style="margin:0;">Seite 1 / 1</span>
+      <button type="button" class="nav-button" id="pl-next-b" aria-label="Nächste Seite">Weiter ▶</button>
+    </div>
+  </section>
+
+  <section id="domains" class="section" aria-labelledby="pl-domains-title">
+    <div class="section-head">
+      <span class="section-kicker">Fachgebietsübersicht</span>
+      <h2 id="pl-domains-title">Forschungsgebiete im Index</h2>
+      <p>Die Zählungen stammen aus <a href="data/proof-atlas/manifest.json">manifest.json</a> (Index-Stand des gepinnten Quell-Commits). Ein Klick auf „Suchen“ filtert die Bibliothek oben nach dem Gebiet.</p>
+    </div>
+    <div class="pl-grid">
+      <article class="pl-card"><h3>Riemann &amp; Zahlentheorie</h3><p>RH-Zweig: Mellin-/Laplace-Kerne, Eta-Fortsetzung, Vaughan-Zerlegung, harmonisch gewichtete Mertens-Funktion. Der unbedingte arithmetische Producer bleibt offen.</p><p><span class="pl-count" id="pl-dom-rh">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="rh">Suchen</button></div></article>
+      <article class="pl-card"><h3>Segmented Spacetime</h3><p>SSZ-Kern: Metrik, Segmentierung, Uhrenraten, Schwarzschild-Vergleich. Mathematische Identitäten, Modellannahmen und Empirie bleiben getrennt.</p><p><span class="pl-count" id="pl-dom-ssz-core">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="ssz-core">Suchen</button></div></article>
+      <article class="pl-card"><h3>M1 &amp; Variationsrechnung</h3><p>Funktionale, Kapazität, Feldschranken, Straffheit und Kompaktheit. Die ursprünglichen analytischen Zieltypen sind nicht nachträglich abgeschwächt.</p><p><span class="pl-count" id="pl-dom-ssz-m1">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="ssz-m1">Suchen</button></div></article>
+      <article class="pl-card"><h3>Euler &amp; Sagnac</h3><p>V26/V27: diskrete Tick-Systeme, diophantische Closure, rationale Lorentz-Gruppe, Euler-Transformation. Numerik ersetzt keinen formalen Beweis.</p><p><span class="pl-count" id="pl-dom-ssz-v26-v27">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="ssz-v26-v27">Suchen</button></div></article>
+      <article class="pl-card"><h3>Historische Fassungen</h3><p>Ältere und parallele Dateifassungen desselben Repositories. Historische Stände bleiben sichtbar und werden nicht durch neuere Versionen unsichtbar gemacht.</p><p><span class="pl-count" id="pl-dom-ssz-versions">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="ssz-versions">Suchen</button></div></article>
+      <article class="pl-card"><h3>Mathverify-Arbeitsbestand</h3><p>Arbeitsmodule der Mathverify-Kette, u. a. die TotDeriv-Slot-Konvention (a1, a4, a3, a3closed, a3_eq_closed) mit kuratierten Einzelseiten.</p><p><span class="pl-count" id="pl-dom-mathverify">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="mathverify">Suchen</button></div></article>
+      <article class="pl-card"><h3>Weitere Forschungsbereiche</h3><p>Übrige indexierte Deklarationen außerhalb der genannten Gebiete, einschließlich gegengeprüfter Modulbestände.</p><p><span class="pl-count" id="pl-dom-other">—</span> Deklarationen</p><div class="pl-links"><a class="button" href="proof-atlas.html">Im Atlas öffnen</a><button class="nav-button" data-pl-domain="other">Suchen</button></div></article>
+    </div>
+  </section>
+
+  <section id="curated" class="section" aria-labelledby="pl-curated-title">
+    <div class="section-head">
+      <span class="section-kicker">Individuelle Ausarbeitung</span>
+      <h2 id="pl-curated-title">Kuratierte individuelle Beweisseiten</h2>
+      <p id="pl-curated-lead">Jede dieser Seiten enthält eine individuelle mathematische Erklärung, vollständige Herleitung, passende interaktive Visualisierung, Proof Player, originalen Lean-Code, formale Abhängigkeiten und unabhängig geprüfte Prüfbelege. Die Liste wird aus <a href="data/proof-atlas/curation-index.json">curation-index.json</a> gerendert; der vollständige Abarbeitungsstand aller übrigen Deklarationen steht in der <a href="data/proof-atlas/work-queue.json">Aufgabenwarteschlange</a>.</p>
+      <p class="pl-status" id="pl-curated-pages">Kurationsdatensätze und geteilte HTML-Seiten werden getrennt gezählt …</p>
+    </div>
+    <div class="pl-grid" id="pl-curated"><p class="pl-status">Kuratierte Einzelseiten werden geladen …</p></div>
+    <noscript><p class="pl-status">Ohne JavaScript: die vollständige Liste kuratierter Einzelseiten steht in <a href="data/proof-atlas/curation-index.json">data/proof-atlas/curation-index.json</a> (Feld <code>detailPage.path</code> je Eintrag).</p></noscript>
+  </section>
+
+  <section id="levels" class="section" aria-labelledby="pl-levels-title">
+    <div class="section-head">
+      <span class="section-kicker">Wissenschaftliche Ehrlichkeit</span>
+      <h2 id="pl-levels-title">Qualitätsstufen — getrennt ausgewiesen</h2>
+      <p>Diese Stufen dürfen nicht vermischt werden. Die Zahlen werden live aus den versionierten JSON-Dateien gerendert.</p>
+    </div>
+    <div class="pl-table-wrap">
+    <table class="pl-levels">
+      <thead><tr><th>Stufe</th><th>Bedeutung</th><th>Aktueller Stand</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Indexiert</strong></td><td>Deklaration aus den Lean-Quellen erfasst (Name, Art, Datei, Zeile, Quell-Hash). Keine Aussage über Beweiserklärung.</td><td class="pl-num" id="pl-lvl-indexed">—</td></tr>
+        <tr><td><strong>Kernel-Typ verifiziert</strong></td><td>Elaborierter Typ aus einem tatsächlichen Kernel-Export zugeordnet (type_verified, deps_checked).</td><td class="pl-num" id="pl-lvl-kernel">—</td></tr>
+        <tr><td><strong>Axiom-geprüft</strong></td><td>Transitive Axiombasis geprüft (axioms_checked, kernel_receipt); Whitelist: propext, Classical.choice, Quot.sound.</td><td class="pl-num" id="pl-lvl-axioms">—</td></tr>
+        <tr><td><strong>Individuell kuratiert</strong></td><td>Eigene Einzelseite mit Erklärung, vollständiger Herleitung, unabhängigem Review, passender interaktiver Visualisierung und Proof Player.</td><td class="pl-num" id="pl-lvl-curated">—</td></tr>
+        <tr><td><strong>Öffentlich verifiziert</strong></td><td>Echter HTTP-200-Nachweis von der Pages-URL mit byte-identischem Content-Hash (publicly_reachable).</td><td class="pl-num" id="pl-lvl-public">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pl-warn"><strong>Wichtig:</strong> Automatisch erzeugte Quellcode-Stepper (<span id="pl-lvl-steppers">—</span>) und automatisch zugewiesene Visualisierungs-Kategorien sind <strong>keine</strong> individuelle mathematische Kuration und werden auf dieser Seite nicht als solche gezählt. Eine grüne CI, ein Git-Push oder ein erfolgreicher Workflow schließen keine offene mathematische Verpflichtung. Maschinenlesbare Nachweise: <a href="data/proof-atlas/work-queue.json">work-queue.json</a> · <a href="data/proof-atlas/queue-items.json">queue-items.json</a> · <a href="data/proof-atlas/open-obligations.json">open-obligations.json</a>.</div>
+  </section>
+
+  <section id="open" class="section" aria-labelledby="pl-open-title">
+    <div class="section-head">
+      <span class="section-kicker">Forschungsfront</span>
+      <h2 id="pl-open-title">Offene mathematische Verpflichtungen</h2>
+      <p>Aus <a href="data/proof-atlas/open-obligations.json">open-obligations.json</a>. Offene Probleme bleiben offen — kein Deployment und kein Statusfeld schließt sie administrativ.</p>
+    </div>
+    <div id="pl-open-list"><p class="pl-status">Offene Verpflichtungen werden geladen …</p></div>
+  </section>
+
+  <section id="next" class="section" aria-labelledby="pl-next-title">
+    <div class="section-head">
+      <span class="section-kicker">Weiterführende Zugänge</span>
+      <h2 id="pl-next-title">Explorer, Prüfung und Archiv</h2>
+    </div>
+    <div class="pl-grid">
+      <article class="pl-card"><h3>Interactive Proof Atlas</h3><p>Der vollständige interaktive Explorer über denselben Datenbestand: Verifikationsdashboard, Deklarationstabelle, Proof Player, Abhängigkeitsgraph, PTATG-Tensorlabor und Mellin-Kern-Labor.</p><div class="pl-links"><a class="button primary" href="proof-atlas.html">Proof Atlas öffnen</a></div></article>
+      <article class="pl-card"><h3>Evidence &amp; Tests</h3><p>Formale Prüfbelege, Replay-Quittungen, Nanoda-Nachweise und Testübersichten des Portals.</p><div class="pl-links"><a class="button" href="evidence.html">Evidence</a><a class="button" href="tests.html">Tests</a></div></article>
+      <article class="pl-card"><h3>Repository &amp; Archiv</h3><p>Quell-Repositories, Repository-Atlas und historische Fassungen inklusive Versionsdomain.</p><div class="pl-links"><a class="button" href="repositories.html">Repositories</a><a class="button" href="atlas.html">Repository Atlas</a></div></article>
+      <article class="pl-card"><h3>Startseite &amp; Glossar</h3><p>Zurück zur Übersicht mit der Proof-Bibliotheks-Vorschau und zum Symbol- und Begriffsglossar.</p><div class="pl-links"><a class="button" href="index.html#proof-library">Startseite: Proof Library</a><a class="button" href="glossary.html">Glossar</a></div></article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-inner">
+  <div><strong>ERROR.WTF · SSZ Research Portal</strong><p>Proof Library — indexierte Deklarationen, kuratierte Einzelseiten und offene Verpflichtungen aus error-wtf/beweise. Zahlen aus versionierten JSON-Dateien; offene Probleme bleiben offen.</p></div>
+  <div><a href="proof-atlas.html">Proof Atlas</a><br><a href="evidence.html">Evidence</a><br><a href="tests.html">Tests</a></div>
+  <div><a href="index.html">Overview</a><br><a href="repositories.html">Repositories</a><br><a href="https://github.com/error-wtf/beweise" target="_blank" rel="noopener">beweise ↗</a></div>
+</div></footer>
+
+<script>
+(function () {
+  "use strict";
+  /* PAUtils (proof-atlas-utils.js) is loaded with defer and therefore only
+     available after parsing; resolve every helper lazily at call time so the
+     security-relevant validators are always the real ones, never fallbacks. */
+  function U() { return window.PAUtils || {}; }
+  function esc(v) { var u = U(); return u.esc ? u.esc(v) : String(v == null ? "" : v); }
+  function safeExternalUrl(v, opts) { var u = U(); return u.safeExternalUrl ? u.safeExternalUrl(v, opts) : ""; }
+  function safeCuratedPagePath(v) { var u = U(); return u.safeCuratedPagePath ? u.safeCuratedPagePath(v) : ""; }
+  function safeAnchor(v) { var u = U(); return u.safeAnchor ? u.safeAnchor(v) : ""; }
+  function deepLinkHash(id) { var u = U(); return u.deepLinkHash ? u.deepLinkHash(id) : "#id=" + encodeURIComponent(String(id == null ? "" : id)); }
+
+  var DOMAINS = ["rh", "ssz-core", "ssz-m1", "ssz-v26-v27", "ssz-versions", "mathverify", "other"];
+  var DOMAIN_LABEL = {
+    "rh": "Riemann & Zahlentheorie", "ssz-core": "SSZ Kern", "ssz-m1": "M1 & Variationsrechnung",
+    "ssz-v26-v27": "Euler & Sagnac", "ssz-versions": "Historische Fassungen",
+    "mathverify": "Mathverify", "other": "Weitere Bereiche"
+  };
+  var state = { manifest: null, wq: null, curated: null, obligations: null, modules: null,
+                domainItems: null, domainError: null, curatedById: new Map(),
+                hits: [], page: 1, pageSize: 100 };
+
+  function $(id) { return document.getElementById(id); }
+  function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
+
+  function loadJSON(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + " → HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function fmt(n) {
+    return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("de-DE") : "—";
+  }
+
+  function renderCommit() {
+    var m = state.manifest;
+    if (!m) return;
+    var short = m.shortCommit || (m.commit || "").slice(0, 7) || "—";
+    setText("pl-commit", short);
+    var url = safeExternalUrl("https://github.com/error-wtf/beweise/commit/" + String(m.commit || ""));
+    var link = $("pl-commit-link");
+    if (link && url) { link.href = url; link.target = "_blank"; link.rel = "noopener"; }
+    setText("pl-orbit-count", fmt(m.indexed && m.indexed.declarations));
+  }
+
+  function renderStats() {
+    var m = state.manifest, wq = state.wq, oo = state.obligations;
+    if (m && m.indexed) {
+      setText("pl-stat-indexed", fmt(m.indexed.declarations));
+      setText("pl-stat-files", fmt(m.indexed.leanFiles));
+      setText("pl-stat-thmlemma", fmt(m.indexed.theoremsAndLemmas));
+      setText("pl-lvl-indexed", fmt(m.indexed.declarations));
+      var bd = m.indexed.byDomain || {};
+      DOMAINS.forEach(function (d) {
+        var el = $("pl-dom-" + d);
+        if (el) el.textContent = fmt(bd[d] ? bd[d].declarations : 0);
+      });
+    }
+    if (m && m.replayReceipt) {
+      setText("pl-stat-nanoda", fmt(m.replayReceipt.nanodaTheorems));
+    }
+    if (wq) {
+      var ft = wq.fieldTotals || {};
+      setText("pl-stat-curated", fmt(wq.fullyComplete14of14) + (wq.curationRecords != null ? " / " + fmt(wq.curationRecords) : ""));
+      setText("pl-stat-typeverified", fmt(ft.type_verified));
+      setText("pl-stat-axioms", fmt(ft.axioms_checked));
+      setText("pl-stat-public", fmt(ft.publicly_reachable));
+      setText("pl-lvl-kernel", fmt(ft.type_verified) + " / " + fmt(ft.deps_checked));
+      setText("pl-lvl-axioms", fmt(ft.axioms_checked) + " / " + fmt(ft.kernel_receipt));
+      setText("pl-lvl-curated", fmt(wq.fullyComplete14of14) + " / " + fmt(wq.curationRecords));
+      setText("pl-lvl-public", fmt(ft.publicly_reachable));
+      setText("pl-lvl-steppers", fmt(wq.sourceDerivedPlayersBuilt));
+    }
+    if (oo && Array.isArray(oo.items)) {
+      setText("pl-stat-open", fmt(oo.items.length));
+    }
+  }
+
+  function renderCurated() {
+    var host = $("pl-curated");
+    if (!host) return;
+    var c = state.curated;
+    if (!c || !Array.isArray(c.items)) {
+      host.innerHTML = '<p class="pl-status">curation-index.json konnte nicht geladen werden — maßgeblich ist die JSON-Datei selbst.</p>';
+      return;
+    }
+    var wq = state.wq || {};
+    var lead = $("pl-curated-lead");
+    if (lead && wq.fullyComplete14of14 != null && !lead.dataset.annotated) {
+      lead.dataset.annotated = "1";
+      lead.insertAdjacentHTML("afterbegin", "<strong>" + esc(fmt(wq.fullyComplete14of14)) + " von " + esc(fmt(wq.curationRecords)) +
+        " kuratierten Datensätzen sind vollständig (14/14) und öffentlich verifiziert.</strong> ");
+    }
+    state.curatedById = new Map();
+    var pagePaths = new Set();
+    var html = [];
+    c.items.forEach(function (it) {
+      if (it && it.id) state.curatedById.set(it.id, it);
+      var path = safeCuratedPagePath(it && it.detailPage && it.detailPage.path);
+      if (path) pagePaths.add(path);
+      var anchor = safeAnchor(it && it.detailPage && it.detailPage.anchor) || "theorem-detail";
+      var href = path ? (path + "#" + anchor) : "";
+      html.push('<article class="pl-card">' +
+        '<h3><code>' + esc(it.fullName || it.id) + '</code></h3>' +
+        '<p><span class="pl-badge ok">individuell kuratiert</span><span class="pl-badge">' + esc(DOMAIN_LABEL[it.domain] || it.domain || "—") + '</span></p>' +
+        '<p>Queue-Item <code>' + esc(it.id) + '</code></p>' +
+        '<div class="pl-links">' + (href ? '<a class="button primary" href="' + esc(href) + '">Einzelseite öffnen</a>' : '<span class="pl-status">Kein validierbarer Seitenpfad</span>') +
+        '</div></article>');
+    });
+    setText("pl-curated-pages", fmt(c.items.length) + " Kurationsdatensätze auf " + fmt(pagePaths.size) +
+      " HTML-Seiten; geteilte Seiten bei nachweisbar byte-identischen Quellen werden nicht doppelt gezählt.");
+    host.innerHTML = html.join("") || '<p class="pl-status">Derzeit keine kuratierten Einzelseiten.</p>';
+  }
+
+  function renderOpen() {
+    var host = $("pl-open-list");
+    if (!host) return;
+    var oo = state.obligations;
+    if (!oo || !Array.isArray(oo.items)) {
+      host.innerHTML = '<p class="pl-status">open-obligations.json konnte nicht geladen werden — maßgeblich ist die JSON-Datei selbst.</p>';
+      return;
+    }
+    host.innerHTML = oo.items.map(function (it) {
+      return '<article class="pl-ob"><h3>' + esc(it.title || it.id) + ' <span class="pl-badge open">' + esc(it.status || "OPEN") + '</span></h3>' +
+        (it.statement ? '<p><code>' + esc(it.statement) + '</code></p>' : "") +
+        (it.notes ? '<p>' + esc(it.notes) + '</p>' : "") + '</article>';
+    }).join("") || '<p class="pl-status">Derzeit keine eingetragenen offenen Verpflichtungen.</p>';
+  }
+
+  function populateModules(items) {
+    var sel = $("pl-module");
+    if (!sel || sel.dataset.populated === "1") return;
+    var counts = new Map();
+    items.forEach(function (it) {
+      var f = String(it.file || "");
+      if (!f) return;
+      counts.set(f, (counts.get(f) || 0) + 1);
+    });
+    var registered = state.modules && Array.isArray(state.modules.modules)
+      ? state.modules.modules.map(function (m) { return String(m.file || ""); }).filter(Boolean).sort()
+      : Array.from(counts.keys()).sort();
+    var opts = ['<option value="">Alle Module (' + esc(fmt(registered.length)) + ' Lean-Dateien)</option>'];
+    registered.forEach(function (f) {
+      var count = counts.get(f) || 0;
+      var zero = state.modules && count === 0;
+      opts.push('<option value="' + esc(f) + '"' + (zero ? ' data-zero-declarations="true" disabled' : '') + '>' +
+        esc(f) + ' (' + esc(fmt(count)) + ' Deklarationen)</option>');
+    });
+    sel.innerHTML = opts.join("");
+    sel.dataset.populated = "1";
+  }
+
+  function ensureDomains() {
+    if (state.domainItems) return Promise.resolve(state.domainItems);
+    if (state.domainError) return Promise.reject(state.domainError);
+    var status = $("pl-search-status");
+    if (status) status.textContent = "Suchindex wird geladen (7 Fachgebiets-Dateien) …";
+    return Promise.all(DOMAINS.map(function (d) {
+      return loadJSON("data/proof-atlas/domains/" + encodeURIComponent(d) + ".json").then(function (data) {
+        var items = Array.isArray(data.items) ? data.items : [];
+        return items.map(function (it) { it.__domain = d; return it; });
+      });
+    })).then(function (lists) {
+      state.domainItems = lists.reduce(function (acc, l) { return acc.concat(l); }, []);
+      populateModules(state.domainItems);
+      return state.domainItems;
+    }).catch(function (err) {
+      state.domainError = err;
+      if (status) status.textContent = "Suchindex konnte nicht geladen werden: " + esc(String(err && err.message || err));
+      throw err;
+    });
+  }
+
+  function renderPage() {
+    var tbody = $("pl-results");
+    var wrap = $("pl-results-wrap");
+    var status = $("pl-search-status");
+    var pagerTop = $("pl-pager-top");
+    var pagerBot = $("pl-pager-bottom");
+    if (!tbody || !wrap) return;
+    var items = state.hits || [];
+    var total = items.length;
+    var pages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page < 1) state.page = 1;
+    if (state.page > pages) state.page = pages;
+    var start = (state.page - 1) * state.pageSize;
+    var end = Math.min(total, start + state.pageSize);
+    var slice = items.slice(start, end);
+
+    var m = state.manifest || {};
+    var commit = m.commit || "";
+    var rows = slice.map(function (it) {
+      var curated = state.curatedById.get(it.id);
+      var links = [];
+      if (curated) {
+        var path = safeCuratedPagePath(curated.detailPage && curated.detailPage.path);
+        var anchor = safeAnchor(curated.detailPage && curated.detailPage.anchor) || "theorem-detail";
+        if (path) links.push('<a href="' + esc(path + "#" + anchor) + '">Einzelseite</a>');
+      }
+      links.push('<a href="proof-atlas.html' + esc(deepLinkHash(it.id)) + '">Atlas</a>');
+      var gh = safeExternalUrl("https://github.com/error-wtf/beweise/blob/" + encodeURIComponent(commit) + "/" + String(it.file || "") + (it.line ? "#L" + String(it.line) : ""));
+      if (gh) links.push('<a href="' + esc(gh) + '" target="_blank" rel="noopener">Quelle ↗</a>');
+      var badge = curated
+        ? '<span class="pl-badge ok">kuratiert</span>'
+        : '<span class="pl-badge">indexiert</span>';
+      return "<tr><td><code>" + esc(it.fullName || it.name || it.id) + "</code></td>" +
+        "<td>" + esc(it.kind || "—") + "</td>" +
+        "<td>" + esc(DOMAIN_LABEL[it.__domain] || it.__domain || "—") + "</td>" +
+        "<td>" + badge + "</td>" +
+        "<td><code>" + esc((it.file || "") + (it.line ? ":" + it.line : "")) + "</code></td>" +
+        "<td>" + links.join(" · ") + "</td></tr>";
+    });
+    tbody.innerHTML = rows.join("");
+    wrap.hidden = total === 0;
+    if (pagerTop) pagerTop.hidden = total === 0;
+    if (pagerBot) pagerBot.hidden = total === 0;
+    var pText = "Seite " + fmt(state.page) + " / " + fmt(pages) + " · Einträge " + fmt(total === 0 ? 0 : start + 1) + "–" + fmt(end) + " von " + fmt(total);
+    setText("pl-page-info", pText);
+    setText("pl-page-info-b", pText);
+    var pIn = $("pl-page-input");
+    if (pIn) { pIn.max = String(pages); pIn.value = String(state.page); }
+    ["pl-first", "pl-prev", "pl-prev-b"].forEach(function (id) { var b = $(id); if (b) b.disabled = state.page <= 1; });
+    ["pl-next", "pl-next-b", "pl-last"].forEach(function (id) { var b = $(id); if (b) b.disabled = state.page >= pages; });
+    if (status) {
+      status.textContent = total === 0
+        ? "Keine Treffer für diese Filterkombination."
+        : fmt(total) + " Deklarationen vollständig durchblätterbar (keine 100-Treffer-Kappung).";
+    }
+  }
+
+  function runSearch(resetPage) {
+    var q = ($("pl-q") || {}).value || "";
+    var kind = ($("pl-kind") || {}).value || "";
+    var dom = ($("pl-domain") || {}).value || "";
+    var mod = ($("pl-module") || {}).value || "";
+    var cur = ($("pl-curation") || {}).value || "";
+    var ps = parseInt((($("pl-pagesize") || {}).value || "100"), 10);
+    state.pageSize = (isFinite(ps) && ps > 0) ? ps : 100;
+    ensureDomains().then(function (items) {
+      var needle = q.trim().toLowerCase();
+      state.hits = items.filter(function (it) {
+        if (kind && it.kind !== kind) return false;
+        if (dom && it.__domain !== dom) return false;
+        if (mod && String(it.file || "") !== mod) return false;
+        if (cur === "curated" && !state.curatedById.has(it.id)) return false;
+        if (cur === "open" && state.curatedById.has(it.id)) return false;
+        if (!needle) return true;
+        return String(it.name || "").toLowerCase().indexOf(needle) >= 0 ||
+               String(it.fullName || "").toLowerCase().indexOf(needle) >= 0 ||
+               String(it.file || "").toLowerCase().indexOf(needle) >= 0;
+      });
+      if (resetPage !== false) state.page = 1;
+      renderPage();
+    }).catch(function () { /* Statusmeldung steht bereits */ });
+  }
+
+  var debounceTimer = null;
+  function onSearchInput() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function () { runSearch(true); }, 250);
+  }
+
+  function gotoPage(p) {
+    var pages = Math.max(1, Math.ceil((state.hits || []).length / state.pageSize));
+    state.page = Math.max(1, Math.min(pages, p));
+    renderPage();
+  }
+
+  function init() {
+    renderCommit();
+    var q = $("pl-q"), kind = $("pl-kind"), dom = $("pl-domain"), mod = $("pl-module"), cur = $("pl-curation"), ps = $("pl-pagesize");
+    if (q) q.addEventListener("input", onSearchInput);
+    if (kind) kind.addEventListener("change", function () { runSearch(true); });
+    if (dom) dom.addEventListener("change", function () { runSearch(true); });
+    if (mod) mod.addEventListener("change", function () { runSearch(true); });
+    if (cur) cur.addEventListener("change", function () { runSearch(true); });
+    if (ps) ps.addEventListener("change", function () { runSearch(true); });
+    if ($("pl-first")) $("pl-first").addEventListener("click", function () { gotoPage(1); });
+    if ($("pl-prev")) $("pl-prev").addEventListener("click", function () { gotoPage(state.page - 1); });
+    if ($("pl-next")) $("pl-next").addEventListener("click", function () { gotoPage(state.page + 1); });
+    if ($("pl-last")) $("pl-last").addEventListener("click", function () { gotoPage(Math.ceil((state.hits || []).length / state.pageSize)); });
+    if ($("pl-prev-b")) $("pl-prev-b").addEventListener("click", function () { gotoPage(state.page - 1); });
+    if ($("pl-next-b")) $("pl-next-b").addEventListener("click", function () { gotoPage(state.page + 1); });
+    if ($("pl-page-input")) $("pl-page-input").addEventListener("change", function (e) { gotoPage(parseInt(e.target.value, 10) || 1); });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pl-domain]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var d = btn.getAttribute("data-pl-domain") || "";
+        if (dom) dom.value = d;
+        runSearch(true);
+        var target = $("search");
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    Promise.all([
+      loadJSON("data/proof-atlas/manifest.json"),
+      loadJSON("data/proof-atlas/work-queue.json"),
+      loadJSON("data/proof-atlas/curation-index.json"),
+      loadJSON("data/proof-atlas/open-obligations.json"),
+      loadJSON("data/proof-atlas/modules.json")
+    ]).then(function (results) {
+      state.manifest = results[0];
+      state.wq = results[1];
+      state.curated = results[2];
+      state.obligations = results[3];
+      state.modules = results[4];
+      renderCommit();
+      renderStats();
+      renderCurated();
+      renderOpen();
+      runSearch(true);
+    }).catch(function (err) {
+      var status = $("pl-search-status");
+      if (status) status.textContent = "Portal-Daten konnten nicht geladen werden: " + esc(String(err && err.message || err)) + " — maßgeblich sind die JSON-Dateien unter data/proof-atlas/.";
+      var host = $("pl-curated");
+      if (host) host.innerHTML = '<p class="pl-status">Ladefehler — maßgeblich ist <a href="data/proof-atlas/curation-index.json">curation-index.json</a>.</p>';
+      var open = $("pl-open-list");
+      if (open) open.innerHTML = '<p class="pl-status">Ladefehler — maßgeblich ist <a href="data/proof-atlas/open-obligations.json">open-obligations.json</a>.</p>';
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

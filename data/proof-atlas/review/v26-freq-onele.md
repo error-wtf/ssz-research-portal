@@ -183,3 +183,31 @@ Beispiele und Gegenbeispiele, die deklarationsbezogenen Kernel-/Axiom-Fakten am 
 (Browser-QA separat). Nicht verifiziert und nicht behauptet: physikalische Uhrenselektion,
 Messanordnung, empirische Bestätigung, Beschleunigungsrekonstruktion/Eigenzeitintegral
 (andere Einheiten), Nanoda-Replay, externe Drittprüfung, RH/M1/SSZ-Aussagen.
+
+### Nachprüfung der Korrektur durch denselben Reviewer (Turn 3, read-only)
+
+Der Reviewer hat die Korrektur unabhängig bestätigt:
+
+- **onele-Seite: PASS.** Neuer SHA-256 `c76c0c7a…e148` selbst nachgerechnet und bestätigt;
+  Text jetzt „gammaRec steht in Zeile 50“, „Zeile 51“ kommt 0-mal vor; Zeile 50 gegen die
+  Quelle verifiziert. Diff-Umfang gegen die früheren Audit-Baselines: **genau ein
+  abweichendes Zeichen** (51→50) im sichtbaren Text und im Roh-HTML, alle übrigen
+  Textblöcke, Headings und `<pre>`-Blöcke identisch, Dateilänge unverändert; eingebettete
+  Lean-Quelle byte-identisch; Quelldatei unverändert (`b64ceaa0…d82`).
+- **betarec-Schwester-Seite: PASS (Current State).** Neuer SHA-256 `df983d13…1ec9`
+  bestätigt; alle vier Zeilenangaben (47 β, 50 γ, 53 D, 58 fSum_pos) gegen die Quelle
+  verifiziert und korrekt; kein „Zeile 51“ mehr; eingebettete Quelle byte-identisch.
+  Einschränkung des Reviewers: der Diff-Umfang der betarec-Seite ist für ihn nicht
+  unabhängig reproduzierbar (keine eigene Baseline, kein Git-Zugriff); die
+  Current-State-Prüfungen sind vollständig grün, die Ein-Zeilen-Änderung ist zusätzlich
+  per `git diff` des Coordinators belegt.
+- **Neuer Minor-Befund (P2, zurückgestellt mit Begründung):** Die betarec-Seite zitiert
+  ihr Theorem als „Zeilen 103–109“ (Header, GitHub-Link, Abschnitt 7), das Theorem belegt
+  exakt 103–108 (Zeile 109 ist leer). Disposition: als inklusive Bereichsangabe mit
+  leerer Schlusszeile bereits in der betarec-Eigenreview (P2-1) geschlossen dokumentiert;
+  Inhalt exakt, keine falsche mathematische Aussage. Die Präzisierung auf „103–108“ ist
+  für den nächsten Wartungszyklus vorgesehen, der diese Seite ohnehin anfasst (konkreter
+  Wiedereinstieg im Handover vermerkt); sie wird nicht in einem weiteren separaten
+  Evidenz-Zyklus allein dafür ausgerollt. Der inline-`<script>`-Block beider Seiten war
+  für den Reviewer nicht byte-verglichen (keine alte Roh-Baseline); Coordinator-seitig
+  sind `node --check` und Playwright-Smoke-Tests beider Seiten nach der Korrektur grün.

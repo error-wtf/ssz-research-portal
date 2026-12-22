@@ -1,6 +1,6 @@
 # Delta-Review — native Portal-Shell und vollständige Bestandsinventur
 
-**Stand:** 2026-12-22T19:39:25Z (Fixed-Input-Revision `r5`, metadatenkorrigiert; Code-/Asset-Inputs identisch mit `r4`)
+**Stand:** 2026-12-22T20:02:10Z (Shell-Batch öffentlich verifiziert; Fixed-Input-Revision `r5`, Code-/Asset-Inputs identisch mit dem reviewten `r4`)
 
 **Portal-Ausgangscommit:** `c801427480b65ec05735fb4ec17d56f6f02b418d`
 
@@ -69,12 +69,12 @@ Phase 1 veröffentlicht den lokal geprüften Shell-Stand mit öffentlichem Statu
 | P04 | Fixed-Input Validation | PASS | P2 | L0: Portal-Baseline, Quellencommit, Datei-Hashes, Shell-Version und Abnahmekriterien sind versioniert. | Finaler Bestätigungslauf gegen denselben Stand; `closed`. |
 | P05 | Predictive Validation | JUDGMENT | P2 | L0: kein empirisches Modell und keine Beobachtungsvalidierung in diesem Delta. | Nicht anwendbar; keine empirische Vorhersage behauptet; `not-applicable`. |
 | P06 | No Post-hoc Adjustment | PASS | P2 | L0: Builder-Diff, Browser-Fehllauf und Secret-Befund sind oben dokumentiert; alte Public-Hashes werden invalidiert statt übertragen. | Änderungen als neue Revision sichtbar; `closed`. |
-| P07 | Independent Verification | PARTIAL | P2 | L0/L1: frische Coordinator-Prozesse; `shell-review` meldet für r2 keine P0/P1 mehr, `css-class-audit` bestätigt den MathJax-Fix; öffentliche Byte-/Interaktionsprüfung steht noch aus. | Öffentliche Phase 1/2 abwarten; `open`, blockiert jeden Public-/Completeness-Claim. |
+| P07 | Independent Verification | PASS | P2 | L0/L1: frische Coordinator-Prozesse, Read-only-GO für Phase 1 und Phase 2 sowie öffentliche Byte-/Interaktionsprüfungen in Phase 1–3; 41 Records und 37 Seiten abschließend öffentlich verifiziert. | Für den native Shell-Batch `closed`; offene Gesamtforschung und metric/CSP-Folgetickets bleiben separat sichtbar. |
 | P08 | Falsification First | PASS | P2 | L0: echte Diff-, Browser- und Secret-Fehlbefunde sowie neue Main-Literal- und Public-Report-Negativkontrollen bleiben dokumentiert. | Ursachen korrigiert und Prüfungen wiederholt; `closed`. |
 
 ## 7. Verbleibende Grenzen
 
-- Phase 1 und Phase 2 sind öffentlich byte- und interaktiv geprüft; die finale Phase-3-Metadatenregeneration ist noch nicht committed/deployt und muss abschließend öffentlich geprüft werden. Kein Gesamtvollständigkeitsclaim.
+- Der native Shell-Batch ist in Phase 1–3 öffentlich byte- und interaktiv geprüft. Die vollständige mathematische Aufarbeitung des übrigen Bestands und die separat dokumentierten metric/CSP-Folgetickets bleiben offen; kein Gesamtvollständigkeitsclaim.
 - 41 kuratierte Datensätze auf 37 Seiten bleiben ein kleiner Bestand gegenüber 6.909 Produktions-Legacy-Deklarationen; der separate 8.639-Vorkommen-Kandidat ist noch keine freigegebene Produktionsablösung.
 - Elaborierte Gesamtinventur, 467 Provenienzprüfungen und nicht kompilierbare historische Fassungen bleiben offen beziehungsweise ausdrücklich historisch gekennzeichnet.
 - Dieses Delta enthält keinen neuen Lean-Kernel-Replay und keinen neuen mathematischen Satz. RH, der unbedingte arithmetische Producer, Poisson–Fourier, M1/T09 und offene SSZ-Verpflichtungen bleiben offen.
@@ -103,4 +103,7 @@ Phase 1 veröffentlicht den lokal geprüften Shell-Stand mit öffentlichem Statu
 - **Phase-2-Re-Verifikation registriert:** `data/proof-atlas/qa/portal-shell-public-12e35be/content-hashes.json`, checkedAt `2026-12-22T19:57:12.002650+00:00`, SHA-256 `13c15bbf148e2d914ea8bc6ff038a4fb8f65c6d2f139f58b044e804e78274062`. Die Seitenbytes sind erwartungsgemäß unverändert; aktive Commit-/Report-Pins avancierten. Alle 41 Records besitzen jetzt zwei History-Generationen (82 preservierte Objekte). Die sechs Statusnotizen wurden mit `scope-note-reverification.json` ergänzt.
 - **Aktuelle Queue nach Reingest:** `publicly_reachable=41`, `fullyComplete14of14=41`, generatedAt `2026-12-22T19:57:23.828707+00:00`, SHA-256 `7d6dab468d7337dbb24d47b34b208562912b62a6835b6ca2cff88f1464e7337b`.
 
-**Phase 3 PENDING — nur noch Evidenz-/Metadatencommit, Push und abschließende öffentliche Prüfung der tatsächlich ausgelieferten Queue, Seiten und Interaktionen.**
+- **Phase 3 abgeschlossen:** Commit `985568d0be8d78fa3fd4ef32bb7ff54c799424a6`, Workflow `51155667385` erfolgreich, öffentliche `publishedAt=2026-12-22T19:59:21Z`. Die abschließende Coordinator-Prüfung lud alle 41 Record- und 37 Seiten-URLs erneut: sämtliche Bytes und aktiven Content-Hashes stimmen; Queue `data/proof-atlas/work-queue.json` ist byte-identisch mit SHA-256 `7d6dab468d7337dbb24d47b34b208562912b62a6835b6ca2cff88f1464e7337b`, Curation-Index mit `6e9cc4f8028b361f5788906292160d3cc487c725eabf82583fb25a41bdb856f5`. Da Phase 3 nur Evidenzmetadaten änderte, bleibt die aktive Inhaltevidenz nachvollziehbar an Inhaltscommit `12e35be…` gebunden; es wurde keine neue Hash-Generation erzeugt.
+- **Finale öffentliche Interaktionen:** Endpoint 31/31 Checks und 62/62 Links mit 40 MathJax-Containern und zwei getesteten Parameterslidern; Proofs-Bibliothek 210/210 Checks und 6.909/6.909 Zeilen gegen den aktuellen Queue-Hash `7d6dab…`, mit sichtbarer Anzeige `41/41` im vorhandenen Queue-Modell und `41/41` öffentlich. Hauptfehler weiterhin 0; die neun separat gescopten `samplePageErrors` und das metric/CSP-Folgeticket bleiben offen.
+
+**Ergebnis: Der native Shell-Batch ist öffentlich abgeschlossen. Die vollständige mathematische Bestandaufarbeitung ist davon ausdrücklich nicht abgeleitet.**

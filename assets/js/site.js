@@ -23,6 +23,21 @@
         ["Public evidence and open obligations", "Public reachability requires an HTTP 200 response from the real Pages URL and a content hash matching the versioned page at the current source revision. Open RH, M1/T09 and SSZ obligations remain visible, so neither a deployment nor a green workflow can administratively convert them into completed mathematics."]
       ]
     },
+    "proofs.html": {
+      question: "How can a reader browse the complete Lean declaration index while keeping indexed source, formal evidence and individually curated mathematics distinct?",
+      path: "Start with the verification dashboard, then browse every result page or filter by kind, domain, module and curation status. Use the module and source-coverage registers to inspect the complete file inventory, and open a curated page only from its explicit individual-record link.",
+      meaning: "The library makes every indexed declaration reachable and separates automatic source steppers from declaration-specific explanations, derivations, visualizations, proof players and public evidence. Shared HTML pages are counted separately from their individual curation records.",
+      limit: "A complete index is not a complete mathematical encyclopedia. Indexing, kernel status, a source stepper or an HTTP 200 response does not individually explain a proof, and no dashboard count closes the open RH, M1/T09 or SSZ research obligations.",
+      next: ["proof-atlas.html", "Inspect declaration types, dependencies and evidence in the interactive Proof Atlas"],
+      title: "How the Proof Library joins complete source coverage to individual mathematical evidence",
+      lede: "The library is a navigation and evidence layer over the beweise repository. Its central contract is to make the whole indexed inventory browsable while preserving the difference between source coverage, formal checks, individual mathematical curation and public verification.",
+      blocks: [
+        ["Complete source inventory", "The module register comes from the regenerated source inventory rather than only from files that happen to contain a declaration. Files without declarations remain visible, and the source-coverage report compares added, removed and changed identifiers instead of relying on a remembered total."],
+        ["Pagination without a result cap", "Every domain bundle is loaded into the same filtered collection and rendered through computed page boundaries. The acceptance walk visits every page and compares each row with the source JSON, so a truncated result list cannot be hidden by an attractive first page or a working next button."],
+        ["Evidence levels remain separate", "An indexed declaration can have a source link, an elaborated kernel type, dependency information or axiom evidence without having an individual explanation. Automatic source steppers and visualization suggestions stay visible as technical aids but never satisfy the mathematical curation fields by themselves."],
+        ["Curation and public boundaries", "An individual record needs its own scoped explanation, derivation, suitable interaction, review and evidence. Records with byte-identical sources may share a page, which is why record and HTML-page counts differ. Open RH, M1/T09 and SSZ obligations remain open regardless of deployment success."]
+      ]
+    },
     "euler-controller.html": {
       question: "How do the V26/V27 dual-Euler controls illustrate discrete ticks, rational boosts, fixed budgets and Diophantine closure without overstating their physical scope?",
       path: "Choose one quantization mode, change one parameter at a time, and compare the numerical outputs with the linked formal modules. Then inspect the corresponding individual proof pages and their exact Lean hypotheses.",

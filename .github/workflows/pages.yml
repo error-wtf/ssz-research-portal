@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
       - name: Verify scientific integrity and evidence rules
         run: |
-          python3 -m unittest scripts.test_proof_queue_evidence scripts.test_reproduce_a4_projekte_excerpt -v
+          python3 -m unittest scripts.test_proof_queue_evidence scripts.test_reproduce_a4_projekte_excerpt scripts.test_source_coverage -v
           python3 scripts/check_scientific_integrity.py
       - name: Write public deployment metadata
         run: |

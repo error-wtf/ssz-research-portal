@@ -37,9 +37,9 @@ and reproducibility layer, not independent acceptance of RH.
 
 The public home page integrates a searchable Proof Atlas over the `beweise` source repository: seven mathematical domains, declaration/type/file/signature search, verification metrics, original-source links, direct and transitive dependency views, open research obligations, and links to individually curated proof pages. The separate [Proof Atlas](proof-atlas.html) provides the full module and graph view.
 
-Curation is deliberately evidence-based. At source revision `beweise@91657a9`, the index contains 6,771 declarations (5,437 theorems/lemmas), and seven declarations have individual curated pages. The 6,770 source-derived steppers and 6,771 visualization suggestions are **not** counted as individual mathematical curation. A declaration reaches 14/14 only when its current source hash, elaborated kernel type, dependency/axiom evidence, declaration-specific explanation and derivation, independent review, individual player and visualization, and an HTTP-200 public content-hash check are all present. At deployed portal commit `b496100`, six pages had passed HTTP-200 and byte-identical SHA-256 checks, and the queue at that revision reported `publicly_reachable=6` and `fullyComplete14of14=6`. Current counts are generated in `data/proof-atlas/work-queue.json` and the separate public-evidence directories; no completeness claim is made for the remaining declarations.
+Curation is deliberately evidence-based. The authoritative current counts are generated in [`data/proof-atlas/manifest.json`](data/proof-atlas/manifest.json), [`data/proof-atlas/work-queue.json`](data/proof-atlas/work-queue.json), and [`data/proof-atlas/curation-index.json`](data/proof-atlas/curation-index.json); `proofs.html` renders them without a result cap. [`data/proof-atlas/source-coverage.json`](data/proof-atlas/source-coverage.json) records a fresh regeneration comparison against the source repository. Source-derived steppers and visualization suggestions are **not** counted as individual mathematical curation. A declaration reaches 14/14 only when its current source hash, elaborated kernel type, dependency/axiom evidence, declaration-specific explanation and derivation, independent review, individual player and visualization, and an HTTP-200 public content-hash check are all present. No completeness claim is made for the remaining declarations.
 
-The seven current individual pages cover `riemannHypothesis_of_elem_producer` (explicitly conditional, not an unconditional RH proof), `elemMellinClosed_ne_zero_of_re_ne_zero`, `tick_unit_circle`, `betaOfRatio_mul`, `fixed_budget_step`, `fixed_budget_not_closed`, and the private definition `ThetaSeriesDifferentiation.A` with its interactive Gaussian series. RH's unconditional arithmetic producer, the Poisson–Fourier branch, M1/T09, and the open SSZ physics obligations remain open.
+The individual records and their permanent pages are listed in the curation index; records with byte-identical sources may transparently share one HTML page, so record counts and HTML-page counts are reported separately. RH's unconditional arithmetic producer, the Poisson–Fourier branch, M1/T09, and the open SSZ physics obligations remain open. Conditional results, numerical illustrations, physical postulates, and individually verified mathematics remain distinct.
 
 Regenerate and test from the portal repository root:
 
@@ -47,6 +47,7 @@ Regenerate and test from the portal repository root:
 BEWEISE_REPO=../beweise-repo python3 scripts/build_proof_atlas.py
 python3 scripts/build_atlas_queue.py
 BEWEISE_REPO=../beweise-repo python3 scripts/ingest_kernel_and_run_worker.py
+BEWEISE_REPO=../beweise-repo python3 scripts/check_source_coverage.py --check
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
 python3 scripts/check_scientific_integrity.py
 node scripts/test_proof_atlas_utils.js
@@ -62,6 +63,7 @@ With the static server running, the versioned Chromium/Playwright browser test w
 ```bash
 python3 scripts/qa_proof_portal.py http://127.0.0.1:8000 .qa-output
 python3 scripts/qa_elem_mellin_page.py http://127.0.0.1:8000 .qa-output/elem-mellin
+python3 scripts/qa_proofs_library_page.py http://127.0.0.1:8000 .qa-output/proofs-library
 ```
 
 Set `CHROMIUM_BIN` if Chromium is installed elsewhere. Public reachability is recorded separately only after checking the deployed URL and comparing its content hash with the versioned proof page.

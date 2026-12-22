@@ -7,7 +7,7 @@
 <meta name="description" content="Mathematical Proof Library des ERROR.WTF-Forschungsprojekts: vollständiger, durchsuchbarer Bestand aller indexierten Lean-Deklarationen aus error-wtf/beweise mit ehrlich getrennten Qualitätsstufen, kuratierten Einzelseiten und offenen Verpflichtungen.">
 <title>Proofs — Mathematical Proof Library — ERROR.WTF / SSZ Research Portal</title>
 <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
-<script defer src="assets/js/site.js?v=20261222.1"></script>
+<script defer src="assets/js/site.js?v=20261222.2"></script>
 <script defer src="assets/js/proof-atlas-utils.js?v=20261221.1"></script>
 <style>
   .pl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
@@ -22,7 +22,7 @@
   .pl-card .pl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   .pl-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 10px; }
   .pl-controls input[type="search"] { flex: 1 1 280px; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(140,160,190,0.3); background: rgba(10,14,20,0.6); color: inherit; font-size: 0.95rem; }
-  .pl-controls select { padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(140,160,190,0.3); background: rgba(10,14,20,0.6); color: inherit; font-size: 0.9rem; }
+  .pl-controls select { padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(140,160,190,0.3); background: rgba(10,14,20,0.6); color: inherit; font-size: 0.9rem; min-width: 0; max-width: 100%; }
   .pl-table-wrap { overflow-x: auto; border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; }
   .pl-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
   .pl-table th, .pl-table td { padding: 8px 10px; border-bottom: 1px solid rgba(140,160,190,0.14); text-align: left; vertical-align: top; }
@@ -105,6 +105,7 @@
       <span class="section-kicker">Beweisbibliothek</span>
       <h2 id="pl-search-title">Alle indexierten Deklarationen durchsuchen</h2>
       <p>Suche über Name, qualifizierten Lean-Namen und Quelldatei aus dem vollständigen Index aller Fachgebiete. Jeder Treffer verlinkt in den interaktiven Proof Atlas (Deep-Link), zur Originalquelle auf GitHub und — sofern vorhanden — zur individuell kuratierten Einzelseite.</p>
+      <p class="pl-status" id="pl-registers">Vollständige maschinenlesbare Register: <a href="data/proof-atlas/modules.json">Modulbestand inklusive Dateien ohne Deklarationen</a> · <a href="data/proof-atlas/source-coverage.json">Source-Coverage-Abgleich</a> · <a href="data/proof-atlas/domains/ssz-versions.json">historische Versionsdomain</a> · <a href="data/proof-atlas/manifest.json">Manifest</a>.</p>
     </div>
     <div class="pl-controls">
       <input type="search" id="pl-q" placeholder="Theorem, Formel, Lemma oder Datei suchen …" aria-label="Deklarationen durchsuchen" autocomplete="off">
@@ -186,6 +187,7 @@
       <span class="section-kicker">Individuelle Ausarbeitung</span>
       <h2 id="pl-curated-title">Kuratierte individuelle Beweisseiten</h2>
       <p id="pl-curated-lead">Jede dieser Seiten enthält eine individuelle mathematische Erklärung, vollständige Herleitung, passende interaktive Visualisierung, Proof Player, originalen Lean-Code, formale Abhängigkeiten und unabhängig geprüfte Prüfbelege. Die Liste wird aus <a href="data/proof-atlas/curation-index.json">curation-index.json</a> gerendert; der vollständige Abarbeitungsstand aller übrigen Deklarationen steht in der <a href="data/proof-atlas/work-queue.json">Aufgabenwarteschlange</a>.</p>
+      <p class="pl-status" id="pl-curated-pages">Kurationsdatensätze und geteilte HTML-Seiten werden getrennt gezählt …</p>
     </div>
     <div class="pl-grid" id="pl-curated"><p class="pl-status">Kuratierte Einzelseiten werden geladen …</p></div>
     <noscript><p class="pl-status">Ohne JavaScript: die vollständige Liste kuratierter Einzelseiten steht in <a href="data/proof-atlas/curation-index.json">data/proof-atlas/curation-index.json</a> (Feld <code>detailPage.path</code> je Eintrag).</p></noscript>
@@ -260,7 +262,7 @@
     "ssz-v26-v27": "Euler & Sagnac", "ssz-versions": "Historische Fassungen",
     "mathverify": "Mathverify", "other": "Weitere Bereiche"
   };
-  var state = { manifest: null, wq: null, curated: null, obligations: null,
+  var state = { manifest: null, wq: null, curated: null, obligations: null, modules: null,
                 domainItems: null, domainError: null, curatedById: new Map(),
                 hits: [], page: 1, pageSize: 100 };
 
@@ -338,10 +340,12 @@
         " kuratierten Datensätzen sind vollständig (14/14) und öffentlich verifiziert.</strong> ");
     }
     state.curatedById = new Map();
+    var pagePaths = new Set();
     var html = [];
     c.items.forEach(function (it) {
       if (it && it.id) state.curatedById.set(it.id, it);
       var path = safeCuratedPagePath(it && it.detailPage && it.detailPage.path);
+      if (path) pagePaths.add(path);
       var anchor = safeAnchor(it && it.detailPage && it.detailPage.anchor) || "theorem-detail";
       var href = path ? (path + "#" + anchor) : "";
       html.push('<article class="pl-card">' +
@@ -351,6 +355,8 @@
         '<div class="pl-links">' + (href ? '<a class="button primary" href="' + esc(href) + '">Einzelseite öffnen</a>' : '<span class="pl-status">Kein validierbarer Seitenpfad</span>') +
         '</div></article>');
     });
+    setText("pl-curated-pages", fmt(c.items.length) + " Kurationsdatensätze auf " + fmt(pagePaths.size) +
+      " HTML-Seiten; geteilte Seiten bei nachweisbar byte-identischen Quellen werden nicht doppelt gezählt.");
     host.innerHTML = html.join("") || '<p class="pl-status">Derzeit keine kuratierten Einzelseiten.</p>';
   }
 
@@ -378,10 +384,15 @@
       if (!f) return;
       counts.set(f, (counts.get(f) || 0) + 1);
     });
-    var files = Array.from(counts.keys()).sort();
-    var opts = ['<option value="">Alle Module (' + esc(fmt(files.length)) + ' Dateien)</option>'];
-    files.forEach(function (f) {
-      opts.push('<option value="' + esc(f) + '">' + esc(f) + ' (' + esc(fmt(counts.get(f))) + ')</option>');
+    var registered = state.modules && Array.isArray(state.modules.modules)
+      ? state.modules.modules.map(function (m) { return String(m.file || ""); }).filter(Boolean).sort()
+      : Array.from(counts.keys()).sort();
+    var opts = ['<option value="">Alle Module (' + esc(fmt(registered.length)) + ' Lean-Dateien)</option>'];
+    registered.forEach(function (f) {
+      var count = counts.get(f) || 0;
+      var zero = state.modules && count === 0;
+      opts.push('<option value="' + esc(f) + '"' + (zero ? ' data-zero-declarations="true" disabled' : '') + '>' +
+        esc(f) + ' (' + esc(fmt(count)) + ' Deklarationen)</option>');
     });
     sel.innerHTML = opts.join("");
     sel.dataset.populated = "1";
@@ -534,12 +545,14 @@
       loadJSON("data/proof-atlas/manifest.json"),
       loadJSON("data/proof-atlas/work-queue.json"),
       loadJSON("data/proof-atlas/curation-index.json"),
-      loadJSON("data/proof-atlas/open-obligations.json")
+      loadJSON("data/proof-atlas/open-obligations.json"),
+      loadJSON("data/proof-atlas/modules.json")
     ]).then(function (results) {
       state.manifest = results[0];
       state.wq = results[1];
       state.curated = results[2];
       state.obligations = results[3];
+      state.modules = results[4];
       renderCommit();
       renderStats();
       renderCurated();

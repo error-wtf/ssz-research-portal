@@ -1364,6 +1364,7 @@
       const group = (label, entries) => `<details class="nav-group"><summary>${label}</summary><div class="nav-submenu">${entries.map(([href,text])=>link(href,text)).join("")}</div></details>`;
       menu.innerHTML = [
         link("index.html","Overview"),
+        link("proofs.html","Proofs"),
         group("Foundations", [["theory.html","Theory"],["formulas.html","Formulas"],["metric.html","Metric"],["regimes.html","Regimes"],["weak-field.html","Weak field"],["strong-field.html","Strong field"],["interior-global-structure.html","Interior"]]),
         group("Methods & labs", [["dynamics-energy.html","Dynamics & Energy"],["mathematics.html","Mathematics"],["qubits.html","Qubits"],["jif.html","JIF counted phase"],["recursive-closure.html","Recursive closure"],["schrodinger.html","QM wink"],["visual-lab.html","Visual lab"]]),
         group("Evidence", [["tests.html","Tests"],["evidence.html","Evidence"],["falsification.html","Falsification"],["workbench.html","Workbench"],["reproducibility.html","Reproduce"]]),

@@ -82,4 +82,10 @@ Der Reviewer führte keine dieser Coordinator-Läufe aus. Diese Prüfungen erset
 
 ## 6. Lokaler Reviewstatus und offene Veröffentlichung
 
-**VERIFIED_LOCAL_L0_FINAL_CANDIDATE.** Mathematik, direkte formale Abhängigkeiten, Axiombasis, Negativkontrollen, individuelle Erklärung/Herleitung/Visualisierung/Proof Player und native Portal-Shell sind für genau diese ID geprüft. Die öffentliche Bereitstellung und ihre funktionale Nachprüfung sind ein separater späterer Coordinator-Schritt und werden zum Zeitpunkt dieses Reviews nicht behauptet.
+**VERIFIED_LOCAL_L0_FINAL_CANDIDATE.** Mathematik, direkte formale Abhängigkeiten, Axiombasis, Negativkontrollen, individuelle Erklärung/Herleitung/Visualisierung/Proof Player und native Portal-Shell sind für genau diese ID geprüft. Die öffentliche Bereitstellung und ihre funktionale Nachprüfung sind separate Coordinator-Schritte und werden nicht als reviewer-eigene Ausführung ausgegeben.
+
+## 7. Öffentliche C1-Nachprüfung und registrierter Stand
+
+Die öffentliche C1-Bereitstellung `4106437a575b7262c6875c026c074d06872941b9` (Pages-Lauf `51168657568`, `publishedAt=2026-12-22T21:01:05Z`) wurde vor der Registration byte-weise und mit **302/302 öffentlichen Pre-QA-Checks** verifiziert. Bericht: `data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/report.json`, SHA-256 `946dcd7ada377a199a3a64e6bb9a05cf2d39d6d0936b9602a9a5f97fab5efb91`. Die öffentliche Seite hat weiterhin SHA-256 `dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f` und ist byte-identisch mit den lokalen Bytes.
+
+Die fail-closed Erstregistration liegt in `data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/registration.json` (SHA-256 `7755211de3ab09859e52188574be649b0f5c311e405bebb4cff9c19a07a96280`); die tatsächlich abgerufenen Deployment-Metadaten sind dort als `deployment.json` mit SHA-256 `da1abeda734ebb2b5df76a2812a7041b49cd0d4da521e06f6d25b5e716f9d263` erhalten. Danach zeigt das vorhandene 14-Felder-Modell 14/14 für genau diese ID. Der öffentliche Post-/Repeat-Lauf sowie die öffentlichen Shell-, Bibliotheks- und Deep-Link-Prüfungen bleiben separate ausstehende Coordinator-Nachweise und werden hier noch nicht behauptet.

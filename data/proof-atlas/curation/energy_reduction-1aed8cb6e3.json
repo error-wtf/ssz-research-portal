@@ -14,12 +14,27 @@
   "finalization": {
     "finalizedAt": "2026-12-22T20:59:53.161355+00:00",
     "independentReviewTurns": 3,
-    "note": "P3-Hinweise sind dokumentiert und im lokalen Scope geschlossen; externe/Nanoda-Prüfung wird nicht behauptet. Registrierte lokale QA 302/302 mit aktuellem Seiten-Hash; Public Evidence fehlt absichtlich noch.",
+    "note": "Lokale und öffentliche C1-Evidenz registriert; 14/14 im vorhandenen Queue-Modell. Öffentliche Post-/Repeat-, Shell-, Bibliotheks- und Deep-Link-Prüfungen bleiben separate ausstehende Coordinator-Nachweise. Keine Nanoda-/externe Prüfung oder RH/M1/T09/SSZ-Abschluss.",
     "openP0": 0,
     "openP1": 0,
     "openP2": 0,
     "openP3": 0,
-    "status": "VERIFIED_LOCAL_L0_AWAITING_PUBLIC_VERIFICATION"
+    "publicEvidence": {
+      "browserCheckCount": 302,
+      "browserReport": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/report.json",
+      "browserReportSha256": "946dcd7ada377a199a3a64e6bb9a05cf2d39d6d0936b9602a9a5f97fab5efb91",
+      "checkedAt": "2026-12-22T21:02:51.571329+00:00",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "contentVerified": "public-bytes-byte-identical-to-local",
+      "declarationReview": "data/proof-atlas/review/rh-energy-reduction.md",
+      "deploymentPublishedAt": "2026-12-22T21:01:05Z",
+      "evidenceDir": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre",
+      "httpStatus": 200,
+      "portalCommit": "4106437a575b7262c6875c026c074d06872941b9",
+      "sourceHash": "eda102a09c308727",
+      "url": "https://error-wtf.github.io/ssz-research-portal/proofs/rh-energy-reduction.html"
+    },
+    "status": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING"
   },
   "fullName": "energy_reduction",
   "fullSourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
@@ -31,7 +46,7 @@
   "id": "energy_reduction-1aed8cb6e3",
   "integrityAudit": {
     "auditor": "energy-math-review (read-only Mathematik/Artefakte, Turns 1–3) plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
-    "checkedAt": "2026-12-22T20:59:53.161355+00:00",
+    "checkedAt": "2026-12-22T21:03:12.402771+00:00",
     "goldSet": "data/proof-atlas/review/rh-energy-reduction-principles.csv",
     "openFindings": [],
     "policy": "docs/SCIENTIFIC_INTEGRITY.md",
@@ -70,7 +85,32 @@
     "anchor": "proof-player",
     "path": "proofs/rh-energy-reduction.html"
   },
+  "publicEvidence": {
+    "browserCheckCount": 302,
+    "browserReport": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/report.json",
+    "browserReportSha256": "946dcd7ada377a199a3a64e6bb9a05cf2d39d6d0936b9602a9a5f97fab5efb91",
+    "checkedAt": "2026-12-22T21:02:51.571329+00:00",
+    "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+    "contentVerified": "public-bytes-byte-identical-to-local",
+    "declarationReview": "data/proof-atlas/review/rh-energy-reduction.md",
+    "deploymentPublishedAt": "2026-12-22T21:01:05Z",
+    "evidenceDir": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre",
+    "httpStatus": 200,
+    "portalCommit": "4106437a575b7262c6875c026c074d06872941b9",
+    "sourceHash": "eda102a09c308727",
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/rh-energy-reduction.html"
+  },
   "publicEvidenceHistory": [],
+  "publicQaEvidence": {
+    "pre": {
+      "mode": "public-c1-pre",
+      "pageSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "passed": 302,
+      "path": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/report.json",
+      "sha256": "946dcd7ada377a199a3a64e6bb9a05cf2d39d6d0936b9602a9a5f97fab5efb91",
+      "total": 302
+    }
+  },
   "qualityEvidence": {
     "axioms_checked": {
       "checkedAt": "2026-12-22T20:59:17.149866+00:00",
@@ -203,23 +243,23 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_content_verified": {
-      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
-      "checker": "Coordinator",
-      "contentSha256": null,
-      "error": "Noch kein Public-Claim.",
-      "evidencePath": null,
-      "procedure": "Öffentliche Bytes/Interaktionen noch nicht geprüft",
-      "result": "PENDING",
+      "checkedAt": "2026-12-22T21:02:51.571329+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/report.json",
+      "procedure": "Declaration-specific public Chromium interactions and served artifacts",
+      "result": "PASS_C1_PRE_POST_PENDING",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
-      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
-      "checker": "Coordinator",
-      "contentSha256": null,
-      "error": "Noch kein Public-Claim.",
-      "evidencePath": null,
-      "procedure": "Öffentliches Deployment noch nicht geprüft",
-      "result": "PENDING",
+      "checkedAt": "2026-12-22T21:02:51.571329+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-energy-reduction-public-c1-pre/report.json",
+      "procedure": "Actual canonical public URL, deployment metadata and byte identity",
+      "result": "PASS_C1_PRE_POST_PENDING",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "revision_current": {
@@ -331,10 +371,10 @@
     },
     "report": {
       "path": "data/proof-atlas/review/rh-energy-reduction.md",
-      "sha256": "a68281aed402693cffed1c17cd6deda7d1c39513588acb22b4fc8913b4e4598d"
+      "sha256": "f41b5933c9fd7972a8ffc2fd60a7896c1ddf7d9c5c2fef883c6670e9bfa745a6"
     }
   },
-  "scopeNote": "VERIFIED_LOCAL_L0_FINAL_CANDIDATE nur für energy_reduction-1aed8cb6e3. Öffentliche Erreichbarkeit ist noch nicht nachgewiesen und wird nicht behauptet. Kein RH-Fortschritt, keine hprod/hdAP-Herleitung, kein Nanoda-Replay, kein InfoTree-Export und kein Abschluss anderer Kopien-IDs. Das bestehende globale Ingest-Matching setzt bei byte-identischen gleichen Namen nur formale Felder, keine Kuration oder Vollständigkeit.",
+  "scopeNote": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING nur für energy_reduction-1aed8cb6e3. Die tatsächliche öffentliche C1-Seite ist byte-identisch und die öffentliche Pre-QA ist 302/302 grün; publicEvidence ist deshalb erstmals registriert. Der öffentliche Post-/Repeat-Lauf bleibt als separater Nachweis ausstehend. Kein RH-Fortschritt, keine hprod/hdAP-Herleitung, kein Nanoda-Replay und kein Abschluss anderer Kopien-IDs.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "eda102a09c308727",
   "visualization": {

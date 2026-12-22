@@ -1,43 +1,4 @@
 {
-  "id": "a2-234e24229c",
-  "fullName": "ContinuousSpectralCertificate.A2",
-  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
-  "sourceHash": "979416dd77cf1c42",
-  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/csc_a2.jsonl",
-    "recordName": "ContinuousSpectralCertificate.A2",
-    "sha256": "d00c5722cae519f443233bca91deefbd8fbe4cc37999718b4bd81912f631451a",
-    "fullExportPath": "data/proof-atlas/evidence/a2_csc_replay_91657a9/kernel-export-full.jsonl",
-    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c"
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/a2_csc_replay_91657a9/receipt.json",
-    "sha256": "fb5a18840d566e6e18122f483f2ef989a8e353feaf8de1047d4d93e741a94c44",
-    "strictReplayExcerpt": {
-      "path": "data/proof-atlas/evidence/a2_csc_replay_91657a9/strict-replay-quittung-excerpt.json",
-      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
-    },
-    "negativeControlPassed": true,
-    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0, 47 Theoreme nanoda); abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft. Namespace-Eindeutigkeit im Receipt verifiziert (genau eine Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2 stammt aus frischem Compile, Axiom-Probe (17 Deklarationen, 17/17 nur propext/Classical.choice/Quot.sound) und Kernel-Export (trustLevel=0) dieser Einheit."
-  },
-  "kernelExportReceipt": {
-    "path": "data/proof-atlas/evidence/a2_csc_replay_91657a9/kernel-export-receipt.json",
-    "sha256": "e1664eda71feef2fefb31b461bdeded252028088addb63ac9cecae8d0a26337c"
-  },
-  "detailPage": {
-    "path": "proofs/csc-a2.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/csc-a2.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/csc-a2.html",
-    "anchor": "visualization"
-  },
-  "explanation": "A2 := (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ)) ist der konkrete Gegenbeispiel-Operator des Moduls ContinuousSpectralCertificate (§5 Negativprobe, versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): die stetige lineare Abbildung u ↦ (u 1)·e₁ auf EuclideanSpace ℝ (Fin 2), in 0-indizierten Koordinaten A2(u 0, u 1) = (0, u 1) — die Matrix diag(0,1) bezüglich der Standardbasis (e₀, e₁). Nach Modul-Doc-Kommentar selbstadjungiert und positiv semidefinit (deskriptiv, im Modul nicht als eigenes Lemma formalisiert); die Eigenwerte 0 (Eigenvektor e₀) und 1 (Eigenvektor e₁) sind formal bewiesen (A2_apply_e0, weylInsufficient); die quadratische Form ist ⟪u, A2 u⟫_ℝ = (u 1)² (quadForm_A2). Der interaktive Einheitskreis-Explorer zeigt die Operatorwirkung A2 u = (0, u 1) als Pfeil, die Minimierergerade {u | u 1 = 0} und das Residuum ⟪u,A2u⟫ − (u 1)² (muss 0 sein); das Raster-Zertifikats-Labor verwaltet ein endliches Raster unitärer Punkte, berechnet gridCert A2 G = min (g 1)² und prüft das naive Gate λ_actual ≥ gridCert mit λ_actual = rayleighMin A2 = 0 (rayleighMin_A2_eq_zero, via der bewiesenen Rayleigh-Assumption A2_rayleighAssumption: Eigenvektor e₀ plus globale Schranke 0 ≤ (u 1)²). Die Sätze gridCert_A2_pos, negativeProbe und negativeProbeExplicit sind im Labor nachstellbar: G = {e₁} liefert gridCert = 1 (Maximum), obwohl λ_actual = 0 — das naive Gate ist falsch, annahmefrei, für JEDES nichtleere endliche Raster, das die Minimierergerade meidet; weylInsufficient zeigt, dass allein der positive Eigenwert μ = 1 keine Untergrenze liefert. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine Quelldatei; .audit/altbestand-Kopie byte-identisch) — keine FullName-Kollision. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise; die rationalen Beispiele (z. B. u = (3/5, 4/5) → 16/25) sind exakt nachgerechnet.",
   "derivation": [
     "Definition (Zeile 233): A2 := (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ)) — proj 1 ist die stetige lineare Koordinatenprojektion u ↦ u 1, smulRight skaliert sie mit dem Basisvektor e₁ = single 1 1; in 0-indizierten Koordinaten A2(u 0, u 1) = (0, u 1) = diag(0,1) bezüglich (e₀, e₁).",
     "A2_apply (Zeile 236): simp [A2, ContinuousLinearMap.smulRight_apply] entfaltet zu A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ) — die punktweise Operatorformel, im Explorer als Pfeil (0, u 1) sichtbar.",
@@ -51,20 +12,67 @@
     "weylInsufficient (Zeile 350): ∃ v ≠ 0 mit A2 v = 1 • v (v = e₁ via A2_apply, single11_apply, one_smul) und rayleighMin A2 < 1 (aus rayleighMin_A2_eq_zero) — ein einzelner positiver Eigenwert liefert nur die obere Schranke; die Untergrenze braucht die volle Rayleigh-Annahme aus Schritt 6. Scope: idealisierter Operator auf ℝ²; der Modulkommentar stellt ausdrücklich klar, dass ein kompilierter Satz über idealisierte Eingaben keine reale Produktionskette zertifiziert; keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "csc-math-review + csc-fitness-review (unabhängige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2.md",
-    "evidence": "data/proof-atlas/review/csc-a2.md"
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/csc-a2.html"
   },
-  "scopeNote": "Gegenbeispiel-Operator diag(0,1) auf EuclideanSpace ℝ (Fin 2) mit quadratischer Form (u 1)², bewiesenem Rayleigh-Minimum 0 und annahmefreier Negativprobe gegen naive endliche Raster-Zertifikate (gridCert_A2_pos, negativeProbe, negativeProbeExplicit, weylInsufficient) im versionierten Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf (Domain ssz-versions). Der Modulkommentar erklärt ausdrücklich, dass ein kompilierter Satz über idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen und keine empirische Bestätigung. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine Quelldatei, .audit/altbestand-Kopie byte-identisch) — keine FullName-Kollision. Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz für A2 stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17/17 nur Standardaxiome) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; die rationalen Beispiele sind exakt nachgerechnet und als Beispiele gekennzeichnet.",
+  "explanation": "A2 := (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ)) ist der konkrete Gegenbeispiel-Operator des Moduls ContinuousSpectralCertificate (§5 Negativprobe, versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): die stetige lineare Abbildung u ↦ (u 1)·e₁ auf EuclideanSpace ℝ (Fin 2), in 0-indizierten Koordinaten A2(u 0, u 1) = (0, u 1) — die Matrix diag(0,1) bezüglich der Standardbasis (e₀, e₁). Nach Modul-Doc-Kommentar selbstadjungiert und positiv semidefinit (deskriptiv, im Modul nicht als eigenes Lemma formalisiert); die Eigenwerte 0 (Eigenvektor e₀) und 1 (Eigenvektor e₁) sind formal bewiesen (A2_apply_e0, weylInsufficient); die quadratische Form ist ⟪u, A2 u⟫_ℝ = (u 1)² (quadForm_A2). Der interaktive Einheitskreis-Explorer zeigt die Operatorwirkung A2 u = (0, u 1) als Pfeil, die Minimierergerade {u | u 1 = 0} und das Residuum ⟪u,A2u⟫ − (u 1)² (muss 0 sein); das Raster-Zertifikats-Labor verwaltet ein endliches Raster unitärer Punkte, berechnet gridCert A2 G = min (g 1)² und prüft das naive Gate λ_actual ≥ gridCert mit λ_actual = rayleighMin A2 = 0 (rayleighMin_A2_eq_zero, via der bewiesenen Rayleigh-Assumption A2_rayleighAssumption: Eigenvektor e₀ plus globale Schranke 0 ≤ (u 1)²). Die Sätze gridCert_A2_pos, negativeProbe und negativeProbeExplicit sind im Labor nachstellbar: G = {e₁} liefert gridCert = 1 (Maximum), obwohl λ_actual = 0 — das naive Gate ist falsch, annahmefrei, für JEDES nichtleere endliche Raster, das die Minimierergerade meidet; weylInsufficient zeigt, dass allein der positive Eigenwert μ = 1 keine Untergrenze liefert. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine Quelldatei; .audit/altbestand-Kopie byte-identisch) — keine FullName-Kollision. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise; die rationalen Beispiele (z. B. u = (3/5, 4/5) → 16/25) sind exakt nachgerechnet.",
+  "fullName": "ContinuousSpectralCertificate.A2",
+  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
+  "id": "a2-234e24229c",
+  "kernelEvidence": {
+    "fullExportPath": "data/proof-atlas/evidence/a2_csc_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c",
+    "path": "data/proof-atlas/kernel-exports/csc_a2.jsonl",
+    "recordName": "ContinuousSpectralCertificate.A2",
+    "sha256": "d00c5722cae519f443233bca91deefbd8fbe4cc37999718b4bd81912f631451a"
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a2_csc_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "e1664eda71feef2fefb31b461bdeded252028088addb63ac9cecae8d0a26337c"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/csc-a2.html"
+  },
   "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/csc-a2.html",
-    "httpStatus": 200,
+    "appliesToContentSha256": "951ae96f6df7c6ef8edfd0069edb69d8af67524fb86db3ddf75096c43a6039a0",
     "checkedAt": "2026-12-22T01:30:54.391Z",
     "contentSha256": "951ae96f6df7c6ef8edfd0069edb69d8af67524fb86db3ddf75096c43a6039a0",
-    "sourceHash": "979416dd77cf1c42",
-    "portalCommit": "c9a45e936627c120d21e8a5924fde86f56e1a1a6",
     "deploymentPublishedAt": "2026-12-22T01:28:52Z",
-    "evidenceDir": "data/proof-atlas/qa/public-c9a45e9"
+    "evidenceDir": "data/proof-atlas/qa/public-c9a45e9",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "portalCommit": "c9a45e936627c120d21e8a5924fde86f56e1a1a6",
+    "sourceHash": "979416dd77cf1c42",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "9a1951841865281c8eae8577833b9ed8d3a1b3bb1a441da4cc90e8295a219447",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/csc-a2.html"
+  },
+  "replayEvidence": {
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0, 47 Theoreme nanoda); abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft. Namespace-Eindeutigkeit im Receipt verifiziert (genau eine Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2 stammt aus frischem Compile, Axiom-Probe (17 Deklarationen, 17/17 nur propext/Classical.choice/Quot.sound) und Kernel-Export (trustLevel=0) dieser Einheit.",
+    "path": "data/proof-atlas/evidence/a2_csc_replay_91657a9/receipt.json",
+    "sha256": "fb5a18840d566e6e18122f483f2ef989a8e353feaf8de1047d4d93e741a94c44",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a2_csc_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/csc-a2.md",
+    "reviewer": "csc-math-review + csc-fitness-review (unabhängige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2.md",
+    "status": "verified"
+  },
+  "scopeNote": "Gegenbeispiel-Operator diag(0,1) auf EuclideanSpace ℝ (Fin 2) mit quadratischer Form (u 1)², bewiesenem Rayleigh-Minimum 0 und annahmefreier Negativprobe gegen naive endliche Raster-Zertifikate (gridCert_A2_pos, negativeProbe, negativeProbeExplicit, weylInsufficient) im versionierten Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf (Domain ssz-versions). Der Modulkommentar erklärt ausdrücklich, dass ein kompilierter Satz über idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen und keine empirische Bestätigung. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine Quelldatei, .audit/altbestand-Kopie byte-identisch) — keine FullName-Kollision. Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz für A2 stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17/17 nur Standardaxiome) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; die rationalen Beispiele sind exakt nachgerechnet und als Beispiele gekennzeichnet.",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "979416dd77cf1c42",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/csc-a2.html"
   }
 }

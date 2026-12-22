@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "purpose": "Historical Lean environment extraction after preserved strict failures; not a strict verification or curation completion claim.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "supersedes": {
+    "inputSha256": "61608d7c194b94a88ea1939341fc8f8cacd4a895e96291744541e14426d9b24e",
+    "strictRunSummarySha256": "b311fd8941f7b557b1a3de6e9a6d5dfa43311b145667a7ea1d7878e04669fc9f"
+  },
+  "revisionReason": "Revision 1 preserved strict warning-as-error failures for PhaseBinding, DiscretePhaseResonance and SSZAnalyticTargets. Revision 2 leaves every source byte unchanged, marks historical elaboration separately from strict verification and adds the missing SSZPotential dependency before SSZAnalyticTargets. No failure is hidden or reclassified as strict success.",
+  "modules": [
+    {
+      "module": "PhaseRelations",
+      "root": "quellen/ssz-vorlagen/SSZ_V17/formal",
+      "source": "quellen/ssz-vorlagen/SSZ_V17/formal/PhaseRelations.lean",
+      "sha256": "d91fc4fd7872b14017426e62b1594c8861e2258693a5b942ac45ba95684e5359",
+      "warningAsError": true
+    },
+    {
+      "module": "AlternatingMode",
+      "root": "quellen/ssz-vorlagen/SSZ_V18/formal",
+      "source": "quellen/ssz-vorlagen/SSZ_V18/formal/AlternatingMode.lean",
+      "sha256": "1504b39f661d0984e96bbf7f8843ec54e5e14db3a0b1ca917e63a547ad82f09c",
+      "warningAsError": true
+    },
+    {
+      "module": "PhaseBinding",
+      "root": "quellen/ssz-vorlagen/SSZ_V22/formal",
+      "source": "quellen/ssz-vorlagen/SSZ_V22/formal/PhaseBinding.lean",
+      "sha256": "d0cc4a25cdf460df1b9bfef99e529c7aca48688b5131d2e477c8aa75bcce6334",
+      "warningAsError": false
+    },
+    {
+      "module": "DiscretePhaseResonance",
+      "root": "quellen/ssz-vorlagen/SSZ_V24/formal",
+      "source": "quellen/ssz-vorlagen/SSZ_V24/formal/DiscretePhaseResonance.lean",
+      "sha256": "8e54c7c0cb1f5aab23b1dbf90f9b7c0771603dd21ce98f6cbb897bdec1dec810",
+      "warningAsError": false
+    },
+    {
+      "module": "SSZPotential",
+      "root": "quellen/ssz-vorlagen/SSZ_Lean_Formalisierung_v12/lean",
+      "source": "quellen/ssz-vorlagen/SSZ_Lean_Formalisierung_v12/lean/SSZPotential.lean",
+      "sha256": "c3b2217abb95d999d30e3ec48f5092e224edbf8ee7c2f09eec6bf67adfa7f68c",
+      "warningAsError": false
+    },
+    {
+      "module": "SSZAnalyticTargets",
+      "root": "quellen/ssz-vorlagen/SSZ_Lean_Formalisierung_v12/lean",
+      "source": "quellen/ssz-vorlagen/SSZ_Lean_Formalisierung_v12/lean/SSZAnalyticTargets.lean",
+      "sha256": "78d4a337efe25b159da79287344b8cf3eac1dc8f205551be91365fd51b028a8b",
+      "warningAsError": false
+    }
+  ]
+}

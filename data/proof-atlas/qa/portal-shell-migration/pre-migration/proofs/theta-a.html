@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>ThetaSeriesDifferentiation.A – interaktive Gauß-Reihe</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">PRIVATE DEFINITION · KERNEL_AUDITED · KEIN RH-BEWEIS</span>
+<h1><code>ThetaSeriesDifferentiation.A</code></h1>
+<p class="muted">Individuelle Definitionsseite · beweise@<code>91657a9</code> · ThetaSeriesDifferentiation.lean:113<br>
+Quell-SHA-256: <code>f65d0adbb8fe243db10b42871e47db03f9a440f15f9cf14f792b393ff61c45f5</code><br>
+Kernel-Name: <code>_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.A</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/eigen/riemann/replay/src/ThetaSeriesDifferentiation.lean#L108-L150">Original-Lean-Quelle</a> ·
+<a href="../data/proof-atlas/kernel-exports/theta_a.jsonl">Deklarations-Kernel-Export</a> ·
+<a href="../data/proof-atlas/evidence/theta_a_replay_91657a9/receipt.json">Frischer Replay</a> ·
+<a href="../data/proof-atlas/evidence/theta_a_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a></p></header>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<pre>private noncomputable def A (x : ℝ) : ℂ := 1 + 2 * g 0 x</pre>
+<p class="formula">v(x) = (exp x)² = exp(2x), &nbsp; cₙ = π(n+1)², &nbsp; n∈ℕ.<br>
+g(k,x) = gaussianMoment k (v(x)), &nbsp; A(x) = 1 + 2·g(0,x).<br>
+A(x) = 1 + 2·∑′<sub>n:ℕ</sub> exp(−cₙ·v(x)) = 1 + 2·∑′<sub>n:ℕ</sub> exp(−π(n+1)²·exp(2x)).</p>
+<details><summary>Exakte LaTeX-Quelle der Reihenform</summary><pre>\[
+A(x)=1+2\sum_{n=0}^{\infty}\exp\!\left(-\pi(n+1)^2e^{2x}\right),
+\qquad x\in\mathbb{R}.
+\]
+Die Summierbarkeit folgt hier aus \(v(x)=e^{2x}&gt;0\) und
+\texttt{gaussianMoment\_summable}.</pre></details>
+<p><code>A</code> ist eine Hilfsdefinition für die gewichtete logarithmische Theta-Funktion. Die reellen, positiven Gauß-Terme werden nach <code>ℂ</code> eingebettet. Das Symbol <code>∑′</code> bezeichnet den Lean-<code>tsum</code>; die endliche Browsersumme <code>A_N</code> ist dagegen ausdrücklich eine Approximation.</p>
+<p>Für jedes reelle <code>x</code> gilt <code>v(x)=exp(2x)&gt;0</code>. Deshalb ist <code>gaussianMoment_summable 0 (v x)</code> anwendbar. Dieselbe Positivität wird für <code>gaussianMoment_hasDerivAt</code> benötigt. Die Definition selbst verlangt keine zusätzliche Einschränkung von <code>x</code>.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>Real → Complex</code>; <code>typeDeps=[Real, Complex]</code> im deklarationsbezogenen Export mit <code>trustLevel=0</code>.</td></tr>
+<tr><td>Private Namensbindung</td><td>Atlas-Name und gemangelter Kernel-Name sind über ID, vollem Source-Hash, Modul und Kind exakt verbunden. Andere Modulrecords werden nicht in den Ingest übernommen.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> im transitiven Kernel-DFS.</td></tr>
+<tr><td>Frischer Lauf</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>; die Receipt führt sechs erfolgreiche Modul-Stages und 19 Axiom-Reports mit <code>negative_control_pass=true</code> und Ziel <code>ThetaSeriesDifferentiation</code>.</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/theta-a.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktive Gauß-Reihe und Ableitung</h2>
+<div class="panel" id="series-panel"><h3>Endliche Summe und Restglied</h3>
+<p>Verändere <code>x</code> und die Anzahl <code>N</code> der einbezogenen Terme <code>n=0,…,N−1</code>. Die Kurve ist <code>A_N</code>, nicht die unendliche Reihe. Die Restgliedschranke gilt für <code>y=exp(2x)&gt;0</code> und <code>N≥1</code>:</p>
+<p class="formula">0 ≤ A(x)−A_N(x) ≤ exp(−πyN²)/(πyN).</p>
+<div class="controls"><label>x <input id="x" type="range" min="-2" max="2" step="0.05" value="0"></label>
+<label>N <input id="n" type="range" min="1" max="120" step="1" value="80"></label></div>
+<div class="controls"><button id="preset-minus2" type="button">x=−2</button><button id="preset-zero" type="button">x=0</button><button id="preset-plus2" type="button">x=2</button><button id="preset-small" type="button">N=12</button></div>
+<svg id="series-plot" viewBox="0 0 720 360" role="img" aria-label="Plot der endlichen Gauß-Summe A_N über x">
+<rect x="45" y="25" width="630" height="290" fill="#080d18" stroke="#31405e"/>
+<line x1="70" y1="300" x2="650" y2="300" stroke="#8ea4c7"/><line x1="70" y1="50" x2="70" y2="300" stroke="#8ea4c7"/>
+<text x="655" y="305" class="label">x</text><text x="52" y="45" class="label">A_N</text>
+<text x="65" y="325" class="label">−2</text><text x="350" y="325" class="label">0</text><text x="635" y="325" class="label">+2</text>
+<text x="45" y="305" class="label">1</text><text x="45" y="55" class="label">8</text>
+<path id="a-curve" fill="none" stroke="#ffcc66" stroke-width="3"/>
+<line id="x-marker" x1="360" y1="50" x2="360" y2="300" stroke="#49709e" stroke-dasharray="5 5"/>
+<circle id="a-point" cx="360" cy="100" r="8" fill="#78dce8"/>
+</svg>
+<pre id="calc" class="viz-output" aria-live="polite"></pre>
+<table><thead><tr><th>n</th><th>cₙ</th><th>exp(−cₙy)</th><th>Beitrag zu A_N′</th></tr></thead><tbody id="term-rows"></tbody></table>
+<p class="small muted">Die Restgliedschranke ist eine analytische Ableitung für diese Seite und kein zusätzliches Lean-Theorem im Quellmodul. Gleitkomma-Unterlauf wird über den logarithmus der Schranke ausgewiesen.</p></div>
+
+<div class="panel" id="weighted-panel"><h3>Gewichtete Identität</h3>
+<p>Aus <code>weightedLogTheta(x)=W(x)·jacobiTheta(I·(exp x)²)</code>, <code>W(x)=exp(x/2)&gt;0</code> und <code>weighted_eq</code> folgt <code>weightedLogTheta(x)=W(x)·A(x)</code>. Die Anzeige nutzt die endliche Näherung <code>W·A_N</code>; der Fehler wird mit demselben Restglied skaliert.</p>
+<pre id="weighted-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="derivative-panel"><h3>Ableitung der endlichen Summe</h3>
+<p>Die Kurve zeigt <code>A_N′(x)=−4y·Σₙ cₙexp(−cₙy)</code>. Für die unendliche Reihe ist die formale Aussage <code>hA</code>: <code>HasDerivAt A (−4·V x·g 1 x) x</code>. Eine separate Fehlerschranke für die abgeleitete Restreihe wird hier nicht behauptet.</p>
+<svg id="derivative-plot" viewBox="0 0 720 360" role="img" aria-label="Plot der Ableitung der endlichen Gauß-Summe">
+<rect x="45" y="25" width="630" height="290" fill="#080d18" stroke="#31405e"/>
+<line x1="70" y1="300" x2="650" y2="300" stroke="#8ea4c7"/><line x1="70" y1="50" x2="70" y2="300" stroke="#8ea4c7"/>
+<text x="655" y="305" class="label">x</text><text x="45" y="45" class="label">A_N′</text>
+<text x="45" y="305" class="label">−8</text><text x="45" y="55" class="label">0</text>
+<path id="derivative-curve" fill="none" stroke="#ff7b72" stroke-width="3"/>
+<circle id="derivative-point" cx="360" cy="100" r="8" fill="#7ee2a8"/>
+</svg></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die fünf Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen verbunden. Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind Originalquelltext.</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="4" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<article class="step active"><h3>1. Die lokalen Definitionen entfalten</h3>
+<p><code>v(x)=(exp x)²</code>, <code>V(x)=(v x:ℂ)</code> und <code>g(k,x)=gaussianMoment k (v x)</code>. Damit wird <code>A(x)=1+2·gaussianMoment 0 (v x)</code>. Die Visualisierung markiert zunächst die Definitions- und Reihenpanels.</p>
+<pre>private noncomputable def v (x : ℝ) : ℝ := Real.exp x ^ 2
+private noncomputable def V (x : ℝ) : ℂ := (v x : ℂ)
+private noncomputable def W (x : ℝ) : ℂ := (Real.exp (x / 2) : ℂ)
+private noncomputable def g (k : ℕ) (x : ℝ) : ℂ := gaussianMoment k (v x)
+private noncomputable def A (x : ℝ) : ℂ := 1 + 2 * g 0 x</pre></article>
+<article class="step"><h3>2. Die nullte Gauß-Momentenreihe bilden</h3>
+<p>Mit <code>momentMode k n y=(modeParameter n)^k·negExp(modeParameter n·y)</code> und <code>modeParameter n=π(n+1)²</code> fällt für <code>k=0</code> der Potenzfaktor weg. <code>negExp(t)=(Real.exp (−t):ℂ)</code> liefert genau die angezeigten Terme. <code>gaussianMoment_summable</code> sichert die Summierbarkeit für positives Argument.</p>
+<pre>noncomputable def momentMode (k n : ℕ) (y : ℝ) : ℂ :=
+  (modeParameter n : ℂ) ^ k * negExp (modeParameter n * y)
+noncomputable def gaussianMoment (k : ℕ) (y : ℝ) : ℂ :=
+  ∑' n : ℕ, momentMode k n y</pre></article>
+<article class="step"><h3>3. Die gewichtete Theta-Identität kürzen</h3>
+<p><code>jacobiTheta_axis_eq_gaussian</code> identifiziert die Jacobi-Reihe mit <code>1+2·∑′ gaussian (modeParameter n) t</code>. Für <code>t=exp x</code> ist <code>t²=v(x)</code>. Zusammen mit <code>weighted_eq</code> und <code>W(x)≠0</code> folgt <code>A(x)=weightedLogTheta(x)/W(x)</code>. Der Player zeigt <code>W·A_N</code> und die skalierte Restgliedschranke.</p>
+<pre>private theorem weighted_eq (x : ℝ) : weightedLogTheta x = W x * A x := by
+  unfold weightedLogTheta W A g v
+  rw [jacobiTheta_axis_eq_gaussian _ (Real.exp_pos x)]
+  simp only [gaussianMoment, momentMode, pow_zero, one_mul, gaussian, Real.rpow_two]</pre></article>
+<article class="step"><h3>4. Die Kettenregel auf g anwenden</h3>
+<p><code>gaussianMoment_hasDerivAt</code> liefert die Ableitung <code>−gaussianMoment (k+1) y</code>. Mit <code>hv : HasDerivAt v (2*v x) x</code> und der Kettenregel folgt <code>hg</code>. Der Faktor <code>V x</code> und die Momentreihe <code>g 1 x</code> erscheinen jetzt in der Ableitungsanzeige.</p>
+<pre>private theorem hg (k : ℕ) (x : ℝ) : HasDerivAt (g k) (-2 * V x * g (k + 1) x) x := by
+  have hx : 0 &lt; v x := by unfold v; positivity
+  have h := (gaussianMoment_hasDerivAt k (v x) hx).scomp x (hv x)
+  refine h.congr_deriv ?_
+  rw [Complex.real_smul, ofReal_mul, ofReal_ofNat]
+  simp only [g, V]
+  ring</pre></article>
+<article class="step"><h3>5. hA schließen und den Scope präzisieren</h3>
+<p>Die Ableitung der Konstanten <code>1</code> verschwindet; der Faktor <code>2</code> multipliziert <code>hg 0</code>. Ring-Normalisierung ergibt <code>−4·V x·g 1 x</code>. Die negative Ableitung der endlichen Summe ist im Plot sichtbar. Daraus folgt keine RH-Aussage und keine Schließung des arithmetischen Producers.</p>
+<pre>private theorem hA (x : ℝ) : HasDerivAt A (-4 * V x * g 1 x) x := by
+  have h := (hasDerivAt_const x (1 : ℂ)).add ((hg 0 x).const_mul (2 : ℂ))
+  refine h.congr_deriv ?_
+  simp only [zero_add]
+  ring</pre></article>
+</div></section>
+
+<section><h2>Herleitung der Restgliedschranke</h2><div class="panel">
+<p>Sei <code>y&gt;0</code>, <code>a=πy</code> und <code>f(u)=exp(−a u²)</code>. Nach Einbeziehung der Terme <code>m=1,…,N</code> mit <code>m=n+1</code> gilt wegen der Monotonie von <code>f</code>:</p>
+<p class="formula">Σ<sub>m=N+1</sub><sup>∞</sup> f(m) ≤ ∫<sub>N</sub><sup>∞</sup> f(u)du.</p>
+<p>Für <code>u≥N&gt;0</code> ist <code>1≤u/N</code>. Daher folgt <code>∫<sub>N</sub><sup>∞</sup>e<sup>−au²</sup>du ≤ ∫<sub>N</sub><sup>∞</sup>(u/N)e<sup>−au²</sup>du = e<sup>−aN²</sup>/(2aN)</code>. Multiplikation mit dem Faktor <code>2</code> aus <code>A</code> ergibt die angezeigte Schranke <code>e<sup>−πyN²</sup>/(πyN)</code>. Sie ist eine obere Schranke, keine Behauptung, dass der Fehler diesen Wert annimmt.</p></div></section>
+
+<section><h2>Beispiele, Grenzfälle und Gegenbeispiel zur Voraussetzung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele mit N=80</h3>
+<table><tr><th>x</th><th>A₈₀(x), gerundet</th><th>A₈₀′(x), gerundet</th></tr>
+<tr><td>−2</td><td>7.389056098931</td><td>−7.389056098931</td></tr>
+<tr><td>−1</td><td>2.718281828910</td><td>−2.718281807986</td></tr>
+<tr><td>0</td><td>1.086434811213</td><td>−0.543217405607</td></tr>
+<tr><td>1</td><td>1.000000000166</td><td>−0.000000007697</td></tr></table>
+<p>Diese Werte sind endliche Gleitkomma-Beispiele, keine zusätzlichen formalen Beweise und keine behaupteten exakten Spezialwerte.</p></div>
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><strong>x→∞:</strong> Für <code>x≥0</code> dominiert die summierbare Folge <code>exp(−cₙ)</code> alle Terme. Dominierte Konvergenz liefert <code>A(x)→1</code>. Diese Grenzbetrachtung ist nicht als separate Lean-Deklaration im Modul vorhanden.</li>
+<li><strong>x→−∞:</strong> Für jedes feste <code>M</code> streben die ersten <code>M</code> Terme gegen 1. Für jedes feste <code>M</code> ist der Limes inferior von <code>A</code> mindestens <code>1+2M</code>, also <code>A(x)→∞</code>; auch dies ist keine zusätzliche formale Modulbehauptung.</li>
+<li><strong>N=1:</strong> Die Restgliedschranke bleibt gültig, kann aber sehr grob sein. Kleinere <code>y</code> erfordern typischerweise größere <code>N</code>.</li></ul></div>
+</div><div class="panel"><h3>Warum Positivität benötigt wird</h3>
+<p>Bei <code>y=0</code> wäre jeder Term <code>exp(−cₙ·0)=1</code>; die Reihe <code>Σₙ1</code> ist nicht summierbar. Das ist ein konkretes Gegenbeispiel zur Summierbarkeit und zeigt, warum <code>gaussianMoment_summable</code> und <code>gaussianMoment_hasDerivAt</code> ein positives Argument verlangen. Es widerlegt nicht die Definition <code>A</code>, denn dort gilt stets <code>v(x)=exp(2x)&gt;0</code>.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Ausschnitt kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">private noncomputable def v (x : ℝ) : ℝ := Real.exp x ^ 2
+private noncomputable def V (x : ℝ) : ℂ := (v x : ℂ)
+private noncomputable def W (x : ℝ) : ℂ := (Real.exp (x / 2) : ℂ)
+private noncomputable def g (k : ℕ) (x : ℝ) : ℂ := gaussianMoment k (v x)
+private noncomputable def A (x : ℝ) : ℂ := 1 + 2 * g 0 x
+
+private theorem hv (x : ℝ) : HasDerivAt v (2 * v x) x := by
+  refine ((Real.hasDerivAt_exp x).mul (Real.hasDerivAt_exp x)).congr_of_eventuallyEq
+    (Filter.Eventually.of_forall (fun y =&gt; by dsimp only [v, Pi.mul_apply]; rw [pow_two])) |&gt;.congr_deriv ?_
+  simp only [v, pow_two, two_mul]
+
+private theorem hg (k : ℕ) (x : ℝ) : HasDerivAt (g k) (-2 * V x * g (k + 1) x) x := by
+  have hx : 0 &lt; v x := by unfold v; positivity
+  have h := (gaussianMoment_hasDerivAt k (v x) hx).scomp x (hv x)
+  refine h.congr_deriv ?_
+  rw [Complex.real_smul, ofReal_mul, ofReal_ofNat]
+  simp only [g, V]
+  ring
+
+private theorem hA (x : ℝ) : HasDerivAt A (-4 * V x * g 1 x) x := by
+  have h := (hasDerivAt_const x (1 : ℂ)).add ((hg 0 x).const_mul (2 : ℂ))
+  refine h.congr_deriv ?_
+  simp only [zero_add]
+  ring
+
+private theorem weighted_eq (x : ℝ) : weightedLogTheta x = W x * A x := by
+  unfold weightedLogTheta W A g v
+  rw [jacobiTheta_axis_eq_gaussian _ (Real.exp_pos x)]
+  simp only [gaussianMoment, momentMode, pow_zero, one_mul, gaussian, Real.rpow_two]</pre></div></section>
+
+<section><h2>Verifikation, Abhängigkeiten und wissenschaftliche Einordnung</h2><div class="grid">
+<div class="panel"><h3>Maschinell extrahierte Abhängigkeiten</h3>
+<p><strong>Typ:</strong> <code>Real</code>, <code>Complex</code>.</p>
+<p><strong>Value:</strong> <code>Real</code>, <code>HAdd.hAdd</code>, <code>Complex</code>, <code>instHAdd</code>, <code>Complex.instAdd</code>, <code>OfNat.ofNat</code>, <code>One.toOfNat1</code>, <code>Complex.instOne</code>, <code>HMul.hMul</code>, <code>instHMul</code>, <code>Complex.instMul</code>, <code>instOfNatAtLeastTwo</code>, <code>Complex.instNatCast</code>, <code>W._proof_1</code>, <code>g</code>, <code>Nat</code>, <code>instOfNatNat</code>. Die privaten Namen sind im <a href="../data/proof-atlas/kernel-exports/theta_a.jsonl">Originalrecord</a> vollständig und unverkürzt gespeichert.</p>
+<p><code>W._proof_1</code> ist der im vollen Export sichtbare compiler-erzeugte Literalnachweis <code>(1+1).AtLeastTwo</code> für die <code>2</code> in <code>W</code>, keine zusätzliche mathematische Theta-Voraussetzung.</p>
+<p>Die unmittelbaren mathematischen Nachbarn sind <code>gaussianMoment</code>, <code>momentMode</code>, <code>modeParameter</code>, <code>hv</code>, <code>hg</code>, <code>hA</code>, <code>weighted_eq</code>, <code>jacobiTheta_axis_eq_gaussian</code> und <code>weightedLogTheta</code>. Der Replay umfasst zusätzlich deren lokale Importkette; das ist keine Behauptung, dass jede importierte Mathlib-Deklaration ein eigenes ERROR.WTF-Resultat sei.</p></div>
+<div class="panel"><h3>Bedeutung und Grenzen</h3>
+<p><code>A</code> bündelt den undifferenzierten Gauß-Anteil in <code>weighted_hasDerivAt</code> und <code>weighted_second</code>. Über <code>logThetaDifferential_eq_series</code> und <code>thetaSeries_inv</code> gehört es zur lokalen Theta-/Jacobi-Kette. Die Seite dokumentiert genau diese Definition und ihre direkten Mechanismen.</p>
+<p><strong>Nicht bewiesen werden:</strong> die Riemann-Hypothese, der unbedingte arithmetische Producer, die Poisson–Fourier-Kette, M1/T09 oder physikalische SSZ-Aussagen. Es wird auch keine unabhängige historische Fassung erfunden; die Seite ist ausschließlich an Commit <code>91657a9</code> und den genannten Source-Hash gebunden.</p></div>
+</div></section>
+</main><script>
+(function(){
+  const xInput=document.getElementById('x'),nInput=document.getElementById('n');
+  const player=document.getElementById('proof-player');
+  let manual=false,currentStep=0;
+  const pi=Math.PI;
+  function evaluate(x,N,keepTerms){
+    const y=Math.exp(2*x);let sum=0,g1=0;const terms=[];
+    for(let n=0;n<N;n++){
+      const c=pi*(n+1)*(n+1),term=Math.exp(-c*y);sum+=term;g1+=c*term;
+      if(keepTerms&&n<6)terms.push({n,c,term,derivative:-4*y*c*term});
+    }
+    const A=1+2*sum,derivative=-4*y*g1,W=Math.exp(x/2);
+    const log10Tail=(-pi*y*N*N-Math.log(pi*y*N))/Math.LN10;
+    return {x,N,y,A,derivative,g1,W,log10Tail,terms};
+  }
+  function fmt(v){if(Math.abs(v)<5e-13)v=0;return v.toFixed(12);}
+  function sci(v){return v.toExponential(6);}
+  const X=x=>70+(x+2)/4*580;
+  const YA=a=>300-(a-1)/7*250;
+  const YD=d=>50+(-d)/8*250;
+  function path(N,derivative){
+    let d='';
+    for(let i=0;i<=80;i++){
+      const x=-2+i/20,e=evaluate(x,N,false),px=X(x),py=derivative?YD(e.derivative):YA(e.A);
+      d+=(i?'L':'M')+px.toFixed(4)+' '+py.toFixed(4)+' ';
+    }
+    return d;
+  }
+  const notes=[
+    'Schritt 1: v, V, W, g und A sind entfaltete lokale Definitionen; die Panels zeigen die Ausgangsgrößen.',
+    'Schritt 2: A_N und die Restgliedschranke machen die nullte Gauß-Momentenreihe und ihre Approximation sichtbar.',
+    'Schritt 3: W·A_N und die skalierte Restgröße veranschaulichen weighted_eq; W ist stets positiv.',
+    'Schritt 4: hg liefert den Kettenregelfaktor −2·V·g(k+1); die Ableitungspanel-Werte stammen aus der endlichen Summe.',
+    'Schritt 5: hA ergibt −4·V·g1. Die negative endliche Ableitung ist sichtbar; kein RH-Schluss folgt.'
+  ];
+  function update(){
+    const x=Number(xInput.value),N=Number(nInput.value),e=evaluate(x,N,true);
+    document.getElementById('a-curve').setAttribute('d',path(N,false));
+    document.getElementById('derivative-curve').setAttribute('d',path(N,true));
+    const px=X(x),py=YA(e.A),dy=YD(e.derivative);
+    const point=document.getElementById('a-point');point.setAttribute('cx',px);point.setAttribute('cy',py);
+    const dp=document.getElementById('derivative-point');dp.setAttribute('cx',px);dp.setAttribute('cy',dy);
+    const marker=document.getElementById('x-marker');marker.setAttribute('x1',px);marker.setAttribute('x2',px);
+    document.getElementById('calc').textContent=
+      `x=${x.toFixed(2)}, N=${N}\ny=exp(2x)=${fmt(e.y)}\nA_N(x)=${fmt(e.A)}\nlog10(A-A_N-Schranke)=${e.log10Tail.toFixed(6)}\nA_N'(x)=${fmt(e.derivative)}\ng1_N(x)=${sci(e.g1)}`;
+    document.getElementById('weighted-calc').textContent=
+      `W(x)=exp(x/2)=${fmt(e.W)}\nW(x)·A_N(x)=${fmt(e.W*e.A)}\nlog10(W·(A-A_N)-Schranke)=${(e.log10Tail+Math.log10(e.W)).toFixed(6)}\nExakt formal: weightedLogTheta(x)=W(x)·A(x)`;
+    document.getElementById('term-rows').innerHTML=e.terms.map(t=>`<tr><td>${t.n}</td><td>${t.c.toFixed(6)}</td><td>${sci(t.term)}</td><td>${sci(t.derivative)}</td></tr>`).join('');
+    document.getElementById('definition-panel').style.borderColor=currentStep===0?'#78dce8':'#31405e';
+    document.getElementById('series-panel').style.borderColor=currentStep===1?'#78dce8':'#31405e';
+    document.getElementById('weighted-panel').style.borderColor=currentStep===2?'#78dce8':'#31405e';
+    document.getElementById('derivative-panel').style.borderColor=currentStep>=3?'#ff7b72':'#31405e';
+    document.getElementById('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+  }
+  function preset(x,N){xInput.value=String(x);nInput.value=String(N);manual=true;update();}
+  xInput.oninput=()=>{manual=true;update();};nInput.oninput=()=>{manual=true;update();};
+  document.getElementById('preset-minus2').onclick=()=>preset(-2,80);
+  document.getElementById('preset-zero').onclick=()=>preset(0,80);
+  document.getElementById('preset-plus2').onclick=()=>preset(2,80);
+  document.getElementById('preset-small').onclick=()=>preset(0,12);
+  player.addEventListener('proofstep',event=>{
+    const presets=[[0,80],[0,12],[-1,80],[-1,80],[-2,80]];
+    const requested=Number.isInteger(event.detail.index)?event.detail.index:0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    const p=presets[currentStep];
+    if(!manual){xInput.value=String(p[0]);nInput.value=String(p[1]);}
+    update();
+  });
+  document.getElementById('copy-proof').onclick=async()=>{
+    const status=document.getElementById('copy-status');
+    try{await navigator.clipboard.writeText(document.getElementById('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  update();
+})();
+</script></body></html>

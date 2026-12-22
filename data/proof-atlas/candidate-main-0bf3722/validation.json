@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "check": "test_build_proof_atlas.py",
+      "evidence": {
+        "exitCode": 0,
+        "stderrTail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.079s\n\nOK\n"
+      },
+      "ok": true
+    },
+    {
+      "check": "test_proof_atlas_candidate.py",
+      "evidence": {
+        "exitCode": 0,
+        "stderrTail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.539s\n\nOK\n"
+      },
+      "ok": true
+    },
+    {
+      "check": "legacy-production-unchanged",
+      "evidence": {
+        "exitCode": 0,
+        "sourceCoverageCurrent": true
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-candidate-build",
+      "evidence": {
+        "exitCode": 0,
+        "stderrTail": ""
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-artifact-reproduction",
+      "evidence": [
+        {
+          "actualSha256": "07a05ac6070ea70036ee9a155c815bfe65bd1ae40a7e6b32a8c3eae8d47cb596",
+          "comparison": "json-without-generatedAt",
+          "file": "coverage-audit.json",
+          "freshSha256": "e2f414f7c98f04017aa3800cddbc87de48917b5e4072ca0d3423a0f588f44dfa",
+          "ok": true
+        },
+        {
+          "actualSha256": "4a6134b583742f6fb934c40887dae61857caa85be4be3b6e23052004dfad3d37",
+          "comparison": "byte-identical",
+          "file": "domains/mathverify.json",
+          "freshSha256": "4a6134b583742f6fb934c40887dae61857caa85be4be3b6e23052004dfad3d37",
+          "ok": true
+        },
+        {
+          "actualSha256": "f34bec4d0b2dcb174627ed004650113d8184e73c9feea80bb405b9c43939c2c9",
+          "comparison": "byte-identical",
+          "file": "domains/other.json",
+          "freshSha256": "f34bec4d0b2dcb174627ed004650113d8184e73c9feea80bb405b9c43939c2c9",
+          "ok": true
+        },
+        {
+          "actualSha256": "1eb8235ce480d974f8401ed77ccfaf809e07234d683d00a3fe58b369f0762102",
+          "comparison": "byte-identical",
+          "file": "domains/rh.json",
+          "freshSha256": "1eb8235ce480d974f8401ed77ccfaf809e07234d683d00a3fe58b369f0762102",
+          "ok": true
+        },
+        {
+          "actualSha256": "5c9e33f3e8f0a4f10e6cb453e9ea4419f2ee212972b0c6ac2b6da66c1c79dc40",
+          "comparison": "byte-identical",
+          "file": "domains/ssz-core.json",
+          "freshSha256": "5c9e33f3e8f0a4f10e6cb453e9ea4419f2ee212972b0c6ac2b6da66c1c79dc40",
+          "ok": true
+        },
+        {
+          "actualSha256": "9e9c97e9bc2b26705f7fce33c68c87c6ef9a5076c2c8d3add7ddae74816433be",
+          "comparison": "byte-identical",
+          "file": "domains/ssz-m1.json",
+          "freshSha256": "9e9c97e9bc2b26705f7fce33c68c87c6ef9a5076c2c8d3add7ddae74816433be",
+          "ok": true
+        },
+        {
+          "actualSha256": "af4e10dd2965e825e989bc5c59a9629a3079682e6d86c16d089034ee6f21fc0e",
+          "comparison": "byte-identical",
+          "file": "domains/ssz-v26-v27.json",
+          "freshSha256": "af4e10dd2965e825e989bc5c59a9629a3079682e6d86c16d089034ee6f21fc0e",
+          "ok": true
+        },
+        {
+          "actualSha256": "7cb74510af7f3c5367d524f5f60ca5c8a3a5a178fd97067278c455d719f85031",
+          "comparison": "byte-identical",
+          "file": "domains/ssz-versions.json",
+          "freshSha256": "7cb74510af7f3c5367d524f5f60ca5c8a3a5a178fd97067278c455d719f85031",
+          "ok": true
+        },
+        {
+          "actualSha256": "65ef38f78a7f56250571068a3786e09ce3d90a775bf9016bbadb977c962774ff",
+          "comparison": "byte-identical",
+          "file": "id-reconciliation.json",
+          "freshSha256": "65ef38f78a7f56250571068a3786e09ce3d90a775bf9016bbadb977c962774ff",
+          "ok": true
+        },
+        {
+          "actualSha256": "0e4e3cb026e74396b91af4e33907f0df77ae4d88983af2416d2eecda07305df7",
+          "comparison": "byte-identical",
+          "file": "legacy-exclusions.json",
+          "freshSha256": "0e4e3cb026e74396b91af4e33907f0df77ae4d88983af2416d2eecda07305df7",
+          "ok": true
+        },
+        {
+          "actualSha256": "dd168fb6cbe8feacf740982a786ecf0cf476274101151d75819b2f62db3a71fd",
+          "comparison": "byte-identical",
+          "file": "legacy-id-inventory.json",
+          "freshSha256": "dd168fb6cbe8feacf740982a786ecf0cf476274101151d75819b2f62db3a71fd",
+          "ok": true
+        },
+        {
+          "actualSha256": "db9383005fad0e1bb6a93e9c2e6528457be85555a1823917401851d7f091fbab",
+          "comparison": "json-without-generatedAt",
+          "file": "manifest.json",
+          "freshSha256": "ef678bdc5571c127fa1bf7b7fff780fc3606dcdd15fe6e8e9bb659553de8e485",
+          "ok": true
+        },
+        {
+          "actualSha256": "e7d7689e030c84a98f4f310fadd9f5de1c09a5df3c8fa15229e64492b194bbbe",
+          "comparison": "byte-identical",
+          "file": "modules.json",
+          "freshSha256": "e7d7689e030c84a98f4f310fadd9f5de1c09a5df3c8fa15229e64492b194bbbe",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "check": "public-private-path-scan",
+      "evidence": [],
+      "ok": true
+    },
+    {
+      "check": "id-and-curation-reconciliation",
+      "evidence": {
+        "candidateDeclarationCount": 8639,
+        "curationHashMismatchIds": [],
+        "curationRecords": 41,
+        "excludedLegacyIdCount": 8,
+        "legacyCommentOrStringExclusions": [
+          "cannot-a233bc5834",
+          "cannot-b9e5ce4ef8",
+          "intervalaspect-d44e8f9a89",
+          "lifttosphere-0ea9b8fdf1",
+          "norm_unit-9d91966fde",
+          "radiallower-8006244c9b",
+          "unit-263ac8277e",
+          "unit_mul_norm-b0ea29b2a4"
+        ],
+        "legacyDeclarationCount": 6909,
+        "missingLegacyIds": [],
+        "newCandidateIdCount": 1738,
+        "ok": true,
+        "preservedLegacyIdCount": 6901,
+        "schemaVersion": 1,
+        "scope": "ID/hash reconciliation only; candidate status and lexical extraction are not production curation or elaborated verification",
+        "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+      },
+      "ok": true
+    }
+  ],
+  "generatedAt": "2026-12-22T19:37:15.456084+00:00",
+  "ok": true,
+  "schemaVersion": 1,
+  "scope": "Separate lexical candidate validation only. Production data/proof-atlas remains unchanged. This is not complete elaboration, authorship review, mathematical curation, visualization, or public individual-page coverage.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+}

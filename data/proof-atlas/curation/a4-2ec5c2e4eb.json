@@ -1,63 +1,4 @@
 {
-  "id": "a4-2ec5c2e4eb",
-  "fullName": "TotDeriv.a4",
-  "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
-  "sourceHash": "3195a7bce959c8f5",
-  "fullSourceSha256": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a",
-  "repoHeadAtEvidenceTime": "0fd9dfba906a5c796c24536cd3315a7c5f7f4c6c",
-  "repoHeadAtCurationTime": "78491b6e67c5e7ee45c363083483bd32e3253eed",
-  "sourceCommitSemantics": "Feldsemantik (Review-Hinweis H7): record.sourceCommit = Queue-Pin-Commit b5b44c4 (worauf sich die Queue-Item-ID bezieht); receipt.sourceCommit = Repo-HEAD zur Evidenzzeit 0fd9dfb…; receipt.queuePinCommit = b5b44c4 (vom Builder gegen record.sourceCommit assertiert). Die gepinnten Dateien sind zwischen allen drei Staenden byte-identisch (git diff + frische Content-Hashes).",
-  "headMoveNote": "Queue-Pin b5b44c4; Evidenz-HEAD 0fd9dfb; zwischenzeitlicher Review-Stand bda643b; ursprüngliche Curation 78491b6; Integritätsaudit 2dc7467. Diese Angaben bezeichnen verschiedene Zeitpunkte. Die gepinnten Dateien sind inhaltsgleich; Currentness prüft Content-Hashes, nicht Commits. Die ursprüngliche Evidenz lief am Evidenz-HEAD, die Clean-room-Reproduktion und das Integritätsaudit am Audit-HEAD.",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/totderiv_a4.jsonl",
-    "recordName": "TotDeriv.a4",
-    "sha256": "be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729",
-    "note": "Deklarations-Kernel-Pin totderiv_a4.jsonl: Record TotDeriv.a4 mit kind=def, elaboriertem Typ Real → Real → Real, typeDeps [Real], proofDeps und transitiv nur propext/Classical.choice/Quot.sound. Der Record enthält kein Wertterm-Feld; der Definitionsrumpf fun F q => F * q / 2 folgt aus der byte-identischen Quellzeile (projekte/eigen-ssz Zeile 100, Korrektur Zeile 99, Zeilen-SHA 86539368…). Deep-JSON-Gleichheit ist für genau diesen Record zwischen dem Minimal-Excerpt der projekte-Fassung und dem Pin aus dem Ganzdatei-Export der Korrekturfassung nachgewiesen und frisch reproduziert. eigen/ssz ist über die hash-verifizierte Byte-Identität der Quelldatei abgedeckt, nicht durch einen eigenen Record-Export. Keine allgemeine Versionunabhängigkeit und kein Gesamtdatei-Erfolg. proofDeps enthalten TotDeriv.a1._proof_1 als auto-generiertes OfNat-Hilfslemma, keine fachliche Abhängigkeit von a1."
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/receipt.json",
-    "sha256": "09d2e6cee65b349fcda59d194471066f7ef3f51a941851f4c1e183d683a944e3",
-    "note": "Eigenges Evidenz-Receipt (unverändertes historisches Artefakt) plus versionierte Clean-room-Reproduktion: Gesamtdatei Exit 1 mit neun dokumentierten Taktik-Fehlern, Minimal-Excerpt und frischer Reproduktion jeweils Exit 0, deklarationsbezogener A4-Record deep-JSON-gleich mit dem Korrektur-Pin, Axiom-Probe nur Standardaxiome. Der Vergleich belegt nur die Record-Felder für TotDeriv.a4; der Record enthält kein Wertterm-Feld. Keine allgemeine Versionunabhängigkeit und kein Compile-Erfolg der Gesamtdatei. SorryAx-Status bleibt präzise auf deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent begrenzt.",
-    "whole-file-compile-attempt-E067B2A3Derivative.log": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/whole-file-compile-attempt-E067B2A3Derivative.log",
-      "sha256": "aebde72eb78b1608746f92e308135ec2dc33071d5b3f79a2c420b860ec71b86a",
-      "note": "Frischer Gesamtdatei-Versuch am aktuellen Repo-HEAD: Exit 1, exakt 9 Taktik-Fehler (Zeilen 78/80/88/116/128/131/151/168/186), keiner auf Slot-Defs 98-102; reproduziert die 2g-Dokumentation fuer die byte-identische eigen/ssz-Datei."
-    },
-    "minimal-excerpt-compile-E067B2A3Derivative.log": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-compile-E067B2A3Derivative.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "note": "Minimal-Excerpt Exit 0; das leere Log allein ist kein positiver Exit-Nachweis. Versionierte Excerpt-Quelle und frischer Clean-room-Lauf mit beobachteten Exit-Codes und identischen Olean-/Log-Hashes siehe reproductionEvidence. Kein Ersatz für den Gesamt-Compile; das binäre Olean ist nicht im Evidence-Baum."
-    },
-    "minimal-excerpt-kernel-export.raw.log": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-kernel-export.raw.log",
-      "sha256": "2e5077a4d50834fee3702349173df13c21a4b759671ed13b979d0bbb690fc16b",
-      "note": "Kernel-Export auf dem Excerpt-Olean (trustLevel 0 gemaess Exporter scripts/export_kernel_deps.lean Z. 117, 21 Records); Ziel-Record TotDeriv.a4 deep-JSON-gleich mit dem Pin (deklarationsbezogener Recordabgleich nachgewiesen; keine allgemeine Versionunabhaengigkeit)."
-    },
-    "axiom-probe-excerpt-a4.log": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/axiom-probe-excerpt-a4.log",
-      "sha256": "a88df1dcbff8435f809184b7a221583c7a2931111088fb23211ace8b411bff2a",
-      "note": "Deklarationsbezogene Probe nur fuer TotDeriv.a4 auf dem Excerpt (Ziel voran): nur Standardaxiome, kein sorryAx; Log byte-identisch mit dem Korrektur-Probe-Log."
-    },
-    "crossReference2g": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/receipt.json",
-      "sha256": "caa2614e0cc3854f4a49a82fcb49e4aaf6a6a410a64127606162fbafb1dec029",
-      "note": "Querscheck Ganzdatei-Status (byte-identische eigen/ssz-Datei, b5b44c4)."
-    }
-  },
-  "detailPage": {
-    "path": "proofs/totderiv-a4.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/totderiv-a4.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/totderiv-a4.html",
-    "anchor": "visualization"
-  },
-  "sharedPageNote": "Geteilte Seite proofs/totderiv-a4.html für a4-2ec5c2e4eb (projekte) und a4-2fa23dbcce (eigen/ssz, eigen/ssz/Mathverify/E067B2A3Derivative.lean, byte-identische Datei). Die Integritätsrevision 2026-12-22 präzisiert Recordabgleich, Wertterm-Attribution, HEAD-Semantik und Herleitungsscope und ändert den Seitenhash auf 5ac8084a…. Ein späterer eigen/ssz-Anhang benötigt deshalb eigene öffentliche Evidenz auf dem dann aktuellen Hash; der frühere Hash fbbfa62d… wird nicht übertragen. Die Korrektur-Schwesterseite proofs/totderiv-a4-korrektur.html bleibt unverändert.",
-  "explanation": "a4(F,q) = F·q/2 ist der F-q-Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), fuer dieses Item indexiert aus projekte/mathverify/Mathverify/E067B2A3Derivative.lean:100 (Namespace TotDeriv, Domain mathverify; GitHub: https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/projekte/mathverify/Mathverify/E067B2A3Derivative.lean#L100; SHA-256 3195a7bc…; die eigen/ssz-Datei ist byte-identisch und wird von der geteilten Seite mitkuratiert). Die Definition ist total auf ℝ² (einziger Nenner: Konstante 2) und bilinear; Niveaulinien sind Hyperbeln F·q = const (Bilinear-Explorer der Seite). Im Slot-Kontext geht a4 in a3 (Zeile 101) mit Radialfaktor r ein (Term −r·F·q/2); die Ring-Identitaet a3_eq_closed (Zeilen 105–107) ist von den 9 Compile-Fehlern nicht betroffen. Ehrlicher Status dieser 3195a7bc-Fassung: Gesamtdatei kompiliert NICHT (frisch versucht: Exit 1, 9 Taktik-Fehler, keiner auf Slot-Defs); die Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0); deklarationsbezogener Recordabgleich fuer genau TotDeriv.a4 per Excerpt-Deep-Equal mit dem Korrektur-Pin nachgewiesen und frisch reproduziert; der Record enthält kein Wertterm-Feld, der Definitionsrumpf stammt aus der byte-identischen Quellzeile; eigen/ssz ist über Byte-Identitaet abgedeckt; genau die drei Theoreme deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert (Fehlerrecovery-#print im Ganzdatei-Log) — das Produktregel-Labor veranschaulicht nur die aus den TotDeriv-Axiomen ableitbare Formel D(a4) = (D F·q + F·D q)/2 (analog deriv_scale_q2, in dieser Fassung selbst fehlerhaft, bewiesen erst in der Korrekturfassung), verifiziert ist der Kontext erst in der Korrekturfassung (Schwesterseite).",
   "derivation": [
     "Schritt 1 — Definition (Zeile 100): a4(F,q) = F·q/2; total auf ℝ² (einziger Nenner: Konstante 2), bilinear in F und q; Niveaulinien a4 = c sind Hyperbeln F·q = 2c. Die Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0) — die 9 Compile-Fehler der Gesamtdatei liegen ausschliesslich in Theorem-Beweisskripten.",
     "Schritt 2 — Slot-Konvention (Zeilen 98–102): a1 = −r²·q/2 (99), a4 = F·q/2 (100), a3 = −p·a1/2 − r·a4 (101), a3closed = q·(p·r²/4 − r·F/2) (102); r, p, F, q sind im Modul freie reelle Parameter. a4 koppelt F und q und geht in a3 mit Radialfaktor r ein.",
@@ -65,76 +6,143 @@
     "Schritt 4 — Kernel-Fakten und Scope: Pin-Record kind=def, Typ ℝ→ℝ→ℝ, typeDeps/proofDeps und Axiome transitiv nur propext/Classical.choice/Quot.sound; der Record enthält kein Wertterm-Feld, der Definitionsrumpf stammt aus der byte-identischen Quellzeile 100. Für genau diesen A4-Record ist die Deep-JSON-Gleichheit mit dem Korrektur-Pin nachgewiesen und frisch reproduziert; eigen/ssz ist über die byte-identische Quelldatei abgedeckt. Deklarations-Axiom-Probe: nur Standardaxiome. Ganzdatei-Status: Exit 1 (9 Taktik-Fehler, keiner auf Slot-Defs); Deklaration elaboriert fehlerfrei (Excerpt Exit 0). Scope: mathematische Definition samt Slot-Einbettung — keine physikalische Uhrenselektion, keine allgemeine Versionunabhängigkeit und kein Gesamtdatei-Erfolg."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "a4-projekte-math-review + a4-projekte-fitness-review + c1-principles-auditor (Acht-Prinzipien-Audit, Read-only, eigenständige Hash-/Record-Nachrechnung); Clean-room-Reproduktion durch den Koordinator; Befunde und Scope in data/proof-atlas/review/totderiv-a4-projekte.md Abschnitt 5",
-    "evidence": "data/proof-atlas/review/totderiv-a4-projekte.md",
-    "schemaVersion": 2
+  "derivationVerifiedScope": "Verifiziert sind die Definition a4, ihre Slot-Einbettung, die intakte Ring-Identität a3_eq_closed, die deklarationsbezogenen Kernel-/Axiom-Fakten und die ausdrücklich gekennzeichneten Statusgrenzen. Das Produktregel-Labor und die sorryAx-tragenden Ableitungstheoreme dieser Fassung sind nicht Gegenstand des Verifikationsflags.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/totderiv-a4.html"
   },
-  "scopeNote": "Abstrakte algebraische Definition (bilineare Form) samt Slot-Einbettung im mathverify-Zweig E-067c-B2b, indexiert aus projekte/mathverify/Mathverify/E067B2A3Derivative.lean (3195a7bc…, Zeile 100; eigen/ssz byte-identisch, geteilte Seite). Gesamtdatei kompiliert nicht (Exit 1, neun Taktik-Fehler); Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0 und frische Clean-room-Reproduktion). Für genau den TotDeriv.a4-Record ist die Deep-JSON-Gleichheit mit dem Pin aus der Korrekturfassung nachgewiesen; der Record enthält kein Wertterm-Feld. eigen/ssz ist über Byte-Identität abgedeckt, nicht durch einen eigenen Export. Genau deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert; a3_eq_closed und deriv_a3_eq_closed zeigen im Fehlerrecovery-Log nur Standardaxiome. Keine allgemeine Versionunabhängigkeit, kein Gesamtdatei-Erfolg, keine physikalische Uhrenselektion und keine empirische Vorhersage. Bilinear-Explorer und Produktregel-Labor sind Veranschaulichungen; das Produktregel-Labor ist nicht Teil von derivationVerifiedScope. Integritätsaudit: sieben PASS und Predictive Validation begründet nicht anwendbar; zwei anfängliche P1-Befunde geschlossen.",
-  "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a4.html",
-    "httpStatus": 200,
-    "checkedAt": "2026-12-22T08:23:59.950Z",
-    "contentSha256": "5ac8084a386289e18e8559b94eacafe4849674d186fd7e6ae02feb89a107fa87",
-    "sourceHash": "3195a7bce959c8f5",
-    "portalCommit": "1021e633ffe850fce08bca2d960070415a6bf0c3",
-    "deploymentPublishedAt": "2026-12-22T08:22:23Z",
-    "evidenceDir": "data/proof-atlas/qa/public-1021e63",
-    "note": "Öffentlicher HTTP-200-Nachweis für die korrigierte geteilte Seite: 48028 Bytes, Content-Hash 5ac8084a… byte-identisch mit lokalem Stand und Deployment-Metadatum portalCommit 1021e63…. Öffentliche QA 179/179 Checks mit null Console-/Page-/Response-Fehlern (Report-SHA e912d5e9…). Präziser Live-Status: Gesamtdatei kompiliert nicht, Minimal-Excerpt und Clean-room-Reproduktion Exit 0, deklarationsbezogener A4-Recordabgleich nachgewiesen, kein Wertterm-Feld im Record, sorryAx-Status präzise gescopt. Keine externe Drittprüfung und kein Gesamtdatei-Erfolg."
+  "explanation": "a4(F,q) = F·q/2 ist der F-q-Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), fuer dieses Item indexiert aus projekte/mathverify/Mathverify/E067B2A3Derivative.lean:100 (Namespace TotDeriv, Domain mathverify; GitHub: https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/projekte/mathverify/Mathverify/E067B2A3Derivative.lean#L100; SHA-256 3195a7bc…; die eigen/ssz-Datei ist byte-identisch und wird von der geteilten Seite mitkuratiert). Die Definition ist total auf ℝ² (einziger Nenner: Konstante 2) und bilinear; Niveaulinien sind Hyperbeln F·q = const (Bilinear-Explorer der Seite). Im Slot-Kontext geht a4 in a3 (Zeile 101) mit Radialfaktor r ein (Term −r·F·q/2); die Ring-Identitaet a3_eq_closed (Zeilen 105–107) ist von den 9 Compile-Fehlern nicht betroffen. Ehrlicher Status dieser 3195a7bc-Fassung: Gesamtdatei kompiliert NICHT (frisch versucht: Exit 1, 9 Taktik-Fehler, keiner auf Slot-Defs); die Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0); deklarationsbezogener Recordabgleich fuer genau TotDeriv.a4 per Excerpt-Deep-Equal mit dem Korrektur-Pin nachgewiesen und frisch reproduziert; der Record enthält kein Wertterm-Feld, der Definitionsrumpf stammt aus der byte-identischen Quellzeile; eigen/ssz ist über Byte-Identitaet abgedeckt; genau die drei Theoreme deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert (Fehlerrecovery-#print im Ganzdatei-Log) — das Produktregel-Labor veranschaulicht nur die aus den TotDeriv-Axiomen ableitbare Formel D(a4) = (D F·q + F·D q)/2 (analog deriv_scale_q2, in dieser Fassung selbst fehlerhaft, bewiesen erst in der Korrekturfassung), verifiziert ist der Kontext erst in der Korrekturfassung (Schwesterseite).",
+  "fullName": "TotDeriv.a4",
+  "fullSourceSha256": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a",
+  "headMoveNote": "Queue-Pin b5b44c4; Evidenz-HEAD 0fd9dfb; zwischenzeitlicher Review-Stand bda643b; ursprüngliche Curation 78491b6; Integritätsaudit 2dc7467. Diese Angaben bezeichnen verschiedene Zeitpunkte. Die gepinnten Dateien sind inhaltsgleich; Currentness prüft Content-Hashes, nicht Commits. Die ursprüngliche Evidenz lief am Evidenz-HEAD, die Clean-room-Reproduktion und das Integritätsaudit am Audit-HEAD.",
+  "id": "a4-2ec5c2e4eb",
+  "integrityAudit": {
+    "addendum": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/integrity-addendum.json",
+    "auditor": "c1-principles-auditor (Read-only) + koordinierte Clean-room-Reproduktion; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T08:12:25Z",
+    "goldSet": "data/proof-atlas/review/totderiv-a4-projekte-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/totderiv-a4-projekte.md",
+    "reproduction": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin totderiv_a4.jsonl: Record TotDeriv.a4 mit kind=def, elaboriertem Typ Real → Real → Real, typeDeps [Real], proofDeps und transitiv nur propext/Classical.choice/Quot.sound. Der Record enthält kein Wertterm-Feld; der Definitionsrumpf fun F q => F * q / 2 folgt aus der byte-identischen Quellzeile (projekte/eigen-ssz Zeile 100, Korrektur Zeile 99, Zeilen-SHA 86539368…). Deep-JSON-Gleichheit ist für genau diesen Record zwischen dem Minimal-Excerpt der projekte-Fassung und dem Pin aus dem Ganzdatei-Export der Korrekturfassung nachgewiesen und frisch reproduziert. eigen/ssz ist über die hash-verifizierte Byte-Identität der Quelldatei abgedeckt, nicht durch einen eigenen Record-Export. Keine allgemeine Versionunabhängigkeit und kein Gesamtdatei-Erfolg. proofDeps enthalten TotDeriv.a1._proof_1 als auto-generiertes OfNat-Hilfslemma, keine fachliche Abhängigkeit von a1.",
+    "path": "data/proof-atlas/kernel-exports/totderiv_a4.jsonl",
+    "recordName": "TotDeriv.a4",
+    "sha256": "be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729"
   },
   "previousPublicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a4.html",
-    "httpStatus": 200,
     "checkedAt": "2026-12-22T07:33:31.179Z",
     "contentSha256": "fbbfa62d69f3db0caa3bcf8cc0da7e8e3f76659d42cbca826c0561de4311f4c8",
-    "sourceHash": "3195a7bce959c8f5",
-    "portalCommit": "2abb1631f069a119bd9e3d507cd4f75ecc65c3fc",
     "deploymentPublishedAt": "2026-12-22T07:33:05Z",
     "evidenceDir": "data/proof-atlas/qa/public-2abb163",
-    "note": "Geteilte Seite proofs/totderiv-a4.html fuer a4-2ec5c2e4eb (projekte) und a4-2fa23dbcce (eigen/ssz, byte-identische Datei): oeffentlicher HTTP-200-Nachweis mit Content-Hash fbbfa62d… (byte-identisch mit lokalem Stand) und oeffentlicher QA 162/162 Checks (scripts/qa_totderiv_a4_projekte_page.py gegen die Live-URL, Report in data/proof-atlas/qa/public-2abb163/). Ehrlicher Status auf der Live-Seite: Gesamtdatei kompiliert nicht (Exit 1, 9 Taktik-Fehler), Minimal-Excerpt Exit 0, Record-Versionunabhaengigkeit bewiesen, sorryAx-Status praezise auf die drei betroffenen Theoreme gescopt. Head-Bewegung 0fd9dfb -> bda643b transparent; gepinnte Dateien byte-identisch."
+    "httpStatus": 200,
+    "note": "Geteilte Seite proofs/totderiv-a4.html fuer a4-2ec5c2e4eb (projekte) und a4-2fa23dbcce (eigen/ssz, byte-identische Datei): oeffentlicher HTTP-200-Nachweis mit Content-Hash fbbfa62d… (byte-identisch mit lokalem Stand) und oeffentlicher QA 162/162 Checks (scripts/qa_totderiv_a4_projekte_page.py gegen die Live-URL, Report in data/proof-atlas/qa/public-2abb163/). Ehrlicher Status auf der Live-Seite: Gesamtdatei kompiliert nicht (Exit 1, 9 Taktik-Fehler), Minimal-Excerpt Exit 0, Record-Versionunabhaengigkeit bewiesen, sorryAx-Status praezise auf die drei betroffenen Theoreme gescopt. Head-Bewegung 0fd9dfb -> bda643b transparent; gepinnte Dateien byte-identisch.",
+    "portalCommit": "2abb1631f069a119bd9e3d507cd4f75ecc65c3fc",
+    "sourceHash": "3195a7bce959c8f5",
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a4.html"
   },
   "previousPublicEvidenceSupersededReason": "Inhaltliche Integritätskorrektur: Der alte Content-Hash fbbfa62d… gilt nicht für die korrigierte Seite. Vor der neuen Live-Prüfung war publicEvidence bewusst null; am 2026-12-22T08:23:59.950Z wurde er durch den neuen öffentlichen Nachweis für 5ac8084a… ersetzt.",
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/totderiv-a4.html"
+  },
+  "publicEvidence": {
+    "appliesToContentSha256": "5ac8084a386289e18e8559b94eacafe4849674d186fd7e6ae02feb89a107fa87",
+    "checkedAt": "2026-12-22T08:23:59.950Z",
+    "contentSha256": "5ac8084a386289e18e8559b94eacafe4849674d186fd7e6ae02feb89a107fa87",
+    "deploymentPublishedAt": "2026-12-22T08:22:23Z",
+    "evidenceDir": "data/proof-atlas/qa/public-1021e63",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "note": "Öffentlicher HTTP-200-Nachweis für die korrigierte geteilte Seite: 48028 Bytes, Content-Hash 5ac8084a… byte-identisch mit lokalem Stand und Deployment-Metadatum portalCommit 1021e63…. Öffentliche QA 179/179 Checks mit null Console-/Page-/Response-Fehlern (Report-SHA e912d5e9…). Präziser Live-Status: Gesamtdatei kompiliert nicht, Minimal-Excerpt und Clean-room-Reproduktion Exit 0, deklarationsbezogener A4-Recordabgleich nachgewiesen, kein Wertterm-Feld im Record, sorryAx-Status präzise gescopt. Keine externe Drittprüfung und kein Gesamtdatei-Erfolg.",
+    "portalCommit": "1021e633ffe850fce08bca2d960070415a6bf0c3",
+    "sourceHash": "3195a7bce959c8f5",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "3688090f827ee15266f8431ca1cedbbbe0adbf3df80a1df2385a5a0e0259bba6",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a4.html"
+  },
+  "replayEvidence": {
+    "axiom-probe-excerpt-a4.log": {
+      "note": "Deklarationsbezogene Probe nur fuer TotDeriv.a4 auf dem Excerpt (Ziel voran): nur Standardaxiome, kein sorryAx; Log byte-identisch mit dem Korrektur-Probe-Log.",
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/axiom-probe-excerpt-a4.log",
+      "sha256": "a88df1dcbff8435f809184b7a221583c7a2931111088fb23211ace8b411bff2a"
+    },
+    "crossReference2g": {
+      "note": "Querscheck Ganzdatei-Status (byte-identische eigen/ssz-Datei, b5b44c4).",
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/receipt.json",
+      "sha256": "caa2614e0cc3854f4a49a82fcb49e4aaf6a6a410a64127606162fbafb1dec029"
+    },
+    "minimal-excerpt-compile-E067B2A3Derivative.log": {
+      "note": "Minimal-Excerpt Exit 0; das leere Log allein ist kein positiver Exit-Nachweis. Versionierte Excerpt-Quelle und frischer Clean-room-Lauf mit beobachteten Exit-Codes und identischen Olean-/Log-Hashes siehe reproductionEvidence. Kein Ersatz für den Gesamt-Compile; das binäre Olean ist nicht im Evidence-Baum.",
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-compile-E067B2A3Derivative.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "minimal-excerpt-kernel-export.raw.log": {
+      "note": "Kernel-Export auf dem Excerpt-Olean (trustLevel 0 gemaess Exporter scripts/export_kernel_deps.lean Z. 117, 21 Records); Ziel-Record TotDeriv.a4 deep-JSON-gleich mit dem Pin (deklarationsbezogener Recordabgleich nachgewiesen; keine allgemeine Versionunabhaengigkeit).",
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-kernel-export.raw.log",
+      "sha256": "2e5077a4d50834fee3702349173df13c21a4b759671ed13b979d0bbb690fc16b"
+    },
+    "note": "Eigenges Evidenz-Receipt (unverändertes historisches Artefakt) plus versionierte Clean-room-Reproduktion: Gesamtdatei Exit 1 mit neun dokumentierten Taktik-Fehlern, Minimal-Excerpt und frischer Reproduktion jeweils Exit 0, deklarationsbezogener A4-Record deep-JSON-gleich mit dem Korrektur-Pin, Axiom-Probe nur Standardaxiome. Der Vergleich belegt nur die Record-Felder für TotDeriv.a4; der Record enthält kein Wertterm-Feld. Keine allgemeine Versionunabhängigkeit und kein Compile-Erfolg der Gesamtdatei. SorryAx-Status bleibt präzise auf deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent begrenzt.",
+    "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/receipt.json",
+    "sha256": "09d2e6cee65b349fcda59d194471066f7ef3f51a941851f4c1e183d683a944e3",
+    "whole-file-compile-attempt-E067B2A3Derivative.log": {
+      "note": "Frischer Gesamtdatei-Versuch am aktuellen Repo-HEAD: Exit 1, exakt 9 Taktik-Fehler (Zeilen 78/80/88/116/128/131/151/168/186), keiner auf Slot-Defs 98-102; reproduziert die 2g-Dokumentation fuer die byte-identische eigen/ssz-Datei.",
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/whole-file-compile-attempt-E067B2A3Derivative.log",
+      "sha256": "aebde72eb78b1608746f92e308135ec2dc33071d5b3f79a2c420b860ec71b86a"
+    }
+  },
+  "repoHeadAtCurationTime": "78491b6e67c5e7ee45c363083483bd32e3253eed",
+  "repoHeadAtEvidenceTime": "0fd9dfba906a5c796c24536cd3315a7c5f7f4c6c",
   "repoHeadAtIntegrityAuditTime": "2dc7467bae070633b8525f39697ec8c4ab312c8d",
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "reproductionEvidence": {
-    "report": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction/reproduction.json",
-      "sha256": "7e7f4ec5ac0134442a5b208122fdd120f497f17876bd0a0a315e11cb61c6f7d6"
-    },
-    "script": {
-      "path": "scripts/reproduce_a4_projekte_excerpt.py",
-      "sha256": "fadebeda5882de5a10a9b3e6c10c83cb11a0689d0d838c79e2224a566a5464c9"
-    },
-    "inputs": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction-inputs.json",
-      "sha256": "797ce686c04af84613f32becc8c4664e564c997e1e4abed3d62729b15f4ee51f"
+    "addendum": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/integrity-addendum.json",
+      "sha256": "e442d9c5d48e302f8085f37531c385775eb215985dfb06bcc9aca0c386f71bec"
     },
     "excerptSource": {
       "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/minimal-excerpt-E067B2A3Derivative.lean",
       "sha256": "3be697dc6976ebcc9b4d17086f2958a6df63d7523136111a030c5e952c610a45"
     },
+    "inputs": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction-inputs.json",
+      "sha256": "797ce686c04af84613f32becc8c4664e564c997e1e4abed3d62729b15f4ee51f"
+    },
     "probeSource": {
       "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/AxiomProbeA4Excerpt.lean",
       "sha256": "9674451afc651ae5de3c4be30e99fbf4e20fdf737b2338192dc3c883bc89a488"
     },
-    "addendum": {
-      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/integrity-addendum.json",
-      "sha256": "e442d9c5d48e302f8085f37531c385775eb215985dfb06bcc9aca0c386f71bec"
+    "report": {
+      "path": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction/reproduction.json",
+      "sha256": "7e7f4ec5ac0134442a5b208122fdd120f497f17876bd0a0a315e11cb61c6f7d6"
     },
-    "result": "Frischer Prozess: Compile/Export/Axiom-Probe Exit 0; 21 Records; A4-Record deep-JSON-gleich; Olean 2203e304…; nur Standardaxiome. Keine externe Drittprüfung und kein Gesamtdatei-Replay."
+    "result": "Frischer Prozess: Compile/Export/Axiom-Probe Exit 0; 21 Records; A4-Record deep-JSON-gleich; Olean 2203e304…; nur Standardaxiome. Keine externe Drittprüfung und kein Gesamtdatei-Replay.",
+    "script": {
+      "path": "scripts/reproduce_a4_projekte_excerpt.py",
+      "sha256": "fadebeda5882de5a10a9b3e6c10c83cb11a0689d0d838c79e2224a566a5464c9"
+    }
   },
-  "derivationVerifiedScope": "Verifiziert sind die Definition a4, ihre Slot-Einbettung, die intakte Ring-Identität a3_eq_closed, die deklarationsbezogenen Kernel-/Axiom-Fakten und die ausdrücklich gekennzeichneten Statusgrenzen. Das Produktregel-Labor und die sorryAx-tragenden Ableitungstheoreme dieser Fassung sind nicht Gegenstand des Verifikationsflags.",
-  "integrityAudit": {
-    "schemaVersion": 1,
-    "status": "verified",
-    "auditor": "c1-principles-auditor (Read-only) + koordinierte Clean-room-Reproduktion; keine externe Drittprüfung",
-    "checkedAt": "2026-12-22T08:12:25Z",
-    "openFindings": [],
-    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
-    "report": "data/proof-atlas/review/totderiv-a4-projekte.md",
-    "goldSet": "data/proof-atlas/review/totderiv-a4-projekte-principles.csv",
-    "reproduction": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/reproduction/reproduction.json",
-    "addendum": "data/proof-atlas/evidence/a4_projekte_3195a7bc_b5b44c4/integrity-addendum.json"
+  "review": {
+    "evidence": "data/proof-atlas/review/totderiv-a4-projekte.md",
+    "reviewer": "a4-projekte-math-review + a4-projekte-fitness-review + c1-principles-auditor (Acht-Prinzipien-Audit, Read-only, eigenständige Hash-/Record-Nachrechnung); Clean-room-Reproduktion durch den Koordinator; Befunde und Scope in data/proof-atlas/review/totderiv-a4-projekte.md Abschnitt 5",
+    "schemaVersion": 2,
+    "status": "verified"
   },
-  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+  "scopeNote": "Abstrakte algebraische Definition (bilineare Form) samt Slot-Einbettung im mathverify-Zweig E-067c-B2b, indexiert aus projekte/mathverify/Mathverify/E067B2A3Derivative.lean (3195a7bc…, Zeile 100; eigen/ssz byte-identisch, geteilte Seite). Gesamtdatei kompiliert nicht (Exit 1, neun Taktik-Fehler); Deklaration elaboriert fehlerfrei (Minimal-Excerpt Exit 0 und frische Clean-room-Reproduktion). Für genau den TotDeriv.a4-Record ist die Deep-JSON-Gleichheit mit dem Pin aus der Korrekturfassung nachgewiesen; der Record enthält kein Wertterm-Feld. eigen/ssz ist über Byte-Identität abgedeckt, nicht durch einen eigenen Export. Genau deriv_a3_prule, deriv_a3closed_explicit und deriv_forms_consistent sind in dieser Fassung sorryAx-admittiert; a3_eq_closed und deriv_a3_eq_closed zeigen im Fehlerrecovery-Log nur Standardaxiome. Keine allgemeine Versionunabhängigkeit, kein Gesamtdatei-Erfolg, keine physikalische Uhrenselektion und keine empirische Vorhersage. Bilinear-Explorer und Produktregel-Labor sind Veranschaulichungen; das Produktregel-Labor ist nicht Teil von derivationVerifiedScope. Integritätsaudit: sieben PASS und Predictive Validation begründet nicht anwendbar; zwei anfängliche P1-Befunde geschlossen.",
+  "sharedPageNote": "Geteilte Seite proofs/totderiv-a4.html für a4-2ec5c2e4eb (projekte) und a4-2fa23dbcce (eigen/ssz, eigen/ssz/Mathverify/E067B2A3Derivative.lean, byte-identische Datei). Die Integritätsrevision 2026-12-22 präzisiert Recordabgleich, Wertterm-Attribution, HEAD-Semantik und Herleitungsscope und ändert den Seitenhash auf 5ac8084a…. Ein späterer eigen/ssz-Anhang benötigt deshalb eigene öffentliche Evidenz auf dem dann aktuellen Hash; der frühere Hash fbbfa62d… wird nicht übertragen. Die Korrektur-Schwesterseite proofs/totderiv-a4-korrektur.html bleibt unverändert.",
+  "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
+  "sourceCommitSemantics": "Feldsemantik (Review-Hinweis H7): record.sourceCommit = Queue-Pin-Commit b5b44c4 (worauf sich die Queue-Item-ID bezieht); receipt.sourceCommit = Repo-HEAD zur Evidenzzeit 0fd9dfb…; receipt.queuePinCommit = b5b44c4 (vom Builder gegen record.sourceCommit assertiert). Die gepinnten Dateien sind zwischen allen drei Staenden byte-identisch (git diff + frische Content-Hashes).",
+  "sourceHash": "3195a7bce959c8f5",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/totderiv-a4.html"
+  }
 }

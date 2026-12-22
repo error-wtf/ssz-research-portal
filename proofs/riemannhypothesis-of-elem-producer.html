@@ -5,13 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico">
 <title>riemannHypothesis_of_elem_producer – bedingte RH-Reduktion</title>
-<style>
-:root{color-scheme:light dark;--bg:#0b1020;--panel:#131c31;--text:#e8edf7;--muted:#aab7cf;--accent:#78dce8;--warn:#ffcc66;--bad:#ff7b72;--good:#7ee2a8;--line:#31405e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1180px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.15;margin-bottom:8px}h2{margin-top:34px;border-bottom:1px solid var(--line);padding-bottom:7px}h3{margin-bottom:6px}.badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#4a3b12;color:var(--warn);font-weight:700;font-size:.84rem}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d18;border:1px solid var(--line);border-radius:9px;padding:13px;color:#d7e6ff;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}a{color:var(--accent)}button,input{font:inherit}button{background:#21304d;color:var(--text);border:1px solid #49709e;border-radius:7px;padding:7px 11px;cursor:pointer}button:hover{background:#2b4165}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.step{display:none}.step.active{display:block}.formula{font:1.05rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f2f6ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}}svg{width:100%;height:auto;background:#080d18;border:1px solid var(--line);border-radius:10px}.node{fill:#1d2d49;stroke:#78dce8;stroke-width:1.5}.edge{stroke:#8ea4c7;stroke-width:2;fill:none;marker-end:url(#arrow)}.label{fill:#e8edf7;font-size:12px}.small{font-size:.86rem}.ok{color:var(--good)}.bad{color:var(--bad)}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}input[type=range]{max-width:100%}.checklist li{margin:5px 0}#player-full:fullscreen{background:var(--bg);padding:24px;overflow:auto}
-</style>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Riemann &amp; Zahlentheorie</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">A11DirectClosure.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">RH.A11.Closure.riemannHypothesis_of_elem_producer</span>
+</nav>
 <header id="theorem-detail">
   <span class="badge">BEDINGTER SATZ · PRODUCER OFFEN</span>
   <h1><code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code></h1>
@@ -129,6 +156,11 @@ linarith</pre></article>
 <div class="panel"><h3>Wissenschaftliche Bedeutung und Historie</h3><p>Der Satz ersetzt den früheren allgemeinen Landau-/Pringsheim-Consumer durch eine konkrete elementare Kette für den Zweifenster-Kern. In <code>ea7e750</code> wurde die analytische Schließung veröffentlicht, in <code>39453a0</code> die exakte Mertens-Zweitdifferenz und in <code>91657a9</code> die elementaren Vaughan-Kernschranken ergänzt. Die hier gezeigte Herleitung wurde gegen <code>91657a9</code> frisch kompiliert. Offen bleiben der unbedingte arithmetische Producer, der separate Poisson–Fourier-Zweig und damit ein unbedingter Beweis von <code>RiemannHypothesis</code>.</p></div>
 </section>
 </main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
 <script>
 (function(){
   const steps=[...document.querySelectorAll('.step')];let index=0,timer=null;

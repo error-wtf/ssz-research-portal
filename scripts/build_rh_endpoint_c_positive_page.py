@@ -8,6 +8,7 @@ import html
 import json
 import os
 from pathlib import Path
+from portal_shell import migrate_html
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -416,6 +417,7 @@ activeExact=presets.basic.exact;update();})();
     for marker, value in replacements.items():
         page = page.replace(marker, value)
     assert "@@" not in page, "unresolved page marker"
+    page = migrate_html(page, ROOT, OUT)
     OUT.write_text(page, encoding="utf-8")
     print("PAGE", OUT, len(page.encode("utf-8")), sha(OUT))
     return 0

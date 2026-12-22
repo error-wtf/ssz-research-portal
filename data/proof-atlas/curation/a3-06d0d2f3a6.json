@@ -1,45 +1,4 @@
 {
-  "id": "a3-06d0d2f3a6",
-  "fullName": "E067B2A3Radial.a3",
-  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
-  "sourceHash": "5be7d44901c9600f",
-  "fullSourceSha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/e067b2a3radial_a3.jsonl",
-    "recordName": "E067B2A3Radial.a3",
-    "sha256": "fd47974d42c69329cb843c9b7df91e266cd26e5416eebd1b2708db6bb9a912ef",
-    "fullExportPath": "data/proof-atlas/evidence/a3_radial_replay_91657a9/kernel-export-full.jsonl",
-    "fullExportSha256": "7a75773eae0a2b86ae150c6ff8a61cbf46ec8b2b91cb3007607a0818f242624d",
-    "kernelKindNote": "Der Kernel-Export meldet kind='def': eine noncomputable def bleibt im Export eine def (anders als lemma/theorem, die als thmInfo zu kind='theorem' elaborieren). Das Queue-kind 'def' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
-    "sharedArtifactNote": "fullExportSha256 und strictReplayExcerpt.sha256 sind mit der Schwester-Einheit a1-38357fc6e2 (E067B2A3Radial.a1, gleiche Quelldatei) identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung). kernelExportReceipt.sha256 hat einen eigenen Hash: die Export-Quittung traegt von Anfang an eine commandRedactionNote (Privacy-Redaktion der <lean-toolchain>/<portal>-Platzhalter im export.command) und die einheitsbezogene modules-Liste. Die deklarationsspezifischen Artefakte (Einzelrecord e067b2a3radial_a3.jsonl, receipt.json, axiom-probe-a3.log) haben eigene, von der Schwester-Einheit verschiedene Hashes."
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/a3_radial_replay_91657a9/receipt.json",
-    "sha256": "b7796ae3b802ea0718c18af492c9e5e32d3a20926ec91c493f0f4313a05ab03f",
-    "strictReplayExcerpt": {
-      "path": "data/proof-atlas/evidence/a3_radial_replay_91657a9/strict-replay-quittung-excerpt.json",
-      "sha256": "fcaf50ef924bb3cd102cf2aa0d4a16fc1922b684e0a145917850340a724f5dbb"
-    },
-    "negativeControlPassed": true,
-    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean (Imports: Mathlib-Analysis Sqrt/Deriv.Pow/Deriv.Abs/Deriv.Mul, Ring-Taktik; exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/E067B2A3Radial, STRENG_NANODA auf Modul-Ebene, exit 0; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer E067B2A3Radial.a3 stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a3.log): VOLLSTAENDIGE Abdeckung — alle 10 Deklarationen des Moduls (F, q, a1, a4, a3, a3_eq_closed, hasDerivAt_F, hasDerivAt_q, hasDerivAt_a3_expanded, hasDerivAt_a3_profile), Ziel a3 voran und genau einmal; die vollstaendige Abdeckung ist per Source-Parsing im Evidenz-Skript assertiert (PROBE_NAMES == alle geparsten Deklarationen); 10/10 nur propext/Classical.choice/Quot.sound, kein sorryAx; modulweite Axiom-Sauberkeit zusaetzlich ueber den vollstaendigen Kernel-Export belegt (Axiom-Union nur die drei Standardaxiome, im Receipt als moduleWideAxiomUnion dokumentiert). Die Normalisierungsnotizen im Receipt sind von Anfang an aus den verifizierten Byte-Beziehungen berechnet (fuer dieses Modul: compile-Log leeres Original plus ein hinzugefuegter Newline, audit-Log unveraendert, export-Log leeres Original plus Newline, nano-Log eine trailing Leerzeile entfernt)."
-  },
-  "kernelExportReceipt": {
-    "path": "data/proof-atlas/evidence/a3_radial_replay_91657a9/kernel-export-receipt.json",
-    "sha256": "0b31ff01455fcf3ba5f4d82081b83c50094720f7b23a5c4f9ca5cce878542658"
-  },
-  "detailPage": {
-    "path": "proofs/e067b2a3radial-a3.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/e067b2a3radial-a3.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/e067b2a3radial-a3.html",
-    "anchor": "visualization"
-  },
-  "explanation": "E067B2A3Radial.a3 (Zeile 15–16) ist die Definition des zusammengesetzten radialen Slots a3 der neutralen P5-Slot-Konventionen im Modul E067B2A3Radial (Datei eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean, 59 Zeilen, Domain ssz-versions; Schwester-Seite proofs/e067b2a3radial-a1.html fuer den Slot a1, gleiche Datei): a3(f,h,p,φ)(r) = −p(r)·a1(f,h)(r)/2 − r·a4(f,h,φ)(r), eingebettet in die Slot-Familie F(φ)(r) = 2−φ(r) (Z.11), q(f,h)(r) = √(f(r)·h(r)) (Z.12, geometrisches Mittel; Real.sqrt ist auf ganz ℝ definiert, fuer negative Argumente 0), a1(f,h)(r) = −r²·q/2 (Z.13) und a4(f,h,φ)(r) = F·q/2 (Z.14). a3 kombiniert den a1-Slot (mit Profil p als Vorfaktor) und den a4-Slot (mit Radialfaktor r); die Definition ist total und verlangt keine Voraussetzung. Kernel-Typ (Real→Real)→(Real→Real)→(Real→Real)→(Real→Real)→Real→Real (vier Funktionsprofile, dann der Radialpunkt); Kernel-Kind ehrlich annotiert: Export kind='def' (eine noncomputable def bleibt eine def, anders als lemma/theorem → thmInfo → 'theorem'), Queue-kind 'def' aus Source-Parsing. Das Modul beweist zu a3 drei Sätze: a3_eq_closed (Z.18–22, die geschlossene Form a3 = q·(p·r²/4 − r·F/2), bewiesen mit funext r; unfold a3 a1 a4; ring), hasDerivAt_a3_expanded (Z.35–47, Ableitung ueber die geschlossene Form, Voraussetzung 0 < f r * h r) und hasDerivAt_a3_profile (Z.49–57, physikalischer Slot p = deriv φ mit zusaetzlicher zweiter Ableitung; Modulkommentar: 'The physical slot uses p = φ', rather than a second unrelated input profile.'). Der Modulkommentar stellt ausdruecklich klar: 'The input profiles are hypotheses; this is not a derivation of the background from the action.' — die Profile f, h, p, φ sind angenommene Eingaben, keine Herleitung aus einer Wirkung. Das interaktive Labor der Seite (gleiche Profil-Konventionen wie die Schwester-Seite a1: f(r)=(r+a)², h(r)=(r+c)², φ(r)=r²+e·r, p(r)=g·r oder p=φ′=2r+e) zeigt drei Panels: den Profil-Explorer (alle Slots mit a3 im Zentrum, Residuum a3 − a3closed), das Expansions-Labor (die Algebra von a3 zur geschlossenen Form Schritt fuer Schritt mit Zwischenresiduen — numerische Entsprechung von unfold+ring) und das Ableitungs-Labor (Satzformel hasDerivAt_a3_expanded/profil gegen direkte Produktregel-Gegenprobe, die kein formaler Satz des Moduls ist). Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
   "derivation": [
     "Definition (Zeile 15–16): noncomputable def a3 (f h p φ : ℝ → ℝ) (r : ℝ) : ℝ := -p r * a1 f h r / 2 - r * a4 f h φ r — eingebettet in die Slot-Familie des Moduls: F (Z.11), q (Z.12), a1 (Z.13), a4 (Z.14). Kernel-elaborierter Typ: (Real → Real) → (Real → Real) → (Real → Real) → (Real → Real) → Real → Real; Kernel-Kind 'def' (def bleibt def im Export, anders als lemma/theorem → 'theorem').",
     "Schritt 1 — Die Bausteine: F φ r = 2 - φ r (Z.11); q f h r = Real.sqrt (f r * h r) (Z.12, geometrisches Mittel zweier Profile; Real.sqrt ist total auf ℝ definiert, fuer negative Argumente 0 — die Ableitungssätze setzen dennoch 0 < f r * h r voraus); a1 f h r = -(r^2) * q f h r / 2 (Z.13, Schwester-Deklaration mit eigener Seite proofs/e067b2a3radial-a1.html); a4 f h φ r = F φ r * q f h r / 2 (Z.14).",
@@ -50,20 +9,69 @@
     "Schritt 6 — Verifikation: frischer Compile auf Commit 91657a9 mit -DwarningAsError=true (Imports: Mathlib-Analysis Sqrt/Deriv.Pow/Deriv.Abs/Deriv.Mul, Ring), Axiom-Probe mit VOLLSTAENDIGER Abdeckung aller 10 Deklarationen des Moduls (per Source-Parsing im Evidenz-Skript assertiert; 10/10 nur propext/Classical.choice/Quot.sound, kein sorryAx; modulweite Axiom-Union ueber den Full-Export nur die drei Standardaxiome), Kernel-Export trustLevel=0 mit kind='def' und elaboriertem Typ (Real→Real)→(Real→Real)→(Real→Real)→(Real→Real)→Real→Real; die Laborwerte sind exakt nachgerechnet (Default a=2,c=1,e=0,g=3,r=1: q=6, F=1, p=3, a1=−3, a4=3, Term1=9/2, Term2=−3, a3=a3closed=3/2, Residuum 0; Profil-Modus p=φ′=2: a3=a3closed=0; zweiter Parametersatz a=1,c=3,e=2,g=1,r=2: q=15, a3=a3closed=120)."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "radial-a3-math-review + radial-a3-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/e067b2a3radial-a3.md",
-    "evidence": "data/proof-atlas/review/e067b2a3radial-a3.md"
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/e067b2a3radial-a3.html"
   },
-  "scopeNote": "Definition des radialen Slots a3 = −p·a1/2 − r·a4 der neutralen P5-Slot-Konventionen im Modul E067B2A3Radial (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/5be7d44901c9, Domain ssz-versions); als mathematisch relevante Definition mit ihrem Typ entsprechende vollständige Darstellung (Definitionsgleichung, Einbettung in die Slot-Familie F/q/a1/a4, Begleittheorem a3_eq_closed, Ableitungssätze hasDerivAt_a3_expanded/profil). Kernel-Kind ehrlich annotiert (Export: def — eine noncomputable def bleibt eine def; Queue: def aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich: 'The input profiles are hypotheses; this is not a derivation of the background from the action.' — die Profile f, h, p, φ sind angenommene Eingaben, keine Herleitung aus einer Wirkung; diese Kuration behauptet keine P5-Numerik, keine Herleitung des Hintergrunds und keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace E067B2A3Radial ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung; anders als im Fall TotDeriv.a1 keine FullName-Kollision). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status (6 Theoreme nanoda: 5 eigene Sätze plus Compiler-Literal-Prüflemma F._proof_1); die deklarationsbezogene Evidenz fuer a3 stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (vollstaendige Abdeckung aller 10 Modul-Deklarationen, 10/10 nur Standardaxiome) und Kernel-Export (trustLevel=0, kind='def') dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; Expansions-Labor und direkte Gegenprobe sind Konsistenz-Anzeigen, keine formalen Sätze des Moduls.",
+  "explanation": "E067B2A3Radial.a3 (Zeile 15–16) ist die Definition des zusammengesetzten radialen Slots a3 der neutralen P5-Slot-Konventionen im Modul E067B2A3Radial (Datei eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean, 59 Zeilen, Domain ssz-versions; Schwester-Seite proofs/e067b2a3radial-a1.html fuer den Slot a1, gleiche Datei): a3(f,h,p,φ)(r) = −p(r)·a1(f,h)(r)/2 − r·a4(f,h,φ)(r), eingebettet in die Slot-Familie F(φ)(r) = 2−φ(r) (Z.11), q(f,h)(r) = √(f(r)·h(r)) (Z.12, geometrisches Mittel; Real.sqrt ist auf ganz ℝ definiert, fuer negative Argumente 0), a1(f,h)(r) = −r²·q/2 (Z.13) und a4(f,h,φ)(r) = F·q/2 (Z.14). a3 kombiniert den a1-Slot (mit Profil p als Vorfaktor) und den a4-Slot (mit Radialfaktor r); die Definition ist total und verlangt keine Voraussetzung. Kernel-Typ (Real→Real)→(Real→Real)→(Real→Real)→(Real→Real)→Real→Real (vier Funktionsprofile, dann der Radialpunkt); Kernel-Kind ehrlich annotiert: Export kind='def' (eine noncomputable def bleibt eine def, anders als lemma/theorem → thmInfo → 'theorem'), Queue-kind 'def' aus Source-Parsing. Das Modul beweist zu a3 drei Sätze: a3_eq_closed (Z.18–22, die geschlossene Form a3 = q·(p·r²/4 − r·F/2), bewiesen mit funext r; unfold a3 a1 a4; ring), hasDerivAt_a3_expanded (Z.35–47, Ableitung ueber die geschlossene Form, Voraussetzung 0 < f r * h r) und hasDerivAt_a3_profile (Z.49–57, physikalischer Slot p = deriv φ mit zusaetzlicher zweiter Ableitung; Modulkommentar: 'The physical slot uses p = φ', rather than a second unrelated input profile.'). Der Modulkommentar stellt ausdruecklich klar: 'The input profiles are hypotheses; this is not a derivation of the background from the action.' — die Profile f, h, p, φ sind angenommene Eingaben, keine Herleitung aus einer Wirkung. Das interaktive Labor der Seite (gleiche Profil-Konventionen wie die Schwester-Seite a1: f(r)=(r+a)², h(r)=(r+c)², φ(r)=r²+e·r, p(r)=g·r oder p=φ′=2r+e) zeigt drei Panels: den Profil-Explorer (alle Slots mit a3 im Zentrum, Residuum a3 − a3closed), das Expansions-Labor (die Algebra von a3 zur geschlossenen Form Schritt fuer Schritt mit Zwischenresiduen — numerische Entsprechung von unfold+ring) und das Ableitungs-Labor (Satzformel hasDerivAt_a3_expanded/profil gegen direkte Produktregel-Gegenprobe, die kein formaler Satz des Moduls ist). Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "fullName": "E067B2A3Radial.a3",
+  "fullSourceSha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
+  "id": "a3-06d0d2f3a6",
+  "kernelEvidence": {
+    "fullExportPath": "data/proof-atlas/evidence/a3_radial_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "7a75773eae0a2b86ae150c6ff8a61cbf46ec8b2b91cb3007607a0818f242624d",
+    "kernelKindNote": "Der Kernel-Export meldet kind='def': eine noncomputable def bleibt im Export eine def (anders als lemma/theorem, die als thmInfo zu kind='theorem' elaborieren). Das Queue-kind 'def' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
+    "path": "data/proof-atlas/kernel-exports/e067b2a3radial_a3.jsonl",
+    "recordName": "E067B2A3Radial.a3",
+    "sha256": "fd47974d42c69329cb843c9b7df91e266cd26e5416eebd1b2708db6bb9a912ef",
+    "sharedArtifactNote": "fullExportSha256 und strictReplayExcerpt.sha256 sind mit der Schwester-Einheit a1-38357fc6e2 (E067B2A3Radial.a1, gleiche Quelldatei) identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung). kernelExportReceipt.sha256 hat einen eigenen Hash: die Export-Quittung traegt von Anfang an eine commandRedactionNote (Privacy-Redaktion der <lean-toolchain>/<portal>-Platzhalter im export.command) und die einheitsbezogene modules-Liste. Die deklarationsspezifischen Artefakte (Einzelrecord e067b2a3radial_a3.jsonl, receipt.json, axiom-probe-a3.log) haben eigene, von der Schwester-Einheit verschiedene Hashes."
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a3_radial_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "0b31ff01455fcf3ba5f4d82081b83c50094720f7b23a5c4f9ca5cce878542658"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/e067b2a3radial-a3.html"
+  },
   "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/e067b2a3radial-a3.html",
-    "httpStatus": 200,
+    "appliesToContentSha256": "97eeaa2ba8aacaaeaddfbe1eabe4222554bc057de2f73988d5bea4efa6e9d939",
     "checkedAt": "2026-12-22T03:27:26.666Z",
     "contentSha256": "97eeaa2ba8aacaaeaddfbe1eabe4222554bc057de2f73988d5bea4efa6e9d939",
-    "sourceHash": "5be7d44901c9600f",
-    "portalCommit": "81e6880cfdab4d96a37a48f0e185b9b2f4b73fdb",
     "deploymentPublishedAt": "2026-12-22T03:26:39Z",
-    "evidenceDir": "data/proof-atlas/qa/public-81e6880"
+    "evidenceDir": "data/proof-atlas/qa/public-81e6880",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "portalCommit": "81e6880cfdab4d96a37a48f0e185b9b2f4b73fdb",
+    "sourceHash": "5be7d44901c9600f",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "e39fe4d4210b10ab996fb0182f7b39d08598897b6f0835b44020364fd014b7a1",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/e067b2a3radial-a3.html"
+  },
+  "replayEvidence": {
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean (Imports: Mathlib-Analysis Sqrt/Deriv.Pow/Deriv.Abs/Deriv.Mul, Ring-Taktik; exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/E067B2A3Radial, STRENG_NANODA auf Modul-Ebene, exit 0; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer E067B2A3Radial.a3 stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a3.log): VOLLSTAENDIGE Abdeckung — alle 10 Deklarationen des Moduls (F, q, a1, a4, a3, a3_eq_closed, hasDerivAt_F, hasDerivAt_q, hasDerivAt_a3_expanded, hasDerivAt_a3_profile), Ziel a3 voran und genau einmal; die vollstaendige Abdeckung ist per Source-Parsing im Evidenz-Skript assertiert (PROBE_NAMES == alle geparsten Deklarationen); 10/10 nur propext/Classical.choice/Quot.sound, kein sorryAx; modulweite Axiom-Sauberkeit zusaetzlich ueber den vollstaendigen Kernel-Export belegt (Axiom-Union nur die drei Standardaxiome, im Receipt als moduleWideAxiomUnion dokumentiert). Die Normalisierungsnotizen im Receipt sind von Anfang an aus den verifizierten Byte-Beziehungen berechnet (fuer dieses Modul: compile-Log leeres Original plus ein hinzugefuegter Newline, audit-Log unveraendert, export-Log leeres Original plus Newline, nano-Log eine trailing Leerzeile entfernt).",
+    "path": "data/proof-atlas/evidence/a3_radial_replay_91657a9/receipt.json",
+    "sha256": "b7796ae3b802ea0718c18af492c9e5e32d3a20926ec91c493f0f4313a05ab03f",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a3_radial_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "fcaf50ef924bb3cd102cf2aa0d4a16fc1922b684e0a145917850340a724f5dbb"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/e067b2a3radial-a3.md",
+    "reviewer": "radial-a3-math-review + radial-a3-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/e067b2a3radial-a3.md",
+    "status": "verified"
+  },
+  "scopeNote": "Definition des radialen Slots a3 = −p·a1/2 − r·a4 der neutralen P5-Slot-Konventionen im Modul E067B2A3Radial (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/5be7d44901c9, Domain ssz-versions); als mathematisch relevante Definition mit ihrem Typ entsprechende vollständige Darstellung (Definitionsgleichung, Einbettung in die Slot-Familie F/q/a1/a4, Begleittheorem a3_eq_closed, Ableitungssätze hasDerivAt_a3_expanded/profil). Kernel-Kind ehrlich annotiert (Export: def — eine noncomputable def bleibt eine def; Queue: def aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich: 'The input profiles are hypotheses; this is not a derivation of the background from the action.' — die Profile f, h, p, φ sind angenommene Eingaben, keine Herleitung aus einer Wirkung; diese Kuration behauptet keine P5-Numerik, keine Herleitung des Hintergrunds und keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace E067B2A3Radial ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung; anders als im Fall TotDeriv.a1 keine FullName-Kollision). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status (6 Theoreme nanoda: 5 eigene Sätze plus Compiler-Literal-Prüflemma F._proof_1); die deklarationsbezogene Evidenz fuer a3 stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (vollstaendige Abdeckung aller 10 Modul-Deklarationen, 10/10 nur Standardaxiome) und Kernel-Export (trustLevel=0, kind='def') dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; Expansions-Labor und direkte Gegenprobe sind Konsistenz-Anzeigen, keine formalen Sätze des Moduls.",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "5be7d44901c9600f",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/e067b2a3radial-a3.html"
   }
 }

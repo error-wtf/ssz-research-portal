@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>fixed_budget_not_closed – interaktives Gegenmodell</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · EXPLIZITES GEGENBEISPIEL</span>
+<h1><code>SSZ.V27.RationalGroup.fixed_budget_not_closed</code></h1>
+<p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · RationalLorentzGroup.lean:101<br>Quell-SHA-256: <code>a508b7520ff86cf76bb51320e84e701f6b155782c5e02d3a5f4f4df1cd12f438</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/RationalLorentzGroup.lean#L101">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/v27_four_fresh_91657a9.log">Frischer Kompilierlauf</a></p></header>
+<section class="panel"><h2>Exakte Aussage</h2>
+<pre>theorem fixed_budget_not_closed :
+    ∃ a b p q : ℕ, 0 &lt; a ∧ 0 &lt; b ∧ 0 &lt; p ∧ 0 &lt; q ∧
+      a + b = 4 ∧ p + q = 4 ∧
+      ¬ ∃ u v : ℕ, 0 &lt; u ∧ 0 &lt; v ∧ u + v = 4 ∧
+        u * (b * q) = v * (a * p)</pre>
+<p>Es gibt zwei Ausgangspaare mit Budget 4, deren kompositioniertes Verhältnis kein positives ganzzahliges Paar mit Budget 4 besitzt. Der Beweis ist ein endliches Gegenmodell, keine abstrakt bleibende Nicht-Abschlussbehauptung.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr><tr><td>Kernel/Typ</td><td>Elaborierter Existenz-/Negationstyp in <code>v26_sagnac.jsonl</code></td></tr><tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td></tr><tr><td>Gegenprobe</td><td>Alle drei möglichen positiven <code>(u,v)</code> mit <code>u+v=4</code> werden interaktiv ausgeschlossen</td></tr><tr><td>Mathematischer Review</td><td><span class="ok">Herleitung unabhängig geprüft</span>; <a href="../data/proof-atlas/review/v27-four.md">Review und frischer Kompilierlauf</a></td></tr></table></section>
+<section id="visualization"><h2>Interaktives Gegenmodell: <code>(a,b,p,q)=(1,3,1,3)</code></h2><div class="panel">
+<p>Die Komposition bildet <code>(a·p,b·q)=(1,9)</code>. Ein angeblicher Vertreter mit Budget 4 müsste <code>9u=v</code> und <code>u+v=4</code> erfüllen. Der Slider durchläuft alle positiven Möglichkeiten.</p>
+<div class="controls"><label>u <input id="u" type="range" min="1" max="3" value="1"></label></div>
+<svg viewBox="0 0 720 250" role="img" aria-label="Vergleich von 9u und v">
+<text x="70" y="45" class="label">u+v=4</text><text x="70" y="75" class="label">geforderte Gleichung: 9u=v</text>
+<rect x="70" y="105" width="20" height="80" fill="#21304d"/><rect id="bar-u" x="120" y="105" width="60" height="80" fill="#78dce8"/>
+<rect id="bar-v" x="250" y="105" width="60" height="80" fill="#ff7b72"/><text id="bar-labels" x="120" y="210" class="label"></text>
+</svg><pre id="calc" class="viz-output"></pre>
+<table><thead><tr><th>u</th><th>v=4−u</th><th>9u</th><th>9u=v?</th><th>10u=4?</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="proof-player" class="proof-player"><h2>Herleitung und Proof Player</h2><div class="panel">
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div><input id="step-slider" type="range" min="0" max="2" value="0" style="width:100%">
+<article class="step active"><h3>1. Konkrete Zeugen angeben</h3><p>Die Wahl <code>a=1,b=3,p=1,q=3</code> erfüllt alle Positivitätsbedingungen und <code>a+b=p+q=4</code>. Das komponierte Verhältnis ist <code>(a·p,b·q)=(1,9)</code>.</p><pre>refine ⟨1, 3, 1, 3, by norm_num, by norm_num, by norm_num, by norm_num,
+  by norm_num, by norm_num, ?_⟩</pre></article>
+<article class="step"><h3>2. Einen angeblichen Vertreter annehmen</h3><p>Angenommen, positive natürliche <code>u,v</code> erfüllten <code>u+v=4</code> und <code>u·(b·q)=v·(a·p)</code>. Einsetzen der Zeugen ergibt <code>9u=v</code>.</p><pre>rintro ⟨u, v, hu, hv, huv, heq⟩
+-- heq wird nach Einsetzen zu 9u=v</pre></article>
+<article class="step"><h3>3. Ganzzahliger Widerspruch</h3><p class="formula">u+v=u+9u=10u=4.</p><p>Die Gleichung <code>10u=4</code> hat keine natürliche Lösung. Äquivalent sind die einzigen positiven Kandidaten <code>(1,3),(2,2),(3,1)</code>, und keiner erfüllt <code>9u=v</code>. <code>omega</code> schließt den endlichen arithmetischen Widerspruch.</p><pre>omega</pre></article>
+</div></section>
+<section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Was das Gegenmodell zeigt</h3><ul><li>Die Ausgangspaare haben jeweils Budget 4.</li><li>Die Komposition erhält dieses feste Budget nicht einmal bis auf die geforderte ganzzahlige Repräsentation.</li><li>Das Kürzen auf <code>1:9</code> ändert die Unmöglichkeit nicht: <code>9u=v</code> und <code>u+v=4</code> bleiben unvereinbar.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Verwendet werden die expliziten Zeugen, <code>norm_num</code> für die endlichen Rechnungen, <code>rintro</code> für die Negationsannahme und <code>omega</code> für Presburger-Arithmetik über ℕ.</p><p>Zusammen mit <code>betaOfRatio_mul</code> trennt das Ergebnis zwei Aussagen: Die β-Kompositionsformel gilt, aber ein festes endliches Budget ist darunter nicht abgeschlossen. Das ist ein mathematisches Gegenmodell, kein empirischer Physiktest.</p></div></div></section>
+</main><script>
+(function(){const U=document.getElementById('u');function update(){const u=Number(U.value),v=4-u,nine=9*u;document.getElementById('bar-u').setAttribute('width',25*u);document.getElementById('bar-v').setAttribute('width',25*v);document.getElementById('bar-labels').textContent=`u=${u}, v=${v}, 9u=${nine}`;document.getElementById('calc').textContent=`Gewähltes u=${u}, v=4−u=${v}\n9u=${nine}, v=${v}, gleich: ${nine===v}\nu+v=${u+v}\n10u=${10*u}, benötigte Gleichung 10u=4: ${10*u===4}`;const rows=document.getElementById('rows');rows.innerHTML='';for(let x=1;x<=3;x++){const y=4-x,tr=document.createElement('tr');tr.innerHTML=`<td>${x}</td><td>${y}</td><td>${9*x}</td><td>${9*x===y?'ja':'nein'}</td><td>${10*x===4?'ja':'nein'}</td>`;if(x===u)tr.style.background='#21304d';rows.appendChild(tr);}}
+U.oninput=update;update();})();
+</script></body></html>

@@ -2,8 +2,40 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico">
 <title>tick_unit_circle – interaktiver Einheitskreisbeweis</title>
-<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
-<body><main>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Euler &amp; Sagnac</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">DiscreteSagnacTicks.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">SSZ.V27.tick_unit_circle</span>
+</nav>
 <header id="theorem-detail"><span class="badge">KERNEL_AUDITED · UNBEDINGT IM FORMALEN KONTEXT</span>
 <h1><code>SSZ.V27.tick_unit_circle</code></h1>
 <p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · DiscreteSagnacTicks.lean:83<br>Quell-SHA-256: <code>6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60</code></p>
@@ -34,7 +66,12 @@ have hsq : Real.sqrt ((a : ℝ) * (b : ℝ)) ^ 2 = (a : ℝ) * (b : ℝ) :=
 <article class="step"><h3>3. Binomische Schließung</h3><p class="formula">(a−b)²+4ab = a²−2ab+b²+4ab = a²+2ab+b² = (a+b)².</p><p>Also ist der Bruch für positive a,b genau 1. <code>nlinarith</code> schließt zusammen mit <code>hsq</code> das Ziel.</p><pre>nlinarith [hsq]</pre></article>
 </div></section>
 <section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Grenzfälle</h3><ul><li><code>a=b</code>: <code>β=0</code>, <code>D=1</code>.</li><li>Für endliche positive a,b gilt <code>|β|&lt;1</code> und <code>D&gt;0</code>; die Grenzpunkte <code>(±1,0)</code> werden nur asymptotisch erreicht.</li><li>Die Hypothesen sind stärker als für die reine Identität nötig: Bei genau einer Null gilt sie weiterhin mit <code>β=±1,D=0</code>; nur <code>a=b=0</code> macht den Nenner null.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Verwendet werden <code>tickBeta</code>, <code>tickD</code>, die privaten Positivitätslemmata <code>add_pos_cast</code> und <code>mul_pos_cast</code>, <code>Real.sq_sqrt</code>, <code>field_simp</code> und <code>nlinarith</code>.</p><p>Die Seite visualisiert den Mechanismus der diskreten Sagnac-Parametrisierung. Sie beweist nicht, dass D eine gemessene Eigenzeit sein muss; diese physikalische Selektion bleibt separat offen.</p></div></div></section>
-</main><script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
 (function(){const A=document.getElementById('a'),B=document.getElementById('b');function update(){const a=Number(A.value),b=Number(B.value),beta=(a-b)/(a+b),d=2*Math.sqrt(a*b)/(a+b),x=270+200*beta,y=330-200*d;const p=document.getElementById('point');p.setAttribute('cx',x);p.setAttribute('cy',y);document.getElementById('point-label').setAttribute('x',Number(x)+12);document.getElementById('point-label').setAttribute('y',Number(y)-10);document.getElementById('beta-line').setAttribute('x2',x);document.getElementById('beta-line').setAttribute('y2',330);document.getElementById('d-line').setAttribute('x2',x);document.getElementById('d-line').setAttribute('y2',y);document.getElementById('calc').textContent=`a=${a}, b=${b}\nβ=${beta.toFixed(9)}, D=${d.toFixed(9)}\nβ²=${(beta*beta).toFixed(9)}, D²=${(d*d).toFixed(9)}\nβ²+D²=${(beta*beta+d*d).toFixed(12)}`;}
 A.oninput=update;B.oninput=update;update();})();
 </script></body></html>

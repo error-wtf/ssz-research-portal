@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>elemMellinClosed_ne_zero_of_re_ne_zero – interaktiver Mellin-Beweis</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · FORMAL BEWIESEN</span>
+<h1><code>RH.A11.Elem.elemMellinClosed_ne_zero_of_re_ne_zero</code></h1>
+<p class="muted">Individuelle Beweisseite · beweise@<code>91657a9</code> · ElementaryMellinKernel.lean:136<br>Quell-SHA-256: <code>50b32ac98a5bf130e99190610930c712a9ef47d5cfe4df45c0d6d94663288d74</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElementaryMellinKernel.lean#L136-L157">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/rh_a11.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/elem_mellin_nonzero_fresh_91657a9.log">Frische Deklarationsprüfung</a></p></header>
+
+<section class="panel"><h2>Exakte Aussage, Definitionen und Intuition</h2>
+<pre>theorem elemMellinClosed_ne_zero_of_re_ne_zero {s : ℂ} (hs : s.re ≠ 0) :
+    elemMellinClosed s ≠ 0</pre>
+<p class="formula">A = 6/5, &nbsp; q = 5/4, &nbsp; s = σ+it.<br>
+F(s) = −A<sup>s</sup>(q<sup>s</sup>−1)²/s für s≠0, &nbsp; F(0)=0.<br>
+Voraussetzung: σ=Re(s)≠0. &nbsp; Behauptung: F(s)≠0.</p>
+<p>Für die reellen Basen A,q&gt;0 verwendet der Beweis die komplexe Potenz <code>b^s=exp(s·log b)</code>. Die entscheidende Größe ist daher <code>‖q^s‖=q^σ</code>. Weil q&gt;1 ist, gilt q^σ=1 genau dann, wenn σ=0. Außerhalb der imaginären Achse kann der Faktor q^s−1 ebenfalls nicht verschwinden.</p>
+<p>Der Satz ist ein Baustein des elementaren Mellin–Landau-Zweigs: Er liefert die Nichtverschwindung des geschlossenen Fensterkerns für die spätere Produktidentität. <strong>Er beweist weder die arithmetische Producer-Schranke noch die Riemann-Hypothese.</strong></p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>∀ {s : Complex}, Ne s.re 0 → Ne (RH.A11.Elem.elemMellinClosed s) 0</code> in <code>rh_a11.jsonl</code></td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; transitiver Kernel-DFS und frisches <code>#print axioms</code></td></tr>
+<tr><td>Frischer Lauf</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>, Zieltyp und drei direkte Hilfssätze geprüft, <code>PROCESS_EXIT=0</code></td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung unabhängig geprüft</span>; <a href="../data/proof-atlas/review/elem-mellin-nonzero.md">Review und Korrekturprotokoll</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktive komplexe Ebene und Normmechanismus</h2><div class="panel">
+<p>Verändere σ und t. Die roten Ringe markieren die exakte Nullstellenfamilie auf der imaginären Achse; der blaue Punkt ist das aktuelle s. Die Auswertung ist numerisch, der Nichtverschwindungsbeweis dagegen exakt.</p>
+<div class="controls"><label>σ=Re(s) <input id="sigma" type="range" min="-1" max="1" step="0.05" value="0.5"></label>
+<label>t=Im(s) <input id="tau" type="range" min="-60" max="60" step="any" value="4"></label></div>
+<div class="controls"><button id="off-axis" type="button">Off-Axis-Beispiel</button><button id="zero-one" type="button">Gegenbeispiel k=1</button><button id="zero-origin" type="button">s=0</button></div>
+<svg id="complex-plane" viewBox="0 0 720 520" role="img" aria-label="Komplexe Ebene mit imaginärer Achse, Nullstellenfamilie und aktuellem Punkt">
+<rect x="60" y="30" width="600" height="440" fill="#080d18" stroke="#31405e"/>
+<line x1="360" y1="30" x2="360" y2="470" stroke="#ffcc66" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="60" y1="250" x2="660" y2="250" stroke="#8ea4c7"/>
+<text x="370" y="48" class="label">imaginäre Achse σ=0 (vom Satz ausgeschlossen)</text>
+<text x="620" y="270" class="label">σ</text><text x="370" y="240" class="label">t</text>
+<text x="320" y="490" class="label">−1</text><text x="630" y="490" class="label">+1</text>
+<g id="zero-family"></g>
+<line id="sigma-line" x1="360" y1="250" x2="360" y2="250" stroke="#78dce8" stroke-width="2"/>
+<line id="tau-line" x1="360" y1="250" x2="360" y2="250" stroke="#7ee2a8" stroke-width="2"/>
+<circle id="current-point" cx="360" cy="250" r="9" fill="#78dce8"/><text id="current-label" x="375" y="240" class="label">s</text>
+</svg>
+<pre id="calc" class="viz-output" aria-live="polite"></pre>
+<p id="sync-note" class="small muted">Der Proof Player synchronisiert das Beispiel mit dem Beweisschritt, solange du die Parameter nicht manuell verändert hast.</p>
+</div></section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Vollständige Herleitung und Proof Player</h2><div class="panel">
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="4" value="0" style="width:100%" aria-label="Beweisschritt auswählen">
+<article class="step active" data-mode="off"><h3>1. Aus Re(s)≠0 folgt s≠0</h3><p>Wäre s=0, so wäre auch s.re=0 im Widerspruch zu hs. Damit reduziert sich die Definition <code>elemMellinClosed</code> auf den expliziten Quotienten; der Nenner s ist ungleich null.</p><pre>have hs_ne : s ≠ 0 := by rintro rfl; exact hs rfl
+unfold elemMellinClosed
+simp only [hs_ne, ↓reduceIte]</pre></article>
+<article class="step" data-mode="off"><h3>2. Der Faktor A<sup>s</sup> ist ungleich null</h3><p>Wegen A&gt;0 ist die reelle Basis für <code>Complex.cpow_def_of_ne_zero</code> zulässig. Die komplexe Potenz wird als Exponentialausdruck geschrieben, und <code>Complex.exp_ne_zero</code> schließt diesen Faktor aus der Nullstelle aus.</p><pre>have hA_ne : (eA : ℂ) ^ s ≠ 0 := by
+  rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast eA_pos.ne')]
+  exact Complex.exp_ne_zero _</pre></article>
+<article class="step" data-mode="off"><h3>3. Die Norm von q<sup>s</sup> hängt nur von σ ab</h3><p>Da q&gt;1 positiv ist, liefert <code>Complex.norm_cpow_eq_rpow_re_of_pos</code> die exakte Identität <code>‖q^s‖=q^(s.re)</code>. Der Imaginärteil t ändert nur das Argument, nicht diesen Betrag.</p><pre>have hq_norm : ‖(eQ : ℂ) ^ s‖ = eQ ^ s.re := by
+  exact Complex.norm_cpow_eq_rpow_re_of_pos (by linarith [eQ_gt_one]) s</pre></article>
+<article class="step" data-mode="axis"><h3>4. q<sup>s</sup>=1 würde σ=0 erzwingen</h3><p>Angenommen q^s=1. Normieren ergibt q^σ=1. Anwenden des reellen Logarithmus liefert σ·log q=0. Wegen q&gt;1 ist log q&gt;0, also muss σ=0 gelten – genau der durch hs ausgeschlossene Fall. Also ist q^s−1≠0. Der Player zeigt hier das zugehörige Achsen-Gegenbeispiel.</p><pre>have hq_ne_one : (eQ : ℂ) ^ s ≠ 1 := by
+  intro heq
+  have : eQ ^ s.re = 1 := by rw [← hq_norm, heq, norm_one]
+  have hlog : s.re * Real.log eQ = 0 := by
+    have := congrArg Real.log this
+    rw [Real.log_rpow (by linarith [eQ_gt_one]), Real.log_one] at this
+    exact this
+  have hlog_pos : 0 &lt; Real.log eQ := Real.log_pos eQ_gt_one
+  exact hs ((mul_eq_zero.mp hlog).resolve_right hlog_pos.ne')</pre></article>
+<article class="step" data-mode="off"><h3>5. Quadrat, Produkt und Quotient bleiben ungleich null</h3><p>Aus q^s−1≠0 folgt auch sein Quadrat ungleich null. Zusammen mit A^s≠0, der Negation und s≠0 liefern <code>pow_ne_zero</code>, <code>mul_ne_zero</code>, <code>neg_ne_zero</code> und <code>div_ne_zero</code> genau die Behauptung.</p><pre>have hsq_ne : ((eQ : ℂ) ^ s - 1) ^ 2 ≠ 0 :=
+  pow_ne_zero 2 (sub_ne_zero.mpr hq_ne_one)
+exact div_ne_zero (mul_ne_zero (neg_ne_zero.mpr hA_ne) hsq_ne) hs_ne</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Gegenbeispiele</h2><div class="grid">
+<div class="panel"><h3>Exakte Nullstellenfamilie</h3><p>Für <code>sₖ=2πik/log q</code> mit k∈ℤ und k≠0 gilt q<sup>sₖ</sup>=1 und damit F(sₖ)=0. Alle diese Punkte liegen auf σ=0. Sie zeigen, dass die Voraussetzung Re(s)≠0 nicht weggelassen werden kann. Die Buttons und roten Ringe machen die Familie interaktiv sichtbar; kleine numerische Residuen sind Rundungsfehler, keine zusätzlichen Nullstellen.</p></div>
+<div class="panel"><h3>Vorzeichen und Ursprung</h3><ul><li>σ&gt;0: q^σ&gt;1, also q^s≠1.</li><li>σ&lt;0: 0&lt;q^σ&lt;1, also ebenfalls q^s≠1.</li><li>s=0: Die Definition setzt F(0)=0; der Satz ist wegen hs nicht anwendbar.</li></ul><p class="bad"><strong>Dokumentationsbefund:</strong> Der Modulkopf ist an mehreren Stellen nicht deckungsgleich mit den aktuellen Deklarationen: Punkt 5 nennt <code>elemMellin_explicit</code> statt <code>elemMellin_eq_closed</code>; Punkt 6 nennt <code>elemMellin_ne_zero_of_re_ne_zero</code> über <code>elemMellin</code> statt des hier behandelten <code>elemMellinClosed_ne_zero_of_re_ne_zero</code>; Punkt 7 nennt das nicht vorhandene <code>elemMellin_limit_zero</code>; Punkt 8 nennt <code>elemT_eq_two_interval_sum</code> statt des tatsächlich vorhandenen, anders formulierten <code>elemT_term_support</code>. Diese Seite behauptet deshalb keine separat formal bewiesene Hebbarkeit und keine nicht vorhandenen Satznamen. Die Korrektur des Modulkopfes bleibt ein separater Dokumentationsauftrag im Quellrepository.</p></div>
+</div></section>
+
+<section><h2>Originaler formaler Beweis</h2><div class="panel"><button id="copy-proof" type="button">Lean-Beweis kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">theorem elemMellinClosed_ne_zero_of_re_ne_zero {s : ℂ} (hs : s.re ≠ 0) :
+    elemMellinClosed s ≠ 0 := by
+  have hs_ne : s ≠ 0 := by rintro rfl; exact hs rfl
+  unfold elemMellinClosed
+  simp only [hs_ne, ↓reduceIte]
+  have hA_ne : (eA : ℂ) ^ s ≠ 0 := by
+    rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast eA_pos.ne')]
+    exact Complex.exp_ne_zero _
+  have hq_norm : ‖(eQ : ℂ) ^ s‖ = eQ ^ s.re := by
+    exact Complex.norm_cpow_eq_rpow_re_of_pos (by linarith [eQ_gt_one]) s
+  have hq_ne_one : (eQ : ℂ) ^ s ≠ 1 := by
+    intro heq
+    have : eQ ^ s.re = 1 := by
+      rw [← hq_norm, heq, norm_one]
+    have hlog : s.re * Real.log eQ = 0 := by
+      have := congrArg Real.log this
+      rw [Real.log_rpow (by linarith [eQ_gt_one]), Real.log_one] at this
+      exact this
+    have hlog_pos : 0 &lt; Real.log eQ := Real.log_pos eQ_gt_one
+    exact hs ((mul_eq_zero.mp hlog).resolve_right hlog_pos.ne')
+  have hsq_ne : ((eQ : ℂ) ^ s - 1) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.mpr hq_ne_one)
+  exact div_ne_zero (mul_ne_zero (neg_ne_zero.mpr hA_ne) hsq_ne) hs_ne</pre></div></section>
+
+<section><h2>Abhängigkeiten, Verifikation und wissenschaftliche Einordnung</h2><div class="grid">
+<div class="panel"><h3>Direkte formale Abhängigkeiten</h3><p>Typ: <code>Complex</code>, <code>Complex.re</code>, <code>Ne</code>, <code>elemMellinClosed</code> und die Null-/Typklassen. Beweis: eigene Deklarationen <code>elemMellinClosed</code>, <code>eA</code>, <code>eA_pos</code>, <code>eQ</code>, <code>eQ_gt_one</code> sowie insbesondere <code>Complex.cpow_def_of_ne_zero</code>, <code>Complex.exp_ne_zero</code>, <code>Complex.norm_cpow_eq_rpow_re_of_pos</code>, <code>Real.log_rpow</code>, <code>Real.log_pos</code>, <code>pow_ne_zero</code>, <code>sub_ne_zero</code>, <code>mul_ne_zero</code>, <code>neg_ne_zero</code> und <code>div_ne_zero</code>.</p><p>Die vollständigen maschinenextrahierten <code>typeDeps</code> und <code>proofDeps</code> einschließlich transitiver Mathlib-Abhängigkeiten stehen im verlinkten Kernel-Export; die transitive Axiommenge bleibt auf die drei zulässigen Standardaxiome beschränkt.</p></div>
+<div class="panel"><h3>Bedeutung und Grenzen</h3><p>Die unmittelbaren analytischen Nachbarn sind <code>elemMellin_eq_closed</code>, <code>elemW_haar_moment_zero</code> und <code>elem_ratios</code>; ihre Typen wurden im frischen Lauf mitgeprüft. Der Satz wird in <code>ZetaPoleFactor.lean:212</code> für die Produktidentität verwendet.</p><p>Historisch gehört die Seite zum A11-ALT-Zweig des elementaren logarithmisch ausbalancierten Zweifenster-Kerns. Ältere nicht belegte Fassungen werden nicht erfunden. Offene Folgearbeiten bleiben der arithmetische Producer, die vollständige Poisson–Fourier-Kette und <code>RiemannHypothesis</code>. Der oben genannte Modulkopf-/Deklarationsabgleich zu <code>elemMellin_limit_zero</code> ist ein separater Dokumentationspunkt.</p></div>
+</div></section>
+</main><script>
+(function(){
+  const sigma=document.getElementById('sigma'),tau=document.getElementById('tau');
+  const logQ=Math.log(1.25),period=2*Math.PI/logQ,NS='http://www.w3.org/2000/svg';
+  let manual=false;
+  const mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re});
+  const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return {re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
+  function cpow(base,s){const l=Math.log(base),m=Math.exp(s.re*l),a=s.im*l;return {re:m*Math.cos(a),im:m*Math.sin(a)};}
+  function evalF(s){if(s.re===0&&s.im===0)return {re:0,im:0};const a=cpow(1.2,s),q=cpow(1.25,s),d={re:q.re-1,im:q.im};return div(mul({re:-a.re,im:-a.im},mul(d,d)),s);}
+  function point(s){return {x:360+300*s.re,y:250-200*s.im/60};}
+  function svgEl(name,attrs){const e=document.createElementNS(NS,name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e;}
+  const zeroHost=document.getElementById('zero-family');
+  for(let k=-2;k<=2;k++){const p=point({re:0,im:k*period});const g=svgEl('g',{});g.appendChild(svgEl('circle',{cx:p.x,cy:p.y,r:8,fill:'none',stroke:'#ff7b72','stroke-width':2}));const text=svgEl('text',{x:p.x+12,y:p.y-10,class:'label',fill:'#ff7b72'});text.textContent='s'+(k===0?'0':k>0?'_'+k:'_−'+Math.abs(k));g.appendChild(text);zeroHost.appendChild(g);}
+  function setParams(re,im,byUser=true){sigma.value=String(re);tau.value=String(im);if(byUser)manual=true;update();}
+  function update(){const s={re:Number(sigma.value),im:Number(tau.value)},q=cpow(1.25,s),f=evalF(s),p=point(s),norm=Math.hypot(q.re,q.im),expected=Math.exp(s.re*logQ),res=Math.hypot(f.re,f.im),off=s.re!==0;
+    const circle=document.getElementById('current-point');circle.setAttribute('cx',p.x);circle.setAttribute('cy',p.y);circle.setAttribute('fill',off?'#78dce8':'#ff7b72');
+    const label=document.getElementById('current-label');label.setAttribute('x',p.x+12);label.setAttribute('y',p.y-10);
+    const sl=document.getElementById('sigma-line');sl.setAttribute('x1',360);sl.setAttribute('y1',250);sl.setAttribute('x2',p.x);sl.setAttribute('y2',250);
+    const tl=document.getElementById('tau-line');tl.setAttribute('x1',p.x);tl.setAttribute('y1',250);tl.setAttribute('x2',p.x);tl.setAttribute('y2',p.y);
+    const familyMember=s.re===0&&Number.isInteger(s.im/period)&&Math.abs(s.im/period)<=2;
+    const familyNote=s.re===0&&s.im===0?'Definierter Wert F(0)=0; keine separate Grenzwertprüfung.':familyMember?'Wie Familienmitglied sₖ gesetzt; die Numerik rundet.':'Kein exaktes Familienmitglied nach der angezeigten Parameterprüfung.';
+    document.getElementById('calc').textContent=`s = ${s.re.toFixed(4)} ${s.im>=0?'+':'−'} ${Math.abs(s.im).toFixed(4)}i\n‖q^s‖ = ${norm.toFixed(12)}\nq^(Re s) = ${expected.toFixed(12)}\n|q^s−1| = ${Math.hypot(q.re-1,q.im).toExponential(12)}\n|F(s)| = ${res.toExponential(12)}\nRe(s) ≠ 0: ${off} → ${off?'Satz anwendbar; numerisch F(s)≠0':'Voraussetzung verletzt'}\n${familyNote}`;
+  }
+  sigma.oninput=()=>{manual=true;update();};tau.oninput=()=>{manual=true;update();};
+  document.getElementById('off-axis').onclick=()=>setParams(0.5,4);
+  document.getElementById('zero-one').onclick=()=>setParams(0,period);
+  document.getElementById('zero-origin').onclick=()=>setParams(0,0);
+  document.querySelector('.proof-player').addEventListener('proofstep',event=>{if(manual)return;const mode=event.detail.step.dataset.mode;setParams(...(mode==='axis'?[0,period]:[0.5,4]),false);document.getElementById('sync-note').textContent=`Synchronisiert mit Beweisschritt ${event.detail.index+1}: ${mode==='axis'?'Achsen-Gegenbeispiel zur Widerspruchannahme':'Off-Axis-Parameterbeispiel'}.`;});
+  document.getElementById('copy-proof').onclick=async()=>{const text=document.getElementById('lean-proof').textContent;try{await navigator.clipboard.writeText(text);document.getElementById('copy-status').textContent='Kopiert.';}catch(e){document.getElementById('copy-status').textContent='Clipboard nicht verfügbar; bitte manuell markieren.';}};
+  update();
+})();
+</script></body></html>

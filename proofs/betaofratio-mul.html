@@ -2,8 +2,40 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico">
 <title>betaOfRatio_mul – rationale Boost-Komposition</title>
-<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
-<body><main>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Euler &amp; Sagnac</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">RationalLorentzGroup.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">SSZ.V27.RationalGroup.betaOfRatio_mul</span>
+</nav>
 <header id="theorem-detail"><span class="badge">KERNEL_AUDITED · GRUPPENHOMOMORPHISMUS</span>
 <h1><code>SSZ.V27.RationalGroup.betaOfRatio_mul</code></h1>
 <p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · RationalLorentzGroup.lean:61<br>Quell-SHA-256: <code>a508b7520ff86cf76bb51320e84e701f6b155782c5e02d3a5f4f4df1cd12f438</code></p>
@@ -36,7 +68,12 @@ have h12 : r₁.1 * r₂.1 + 1 ≠ 0 := …</pre></article>
     mul_div_mul_left _ _ (by norm_num : (2 : ℚ) ≠ 0)]</pre></article>
 </div></section>
 <section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Grenzfälle</h3><ul><li><code>r=1</code> gibt <code>β=0</code>; das neutrale Element bleibt neutral.</li><li><code>r→1/r</code> wechselt das Vorzeichen von β.</li><li>Der Nenner <code>1+β₁β₂</code> ist nach der gezeigten geschlossenen Form positiv; das folgt direkt aus <code>r₁,r₂&gt;0</code> und nicht aus einem separaten <code>|β|-Lemma</code> dieser Datei.</li><li>Die Rechnung gilt über ℚ; sie ist keine numerische Näherung.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Direkt verwendet werden <code>PosRat</code>, <code>betaOfRatio</code>, Positivität der Subtypen, <code>field_simp</code>, <code>ring</code> und die Lemmata zum Kürzen von Brüchen.</p><p>Der Satz zeigt, warum komponierte rationale Laufzeitverhältnisse genau der relativistischen Geschwindigkeitsaddition entsprechen. Er beweist keine Abgeschlossenheit eines endlichen Tick-Budgets; das separate Gegenmodell <code>fixed_budget_not_closed</code> zeigt gerade das Gegenteil.</p></div></div></section>
-</main><script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
 (function(){const ids=['a','b','p','q'],els=ids.map(id=>document.getElementById(id));function beta(r){return(r-1)/(r+1);}function update(){const[a,b,p,q]=els.map(e=>Number(e.value)),r1=a/b,r2=p/q,r=r1*r2,b1=beta(r1),b2=beta(r2),direct=beta(r),einstein=(b1+b2)/(1+b1*b2);[['b1',b1,70],['b2',b2,95],['bp',direct,120]].forEach(([id,v,y])=>{const c=document.getElementById(id);c.setAttribute('cx',360+290*v);c.setAttribute('cy',y);});document.getElementById('labels').textContent=`β₁=${b1.toFixed(3)}  β₂=${b2.toFixed(3)}  β(r₁r₂)=${direct.toFixed(3)}`;document.getElementById('calc').textContent=`r₁=${a}/${b}=${r1.toFixed(6)}, r₂=${p}/${q}=${r2.toFixed(6)}, r₁r₂=${r.toFixed(6)}\nβ₁=${b1.toFixed(9)}, β₂=${b2.toFixed(9)}\ndirekt:      ${direct.toFixed(12)}\nEinstein:    ${einstein.toFixed(12)}\nDifferenz:   ${Math.abs(direct-einstein).toExponential(3)}\nNenner 1+β₁β₂=${(1+b1*b2).toFixed(9)}`;}
 els.forEach(e=>e.oninput=update);update();})();
 </script></body></html>

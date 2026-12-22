@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>E067B2A3Radial.a1 – funktionaler Slot a1 = −r²·q(f,h)(r)/2</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHE DEFINITION · KERNEL_AUDITED · PROFILE SIND HYPOTHESEN, KEIN P5-NACHWEIS</span>
+<h1><code>E067B2A3Radial.a1</code></h1>
+<p class="muted">Individuelle Definitionsseite · beweise@<code>91657a9</code> · E067B2A3Radial.lean:13 (Namespace <code>E067B2A3Radial</code>, versionierter Operatoren-Ordner <code>eigen/ssz/ergaenzungen/operatoren/5be7d44901c9</code>)<br>
+Quell-SHA-256: <code>5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7</code><br>
+Kernel-Name: <code>E067B2A3Radial.a1</code> (öffentlich, exakter FullName-Abgleich; Namespace eindeutig — genau eine Quelldatei, siehe Verifikationstabelle)</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean#L13">Original-Lean-Quelle</a> ·
+<a href="../data/proof-atlas/kernel-exports/e067b2a3radial_a1.jsonl">Deklarations-Kernel-Export</a> ·
+<a href="../data/proof-atlas/evidence/a1_radial_replay_91657a9/receipt.json">Frischer Compile-Nachweis</a> ·
+<a href="../data/proof-atlas/evidence/a1_radial_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a> ·
+<a href="../data/proof-atlas/evidence/a1_radial_replay_91657a9/axiom-probe-a1.log">Axiom-Probe</a></p></header>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<pre>noncomputable def F (φ : ℝ → ℝ) (r : ℝ) : ℝ := 2 - φ r
+noncomputable def q (f h : ℝ → ℝ) (r : ℝ) : ℝ := Real.sqrt (f r * h r)
+noncomputable def a1 (f h : ℝ → ℝ) (r : ℝ) : ℝ := -(r ^ 2) * q f h r / 2
+noncomputable def a4 (f h φ : ℝ → ℝ) (r : ℝ) : ℝ := F φ r * q f h r / 2
+noncomputable def a3 (f h p φ : ℝ → ℝ) (r : ℝ) : ℝ :=
+  -p r * a1 f h r / 2 - r * a4 f h φ r</pre>
+<p class="formula">F(φ)(r) = 2 − φ(r), &nbsp; q(f,h)(r) = √(f(r)·h(r)),<br>
+<strong>a1(f,h)(r) = −r²·q(f,h)(r)/2</strong>,<br>
+a4(f,h,φ)(r) = F(φ)(r)·q(f,h)(r)/2,<br>
+a3(f,h,p,φ)(r) = −p(r)·a1(f,h)(r)/2 − r·a4(f,h,φ)(r).</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+q(f,h)(r)=\sqrt{f(r)\,h(r)},\qquad
+a_1(f,h)(r)=-\frac{r^2\,q(f,h)(r)}{2},
+\]
+\[
+a_3(f,h,p,\varphi)(r)
+= q(f,h)(r)\Big(\frac{p(r)\,r^2}{4}-\frac{r\,F(\varphi)(r)}{2}\Big)
+\quad(\text{bewiesen in } \texttt{a3\_eq\_closed}).
+\]
+Die Ableitungssätze verwenden \texttt{HasDerivAt} mit der Voraussetzung
+\(0 < f(r)\cdot h(r)\) (Kettenregel durch die Wurzel) und im Profil-Modus
+\(p = \varphi'\) zusätzlich eine zweite Ableitung \(\varphi''\).</pre></details>
+<p><code>a1</code> ist der funktionale radiale Slot der neutralen P5-Slot-Konvention: Im Gegensatz zur abstrakten Variante (TotDeriv-Modul) sind hier <code>f</code>, <code>h</code>, <code>φ</code>, <code>p</code> konkrete <strong>Funktionsprofile</strong> ℝ→ℝ, und <code>q</code> ist das geometrische Mittel √(f·h) zweier Profile. Das Modul beweist die punktweise Ring-Identität <code>a3_eq_closed</code> sowie echte Analysis-Sätze mit <code>HasDerivAt</code>: <code>hasDerivAt_F</code>, <code>hasDerivAt_q</code> (Kettenregel durch die Wurzel, Voraussetzung <code>0 &lt; f r * h r</code>), <code>hasDerivAt_a3_expanded</code> (Ableitung von a3 über die geschlossene Form) und <code>hasDerivAt_a3_profile</code> (physikalischer Slot mit <code>p = deriv φ</code>, braucht eine zweite Ableitung).</p>
+<p>Die Definition selbst verlangt keine Voraussetzung. <code>a1</code> ist eine Funktion höherer Stufe (Kernel-Typ <code>(Real → Real) → (Real → Real) → Real → Real</code>: zwei Funktionsprofile, dann der Radialpunkt). Das Modul kommentiert ausdrücklich: <em>„The input profiles are hypotheses; this is not a derivation of the background from the action."</em> — die Profile sind Hypothesen, keine Herleitung aus einer Wirkung.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>(Real → Real) → (Real → Real) → Real → Real</code>; <code>typeDeps=[Real]</code> im deklarationsbezogenen Export (Kernel-<code>trustLevel=0</code> gemäß <a href="../data/proof-atlas/evidence/a1_radial_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a>).</td></tr>
+<tr><td>Namensbindung</td><td>Öffentlicher exakter FullName <code>E067B2A3Radial.a1</code>; Modul <code>E067B2A3Radial</code> (Dateistem), Kind <code>def</code>. Kein Private-Override nötig.</td></tr>
+<tr><td>Namespace-Eindeutigkeit</td><td>Der Namespace <code>E067B2A3Radial</code> wird von genau <strong>einer</strong> Quelldatei deklariert (grep-verifiziert im Evidenz-Receipt); die <code>.audit/altbestand</code>-Kopie ist byte-identisch (gleicher SHA-256) und keine konkurrierende Fassung. Anders als im Fall <code>TotDeriv.a1</code> gibt es hier keine FullName-Kollision.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — im transitiven Kernel-DFS und in der frischen <code>#print axioms</code>-Probe für 10 Deklarationen (10/10 nur Standardaxiome).</td></tr>
+<tr><td>Beweisabhängigkeiten</td><td>Der Record von <code>a1</code> listet u. a. <code>E067B2A3Radial.q</code> (das geometrische Mittel) und das modulweit geteilte Compiler-Literal-Prüflemma <code>E067B2A3Radial.F._proof_1</code> (für die Literal-2, zuerst in <code>F := 2 − φ r</code> erzeugt und von <code>/2</code> wiederverwendet).</td></tr>
+<tr><td>Frischer Lauf</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>: E067B2A3Radial.lean frisch aus der Quelle kompiliert (Imports: Mathlib-Analysis Sqrt/Deriv.Pow/Deriv.Abs/Deriv.Mul, Ring-Taktik).</td></tr>
+<tr><td>Strenger Replay</td><td>Das Modul ist im Volld-Replay als <code>STRENG_NANODA</code> geführt (Eintrag <code>SSZ-Operatoren/E067B2A3Radial</code>, exit 0, 6 Theoreme nanoda-nachgerechnet — die 5 eigenen Sätze plus das Compiler-Literal-Prüflemma <code>F._proof_1</code>; die 5 defs sind keine Theoreme, Quell-Hash byte-identisch, Quittung hash-gepinnt).</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/e067b2a3radial-a1.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktiver Profil-Explorer und Ableitungs-Labor</h2>
+<div class="panel" id="explorer-panel"><h3>Profil-Explorer: funktionale Slots mit veränderbaren Profilen</h3>
+<p>Die Profile sind auf dem nichtnegativen Definitionsbereich glatt und exakt rational auswertbar: <code>f(r)=(r+a)²</code>, <code>h(r)=(r+c)²</code> (damit <code>q(r)=√(f·h)=(r+a)(r+c)</code> exakt), <code>φ(r)=r²+e·r</code>, <code>p(r)=g·r</code> — oder im Profil-Modus <code>p = φ′ = 2r+e</code>. Verändere die Koeffizienten <code>a, c, e, g</code> und den Radialpunkt <code>r</code>. Die Anzeige berechnet alle Slots aus denselben Definitionsformeln; das Residuum <code>a3 − a3closed</code> muss (bis auf Gleitkomma-Rundung) null sein — das ist die bewiesene Identität <code>a3_eq_closed</code>. Alle angezeigten Zahlen sind Gleitkomma-Approximationen im Browser; sie sind keine Beweise.</p>
+<div class="controls"><label>a <input id="pa" type="range" min="0" max="5" step="any" value="2"></label>
+<label>c <input id="pc" type="range" min="0" max="5" step="any" value="1"></label>
+<label>e <input id="pe" type="range" min="0" max="5" step="any" value="0"></label></div>
+<div class="controls"><label>g <input id="pg" type="range" min="0" max="5" step="any" value="3"></label>
+<label>r <input id="pr" type="range" min="0" max="5" step="any" value="1"></label></div>
+<div class="controls"><button id="preset-default" type="button">Default (a=2, c=1, e=0, g=3, r=1)</button><button id="preset-profil" type="button">Profil-Modus p = φ′</button><button id="preset-hyp" type="button">Voraussetzung verletzt (a=c=r=0)</button><button id="mode-toggle" type="button">Modus: frei</button></div>
+<pre id="slot-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="deriv-panel"><h3>Ableitungs-Labor: Satzformel gegen direkte Gegenprobe</h3>
+<p>Das Modul beweist die Ableitung von <code>a3</code> über die <strong>geschlossene Form</strong> (<code>hasDerivAt_a3_expanded</code>, bzw. <code>hasDerivAt_a3_profile</code> im Profil-Modus mit <code>p = φ′</code> und zweiter Ableitung). Das Labor rechnet diese <strong>Satzformel</strong> aus und stellt ihr eine <strong>direkte Gegenprobe</strong> gegenüber: die Produktregel-Kette auf der <em>Definition</em> von <code>a3</code> (mit <code>D(a1)</code>, <code>D(a4)</code>, <code>D(q)</code> aus der Wurzel-Kettenregel). Die Gegenprobe ist <strong>kein eigener formaler Satz des Moduls</strong> — ihre Übereinstimmung mit der Satzformel illustriert die Konsistenz, beweist aber nichts Zusätzliches. Voraussetzung der Wurzel-Ableitung: <code>0 &lt; f(r)·h(r)</code>; ist sie verletzt, zeigt das Labor <code>n/a</code>. Im Profil-Modus wird zusätzlich <code>HasDerivAt (deriv φ) φ″</code> vorausgesetzt (für <code>φ(r)=r²+e·r</code> ist <code>φ″=2</code> konstant).</p>
+<pre id="deriv-calc" class="viz-output" aria-live="polite"></pre></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die sechs Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen verbunden. Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind Originalquelltext (Kürzungen mit „…" sichtbar markiert, Volltext im Quellenblock unten).</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="5" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<article class="step active"><h3>1. Die funktionalen Slots und die Zieldefinition a1</h3>
+<p><code>F(φ)(r) = 2−φ(r)</code>, <code>q(f,h)(r) = √(f(r)·h(r))</code> (geometrisches Mittel zweier Profile), <code>a1(f,h)(r) = −r²·q(f,h)(r)/2</code> (Zeile 13, diese Seite), <code>a4 = F·q/2</code>, <code>a3 = −p·a1/2 − r·a4</code>. Der Profil-Explorer zeigt genau diese Definitionen mit veränderbaren Profilkoeffizienten.</p>
+<pre>noncomputable def q (f h : ℝ → ℝ) (r : ℝ) : ℝ := Real.sqrt (f r * h r)
+noncomputable def a1 (f h : ℝ → ℝ) (r : ℝ) : ℝ := -(r ^ 2) * q f h r / 2</pre></article>
+<article class="step"><h3>2. a3_eq_closed: punktweise Ring-Identität</h3>
+<p><code>a3 f h p φ = fun r => q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2)</code> — bewiesen mit <code>funext r</code>, <code>unfold</code> und <code>ring</code>: beide Seiten sind punktweise dasselbe Polynom in den Profilwerten. Das Residuum im Profil-Explorer ist die numerische Entsprechung (exakt 0 in rationaler Arithmetik).</p>
+<pre>theorem a3_eq_closed (f h p φ : ℝ → ℝ) : a3 f h p φ =
+    (fun r => q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2)) := by
+  funext r
+  unfold a3 a1 a4
+  ring</pre></article>
+<article class="step"><h3>3. hasDerivAt_F und hasDerivAt_q: Kettenregel durch die Wurzel</h3>
+<p><code>hasDerivAt_F</code>: aus <code>HasDerivAt φ dφ r</code> folgt <code>HasDerivAt (F φ) (−dφ) r</code> (<code>const_sub</code>). <code>hasDerivAt_q</code>: aus Ableitungen von <code>f</code>, <code>h</code> und der Voraussetzung <code>0 &lt; f r * h r</code> folgt <code>HasDerivAt (q f h) ((df·h r + f r·dh) / (2·q f h r)) r</code> — die Wurzel-Kettenregel. Das Labor zeigt den Voraussetzung-Status; bei <code>a=c=r=0</code> ist <code>f·h = 0</code> und die Ableitungsanzeige wird <code>n/a</code>.</p>
+<pre>theorem hasDerivAt_q {f h : ℝ → ℝ} {r df dh : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (q f h) ((df * h r + f r * dh) / (2 * q f h r)) r := by
+  unfold q
+  simpa only [Pi.mul_apply, div_eq_mul_inv, mul_comm] using
+    (hf.mul hh).sqrt (ne_of_gt hfh)</pre></article>
+<article class="step"><h3>4. hasDerivAt_a3_expanded: Ableitung über die geschlossene Form</h3>
+<p>Nach <code>rw [a3_eq_closed]</code> wendet das Modul die Produktregel auf die geschlossene Form an: <code>D(a3) = Dq·(p·r²/4 − r·F/2) + q·(dp·r²/4 + p·r/2 − F/2 + r·dφ/2)</code> (mit <code>D(F φ) = −dφ</code> aus Schritt 3). Das Labor rechnet diese Satzformel („Formel") und stellt die direkte Gegenprobe auf der Definition gegenüber.</p>
+<pre>theorem hasDerivAt_a3_expanded {f h p φ : ℝ → ℝ} {r df dh dp dφ : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)
+    (hp : HasDerivAt p dp r) (hφ : HasDerivAt φ dφ r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (a3 f h p φ)
+      (((df * h r + f r * dh) / (2 * q f h r)) *
+        (p r * r ^ 2 / 4 - r * F φ r / 2) +
+      q f h r * (dp * r ^ 2 / 4 + p r * r / 2 - F φ r / 2 + r * dφ / 2)) r := by
+  rw [a3_eq_closed]; ... convert (hasDerivAt_q hf hh hfh).mul (hu.sub hv) using 1; ... ring</pre></article>
+<article class="step"><h3>5. hasDerivAt_a3_profile: der physikalische Slot p = φ′</h3>
+<p>Der Kommentar des Moduls: „The physical slot uses <code>p = φ'</code>, rather than a second unrelated input profile." Der Satz ersetzt <code>p</code> durch <code>deriv φ</code> und braucht zusätzlich <code>HasDerivAt (deriv φ) d₂φ r</code> — eine zweite Ableitung. Die Formel wird entsprechend <code>Dq·(dφ·r²/4 − r·F/2) + q·(d₂φ·r²/4 + dφ·r/2 − F/2 + r·dφ/2)</code>. Der Profil-Modus des Labors schaltet genau auf diesen Satz um.</p>
+<pre>theorem hasDerivAt_a3_profile {f h φ : ℝ → ℝ} {r df dh dφ d₂φ : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)
+    (hφ : HasDerivAt φ dφ r) (hφ₂ : HasDerivAt (deriv φ) d₂φ r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (a3 f h (deriv φ) φ) ... := by
+  simpa only [hφ.deriv] using hasDerivAt_a3_expanded hf hh hφ₂ hφ hfh</pre></article>
+<article class="step"><h3>6. Gegenprobe und Scope</h3>
+<p>Die direkte Produktregel-Kette auf der <em>Definition</em> von <code>a3</code> (mit <code>D(a1) = −(2r·q + r²·Dq)/2</code>, <code>D(a4) = (DF·q + F·Dq)/2</code>) ist <strong>kein formaler Satz des Moduls</strong> — das Labor zeigt sie als Gegenprobe zur Satzformel; ihre Übereinstimmung illustriert die Konsistenz. Scope: die Profile sind Hypothesen („not a derivation of the background from the action"); es werden keine P5-Numerik-, RH-, M1- oder SSZ-Physik-Aussagen gemacht.</p>
+<pre>/-! Functional radial derivatives for the neutral P5 slot conventions.
+The input profiles are hypotheses; this is not a derivation of the
+background from the action. -/</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele (exakte rationale Werte)</h3>
+<table><tr><th>Größe</th><th>Wert</th><th>Formaler Bezug</th></tr>
+<tr><td>q(f,h)(1) bei f=(r+2)², h=(r+1)²</td><td>6 (exakt, √(9·4))</td><td><code>q</code></td></tr>
+<tr><td>D(q) bei Default (Satzformel hasDerivAt_q)</td><td>5 (exakt; = 2r+a+c)</td><td><code>hasDerivAt_q</code></td></tr>
+<tr><td>a1(f,h)(1) bei Default</td><td>−3 (exakt)</td><td><code>a1</code> (diese Seite)</td></tr>
+<tr><td>a3(1) = a3closed(1) bei Default (frei)</td><td>3/2 (exakt)</td><td><code>a3_eq_closed</code>: 3/2 = 3/2</td></tr>
+<tr><td>D(a3)(1) Satzformel = Gegenprobe (Default, frei)</td><td>71/4 = 17,75 (exakt, beide Wege)</td><td><code>hasDerivAt_a3_expanded</code> + Gegenprobe</td></tr>
+<tr><td>D(a3)(1) im Profil-Modus p = φ′ (Default)</td><td>12 (exakt, beide Wege; a3 = 0)</td><td><code>hasDerivAt_a3_profile</code> + Gegenprobe</td></tr>
+<tr><td>Zweiter Parametersatz (a=1, c=3, e=2, g=1, r=2)</td><td>q=15, a3=a3closed=120, D(a3)=244 (exakt)</td><td>alle Sätze, Residuum 0</td></tr></table>
+<p>Diese Werte sind exakte rationale Rechnungen (Brüche; die Profile sind so gewählt, dass f·h ein perfektes Quadrat ist), keine Gleitkomma-Näherungen; die Browser-Anzeige rundet auf 12 Stellen. Sie sind Beispiele, keine zusätzlichen formalen Beweise.</p></div>
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><strong>Voraussetzung <code>0 &lt; f(r)·h(r)</code> verletzt</strong> (Preset „Voraussetzung verletzt", a=c=r=0): <code>hasDerivAt_q</code> ist nicht anwendbar — das Labor zeigt <code>n/a</code> für alle Ableitungsgrößen; die Slot-Werte selbst bleiben definiert (hier alle 0). Die Voraussetzung ist also keine Formsache, sondern trägt die Wurzel-Ableitung.</li>
+<li><strong>r = 0:</strong> <code>a1 = 0</code> und <code>a3 = −r·a4 = 0</code>; <code>a3closed = q·(0−0) = 0</code> — Identität trivial erfüllt (sofern f·h &gt; 0, z. B. a,c &gt; 0).</li>
+<li><strong>q = 0</strong> (f·h = 0): die q-abhängigen Slots q, a1, a4, a3 verschwinden; <code>F = 2−φ</code> bleibt davon unberührt (bei a=c=r=0, e=0 ist F=2). Die Ableitungssätze sind wegen der Voraussetzung nicht anwendbar.</li>
+<li><strong>Profil-Modus p = φ′:</strong> braucht die zweite Ableitung <code>HasDerivAt (deriv φ) φ″</code>; für <code>φ(r)=r²+e·r</code> ist <code>φ″ = 2</code> konstant — im Labor exakt nachgerechnbar. Bei den Default-Koeffizienten ist <code>a3 = 0</code>, die Ableitung aber 12 — Slot-Wert und Ableitung sind unabhängig.</li>
+<li><strong>F &lt; 0 möglich</strong> (φ &gt; 2, z. B. e groß): Vorzeichenwechsel in a4/a3; die Identitäten und Ableitungsformeln bleiben gültig.</li></ul></div>
+</div>
+<div class="panel"><h3>Scope: Profile sind Hypothesen, kein P5-Nachweis</h3>
+<p>Das Modul <code>E067B2A3Radial</code> (versionierter Operatoren-Ordner <code>eigen/ssz/ergaenzungen/operatoren/5be7d44901c9</code>, Domain ssz-versions) kommentiert ausdrücklich: <em>„Functional radial derivatives for the neutral P5 slot conventions. The input profiles are hypotheses; this is not a derivation of the background from the action."</em> Die Profile f, h, φ, p sind also <strong>angenommene Eingaben</strong>, keine aus einer Wirkung hergeleiteten Größen. Diese Seite behauptet keine P5-Numerik, keine Herleitung des Hintergrunds, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace <code>E067B2A3Radial</code> ist eindeutig (genau eine Quelldatei; die <code>.audit/altbestand</code>-Kopie ist byte-identisch). Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; die direkte Gegenprobe im Labor ist kein formaler Satz des Moduls.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Quelltext kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.Ring
+
+/-! Functional radial derivatives for the neutral P5 slot conventions.
+The input profiles are hypotheses; this is not a derivation of the background from the action. -/
+namespace E067B2A3Radial
+
+noncomputable def F (φ : ℝ → ℝ) (r : ℝ) : ℝ := 2 - φ r
+noncomputable def q (f h : ℝ → ℝ) (r : ℝ) : ℝ := Real.sqrt (f r * h r)
+noncomputable def a1 (f h : ℝ → ℝ) (r : ℝ) : ℝ := -(r ^ 2) * q f h r / 2
+noncomputable def a4 (f h φ : ℝ → ℝ) (r : ℝ) : ℝ := F φ r * q f h r / 2
+noncomputable def a3 (f h p φ : ℝ → ℝ) (r : ℝ) : ℝ :=
+  -p r * a1 f h r / 2 - r * a4 f h φ r
+
+theorem a3_eq_closed (f h p φ : ℝ → ℝ) : a3 f h p φ =
+    (fun r => q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2)) := by
+  funext r
+  unfold a3 a1 a4
+  ring
+
+theorem hasDerivAt_F {φ : ℝ → ℝ} {r dφ : ℝ} (hφ : HasDerivAt φ dφ r) :
+    HasDerivAt (F φ) (-dφ) r := by
+  exact hφ.const_sub 2
+
+theorem hasDerivAt_q {f h : ℝ → ℝ} {r df dh : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (q f h) ((df * h r + f r * dh) / (2 * q f h r)) r := by
+  unfold q
+  simpa only [Pi.mul_apply, div_eq_mul_inv, mul_comm] using
+    (hf.mul hh).sqrt (ne_of_gt hfh)
+
+theorem hasDerivAt_a3_expanded {f h p φ : ℝ → ℝ} {r df dh dp dφ : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)
+    (hp : HasDerivAt p dp r) (hφ : HasDerivAt φ dφ r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (a3 f h p φ)
+      (((df * h r + f r * dh) / (2 * q f h r)) *
+        (p r * r ^ 2 / 4 - r * F φ r / 2) +
+      q f h r * (dp * r ^ 2 / 4 + p r * r / 2 - F φ r / 2 + r * dφ / 2)) r := by
+  rw [a3_eq_closed]
+  have hu := (hp.mul (hasDerivAt_pow 2 r)).div_const (4 : ℝ)
+  have hv := ((hasDerivAt_id' r).mul (hasDerivAt_F hφ)).div_const (2 : ℝ)
+  convert (hasDerivAt_q hf hh hfh).mul (hu.sub hv) using 1
+  simp only [Pi.mul_apply, Pi.sub_apply]
+  ring
+
+/-- The physical slot uses `p = φ'`, rather than a second unrelated input profile. -/
+theorem hasDerivAt_a3_profile {f h φ : ℝ → ℝ} {r df dh dφ d₂φ : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)
+    (hφ : HasDerivAt φ dφ r) (hφ₂ : HasDerivAt (deriv φ) d₂φ r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (a3 f h (deriv φ) φ)
+      (((df * h r + f r * dh) / (2 * q f h r)) *
+        (dφ * r ^ 2 / 4 - r * F φ r / 2) +
+      q f h r * (d₂φ * r ^ 2 / 4 + dφ * r / 2 - F φ r / 2 + r * dφ / 2)) r := by
+  simpa only [hφ.deriv] using hasDerivAt_a3_expanded hf hh hφ₂ hφ hfh
+
+end E067B2A3Radial</pre>
+<p><strong>Axiome:</strong> nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (Kernel-DFS und frische <code>#print axioms</code>-Probe für F, q, a1, a4, a3, a3_eq_closed, hasDerivAt_F, hasDerivAt_q, hasDerivAt_a3_expanded, hasDerivAt_a3_profile — 10/10 nur Standardaxiome).</p>
+<p>Die unmittelbaren mathematischen Nachbarn sind die Slot-Definitionen <code>F</code>, <code>q</code>, <code>a4</code>, <code>a3</code> und die vier Satzfamilien. Imports sind Mathlib-Analysis-Module (externe Abhängigkeit, kein eigenes Resultat). Der Kernel-Record von <code>a1</code> listet als Beweisabhängigkeiten u. a. <code>E067B2A3Radial.q</code> sowie das modulweit geteilte Compiler-Literal-Prüflemma <code>E067B2A3Radial.F._proof_1</code> (Literal-2, zuerst in <code>F</code> erzeugt).</p></div></section>
+
+<section><div class="panel"><h3>Verifikation</h3>
+<p>Frischer Compile mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4), deklarationsbezogener Kernel-Export mit <code>trustLevel=0</code> gemäß Export-Quittung (genau ein Record <code>E067B2A3Radial.a1</code>, Modul <code>E067B2A3Radial</code>, Kind <code>def</code>, elaborierter Typ <code>(Real → Real) → (Real → Real) → Real → Real</code>), frische Axiom-Probe (10 Deklarationen), strenger Volld-Replay-Nachweis <code>STRENG_NANODA</code> (Eintrag <code>SSZ-Operatoren/E067B2A3Radial</code>, exit 0, 6 Theoreme nanoda-nachgerechnet — 5 eigene Sätze plus Compiler-Literal-Prüflemma <code>F._proof_1</code>, Quell-Hash byte-identisch, Quittung hash-gepinnt). Evidenz: <a href="../data/proof-atlas/evidence/a1_radial_replay_91657a9/receipt.json">receipt.json</a> · <a href="../data/proof-atlas/evidence/a1_radial_replay_91657a9/strict-replay-quittung-excerpt.json">Replay-Quittung (Auszug)</a> · <a href="../data/proof-atlas/kernel-exports/e067b2a3radial_a1.jsonl">Kernel-Record</a>.</p>
+</div></section>
+
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const inputs={pa:$('pa'),pc:$('pc'),pe:$('pe'),pg:$('pg'),pr:$('pr')};
+  let manual=false,currentStep=0,mode='frei';
+  function fmt(v){if(v===null||v===undefined)return 'n/a';if(!isFinite(v))return String(v);if(v!==0&&(Math.abs(v)<1e-3||Math.abs(v)>=1e5))return v.toExponential(12);return v.toFixed(12);}
+  function num(v){return Number(Number(v).toPrecision(12));}
+  function vals(){const o={};for(const k in inputs)o[k]=Number(inputs[k].value);return o;}
+  // Profiles on the non-negative domain: f=(r+a)^2, h=(r+c)^2, so
+  // q=sqrt(f*h)=(r+a)(r+c) exactly and smooth; phi=r^2+e*r; p=g*r (frei)
+  // or p=phi'=2r+e (profil, with phi''=2).
+  function compute(v){
+    const a=v.pa,c=v.pc,e=v.pe,g=v.pg,r=v.pr;
+    const f=(r+a)*(r+a), df=2*(r+a);
+    const h=(r+c)*(r+c), dh=2*(r+c);
+    const fh=f*h, hyp=fh>0;
+    const q=Math.sqrt(fh);
+    const phi=r*r+e*r, dphi=2*r+e;
+    const F=2-phi, DF=-dphi;
+    let p,dp,d2=null;
+    if(mode==='profil'){p=2*r+e;dp=2;d2=2;}else{p=g*r;dp=g;}
+    const a1=-(r*r)*q/2, a4=F*q/2;
+    const a3=-p*a1/2-r*a4, a3c=q*(p*r*r/4-r*F/2);
+    let Dq=null,formel=null,direkt=null,D_a1=null,D_a4=null;
+    if(hyp){
+      Dq=(df*h+f*dh)/(2*q);
+      if(mode==='profil'){
+        formel=Dq*(dphi*r*r/4-r*F/2)+q*(d2*r*r/4+dphi*r/2-F/2+r*dphi/2);
+      }else{
+        formel=Dq*(p*r*r/4-r*F/2)+q*(dp*r*r/4+p*r/2-F/2+r*dphi/2);
+      }
+      // direct cross-check on the definition (NOT a formal theorem of the module)
+      D_a1=-(2*r*q+r*r*Dq)/2;
+      D_a4=(DF*q+F*Dq)/2;
+      direkt=-(dp*a1+p*D_a1)/2-(a4+r*D_a4);
+    }
+    return {a,c,e,g,r,f,h,q,fh,hyp,phi,dphi,F,p,dp,a1,a4,a3,a3c,resid:a3-a3c,
+            Dq,formel,direkt,diff:(formel===null?null:formel-direkt),D_a1,D_a4};
+  }
+  const notes=[
+    'Schritt 1: q=√(f·h) und a1=−r²·q/2 sind die Zieldefinitionen; der Explorer zeigt die funktionalen Slots.',
+    'Schritt 2: a3_eq_closed beweist die punktweise Ring-Identität; das Residuum im Explorer ist ihre numerische Entsprechung.',
+    'Schritt 3: hasDerivAt_q braucht 0 < f·h — bei a=c=r=0 ist die Voraussetzung verletzt und das Labor zeigt n/a.',
+    'Schritt 4: hasDerivAt_a3_expanded leitet über die geschlossene Form ab; das Labor rechnet die Satzformel gegen die direkte Gegenprobe.',
+    'Schritt 5: hasDerivAt_a3_profile setzt p=φ′ und braucht die zweite Ableitung; der Profil-Modus schaltet genau darauf um.',
+    'Schritt 6: Die direkte Gegenprobe ist kein formaler Satz — Übereinstimmung illustriert nur die Konsistenz; Profile bleiben Hypothesen.'
+  ];
+  const stepPanel=[0,1,2,2,2,2];
+  const panels=['definition-panel','explorer-panel','deriv-panel'];
+  function update(){
+    const v=vals(),d=compute(v);
+    const na='n/a (Voraussetzung 0 < f(r)·h(r) verletzt)';
+    $('slot-calc').textContent=
+      'a = '+num(d.a)+'              (f(r)=(r+a)²)\n'+
+      'c = '+num(d.c)+'              (h(r)=(r+c)²)\n'+
+      'e = '+num(d.e)+'              (φ(r)=r²+e·r)\n'+
+      'g = '+num(d.g)+'              (p(r)=g·r im frei-Modus)\n'+
+      'r = '+num(d.r)+'              (Radialpunkt)\n'+
+      'mode = '+mode+'          (frei: p=g·r; profil: p=φ′=2r+e)\n'+
+      'f_r = '+fmt(d.f)+'          (f(r)=(r+a)²)\n'+
+      'h_r = '+fmt(d.h)+'          (h(r)=(r+c)²)\n'+
+      'q_r = '+fmt(d.q)+'          (√(f·h)=(r+a)(r+c) auf dem Definitionsbereich)\n'+
+      'phi_r = '+fmt(d.phi)+'        (φ(r)=r²+e·r)\n'+
+      'F_r = '+fmt(d.F)+'          (2−φ(r))\n'+
+      'p_r = '+fmt(d.p)+'          ('+(mode==='profil'?'φ′(r)=2r+e':'g·r')+')\n'+
+      'a1 = '+fmt(d.a1)+'        (−r²·q/2, diese Definition)\n'+
+      'a4 = '+fmt(d.a4)+'        (F·q/2)\n'+
+      'a3 = '+fmt(d.a3)+'        (−p·a1/2 − r·a4)\n'+
+      'a3closed = '+fmt(d.a3c)+'   (q·(p·r²/4 − r·F/2))\n'+
+      'residual = '+fmt(d.resid)+'   (a3 − a3closed; a3_eq_closed beweist = 0)\n'+
+      'hyp_pos = '+(d.hyp?'true':'false')+'   (0 < f(r)·h(r), Voraussetzung von hasDerivAt_q)';
+    $('deriv-calc').textContent=
+      'Dq = '+(d.Dq===null?na:fmt(d.Dq))+'   ((df·h+f·dh)/(2q), hasDerivAt_q)\n'+
+      'dphi = '+fmt(d.dphi)+'        (φ′(r)=2r+e)\n'+
+      'dp = '+fmt(d.dp)+'          ('+(mode==='profil'?'φ″=2 — entspricht Voraussetzung hφ₂':'g — entspricht Voraussetzung hp')+')\n'+
+      'D_a1 = '+(d.D_a1===null?na:fmt(d.D_a1))+'   (−(2r·q+r²·Dq)/2, Gegenprobe)\n'+
+      'D_a4 = '+(d.D_a4===null?na:fmt(d.D_a4))+'   ((DF·q+F·Dq)/2, Gegenprobe)\n'+
+      'deriv_formel = '+(d.formel===null?na:fmt(d.formel))+'   ('+(mode==='profil'?'hasDerivAt_a3_profile':'hasDerivAt_a3_expanded')+', Satzformel über die geschlossene Form)\n'+
+      'deriv_direkt = '+(d.direkt===null?na:fmt(d.direkt))+'   (Produktregel auf der Definition — Gegenprobe, kein formaler Satz)\n'+
+      'deriv_diff = '+(d.diff===null?na:fmt(d.diff))+'   (Formel − Gegenprobe; Übereinstimmung illustriert Konsistenz)';
+    panels.forEach((id,i)=>{$(id).style.borderColor=i===stepPanel[currentStep]?'#78dce8':'#31405e';});
+    $('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+    $('mode-toggle').textContent='Modus: '+(mode==='frei'?'frei (p=g·r)':'profil (p=φ′)');
+  }
+  function preset(o){for(const k in o){if(k==='mode'){mode=o[k];}else{inputs[k].value=String(o[k]);}}manual=true;update();}
+  for(const k in inputs)inputs[k].oninput=()=>{manual=true;update();};
+  $('preset-default').onclick=()=>preset({pa:2,pc:1,pe:0,pg:3,pr:1,mode:'frei'});
+  $('preset-profil').onclick=()=>preset({mode:'profil'});
+  $('preset-hyp').onclick=()=>preset({pa:0,pc:0,pr:0,mode:'frei'});
+  $('mode-toggle').onclick=()=>{mode=(mode==='frei'?'profil':'frei');manual=true;update();};
+  const player=document.querySelector('.proof-player');
+  player.addEventListener('proofstep',event=>{
+    const presets=[{pa:2,pc:1,pe:0,pg:3,pr:1,mode:'frei'},
+                   {pa:2,pc:1,pe:0,pg:3,pr:1,mode:'frei'},
+                   {pa:0,pc:0,pr:0,mode:'frei'},
+                   {pa:2,pc:1,pe:0,pg:3,pr:1,mode:'frei'},
+                   {pa:2,pc:1,pe:0,pg:3,pr:1,mode:'profil'},
+                   {pa:2,pc:1,pe:0,pg:3,pr:1,mode:'frei'}];
+    const detail=event.detail||{};
+    const raw=Number(detail.index);
+    const requested=Number.isFinite(raw)?Math.round(raw):0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    if(!manual){const o=presets[currentStep];for(const k in o){if(k==='mode'){mode=o[k];}else{inputs[k].value=String(o[k]);}}}
+    update();
+  });
+  // Reset-Hook: umhüllt den von proof-page.js assigned onclick-Handler bei
+  // DOMContentLoaded (läuft nach allen defer-Skripten) — reihenfolgeunabhängig
+  // unter der aktuellen defer-Verdrahtung. Caveat: Bei einer künftigen Änderung
+  // des Script-Ladens (z. B. async statt defer) wäre dieser Wrap zu prüfen.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const btn=$('reset');
+    const orig=btn.onclick;
+    btn.onclick=(ev)=>{manual=false;if(typeof orig==='function')orig.call(btn,ev);};
+  });
+  $('copy-proof').onclick=async()=>{
+    const status=$('copy-status');
+    try{await navigator.clipboard.writeText($('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  update();
+})();
+</script></body></html>

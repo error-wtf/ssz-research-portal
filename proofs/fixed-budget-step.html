@@ -2,8 +2,40 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico">
 <title>fixed_budget_step – konstante Schrittweite im Budgetraster</title>
-<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
-<body><main>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Euler &amp; Sagnac</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">DiscreteSagnacTicks.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">SSZ.V27.fixed_budget_step</span>
+</nav>
 <header id="theorem-detail"><span class="badge">KERNEL_AUDITED · EXAKTE DISKRETE DIFFERENZ</span>
 <h1><code>SSZ.V27.fixed_budget_step</code></h1>
 <p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · DiscreteSagnacTicks.lean:171<br>Quell-SHA-256: <code>6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60</code></p>
@@ -35,7 +67,12 @@ field_simp [ne_of_gt hNpos]
 ring</pre></article>
 </div></section>
 <section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Grenzfälle</h3><ul><li><code>N=2,k=0</code>: Die formale Rechnung gibt <code>β(0,2)=−1</code>, <code>β(1,1)=0</code> und Differenz <code>1=2/N</code>.</li><li><code>k+1=N</code> ist ausgeschlossen; sonst wäre der zweite Tick-Anteil null und die Voraussetzungen des Rasters verletzt.</li><li>Für positive physikalische Ticks ist zusätzlich <code>k≥1</code> zu verlangen; das steht nicht in diesem Lemma.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Verwendet werden <code>tickBeta</code>, <code>omega</code> für die natürlichen Randbedingungen, <code>exact_mod_cast</code>, <code>linarith</code>, <code>push_cast</code>, <code>field_simp</code> und <code>ring</code>.</p><p>Das Lemma begründet die gleichmäßige Struktur endlicher Budgetraster. Es beweist für sich allein weder Dichtheit noch eine physikalische Gleichverteilung der Messwerte.</p></div></div></section>
-</main><script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
 (function(){const N=document.getElementById('n'),K=document.getElementById('k');function beta(a,b){return(a-b)/(a+b);}function update(){const n=Number(N.value);K.max=String(n-2);if(Number(K.value)>n-2)K.value=String(n-2);const k=Number(K.value),b0=beta(k,n-k),b1=beta(k+1,n-(k+1)),diff=b1-b0,x0=360+290*b0,x1=360+290*b1;[['p0',x0],['p1',x1]].forEach(([id,x])=>document.getElementById(id).setAttribute('cx',x));document.getElementById('l0').setAttribute('x',x0-25);document.getElementById('l1').setAttribute('x',x1-25);const arrow=document.getElementById('arrow');arrow.setAttribute('x1',x0);arrow.setAttribute('x2',x1);const ticks=document.getElementById('ticks');ticks.innerHTML='';for(let j=0;j<n;j++){const x=360+290*beta(j,n-j);const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('y1',100);line.setAttribute('y2',120);line.setAttribute('stroke','#31405e');ticks.appendChild(line);}document.getElementById('calc').textContent=`N=${n}, k=${k}, Bedingung k+1<N: ${k+1<n}\nβ(k,N−k)=${b0.toFixed(9)}\nβ(k+1,N−(k+1))=${b1.toFixed(9)}\nDifferenz=${diff.toFixed(12)}\n2/N=${(2/n).toFixed(12)}\nAbweichung=${Math.abs(diff-2/n).toExponential(3)}`;}
 N.oninput=update;K.oninput=update;update();})();
 </script></body></html>

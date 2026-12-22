@@ -11,6 +11,8 @@ correct.  Run as user error with Playwright/Chromium available.
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime, timezone
+import hashlib
 import json
 import math
 import os
@@ -186,6 +188,20 @@ def main():
         check("stats: complete curations match queue",
               normalized("#pl-stat-curated") == f"{work_queue['fullyComplete14of14']}/{work_queue['curationRecords']}",
               page.locator("#pl-stat-curated").inner_text())
+        check("stats: public evidence matches fail-closed queue",
+              normalized("#pl-stat-public") == str(work_queue["fieldTotals"]["publicly_reachable"]),
+              page.locator("#pl-stat-public").inner_text())
+        curated_label = page.locator("#pl-stat-curated + .pl-lab").inner_text()
+        check("stats: curated label makes no public-verification claim", "öffentlich" not in curated_label.lower(), curated_label)
+        curated_lead = page.locator("#pl-curated-lead").inner_text()
+        complete_count = work_queue["fullyComplete14of14"]
+        public_count = work_queue["fieldTotals"]["publicly_reachable"]
+        record_count = work_queue["curationRecords"]
+        check("stats: complete and public annotations are separate and current",
+              f"{complete_count} von {record_count}" in curated_lead
+              and f"{public_count} von {record_count}" in curated_lead
+              and "öffentlich per HTTP 200" in curated_lead,
+              curated_lead[:500])
         check("stats: commit rendered from manifest", manifest["shortCommit"] in page.locator("#pl-commit").inner_text(),
               page.locator("#pl-commit").inner_text())
         check("stats: RH domain count matches manifest",
@@ -368,6 +384,18 @@ def main():
     check("no page errors", not report["pageErrors"], report["pageErrors"][:3])
     check("no failed responses", not report["responseErrors"], report["responseErrors"][:3])
     report["ok"] = not _failures
+    report["checkCount"] = len(report["checks"])
+    report["testedAt"] = datetime.now(timezone.utc).isoformat()
+    report["testedInputs"] = {
+        relative: hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+        for relative in (
+            "proofs.html",
+            "data/proof-atlas/manifest.json",
+            "data/proof-atlas/work-queue.json",
+            "data/proof-atlas/curation-index.json",
+            "scripts/qa_proofs_library_page.py",
+        )
+    }
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"ok": report["ok"], "checks": len(report["checks"]),
                       "failed": _failures, "consoleErrors": len(report["consoleErrors"]),

@@ -12,6 +12,7 @@ import html
 import json
 import os
 from pathlib import Path
+from portal_shell import migrate_html
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = Path(os.environ.get("BEWEISE_REPO", str(ROOT.parent / "beweise-repo")))
@@ -358,6 +359,7 @@ document.querySelector('.proof-player').addEventListener('proofstep',function(e)
 update();}})();
 </script></body></html>
 """
+    page = migrate_html(page, ROOT, OUT)
     OUT.write_text(page, encoding="utf-8")
     print("PAGE", OUT, len(page.encode("utf-8")), sha(OUT))
     return 0

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>E067B2A3Radial.a3_eq_closed – Ring-Identität a3 = q·(p·r²/4 − r·F/2)</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHES THEOREM · KERNEL_AUDITED · RING-IDENTITÄT OHNE VORAUSSETZUNGEN · PROFILE SIND HYPOTHESEN, KEIN P5-NACHWEIS</span>
+<h1><code>E067B2A3Radial.a3_eq_closed</code></h1>
+<p class="muted">Individuelle Theoremseite · beweise@<code>b5b44c4</code> (Datei byte-identisch zu <code>91657a9</code>, dem Commit des hash-gepinnten Strict-Replays) · E067B2A3Radial.lean:18–22 (Namespace <code>E067B2A3Radial</code>, versionierter Operatoren-Ordner <code>eigen/ssz/ergaenzungen/operatoren/5be7d44901c9</code>, Domain ssz-versions)<br>
+Quell-SHA-256: <code>5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7</code><br>
+Kernel-Name: <code>E067B2A3Radial.a3_eq_closed</code> (öffentlich, exakter FullName-Abgleich; Namespace eindeutig — genau eine Quelldatei, siehe Verifikationstabelle; <strong>anderer FullName als <code>TotDeriv.a3_eq_closed</code></strong>, siehe Einordnung)<br>
+Schwester-Seiten derselben Datei: <a href="e067b2a3radial-a1.html">E067B2A3Radial.a1</a> · <a href="e067b2a3radial-a3.html">E067B2A3Radial.a3</a> (Slot-Definitionen, eigene Einheiten)</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean#L18">Original-Lean-Quelle</a> ·
+<a href="../data/proof-atlas/kernel-exports/e067b2a3radial_a3_eq_closed.jsonl">Deklarations-Kernel-Export</a> ·
+<a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/receipt.json">Frischer Compile-Nachweis</a> ·
+<a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/kernel-export-receipt.json">Export-Quittung</a> ·
+<a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/axiom-probe-a3eqclosed.log">Axiom-Probe</a></p></header>
+
+<section class="panel" id="definition-panel"><h2>Exakte Aussage, elaborierter Typ und Intuition</h2>
+<pre>theorem a3_eq_closed (f h p φ : ℝ → ℝ) : a3 f h p φ =
+    (fun r =&gt; q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2)) := by
+  funext r
+  unfold a3 a1 a4
+  ring
+</pre>
+<p class="formula">Für <strong>alle</strong> Funktionsprofile <code>f, h, p, φ : ℝ → ℝ</code> gilt punktweise:<br>
+<strong>a3(f,h,p,φ)(r) = q(f,h)(r)·(p(r)·r²/4 − r·F(φ)(r)/2)</strong>,<br>
+wobei <code>q(f,h)(r) = √(f(r)·h(r))</code> und <code>F(φ)(r) = 2 − φ(r)</code>. Die linke Seite ist die <strong>Definition</strong> des zusammengesetzten Slots (<a href="e067b2a3radial-a3.html"><code>a3</code></a> = −p·a1/2 − r·a4 mit a1 = −r²·q/2, a4 = F·q/2), die rechte Seite seine <strong>geschlossene faktorisierte Form</strong>.</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+\forall f,h,p,\varphi:\mathbb{R}\to\mathbb{R}\;\forall r\in\mathbb{R}:\quad
+a_3(f,h,p,\varphi)(r)
+= -\frac{p(r)\,a_1(f,h)(r)}{2} - r\,a_4(f,h,\varphi)(r)
+= q(f,h)(r)\Big(\frac{p(r)\,r^2}{4}-\frac{r\,F(\varphi)(r)}{2}\Big),
+\]
+\[
+q(f,h)(r)=\sqrt{f(r)\,h(r)},\quad
+a_1=-\frac{r^2 q}{2},\quad a_4=\frac{F q}{2},\quad F=2-\varphi(r).
+\]
+Beweis: \texttt{funext r; unfold a3 a1 a4; ring} — punktweise Gleichheit,
+Entfalten genau der drei Definitionen a3/a1/a4 (q und F bleiben Atome),
+Ring-Normalform über dem kommutativen Ring ℝ.</pre></details>
+<p><strong>Warum dieser Satz wichtig ist:</strong> Die geschlossene Form faktorisiert <code>q</code> aus — genau diese Umformung benutzt der Ableitungssatz <code>hasDerivAt_a3_expanded</code> als ersten Schritt (<code>rw [a3_eq_closed]</code>, Zeile 42), und <code>hasDerivAt_a3_profile</code> baut darauf auf. Ohne die Identität wäre die Ableitung des zusammengesetzten Slots über die Definition ein Produktregel-Knoten über vier Profile; mit ihr reicht die Ableitung des faktorisierten Ausdrucks. Die Identität selbst braucht <strong>keine Voraussetzung</strong> (anders als die Ableitungssätze, die <code>0 &lt; f·h</code> für die Wurzel-Ableitung brauchen): <code>q</code> und <code>F</code> kommen auf beiden Seiten als dieselben Atome vor, die Ring-Normalform ist vorzeichen- und wertunabhängig.</p>
+<p><strong>Einordnung zu <code>TotDeriv.a3_eq_closed</code> (transparente Verwandtschaft, kein FullName-Zwang):</strong> Im abstrakten Modul <code>TotDeriv</code> beweist ein gleichnamiges Theorem dieselbe Ring-Identität für skalare Parameter (dort kuratiert auf <a href="totderiv-a3-eq-closed-3195a7bc.html">totderiv-a3-eq-closed-3195a7bc.html</a> und <a href="totderiv-a3-eq-closed.html">totderiv-a3-eq-closed.html</a>). Hier sind <code>f, h, p, φ</code> konkrete <strong>Funktionsprofile</strong> ℝ→ℝ und die Gleichheit wird funktional mit <code>funext</code> bewiesen. Es ist <strong>derselbe algebraische Kern</strong> (Normalform <code>p·r²·q/4 − r·F·q/2</code>), aber eine <strong>eigenständige Deklaration</strong> in eigenem Namespace — keine Duplikat-Behauptung, keine FullName-Kollision.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>∀ (f h p φ : Real → Real), Eq (E067B2A3Radial.a3 f h p φ) (fun r ↦ q f h r * (p r * r^2 / 4 - r * F φ r / 2))</code> — wörtlicher Record-String (mit Instance-Implicitationen) im deklarationsbezogenen <a href="../data/proof-atlas/kernel-exports/e067b2a3radial_a3_eq_closed.jsonl">Kernel-Export</a>; Kernel-<code>trustLevel=0</code> gemäß <a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/kernel-export-receipt.json">Export-Quittung</a>.</td></tr>
+<tr><td>Wörtlicher Elaborat-String (Record)</td><td><details><summary>anzeigen</summary><pre>∀ (f h p φ : Real → Real),
+  Eq (E067B2A3Radial.a3 f h p φ) fun r ↦
+    instHMul.hMul (E067B2A3Radial.q f h r)
+      (instHSub.hSub (instHDiv.hDiv (instHMul.hMul (p r) (instHPow.hPow r 2)) 4)
+        (instHDiv.hDiv (instHMul.hMul r (E067B2A3Radial.F φ r)) 2))</pre></details></td></tr>
+<tr><td>Kernel-Kind (ehrliche Annotation)</td><td>Der Kernel-Export meldet <code>kind="theorem"</code> — <code>theorem</code>/<code>lemma</code> elaborieren als thmInfo (anders als <code>noncomputable def</code>, die als <code>def</code> bleiben). Queue-Kind <code>theorem</code> aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich).</td></tr>
+<tr><td>Typabhängigkeiten (typeDeps)</td><td><code>Real, Eq, E067B2A3Radial.a3, HMul.hMul, instHMul, Real.instMul, E067B2A3Radial.q, HSub.hSub, instHSub, Real.instSub, HDiv.hDiv, instHDiv, DivInvMonoid.toDiv, Real.instDivInvMonoid, HPow.hPow, Nat, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, OfNat.ofNat, instOfNatNat, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc, E067B2A3Radial.F</code> — u. a. <code>Real</code>, <code>Eq</code>, <code>E067B2A3Radial.a3</code>, <code>E067B2A3Radial.q</code>, <code>E067B2A3Radial.F</code> (die in der Aussage vorkommenden Konstanten).</td></tr>
+<tr><td>Beweisabhängigkeiten (proofDeps, Auszug)</td><td><code>funext</code>, <code>E067B2A3Radial.a3</code>, <code>E067B2A3Radial.a1</code>, <code>E067B2A3Radial.a4</code>, <code>E067B2A3Radial.q</code>, <code>E067B2A3Radial.F</code>, <code>E067B2A3Radial.F._proof_1</code> (Compiler-Literal-Prüflemma) sowie die Ring-Taktik-Maschinerie (<code>Mathlib.Tactic.Ring…</code>) — vollständige Liste im Kernel-Record.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — im transitiven Kernel-DFS des Records, modulweit über alle 11 Records des Full-Exports (Axiom-Union genau diese drei, kein <code>sorryAx</code>) und in der frischen <code>#print axioms</code>-Probe für <strong>alle 10 Deklarationen des Moduls</strong> mit diesem Theorem voran (10/10 nur Standardaxiome; vollständige Abdeckung per Source-Parsing im Evidenz-Skript assertiert, siehe <a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/axiom-probe-a3eqclosed.log">Axiom-Probe</a>).</td></tr>
+<tr><td>Frischer Lauf dieser Einheit</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>, bei beweise@<code>b5b44c4</code>: E067B2A3Radial.lean frisch aus der Quelle kompiliert, exit 0 (leeres Log); der frisch erzeugte <code>.olean</code>-Hash <code>0341da55…</code> ist <strong>gleich</strong> dem Hash des hash-gepinnten Strict-Replays (deterministischer Build, im Receipt als <code>oleanMatchesStrictReplay=true</code> recorded); Paket-Pins gegen die Strict-Replay-Quittung geprüft.</td></tr>
+<tr><td>Determinismus-Gegencheck</td><td>Der modulweite Full-Export dieser Einheit ist <strong>byte-identisch</strong> mit dem der Schwester-Einheit <code>a3-06d0d2f3a6</code> (SHA-256 <code>7a75773eae0a2b86ae150c6ff8a61cbf46ec8b2b91cb3007607a0818f242624d</code>) — deterministischer Export derselben byte-identischen Datei über Commits hinweg.</td></tr>
+<tr><td>Strenger Replay</td><td>Das Modul ist im Volld-Replay als <code>STRENG_NANODA</code> geführt (Eintrag <code>SSZ-Operatoren/E067B2A3Radial</code>, exit 0, 6 Theoreme nanoda-nachgerechnet, Quell-Hash byte-identisch, Quittung hash-gepinnt). Das ist ein <strong>Modul</strong>-Status; die deklarationsbezogene Evidenz für <code>a3_eq_closed</code> stammt aus dem frischen Compile, der Axiom-Probe und dem Kernel-Export <strong>dieser</strong> Einheit.</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/e067b2a3radial-a3-eq-closed.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktiver Identitäts-Explorer und Ring-Normalform-Labor</h2>
+<div class="panel" id="explorer-panel"><h3>Identitäts-Explorer: beide Seiten unabhängig aus ihren eigenen Definitionen berechnet</h3>
+<p>Die Profil-Familie des Labors (wie auf den Schwester-Seiten): <code>f(r)=(r+a)²</code>, <code>h(r)=(r+c)²</code> — damit ist <code>f·h</code> ein perfektes Quadrat und <code>q(r)=√(f·h)=|(r+a)(r+c)|</code> exakt rational auswertbar —, <code>φ(r)=r²+e·r</code>, <code>p(r)=g·r</code>. Verändere <code>a, c, e, g</code> und den Radialpunkt <code>r</code> (auch negativ). Die Anzeige berechnet die <strong>linke Seite</strong> über die Definitionskette <code>a3 → a1, a4</code> und die <strong>rechte Seite</strong> über die geschlossene Form <strong>unabhängig voneinander</strong>; das Residuum muss (bis auf Gleitkomma-Rundung) null sein — das ist genau die bewiesene Aussage. Alle angezeigten Zahlen sind Gleitkomma-Approximationen im Browser; sie sind keine Beweise.</p>
+<div class="controls"><label>a <input id="pa" type="range" min="-3" max="5" step="any" value="2"></label>
+<label>c <input id="pc" type="range" min="-3" max="5" step="any" value="1"></label>
+<label>e <input id="pe" type="range" min="-3" max="5" step="any" value="0"></label></div>
+<div class="controls"><label>g <input id="pg" type="range" min="-3" max="5" step="any" value="3"></label>
+<label>r <input id="pr" type="range" min="-3" max="5" step="any" value="1"></label></div>
+<div class="controls"><button id="preset-default" type="button">Default (a=2, c=1, e=0, g=3, r=1)</button><button id="preset-second" type="button">Zweiter Satz (a=1, c=3, e=2, g=1, r=2)</button><button id="preset-q0" type="button">Grenzfall q=0 (a=c=e=g=r=0)</button><button id="preset-negr" type="button">Negativer Radialpunkt (r=−3)</button></div>
+<pre id="slot-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="expansion-panel"><h3>Ring-Normalform-Labor: der tatsächliche Mechanismus von <code>ring</code></h3>
+<p>Nach <code>unfold a3 a1 a4</code> sind beide Seiten Polynome in den vier <strong>Atomen</strong> <code>P = p(r)</code>, <code>Q = q(f,h)(r)</code>, <code>F = F(φ)(r)</code>, <code>R = r</code> (q und F werden nicht entfaltet — die Identität gilt für beliebige Atomwerte). Das Labor zeigt die <strong>Monom-Koeffizienten</strong> beider Seiten: links <code>−P·(−(R²·Q)/2)/2 − R·(F·Q/2)</code>, rechts <code>Q·(P·R²/4 − R·F/2)</code>. Beide normalisieren zu <code>P·R²·Q/4 − R·F·Q/2</code>: Monom <code>P·R²·Q</code> mit Koeffizient <code>1/4</code> und Monom <code>R·F·Q</code> mit Koeffizient <code>−1/2</code> — auf beiden Seiten identisch, alle anderen Monome 0. Genau das schließt die <code>ring</code>-Taktik über dem kommutativen Ring ℝ. Die Tabelle rechnet die Monom-Beiträge mit den aktuellen Slider-Werten numerisch nach.</p>
+<pre id="expansion-calc" class="viz-output" aria-live="polite"></pre></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Beweisplayer (3 Schritte = der tatsächliche Beweis)</h2><div class="panel">
+<p class="small muted">Die drei Schritte sind der wörtliche Beweis des Theorems (Zeilen 20–22 der Datei <code>5be7d44901c9</code>). Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind byte-exakter Originalquelltext (Volltext der gesamten 59-Zeilen-Datei im Quellenblock unten). Die Labor-Anzeige folgt dem Player über <code>proofstep</code>-Events (Controls ausschließlich in <code>proof-page.js</code>, keine Doppelbindung).</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="2" value="0" style="width:100%" aria-label="Beweisschritt auswählen">
+<article class="step active"><h3>1. <code>funext r</code> (Zeile 20): Funktionsgleichheit auf punktweise Gleichheit reduzieren</h3>
+<p>Zu zeigen ist die Gleichheit zweier Funktionen ℝ→ℝ (<code>a3 f h p φ</code> und <code>fun r => q f h r * (p r * r^2/4 - r * F φ r / 2)</code>). <code>funext r</code> reduziert das Ziel auf die punktweise Gleichheit an einem beliebigen, aber festen Radialpunkt <code>r</code>: <code>a3 f h p φ r = q f h r * (p r * r^2/4 - r * F φ r / 2)</code>. Der Identitäts-Explorer zeigt genau diese punktweise Gleichung mit veränderbarem <code>r</code>.</p>
+<pre>  funext r
+</pre></article>
+<article class="step"><h3>2. <code>unfold a3 a1 a4</code> (Zeile 21): genau drei Definitionen entfalten</h3>
+<p>Die linke Seite wird zu <code>−p r * (−(r^2) * q f h r / 2) / 2 − r * (F φ r * q f h r / 2)</code>. <strong>Wichtig:</strong> <code>q</code> und <code>F</code> werden <em>nicht</em> entfaltet — sie bleiben Atome. Deshalb braucht die Identität keine Voraussetzung über <code>f·h</code> (anders als die Wurzel-Ableitung in <code>hasDerivAt_q</code>): Was immer <code>q f h r</code> und <code>F φ r</code> für Werte haben, sie kommen auf beiden Seiten als dieselben Atome vor. Das Ring-Normalform-Labor zeigt die entfaltete linke Seite Monom für Monom.</p>
+<pre>  unfold a3 a1 a4
+</pre></article>
+<article class="step"><h3>3. <code>ring</code> (Zeile 22): beide Seiten haben dieselbe Normalform</h3>
+<p>Über dem kommutativen Ring ℝ normalisieren beide Seiten zum selben Polynom in den Atomen <code>P = p r</code>, <code>Q = q f h r</code>, <code>F = F φ r</code>, <code>R = r</code>: <code>P·R²·Q/4 − R·F·Q/2</code>. Links: <code>−P·(−(R²·Q)/2)/2 = P·R²·Q/4</code> und <code>−R·(F·Q/2) = −R·F·Q/2</code>; rechts: <code>Q·(P·R²/4 − R·F/2) = P·R²·Q/4 − R·F·Q/2</code>. Koeffizientenvergleich im Labor: Monom <code>P·R²·Q</code> → <code>1/4</code> beidseitig, Monom <code>R·F·Q</code> → <code>−1/2</code> beidseitig, Rest 0. Damit ist das Ziel geschlossen — ohne jede Zusatzannahme.</p>
+<pre>  ring
+</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele (exakte rationale Werte, im Generator per Fraction assertiert)</h3>
+<table><tr><th>Parametersatz (a,c,e,g,r)</th><th>q</th><th>F</th><th>p</th><th>linke Seite (Definition)</th><th>rechte Seite (geschlossene Form)</th><th>Residuum</th></tr>
+<tr><td>Default (2,1,0,3,1)</td><td>6</td><td>1</td><td>3</td><td>3/2 (Term1=9/2, Term2=-3)</td><td>3/2</td><td>0</td></tr>
+<tr><td>Zweiter Satz (1,3,2,1,2)</td><td>15</td><td>−6</td><td>2</td><td>120</td><td>120</td><td>0</td></tr>
+<tr><td>Grenzfall q=0 (0,0,0,0,0)</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Negativer Radialpunkt (2,1,0,3,−3)</td><td>2</td><td>−7</td><td>−9</td><td>-123/2</td><td>-123/2</td><td>0</td></tr>
+<tr><td>r = 0 (2,1,0,3,0)</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>p = 0 (g=0; 2,1,0,0,1)</td><td>6</td><td>1</td><td>0</td><td>-3 (= −r·a4)</td><td>-3</td><td>0</td></tr></table>
+<p>These values are exact rational computations (the profile family makes <code>f·h</code> a perfect square, so <code>q</code> is exact); the browser display rounds to 12 digits. They are examples, not additional formal proofs. Default exact re-check: q(1)=6, F(1)=1, p(1)=3, a1(1)=−3, a4(1)=3, Term1=9/2, Term2=−3, both sides 3/2.</p></div>
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><strong>r = 0:</strong> <code>a1 = −0²·q/2 = 0</code> und <code>Term2 = −0·a4 = 0</code>, also linke Seite 0; rechte Seite <code>q·(p·0/4 − 0·F/2) = 0</code> — Identität trivial erfüllt (Preset zeigbar über r-Slider auf 0).</li>
+<li><strong>q = 0</strong> (Preset „Grenzfall q=0", a=c=e=g=r=0): <code>f·h = 0</code>, also <code>q = 0</code>; alle q-abhängigen Größen (a1, a4, beide Seiten) verschwinden zu 0, <code>F = 2−φ</code> bleibt unberührt. Die Identität gilt weiter — sie braucht keine Positivität.</li>
+<li><strong>Negativer Radialpunkt</strong> (Preset r=−3): die Ring-Identität ist vorzeichenunabhängig; beide Seiten -123/2 (exakt). <code>q = |(r+a)(r+c)|</code> bleibt nichtnegativ, da <code>f·h</code> ein Quadratprodukt ist.</li>
+<li><strong>p = 0</strong> (g=0): linke Seite reduziert zu <code>−r·a4</code>, rechte zu <code>q·(0 − r·F/2) = −r·F·q/2 = −r·a4</code> — beide -3 (exakt).</li>
+<li><strong>F &lt; 0 möglich</strong> (φ &gt; 2, z. B. zweiter Satz mit F=−6 oder negativer r mit F=−7): Vorzeichenwechsel in a4/beiden Seiten; die Identität bleibt gültig (Ring-Normalform ist vorzeichenunabhängig).</li>
+<li><strong>Real.sqrt-Konvention:</strong> In Mathlib ist <code>Real.sqrt</code> auf ganz ℝ definiert (negative Argumente werden zu 0 ausgewertet). Innerhalb dieser Labor-Familie ist <code>f·h</code> als Quadratprodukt stets ≥ 0; die Identität selbst ist davon unabhängig, weil <code>q</code> auf beiden Seiten dasselbe Atom ist — deshalb braucht <code>a3_eq_closed</code> im Gegensatz zu den Ableitungssätzen keine Voraussetzung <code>0 &lt; f·h</code>.</li></ul></div>
+</div>
+<div class="panel"><h3>Scope und Einordnung</h3>
+<p>Das Modul <code>E067B2A3Radial</code> kommentiert ausdrücklich: <em>„Functional radial derivatives for the neutral P5 slot conventions. The input profiles are hypotheses; this is not a derivation of the background from the action."</em> Die Profile f, h, p, φ sind also <strong>angenommene Eingaben</strong>, keine aus einer Wirkung hergeleiteten Größen. Diese Seite behauptet keine P5-Numerik, keine Herleitung des Hintergrunds, keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Die Verwandtschaft zu <code>TotDeriv.a3_eq_closed</code> ist eine <strong>mathematische Analogie im algebraischen Kern</strong> (gleiche Ring-Normalform), keine Deklarationsidentität — verschiedene Namespaces, verschiedene Module, eigenständig kuratiert (<a href="totderiv-a3-eq-closed-3195a7bc.html">3195a7bc-Fassung</a>, <a href="totderiv-a3-eq-closed.html">Korrekturfassung</a>). Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; Explorer und Normalform-Labor sind Konsistenz-Anzeigen der formal bewiesenen Identität, keine eigenen Beweise.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Quelltext kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.Ring
+
+/-! Functional radial derivatives for the neutral P5 slot conventions.
+The input profiles are hypotheses; this is not a derivation of the background from the action. -/
+namespace E067B2A3Radial
+
+noncomputable def F (φ : ℝ → ℝ) (r : ℝ) : ℝ := 2 - φ r
+noncomputable def q (f h : ℝ → ℝ) (r : ℝ) : ℝ := Real.sqrt (f r * h r)
+noncomputable def a1 (f h : ℝ → ℝ) (r : ℝ) : ℝ := -(r ^ 2) * q f h r / 2
+noncomputable def a4 (f h φ : ℝ → ℝ) (r : ℝ) : ℝ := F φ r * q f h r / 2
+noncomputable def a3 (f h p φ : ℝ → ℝ) (r : ℝ) : ℝ :=
+  -p r * a1 f h r / 2 - r * a4 f h φ r
+
+theorem a3_eq_closed (f h p φ : ℝ → ℝ) : a3 f h p φ =
+    (fun r =&gt; q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2)) := by
+  funext r
+  unfold a3 a1 a4
+  ring
+
+theorem hasDerivAt_F {φ : ℝ → ℝ} {r dφ : ℝ} (hφ : HasDerivAt φ dφ r) :
+    HasDerivAt (F φ) (-dφ) r := by
+  exact hφ.const_sub 2
+
+theorem hasDerivAt_q {f h : ℝ → ℝ} {r df dh : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (q f h) ((df * h r + f r * dh) / (2 * q f h r)) r := by
+  unfold q
+  simpa only [Pi.mul_apply, div_eq_mul_inv, mul_comm] using
+    (hf.mul hh).sqrt (ne_of_gt hfh)
+
+theorem hasDerivAt_a3_expanded {f h p φ : ℝ → ℝ} {r df dh dp dφ : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)
+    (hp : HasDerivAt p dp r) (hφ : HasDerivAt φ dφ r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (a3 f h p φ)
+      (((df * h r + f r * dh) / (2 * q f h r)) *
+        (p r * r ^ 2 / 4 - r * F φ r / 2) +
+      q f h r * (dp * r ^ 2 / 4 + p r * r / 2 - F φ r / 2 + r * dφ / 2)) r := by
+  rw [a3_eq_closed]
+  have hu := (hp.mul (hasDerivAt_pow 2 r)).div_const (4 : ℝ)
+  have hv := ((hasDerivAt_id&#x27; r).mul (hasDerivAt_F hφ)).div_const (2 : ℝ)
+  convert (hasDerivAt_q hf hh hfh).mul (hu.sub hv) using 1
+  simp only [Pi.mul_apply, Pi.sub_apply]
+  ring
+
+/-- The physical slot uses `p = φ&#x27;`, rather than a second unrelated input profile. -/
+theorem hasDerivAt_a3_profile {f h φ : ℝ → ℝ} {r df dh dφ d₂φ : ℝ}
+    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)
+    (hφ : HasDerivAt φ dφ r) (hφ₂ : HasDerivAt (deriv φ) d₂φ r) (hfh : 0 &lt; f r * h r) :
+    HasDerivAt (a3 f h (deriv φ) φ)
+      (((df * h r + f r * dh) / (2 * q f h r)) *
+        (dφ * r ^ 2 / 4 - r * F φ r / 2) +
+      q f h r * (d₂φ * r ^ 2 / 4 + dφ * r / 2 - F φ r / 2 + r * dφ / 2)) r := by
+  simpa only [hφ.deriv] using hasDerivAt_a3_expanded hf hh hφ₂ hφ hfh
+
+end E067B2A3Radial
+</pre>
+<p><strong>Axiome:</strong> nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (Kernel-DFS des Records, modulweit über alle 11 Records des Full-Exports, und frische <code>#print axioms</code>-Probe für alle 10 Deklarationen des Moduls mit diesem Theorem voran — 10/10 nur Standardaxiome, kein sorryAx, vollständige Abdeckung per Source-Parsing assertiert).</p>
+<p><strong>Unmittelbare mathematische Nachbarn:</strong> die Slot-Definitionen <code>F</code>, <code>q</code>, <a href="e067b2a3radial-a1.html"><code>a1</code></a>, <code>a4</code>, <a href="e067b2a3radial-a3.html"><code>a3</code></a> (in Aussage und Beweis verwendet) und die Nachweis-Nutzer <code>hasDerivAt_a3_expanded</code> (Zeile 35–47, beginnt mit <code>rw [a3_eq_closed]</code> in Z.42) und <code>hasDerivAt_a3_profile</code> (Zeile 49–57: Doc-Kommentar Z.49, Theorem Z.50–57). Der Kernel-Record listet als Beweisabhängigkeiten u. a. <code>funext</code>, <code>E067B2A3Radial.a3</code>, <code>E067B2A3Radial.a1</code>, <code>E067B2A3Radial.a4</code>, <code>E067B2A3Radial.q</code>, <code>E067B2A3Radial.F</code>, <code>E067B2A3Radial.F._proof_1</code> und die Ring-Taktik-Maschinerie. Das Theorem im Wortlaut (Zeile 18–22):</p>
+<pre>theorem a3_eq_closed (f h p φ : ℝ → ℝ) : a3 f h p φ =
+    (fun r =&gt; q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2)) := by
+  funext r
+  unfold a3 a1 a4
+  ring
+</pre>
+<p>Der Modulkommentar im Wortlaut (Zeile 7–8):</p>
+<pre>/-! Functional radial derivatives for the neutral P5 slot conventions.
+The input profiles are hypotheses; this is not a derivation of the background from the action. -/
+</pre>
+</div></section>
+
+<section><div class="panel"><h3>Verifikation</h3>
+<p>Frischer Compile mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4, bei beweise@<code>b5b44c4</code>, Imports: Mathlib-Analysis Sqrt/Deriv.Pow/Deriv.Abs/Deriv.Mul, Ring-Taktik), exit 0; der frische <code>.olean</code>-Hash stimmt mit dem des hash-gepinnten Strict-Replays überein (deterministischer Build, <code>oleanMatchesStrictReplay=true</code> im <a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/receipt.json">Receipt</a>). Deklarationsbezogener Kernel-Export mit <code>trustLevel=0</code> gemäß <a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/kernel-export-receipt.json">Export-Quittung</a> (genau ein Record <code>E067B2A3Radial.a3_eq_closed</code>, Modul <code>E067B2A3Radial</code>, Kind <code>theorem</code> — theorem elaboriert als thmInfo, ehrlich annotiert; elaborierter Typ wörtlich im Record). Frische Axiom-Probe für <strong>alle 10 Deklarationen des Moduls</strong> mit diesem Theorem voran (10/10 nur Standardaxiome, kein sorryAx; modulweite Axiom-Sauberkeit zusätzlich über den Full-Export belegt: Axiom-Union nur die drei Standardaxiome über 11 Records). Determinismus-Gegencheck: Full-Export byte-identisch mit der Schwester-Einheit <code>a3-06d0d2f3a6</code> (SHA-256 <code>7a75773eae0a2b86ae150c6ff8a61cbf46ec8b2b91cb3007607a0818f242624d</code>). Strenger Volld-Replay-Nachweis <code>STRENG_NANODA</code> auf Modul-Ebene (Eintrag <code>SSZ-Operatoren/E067B2A3Radial</code>, exit 0, 6 Theoreme nanoda-nachgerechnet, Quell-Hash byte-identisch, Quittung hash-gepinnt) — der Modul-Status wird ausdrücklich nicht als deklarationsbezogener Beleg ausgegeben; letzterer stammt aus Compile, Probe und Export dieser Einheit. Evidenz: <a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/receipt.json">receipt.json</a> · <a href="../data/proof-atlas/evidence/a3_eq_closed_radial_replay_b5b44c4/strict-replay-quittung-excerpt.json">Replay-Quittung (Auszug)</a> · <a href="../data/proof-atlas/kernel-exports/e067b2a3radial_a3_eq_closed.jsonl">Kernel-Record</a>.</p>
+</div></section>
+
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const inputs={pa:$('pa'),pc:$('pc'),pe:$('pe'),pg:$('pg'),pr:$('pr')};
+  let manual=false,currentStep=0;
+  function fmt(v){if(v===null||v===undefined)return 'n/a';if(!isFinite(v))return String(v);if(v!==0&&(Math.abs(v)<1e-3||Math.abs(v)>=1e5))return v.toExponential(12);return v.toFixed(12);}
+  function num(v){return Number(Number(v).toPrecision(12));}
+  function vals(){const o={};for(const k in inputs)o[k]=Number(inputs[k].value);return o;}
+  // Profile family (same conventions as the sister pages of this file):
+  // f=(r+a)^2, h=(r+c)^2 (f*h is a perfect square, q exact), phi=r^2+e*r,
+  // p=g*r. Sliders allow negative values; the ring identity is
+  // sign-independent. q=Math.sqrt(f*h) mirrors Lean Real.sqrt on f*h>=0.
+  function compute(v){
+    const a=v.pa,c=v.pc,e=v.pe,g=v.pg,r=v.pr;
+    const f=(r+a)*(r+a), h=(r+c)*(r+c);
+    const fh=f*h;
+    const q=Math.sqrt(fh);            // f*h >= 0 in this family
+    const phi=r*r+e*r;
+    const F=2-phi;
+    const p=g*r;
+    // LEFT side: from the definition chain a3 -> a1, a4 (independent)
+    const a1=-(r*r)*q/2, a4=F*q/2;
+    const term1=-p*a1/2, term2=-r*a4;
+    const left=term1+term2;
+    // RIGHT side: closed form (independent)
+    const right=q*(p*r*r/4-r*F/2);
+    // ring normal form in atoms P=p, Q=q, F=F, R=r:
+    // left  = -P*(-(R^2*Q)/2)/2 - R*(F*Q/2) = P*R^2*Q/4 - R*F*Q/2
+    // right = Q*(P*R^2/4 - R*F/2)          = P*R^2*Q/4 - R*F*Q/2
+    const m1l=-p*(-(r*r)*q/2)/2, m2l=-r*(F*q/2);   // left monomials (unfolded)
+    const m1r=q*(p*r*r/4), m2r=q*(-r*F/2);          // right monomials (distributed)
+    return {a,c,e,g,r,f,h,q,fh,phi,F,p,a1,a4,term1,term2,left,right,
+            resid:left-right,
+            m1l,m2l,m1r,m2r,
+            coef1l:(p*r*r*q)!==0 ? m1l/(p*r*r*q) : null,
+            coef1r:(p*r*r*q)!==0 ? m1r/(p*r*r*q) : null,
+            coef2l:(r*F*q)!==0 ? m2l/(r*F*q) : null,
+            coef2r:(r*F*q)!==0 ? m2r/(r*F*q) : null,
+            normL:m1l+m2l, normR:m1r+m2r};
+  }
+  const notes=[
+    'Schritt 1 (funext r): punktweise Gleichheit am Radialpunkt r — der Explorer zeigt beide Seiten an genau diesem r.',
+    'Schritt 2 (unfold a3 a1 a4): die linke Seite ist entfaltet; q und F bleiben Atome — das Normalform-Labor zeigt die Monome.',
+    'Schritt 3 (ring): beide Seiten normalisieren zu P·R²·Q/4 − R·F·Q/2; die Koeffizienten-Tabelle muss beidseitig gleich sein.'
+  ];
+  const stepPanel=[0,1,1];
+  const panels=['definition-panel','explorer-panel','expansion-panel'];
+  function update(){
+    const v=vals(),d=compute(v);
+    $('slot-calc').textContent=
+      'a = '+num(d.a)+'              (f(r)=(r+a)²)\n'+
+      'c = '+num(d.c)+'              (h(r)=(r+c)²)\n'+
+      'e = '+num(d.e)+'              (φ(r)=r²+e·r)\n'+
+      'g = '+num(d.g)+'              (p(r)=g·r)\n'+
+      'r = '+num(d.r)+'              (Radialpunkt, auch negativ)\n'+
+      'f_r = '+fmt(d.f)+'          (f(r)=(r+a)²)\n'+
+      'h_r = '+fmt(d.h)+'          (h(r)=(r+c)²)\n'+
+      'q_r = '+fmt(d.q)+'          (√(f·h)=|(r+a)(r+c)|, exakt in dieser Familie)\n'+
+      'phi_r = '+fmt(d.phi)+'        (φ(r)=r²+e·r)\n'+
+      'F_r = '+fmt(d.F)+'          (2−φ(r))\n'+
+      'p_r = '+fmt(d.p)+'          (g·r)\n'+
+      '--- LINKE Seite: Definitionskette a3 → a1, a4 (unabhängig gerechnet) ---\n'+
+      'a1 = '+fmt(d.a1)+'        (−r²·q/2)\n'+
+      'a4 = '+fmt(d.a4)+'        (F·q/2)\n'+
+      'Term1 = −p·a1/2 = '+fmt(d.term1)+'\n'+
+      'Term2 = −r·a4   = '+fmt(d.term2)+'\n'+
+      'linke Seite  = '+fmt(d.left)+'   (a3 f h p φ r)\n'+
+      '--- RECHTE Seite: geschlossene Form (unabhängig gerechnet) ---\n'+
+      'rechte Seite = '+fmt(d.right)+'   (q·(p·r²/4 − r·F/2))\n'+
+      'Residuum = '+fmt(d.resid)+'   (links − rechts; a3_eq_closed beweist = 0)';
+    $('expansion-calc').textContent=
+      'Atome: P = p_r = '+fmt(d.p)+', Q = q_r = '+fmt(d.q)+', F = F_r = '+fmt(d.F)+', R = r = '+fmt(d.r)+'\n'+
+      '--- Monom-Koeffizienten (der ring-Mechanismus) ---\n'+
+      'links  nach unfold: −P·(−(R²·Q)/2)/2 − R·(F·Q/2)\n'+
+      '  Monom P·R²·Q: Beitrag '+fmt(d.m1l)+'  (Koeffizient 1/4)\n'+
+      '  Monom R·F·Q:  Beitrag '+fmt(d.m2l)+'  (Koeffizient −1/2)\n'+
+      '  Normalform links  = '+fmt(d.normL)+'\n'+
+      'rechts (distributiv): Q·(P·R²/4 − R·F/2)\n'+
+      '  Monom P·R²·Q: Beitrag '+fmt(d.m1r)+'  (Koeffizient 1/4)\n'+
+      '  Monom R·F·Q:  Beitrag '+fmt(d.m2r)+'  (Koeffizient −1/2)\n'+
+      '  Normalform rechts = '+fmt(d.normR)+'\n'+
+      'Differenz der Normalformen = '+fmt(d.normL-d.normR)+'   (muss 0 sein — genau das schließt ring)\n'+
+      'Koeffizienten-Vergleich (numerisch; n/a wenn das Atom-Produkt 0 ist):\n'+
+      '  P·R²·Q: links '+fmt(d.coef1l)+' vs rechts '+fmt(d.coef1r)+'   (beide 1/4)\n'+
+      '  R·F·Q:  links '+fmt(d.coef2l)+' vs rechts '+fmt(d.coef2r)+'   (beide −1/2)\n'+
+      'Hinweis: numerische Entsprechung von funext/unfold/ring — Konsistenz-Anzeige, kein unabhängiger Beweis.';
+    panels.forEach((id,i)=>{$(id).style.borderColor=i===stepPanel[currentStep]?'#78dce8':'#31405e';});
+    $('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+  }
+  function preset(o){for(const k in o){inputs[k].value=String(o[k]);}manual=true;update();}
+  for(const k in inputs)inputs[k].oninput=()=>{manual=true;update();};
+  $('preset-default').onclick=()=>preset({pa:2,pc:1,pe:0,pg:3,pr:1});
+  $('preset-second').onclick=()=>preset({pa:1,pc:3,pe:2,pg:1,pr:2});
+  $('preset-q0').onclick=()=>preset({pa:0,pc:0,pe:0,pg:0,pr:0});
+  $('preset-negr').onclick=()=>preset({pa:2,pc:1,pe:0,pg:3,pr:-3});
+  const player=document.querySelector('.proof-player');
+  player.addEventListener('proofstep',event=>{
+    const presets=[{pa:2,pc:1,pe:0,pg:3,pr:1},
+                   {pa:2,pc:1,pe:0,pg:3,pr:1},
+                   {pa:1,pc:3,pe:2,pg:1,pr:2}];
+    const detail=event.detail||{};
+    const raw=Number(detail.index);
+    const requested=Number.isFinite(raw)?Math.round(raw):0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    if(!manual){const o=presets[currentStep];for(const k in o){inputs[k].value=String(o[k]);}}
+    update();
+  });
+  // Reset-Hook: umhüllt den von proof-page.js assigned onclick-Handler bei
+  // DOMContentLoaded (läuft nach allen defer-Skripten) — Gleiches Muster wie
+  // die Schwester-Seiten; Caveat bei künftiger Änderung des Script-Ladens prüfen.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const btn=$('reset');
+    const orig=btn.onclick;
+    btn.onclick=(ev)=>{manual=false;if(typeof orig==='function')orig.call(btn,ev);};
+  });
+  $('copy-proof').onclick=async()=>{
+    const status=$('copy-status');
+    try{await navigator.clipboard.writeText($('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  update();
+})();
+</script></body></html>

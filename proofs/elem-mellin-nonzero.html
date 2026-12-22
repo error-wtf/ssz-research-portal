@@ -2,8 +2,40 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico">
 <title>elemMellinClosed_ne_zero_of_re_ne_zero – interaktiver Mellin-Beweis</title>
-<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
-<body><main>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Riemann &amp; Zahlentheorie</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">ElementaryMellinKernel.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">RH.A11.Elem.elemMellinClosed_ne_zero_of_re_ne_zero</span>
+</nav>
 <header id="theorem-detail"><span class="badge">KERNEL_AUDITED · FORMAL BEWIESEN</span>
 <h1><code>RH.A11.Elem.elemMellinClosed_ne_zero_of_re_ne_zero</code></h1>
 <p class="muted">Individuelle Beweisseite · beweise@<code>91657a9</code> · ElementaryMellinKernel.lean:136<br>Quell-SHA-256: <code>50b32ac98a5bf130e99190610930c712a9ef47d5cfe4df45c0d6d94663288d74</code></p>
@@ -102,7 +134,12 @@ exact div_ne_zero (mul_ne_zero (neg_ne_zero.mpr hA_ne) hsq_ne) hs_ne</pre></arti
 <div class="panel"><h3>Direkte formale Abhängigkeiten</h3><p>Typ: <code>Complex</code>, <code>Complex.re</code>, <code>Ne</code>, <code>elemMellinClosed</code> und die Null-/Typklassen. Beweis: eigene Deklarationen <code>elemMellinClosed</code>, <code>eA</code>, <code>eA_pos</code>, <code>eQ</code>, <code>eQ_gt_one</code> sowie insbesondere <code>Complex.cpow_def_of_ne_zero</code>, <code>Complex.exp_ne_zero</code>, <code>Complex.norm_cpow_eq_rpow_re_of_pos</code>, <code>Real.log_rpow</code>, <code>Real.log_pos</code>, <code>pow_ne_zero</code>, <code>sub_ne_zero</code>, <code>mul_ne_zero</code>, <code>neg_ne_zero</code> und <code>div_ne_zero</code>.</p><p>Die vollständigen maschinenextrahierten <code>typeDeps</code> und <code>proofDeps</code> einschließlich transitiver Mathlib-Abhängigkeiten stehen im verlinkten Kernel-Export; die transitive Axiommenge bleibt auf die drei zulässigen Standardaxiome beschränkt.</p></div>
 <div class="panel"><h3>Bedeutung und Grenzen</h3><p>Die unmittelbaren analytischen Nachbarn sind <code>elemMellin_eq_closed</code>, <code>elemW_haar_moment_zero</code> und <code>elem_ratios</code>; ihre Typen wurden im frischen Lauf mitgeprüft. Der Satz wird in <code>ZetaPoleFactor.lean:212</code> für die Produktidentität verwendet.</p><p>Historisch gehört die Seite zum A11-ALT-Zweig des elementaren logarithmisch ausbalancierten Zweifenster-Kerns. Ältere nicht belegte Fassungen werden nicht erfunden. Offene Folgearbeiten bleiben der arithmetische Producer, die vollständige Poisson–Fourier-Kette und <code>RiemannHypothesis</code>. Der oben genannte Modulkopf-/Deklarationsabgleich zu <code>elemMellin_limit_zero</code> ist ein separater Dokumentationspunkt.</p></div>
 </div></section>
-</main><script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
 (function(){
   const sigma=document.getElementById('sigma'),tau=document.getElementById('tau');
   const logQ=Math.log(1.25),period=2*Math.PI/logQ,NS='http://www.w3.org/2000/svg';

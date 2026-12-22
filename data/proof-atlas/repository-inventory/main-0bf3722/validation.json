@@ -1,0 +1,692 @@
+{
+  "checks": [
+    {
+      "check": "source-revision",
+      "evidence": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+      "ok": true
+    },
+    {
+      "check": "complete-tracked-path-set",
+      "evidence": {
+        "reported": 2463,
+        "tracked": 2463
+      },
+      "ok": true
+    },
+    {
+      "check": "all-source-sha256",
+      "evidence": {
+        "checked": 2463,
+        "mismatches": []
+      },
+      "ok": true
+    },
+    {
+      "check": "file-and-content-counts",
+      "evidence": {
+        "completeDistinctHashes": 2344,
+        "completeTrackedLeanFiles": 2463,
+        "documentedExternalDistinctHashes": 1598,
+        "documentedExternalReferenceFiles": 1601,
+        "researchCandidateDistinctHashes": 746,
+        "researchCandidateFiles": 862
+      },
+      "ok": true
+    },
+    {
+      "check": "root-counts",
+      "evidence": {
+        "eigen": 299,
+        "forschung": 430,
+        "projekte": 37,
+        "quellen": 96,
+        "third-party": 1601
+      },
+      "ok": true
+    },
+    {
+      "check": "mask-warnings-remain-visible",
+      "evidence": {
+        "radial": {
+          "blockCommentDepthAtEof": 1,
+          "unclosedBlockComment": true,
+          "unclosedString": false
+        },
+        "summary": {
+          "unclosedBlockCommentFiles": 1,
+          "unclosedStringFiles": 0
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "research-content-groups",
+      "evidence": 746,
+      "ok": true
+    },
+    {
+      "check": "missing-new-content",
+      "evidence": 63,
+      "ok": true
+    },
+    {
+      "check": "duplicate-missing-files",
+      "evidence": 33,
+      "ok": true
+    },
+    {
+      "check": "legacy-coverage",
+      "evidence": {
+        "declarationCoverage": "not-computable-from-legacy-regex-count",
+        "distinctContentCoverage": "683/746",
+        "fileOccurrenceCoverage": "766/862",
+        "indexedDeclarations": 6909,
+        "indexedDistinctHashes": 683,
+        "indexedFiles": 766,
+        "omittedFilesByteIdenticalToIndexedContent": 33,
+        "omittedFilesWithNewContentHash": 63,
+        "omittedResearchCandidateFiles": 96,
+        "researchCandidateHashesMissingFromLegacyIndex": 63
+      },
+      "ok": true
+    },
+    {
+      "check": "lexical-lower-bound",
+      "evidence": {
+        "additionalLexicalDeclarationsInAlreadyIndexedFiles": 159,
+        "elaboratedCompleteTotal": null,
+        "generatedDeclarationCoverage": "not-assessed-except-separate-lean-environment-pilot",
+        "legacyIndexedDistinctContentLegacyRegexDeclarations": 6344,
+        "legacyIndexedDistinctContentLexicalDeclarations": 6496,
+        "legacyIndexedFilesLegacyRegexOccurrences": 6909,
+        "legacyIndexedFilesLexicalOccurrences": 7068,
+        "legacyRegexOccurrencesInResearchCandidates": 8465,
+        "lexicalDistinctContentByKind": {
+          "abbrev": 34,
+          "axiom": 2,
+          "def": 1396,
+          "example": 84,
+          "inductive": 6,
+          "instance": 14,
+          "lemma": 286,
+          "structure": 39,
+          "theorem": 5543
+        },
+        "lexicalDistinctContentDeclarations": 7404,
+        "lexicalOccurrencesByKind": {
+          "abbrev": 39,
+          "axiom": 2,
+          "def": 1581,
+          "example": 91,
+          "inductive": 6,
+          "instance": 14,
+          "lemma": 294,
+          "structure": 47,
+          "theorem": 6565
+        },
+        "lexicalOccurrencesInResearchCandidates": 8639,
+        "missingNewContentLexicalDeclarations": 908,
+        "warning": "Lexical counts are a lower-bound work inventory, not a complete Lean environment and not a proof count. Attribute-aware matching can still miss macros and generated declarations."
+      },
+      "ok": true
+    },
+    {
+      "check": "no-inflated-elaborated-or-own-total",
+      "evidence": {
+        "authorship": {
+          "documentedExternalFiles": 1601,
+          "documentedHistoricalFiles": 75,
+          "reason": "Research role, directory name, replay status and git labels do not prove individual authorship. Files marked authorshipReviewRequired need upstream/provenance review before an own-total is published.",
+          "registerBackedResearchFiles": 299,
+          "reviewRequiredFiles": 467,
+          "verifiedOwnCompleteTotal": null,
+          "verifiedOwnCurrentDeclarationTotal": null,
+          "verifiedOwnHistoricalDeclarationTotal": null
+        },
+        "elaborated": null
+      },
+      "ok": true
+    },
+    {
+      "check": "all-eight-refs",
+      "evidence": [
+        "refs/heads/integration/main-all",
+        "refs/heads/main",
+        "refs/heads/research/prime-inversion-traversal",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/codex/m1-plateau-v25",
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/research/prime-inversion-traversal",
+        "refs/remotes/origin/research/v25-golden-phase-catmap"
+      ],
+      "ok": true
+    },
+    {
+      "check": "remote-only-blobs",
+      "evidence": [
+        "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtverschwunden.lean",
+        "forschung/mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean"
+      ],
+      "ok": true
+    },
+    {
+      "check": "branches-not-promoted",
+      "evidence": "inventory only",
+      "ok": true
+    },
+    {
+      "check": "additional-repository",
+      "evidence": [
+        {
+          "executionStatus": "not-executed",
+          "leanFilesAcrossRefs": 9,
+          "name": "Riemann-Zeta-Zero-Finding-Suite",
+          "newContentCountNotInMain": 0,
+          "securityReview": "WARNING manually reviewed; no project code executed. Poly.eval flagged by heuristic is a SymPy method, not builtin eval. Shell/PS1/BAT/DEB files blocked from execution; large JSON treated as data only.",
+          "url": "https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "check": "original-revision-hash-chain",
+      "evidence": [
+        {
+          "inputPinOk": true,
+          "originalSummaryPinOk": true,
+          "revision": 2
+        },
+        {
+          "failedCompileLogPinOk": true,
+          "inputPinOk": true,
+          "originalSummaryPinOk": true,
+          "revision": 3
+        },
+        {
+          "failedCompileLogPinOk": true,
+          "inputPinOk": true,
+          "originalSummaryPinOk": true,
+          "revision": 4
+        }
+      ],
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-1-identity",
+      "evidence": {
+        "extractor": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+        "spec": "61608d7c194b94a88ea1939341fc8f8cacd4a895e96291744541e14426d9b24e"
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-1-result",
+      "evidence": {
+        "compiled": 2,
+        "failed": [
+          "PhaseBinding",
+          "DiscretePhaseResonance",
+          "SSZAnalyticTargets"
+        ],
+        "ok": false,
+        "rows": 16,
+        "strict": false
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-1-controls-and-axioms",
+      "evidence": {
+        "axioms": {
+          "allowed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "controlUnion": [
+            "inventoryAxiomControl"
+          ],
+          "targetUnion": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "targetWhitelistOk": true
+        },
+        "controls": {
+          "customAxiomDetected": true,
+          "sorryWarningAsErrorRejected": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "revision-1-constant-replay",
+      "evidence": {
+        "fresh": {
+          "count": 16,
+          "sha256": "57759dea3f917ca2a8bb518748d918c625024376de3d3d384279a58e6802ae59"
+        },
+        "original": {
+          "count": 16,
+          "sha256": "57759dea3f917ca2a8bb518748d918c625024376de3d3d384279a58e6802ae59"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-1-no-oleans",
+      "evidence": "build products removed",
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-2-identity",
+      "evidence": {
+        "extractor": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+        "spec": "db070271893604e03243d9c6b2c049e099152123d5a8198c6f486d2fa70c512a"
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-2-result",
+      "evidence": {
+        "compiled": 5,
+        "failed": [
+          "SSZAnalyticTargets"
+        ],
+        "ok": false,
+        "rows": 58,
+        "strict": false
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-2-controls-and-axioms",
+      "evidence": {
+        "axioms": {
+          "allowed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "controlUnion": [
+            "inventoryAxiomControl"
+          ],
+          "targetUnion": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "targetWhitelistOk": true
+        },
+        "controls": {
+          "customAxiomDetected": true,
+          "sorryWarningAsErrorRejected": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "revision-2-constant-replay",
+      "evidence": {
+        "fresh": {
+          "count": 58,
+          "sha256": "3efdc28bccc734ecdcfcc9c2205b44bab77c53f5d766430cb0150aa89a0ae537"
+        },
+        "original": {
+          "count": 58,
+          "sha256": "3efdc28bccc734ecdcfcc9c2205b44bab77c53f5d766430cb0150aa89a0ae537"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-2-no-oleans",
+      "evidence": "build products removed",
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-3-identity",
+      "evidence": {
+        "extractor": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+        "spec": "e7378b28d9d377c8aeeb5d161aa8de9000fa9f13ef4c4a7363eea73d1c3ca84d"
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-3-result",
+      "evidence": {
+        "compiled": 6,
+        "failed": [
+          "SSZAnalyticTargets"
+        ],
+        "ok": false,
+        "rows": 70,
+        "strict": false
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-3-controls-and-axioms",
+      "evidence": {
+        "axioms": {
+          "allowed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "controlUnion": [
+            "inventoryAxiomControl"
+          ],
+          "targetUnion": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "targetWhitelistOk": true
+        },
+        "controls": {
+          "customAxiomDetected": true,
+          "sorryWarningAsErrorRejected": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "revision-3-constant-replay",
+      "evidence": {
+        "fresh": {
+          "count": 70,
+          "sha256": "0b16b17fce921d84e1912945e74b00e81908302473510c03529ef6c22fbbe7fa"
+        },
+        "original": {
+          "count": 70,
+          "sha256": "0b16b17fce921d84e1912945e74b00e81908302473510c03529ef6c22fbbe7fa"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-3-no-oleans",
+      "evidence": "build products removed",
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-4-identity",
+      "evidence": {
+        "extractor": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+        "spec": "39b28c59203eacc3b15a636cadac06a7a68c0c2d241984e665f3a493f57599d9"
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-4-result",
+      "evidence": {
+        "compiled": 7,
+        "failed": [],
+        "ok": true,
+        "rows": 199,
+        "strict": false
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-4-controls-and-axioms",
+      "evidence": {
+        "axioms": {
+          "allowed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "controlUnion": [
+            "inventoryAxiomControl"
+          ],
+          "targetUnion": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "targetWhitelistOk": true
+        },
+        "controls": {
+          "customAxiomDetected": true,
+          "sorryWarningAsErrorRejected": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "revision-4-constant-replay",
+      "evidence": {
+        "fresh": {
+          "count": 199,
+          "sha256": "4c80c5eb19fd033922aa6d65b3b0ac2c4a3376a745aa76a38fdef52c9cb4f046"
+        },
+        "original": {
+          "count": 199,
+          "sha256": "4c80c5eb19fd033922aa6d65b3b0ac2c4a3376a745aa76a38fdef52c9cb4f046"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "fresh-revision-4-no-oleans",
+      "evidence": "build products removed",
+      "ok": true
+    },
+    {
+      "check": "revision-4-all-constant-kinds",
+      "evidence": {
+        "constructor": 4,
+        "def": 94,
+        "inductive": 4,
+        "recursor": 4,
+        "theorem": 93
+      },
+      "ok": true
+    },
+    {
+      "check": "public-private-path-scan",
+      "evidence": [],
+      "ok": true
+    }
+  ],
+  "frozenReplay": [
+    {
+      "compiledModules": 2,
+      "constantSignaturesMatch": true,
+      "failedModules": [
+        "PhaseBinding",
+        "DiscretePhaseResonance",
+        "SSZAnalyticTargets"
+      ],
+      "freshConstantSignature": {
+        "count": 16,
+        "sha256": "57759dea3f917ca2a8bb518748d918c625024376de3d3d384279a58e6802ae59"
+      },
+      "freshExtractorSha256": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+      "freshSummarySha256": "c34ff21002425b5c7f69dfd59ed3489e5269a28437aadd6460ee3a9a5254cba5",
+      "negativeControls": {
+        "customAxiomDetected": true,
+        "sorryWarningAsErrorRejected": true
+      },
+      "observedFreshExitCode": 1,
+      "ok": false,
+      "originalConstantSignature": {
+        "count": 16,
+        "sha256": "57759dea3f917ca2a8bb518748d918c625024376de3d3d384279a58e6802ae59"
+      },
+      "originalExtractorSha256": "636dbeed20f96b81bc89b4e8b260aade20d954a257a7b877261064232749e87b",
+      "originalSummarySha256": "b311fd8941f7b557b1a3de6e9a6d5dfa43311b145667a7ea1d7878e04669fc9f",
+      "revision": 1,
+      "specSha256": "61608d7c194b94a88ea1939341fc8f8cacd4a895e96291744541e14426d9b24e",
+      "strictVerificationOk": false,
+      "summaryDifferencePaths": [
+        "/compileRecords/0/verificationClass",
+        "/compileRecords/0/warningAsError",
+        "/compileRecords/1/verificationClass",
+        "/compileRecords/1/warningAsError",
+        "/compileRecords/2/verificationClass",
+        "/compileRecords/2/warningAsError",
+        "/compileRecords/3/verificationClass",
+        "/compileRecords/3/warningAsError",
+        "/compileRecords/4/compileLogSha256",
+        "/compileRecords/4/verificationClass",
+        "/compileRecords/4/warningAsError",
+        "/environmentExtractionOk",
+        "/generatedAt",
+        "/inputs/extractorSha256",
+        "/inputs/specRevision",
+        "/strictVerificationOk",
+        "/verificationScope"
+      ],
+      "targetAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetRows": 16
+    },
+    {
+      "compiledModules": 5,
+      "constantSignaturesMatch": true,
+      "failedModules": [
+        "SSZAnalyticTargets"
+      ],
+      "freshConstantSignature": {
+        "count": 58,
+        "sha256": "3efdc28bccc734ecdcfcc9c2205b44bab77c53f5d766430cb0150aa89a0ae537"
+      },
+      "freshExtractorSha256": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+      "freshSummarySha256": "1152e31ff0e7cddcee8308c536cf714f8dbfa523c1e9e765d2ef643f58337d97",
+      "negativeControls": {
+        "customAxiomDetected": true,
+        "sorryWarningAsErrorRejected": true
+      },
+      "observedFreshExitCode": 1,
+      "ok": false,
+      "originalConstantSignature": {
+        "count": 58,
+        "sha256": "3efdc28bccc734ecdcfcc9c2205b44bab77c53f5d766430cb0150aa89a0ae537"
+      },
+      "originalExtractorSha256": "54f36145cc44ce016fba517839fa21a7b2d10c8f187f706eba0beb79b194d3e8",
+      "originalSummarySha256": "e56ac507acef8e25b7295fef6c84cbdf6da52235522efdf67b814d73190c6780",
+      "revision": 2,
+      "specSha256": "db070271893604e03243d9c6b2c049e099152123d5a8198c6f486d2fa70c512a",
+      "strictVerificationOk": false,
+      "summaryDifferencePaths": [
+        "/generatedAt",
+        "/inputs/extractorSha256",
+        "/inputs/specRevision"
+      ],
+      "targetAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetRows": 58
+    },
+    {
+      "compiledModules": 6,
+      "constantSignaturesMatch": true,
+      "failedModules": [
+        "SSZAnalyticTargets"
+      ],
+      "freshConstantSignature": {
+        "count": 70,
+        "sha256": "0b16b17fce921d84e1912945e74b00e81908302473510c03529ef6c22fbbe7fa"
+      },
+      "freshExtractorSha256": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+      "freshSummarySha256": "4a3d5d45ff2c3a01aa830f47d8d03442d395f1b6f4e90801eb7fc45f157382e9",
+      "negativeControls": {
+        "customAxiomDetected": true,
+        "sorryWarningAsErrorRejected": true
+      },
+      "observedFreshExitCode": 1,
+      "ok": false,
+      "originalConstantSignature": {
+        "count": 70,
+        "sha256": "0b16b17fce921d84e1912945e74b00e81908302473510c03529ef6c22fbbe7fa"
+      },
+      "originalExtractorSha256": "54f36145cc44ce016fba517839fa21a7b2d10c8f187f706eba0beb79b194d3e8",
+      "originalSummarySha256": "5b79642bdb6d3495f88eeb078c3725b41f3ee191578f14527f88ee7072423b96",
+      "revision": 3,
+      "specSha256": "e7378b28d9d377c8aeeb5d161aa8de9000fa9f13ef4c4a7363eea73d1c3ca84d",
+      "strictVerificationOk": false,
+      "summaryDifferencePaths": [
+        "/generatedAt",
+        "/inputs/extractorSha256",
+        "/inputs/specRevision"
+      ],
+      "targetAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetRows": 70
+    },
+    {
+      "compiledModules": 7,
+      "constantSignaturesMatch": true,
+      "failedModules": [],
+      "freshConstantSignature": {
+        "count": 199,
+        "sha256": "4c80c5eb19fd033922aa6d65b3b0ac2c4a3376a745aa76a38fdef52c9cb4f046"
+      },
+      "freshExtractorSha256": "f9d54a29648929cb42311870273518b035641ea4056d1c698ee0a6c0fbacb4ec",
+      "freshSummarySha256": "68e8d70e3e3b1f3e4c28c8d5cc613b348cc4b4eeb2d1b8cf74094f06ff7bd1ca",
+      "negativeControls": {
+        "customAxiomDetected": true,
+        "sorryWarningAsErrorRejected": true
+      },
+      "observedFreshExitCode": 0,
+      "ok": true,
+      "originalConstantSignature": {
+        "count": 199,
+        "sha256": "4c80c5eb19fd033922aa6d65b3b0ac2c4a3376a745aa76a38fdef52c9cb4f046"
+      },
+      "originalExtractorSha256": "54f36145cc44ce016fba517839fa21a7b2d10c8f187f706eba0beb79b194d3e8",
+      "originalSummarySha256": "7674f70f4b0d8adfea29373cd13b21287a3f2bfa5837aa902a77cb3268b1966a",
+      "revision": 4,
+      "specSha256": "39b28c59203eacc3b15a636cadac06a7a68c0c2d241984e665f3a493f57599d9",
+      "strictVerificationOk": false,
+      "summaryDifferencePaths": [
+        "/generatedAt",
+        "/inputs/extractorSha256",
+        "/inputs/specRevision"
+      ],
+      "targetAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetRows": 199
+    }
+  ],
+  "generatedAt": "2026-12-22T19:36:39.906669+00:00",
+  "ok": true,
+  "originalRevisionChain": [
+    {
+      "inputPinOk": true,
+      "originalSummaryPinOk": true,
+      "revision": 2
+    },
+    {
+      "failedCompileLogPinOk": true,
+      "inputPinOk": true,
+      "originalSummaryPinOk": true,
+      "revision": 3
+    },
+    {
+      "failedCompileLogPinOk": true,
+      "inputPinOk": true,
+      "originalSummaryPinOk": true,
+      "revision": 4
+    }
+  ],
+  "revisionPinSemantics": "The supersedes runSummarySha256 values in input revisions 2-4 pin the preserved original runs, not the later frozen-extractor replay. Fresh summaries have separate hashes above; no historical pin was rewritten.",
+  "schemaVersion": 1,
+  "scope": "Evidence validation only. Lexical inventory is a lower bound; authorship review, complete elaboration, independent kernel replay, Nanoda, InfoTree/goals extraction, mathematical review, curation and public portal coverage remain separate and open.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+}

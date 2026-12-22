@@ -1,45 +1,4 @@
 {
-  "id": "a2_rayleighassumption-93331040ad",
-  "fullName": "ContinuousSpectralCertificate.A2_rayleighAssumption",
-  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
-  "sourceHash": "979416dd77cf1c42",
-  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/csc_a2_rayleighassumption.jsonl",
-    "recordName": "ContinuousSpectralCertificate.A2_rayleighAssumption",
-    "sha256": "5a8bf2226ad0b8b12ae95fd783e29afbad74cfeed456bf172112b29bf716e284",
-    "fullExportPath": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/kernel-export-full.jsonl",
-    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c",
-    "kernelKindNote": "Der Kernel-Export meldet kind='theorem': Lean elaboriert `lemma` als thmInfo. Das Queue-kind 'lemma' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
-    "sharedArtifactNote": "fullExportSha256 und strictReplayExcerpt.sha256 sind mit den Schwester-Einheiten a2-234e24229c, a2_apply-428480261e und a2_apply_e0-bdedac5ce9 identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung). kernelExportReceipt.sha256 hat einen eigenen Hash: die Export-Quittung traegt von Anfang an eine commandRedactionNote (Privacy-Redaktion der <lean-toolchain>/<portal>-Platzhalter im export.command) und die einheitsbezogene modules-Liste. Die deklarationsspezifischen Artefakte (Einzelrecord csc_a2_rayleighassumption.jsonl, receipt.json, axiom-probe-a2-rayleigh-assumption.log) haben eigene, von allen Schwester-Einheiten verschiedene Hashes."
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/receipt.json",
-    "sha256": "809c889d33253a7472a7889d212da81f44ff918ae4b005c0b123f9b349cb43ec",
-    "strictReplayExcerpt": {
-      "path": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/strict-replay-quittung-excerpt.json",
-      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
-    },
-    "negativeControlPassed": true,
-    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2_rayleighAssumption stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a2-rayleigh-assumption.log): 17 ausgewaehlte Deklarationen inklusive A2_rayleighAssumption (Ziel voran, genau einmal — Duplikat-Assertion im Evidenz-Skript), 17/17 nur propext/Classical.choice/Quot.sound, kein sorryAx; die modulweite Axiom-Sauberkeit ist zusaetzlich ueber den vollstaendigen Kernel-Export belegt (56 Records, Axiom-Union nur die drei Standardaxiome, kein sorryAx, im Receipt als moduleWideAxiomUnion dokumentiert). Die Normalisierungsnotizen im Receipt sind von Anfang an aus den verifizierten Byte-Beziehungen zwischen Original- und publizierter Log-Datei berechnet (compile/audit unveraendert; export: leeres Original plus ein hinzugefuegter Newline; nano: eine trailing Leerzeile entfernt)."
-  },
-  "kernelExportReceipt": {
-    "path": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/kernel-export-receipt.json",
-    "sha256": "3ad0d29c78f72bfa4c70941fc1f7497c595ccd6eaf4d22cbd3e58326eb9c317d"
-  },
-  "detailPage": {
-    "path": "proofs/csc-a2-rayleighassumption.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/csc-a2-rayleighassumption.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/csc-a2-rayleighassumption.html",
-    "anchor": "visualization"
-  },
-  "explanation": "A2_rayleighAssumption (Zeile 278) beweist, dass die Rayleigh-Annahme RayleighAssumption A2 0 fuer den Gegenbeispiel-Operator A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) ERFÜLLT ist — eine bewiesene Instanz, keine offene Annahme (Schwester-Seiten proofs/csc-a2.html, proofs/csc-a2-apply.html, proofs/csc-a2-apply-e0.html; versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions). Die Struktur RayleighAssumption (A) (μ) (Zeile 163–167) hat genau zwei Felder: eigvec (∃ v, v ≠ 0 ∧ A v = μ • v — ein Eigenvektor zum Wert μ) und lower (∀ u, μ * ‖u‖^2 ≤ ⟪u, A u⟫_ℝ — μ als globale untere Schranke der quadratischen Form). Der Beweis ist ein einziges Konstruktor-Literal: das eigvec-Feld wird durch das Tripel ⟨EuclideanSpace.single 0 (1:ℝ), single_one_ne_zero 0, A2_apply_e0⟩ belegt — Zeuge v = e₀ = (1,0), Nichtnull-Beweis via single_one_ne_zero 0 (Zeile 263, Norm-Argument: norm_single_one liefert ‖e₀‖ = 1 ≠ 0) und Eigenvektor-Gleichung via A2_apply_e0 (Zeile 271, Schwester-Einheit a2_apply_e0-bdedac5ce9 mit eigener Seite); das lower-Feld durch fun u => by rw [quadForm_A2]; simpa using sq_nonneg (u 1) — quadForm_A2 (Zeile 241) schreibt ⟪u, A2 u⟫_ℝ = (u 1)^2 um, die linke Seite 0·‖u‖² vereinfacht sich zu 0, und sq_nonneg (u 1) liefert 0 ≤ (u 1)^2. Verwendet wird das Lemma in rayleighMin_A2_eq_zero (Zeile 286) ueber die annahmefrei bewiesene Brücke rayleighMin_eq_of_rayleighAssumption (Zeile 172–176, le_antisymm aus Weyl-Hälfte rayleighMin_le_of_eigenvalue und Rayleigh-Hälfte le_rayleighMin_of_forall, mit Sphärenpunkt hne = ⟨single 1 1, norm_single_one 1⟩): rayleighMin A2 = 0 — der Kern der Negativprobe auf der A2-Seite. Kernel-Kind ehrlich annotiert: Export kind='theorem' (lemma → thmInfo), Queue-kind 'lemma' aus Source-Parsing. Das interaktive Rayleigh-Annahme-Labor der Seite zeigt zwei Modi: e₀ (eigvec-Festwert: A2 e₀ = 0, Residuum der Schranke 0, Gleichheitsfall auf der u₀-Achse = Kern von A2, Rayleigh-Quotient 0) und freier Punkt (Slider ±3: quadratische Form (x₁)² via quadForm_A2, untere Schranke 0·‖u‖² = 0, Residuum (x₁)² ≥ 0 stets erfüllt, Gleichheitsfall genau bei x₁ = 0, Rayleigh-Quotient Q(u) = x₁²/(x₀²+x₁²) für u ≠ 0 mit Infimum 0 auf der u₀-Achse; für u = 0 ist Q nicht definiert). Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch). Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
   "derivation": [
     "Aussage (Zeile 278): lemma A2_rayleighAssumption : RayleighAssumption A2 0 := ⟨⟨EuclideanSpace.single 0 (1:ℝ), single_one_ne_zero 0, A2_apply_e0⟩, fun u => by rw [quadForm_A2]; simpa using sq_nonneg (u 1)⟩ — Doc-Kommentar: 'Die Rayleigh-Annahme ist für A2 mit μ = 0 ERFÜLLT — die Brücke ist somit für den Gegenbeispiel-Operator eine bewiesene Instanz, keine Annahme.'",
     "Beweisschritt 1 — Struktur entfalten: RayleighAssumption (A : E →L[ℝ] E) (μ : ℝ) (Zeile 163–167) ist eine Prop-Struktur mit genau zwei Feldern: eigvec : ∃ v : E, v ≠ 0 ∧ A v = μ • v und lower : ∀ u : E, μ * ‖u‖ ^ 2 ≤ ⟪u, A u⟫_ℝ. Der Beweis muss also ein Konstruktor-Literal mit zwei Argumenten liefern.",
@@ -50,20 +9,69 @@
     "Beweisschritt 6 — Verifikation: frischer Compile auf Commit 91657a9 mit -DwarningAsError=true, Axiom-Probe genau [propext, Classical.choice, Quot.sound] (17 ausgewählte Deklarationen inklusive A2_rayleighAssumption, 17/17 nur Standardaxiome, kein sorryAx; modulweite Sauberkeit zusätzlich über den vollständigen Kernel-Export mit 56 Records belegt: Axiom-Union nur die drei Standardaxiome), Kernel-Export trustLevel=0 mit proofDeps u. a. RayleighAssumption.mk, single_one_ne_zero, A2_apply_e0, quadForm_A2, sq_nonneg, A2, EuclideanSpace.single; die Labor-Werte sind exakt nachgerechnet (e₀ = (1,0): Residuum 0, Gleichheitsfall JA, Q = 0; (1,1): Residuum 1, Q = 1/2; (3/5,4/5): ⟪u, A2 u⟫ = 16/25, Q = 16/25; (0,0): Q nicht definiert)."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "csc-ra-math-review + csc-ra-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2-rayleighassumption.md",
-    "evidence": "data/proof-atlas/review/csc-a2-rayleighassumption.md"
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/csc-a2-rayleighassumption.html"
   },
-  "scopeNote": "Bewiesene Rayleigh-Instanz RayleighAssumption A2 0 fuer den idealisierten Operator A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) im Modul ContinuousSpectralCertificate (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): die Annahme ist hier ein bewiesener Satz (eigvec via single_one_ne_zero 0 + A2_apply_e0; lower via quadForm_A2 + sq_nonneg), keine offene Voraussetzung — was ueber die Brücke rayleighMin_eq_of_rayleighAssumption zu rayleighMin A2 = 0 (rayleighMin_A2_eq_zero, Zeile 286) fuehrt. Kernel-Kind ehrlich annotiert (Export: theorem, da lemma als thmInfo elaboriert wird; Queue: lemma aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich, dass ein kompilierter Satz ueber idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz fuer A2_rayleighAssumption stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17 ausgewählte Deklarationen, 17/17 nur Standardaxiome; modulweit zusaetzlich ueber den Full-Export mit 56 Records belegt) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; die Labor-Anzeige ist eine Konsistenz-Darstellung der bewiesenen Formeln.",
+  "explanation": "A2_rayleighAssumption (Zeile 278) beweist, dass die Rayleigh-Annahme RayleighAssumption A2 0 fuer den Gegenbeispiel-Operator A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) ERFÜLLT ist — eine bewiesene Instanz, keine offene Annahme (Schwester-Seiten proofs/csc-a2.html, proofs/csc-a2-apply.html, proofs/csc-a2-apply-e0.html; versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions). Die Struktur RayleighAssumption (A) (μ) (Zeile 163–167) hat genau zwei Felder: eigvec (∃ v, v ≠ 0 ∧ A v = μ • v — ein Eigenvektor zum Wert μ) und lower (∀ u, μ * ‖u‖^2 ≤ ⟪u, A u⟫_ℝ — μ als globale untere Schranke der quadratischen Form). Der Beweis ist ein einziges Konstruktor-Literal: das eigvec-Feld wird durch das Tripel ⟨EuclideanSpace.single 0 (1:ℝ), single_one_ne_zero 0, A2_apply_e0⟩ belegt — Zeuge v = e₀ = (1,0), Nichtnull-Beweis via single_one_ne_zero 0 (Zeile 263, Norm-Argument: norm_single_one liefert ‖e₀‖ = 1 ≠ 0) und Eigenvektor-Gleichung via A2_apply_e0 (Zeile 271, Schwester-Einheit a2_apply_e0-bdedac5ce9 mit eigener Seite); das lower-Feld durch fun u => by rw [quadForm_A2]; simpa using sq_nonneg (u 1) — quadForm_A2 (Zeile 241) schreibt ⟪u, A2 u⟫_ℝ = (u 1)^2 um, die linke Seite 0·‖u‖² vereinfacht sich zu 0, und sq_nonneg (u 1) liefert 0 ≤ (u 1)^2. Verwendet wird das Lemma in rayleighMin_A2_eq_zero (Zeile 286) ueber die annahmefrei bewiesene Brücke rayleighMin_eq_of_rayleighAssumption (Zeile 172–176, le_antisymm aus Weyl-Hälfte rayleighMin_le_of_eigenvalue und Rayleigh-Hälfte le_rayleighMin_of_forall, mit Sphärenpunkt hne = ⟨single 1 1, norm_single_one 1⟩): rayleighMin A2 = 0 — der Kern der Negativprobe auf der A2-Seite. Kernel-Kind ehrlich annotiert: Export kind='theorem' (lemma → thmInfo), Queue-kind 'lemma' aus Source-Parsing. Das interaktive Rayleigh-Annahme-Labor der Seite zeigt zwei Modi: e₀ (eigvec-Festwert: A2 e₀ = 0, Residuum der Schranke 0, Gleichheitsfall auf der u₀-Achse = Kern von A2, Rayleigh-Quotient 0) und freier Punkt (Slider ±3: quadratische Form (x₁)² via quadForm_A2, untere Schranke 0·‖u‖² = 0, Residuum (x₁)² ≥ 0 stets erfüllt, Gleichheitsfall genau bei x₁ = 0, Rayleigh-Quotient Q(u) = x₁²/(x₀²+x₁²) für u ≠ 0 mit Infimum 0 auf der u₀-Achse; für u = 0 ist Q nicht definiert). Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch). Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "fullName": "ContinuousSpectralCertificate.A2_rayleighAssumption",
+  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
+  "id": "a2_rayleighassumption-93331040ad",
+  "kernelEvidence": {
+    "fullExportPath": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c",
+    "kernelKindNote": "Der Kernel-Export meldet kind='theorem': Lean elaboriert `lemma` als thmInfo. Das Queue-kind 'lemma' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
+    "path": "data/proof-atlas/kernel-exports/csc_a2_rayleighassumption.jsonl",
+    "recordName": "ContinuousSpectralCertificate.A2_rayleighAssumption",
+    "sha256": "5a8bf2226ad0b8b12ae95fd783e29afbad74cfeed456bf172112b29bf716e284",
+    "sharedArtifactNote": "fullExportSha256 und strictReplayExcerpt.sha256 sind mit den Schwester-Einheiten a2-234e24229c, a2_apply-428480261e und a2_apply_e0-bdedac5ce9 identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung). kernelExportReceipt.sha256 hat einen eigenen Hash: die Export-Quittung traegt von Anfang an eine commandRedactionNote (Privacy-Redaktion der <lean-toolchain>/<portal>-Platzhalter im export.command) und die einheitsbezogene modules-Liste. Die deklarationsspezifischen Artefakte (Einzelrecord csc_a2_rayleighassumption.jsonl, receipt.json, axiom-probe-a2-rayleigh-assumption.log) haben eigene, von allen Schwester-Einheiten verschiedene Hashes."
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "3ad0d29c78f72bfa4c70941fc1f7497c595ccd6eaf4d22cbd3e58326eb9c317d"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/csc-a2-rayleighassumption.html"
+  },
   "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/csc-a2-rayleighassumption.html",
-    "httpStatus": 200,
+    "appliesToContentSha256": "8a2abb6cf5ef3ee6f175452d10dc8a4052df9a7c4f5068ae5ecec903aa51eec8",
     "checkedAt": "2026-12-22T02:55:00Z",
     "contentSha256": "8a2abb6cf5ef3ee6f175452d10dc8a4052df9a7c4f5068ae5ecec903aa51eec8",
-    "sourceHash": "979416dd77cf1c42",
-    "portalCommit": "38341c6daa82e912a55248dc6d58c2f2e19aa0d0",
     "deploymentPublishedAt": "2026-12-22T02:54:00Z",
-    "evidenceDir": "data/proof-atlas/qa/public-38341c6"
+    "evidenceDir": "data/proof-atlas/qa/public-38341c6",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "portalCommit": "38341c6daa82e912a55248dc6d58c2f2e19aa0d0",
+    "sourceHash": "979416dd77cf1c42",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "5e33e9d6df52a7015729eddb5c241f85437398e6c0ee1f3675a0f8c0949d45f9",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/csc-a2-rayleighassumption.html"
+  },
+  "replayEvidence": {
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2_rayleighAssumption stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a2-rayleigh-assumption.log): 17 ausgewaehlte Deklarationen inklusive A2_rayleighAssumption (Ziel voran, genau einmal — Duplikat-Assertion im Evidenz-Skript), 17/17 nur propext/Classical.choice/Quot.sound, kein sorryAx; die modulweite Axiom-Sauberkeit ist zusaetzlich ueber den vollstaendigen Kernel-Export belegt (56 Records, Axiom-Union nur die drei Standardaxiome, kein sorryAx, im Receipt als moduleWideAxiomUnion dokumentiert). Die Normalisierungsnotizen im Receipt sind von Anfang an aus den verifizierten Byte-Beziehungen zwischen Original- und publizierter Log-Datei berechnet (compile/audit unveraendert; export: leeres Original plus ein hinzugefuegter Newline; nano: eine trailing Leerzeile entfernt).",
+    "path": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/receipt.json",
+    "sha256": "809c889d33253a7472a7889d212da81f44ff918ae4b005c0b123f9b349cb43ec",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a2_rayleighassumption_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/csc-a2-rayleighassumption.md",
+    "reviewer": "csc-ra-math-review + csc-ra-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2-rayleighassumption.md",
+    "status": "verified"
+  },
+  "scopeNote": "Bewiesene Rayleigh-Instanz RayleighAssumption A2 0 fuer den idealisierten Operator A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) im Modul ContinuousSpectralCertificate (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): die Annahme ist hier ein bewiesener Satz (eigvec via single_one_ne_zero 0 + A2_apply_e0; lower via quadForm_A2 + sq_nonneg), keine offene Voraussetzung — was ueber die Brücke rayleighMin_eq_of_rayleighAssumption zu rayleighMin A2 = 0 (rayleighMin_A2_eq_zero, Zeile 286) fuehrt. Kernel-Kind ehrlich annotiert (Export: theorem, da lemma als thmInfo elaboriert wird; Queue: lemma aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich, dass ein kompilierter Satz ueber idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz fuer A2_rayleighAssumption stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17 ausgewählte Deklarationen, 17/17 nur Standardaxiome; modulweit zusaetzlich ueber den Full-Export mit 56 Records belegt) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; die Labor-Anzeige ist eine Konsistenz-Darstellung der bewiesenen Formeln.",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "979416dd77cf1c42",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/csc-a2-rayleighassumption.html"
   }
 }

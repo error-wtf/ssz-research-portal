@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  const scriptUrl = document.currentScript?.src || "";
   const pageGuides = {
     "index.html": {
       question: "What is SSZ, what does its present metric calculate, and which parts remain research questions?",
@@ -1369,17 +1370,32 @@
   if (localStorage.getItem("ssz-reviewer") === "true") root.dataset.reviewer = "true";
 
   document.addEventListener("DOMContentLoaded", () => {
-    const here = location.pathname.split("/").pop() || "index.html";
+    const pathname = location.pathname;
+    const scriptPath = scriptUrl ? new URL(scriptUrl, location.href).pathname : "";
+    const assetMarker = "/assets/js/";
+    const assetIndex = scriptPath.lastIndexOf(assetMarker);
+    const deploymentMarker = "/ssz-research-portal/";
+    const markerIndex = pathname.indexOf(deploymentMarker);
+    const deploymentBase = assetIndex >= 0 ? scriptPath.slice(0, assetIndex + 1) : (markerIndex >= 0 ? pathname.slice(0, markerIndex + deploymentMarker.length) : "/");
+    let relativePath = pathname.slice(deploymentBase.length);
+    if (!relativePath || relativePath.endsWith("/")) relativePath += "index.html";
+    const segments = relativePath.split("/").filter(Boolean);
+    const here = segments.pop() || "index.html";
+    const navPrefix = "../".repeat(segments.length);
+    const activePage = segments[0] === "proofs" ? "proofs.html" : here;
     const menu = document.querySelector(".nav-links");
     const toggle = document.querySelector(".menu-toggle");
+    document.querySelectorAll(".brand").forEach(brand => brand.setAttribute("href", `${navPrefix}index.html`));
     if (menu) {
-      const link = (href,label) => `<a href="${href}"${here===href?' aria-current="page"':''}>${label}</a>`;
+      const link = (href,label) => `<a href="${navPrefix}${href}"${activePage===href?' aria-current="page"':''}>${label}</a>`;
       // Keep all groups collapsed by default. The current page remains marked
       // with aria-current, but opening a group is an explicit user action.
       const group = (label, entries) => `<details class="nav-group"><summary>${label}</summary><div class="nav-submenu">${entries.map(([href,text])=>link(href,text)).join("")}</div></details>`;
       menu.innerHTML = [
         link("index.html","Overview"),
         link("proofs.html","Proofs"),
+        link("proof-atlas.html","Proof Atlas"),
+        link("euler-controller.html","Euler Controller"),
         group("Foundations", [["theory.html","Theory"],["formulas.html","Formulas"],["metric.html","Metric"],["regimes.html","Regimes"],["weak-field.html","Weak field"],["strong-field.html","Strong field"],["interior-global-structure.html","Interior"]]),
         group("Methods & labs", [["dynamics-energy.html","Dynamics & Energy"],["mathematics.html","Mathematics"],["qubits.html","Qubits"],["jif.html","JIF counted phase"],["recursive-closure.html","Recursive closure"],["schrodinger.html","QM wink"],["visual-lab.html","Visual lab"]]),
         group("Evidence", [["tests.html","Tests"],["evidence.html","Evidence"],["falsification.html","Falsification"],["workbench.html","Workbench"],["reproducibility.html","Reproduce"]]),
@@ -1421,12 +1437,12 @@
       section.id = "reading-compass";
       section.className = "section reading-compass";
       section.setAttribute("aria-labelledby", "reading-compass-title");
-      section.innerHTML = `<div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to understand this page</h2><p class="lead">${guide.question}</p></div><div class="reading-compass-grid"><article><span>1 · Reading path</span><p>${guide.path}</p></article><article><span>2 · What a result means</span><p>${guide.meaning}</p></article><article><span>3 · What it does not mean</span><p>${guide.limit}</p></article></div><p class="reading-compass-next"><a href="${guide.next[0]}">${guide.next[1]} →</a></p>`;
+      section.innerHTML = `<div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to understand this page</h2><p class="lead">${guide.question}</p></div><div class="reading-compass-grid"><article><span>1 · Reading path</span><p>${guide.path}</p></article><article><span>2 · What a result means</span><p>${guide.meaning}</p></article><article><span>3 · What it does not mean</span><p>${guide.limit}</p></article></div><p class="reading-compass-next"><a href="${navPrefix}${guide.next[0]}">${guide.next[1]} →</a></p>`;
       const readingToc = hero.nextElementSibling?.matches(".toc") ? hero.nextElementSibling : null;
       if (readingToc && section.previousElementSibling !== readingToc) readingToc.insertAdjacentElement("afterend", section);
       const toc = hero.nextElementSibling?.matches(".toc") ? hero.nextElementSibling : null;
       (toc || hero).insertAdjacentElement(toc ? "afterend" : "afterend", section); }
-      section.innerHTML = `<div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to understand this page</h2><p class="lead">${guide.question}</p></div><div class="reading-compass-grid"><article><span>1 · Reading path</span><p>${guide.path}</p></article><article><span>2 · What a result means</span><p>${guide.meaning}</p></article><article><span>3 · What it does not mean</span><p>${guide.limit}</p></article></div><p class="reading-compass-next"><a href="${guide.next[0]}">${guide.next[1]} →</a></p>`;
+      section.innerHTML = `<div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to understand this page</h2><p class="lead">${guide.question}</p></div><div class="reading-compass-grid"><article><span>1 · Reading path</span><p>${guide.path}</p></article><article><span>2 · What a result means</span><p>${guide.meaning}</p></article><article><span>3 · What it does not mean</span><p>${guide.limit}</p></article></div><p class="reading-compass-next"><a href="${navPrefix}${guide.next[0]}">${guide.next[1]} →</a></p>`;
     }
     const foundation = allFoundationChapters[here];
     const compass = document.getElementById("reading-compass");

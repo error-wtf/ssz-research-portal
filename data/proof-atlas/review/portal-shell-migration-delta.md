@@ -1,0 +1,91 @@
+# Delta-Review — native Portal-Shell und vollständige Bestandsinventur
+
+**Stand:** 2026-12-22T19:39:25Z (Fixed-Input-Revision `r5`, metadatenkorrigiert; Code-/Asset-Inputs identisch mit `r4`)
+
+**Portal-Ausgangscommit:** `c801427480b65ec05735fb4ec17d56f6f02b418d`
+
+**Mathematische Quellenrevision:** `0bf3722a4e9bb07344f3b615fa00cf148182b36c`
+
+**Shell:** `20261222.4`
+**Scope:** technischer und evidenzbezogener Delta-Stand für 41 Kurationsdatensätze auf 37 bestehenden HTML-Seiten sowie separate Inventur-/Kandidatenartefakte. Keine neue mathematische Behauptung und keine öffentliche Vollständigkeitsbehauptung.
+
+## 1. Ausgangsbefund und korrigierte Fehler
+
+Die 37 individuellen Seiten verwenden jetzt dieselbe native Navigation, dasselbe Theme-System, dieselben Assets und denselben Footer wie das bestehende Portal. Die mathematischen `<main>`-Payloads und Inline-Rechner bleiben erhalten; 13 fehlende `</main>`-Abschlüsse werden ausschließlich vor dem expliziten `</body>` ergänzt. Die Baseline ist unter `data/proof-atlas/qa/portal-shell-migration/pre-migration/` hash-gepinnt; Manifest-SHA-256 `9b66e89f88ab93150cc10053842f1f968d4bad371b884ecef0a35b8197b11af2`.
+
+Behoben wurden außerdem die im ersten Read-only-Review gefundenen Cascade-Regressionen (`.node`/`.edge`, `.formula`, `.controls`, Breadcrumb-Kontrast und statische Tabellenköpfe), die scriptpfadbasierte Basis für tiefe Pfade sowie die vollständigen Proof-Atlas-/Euler-Navigationslinks. `_structural_html` maskiert Kommentare und Raw-Text-Elemente offsettreu, damit ein JavaScript-String wie `"</main>"` nicht mehr als Dokumentstruktur interpretiert wird.
+
+Die volle Git-Inventur bleibt von der Produktions-Legacy getrennt: 2.463 Lean-Dateien, 862 Research-Kandidaten und 1.601 externe Referenzen; der separate Kandidat enthält 8.639 Research-Deklarationsvorkommen und 34.760 externe Vorkommen. Elaborierte/eigene Gesamtzahlen bleiben dort ausdrücklich `null`; 467 Provenienzprüfungen bleiben offen. Die Produktionsquelle bleibt bis zu einer gesonderten Abnahme bei 6.909 Legacy-Deklarationen und `SOURCE_COVERAGE CURRENT`.
+
+## 2. Einzige inhaltliche Provenienzänderung an einem Payload
+
+Bei `proofs/totderiv-a4.html` änderten sich sechs angezeigte Head-Referenzen von `2dc7467` zu `0bf3722`. Für alle drei gepinnten Lean-Dateien wurden die Git-Blobs am Evidenz-HEAD `0fd9dfb…`, am vorher angezeigten HEAD und am aktuellen HEAD `0bf3722…` als identisch bestätigt. Aussage, Quelle, Beweis, Receipt und kuratierte Herleitung ändern sich nicht. Der Übergang ist in `data/proof-atlas/qa/portal-shell-builders/totderiv-head-revalidation.json` festgehalten; der anschließende Unterschied zum finalen Stand ist ausschließlich die byte-transform-verifizierte Shell-Version `20261222.2` → `20261222.4`.
+
+## 3. Tatsächlich ausgeführte Prüfungen
+
+| Prüfung | Ergebnis | Versionierter Nachweis |
+|---|---:|---|
+| Baseline-Regeneration | 37/37, 13 Main-Normalisierungen | `data/proof-atlas/qa/portal-shell-migration/report.json` |
+| Idempotenz | 37/37 | `data/proof-atlas/qa/portal-shell-migration/idempotence.json` |
+| Builder mit mathematischen Assertions | 12/12 byte-identisch | `data/proof-atlas/qa/portal-shell-builders/report.json` |
+| Shell-Unit-/Artifact-Tests | 11/11 | `scripts/test_portal_shell.py` |
+| Vollständige Unit-Discovery inkl. opt-in Atlas-Browser | 123/123 | Kommando in README; Coordinator-Log |
+| Lokaler Chromium-Lauf | 37/37 Seiten, 1.029 Checks, 402/402 Links | `data/proof-atlas/qa/portal-shell-browser/report.json`, SHA-256 `80f5de43f313865b11df8659a83afa079aa80ef44ab1d9e3395795215127d709` |
+| Endpoint-Zusatz inklusive aller 40 MathJax-SVGs in beiden Themes | 31 Checks, 62/62 Links | `data/proof-atlas/qa/portal-shell-browser-endpoint/report.json` |
+| Fixed-Budget-Zusatz | 28 Checks, 44/44 Links | `data/proof-atlas/qa/portal-shell-browser-fixed/report.json` |
+| Proofs-Bibliothek inklusive vollständiger Pagination und getrennter Public-Claims | 210/210 Checks | `data/proof-atlas/qa/portal-shell-proofs-library/report.json` |
+| Finale Fixed-Input-Bestätigung `r5` | grün; 15 Inputs byte-identisch mit dem reviewten `r4` | `data/proof-atlas/qa/portal-shell-migration/final-confirmation-r5.json` |
+| Inventur-Evidenz | 39/39 | `data/proof-atlas/repository-inventory/main-0bf3722/validation.json` |
+| Kandidatenvalidierung | 7/7 Gruppen | `scripts/validate_proof_atlas_candidate.py` |
+| Content/Integrity/Links/Secrets | grün; 822 interne Links, 1.141 publishable Textdateien | versionierte Validatoren |
+| JavaScript-/Physik-/Guide-/Coverage-Tests | grün | versionierte Node-Skripte |
+
+Der Browserlauf prüft jetzt auch tatsächlich berechnete Styles für Formeln, Controls, SVG-Knoten und -Kanten, Tabellenköpfe, assistive MathML, Dark-Breadcrumbs und section-lokalen mobilen Tabellenscroll. Das ist eine technische Funktionsprüfung, keine neue mathematische Gegenprüfung jeder Deklaration.
+
+## 4. Fehlgeschlagene Prüfungen und Korrekturen
+
+- Der TotDeriv-Builder lief zunächst mit Exit 0, erzeugte aber andere Bytes. Die Diff-Analyse isolierte sechs Head-Anzeigen; erst die unabhängige Git-Blob-Prüfung berechtigte zur Provenienzaktualisierung. Danach regenerierten 12/12 Builder byte-identisch.
+- Der erste erweiterte Chromium-Lauf meldete 36/37 Seiten. Die zwei Befunde waren falsche Testerwartungen `1.5`/`2` statt der von Chromium gelieferten computed values `1.5px`/`2px`; Fill und Stroke waren bereits korrekt. Die Erwartungen wurden präzisiert, nicht die Mathematik oder CSS abgeschwächt; der finale Lauf ist 37/37.
+- Der Secret-Scan fand einen lokalen Pfad im neuen TotDeriv-Revalidierungsreport. Er wurde durch `error-wtf/beweise` ersetzt und der Scan wiederholt.
+- Das unabhängige CSS-Audit fand im Light-Theme unlesbare MathJax-SVGs auf dem dunklen Graph-Panel. Die neue regelspezifische Ausnahme setzt Textfarbe, transparenten Hintergrund sowie null Rahmen/Radius nur für MathJax; alle 40 Formeln bestehen den Light-/Dark-Kontrasttest, und die aktualisierten Screenshots sind visuell lesbar.
+- Das finale Shell-Review fand einen missverständlichen 14/14-Public-Claim in `proofs.html`. Vollständigkeit und öffentliche Verifikation werden jetzt getrennt aus der Queue gerendert; die 210 Bibliothekschecks bestätigen `0/41` vollständig und `0/41` öffentlich ohne alten Labeltext.
+- Alle 41 alten Public-Nachweise tragen jetzt `evidenceStatus=superseded`, ihren historischen `appliesToContentSha256` und den neuen lokalen Hash unter `supersededBy`. Browserreports pinnen Testzeit, Shell-Version und Asset-Hashes; die Public-Registration weist veraltete Pins zurück.
+- Ein neuer Negativtest mit `"</main>"` in einem Inline-Skript und in einem Kommentar sichert die strukturelle Maskierung ab. Ein intervenierendes externes Skript zwischen `<body>` und `<main>` wird fail-loud abgelehnt statt gelöscht.
+- Die Public-Registration wurde negativ getestet: Ein lokaler Browserreport wird trotz formal grüner Checks abgelehnt, weil er nicht von der kanonischen öffentlichen URL stammt; es entstanden keine Ausgabedateien. Ein zweiter Test mit manipuliertem öffentlichem Base und veraltetem CSS-Hash deckte einen Path/Bytes-Fehler im neuen Check auf; nach der Korrektur wird genau der Stale-Asset-Befund ohne Schreibzugriff abgelehnt.
+
+## 5. Public-Evidence-Disziplin und zweiphasige Veröffentlichung
+
+Alle 41 bisherigen `publicEvidence`-Objekte beziehen sich auf alte HTML-Bytes. Sie werden **nicht** auf die migrierten Dateien übertragen. Vor dem ersten Deployment wurde die Queue neu gebaut; `data/proof-atlas/work-queue.json` weist für diesen Stand ehrlich `publicly_reachable=0` aus. Die übrigen lokalen Kurationsflags bleiben getrennt ausgewiesen; `fullyComplete14of14=0`.
+
+Phase 1 veröffentlicht den lokal geprüften Shell-Stand mit öffentlichem Status false. Erst danach prüft `scripts/qa_portal_shell.py` die kanonische öffentliche URL. `scripts/record_portal_shell_public_evidence.py` verlangt diesen grünen öffentlichen Report, lädt alle 41 Seiten-URLs erneut, vergleicht die öffentlichen Bytes mit den lokalen Bytes und übernimmt Commit/Zeit aus der tatsächlichen `data/proof-atlas/deployment.json`. Jeder alte `publicEvidence`-Datensatz wird vor der neuen Registration vollständig in `publicEvidenceHistory` preserviert. Erst dann wird die Queue in Phase 2 neu gebaut und erneut veröffentlicht und geprüft.
+
+## 6. Acht Prinzipien für diesen Delta-Scope
+
+| ID | Prinzip | Status | Severity | Evidenz und Fundstelle | Maßnahme / Resolution |
+|---|---|---|---|---|---|
+| P01 | Zero Fitting | PASS | P2 | L0: keine Beobachtungsdaten, Modellparameter oder Fit-Zielgrößen geändert; feste Builder-Assertions und hash-gepinnte Baseline. | Keine Parameteranpassung; `closed`. |
+| P02 | Anti-Circularity | PASS | P2 | L0: keine Lean-Aussage, Voraussetzung oder Abhängigkeit geändert; externe Vorkommen bleiben im Kandidaten separat. | Kein Zielresultat importiert; `closed`. |
+| P03 | Independent Derivation | JUDGMENT | P2 | L0: keine neue mathematische Herleitung; bestehende Payloads und Inline-Rechner bleiben bis auf die dokumentierte Provenienzanzeige erhalten. | Für Shell-Delta nicht anwendbar; keine neue Ableitung behauptet; `not-applicable`. |
+| P04 | Fixed-Input Validation | PASS | P2 | L0: Portal-Baseline, Quellencommit, Datei-Hashes, Shell-Version und Abnahmekriterien sind versioniert. | Finaler Bestätigungslauf gegen denselben Stand; `closed`. |
+| P05 | Predictive Validation | JUDGMENT | P2 | L0: kein empirisches Modell und keine Beobachtungsvalidierung in diesem Delta. | Nicht anwendbar; keine empirische Vorhersage behauptet; `not-applicable`. |
+| P06 | No Post-hoc Adjustment | PASS | P2 | L0: Builder-Diff, Browser-Fehllauf und Secret-Befund sind oben dokumentiert; alte Public-Hashes werden invalidiert statt übertragen. | Änderungen als neue Revision sichtbar; `closed`. |
+| P07 | Independent Verification | PARTIAL | P2 | L0/L1: frische Coordinator-Prozesse; `shell-review` meldet für r2 keine P0/P1 mehr, `css-class-audit` bestätigt den MathJax-Fix; öffentliche Byte-/Interaktionsprüfung steht noch aus. | Öffentliche Phase 1/2 abwarten; `open`, blockiert jeden Public-/Completeness-Claim. |
+| P08 | Falsification First | PASS | P2 | L0: echte Diff-, Browser- und Secret-Fehlbefunde sowie neue Main-Literal- und Public-Report-Negativkontrollen bleiben dokumentiert. | Ursachen korrigiert und Prüfungen wiederholt; `closed`. |
+
+## 7. Verbleibende Grenzen
+
+- Noch keine tatsächliche öffentliche Prüfung der neuen Bytes; kein öffentlicher Vollständigkeitsclaim.
+- 41 kuratierte Datensätze auf 37 Seiten bleiben ein kleiner Bestand gegenüber 6.909 Produktions-Legacy-Deklarationen; der separate 8.639-Vorkommen-Kandidat ist noch keine freigegebene Produktionsablösung.
+- Elaborierte Gesamtinventur, 467 Provenienzprüfungen und nicht kompilierbare historische Fassungen bleiben offen beziehungsweise ausdrücklich historisch gekennzeichnet.
+- Dieses Delta enthält keinen neuen Lean-Kernel-Replay und keinen neuen mathematischen Satz. RH, der unbedingte arithmetische Producer, Poisson–Fourier, M1/T09 und offene SSZ-Verpflichtungen bleiben offen.
+- Vorhandene deklarationsbezogene Reviews werden nicht als externe Drittprüfung und nicht als Review der neuen öffentlichen Bytes ausgegeben.
+
+## 8. Finales unabhängiges Delta-Review
+
+- `shell-review` (Read-only, r2): **keine P0/P1 mehr**. Der proofs.html-P1, die Superseded-Marker und die Maskierungsbefunde sind geschlossen. Der Reviewer korrigierte ausdrücklich seine frühere Fehlinterpretation: Die Endpoint-Seite hat 40 MathJax-Container, und der Assistive-MathML-Check wird tatsächlich ausgeführt. Sein Hinweis auf fehlende Report-Pins wurde in r3/r4 durch Testzeit, Shell-Version, Asset-/Input-Hashes und `checkCount` adressiert.
+- `css-class-audit` (Read-only): Die Black-Pill-Regression ist **geschlossen**; alle 40 MathJax-SVGs sind in beiden Themes kontrastgeprüft und die Screenshots visuell lesbar. Neue Regressionen durch die Korrektur wurden keine gefunden. Die nicht rekonstruierbare alte `proof-page.css` und nicht getestete andere Browser-Engines bleiben als Grenzen benannt, nicht als bestätigte Fehler.
+- Die Reviewer führten keine Skripte aus; alle Build-, Unit- und Browserausführungen bleiben ausdrücklich Coordinator-Evidenz. Das anschließende `shell-review` prüfte den Public-RegistrationCheck Ende-zu-Ende und erteilte für `r4` ausdrücklich **GO für Phase 1**, ohne P0/P1. `r5` korrigiert nur einen veralteten Scope-Text im Manifest; alle 15 Code-/Asset-Hashes sind mit `r4` identisch, sodass dieses Go unverändert gilt.
+
+## 9. Öffentliche Phase 1/2
+
+**PENDING — keine öffentliche Erreichbarkeit der neuen Bytes bis zum tatsächlichen Abruf behauptet.**

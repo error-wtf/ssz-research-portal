@@ -7,7 +7,7 @@
 <meta name="description" content="Mathematical Proof Library des ERROR.WTF-Forschungsprojekts: vollständiger, durchsuchbarer Bestand aller indexierten Lean-Deklarationen aus error-wtf/beweise mit ehrlich getrennten Qualitätsstufen, kuratierten Einzelseiten und offenen Verpflichtungen.">
 <title>Proofs — Mathematical Proof Library — ERROR.WTF / SSZ Research Portal</title>
 <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
-<script defer src="assets/js/site.js?v=20261222.2"></script>
+<script defer src="assets/js/site.js?v=20261222.3"></script>
 <script defer src="assets/js/proof-atlas-utils.js?v=20261221.1"></script>
 <style>
   .pl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
@@ -90,7 +90,7 @@
     <div class="pl-stats">
       <div class="pl-stat"><div class="pl-num" id="pl-stat-indexed">—</div><div class="pl-lab">indexierte Deklarationen (<span id="pl-stat-files">—</span> Lean-Dateien)</div></div>
       <div class="pl-stat"><div class="pl-num" id="pl-stat-thmlemma">—</div><div class="pl-lab">Theoreme &amp; Lemmata im Index</div></div>
-      <div class="pl-stat"><div class="pl-num" id="pl-stat-curated">—</div><div class="pl-lab">individuell kuratiert, 14/14 öffentlich verifiziert</div></div>
+      <div class="pl-stat"><div class="pl-num" id="pl-stat-curated">—</div><div class="pl-lab">vollständig (14/14) / kuratierte Datensätze</div></div>
       <div class="pl-stat"><div class="pl-num" id="pl-stat-typeverified">—</div><div class="pl-lab">Kernel-Typ verifiziert (type_verified)</div></div>
       <div class="pl-stat"><div class="pl-num" id="pl-stat-axioms">—</div><div class="pl-lab">Axiom-geprüft (axioms_checked)</div></div>
       <div class="pl-stat"><div class="pl-num" id="pl-stat-public">—</div><div class="pl-lab">öffentlich per HTTP 200 + Content-Hash verifiziert</div></div>
@@ -336,8 +336,14 @@
     var lead = $("pl-curated-lead");
     if (lead && wq.fullyComplete14of14 != null && !lead.dataset.annotated) {
       lead.dataset.annotated = "1";
-      lead.insertAdjacentHTML("afterbegin", "<strong>" + esc(fmt(wq.fullyComplete14of14)) + " von " + esc(fmt(wq.curationRecords)) +
-        " kuratierten Datensätzen sind vollständig (14/14) und öffentlich verifiziert.</strong> ");
+      var publicCount = wq.fieldTotals && wq.fieldTotals.publicly_reachable;
+      var annotation = "<strong>" + esc(fmt(wq.fullyComplete14of14)) + " von " + esc(fmt(wq.curationRecords)) +
+        " kuratierten Datensätzen erfüllen alle 14/14-Kriterien.</strong> ";
+      if (publicCount != null) {
+        annotation += "<strong>" + esc(fmt(publicCount)) + " von " + esc(fmt(wq.curationRecords)) +
+          " sind aktuell öffentlich per HTTP 200 und Content-Hash verifiziert.</strong> ";
+      }
+      lead.insertAdjacentHTML("afterbegin", annotation);
     }
     state.curatedById = new Map();
     var pagePaths = new Set();

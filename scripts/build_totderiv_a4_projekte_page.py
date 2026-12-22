@@ -15,8 +15,10 @@ import re
 import subprocess
 from fractions import Fraction
 from pathlib import Path
+from portal_shell import migrate_html
 
 PORTAL = Path(__file__).resolve().parent.parent
+ROOT = PORTAL
 REPO = PORTAL.parent / 'beweise-repo'
 OUT = PORTAL / 'proofs/totderiv-a4.html'
 SOURCE = REPO / 'projekte/mathverify/Mathverify/E067B2A3Derivative.lean'
@@ -441,6 +443,7 @@ page = (TEMPLATE
         .replace('@@INLINE_JS@@', INLINE_JS))
 
 assert '@@' not in page, 'unresolved placeholder'
+page = migrate_html(page, ROOT, OUT)
 OUT.write_text(page, encoding='utf-8')
 print('WROTE', OUT, len(page.encode('utf-8')), 'bytes')
 print('SHA256', hashlib.sha256(page.encode('utf-8')).hexdigest())

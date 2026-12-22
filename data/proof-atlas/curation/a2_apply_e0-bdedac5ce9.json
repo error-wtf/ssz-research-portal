@@ -1,46 +1,4 @@
 {
-  "id": "a2_apply_e0-bdedac5ce9",
-  "fullName": "ContinuousSpectralCertificate.A2_apply_e0",
-  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
-  "sourceHash": "979416dd77cf1c42",
-  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/csc_a2_apply_e0.jsonl",
-    "recordName": "ContinuousSpectralCertificate.A2_apply_e0",
-    "sha256": "35837f4c797bd139fcc9124486d484dd8c351aac387320bd81ad6a3e12a6cb77",
-    "fullExportPath": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/kernel-export-full.jsonl",
-    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c",
-    "kernelKindNote": "Der Kernel-Export meldet kind='theorem': Lean elaboriert `lemma` als thmInfo. Das Queue-kind 'lemma' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
-    "sharedArtifactNote": "fullExportSha256 und strictReplayExcerpt.sha256 sind mit den Schwester-Einheiten a2-234e24229c und a2_apply-428480261e identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung). kernelExportReceipt.sha256 weicht nach dem Review-Fix von den Schwestern ab: die eigene Export-Quittung traegt seit der Ehrlichkeits-Nachbesserung zusaetzlich eine commandRedactionNote, die die <lean-toolchain>/<portal>-Platzhalter im export.command als bewusste Privacy-Redaktion absoluter lokaler Pfade kennzeichnet. Die deklarationsspezifischen Artefakte (Einzelrecord csc_a2_apply_e0.jsonl, receipt.json, axiom-probe-a2-apply-e0.log) haben eigene, von den Schwester-Einheiten verschiedene Hashes."
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/receipt.json",
-    "sha256": "046c4c82a3ceb3ce959ae20c79627eb59070f11657ac0ceaf0f8700c77c5105f",
-    "strictReplayExcerpt": {
-      "path": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/strict-replay-quittung-excerpt.json",
-      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
-    },
-    "negativeControlPassed": true,
-    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2_apply_e0 stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a2-apply-e0.log, nach Review-Befund korrigierter Re-Probe gegen denselben frischen Build): 17 ausgewaehlte Deklarationen inklusive A2_apply_e0, 17/17 nur propext/Classical.choice/Quot.sound, kein sorryAx; der erste Lauf listete das Ziel-Lemma versehentlich doppelt (18 Eintraege). Die Probe deckt 17 ausgewaehlte Deklarationen ab; die modulweite Axiom-Sauberkeit ist zusaetzlich ueber den vollstaendigen Kernel-Export belegt (56 Records, Axiom-Union nur die drei Standardaxiome, kein sorryAx, alle 30 Quell-Deklarationen des Moduls im Export vorhanden). Die Normalisierungsnotizen im Receipt wurden nach Review-Befund auf die verifizierten Byte-Fakten korrigiert (compile/audit-Log unveraendert publiziert; export-Log: leeres Original plus ein beim Kopieren hinzugefuegter Newline; nano-Log: eine trailing Leerzeile entfernt)."
-  },
-  "kernelExportReceipt": {
-    "path": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/kernel-export-receipt.json",
-    "sha256": "7e17a8a8ed8eae16edf49cd053da0b68c09584b772afa7f1125a97105a6cd458",
-    "note": "Nach Review-Befund ergaenzt um commandRedactionNote: die <lean-toolchain>/<portal>-Platzhalter im export.command sind bewusste Privacy-Redaktion absoluter lokaler Pfade (publizierte Dateien duenden keine lokalen Pfade enthalten); das Kommando lief tatsaechlich mit der dokumentierten Toolchain v4.35.0-rc4 im Portal-Repo, belegt durch exitCode 0 und den gepinnten logSha256. Daher weicht dieser Hash von den Schwester-Einheiten ab (siehe sharedArtifactNote)."
-  },
-  "detailPage": {
-    "path": "proofs/csc-a2-apply-e0.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/csc-a2-apply-e0.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/csc-a2-apply-e0.html",
-    "anchor": "visualization"
-  },
-  "explanation": "A2_apply_e0 (Zeile 271) ist das Eigenvektor-Lemma zum Eigenwert 0 des Operators A2 aus dem Modul ContinuousSpectralCertificate §5 (Schwester-Seiten proofs/csc-a2.html und proofs/csc-a2-apply.html, versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): mit e0 = EuclideanSpace.single 0 (1:ℝ) = (1,0) in 0-indizierten Koordinaten gilt A2 e0 = 0 = (0:ℝ) • e0, also A2 e0 = 0 · e0. Beweis (Zeile 271-274): rw [A2_apply] wendet das punktweise Rechenlemma A2_apply (Zeile 236, Schwester-Einheit a2_apply-428480261e) an — A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ) —, simp wertet dann die Koordinaten aus: die Koordinate an Index 1 von e0 = single 0 1 ist 0, also A2 e0 = (e0 1) • e1 = 0 • e1 = 0, und die Zielseite (0:ℝ) • e0 = 0 ist ebenfalls 0. Die Gleichung ist bedingungslos (kein v ≠ 0, keine Normbedingung); die Voraussetzung v ≠ 0 fuer die Eigenvektor-Interpretation kommt erst ueber single_one_ne_zero 0 (Zeile 263) in weylInsufficient bzw. A2_rayleighAssumption (Zeile 278) hinzu. Verwendet wird A2_apply_e0 in A2_rayleighAssumption (Zeile 278) und damit in rayleighMin_A2_eq_zero (Zeile 286). Kernel-Kind ehrlich annotiert: der Export meldet kind='theorem' (Lean elaboriert lemma als thmInfo), das Queue-kind 'lemma' stammt aus dem Source-Parsing. Das interaktive Eigenvektor-Labor der Seite zeigt drei Modi: e0-Lemma (A2 e0 = (e0 1)·e1 = 0·e1 = 0 = 0·e0, Operatorpfeil verschwindet, Residuum 0), e1-Kontrast (A2 e1 = 1·e1, Eigenwert 1, Kontext weylInsufficient) und freier Punkt (beliebige u = (x0,x1) in [-3,3]² mit Slider-Steuerung und Eigenvektor-Pruefung: nur die Koordinatenachsen sind Eigenraeume — u0-Achse zu Eigenwert 0, u1-Achse zu Eigenwert 1 —, generische Punkte sind keine Eigenvektoren). Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung) — keine FullName-Kollision. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
   "derivation": [
     "Aussage (Zeile 271): lemma A2_apply_e0 : A2 (EuclideanSpace.single 0 (1:ℝ)) = (0:ℝ) • EuclideanSpace.single 0 (1:ℝ) — mit e0 = single 0 1 = (1,0) also A2 e0 = 0 · e0; Doc-Kommentar: 'e0 ist Eigenvektor zum Eigenwert 0'. Die Gleichung ist bedingungslos (kein v ≠ 0, keine Normbedingung).",
     "Beweisschritt 1 — Rechenlemma anwenden: rw [A2_apply] ersetzt A2 e0 durch die Koordinatenformel aus A2_apply (Zeile 236, Schwester-Einheit a2_apply-428480261e): A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ), also A2 e0 = (e0 1) • e1 mit e1 = single 1 1 = (0,1).",
@@ -51,20 +9,70 @@
     "Beweisschritt 6 — Verifikation: frischer Compile auf Commit 91657a9 mit -DwarningAsError=true, Axiom-Probe genau [propext, Classical.choice, Quot.sound] (17 ausgewählte Deklarationen inklusive A2_apply_e0, 17/17 nur Standardaxiome, kein sorryAx; nach Review-Befund korrigierter Re-Probe — der erste Lauf listete das Ziel-Lemma doppelt; die modulweite Axiom-Sauberkeit ist zusätzlich über den vollständigen Kernel-Export mit 56 Records belegt: Axiom-Union nur die drei Standardaxiome, kein sorryAx, alle 30 Quell-Deklarationen des Moduls im Export vorhanden), Kernel-Export mit elaboriertem Typ Eq (A2 (single 0 1)) (instHSMul.hSMul 0 (single 0 1)) und proofDeps u. a. A2_apply, A2, EuclideanSpace.single; die Labor-Modi e0/e1/freier Punkt sind exakt nachgerechnet (e0: Residuum 0; e1: A2 e1 = 1·e1; generische Punkte: keine Eigenvektoren)."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "csc-e0-math-review + csc-e0-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2-apply-e0.md",
-    "evidence": "data/proof-atlas/review/csc-a2-apply-e0.md"
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/csc-a2-apply-e0.html"
   },
-  "scopeNote": "Eigenvektor-Lemma A2 e0 = 0 · e0 zu e0 = EuclideanSpace.single 0 (1:ℝ) = (1,0) fuer den idealisierten Operator A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) im Modul ContinuousSpectralCertificate §5 (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions); bedingungslose Gleichung, die Nichtnull-Bedingung fuer die Eigenvektor-Interpretation bringen erst weylInsufficient und A2_rayleighAssumption ein. Kernel-Kind ehrlich annotiert (Export: theorem, da lemma als thmInfo elaboriert wird; Queue: lemma aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich, dass ein kompilierter Satz ueber idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen — die algebraische Eigenvektor-Identitaet allein begruendet keine physikalische Uhrenselektion. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz fuer A2_apply_e0 stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17 ausgewählte Deklarationen inklusive A2_apply_e0, 17/17 nur Standardaxiome; modulweite Sauberkeit zusaetzlich ueber den vollstaendigen Kernel-Export mit 56 Records belegt) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise.",
+  "explanation": "A2_apply_e0 (Zeile 271) ist das Eigenvektor-Lemma zum Eigenwert 0 des Operators A2 aus dem Modul ContinuousSpectralCertificate §5 (Schwester-Seiten proofs/csc-a2.html und proofs/csc-a2-apply.html, versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): mit e0 = EuclideanSpace.single 0 (1:ℝ) = (1,0) in 0-indizierten Koordinaten gilt A2 e0 = 0 = (0:ℝ) • e0, also A2 e0 = 0 · e0. Beweis (Zeile 271-274): rw [A2_apply] wendet das punktweise Rechenlemma A2_apply (Zeile 236, Schwester-Einheit a2_apply-428480261e) an — A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ) —, simp wertet dann die Koordinaten aus: die Koordinate an Index 1 von e0 = single 0 1 ist 0, also A2 e0 = (e0 1) • e1 = 0 • e1 = 0, und die Zielseite (0:ℝ) • e0 = 0 ist ebenfalls 0. Die Gleichung ist bedingungslos (kein v ≠ 0, keine Normbedingung); die Voraussetzung v ≠ 0 fuer die Eigenvektor-Interpretation kommt erst ueber single_one_ne_zero 0 (Zeile 263) in weylInsufficient bzw. A2_rayleighAssumption (Zeile 278) hinzu. Verwendet wird A2_apply_e0 in A2_rayleighAssumption (Zeile 278) und damit in rayleighMin_A2_eq_zero (Zeile 286). Kernel-Kind ehrlich annotiert: der Export meldet kind='theorem' (Lean elaboriert lemma als thmInfo), das Queue-kind 'lemma' stammt aus dem Source-Parsing. Das interaktive Eigenvektor-Labor der Seite zeigt drei Modi: e0-Lemma (A2 e0 = (e0 1)·e1 = 0·e1 = 0 = 0·e0, Operatorpfeil verschwindet, Residuum 0), e1-Kontrast (A2 e1 = 1·e1, Eigenwert 1, Kontext weylInsufficient) und freier Punkt (beliebige u = (x0,x1) in [-3,3]² mit Slider-Steuerung und Eigenvektor-Pruefung: nur die Koordinatenachsen sind Eigenraeume — u0-Achse zu Eigenwert 0, u1-Achse zu Eigenwert 1 —, generische Punkte sind keine Eigenvektoren). Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung) — keine FullName-Kollision. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "fullName": "ContinuousSpectralCertificate.A2_apply_e0",
+  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
+  "id": "a2_apply_e0-bdedac5ce9",
+  "kernelEvidence": {
+    "fullExportPath": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c",
+    "kernelKindNote": "Der Kernel-Export meldet kind='theorem': Lean elaboriert `lemma` als thmInfo. Das Queue-kind 'lemma' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
+    "path": "data/proof-atlas/kernel-exports/csc_a2_apply_e0.jsonl",
+    "recordName": "ContinuousSpectralCertificate.A2_apply_e0",
+    "sha256": "35837f4c797bd139fcc9124486d484dd8c351aac387320bd81ad6a3e12a6cb77",
+    "sharedArtifactNote": "fullExportSha256 und strictReplayExcerpt.sha256 sind mit den Schwester-Einheiten a2-234e24229c und a2_apply-428480261e identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung). kernelExportReceipt.sha256 weicht nach dem Review-Fix von den Schwestern ab: die eigene Export-Quittung traegt seit der Ehrlichkeits-Nachbesserung zusaetzlich eine commandRedactionNote, die die <lean-toolchain>/<portal>-Platzhalter im export.command als bewusste Privacy-Redaktion absoluter lokaler Pfade kennzeichnet. Die deklarationsspezifischen Artefakte (Einzelrecord csc_a2_apply_e0.jsonl, receipt.json, axiom-probe-a2-apply-e0.log) haben eigene, von den Schwester-Einheiten verschiedene Hashes."
+  },
+  "kernelExportReceipt": {
+    "note": "Nach Review-Befund ergaenzt um commandRedactionNote: die <lean-toolchain>/<portal>-Platzhalter im export.command sind bewusste Privacy-Redaktion absoluter lokaler Pfade (publizierte Dateien duenden keine lokalen Pfade enthalten); das Kommando lief tatsaechlich mit der dokumentierten Toolchain v4.35.0-rc4 im Portal-Repo, belegt durch exitCode 0 und den gepinnten logSha256. Daher weicht dieser Hash von den Schwester-Einheiten ab (siehe sharedArtifactNote).",
+    "path": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "7e17a8a8ed8eae16edf49cd053da0b68c09584b772afa7f1125a97105a6cd458"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/csc-a2-apply-e0.html"
+  },
   "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/csc-a2-apply-e0.html",
-    "httpStatus": 200,
+    "appliesToContentSha256": "39d3269226373eb05111b3df244231a53bb133bb561263b7686ee83b651c07f1",
     "checkedAt": "2026-12-22T02:27:24Z",
     "contentSha256": "39d3269226373eb05111b3df244231a53bb133bb561263b7686ee83b651c07f1",
-    "sourceHash": "979416dd77cf1c42",
-    "portalCommit": "6c92fdb89724988e3878185f9dec11751e577e70",
     "deploymentPublishedAt": "2026-12-22T02:26:36Z",
-    "evidenceDir": "data/proof-atlas/qa/public-6c92fdb"
+    "evidenceDir": "data/proof-atlas/qa/public-6c92fdb",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "portalCommit": "6c92fdb89724988e3878185f9dec11751e577e70",
+    "sourceHash": "979416dd77cf1c42",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "69649ce737a092efd0a14fa93bb2509c63c641736c0c7f21913002e3b37ed709",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/csc-a2-apply-e0.html"
+  },
+  "replayEvidence": {
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0; abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft). Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2_apply_e0 stammt aus frischem Compile, Axiom-Probe und Kernel-Export (trustLevel=0) dieser Einheit. Axiom-Probe (axiom-probe-a2-apply-e0.log, nach Review-Befund korrigierter Re-Probe gegen denselben frischen Build): 17 ausgewaehlte Deklarationen inklusive A2_apply_e0, 17/17 nur propext/Classical.choice/Quot.sound, kein sorryAx; der erste Lauf listete das Ziel-Lemma versehentlich doppelt (18 Eintraege). Die Probe deckt 17 ausgewaehlte Deklarationen ab; die modulweite Axiom-Sauberkeit ist zusaetzlich ueber den vollstaendigen Kernel-Export belegt (56 Records, Axiom-Union nur die drei Standardaxiome, kein sorryAx, alle 30 Quell-Deklarationen des Moduls im Export vorhanden). Die Normalisierungsnotizen im Receipt wurden nach Review-Befund auf die verifizierten Byte-Fakten korrigiert (compile/audit-Log unveraendert publiziert; export-Log: leeres Original plus ein beim Kopieren hinzugefuegter Newline; nano-Log: eine trailing Leerzeile entfernt).",
+    "path": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/receipt.json",
+    "sha256": "046c4c82a3ceb3ce959ae20c79627eb59070f11657ac0ceaf0f8700c77c5105f",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a2_apply_e0_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/csc-a2-apply-e0.md",
+    "reviewer": "csc-e0-math-review + csc-e0-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2-apply-e0.md",
+    "status": "verified"
+  },
+  "scopeNote": "Eigenvektor-Lemma A2 e0 = 0 · e0 zu e0 = EuclideanSpace.single 0 (1:ℝ) = (1,0) fuer den idealisierten Operator A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) im Modul ContinuousSpectralCertificate §5 (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions); bedingungslose Gleichung, die Nichtnull-Bedingung fuer die Eigenvektor-Interpretation bringen erst weylInsufficient und A2_rayleighAssumption ein. Kernel-Kind ehrlich annotiert (Export: theorem, da lemma als thmInfo elaboriert wird; Queue: lemma aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich, dass ein kompilierter Satz ueber idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen — die algebraische Eigenvektor-Identitaet allein begruendet keine physikalische Uhrenselektion. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz fuer A2_apply_e0 stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17 ausgewählte Deklarationen inklusive A2_apply_e0, 17/17 nur Standardaxiome; modulweite Sauberkeit zusaetzlich ueber den vollstaendigen Kernel-Export mit 56 Records belegt) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise.",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "979416dd77cf1c42",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/csc-a2-apply-e0.html"
   }
 }

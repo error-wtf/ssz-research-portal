@@ -13,6 +13,7 @@ import json
 import math
 import os
 from pathlib import Path
+from portal_shell import migrate_html
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = Path(os.environ.get("BEWEISE_REPO", str(ROOT.parent / "beweise-repo")))
@@ -402,6 +403,7 @@ update();})();
     for marker, value in replacements.items():
         page = page.replace(marker, value)
     assert "@@" not in page, "unresolved page marker"
+    page = migrate_html(page, ROOT, OUT)
     OUT.write_text(page, encoding="utf-8")
     print("PAGE", OUT, len(page.encode("utf-8")), sha(OUT))
     return 0

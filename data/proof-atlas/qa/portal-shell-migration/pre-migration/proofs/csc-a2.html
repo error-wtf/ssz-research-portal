@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>ContinuousSpectralCertificate.A2 – Gegenbeispiel-Operator diag(0,1) auf ℝ²</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHE DEFINITION · KERNEL_AUDITED · GEGENBEISPIEL-OPERATOR DER NEGATIVPROBE · KEINE PHYSIK-AUSSAGE</span>
+<h1><code>ContinuousSpectralCertificate.A2</code></h1>
+<p class="muted">Individuelle Definitionsseite · beweise@<code>91657a9</code> · ContinuousSpectralCertificate.lean:233 (Namespace <code>ContinuousSpectralCertificate</code>, versionierter Operatoren-Ordner <code>eigen/ssz/ergaenzungen/operatoren/979416dd77cf</code>, Domain ssz-versions)<br>
+Quell-SHA-256: <code>979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67</code><br>
+Kernel-Name: <code>ContinuousSpectralCertificate.A2</code> (öffentlich, exakter FullName-Abgleich; Namespace eindeutig — genau eine Quelldatei, siehe Verifikationstabelle)</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/91657a998625fdf77502494b60793dad094ee4cc/eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean#L233">Original-Lean-Quelle</a> ·
+<a href="../data/proof-atlas/kernel-exports/csc_a2.jsonl">Deklarations-Kernel-Export</a> ·
+<a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/receipt.json">Frischer Compile-Nachweis</a> ·
+<a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a> ·
+<a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/axiom-probe-a2.log">Axiom-Probe</a></p></header>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<pre>/-- Der konkrete Gegenbeispiel-Operator: diag(0,1) auf ℝ², also
+A u = (u 1) • e₁. Selbstadjungiert, positiv semidefinit; quadratische
+Form ⟪u, A u⟫_ℝ = (u 1)². -/
+noncomputable def A2 : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ))
+</pre>
+<p class="formula">A2 u = (u 1) · e₁ &nbsp; mit &nbsp; e₁ = <code>EuclideanSpace.single 1 (1:ℝ)</code> = (0,1),<br>
+in 0-indizierten Koordinaten: <strong>A2 (u 0, u 1) = (0, u 1)</strong> — die Matrix <strong>diag(0,1)</strong> bezüglich der Standardbasis (e₀, e₁),<br>
+Quadratform: <strong>⟪u, A2 u⟫_ℝ = (u 1)²</strong> (bewiesen in <code>quadForm_A2</code>).</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+A2 \;=\; (\mathrm{proj}_1)\.{\mathrm{smulRight}}\,(e_1),\qquad
+A2\,u=(u_1)\cdot e_1,\qquad
+A2(u_0,u_1)=(0,u_1),
+\]
+\[
+\langle u, A2\,u\rangle_{\mathbb R}=(u_1)^2,\qquad
+\lambda_{\text{actual}}=\operatorname{rayleighMin} A2 = 0,
+\]
+\[
+\text{Minimiererraum}=\{u \mid u_1=0\},\qquad
+\text{Eigenwerte: } 0 \ (e_0),\ 1 \ (e_1).
+\]</pre></details>
+<p><code>A2</code> ist der <strong>konkrete Gegenbeispiel-Operator</strong> des Moduls <code>ContinuousSpectralCertificate</code> (§5 „Negativprobe"): die stetige lineare Abbildung <code>u ↦ (u 1) · e₁</code> auf <code>EuclideanSpace ℝ (Fin 2)</code> — orthogonal projiziert auf die zweite Koordinatenachse, also <code>diag(0,1)</code> auf ℝ². Sie ist nach Modul-Doc-Kommentar selbstadjungiert und positiv semidefinit (deskriptive Eigenschaft aus dem Quellkommentar, im Modul nicht als eigenes Lemma formalisiert); ihre Eigenwerte sind <strong>0</strong> (Eigenvektor e₀ = (1,0), formal in <code>A2_apply_e0</code>) und <strong>1</strong> (Eigenvektor e₁ = (0,1), formal in <code>weylInsufficient</code>). Die quadratische Form <code>⟪u, A2 u⟫_ℝ = (u 1)²</code> misst das Quadrat der zweiten Koordinate; ihr Minimum auf der Einheitssphäre ist <strong>0</strong>, angenommen genau im Schnitt der Geraden <code>{u | u 1 = 0}</code> mit der Sphäre, also in <code>±e₀</code>; der Minimiererraum der Form auf ℝ² ist die ganze Gerade <code>{u | u 1 = 0}</code> (die u₀-Achse).</p>
+<p>Die mathematische Rolle von <code>A2</code> im Modul ist die einer <strong>annahmefreien Negativprobe</strong>: Für <em>jedes</em> nichtleere endliche Raster <code>G</code>, das die Minimierergerade <code>{u | u 1 = 0}</code> meidet, gilt <code>0 &lt; gridCert A2 G</code> (<code>gridCert_A2_pos</code>), obwohl <code>rayleighMin A2 = 0</code> ist (<code>rayleighMin_A2_eq_zero</code>). Das naive Gate <code>λ_actual ≥ λ_grid_cert</code> ist also <strong>falsch</strong> — ohne jede Abdeckungs-, Lipschitz- oder Fehlerannahme, für beliebig feine endliche Raster (<code>negativeProbe</code>). Das explizite Raster <code>G = {e₁}</code> liefert sogar <code>gridCert = 1</code>, den <em>maximal</em> möglichen Sphärenwert (<code>negativeProbeExplicit</code>). Und <code>weylInsufficient</code> zeigt: allein die Existenz des positiven Eigenwerts μ = 1 genügt nicht — ein einzelner Eigenwert (Weyl) liefert nur die obere Schranke, die Untergrenze braucht die volle Rayleigh-Annahme (Eigenvektor + globale Schranke), die für <code>A2</code> mit μ = 0 sogar <em>bewiesen</em> ist (<code>A2_rayleighAssumption</code>).</p>
+<p>Die Definition selbst verlangt keine Voraussetzung. <code>A2</code> ist <code>noncomputable</code> (wie alle Operatoren auf <code>EuclideanSpace</code> mit der <code>PiLp</code>-Topologie), ein öffentlicher <code>def</code> mit Kernel-Typ <code>EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2)</code>.</p>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Elaborierter Kernel-Typ</td><td><code>ContinuousLinearMap (RingHom.id Real) (EuclideanSpace Real (Fin 2)) (EuclideanSpace Real (Fin 2))</code> im deklarationsbezogenen Export (Kernel-<code>trustLevel=0</code> gemäß <a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/kernel-export-receipt.json">Export-Quittung</a>).</td></tr>
+<tr><td>Namensbindung</td><td>Öffentlicher exakter FullName <code>ContinuousSpectralCertificate.A2</code>; Modul <code>ContinuousSpectralCertificate</code> (Dateistem), Kind <code>def</code>. Kein Private-Override nötig; kein namensgleicher Record in anderen Exportdateien.</td></tr>
+<tr><td>Namespace-Eindeutigkeit</td><td>Der Namespace <code>ContinuousSpectralCertificate</code> wird von genau <strong>einer</strong> Quelldatei deklariert (grep-verifiziert im Evidenz-Receipt); die <code>.audit/altbestand</code>-Kopie ist byte-identisch (gleicher SHA-256, hash-benannt) und keine konkurrierende Fassung. Der FullName <code>ContinuousSpectralCertificate.A2</code> ist damit eindeutig.</td></tr>
+<tr><td>Axiome</td><td>Nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — im transitiven Kernel-DFS des Exports und in der frischen <code>#print axioms</code>-Probe für 17 Deklarationen des Moduls (17/17 nur Standardaxiome, siehe <a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/axiom-probe-a2.log">Axiom-Probe</a>).</td></tr>
+<tr><td>Beweisabhängigkeiten</td><td>Der Kernel-Record von <code>A2</code> listet als unmittelbare Abhängigkeiten <code>EuclideanSpace.proj</code>, <code>EuclideanSpace.single</code>, <code>ContinuousLinearMap.smulRight</code> sowie die compiler-erzeugten Instanz-Prüflemma <code>A2._proof_1</code>, <code>A2._proof_2</code>, <code>A2._proof_3</code> (Literal-/Instanz-Anlagen der Definition). Imports: <code>Mathlib</code> (externe Abhängigkeit, kein eigenes Resultat).</td></tr>
+<tr><td>Frischer Lauf</td><td>Lean v4.35.0-rc4, <code>-DwarningAsError=true</code>: ContinuousSpectralCertificate.lean (import Mathlib) frisch aus der Quelle kompiliert, exit 0; Paket-Pins gegen die hash-gepinnte Strict-Replay-Quittung geprüft.</td></tr>
+<tr><td>Strenger Replay</td><td>Das Modul ist im Volld-Replay als <code>STRENG_NANODA</code> geführt (Eintrag <code>SSZ-Operatoren/ContinuousSpectralCertificate</code>, exit 0, 47 Theoreme nanoda-nachgerechnet, Quell-Hash byte-identisch, Quittung hash-gepinnt). Das ist ein <strong>Modul</strong>-Status; die deklarationsbezogene Evidenz für <code>A2</code> stammt aus dem frischen Compile, der Axiom-Probe und dem Kernel-Export dieser Einheit.</td></tr>
+<tr><td>Mathematischer Review</td><td><span id="review-status" class="ok">Herleitung von zwei unabhängigen Read-only-Reviews geprüft</span>; <a href="../data/proof-atlas/review/csc-a2.md">Review-Dokument</a></td></tr></table></section>
+
+<section id="visualization"><h2>Interaktiver Einheitskreis-Explorer und Raster-Zertifikats-Labor</h2>
+<div class="panel" id="circle-panel"><h3>Einheitskreis-Explorer: Operatorwirkung und quadratische Form</h3>
+<p>Verändere den Winkel θ: der Punkt <code>u = (cos θ, sin θ)</code> läuft auf der Einheitssphäre von ℝ². Die Darstellung zeigt den Operatorpfeil <code>A2 u = (0, u 1)</code> (Projektion auf die u₁-Achse), die <strong>Minimierergerade</strong> <code>{u | u 1 = 0}</code> (grün, die u₀-Achse) und die Eigenvektoren e₀, e₁. Die Anzeige berechnet <code>⟪u, A2 u⟫_ℝ</code> als Skalarprodukt von <code>u</code> mit dem berechneten Operatorbild <code>A2 u = (0, u 1)</code> und stellt es der bewiesenen Formel <code>(u 1)²</code> gegenüber — das Residuum muss (bis auf Gleitkomma-Rundung) null sein (<code>quadForm_A2</code>). Beide Seiten teilen sich die Gleitkomma-Arithmetik des Browsers; das Residuum ist eine Konsistenz-Anzeige, kein unabhängiger Beweis. <code>λ_actual = rayleighMin A2 = 0</code> ist konstant (<code>rayleighMin_A2_eq_zero</code>). Alle Browserwerte sind Gleitkomma-Approximationen (sin/cos), keine Beweise; exakte Werte bei 0°, 90°, 180° und rationalen Punkten sind in der Beispiel-Tabelle unten angegeben.</p>
+<svg id="circle-svg" viewBox="-1.7 -1.7 3.4 3.4" role="img" aria-label="Einheitskreis mit Operatorpfeil A2 u und Minimierergerade">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#78dce8"/></marker></defs>
+<circle cx="0" cy="0" r="1" fill="none" stroke="#31405e" stroke-width="0.012"/>
+<line x1="-1.6" y1="0" x2="1.6" y2="0" stroke="#7ee2a8" stroke-width="0.028"/>
+<line x1="0" y1="-1.6" x2="0" y2="1.6" stroke="#31405e" stroke-width="0.012"/>
+<text x="-1.62" y="0.16" class="label" fill="#7ee2a8">Minimiererraum {u | u 1 = 0}</text>
+<text x="1.32" y="0.16" class="label">u 0</text>
+<text x="0.07" y="-1.5" class="label">u 1</text>
+<circle cx="1" cy="0" r="0.035" fill="none" stroke="#aab7cf" stroke-width="0.012"/>
+<text x="1.06" y="0.14" class="label" fill="#aab7cf">e₀</text>
+<circle cx="0" cy="-1" r="0.035" fill="none" stroke="#aab7cf" stroke-width="0.012"/>
+<text x="0.07" y="-1.08" class="label" fill="#aab7cf">e₁</text>
+<g id="grid-points"></g>
+<line id="proj-line" x1="0" y1="0" x2="0" y2="0" stroke="#aab7cf" stroke-width="0.008" stroke-dasharray="0.05 0.04"/>
+<line id="a2-arrow" x1="0" y1="0" x2="0" y2="0" stroke="#78dce8" stroke-width="0.022" marker-end="url(#arrow)"/>
+<circle id="a2-dot" cx="0" cy="0" r="0.03" fill="#78dce8"/>
+<circle id="u-dot" cx="0" cy="0" r="0.045" fill="#ff7b72"/>
+<text id="u-label" x="0" y="0" class="label" fill="#ff7b72">u</text>
+</svg>
+<div class="controls"><label>θ (Grad) <input id="theta" type="range" min="0" max="360" step="1" value="45"></label>
+<button id="preset-e0" type="button">θ=0° (u=e₀, Minimierer)</button><button id="preset-e1" type="button">θ=90° (u=e₁, Maximalwert)</button><button id="preset-45" type="button">θ=45°</button></div>
+<pre id="circle-calc" class="viz-output" aria-live="polite"></pre></div>
+
+<div class="panel" id="grid-panel"><h3>Raster-Zertifikats-Labor: das naive Gate und die Negativprobe</h3>
+<p>Das Labor verwaltet ein endliches Raster <code>G</code> aus unitären Punkten (zum Vergleich mit <code>λ_actual</code>; <code>gridCert_A2_pos</code> selbst setzt keine Normierung voraus — jedes nichtleere endliche Raster, das die Gerade <code>{u | u 1 = 0}</code> meidet, genügt). Es berechnet <code>gridCert A2 G = min über G von ⟪g, A2 g⟫ = min (g 1)²</code> und prüft das <strong>naive Gate</strong> <code>λ_actual ≥ gridCert</code> mit <code>λ_actual = 0</code>. Die Sätze des Moduls: <code>gridCert_A2_pos</code> (Raster ohne Minimierer → <code>0 &lt; gridCert</code>), <code>negativeProbe</code> (Gate dann falsch, annahmefrei), <code>negativeProbeExplicit</code> (<code>G = {e₁}</code> → <code>gridCert = 1</code>). Beobachte: <em>kein</em> nichtleeres endliches Raster ohne Minimierer-Punkt kann das Gate retten — auch nicht ein beliebig feines.</p>
+<div class="controls"><button id="grid-add" type="button">Aktuellen Punkt (θ) zum Raster hinzufügen</button><button id="grid-e1" type="button">G = {e₁} (negativeProbeExplicit)</button><button id="grid-e0e1" type="button">G = {e₀, e₁} (trifft Minimierer)</button><button id="grid-fine" type="button">Feines Raster: 8 Punkte bei 22,5°+k·45° (meidet Minimierer)</button><button id="grid-clear" type="button">Raster leeren</button></div>
+<pre id="grid-calc" class="viz-output" aria-live="polite"></pre></div>
+<p id="sync-note" class="small muted" aria-live="polite"></p>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die neun Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen verbunden (Zeilennummern der Datei <code>979416dd77cf</code>). Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind byte-exakter Originalquelltext (Volltext der gesamten Datei im Quellenblock unten).</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="8" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<article class="step active"><h3>1. Die Definition von A2 (Zeile 233)</h3>
+<p><code>A2 := (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ))</code>: die stetige lineare Koordinatenprojektion <code>u ↦ u 1</code> (Index 1 — in 0-indizierter Notation die zweite Koordinate), skaliert mit dem Basisvektor <code>e₁ = single 1 1</code>. In 0-indizierten Koordinaten: <code>A2 (u 0, u 1) = (0, u 1)</code> — die Matrix <code>diag(0,1)</code>. Der Explorer zeigt die Operatorwirkung am aktuellen Punkt.</p>
+<pre>/-- Der konkrete Gegenbeispiel-Operator: diag(0,1) auf ℝ², also
+A u = (u 1) • e₁. Selbstadjungiert, positiv semidefinit; quadratische
+Form ⟪u, A u⟫_ℝ = (u 1)². -/
+noncomputable def A2 : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ))
+</pre></article>
+<article class="step"><h3>2. A2_apply: die punktweise Operatorformel (Zeile 236)</h3>
+<p><code>simp [A2, ContinuousLinearMap.smulRight_apply]</code> entfaltet die Definition zu <code>A2 u = (u 1) • single 1 1</code>. Der blaue Pfeil im Explorer ist genau dieser Vektor <code>(0, u 1)</code>.</p>
+<pre>lemma A2_apply (u : EuclideanSpace ℝ (Fin 2)) :
+    A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ) := by
+  simp [A2, ContinuousLinearMap.smulRight_apply]
+</pre></article>
+<article class="step"><h3>3. quadForm_A2: die quadratische Form (Zeile 241)</h3>
+<p>Mit <code>real_inner_smul_right</code> und <code>EuclideanSpace.inner_single_right</code> folgt <code>⟪u, A2 u⟫_ℝ = (u 1)²</code>: das Skalarprodukt zieht den Skalar <code>u 1</code> heraus, und <code>⟪u, e₁⟫ = u 1</code>. Die Anzeige stellt den direkt berechneten Wert gegen <code>(u 1)²</code> — Residuum 0 (bis auf Rundung).</p>
+<pre>/-- Quadratische Form des Gegenbeispiels. -/
+lemma quadForm_A2 (u : EuclideanSpace ℝ (Fin 2)) : ⟪u, A2 u⟫_ℝ = (u 1) ^ 2 := by
+  rw [A2_apply, real_inner_smul_right, EuclideanSpace.inner_single_right, one_mul,
+    conj_trivial, pow_two]
+</pre></article>
+<article class="step"><h3>4. norm_single_one und single_one_ne_zero: Basisvektoren sind Sphärenpunkte (Zeilen 249, 263)</h3>
+<p><code>‖single i 1‖ = 1</code> (über <code>real_inner_self_eq_norm_sq</code> und <code>mul_self_eq_mul_self_iff</code>) und daraus <code>single i 1 ≠ 0</code>. Beides wird für die Eigenvektor-Argumente gebraucht; bei θ=90° ist <code>u = e₁</code> selbst ein Sphärenpunkt.</p>
+<pre>/-- Die Standard-Einheitsvektoren sind Sphärenpunkte. -/
+lemma norm_single_one (i : Fin 2) :
+    ‖(EuclideanSpace.single i (1:ℝ) : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
+  have h2 : ‖EuclideanSpace.single i (1:ℝ)‖ ^ 2 = (1:ℝ) ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq, pow_two, EuclideanSpace.inner_single_left]
+    simp
+  have hnn : 0 ≤ ‖EuclideanSpace.single i (1:ℝ)‖ := norm_nonneg _
+  have h' : ‖EuclideanSpace.single i (1:ℝ)‖ * ‖EuclideanSpace.single i (1:ℝ)‖
+      = (1:ℝ) * 1 := by
+    rw [← pow_two, ← pow_two]
+    exact h2
+  rcases mul_self_eq_mul_self_iff.mp h' with h1 | h1
+  · exact h1
+  · linarith
+
+lemma single_one_ne_zero (i : Fin 2) :
+    EuclideanSpace.single i (1:ℝ) ≠ (0 : EuclideanSpace ℝ (Fin 2)) := by
+  intro h
+  have h1 := norm_single_one i
+  rw [h, norm_zero] at h1
+  norm_num at h1
+</pre></article>
+<article class="step"><h3>5. A2_apply_e0: e₀ ist Eigenvektor zum Eigenwert 0 (Zeile 271)</h3>
+<p><code>A2 e₀ = (e₀ 1) • e₁ = 0 • e₁ = 0 = 0 • e₀</code>, denn die Koordinate von <code>e₀ = single 0 1 = (1,0)</code> an Index 1 ist 0. Im Explorer bei θ=0°: der Operatorpfeil verschwindet — <code>A2 u = 0</code>.</p>
+<pre>/-- e₀ ist Eigenvektor zum Eigenwert 0. -/
+lemma A2_apply_e0 :
+    A2 (EuclideanSpace.single 0 (1:ℝ)) = (0:ℝ) • EuclideanSpace.single 0 (1:ℝ) := by
+  rw [A2_apply]
+  simp
+</pre></article>
+<article class="step"><h3>6. A2_rayleighAssumption: die Rayleigh-Annahme ist für A2 mit μ=0 BEWIESEN (Zeile 278)</h3>
+<p>Die Struktur <code>RayleighAssumption A μ</code> verlangt (i) einen Eigenvektor zu μ und (ii) die globale untere Schranke <code>μ·‖u‖² ≤ ⟪u, A u⟫</code> für alle u. Für <code>A2</code>, μ=0 beides nachgewiesen: e₀ als Eigenvektor (Schritt 5) und <code>0 ≤ (u 1)²</code> via <code>sq_nonneg</code> nach <code>quadForm_A2</code>. Die Beweislast ist hier also <em>erfüllt</em>, nicht angenommen.</p>
+<pre>/-- Die Rayleigh-Annahme ist für A2 mit μ = 0 ERFÜLLT — die Brücke ist
+somit für den Gegenbeispiel-Operator eine bewiesene Instanz, keine Annahme. -/
+lemma A2_rayleighAssumption : RayleighAssumption A2 0 :=
+  ⟨⟨EuclideanSpace.single 0 (1:ℝ), single_one_ne_zero 0, A2_apply_e0⟩,
+   fun u =&gt; by
+    rw [quadForm_A2]
+    simpa using sq_nonneg (u 1)⟩
+</pre></article>
+<article class="step"><h3>7. rayleighMin_A2_eq_zero: λ_actual = 0 (Zeile 286)</h3>
+<p>Die Brücke <code>rayleighMin_eq_of_rayleighAssumption</code> (Weyl-Hälfte: Eigenwert ⟹ λ ≤ μ; Rayleigh-Hälfte: globale Schranke ⟹ μ ≤ λ) liefert <code>rayleighMin A2 = 0</code>; die Sphären-Existenz <code>∃ w, ‖w‖ = 1</code> wird durch <code>e₁</code> bezeugt. Im Explorer bei θ=0° erreicht die quadratische Form genau diesen Wert 0.</p>
+<pre>/-- λ_actual für den Gegenbeispiel-Operator ist 0 (via Brücke: e₀ ist
+Eigenvektor zum Wert 0 mit globaler Schranke (u 1)² ≥ 0). -/
+lemma rayleighMin_A2_eq_zero : rayleighMin A2 = 0 :=
+  rayleighMin_eq_of_rayleighAssumption A2 A2_rayleighAssumption
+    ⟨EuclideanSpace.single 1 (1:ℝ), norm_single_one 1⟩
+</pre></article>
+<article class="step"><h3>8. gridCert_A2_pos, negativeProbe, negativeProbeExplicit: kein endliches Raster zertifiziert eine Untergrenze (Zeilen 292, 319, 331)</h3>
+<p>Ist <code>G</code> nichtleer und meidet <code>G</code> die Gerade <code>{u | u 1 = 0}</code>, so ist jeder Rasterwert <code>(g 1)²</code> strikt positiv, also auch das endliche Minimum <code>gridCert A2 G &gt; 0</code> — während <code>λ_actual = 0</code> ist. Das naive Gate <code>λ_actual ≥ gridCert</code> ist damit <strong>falsch</strong>, ohne jede Zusatzannahme. Das explizite Raster <code>G = {e₁}</code> treibt es auf die Spitze: <code>gridCert = 1</code> (Maximum!), <code>λ_actual = 0</code>. Im Raster-Labor nachstellbar.</p>
+<pre>/-- Für ein nichtleeres endliches Raster, das die Gerade {u | u 1 = 0}
+meidet, ist λ_grid_cert strikt positiv. -/
+theorem gridCert_A2_pos {G : Finset (EuclideanSpace ℝ (Fin 2))} (hG : G.Nonempty)
+    (hmiss : ∀ u ∈ G, u 1 ≠ 0) : 0 &lt; gridCert A2 G := by
+  have hQne : (G.image fun u =&gt; ⟪u, A2 u⟫_ℝ).Nonempty := hG.image _
+  obtain ⟨m, hmQ, hmin⟩ : ∃ m ∈ G.image (fun u =&gt; ⟪u, A2 u⟫_ℝ),
+      ∀ x ∈ G.image (fun u =&gt; ⟪u, A2 u⟫_ℝ), m ≤ x :=
+    ⟨(G.image fun u =&gt; ⟪u, A2 u⟫_ℝ).min' hQne, Finset.min'_mem _ hQne,
+      fun x hx =&gt; Finset.min'_le _ x hx⟩
+  obtain ⟨u₀, hu₀G, hq₀⟩ := Finset.mem_image.mp hmQ
+  have hpos : 0 &lt; m := by
+    rw [← hq₀, quadForm_A2]
+    exact sq_pos_of_ne_zero (hmiss u₀ hu₀G)
+  have heq : gridCert A2 G = m := by
+    simp only [gridCert]
+    exact le_antisymm (csInf_le (bddBelow_coe _) (Finset.mem_coe.mpr hmQ))
+      (le_csInf (Finset.coe_nonempty.mpr hQne)
+        fun x hx =&gt; hmin x (Finset.mem_coe.mp hx))
+  rw [heq]
+  exact hpos
+
+/-- **Negativprobe (annahmefrei, für beliebiges endliches Raster):**
+Für jedes nichtleere endliche Raster G, das die Gerade {u | u 1 = 0}
+meidet, gilt 0 &lt; λ_grid_cert, aber λ_actual = 0. Das naive Gate
+λ_actual ≥ λ_grid_cert ist also FALSCH — ohne jede Abdeckungs-,
+Lipschitz- oder Fehlerannahme. Feinere endliche Raster ändern daran
+nichts: der Minimierer liegt auf der gemiedenen Geraden, jede endliche
+Punktmenge daneben erzeugt ein streng positives, aber ungültiges
+„Zertifikat“. -/
+theorem negativeProbe {G : Finset (EuclideanSpace ℝ (Fin 2))} (hG : G.Nonempty)
+    (hmiss : ∀ u ∈ G, u 1 ≠ 0) :
+    0 &lt; gridCert A2 G ∧ ¬ (rayleighMin A2 ≥ gridCert A2 G) := by
+  refine ⟨gridCert_A2_pos hG hmiss, ?_⟩
+  intro hc
+  rw [rayleighMin_A2_eq_zero] at hc
+  exact lt_irrefl (gridCert A2 G)
+    (lt_of_le_of_lt hc (gridCert_A2_pos hG hmiss))
+
+/-- Konkretes positives Raster: G = {e₁} (unitär). Dann ist
+λ_grid_cert = 1 (der maximal mögliche Wert!), λ_actual = 0, und das
+naive Gate scheitert: 0 ≥ 1 ist falsch. -/
+theorem negativeProbeExplicit :
+    0 &lt; gridCert A2 {EuclideanSpace.single 1 (1:ℝ)} ∧
+    rayleighMin A2 = 0 ∧
+    ¬ (rayleighMin A2 ≥ gridCert A2 {EuclideanSpace.single 1 (1:ℝ)}) := by
+  have hcert : gridCert A2 {EuclideanSpace.single 1 (1:ℝ)} = 1 := by
+    have himg : ({EuclideanSpace.single 1 (1:ℝ)} : Finset _).image
+        (fun u =&gt; ⟪u, A2 u⟫_ℝ) = {(1:ℝ)} := by
+      rw [Finset.image_singleton, quadForm_A2, single11_apply]
+      simp
+    simp only [gridCert, himg, Finset.coe_singleton, csInf_singleton]
+  refine ⟨by rw [hcert]; norm_num, rayleighMin_A2_eq_zero, ?_⟩
+  intro hc
+  rw [rayleighMin_A2_eq_zero, hcert] at hc
+  norm_num at hc
+</pre></article>
+<article class="step"><h3>9. weylInsufficient: ein einzelner Eigenwert genügt nicht (Zeile 350)</h3>
+<p><code>A2</code> hat den positiven Eigenwert μ = 1 (Eigenvektor e₁: <code>A2 e₁ = 1 • e₁</code> via <code>single11_apply</code>), aber <code>rayleighMin A2 = 0 &lt; 1</code>. Weyl allein liefert nur die obere Schranke <code>λ ≤ μ</code>; für die Untergrenze braucht es die volle Rayleigh-Annahme aus Schritt 6. Im Explorer bei θ=90°: <code>u = e₁</code>, der Operatorpfeil fällt mit dem Ortsvektor zusammen (Eigenvektor), und trotzdem ist λ_actual = 0.</p>
+<pre>/-- **Weyl allein genügt nicht:** A2 hat den positiven Eigenwert μ = 1
+(Eigenvektor e₁), aber λ_actual = 0 &lt; 1. Ein Eigenwert liefert nur die
+obere Schranke (rayleighMin_le_of_eigenvalue); die Untergrenzen-Brücke
+braucht die volle Rayleigh-Annahme (Eigenvektor + globale Schranke). -/
+theorem weylInsufficient :
+    ∃ v : EuclideanSpace ℝ (Fin 2), v ≠ 0 ∧ A2 v = (1:ℝ) • v ∧ rayleighMin A2 &lt; 1 := by
+  refine ⟨EuclideanSpace.single 1 (1:ℝ), single_one_ne_zero 1, ?_, ?_⟩
+  · rw [A2_apply, single11_apply, one_smul]
+  · rw [rayleighMin_A2_eq_zero]
+    norm_num
+</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Numerische Beispiele (exakte Werte)</h3>
+<table><tr><th>Größe</th><th>Wert</th><th>Formaler Bezug</th></tr>
+<tr><td>u = e₀ = (1,0)</td><td>A2 u = 0, ⟪u, A2 u⟫ = 0 = λ_actual</td><td><code>A2_apply_e0</code>, <code>rayleighMin_A2_eq_zero</code></td></tr>
+<tr><td>u = e₁ = (0,1)</td><td>A2 u = e₁, ⟪u, A2 u⟫ = 1 (Maximum auf der Sphäre)</td><td><code>A2_apply</code>, <code>quadForm_A2</code>, <code>single11_apply</code></td></tr>
+<tr><td>u = (3/5, 4/5) (‖u‖ = 1)</td><td>⟪u, A2 u⟫ = (4/5)² = 16/25 = 0,64 (exakt rational)</td><td><code>quadForm_A2</code></td></tr>
+<tr><td>u = (5/13, 12/13) (‖u‖ = 1)</td><td>⟪u, A2 u⟫ = (12/13)² = 144/169 (exakt rational)</td><td><code>quadForm_A2</code></td></tr>
+<tr><td>Raster G = {e₁}</td><td>gridCert A2 G = 1; Gate 0 ≥ 1 falsch</td><td><code>negativeProbeExplicit</code></td></tr>
+<tr><td>Raster G = {e₀, e₁}</td><td>gridCert A2 G = 0; Gate trivial wahr (Raster trifft Minimierer)</td><td><code>gridCert</code> (Definition), <code>gridCert_A2_pos</code> nicht anwendbar</td></tr>
+<tr><td>Eigenwert μ = 1</td><td>existiert (Eigenvektor e₁), aber λ_actual = 0 &lt; 1</td><td><code>weylInsufficient</code></td></tr></table>
+<p>Die rationalen Beispiele sind exakt nachgerechnet (Brüche); die Browser-Anzeige rundet auf 12 Stellen. Sie sind Beispiele, keine zusätzlichen formalen Beweise.</p></div>
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><strong>u auf der Minimierergeraden</strong> (u 1 = 0, θ = 0° oder 180°): quadratische Form = 0 = λ_actual, Operatorpfeil <code>A2 u = 0</code> verschwindet; jedes Raster, das einen solchen Punkt enthält, hat <code>gridCert = 0</code> und das naive Gate gilt trivial.</li>
+<li><strong>θ = 90°</strong> (u = e₁): Maximalwert 1 der quadratischen Form auf der Einheitssphäre; zugleich Eigenvektor zum Eigenwert 1 — Maximum und Eigenwert fallen hier zusammen, das Minimum liegt woanders.</li>
+<li><strong>Beliebig feines endliches Raster ohne Minimierer-Punkt</strong>: <code>gridCert &gt; 0</code> bleibt strikt positiv und das Gate bleibt falsch — Verfeinerung des Rasters allein rettet das naive Gate nicht (<code>negativeProbe</code>, annahmefrei). Erst die drei offengelegten Zusatzannahmen des korrigierten Gates (<code>lipGate</code>: Erreichbarkeit, Cover-Radius h, Lipschitz-Schranke L) liefern <code>λ_actual ≥ gridCert − L·h</code>.</li>
+<li><strong>Nicht-unitäre Rasterpunkte</strong>: <code>gridCert_A2_pos</code> setzt keine Normierung voraus — <code>(g 1)² &gt; 0</code> für jeden Rasterpunkt genügt. Das Labor verwendet aus Vergleichsgründen unitäre Punkte.</li>
+<li><strong>Leeres Raster</strong>: die Sätze verlangen <code>G.Nonempty</code>; das Labor zeigt für ein leeres Raster <code>n/a</code> und macht keine Aussage über <code>sInf</code> der leeren Menge.</li></ul></div>
+</div>
+<div class="panel"><h3>Scope: idealisierter Operator, keine Physik- oder Produktionsketten-Aussage</h3>
+<p>Der Modulkommentar von <code>ContinuousSpectralCertificate</code> erklärt ausdrücklich: <em>„Kein Fit, kein sorry, keine Axiom-Injektion; Originaldateien werden nicht berührt (Research Integrity, RESEARCH_INTEGRITY_NO_FITTING_NO_CIRCULARITY.md §5/§7: ein kompilierter Satz über idealisierte Eingaben zertifiziert keine reale Produktionskette — genau deshalb wird hier auch keine behauptet)."</em> <code>A2</code> ist ein idealisierter Operator auf ℝ²; die Negativprobe ist eine mathematische Aussage über endliche Raster und Rayleigh-Quotienten. Diese Seite behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen und keine empirische Bestätigung irgendwelcher Physikketten. Der Namespace <code>ContinuousSpectralCertificate</code> ist eindeutig (genau eine Quelldatei; die <code>.audit/altbestand</code>-Kopie ist byte-identisch). Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise.</p></div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel"><button id="copy-proof" type="button">Lean-Quelltext kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">/-
+§16 ContinuousSpectralCertificate — beweisbares globales Eigenwert- und
+Rayleigh-Untergrenzengate und Negativprobe ohne Abdeckungs- oder
+Fehlerannahme.
+
+Umgebung (WORKSTATE.md): offline geprüft mit Lean 4.35.0-rc4, Mathlib
+2da3ab0a20dc0c66f56a557e37df39f7d36cb953. Kein Fit, kein sorry, keine
+Axiom-Injektion; Originaldateien werden nicht berührt (Research Integrity,
+RESEARCH_INTEGRITY_NO_FITTING_NO_CIRCULARITY.md §5/§7: ein kompilierter
+Satz über idealisierte Eingaben zertifiziert keine reale Produktionskette —
+genau deshalb wird hier auch keine behauptet).
+
+Inhalt:
+  1. λ_actual := Rayleigh-Minimum (sInf über die Einheitssphäre, homogen),
+     λ_grid_cert := Minimum über ein endliches Raster.
+  2. Annahmefreies globales Gate: λ_actual ≥ c genau dann, wenn die
+     Quadratform überall durch c·‖u‖² kontrolliert wird (Definitionsebene).
+  3. Unterscheidung Weyl/Rayleigh: ein einzelner Eigenwert (Weyl) liefert
+     nur λ_actual ≤ μ; die explizit ausgewiesene Rayleigh-Annahme
+     (Eigenvektor + globale Schranke) ist die Brücke zu λ_actual = μ.
+  4. Zentrale annahmefreie Aussage: das Raster-Minimum ist stets eine
+     OBERE Schranke für λ_actual (rayleighMin_le_gridCert).
+  5. Korrigiertes Gate λ_actual ≥ λ_grid_cert − L·h NUR unter drei
+     offengelegten Annahmen: Erreichbarkeit des Infinums, Cover-Radius h,
+     Lipschitz-Schranke L auf der Sphäre.
+  6. Negativprobe (annahmefrei): für A = diag(0,1) auf ℝ² ist
+     λ_actual = 0, und für JEDES nichtleere endliche Raster, das den
+     Minimiererraum {u | u 1 = 0} meidet, gilt λ_grid_cert &gt; 0; das naive
+     Gate λ_actual ≥ λ_grid_cert ist also falsch — ohne jede Abdeckungs-,
+     Lipschitz- oder Fehlerannahme, für beliebig feine endliche Raster.
+     Ein positives Raster allein zertifiziert nichts nach unten.
+-/
+import Mathlib
+
+open scoped InnerProductSpace
+
+namespace ContinuousSpectralCertificate
+
+/-- Jedes endliche reelle Punktset ist nach unten beschränkt. -/
+lemma bddBelow_coe (Q : Finset ℝ) : BddBelow (↑Q : Set ℝ) := by
+  rcases Q.eq_empty_or_nonempty with h0 | hne
+  · refine ⟨0, fun y hy =&gt; ?_⟩
+    simp [h0] at hy
+  · obtain ⟨m, -, hmin⟩ : ∃ m ∈ Q, ∀ x ∈ Q, m ≤ x :=
+      ⟨Q.min' hne, Finset.min'_mem Q hne, fun x hx =&gt; Finset.min'_le Q x hx⟩
+    exact ⟨m, fun y hy =&gt; hmin y (Finset.mem_coe.mp hy)⟩
+
+/-! ## 1. λ_actual, λ_grid_cert und das annahmefreie globale Gate -/
+
+section RayleighGate
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- λ_actual: das konkret definierte Rayleigh-Minimum — Infimum der Werte
+⟪u, A u⟫_ℝ über die Einheitssphäre. Wegen der Homogenität der quadratischen
+Form (quadForm_smul) ist dies das Infimum des Rayleigh-Quotienten
+⟪u, A u⟫_ℝ / ‖u‖² über alle u ≠ 0. -/
+noncomputable def rayleighMin (A : E →L[ℝ] E) : ℝ :=
+  sInf ((fun u =&gt; ⟪u, A u⟫_ℝ) '' {u : E | ‖u‖ = 1})
+
+/-- λ_grid_cert: Minimalwert der quadratischen Form über ein endliches
+Raster G (auf unitärem G ist dies das Rayleigh-Minimum des Rasters). -/
+noncomputable def gridCert (A : E →L[ℝ] E) (G : Finset E) : ℝ :=
+  sInf (↑(G.image fun u =&gt; ⟪u, A u⟫_ℝ) : Set ℝ)
+
+/-- Homogenität der quadratischen Form (Sphäre vs. Quotient). -/
+lemma quadForm_smul (A : E →L[ℝ] E) (t : ℝ) (u : E) :
+    ⟪t • u, A (t • u)⟫_ℝ = t * t * ⟪u, A u⟫_ℝ := by
+  rw [map_smul, real_inner_smul_left, real_inner_smul_right]
+  ring
+
+omit [InnerProductSpace ℝ E] in
+lemma norm_ne_zero_of_ne_zero {u : E} (hu : u ≠ 0) : ‖u‖ ≠ 0 := by
+  intro h
+  rw [norm_eq_zero] at h
+  exact hu h
+
+/-- Der auf ‖u‖⁻¹ skalierte Vektor liegt auf der Einheitssphäre. -/
+lemma norm_smul_inv_self {u : E} (hu : u ≠ 0) : ‖(‖u‖⁻¹ : ℝ) • u‖ = 1 := by
+  have hnu : ‖u‖ ≠ 0 := norm_ne_zero_of_ne_zero hu
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.2 (norm_nonneg u)),
+    inv_mul_cancel₀ hnu]
+
+/-- Die Sphärenwerte der quadratischen Form sind nach unten beschränkt
+(Stetigkeit des stetigen linearen Operators). -/
+lemma rayleighMin_bddBelow (A : E →L[ℝ] E) :
+    BddBelow ((fun u =&gt; ⟪u, A u⟫_ℝ) '' {u : E | ‖u‖ = 1}) := by
+  refine ⟨-‖A‖, fun y hy =&gt; ?_⟩
+  obtain ⟨u, hu, rfl⟩ := hy
+  have h1 : |⟪u, A u⟫_ℝ| ≤ ‖u‖ * ‖A u‖ := abs_real_inner_le_norm u (A u)
+  have h2 : ‖A u‖ ≤ ‖A‖ * ‖u‖ := ContinuousLinearMap.le_opNorm A u
+  rw [hu] at h1 h2
+  have hq : -|⟪u, A u⟫_ℝ| ≤ ⟪u, A u⟫_ℝ := by
+    rcases le_total 0 (⟪u, A u⟫_ℝ) with h | h
+    · linarith [abs_of_nonneg h]
+    · linarith [abs_of_nonpos h]
+  linarith
+
+/-- λ_actual liegt unter jedem Sphärenwert. -/
+lemma rayleighMin_le (A : E →L[ℝ] E) {u : E} (hu : ‖u‖ = 1) :
+    rayleighMin A ≤ ⟪u, A u⟫_ℝ := by
+  exact csInf_le (rayleighMin_bddBelow A) (Set.mem_image_of_mem _ hu)
+
+/-- λ_actual ≤ Rayleigh-Quotient an jeder nichttrivialen Stelle. -/
+lemma rayleighMin_le_quotient (A : E →L[ℝ] E) {u : E} (hu : u ≠ 0) :
+    rayleighMin A ≤ ⟪u, A u⟫_ℝ / ‖u‖ ^ 2 := by
+  have hnu : ‖u‖ ≠ 0 := norm_ne_zero_of_ne_zero hu
+  refine le_trans (rayleighMin_le A (norm_smul_inv_self hu)) ?_
+  have hval : (‖u‖⁻¹ : ℝ) * ‖u‖⁻¹ * ⟪u, A u⟫_ℝ = ⟪u, A u⟫_ℝ / ‖u‖ ^ 2 := by
+    field_simp
+  rw [quadForm_smul, hval]
+
+/-- Globale Untergrenze: eine einheitliche Quadratform-Untergrenze liefert
+c ≤ λ_actual (annahmefrei, reine Definitionslogik). -/
+lemma le_rayleighMin_of_forall (A : E →L[ℝ] E) {c : ℝ}
+    (hglob : ∀ u : E, c * ‖u‖ ^ 2 ≤ ⟪u, A u⟫_ℝ) (hne : ∃ w : E, ‖w‖ = 1) :
+    c ≤ rayleighMin A := by
+  obtain ⟨w, hw⟩ := hne
+  refine le_csInf ⟨⟪w, A w⟫_ℝ, Set.mem_image_of_mem _ hw⟩ ?_
+  rintro y ⟨x, hx, rfl⟩
+  rw [Set.mem_ofPred_eq] at hx
+  simpa [hx] using hglob x
+
+/-- **Das globale Rayleigh-Untergrenzengate (annahmefrei):**
+λ_actual ≥ c genau dann, wenn die quadratische Form überall durch
+c·‖u‖² kontrolliert wird. Ohne diese punktweise Kontrolle über den
+ganz Raum gibt es kein beweisbares globales Untergrenzengate — siehe
+die Negativprobe für endliche Raster. -/
+theorem rayleighMin_ge_iff (A : E →L[ℝ] E) (c : ℝ) (hne : ∃ w : E, ‖w‖ = 1) :
+    c ≤ rayleighMin A ↔ ∀ u : E, c * ‖u‖ ^ 2 ≤ ⟪u, A u⟫_ℝ := by
+  constructor
+  · intro hc u
+    rcases eq_or_ne u 0 with h0 | h0
+    · subst h0
+      simp
+    · have hnu : ‖u‖ ≠ 0 := norm_ne_zero_of_ne_zero h0
+      have hq := rayleighMin_le_quotient A h0
+      have h2 : c * ‖u‖ ^ 2 ≤ (⟪u, A u⟫_ℝ / ‖u‖ ^ 2) * ‖u‖ ^ 2 :=
+        mul_le_mul_of_nonneg_right (le_trans hc hq) (sq_nonneg ‖u‖)
+      rwa [div_mul_cancel₀ (⟪u, A u⟫_ℝ) (pow_ne_zero 2 hnu)] at h2
+  · exact fun hglob =&gt; le_rayleighMin_of_forall A hglob hne
+
+/-! ## 2. Weyl- vs. Rayleigh-Annahme und die Brücke -/
+
+/-- **Weyl-Richtung:** ein einzelner Eigenwert μ liefert nur die OBERE
+Schranke λ_actual ≤ μ. Aus „μ ist Eigenwert“ folgt keine Untergrenze. -/
+theorem rayleighMin_le_of_eigenvalue (A : E →L[ℝ] E) (μ : ℝ)
+    (h : ∃ v : E, v ≠ 0 ∧ A v = μ • v) : rayleighMin A ≤ μ := by
+  obtain ⟨v, hv0, hv⟩ := h
+  have hnv : ‖v‖ ≠ 0 := norm_ne_zero_of_ne_zero hv0
+  refine le_trans (rayleighMin_le A (norm_smul_inv_self hv0)) ?_
+  have hval : (‖v‖⁻¹ : ℝ) * ‖v‖⁻¹ * ⟪v, A v⟫_ℝ = μ := by
+    rw [hv, real_inner_smul_right, real_inner_self_eq_norm_sq]
+    field_simp
+  rw [quadForm_smul, hval]
+
+/-- **Explizit ausgewiesene Rayleigh-Annahme** (Beweislast offen gelegt,
+nicht axiomatisch injiziert): μ ist Eigenwert UND globale untere Schranke
+der quadratischen Form. Im endlich-dimensionalen Fall ist dies für den
+kleinsten Eigenwert eines selbstadjungierten Operators ein Satz
+(Rayleigh-Ritz); hier wird die Last explizit getragen und für den
+konkreten Gegenbeispiel-Operator auch nachgewiesen. -/
+structure RayleighAssumption (A : E →L[ℝ] E) (μ : ℝ) : Prop where
+  /-- Es gibt einen Eigenvektor zum Wert μ. -/
+  eigvec : ∃ v : E, v ≠ 0 ∧ A v = μ • v
+  /-- μ ist globale untere Schranke der quadratischen Form. -/
+  lower : ∀ u : E, μ * ‖u‖ ^ 2 ≤ ⟪u, A u⟫_ℝ
+
+/-- **Brücke:** unter der Rayleigh-Annahme ist λ_actual = μ.
+(Weyl-Hälfte: Eigenwert ⟹ λ ≤ μ; Rayleigh-Hälfte: globale Schranke
+⟹ μ ≤ λ. Beide Richtungen sind oben annahmefrei bewiesen.) -/
+theorem rayleighMin_eq_of_rayleighAssumption (A : E →L[ℝ] E) {μ : ℝ}
+    (h : RayleighAssumption A μ) (hne : ∃ w : E, ‖w‖ = 1) :
+    rayleighMin A = μ :=
+  le_antisymm (rayleighMin_le_of_eigenvalue A μ h.eigvec)
+    (le_rayleighMin_of_forall A h.lower hne)
+
+/-! ## 3. Rasterzertifikat: nur obere Schranke (annahmefrei) -/
+
+/-- λ_grid_cert liegt unter jedem Rasterwert. -/
+lemma gridCert_le (A : E →L[ℝ] E) {G : Finset E} {u : E} (hu : u ∈ G) :
+    gridCert A G ≤ ⟪u, A u⟫_ℝ := by
+  have hmem : ⟪u, A u⟫_ℝ ∈ ↑(G.image fun w =&gt; ⟪w, A w⟫_ℝ : Finset ℝ) :=
+    Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨u, hu, rfl⟩)
+  exact csInf_le (bddBelow_coe _) hmem
+
+/-- **Zentrale annahmefreie Aussage:** das Raster-Minimum ist eine OBERE
+Schranke für λ_actual. Als untere Schranke kann ein endliches Raster ohne
+Zusatzannahmen niemals dienen (Negativprobe, §5). -/
+theorem rayleighMin_le_gridCert (A : E →L[ℝ] E) {G : Finset E} (hG : G.Nonempty)
+    (hunit : ∀ u ∈ G, ‖u‖ = 1) : rayleighMin A ≤ gridCert A G := by
+  obtain ⟨x, hx⟩ := hG.image fun u =&gt; ⟪u, A u⟫_ℝ
+  refine le_csInf ⟨x, Finset.mem_coe.mpr hx⟩ ?_
+  rintro y hy
+  obtain ⟨u, huG, huv⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hy)
+  rw [← huv]
+  exact rayleighMin_le A (hunit u huG)
+
+/-! ## 4. Korrigiertes Gate λ_actual ≥ λ_grid_cert − L·h
+(nur unter drei offengelegten Annahmen) -/
+
+/-- **Korrigiertes Gate:** unter (i) Erreichbarkeit des Infinums auf der
+Sphäre, (ii) Cover-Radius h (jeder Sphärenpunkt liegt nahe am Raster),
+(iii) Lipschitz-Schranke L der quadratischen Form auf der Sphäre gilt
+λ_actual ≥ λ_grid_cert − L·h. Diese drei Annahmen (Abdeckung, Lipschitz,
+Erreichbarkeit) sind genau die Beweislast, die §§14–16,22 separat
+nachweisen verlangen — das naive Gate ohne sie ist falsch (§5). -/
+theorem lipGate (A : E →L[ℝ] E) {G : Finset E} {L h : ℝ} (hL : 0 ≤ L)
+    (hunit : ∀ u ∈ G, ‖u‖ = 1)
+    (hcover : ∀ w : E, ‖w‖ = 1 → ∃ g ∈ G, dist w g ≤ h)
+    (hLip : ∀ w₁ w₂ : E, ‖w₁‖ = 1 → ‖w₂‖ = 1 →
+        |⟪w₁, A w₁⟫_ℝ - ⟪w₂, A w₂⟫_ℝ| ≤ L * dist w₁ w₂)
+    (hatt : ∃ v : E, ‖v‖ = 1 ∧ rayleighMin A = ⟪v, A v⟫_ℝ) :
+    rayleighMin A ≥ gridCert A G - L * h := by
+  obtain ⟨v, hv1, hvq⟩ := hatt
+  obtain ⟨g, hgG, hgd⟩ := hcover v hv1
+  have hgc : gridCert A G ≤ ⟪g, A g⟫_ℝ := gridCert_le A hgG
+  obtain ⟨hl1, -⟩ := abs_le.mp (hLip v g hv1 (hunit g hgG))
+  calc rayleighMin A = ⟪v, A v⟫_ℝ := hvq
+    _ ≥ ⟪g, A g⟫_ℝ - L * dist v g := by linarith
+    _ ≥ gridCert A G - L * h := by
+        have hmul : L * dist v g ≤ L * h := mul_le_mul_of_nonneg_left hgd hL
+        linarith
+
+end RayleighGate
+
+/-! ## 5. Negativprobe: A = diag(0,1) auf ℝ² — kein endliches Raster
+zertifiziert eine positive Untergrenze (annahmefrei) -/
+
+/-- Der konkrete Gegenbeispiel-Operator: diag(0,1) auf ℝ², also
+A u = (u 1) • e₁. Selbstadjungiert, positiv semidefinit; quadratische
+Form ⟪u, A u⟫_ℝ = (u 1)². -/
+noncomputable def A2 : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ))
+
+lemma A2_apply (u : EuclideanSpace ℝ (Fin 2)) :
+    A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ) := by
+  simp [A2, ContinuousLinearMap.smulRight_apply]
+
+/-- Quadratische Form des Gegenbeispiels. -/
+lemma quadForm_A2 (u : EuclideanSpace ℝ (Fin 2)) : ⟪u, A2 u⟫_ℝ = (u 1) ^ 2 := by
+  rw [A2_apply, real_inner_smul_right, EuclideanSpace.inner_single_right, one_mul,
+    conj_trivial, pow_two]
+
+lemma single11_apply : (EuclideanSpace.single 1 (1:ℝ) : EuclideanSpace ℝ (Fin 2)) 1 = 1 := by
+  simp
+
+/-- Die Standard-Einheitsvektoren sind Sphärenpunkte. -/
+lemma norm_single_one (i : Fin 2) :
+    ‖(EuclideanSpace.single i (1:ℝ) : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
+  have h2 : ‖EuclideanSpace.single i (1:ℝ)‖ ^ 2 = (1:ℝ) ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq, pow_two, EuclideanSpace.inner_single_left]
+    simp
+  have hnn : 0 ≤ ‖EuclideanSpace.single i (1:ℝ)‖ := norm_nonneg _
+  have h' : ‖EuclideanSpace.single i (1:ℝ)‖ * ‖EuclideanSpace.single i (1:ℝ)‖
+      = (1:ℝ) * 1 := by
+    rw [← pow_two, ← pow_two]
+    exact h2
+  rcases mul_self_eq_mul_self_iff.mp h' with h1 | h1
+  · exact h1
+  · linarith
+
+lemma single_one_ne_zero (i : Fin 2) :
+    EuclideanSpace.single i (1:ℝ) ≠ (0 : EuclideanSpace ℝ (Fin 2)) := by
+  intro h
+  have h1 := norm_single_one i
+  rw [h, norm_zero] at h1
+  norm_num at h1
+
+/-- e₀ ist Eigenvektor zum Eigenwert 0. -/
+lemma A2_apply_e0 :
+    A2 (EuclideanSpace.single 0 (1:ℝ)) = (0:ℝ) • EuclideanSpace.single 0 (1:ℝ) := by
+  rw [A2_apply]
+  simp
+
+/-- Die Rayleigh-Annahme ist für A2 mit μ = 0 ERFÜLLT — die Brücke ist
+somit für den Gegenbeispiel-Operator eine bewiesene Instanz, keine Annahme. -/
+lemma A2_rayleighAssumption : RayleighAssumption A2 0 :=
+  ⟨⟨EuclideanSpace.single 0 (1:ℝ), single_one_ne_zero 0, A2_apply_e0⟩,
+   fun u =&gt; by
+    rw [quadForm_A2]
+    simpa using sq_nonneg (u 1)⟩
+
+/-- λ_actual für den Gegenbeispiel-Operator ist 0 (via Brücke: e₀ ist
+Eigenvektor zum Wert 0 mit globaler Schranke (u 1)² ≥ 0). -/
+lemma rayleighMin_A2_eq_zero : rayleighMin A2 = 0 :=
+  rayleighMin_eq_of_rayleighAssumption A2 A2_rayleighAssumption
+    ⟨EuclideanSpace.single 1 (1:ℝ), norm_single_one 1⟩
+
+/-- Für ein nichtleeres endliches Raster, das die Gerade {u | u 1 = 0}
+meidet, ist λ_grid_cert strikt positiv. -/
+theorem gridCert_A2_pos {G : Finset (EuclideanSpace ℝ (Fin 2))} (hG : G.Nonempty)
+    (hmiss : ∀ u ∈ G, u 1 ≠ 0) : 0 &lt; gridCert A2 G := by
+  have hQne : (G.image fun u =&gt; ⟪u, A2 u⟫_ℝ).Nonempty := hG.image _
+  obtain ⟨m, hmQ, hmin⟩ : ∃ m ∈ G.image (fun u =&gt; ⟪u, A2 u⟫_ℝ),
+      ∀ x ∈ G.image (fun u =&gt; ⟪u, A2 u⟫_ℝ), m ≤ x :=
+    ⟨(G.image fun u =&gt; ⟪u, A2 u⟫_ℝ).min' hQne, Finset.min'_mem _ hQne,
+      fun x hx =&gt; Finset.min'_le _ x hx⟩
+  obtain ⟨u₀, hu₀G, hq₀⟩ := Finset.mem_image.mp hmQ
+  have hpos : 0 &lt; m := by
+    rw [← hq₀, quadForm_A2]
+    exact sq_pos_of_ne_zero (hmiss u₀ hu₀G)
+  have heq : gridCert A2 G = m := by
+    simp only [gridCert]
+    exact le_antisymm (csInf_le (bddBelow_coe _) (Finset.mem_coe.mpr hmQ))
+      (le_csInf (Finset.coe_nonempty.mpr hQne)
+        fun x hx =&gt; hmin x (Finset.mem_coe.mp hx))
+  rw [heq]
+  exact hpos
+
+/-- **Negativprobe (annahmefrei, für beliebiges endliches Raster):**
+Für jedes nichtleere endliche Raster G, das die Gerade {u | u 1 = 0}
+meidet, gilt 0 &lt; λ_grid_cert, aber λ_actual = 0. Das naive Gate
+λ_actual ≥ λ_grid_cert ist also FALSCH — ohne jede Abdeckungs-,
+Lipschitz- oder Fehlerannahme. Feinere endliche Raster ändern daran
+nichts: der Minimierer liegt auf der gemiedenen Geraden, jede endliche
+Punktmenge daneben erzeugt ein streng positives, aber ungültiges
+„Zertifikat“. -/
+theorem negativeProbe {G : Finset (EuclideanSpace ℝ (Fin 2))} (hG : G.Nonempty)
+    (hmiss : ∀ u ∈ G, u 1 ≠ 0) :
+    0 &lt; gridCert A2 G ∧ ¬ (rayleighMin A2 ≥ gridCert A2 G) := by
+  refine ⟨gridCert_A2_pos hG hmiss, ?_⟩
+  intro hc
+  rw [rayleighMin_A2_eq_zero] at hc
+  exact lt_irrefl (gridCert A2 G)
+    (lt_of_le_of_lt hc (gridCert_A2_pos hG hmiss))
+
+/-- Konkretes positives Raster: G = {e₁} (unitär). Dann ist
+λ_grid_cert = 1 (der maximal mögliche Wert!), λ_actual = 0, und das
+naive Gate scheitert: 0 ≥ 1 ist falsch. -/
+theorem negativeProbeExplicit :
+    0 &lt; gridCert A2 {EuclideanSpace.single 1 (1:ℝ)} ∧
+    rayleighMin A2 = 0 ∧
+    ¬ (rayleighMin A2 ≥ gridCert A2 {EuclideanSpace.single 1 (1:ℝ)}) := by
+  have hcert : gridCert A2 {EuclideanSpace.single 1 (1:ℝ)} = 1 := by
+    have himg : ({EuclideanSpace.single 1 (1:ℝ)} : Finset _).image
+        (fun u =&gt; ⟪u, A2 u⟫_ℝ) = {(1:ℝ)} := by
+      rw [Finset.image_singleton, quadForm_A2, single11_apply]
+      simp
+    simp only [gridCert, himg, Finset.coe_singleton, csInf_singleton]
+  refine ⟨by rw [hcert]; norm_num, rayleighMin_A2_eq_zero, ?_⟩
+  intro hc
+  rw [rayleighMin_A2_eq_zero, hcert] at hc
+  norm_num at hc
+
+/-- **Weyl allein genügt nicht:** A2 hat den positiven Eigenwert μ = 1
+(Eigenvektor e₁), aber λ_actual = 0 &lt; 1. Ein Eigenwert liefert nur die
+obere Schranke (rayleighMin_le_of_eigenvalue); die Untergrenzen-Brücke
+braucht die volle Rayleigh-Annahme (Eigenvektor + globale Schranke). -/
+theorem weylInsufficient :
+    ∃ v : EuclideanSpace ℝ (Fin 2), v ≠ 0 ∧ A2 v = (1:ℝ) • v ∧ rayleighMin A2 &lt; 1 := by
+  refine ⟨EuclideanSpace.single 1 (1:ℝ), single_one_ne_zero 1, ?_, ?_⟩
+  · rw [A2_apply, single11_apply, one_smul]
+  · rw [rayleighMin_A2_eq_zero]
+    norm_num
+
+#print axioms rayleighMin_ge_iff
+#print axioms rayleighMin_le_of_eigenvalue
+#print axioms rayleighMin_eq_of_rayleighAssumption
+#print axioms rayleighMin_le_gridCert
+#print axioms lipGate
+#print axioms rayleighMin_A2_eq_zero
+#print axioms gridCert_A2_pos
+#print axioms negativeProbe
+#print axioms negativeProbeExplicit
+#print axioms weylInsufficient
+
+end ContinuousSpectralCertificate
+</pre>
+<p><strong>Axiome:</strong> nur <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (transitiver Kernel-DFS des Exports und frische <code>#print axioms</code>-Probe für A2, A2_apply, quadForm_A2, single11_apply, norm_single_one, single_one_ne_zero, A2_apply_e0, A2_rayleighAssumption, rayleighMin_A2_eq_zero, gridCert_A2_pos, negativeProbe, negativeProbeExplicit, weylInsufficient, rayleighMin, gridCert, RayleighAssumption, rayleighMin_eq_of_rayleighAssumption — 17/17 nur Standardaxiome).</p>
+<p>Die unmittelbaren mathematischen Nachbarn von <code>A2</code> sind die Modul-Definitionen <code>rayleighMin</code> (λ_actual, Zeile 58), <code>gridCert</code> (λ_grid_cert, Zeile 63) und die Struktur <code>RayleighAssumption</code> (Zeile 163) sowie die Satzkette <code>A2_apply</code> → <code>quadForm_A2</code> → <code>A2_apply_e0</code> → <code>A2_rayleighAssumption</code> → <code>rayleighMin_A2_eq_zero</code> → <code>gridCert_A2_pos</code> → <code>negativeProbe</code>/<code>negativeProbeExplicit</code> und <code>weylInsufficient</code> (alle in derselben Datei, §5). Der Kernel-Record von <code>A2</code> listet als Beweisabhängigkeiten u. a. <code>EuclideanSpace.proj</code>, <code>EuclideanSpace.single</code>, <code>ContinuousLinearMap.smulRight</code> und die compiler-erzeugten <code>A2._proof_1</code>–<code>A2._proof_3</code>. Import ist <code>Mathlib</code> (externe Abhängigkeit, kein eigenes Resultat).</p></div></section>
+
+<section><div class="panel"><h3>Verifikation</h3>
+<p>Frischer Compile mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4, import Mathlib, exit 0), deklarationsbezogener Kernel-Export mit <code>trustLevel=0</code> gemäß Export-Quittung (genau ein Record <code>ContinuousSpectralCertificate.A2</code>, Modul <code>ContinuousSpectralCertificate</code>, Kind <code>def</code>, elaborierter Typ <code>ContinuousLinearMap (RingHom.id Real) (EuclideanSpace Real (Fin 2)) (EuclideanSpace Real (Fin 2))</code>), frische Axiom-Probe (17 Deklarationen, 17/17 nur Standardaxiome), strenger Volld-Replay-Nachweis auf Modul-Ebene <code>STRENG_NANODA</code> (Eintrag <code>SSZ-Operatoren/ContinuousSpectralCertificate</code>, exit 0, 47 Theoreme nanoda-nachgerechnet, Quell-Hash byte-identisch, Quittung hash-gepinnt) — der Modul-Status wird ausdrücklich nicht als deklarationsbezogener Beleg ausgegeben; letzterer stammt aus Compile, Probe und Export dieser Einheit. Evidenz: <a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/receipt.json">receipt.json</a> · <a href="../data/proof-atlas/evidence/a2_csc_replay_91657a9/strict-replay-quittung-excerpt.json">Replay-Quittung (Auszug)</a> · <a href="../data/proof-atlas/kernel-exports/csc_a2.jsonl">Kernel-Record</a>.</p>
+</div></section>
+
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const SVGNS='http://www.w3.org/2000/svg';
+  let manual=false,currentStep=0;
+  const state={theta:45,grid:[]};
+  function fmt(v){if(v===null||v===undefined)return 'n/a';if(!isFinite(v))return String(v);if(v!==0&&(Math.abs(v)<1e-3||Math.abs(v)>=1e5))return v.toExponential(12);return v.toFixed(12);}
+  function num(v){return Number(Number(v).toPrecision(12));}
+  function currentU(){const t=state.theta*Math.PI/180;return{x0:Math.cos(t),x1:Math.sin(t)};}
+  function gridCert(){if(!state.grid.length)return null;let m=Infinity;for(const g of state.grid){const v=g.x1*g.x1;if(v<m)m=v;}return m;}
+  function hitsMinimizer(){return state.grid.some(g=>Math.abs(g.x1)<=1e-12);}
+  function svgEl(tag,attrs){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  function draw(){
+    const u=currentU();
+    // math (x,y) -> svg (x,-y)
+    $('u-dot').setAttribute('cx',u.x0);$('u-dot').setAttribute('cy',-u.x1);
+    $('u-label').setAttribute('x',u.x0+0.06);$('u-label').setAttribute('y',-u.x1-0.08);
+    const ax=0,ay=-u.x1; // A2 u = (0, u1)
+    $('a2-dot').setAttribute('cx',ax);$('a2-dot').setAttribute('cy',ay);
+    const arrow=$('a2-arrow');
+    if(Math.abs(u.x1)<1e-12){arrow.setAttribute('x2',0);arrow.setAttribute('y2',0);arrow.style.display='none';$('a2-dot').style.display='none';}
+    else{arrow.style.display='';$('a2-dot').style.display='';arrow.setAttribute('x2',ax);arrow.setAttribute('y2',ay);}
+    const pl=$('proj-line');
+    pl.setAttribute('x1',u.x0);pl.setAttribute('y1',-u.x1);pl.setAttribute('x2',ax);pl.setAttribute('y2',ay);
+    const gp=$('grid-points');
+    while(gp.firstChild)gp.removeChild(gp.firstChild);
+    for(const g of state.grid){
+      gp.appendChild(svgEl('circle',{cx:g.x0,cy:-g.x1,r:0.038,fill:'#ffcc66',stroke:'#0b1020','stroke-width':0.012}));
+      const t=svgEl('text',{x:g.x0+0.05,y:-g.x1+0.13,'class':'label',fill:'#ffcc66'});
+      t.textContent=g.label;gp.appendChild(t);
+    }
+  }
+  function update(){
+    const u=currentU();
+    const a2u={x0:0,x1:u.x1}; // A2 u = (0, u 1) — das berechnete Operatorbild
+    const qDirect=u.x0*a2u.x0+u.x1*a2u.x1; // ⟪u, A2 u⟫ als Skalarprodukt mit dem Operatorbild
+    const qFormula=u.x1*u.x1;
+    const onMin=Math.abs(u.x1)<=1e-12;
+    $('circle-calc').textContent=
+      'θ = '+num(state.theta)+'°\n'+
+      'u = (u 0, u 1) = ('+fmt(u.x0)+', '+fmt(u.x1)+')   (Einheitssphäre: ‖u‖² = 1)\n'+
+      'A2 u = (0, u 1) = ('+fmt(0)+', '+fmt(u.x1)+')   (A2_apply; Pfeil im Bild'+(Math.abs(u.x1)<1e-12?', hier = 0 — Eigenvektor zum Eigenwert 0':'')+')\n'+
+      '⟪u, A2 u⟫_ℝ (direkt aus der Operatorwirkung) = '+fmt(qDirect)+'\n'+
+      '(u 1)² (Formel quadForm_A2) = '+fmt(qFormula)+'\n'+
+      'Residuum ⟪u,A2u⟫ − (u 1)² = '+fmt(qDirect-qFormula)+'   (muss 0 sein, bis auf Rundung)\n'+
+      'Rayleigh-Quotient ⟪u,A2u⟫/‖u‖² = '+fmt(qDirect)+'\n'+
+      'λ_actual = rayleighMin A2 = 0   (rayleighMin_A2_eq_zero, konstant)\n'+
+      'u auf Minimierergeraden {u | u 1 = 0}? '+(onMin?'JA — quadratische Form = 0 = λ_actual':'nein')+'\n'+
+      'Eigenvektor-Check: A2 u = μ·u? '+(onMin?'μ = 0 (u ist Minimierer/Eigenvektor zum Eigenwert 0)':(Math.abs(u.x0)<1e-12?'μ = 1 (u = ±e₁, Eigenvektor zum Eigenwert 1)':'nein — kein Eigenvektor'));
+    const gc=gridCert();
+    const hit=hitsMinimizer();
+    let gate;
+    if(gc===null)gate='n/a (leeres Raster — die Sätze verlangen G.Nonempty)';
+    else if(gc<=1e-24)gate='WAHR (trivial): gridCert = 0, das Raster trifft die Minimierergerade';
+    else gate='FALSCH: 0 = λ_actual < gridCert = '+fmt(gc)+' — negativeProbe (annahmefrei)';
+    $('grid-calc').textContent=
+      '|G| = '+state.grid.length+'\n'+
+      'Rasterpunkte: '+(state.grid.length?state.grid.map(g=>g.label+'=('+fmt(g.x0)+', '+fmt(g.x1)+')').join('; '):'(leer)')+'\n'+
+      'gridCert A2 G = min über G von (g 1)² = '+(gc===null?'n/a':fmt(gc))+'\n'+
+      'Raster trifft Minimierergerade {u | u 1 = 0}? '+(state.grid.length?(hit?'JA':'nein'):'n/a')+'\n'+
+      'gridCert_A2_pos anwendbar (nichtleer + meidet Gerade)? '+(state.grid.length&&!hit?'JA — beweist 0 < gridCert':'nein')+'\n'+
+      'Naives Gate λ_actual ≥ gridCert: '+gate+'\n'+
+      'λ_actual = 0 (rayleighMin_A2_eq_zero)';
+    const panels=['definition-panel','circle-panel','grid-panel'];
+    const stepPanel=[0,1,1,1,1,1,1,2,2];
+    panels.forEach((id,i)=>{$(id).style.borderColor=i===stepPanel[currentStep]?'#78dce8':'#31405e';});
+    const notes=[
+      'Schritt 1: A2 = (proj 1).smulRight (single 1 1) — die Operatorwirkung am aktuellen Punkt.',
+      'Schritt 2: A2_apply entfaltet zu A2 u = (u 1) • e₁ — der blaue Pfeil ist (0, u 1).',
+      'Schritt 3: quadForm_A2 beweist ⟪u, A2 u⟫ = (u 1)² — das Residuum in der Anzeige ist ihre numerische Entsprechung.',
+      'Schritt 4: norm_single_one macht e₀/e₁ zu Sphärenpunkten (θ=90°: u = e₁).',
+      'Schritt 5: A2_apply_e0 — bei θ=0° ist A2 u = 0, der Pfeil verschwindet (Eigenwert 0).',
+      'Schritt 6: A2_rayleighAssumption ist bewiesen: Eigenvektor e₀ plus globale Schranke 0 ≤ (u 1)².',
+      'Schritt 7: rayleighMin_A2_eq_zero — bei θ=0° erreicht die Form genau λ_actual = 0.',
+      'Schritt 8: Raster-Labor mit G = {e₁}: gridCert = 1, aber λ_actual = 0 — das naive Gate ist falsch (negativeProbeExplicit).',
+      'Schritt 9: weylInsufficient — u = e₁ ist Eigenvektor zum Eigenwert 1, trotzdem λ_actual = 0 < 1.'
+    ];
+    $('sync-note').textContent=notes[currentStep]+(manual?' Manuelle Parameter: Der Player überschreibt sie nicht.':' Player-Preset aktiv.');
+    draw();
+  }
+  function setTheta(v){state.theta=Math.max(0,Math.min(360,Number(v)));$('theta').value=String(state.theta);manual=true;update();}
+  function setGrid(g){state.grid=g;manual=true;update();}
+  $('theta').oninput=()=>{state.theta=Number($('theta').value);manual=true;update();};
+  $('preset-e0').onclick=()=>setTheta(0);
+  $('preset-e1').onclick=()=>setTheta(90);
+  $('preset-45').onclick=()=>setTheta(45);
+  $('grid-add').onclick=()=>{const u=currentU();state.grid=state.grid.concat([{x0:u.x0,x1:u.x1,label:'θ='+num(state.theta)+'°'}]);manual=true;update();};
+  $('grid-e1').onclick=()=>setGrid([{x0:0,x1:1,label:'e₁'}]);
+  $('grid-e0e1').onclick=()=>setGrid([{x0:1,x1:0,label:'e₀'},{x0:0,x1:1,label:'e₁'}]);
+  $('grid-fine').onclick=()=>{const g=[];for(let k=0;k<8;k++){const deg=22.5+45*k;const t=deg*Math.PI/180;g.push({x0:Math.cos(t),x1:Math.sin(t),label:deg+'°'});}setGrid(g);};
+  $('grid-clear').onclick=()=>setGrid([]);
+  const player=document.querySelector('.proof-player');
+  player.addEventListener('proofstep',event=>{
+    const presets=[{theta:45,grid:[]},{theta:45,grid:[]},{theta:45,grid:[]},{theta:90,grid:[]},
+                   {theta:0,grid:[]},{theta:0,grid:[]},{theta:0,grid:[]},
+                   {theta:90,grid:[{x0:0,x1:1,label:'e₁'}]},{theta:90,grid:[{x0:0,x1:1,label:'e₁'}]}];
+    const detail=event.detail||{};
+    const raw=Number(detail.index);
+    const requested=Number.isFinite(raw)?Math.round(raw):0;
+    currentStep=Math.max(0,Math.min(presets.length-1,requested));
+    if(!manual){const o=presets[currentStep];state.theta=o.theta;$('theta').value=String(o.theta);state.grid=o.grid.map(g=>({x0:g.x0,x1:g.x1,label:g.label}));}
+    update();
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    const btn=$('reset');
+    const orig=btn.onclick;
+    btn.onclick=(ev)=>{manual=false;if(typeof orig==='function')orig.call(btn,ev);};
+  });
+  $('copy-proof').onclick=async()=>{
+    const status=$('copy-status');
+    try{await navigator.clipboard.writeText($('lean-proof').textContent);status.textContent='Kopiert.';}
+    catch(e){status.textContent='Kopieren nicht verfügbar; bitte manuell auswählen.';}
+  };
+  update();
+})();
+</script></body></html>

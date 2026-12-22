@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>betaRec_mem_Ioo – interaktiver Beweis für −1 &lt; β &lt; 1</title>
+<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
+<body><main>
+<nav class="small"><a href="../proofs.html">← Proofs-Bibliothek</a> · <a href="../proof-atlas.html">Proof Atlas</a> · <a href="../index.html">Portal-Übersicht</a> · <a href="ssz-v26-freq-betarec-sq-add-drec-sq.html">β²+D²=1</a> · <a href="ssz-v26-freq-drec-eq-inv-gammarec.html">D=1/γ</a></nav>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · UNBEDINGT IM FORMALEN KONTEXT</span>
+<h1><code>SSZ.V26.Freq.betaRec_mem_Ioo</code></h1>
+<p class="muted">Eigene Beweisseite · beweise@<code>0bf3722</code> · DynamicReciprocalFrequencyReconstruction.lean:73–74<br>
+Quell-SHA-256: <code>b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean#L73-L74">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/ssz_v26_freq_betarec_mem_ioo.jsonl">Kernel-Export (Pin)</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/receipt.json">Prüf-Receipt</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/reproduction.json">Reproduktion Lauf 1</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run2/reproduction.json">Lauf 2</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/history-verification.json">Historienvergleich</a></p></header>
+
+<section class="panel"><h2>1. Exakte Aussage, Voraussetzungen und Definitionen</h2>
+<pre>theorem betaRec_mem_Ioo : betaRec R ∈ Set.Ioo (-1 : ℝ) 1 :=
+  ⟨neg_one_lt_betaRec R, betaRec_lt_one R⟩</pre>
+<p class="formula">Behauptung: −1 &lt; β &lt; 1 &nbsp; mit &nbsp; β = (f₊−f₋)/(f₊+f₋).</p>
+<p><code>Set.Ioo a b</code> ist das <strong>offene</strong> Intervall: Mitgliedschaft bedeutet
+ein Paar aus <code>a &lt; x</code> und <code>x &lt; b</code>. Die Struktur
+<code>RecipDoppler</code> (Zeilen 35–42) liefert <code>0 &lt; fPlus</code>,
+<code>0 &lt; fMinus</code>, <code>0 &lt; f0</code> und <code>fPlus * fMinus = f0 ^ 2</code>.
+Verwendet werden <code>betaRec</code> (Zeile 47) und <code>fSum_pos</code> (Zeile 58:
+<code>0 &lt; f₊+f₋</code>). Die Produktidentität bleibt eine Strukturhypothese; für die
+beiden Schranken selbst wird sie nicht benötigt.</p>
+<h3>Die beiden tatsächlich angewendeten Komponententheoreme</h3>
+<pre>theorem betaRec_lt_one : betaRec R &lt; 1 := by
+  unfold betaRec
+  exact (div_lt_one (fSum_pos R)).mpr (by linarith [R.hfMinus])
+
+theorem neg_one_lt_betaRec : -1 &lt; betaRec R := by
+  unfold betaRec
+  rw [lt_div_iff₀ (fSum_pos R)]
+  linarith [R.hfPlus]</pre>
+<p><strong>Abhängigkeits-Abgrenzung (maschinell über den Pin geprüft):</strong> Der Zielrecord
+enthält <code>betaRec</code>, <code>neg_one_lt_betaRec</code>, <code>betaRec_lt_one</code>
+und <code>And.intro</code> in seinen 14 proofDeps. <code>hfPlus</code>, <code>hfMinus</code>,
+<code>hf0</code>, <code>hprod</code> und <code>fSum_pos</code> sind <strong>keine direkten</strong>
+proofDeps dieses Zielrecords; die Positivität und Nennerpositivität stecken in den beiden
+Komponententheoremen. Das ist keine Behauptung, dass diese Voraussetzungen unwichtig wären.</p>
+<h3>Elaborierter Typ (Kernel-Export, trustLevel 0)</h3>
+<pre>∀ (R : SSZ.V26.Freq.RecipDoppler), Set.instMembership.mem (Set.Ioo (-1) 1) (SSZ.V26.Freq.betaRec R)</pre>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Frischer Compile</td><td>Zielmodul + direkte Importabhängigkeit, <code>-DwarningAsError=true</code>, Exit 0, <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/compile.log">compile.log</a> (endet <code>ENDE 0</code>)</td></tr>
+<tr><td>Kernel/Typ</td><td>Elaborierter Typ, 13 typeDeps/14 proofDeps und Axiome im <a href="../data/proof-atlas/kernel-exports/ssz_v26_freq_betarec_mem_ioo.jsonl">Pin-Record</a>; Erzeugung mit trustLevel 0</td></tr>
+<tr><td>Axiome</td><td>Genau <code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code>; Ziel-voran-Probe 41/41 ohne <code>sorryAx</code>: <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/axiom-probe.log">axiom-probe.log</a></td></tr>
+<tr><td>Reproduktion</td><td>Zwei unabhängige Invocationen von <a href="../scripts/reproduce_v26_freq_betarec_mem_ioo_unit.py">reproduce_v26_freq_betarec_mem_ioo_unit.py</a>: sechs Textartefakte einschließlich AxiomProbe.lean byte-identisch, beide Olean-Hashes identisch, Zielrecord deep-JSON-gleich mit dem Pin</td></tr>
+<tr><td>Mathematischer Review</td><td><span class="ok">Herleitung unabhängig geprüft</span>; <a href="../data/proof-atlas/review/v26-freq-betarec-mem-ioo.md">Review mit Schema-2-Integritätsaudit</a> und <a href="../data/proof-atlas/review/v26-freq-betarec-mem-ioo-principles.csv">achtzeiligem Goldset</a></td></tr></table></section>
+
+<section id="visualization"><h2>2. Interaktive Veranschaulichung: das offene Intervall (−1, 1)</h2><div class="panel">
+<p>Mit <span class="formula">u = f₊/f₋ &gt; 0</span> folgt durch Kürzen des positiven Faktors f₋:
+<span class="formula">β = (u−1)/(u+1)</span>. Die Seite rechnet β zusätzlich direkt aus
+den Frequenzen und zeigt die Differenz beider Wege. Die Endpunkte −1 und +1 sind als
+<strong>offene Kreise</strong> gezeichnet; der aktuelle Punkt liegt nur dann im Intervall,
+wenn beide live berechneten Abstände <span class="formula">β+1 &gt; 0</span> und
+<span class="formula">1−β &gt; 0</span> echt positiv sind.</p>
+<div class="controls">
+<label>log₂(u) <input id="logu" type="range" min="-4" max="4" step="0.05" value="2"></label>
+<label>f₀ <input id="f0" type="range" min="1" max="20" step="0.5" value="10"> Hz</label>
+</div>
+<div class="controls">
+<button data-preset="0">u=1</button><button data-preset="1">u=2</button><button data-preset="2">u=4</button>
+<button data-preset="-1">u=1/2</button><button data-preset="-2">u=1/4</button>
+<span class="small muted">β hängt mathematisch nur von u ab, nicht von f₀.</span>
+</div>
+<svg viewBox="0 0 560 230" role="img" aria-label="Offenes Intervall von minus 1 bis 1 mit aktuellem beta-Punkt">
+<line x1="70" y1="120" x2="510" y2="120" stroke="#8ea4c7" stroke-width="2"/>
+<line id="interval-line" x1="70" y1="120" x2="510" y2="120" stroke="#7ee2a8" stroke-width="8" stroke-linecap="round"/>
+<line x1="290" y1="106" x2="290" y2="134" stroke="#8ea4c7"/>
+<text x="58" y="154" class="label">−1</text><text x="282" y="154" class="label">0</text><text x="500" y="154" class="label">+1</text>
+<circle id="lower-bound" cx="70" cy="120" r="10" fill="#111827" stroke="#ffcc66" stroke-width="3"/>
+<circle id="upper-bound" cx="510" cy="120" r="10" fill="#111827" stroke="#ffcc66" stroke-width="3"/>
+<circle id="beta-point" cx="290" cy="120" r="10" fill="#ff7b72"/>
+<text id="point-label" x="300" y="92" class="label">β</text>
+<text x="70" y="42" class="label">offene Grenzen: nicht erreicht</text>
+</svg>
+<pre id="calc" class="viz-output"></pre>
+<p class="small">Synchronisation mit dem Proof Player: <span id="step-formula" class="formula">Schritt 1: Set.Ioo verlangt ein Paar aus zwei strikten Ungleichungen</span></p>
+</div></section>
+
+<section id="proof-player" class="proof-player"><h2>3. Herleitung mit Proof Player (3 Schritte)</h2><div class="panel">
+<p class="small muted"><strong>Ehrlichkeitsvermerk:</strong> Das Zieltheorem ist ein kurzer
+Term, keine Taktikfolge: <code>⟨neg_one_lt_betaRec R, betaRec_lt_one R⟩</code>. Der Player
+zerlegt didaktisch die Intervallmitgliedschaft in das Paar und zeigt danach die beiden
+tatsächlich zitierten Komponententheoreme. Er erfindet keine zusätzlichen formalen Schritte.</p>
+<div class="controls"><button id="prev">◀ Zurück</button><button id="next">Weiter ▶</button><button id="play">Automatisch ▶</button><button id="reset">↺ Neustart</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="2" value="0" style="width:100%" aria-label="Beweisschritt">
+<article class="step" data-formula="Schritt 1: β ∈ Set.Ioo (−1) 1 bedeutet −1 &lt; β ∧ β &lt; 1"><h3>1. Offene Intervallmitgliedschaft als Paar</h3>
+<p class="formula">Zielzerlegung: (−1 &lt; β, β &lt; 1)</p>
+<p>Die spitzen Klammern <code>⟨... , ...⟩</code> liefern genau die beiden Komponenten, die
+<code>Set.Ioo</code> verlangt. In der Visualisierung bleiben die Endpunkte deshalb offen;
+ein Punkt auf −1 oder +1 würde nicht genügen.</p>
+<pre>theorem betaRec_mem_Ioo : betaRec R ∈ Set.Ioo (-1 : ℝ) 1 :=
+  ⟨neg_one_lt_betaRec R, betaRec_lt_one R⟩</pre></article>
+<article class="step" data-formula="Schritt 2: untere Schranke −1 &lt; β aus 0 &lt; f₊"><h3>2. Untere Schranke mit <code>neg_one_lt_betaRec</code></h3>
+<p class="formula">−(f₊+f₋) &lt; f₊−f₋ &nbsp; ⇔ &nbsp; 0 &lt; 2f₊</p>
+<p>Nach <code>unfold betaRec</code> formt <code>lt_div_iff₀ (fSum_pos R)</code> die Ungleichung
+mit dem positiven Nenner um. <code>linarith [R.hfPlus]</code> schließt sie aus
+<code>0 &lt; f₊</code>. Der live angezeigte Abstand β+1 ist genau die dafür relevante
+positive Größe.</p>
+<pre>theorem neg_one_lt_betaRec : -1 &lt; betaRec R := by
+  unfold betaRec
+  rw [lt_div_iff₀ (fSum_pos R)]
+  linarith [R.hfPlus]</pre></article>
+<article class="step" data-formula="Schritt 3: obere Schranke β &lt; 1 aus 0 &lt; f₋"><h3>3. Obere Schranke mit <code>betaRec_lt_one</code></h3>
+<p class="formula">f₊−f₋ &lt; f₊+f₋ &nbsp; ⇔ &nbsp; 0 &lt; 2f₋</p>
+<p><code>div_lt_one (fSum_pos R)</code> reduziert β&lt;1 auf
+<code>f₊−f₋ &lt; f₊+f₋</code>; <code>linarith [R.hfMinus]</code> beweist dies aus
+<code>0 &lt; f₋</code>. Zusammen mit Schritt 2 entsteht genau das vom Zielterm verlange Paar.
+Der zweite live angezeigte Abstand 1−β bleibt damit echt positiv.</p>
+<pre>theorem betaRec_lt_one : betaRec R &lt; 1 := by
+  unfold betaRec
+  exact (div_lt_one (fSum_pos R)).mpr (by linarith [R.hfMinus])</pre></article>
+</div></section>
+
+<section><h2>4. Berechenbare Beispiele (exakt)</h2><div class="panel">
+<table><tr><th>u = f₊/f₋</th><th>f₀</th><th>f₊</th><th>f₋</th><th>β = (u−1)/(u+1)</th><th>β+1</th><th>1−β</th></tr>
+<tr><td>4</td><td>10</td><td>20</td><td>5</td><td>3/5</td><td>8/5</td><td>2/5</td></tr>
+<tr><td>2</td><td>10</td><td>10√2</td><td>5√2</td><td>1/3</td><td>4/3</td><td>2/3</td></tr>
+<tr><td>1</td><td>10</td><td>10</td><td>10</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1/2</td><td>10</td><td>5√2</td><td>10√2</td><td>−1/3</td><td>2/3</td><td>4/3</td></tr>
+<tr><td>1/4</td><td>10</td><td>5</td><td>20</td><td>−3/5</td><td>2/5</td><td>8/5</td></tr></table>
+<p class="small">Alle Zeilen erfüllen f₊·f₋=f₀² und beide strikten Abstände sind positiv.
+Die Presets rechnen β zusätzlich aus den Frequenzen nach; bei ganzzahligen log₂(u)-Presets
+wird β als exakter Bruch ausgegeben. u und 1/u liefern entgegengesetzte Vorzeichen:
+β(1/u) = −β(u).</p></div></section>
+
+<section><h2>5. Grenzfälle, Gegenbeispiele und Degeneration</h2><div class="grid">
+<div class="panel"><h3>Grenzfälle im zulässigen Bereich</h3><ul>
+<li><code>u=1</code>: f₊=f₋ und β=0; beide Abstände sind 1.</li>
+<li><code>u→∞</code>: β→1 von unten; <code>u→0⁺</code>: β→−1 von oben. Für jedes endliche
+positive u bleiben beide Ungleichungen strikt. Die offenen Endpunkte werden also nicht erreicht.</li>
+<li>Die Symmetrie β(1/u)=−β(u) erklärt die paarweisen Beispiele u=4/1/4 und u=2/1/2.</li></ul></div>
+<div class="panel"><h3>Gegenbeispiele bei verletzter Positivität</h3><ul>
+<li>f₊=2, f₋=−1: Nenner 1, β=3. Damit ist β&lt;1 falsch. Das Tripel ist keine
+<code>RecipDoppler</code>-Instanz (verletzt <code>hfMinus</code> und <code>hprod</code>),
+zeigt aber, warum die obere Schranke die Positivität von f₋ braucht.</li>
+<li>f₊=−1, f₋=2: Nenner 1, β=−3. Damit ist −1&lt;β falsch; hier verletzt das Tripel
+<code>hfPlus</code> und <code>hprod</code>.</li>
+<li>f₊=1, f₋=−1: Nenner 0. Leans totalisierte Division liefert β=0 und damit degenerativ
+eine wahre Mitgliedschaft, obwohl keine zulässige Struktur vorliegt. Das ist ein
+Semantik-Sonderfall, <strong>kein</strong> Beweis allgemeiner Hypothesenunabhängigkeit.</li></ul></div></div></section>
+
+<section><h2>6. Tatsächliche formale Abhängigkeiten, Axiome und Prüfbelege</h2><div class="panel">
+<p><strong>Direkte Importabhängigkeit:</strong> <a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean">DiscreteSagnacTicks.lean</a>
+(SHA-256 <code>6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60</code>), die ihrerseits nur Mathlib importiert. Der Kernel-Record listet
+<strong>typeDeps</strong> (13 Einträge) und <strong>proofDeps</strong>
+(14 Einträge) getrennt; syntaktische Domain-<code>deps</code> des Atlas
+werden nicht als formale Beweisabhängigkeiten ausgegeben.</p>
+<details><summary>typeDeps (13 Einträge, vollständig)</summary><ul><li><code>SSZ.V26.Freq.RecipDoppler</code></li><li><code>Membership.mem</code></li><li><code>Real</code></li><li><code>Set</code></li><li><code>Set.instMembership</code></li><li><code>Set.Ioo</code></li><li><code>Real.instPreorder</code></li><li><code>Neg.neg</code></li><li><code>Real.instNeg</code></li><li><code>OfNat.ofNat</code></li><li><code>One.toOfNat1</code></li><li><code>Real.instOne</code></li><li><code>SSZ.V26.Freq.betaRec</code></li></ul></details>
+<details><summary>proofDeps (14 Einträge, vollständig)</summary><ul><li><code>SSZ.V26.Freq.RecipDoppler</code></li><li><code>And.intro</code></li><li><code>LT.lt</code></li><li><code>Real</code></li><li><code>Preorder.toLT</code></li><li><code>Real.instPreorder</code></li><li><code>Neg.neg</code></li><li><code>Real.instNeg</code></li><li><code>OfNat.ofNat</code></li><li><code>One.toOfNat1</code></li><li><code>Real.instOne</code></li><li><code>SSZ.V26.Freq.betaRec</code></li><li><code>SSZ.V26.Freq.neg_one_lt_betaRec</code></li><li><code>SSZ.V26.Freq.betaRec_lt_one</code></li></ul></details>
+<p><strong>Axiome des Ziels:</strong> genau <code>Classical.choice</code>, <code>Quot.sound</code>,
+<code>propext</code> — deckungsgleich mit der Whitelist. Die Ziel-voran-Axiomprobe deckt alle 41
+Theoreme/Lemmata des Moduls ab (41/41, kein <code>sorryAx</code>). <strong>Prüfbelege:</strong>
+<a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/compile.log">Compile</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/kernel-export.raw.log">Kernel-Export roh</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/axiom-probe.log">Axiomprobe</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/run1/target.jsonl">Zielrecord</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/receipt.json">Receipt</a> · <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/reproduction-inputs.json">Fixed Inputs</a>.
+Zwei unabhängige Reproduktionsläufe erzeugten byte-identische Artefakte und identische
+Olean-Hashes; der Zielrecord ist deep-JSON-gleich mit dem Pin. <strong>Nicht behauptet:</strong>
+ein unabhängiger Nanoda-Replay, eine externe Drittprüfung oder ein Gesamt-Repository-Build.</p></div></section>
+
+<section><h2>7. Vollständiger Original-Lean-Code (byte-exakt)</h2><div class="panel">
+<p class="small">Gesamte Datei <code>DynamicReciprocalFrequencyReconstruction.lean</code>, 21582 Bytes,
+SHA-256 <code>b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82</code>, Stand Commit <code>0bf3722</code>. Das Zieltheorem steht in Zeilen 73–74,
+seine Komponenten in Zeilen 64–71.</p>
+<details><summary>Gesamte Quelle anzeigen</summary><pre>import DiscreteSagnacTicks
+
+/-!
+# DynamicReciprocalFrequencyReconstruction — frequenzbasierte Euler–Sagnac-Rekonstruktion (algebraischer Kern)
+
+Erweiterung der Euler–Sagnac-Rekonstruktion des Dossiers V26_SagnacClosure um die
+Frequenzperspektive: statt aus den Tick-Anzahlen n₊, n₋ (Modul `DiscreteSagnacTicks`,
+Namespace `SSZ.V27`) werden Geschwindigkeitsparameter β, Lorentzfaktor γ und
+Einheitskreisfaktor D aus einem reziproken Doppler-Paar f₊, f₋ mit Referenzfrequenz f₀
+rekonstruiert; zusätzlich werden die diskreten Eigenzeit- und Phasengrößen τ̃ und J̃ aus
+n₊, n₋, f₀ hergeleitet und mit γ verknüpft.
+
+EHRLICHKEIT / Scope (verbindlich):
+- Die reziproke Doppler-Beziehung f₊ · f₋ = f₀² ist eine HYPOTHESE der Struktur
+  `RecipDoppler` (analog zum Leibniz-Axiom der Struktur `TotDeriv`), KEINE aus der
+  Physik abgeleitete Aussage. Aus diesem Modul folgt keine unabhängige physikalische
+  Uhrenselektion.
+- Die Messanordnung (Synchronisation, Signalrichtung, Signallaufzeit) und die Frage,
+  ob gemessene Doppler-Frequenzen mit gezählten Traversal-Zeiten gleichgesetzt werden
+  dürfen, bleiben außerhalb dieses Moduls.
+- Nicht enthalten (spätere Einheiten): Beschleunigungsrekonstruktion aus
+  Frequenzänderungen (HasDerivAt), das Eigenzeitintegral und die Konvergenz der
+  diskreten Approximation.
+
+Alle Sätze sind ohne `sorry` und ausschließlich auf den Standardaxiomen
+[propext, Classical.choice, Quot.sound] bewiesen.
+-/
+
+set_option autoImplicit false
+
+namespace SSZ.V26.Freq
+
+/-- Reziprokes Doppler-Paar: zwei positive Frequenzen f₊, f₋ um eine positive
+Referenzfrequenz f₀ mit der Produktidentität f₊ · f₋ = f₀² (ANNAHME, s. Modulkopf). -/
+structure RecipDoppler where
+  fPlus : ℝ
+  fMinus : ℝ
+  f0 : ℝ
+  hfPlus : 0 &lt; fPlus
+  hfMinus : 0 &lt; fMinus
+  hf0 : 0 &lt; f0
+  hprod : fPlus * fMinus = f0 ^ 2
+
+variable (R : RecipDoppler)
+
+/-- Rekonstruierter Geschwindigkeitsparameter β = (f₊ − f₋)/(f₊ + f₋). -/
+noncomputable def betaRec : ℝ := (R.fPlus - R.fMinus) / (R.fPlus + R.fMinus)
+
+/-- Rekonstruierter Lorentzfaktor γ = (f₊ + f₋)/(2·√(f₊·f₋)). -/
+noncomputable def gammaRec : ℝ := (R.fPlus + R.fMinus) / (2 * Real.sqrt (R.fPlus * R.fMinus))
+
+/-- Rekonstruierter Einheitskreisfaktor D = 2·√(f₊·f₋)/(f₊ + f₋) = 1/γ. -/
+noncomputable def dRec : ℝ := 2 * Real.sqrt (R.fPlus * R.fMinus) / (R.fPlus + R.fMinus)
+
+/-- Rekonstruierte Rapidität η = ½·log(f₊/f₋). -/
+noncomputable def rapidityRec : ℝ := (1 / 2 : ℝ) * Real.log (R.fPlus / R.fMinus)
+
+theorem fSum_pos : 0 &lt; R.fPlus + R.fMinus := add_pos R.hfPlus R.hfMinus
+
+/-- Aus der Produktidentität folgt √(f₊·f₋) = f₀. -/
+theorem sqrt_fPlus_fMinus : Real.sqrt (R.fPlus * R.fMinus) = R.f0 := by
+  rw [R.hprod, Real.sqrt_sq (le_of_lt R.hf0)]
+
+theorem betaRec_lt_one : betaRec R &lt; 1 := by
+  unfold betaRec
+  exact (div_lt_one (fSum_pos R)).mpr (by linarith [R.hfMinus])
+
+theorem neg_one_lt_betaRec : -1 &lt; betaRec R := by
+  unfold betaRec
+  rw [lt_div_iff₀ (fSum_pos R)]
+  linarith [R.hfPlus]
+
+theorem betaRec_mem_Ioo : betaRec R ∈ Set.Ioo (-1 : ℝ) 1 :=
+  ⟨neg_one_lt_betaRec R, betaRec_lt_one R⟩
+
+theorem betaRec_mem_Icc : betaRec R ∈ Set.Icc (-1 : ℝ) 1 :=
+  Set.Ioo_subset_Icc_self (betaRec_mem_Ioo R)
+
+/-- γ in der vereinfachten Form (f₊ + f₋)/(2·f₀). -/
+theorem gammaRec_eq_div : gammaRec R = (R.fPlus + R.fMinus) / (2 * R.f0) := by
+  unfold gammaRec
+  rw [sqrt_fPlus_fMinus R]
+
+/-- D in der vereinfachten Form 2·f₀/(f₊ + f₋). -/
+theorem dRec_eq_div : dRec R = 2 * R.f0 / (R.fPlus + R.fMinus) := by
+  unfold dRec
+  rw [sqrt_fPlus_fMinus R]
+
+theorem gammaRec_pos : 0 &lt; gammaRec R := by
+  rw [gammaRec_eq_div R]
+  exact div_pos (fSum_pos R) (by linarith [R.hf0])
+
+theorem dRec_pos : 0 &lt; dRec R := by
+  rw [dRec_eq_div R]
+  exact div_pos (by linarith [R.hf0]) (fSum_pos R)
+
+/-- Reziprozität der Rekonstruktion: D = 1/γ. -/
+theorem dRec_eq_inv_gammaRec : dRec R = 1 / gammaRec R := by
+  rw [gammaRec_eq_div R, dRec_eq_div R]
+  field_simp [ne_of_gt (fSum_pos R), ne_of_gt R.hf0]
+
+/-- Einheitskreisidentität in Frequenzform: β² + D² = 1. -/
+theorem betaRec_sq_add_dRec_sq : betaRec R ^ 2 + dRec R ^ 2 = 1 := by
+  unfold betaRec dRec
+  rw [div_pow, div_pow, ← add_div, mul_pow,
+    Real.sq_sqrt (le_of_lt (mul_pos R.hfPlus R.hfMinus))]
+  rw [div_eq_one_iff_eq (pow_ne_zero 2 (ne_of_gt (fSum_pos R)))]
+  ring
+
+/-- γ ≥ 1 (AM-GM auf f₊, f₋). -/
+theorem one_le_gammaRec : 1 ≤ gammaRec R := by
+  have hsqrt_mul : Real.sqrt (R.fPlus * R.fMinus) =
+      Real.sqrt R.fPlus * Real.sqrt R.fMinus :=
+    Real.sqrt_mul (le_of_lt R.hfPlus) R.fMinus
+  have hsq1 : (Real.sqrt R.fPlus) ^ 2 = R.fPlus := Real.sq_sqrt (le_of_lt R.hfPlus)
+  have hsq2 : (Real.sqrt R.fMinus) ^ 2 = R.fMinus := Real.sq_sqrt (le_of_lt R.hfMinus)
+  have hamgm : 2 * Real.sqrt (R.fPlus * R.fMinus) ≤ R.fPlus + R.fMinus := by
+    rw [hsqrt_mul]
+    have hnonneg : 0 ≤ (Real.sqrt R.fPlus - Real.sqrt R.fMinus) ^ 2 := by positivity
+    nlinarith
+  rw [gammaRec_eq_div R]
+  apply (one_le_div (by linarith [R.hf0] : 0 &lt; 2 * R.f0)).mpr
+  calc
+    (2 : ℝ) * R.f0 = 2 * Real.sqrt (R.fPlus * R.fMinus) := by
+      rw [sqrt_fPlus_fMinus R]
+    _ ≤ R.fPlus + R.fMinus := hamgm
+
+/-- Frequenzverhältnis aus β: (1 + β)/(1 − β) = f₊/f₋. -/
+theorem ratio_eq : (1 + betaRec R) / (1 - betaRec R) = R.fPlus / R.fMinus := by
+  have hsum : 0 &lt; R.fPlus + R.fMinus := fSum_pos R
+  have hnum : 1 + betaRec R = 2 * R.fPlus / (R.fPlus + R.fMinus) := by
+    unfold betaRec
+    field_simp [ne_of_gt hsum]
+    ring
+  have hden : 1 - betaRec R = 2 * R.fMinus / (R.fPlus + R.fMinus) := by
+    unfold betaRec
+    field_simp [ne_of_gt hsum]
+    ring
+  rw [hnum, hden]
+  field_simp [ne_of_gt R.hfMinus, ne_of_gt hsum]
+
+/-- Die rekonstruierte Rapidität ist der artanh von β. -/
+theorem artanh_betaRec : Real.artanh (betaRec R) = rapidityRec R := by
+  rw [Real.artanh_eq_half_log (betaRec_mem_Icc R)]
+  unfold rapidityRec
+  rw [ratio_eq R]
+
+/-- β = tanh η: Geschwindigkeitsrekonstruktion aus der Rapidität. -/
+theorem betaRec_eq_tanh_rapidity : betaRec R = Real.tanh (rapidityRec R) := by
+  rw [← artanh_betaRec R, Real.tanh_artanh (betaRec_mem_Ioo R)]
+
+/-- D = √(1 − β²). -/
+theorem dRec_eq_sqrt_one_sub_betaRec_sq : dRec R = Real.sqrt (1 - betaRec R ^ 2) := by
+  have hsq : 1 - betaRec R ^ 2 = dRec R ^ 2 := by
+    linarith [betaRec_sq_add_dRec_sq R]
+  rw [hsq, Real.sqrt_sq (le_of_lt (dRec_pos R))]
+
+/-- γ = cosh η: Lorentzfaktor als hyperbolischer Kosinus der Rapidität. -/
+theorem gammaRec_eq_cosh_rapidity : gammaRec R = Real.cosh (rapidityRec R) := by
+  rw [← artanh_betaRec R, Real.cosh_artanh (betaRec_mem_Ioo R),
+    ← dRec_eq_sqrt_one_sub_betaRec_sq R, dRec_eq_inv_gammaRec R]
+  field_simp [ne_of_gt (gammaRec_pos R)]
+
+/-- Doppler-Paar aus Frequenzverhältnis u &gt; 0 und Referenzfrequenz f₀ &gt; 0:
+f₊ = f₀·u, f₋ = f₀/u (erfüllt die Produktidentität konstruktiv). -/
+noncomputable def ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) : RecipDoppler where
+  fPlus := f0 * u
+  fMinus := f0 / u
+  f0 := f0
+  hfPlus := mul_pos hf0 hu
+  hfMinus := div_pos hf0 hu
+  hf0 := hf0
+  hprod := by
+    field_simp [ne_of_gt hu]
+
+theorem betaRec_ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) :
+    betaRec (ofRatio u f0 hu hf0) = (u ^ 2 - 1) / (u ^ 2 + 1) := by
+  unfold betaRec ofRatio
+  have hsum : f0 * u + f0 / u ≠ 0 := by positivity
+  have hu2 : u ^ 2 + 1 ≠ 0 := by positivity
+  field_simp [ne_of_gt hu, ne_of_gt hf0, hsum, hu2]
+
+theorem gammaRec_ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) :
+    gammaRec (ofRatio u f0 hu hf0) = (u ^ 2 + 1) / (2 * u) := by
+  rw [gammaRec_eq_div]
+  unfold ofRatio
+  have h2u : 2 * u ≠ 0 := by positivity
+  have h2f0 : 2 * f0 ≠ 0 := by positivity
+  field_simp [ne_of_gt hu, ne_of_gt hf0, h2u, h2f0]
+
+theorem rapidityRec_ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) :
+    rapidityRec (ofRatio u f0 hu hf0) = Real.log u := by
+  unfold rapidityRec ofRatio
+  have hratio : (f0 * u) / (f0 / u) = u ^ 2 := by
+    field_simp [ne_of_gt hu, ne_of_gt hf0]
+  rw [hratio]
+  rw [show u ^ 2 = u * u by ring, Real.log_mul (ne_of_gt hu) (ne_of_gt hu)]
+  ring
+
+/-- Positivität des Tick-Einheitskreisfaktors (Hilfssatz zur Brücke nach SSZ.V27). -/
+theorem tickD_pos {nPlus nMinus : ℕ} (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus) :
+    0 &lt; SSZ.V27.tickD nPlus nMinus := by
+  unfold SSZ.V27.tickD
+  apply div_pos
+  · have h : 0 &lt; Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) :=
+      Real.sqrt_pos.mpr (mul_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))
+    linarith
+  · exact_mod_cast Nat.add_pos_left hnPlus nMinus
+
+/-- Doppler-Paar aus diskreten Tick-Anzahlen: u = √(n₊/n₋). -/
+noncomputable def ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) : RecipDoppler :=
+  ofRatio (Real.sqrt ((nPlus : ℝ) / (nMinus : ℝ))) f0
+    (Real.sqrt_pos.mpr (div_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))) hf0
+
+/-- Brücke zur diskreten Rekonstruktion: die Frequenz-Rekonstruktion von β
+reproduziert exakt `SSZ.V27.tickBeta`. -/
+theorem betaRec_ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) :
+    betaRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) = SSZ.V27.tickBeta nPlus nMinus := by
+  unfold ofTicks
+  rw [betaRec_ofRatio]
+  unfold SSZ.V27.tickBeta
+  have hu_sq : (Real.sqrt ((nPlus : ℝ) / (nMinus : ℝ))) ^ 2 = (nPlus : ℝ) / (nMinus : ℝ) :=
+    Real.sq_sqrt (by positivity)
+  rw [hu_sq]
+  have hnM : (nMinus : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hnMinus)
+  field_simp [hnM]
+
+/-- Brücke zur diskreten Rekonstruktion: die Frequenz-Rekonstruktion von D
+reproduziert exakt `SSZ.V27.tickD` (über die Einheitskreisidentitäten). -/
+theorem dRec_ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) :
+    dRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) = SSZ.V27.tickD nPlus nMinus := by
+  set R := ofTicks nPlus nMinus f0 hnPlus hnMinus hf0
+  have hcircle := betaRec_sq_add_dRec_sq R
+  rw [betaRec_ofTicks nPlus nMinus f0 hnPlus hnMinus hf0] at hcircle
+  have htick := SSZ.V27.tick_unit_circle hnPlus hnMinus
+  have hsq : dRec R ^ 2 = SSZ.V27.tickD nPlus nMinus ^ 2 := by linarith
+  have hfactor : (dRec R - SSZ.V27.tickD nPlus nMinus) *
+      (dRec R + SSZ.V27.tickD nPlus nMinus) = 0 := by nlinarith
+  have hsum_ne : dRec R + SSZ.V27.tickD nPlus nMinus ≠ 0 := by
+    linarith [dRec_pos R, tickD_pos hnPlus hnMinus]
+  have hsub : dRec R - SSZ.V27.tickD nPlus nMinus = 0 :=
+    (mul_eq_zero.mp hfactor).resolve_right hsum_ne
+  linarith
+
+/-- Brücke zur diskreten Rekonstruktion: die Frequenz-Rekonstruktion von γ
+reproduziert exakt `SSZ.V27.tickGamma` (über D = 1/γ und D·γ = 1). -/
+theorem gammaRec_ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) :
+    gammaRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) = SSZ.V27.tickGamma nPlus nMinus := by
+  set R := ofTicks nPlus nMinus f0 hnPlus hnMinus hf0
+  have hd := dRec_ofTicks nPlus nMinus f0 hnPlus hnMinus hf0
+  have hinv := dRec_eq_inv_gammaRec R
+  rw [hd] at hinv
+  have htick := SSZ.V27.tickD_mul_tickGamma hnPlus hnMinus
+  have hgamma_pos : 0 &lt; gammaRec R := gammaRec_pos R
+  have h1 : SSZ.V27.tickD nPlus nMinus * gammaRec R = 1 := by
+    rw [hinv]
+    field_simp [ne_of_gt hgamma_pos]
+  have hfactor : SSZ.V27.tickD nPlus nMinus * (gammaRec R - SSZ.V27.tickGamma nPlus nMinus) = 0 := by
+    nlinarith
+  have htickD_ne : SSZ.V27.tickD nPlus nMinus ≠ 0 := ne_of_gt (tickD_pos hnPlus hnMinus)
+  have hsub := (mul_eq_zero.mp hfactor).resolve_left htickD_ne
+  linarith
+
+/-- Gemittelte Koordinatenzeit t̃ = (n₊ + n₋)/(2·f₀) aus Tick-Anzahlen und Referenzfrequenz. -/
+noncomputable def tickMeanTime (nPlus nMinus : ℕ) (f0 : ℝ) : ℝ :=
+  ((nPlus : ℝ) + (nMinus : ℝ)) / (2 * f0)
+
+/-- Rekonstruierte Eigenzeit τ̃ = √(n₊·n₋)/f₀. -/
+noncomputable def tickProperTime (nPlus nMinus : ℕ) (f0 : ℝ) : ℝ :=
+  Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) / f0
+
+/-- Rekonstruierte Schwingungszahl J̃ = √(n₊·n₋). -/
+noncomputable def tickPhase (nPlus nMinus : ℕ) : ℝ := Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ))
+
+/-- Eigenzeitrekonstruktion: τ̃ = t̃/γ (mit dem diskreten γ aus SSZ.V27). -/
+theorem tickProperTime_eq_meanTime_div_tickGamma (nPlus nMinus : ℕ) (f0 : ℝ)
+    (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus) (hf0 : 0 &lt; f0) :
+    tickProperTime nPlus nMinus f0 =
+      tickMeanTime nPlus nMinus f0 / SSZ.V27.tickGamma nPlus nMinus := by
+  unfold tickProperTime tickMeanTime SSZ.V27.tickGamma
+  have hsqrt : 0 &lt; Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) :=
+    Real.sqrt_pos.mpr (mul_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))
+  have hsum : 0 &lt; (nPlus : ℝ) + (nMinus : ℝ) := by exact_mod_cast Nat.add_pos_left hnPlus nMinus
+  field_simp [ne_of_gt hf0, ne_of_gt hsqrt, ne_of_gt hsum]
+
+/-- Phasenrekonstruktion: J̃ = f₀·τ̃. -/
+theorem tickPhase_eq_f0_mul_tickProperTime (nPlus nMinus : ℕ) (f0 : ℝ) (hf0 : 0 &lt; f0) :
+    tickPhase nPlus nMinus = f0 * tickProperTime nPlus nMinus f0 := by
+  unfold tickPhase tickProperTime
+  field_simp [ne_of_gt hf0]
+
+/-- Kombinierte Rekonstruktion: γ·τ̃ = t̃ mit dem frequenzrekonstruierten γ. -/
+theorem gammaRec_mul_tickProperTime_eq_tickMeanTime (nPlus nMinus : ℕ) (f0 : ℝ)
+    (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus) (hf0 : 0 &lt; f0) :
+    gammaRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) * tickProperTime nPlus nMinus f0 =
+      tickMeanTime nPlus nMinus f0 := by
+  rw [gammaRec_ofTicks nPlus nMinus f0 hnPlus hnMinus hf0]
+  unfold SSZ.V27.tickGamma tickProperTime tickMeanTime
+  have hsqrt : 0 &lt; Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) :=
+    Real.sqrt_pos.mpr (mul_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))
+  have hsum : 0 &lt; (nPlus : ℝ) + (nMinus : ℝ) := by exact_mod_cast Nat.add_pos_left hnPlus nMinus
+  field_simp [ne_of_gt hf0, ne_of_gt hsqrt, ne_of_gt hsum]
+
+/-- Zahlenbeispiel (Vorgabe aus der Forschungsnotiz): n₊ = 16, n₋ = 4, f₀ = 10 Hz
+ergibt β = 3/5, γ = 5/4, t̃ = 1 s, τ̃ = 4/5 s, J̃ = 8. -/
+example : betaRec (ofTicks 16 4 10 (by norm_num) (by norm_num) (by norm_num)) = 3 / 5 := by
+  rw [betaRec_ofTicks]
+  unfold SSZ.V27.tickBeta
+  norm_num
+
+example : gammaRec (ofTicks 16 4 10 (by norm_num) (by norm_num) (by norm_num)) = 5 / 4 := by
+  rw [gammaRec_ofTicks]
+  unfold SSZ.V27.tickGamma
+  norm_num
+
+example : tickMeanTime 16 4 10 = 1 := by
+  unfold tickMeanTime
+  norm_num
+
+example : tickProperTime 16 4 10 = 4 / 5 := by
+  unfold tickProperTime
+  norm_num
+
+example : tickPhase 16 4 = 8 := by
+  unfold tickPhase
+  norm_num
+
+/-! ## Dynamik-Erweiterung: zeitabhängige Frequenzen, Beschleunigung, Eigenzeitintegral
+
+Erweiterung um die zeitabhängige Perspektive:
+- Zeitabhängiges Doppler-Paar `DynRecipDoppler` (zu jedem Zeitpunkt t ein `RecipDoppler`).
+- Koordinatenbeschleunigung (1D) aus der Quotientenregel:
+  `dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`, mit Lichtgeschwindigkeit `a = c·dβ/dt`.
+- Rapiditätsform: `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)` und `dβ/dt = sech²η·η̇` mit `sech = 1/cosh`.
+- Eigenzeitintegrand: `dRec = 2√(f₊·f₋)/(f₊+f₋) = 2f₀/(f₊+f₋) = 1/γ`, damit
+  `τ = ∫ dRec dt = ∫ 2f₀/(f₊+f₋) dt` (Integranden-Gleichheit auf dem Intervall).
+
+Scope (verbindlich): Differenzierbarkeit wird als `HasDerivAt`-Hypothese getragen;
+die physikalische Interpretation (Messanordnung, Uhrenselektion, Signallaufzeit)
+bleibt außerhalb. Die Konvergenz der diskreten Approximation ist weiterhin offen.
+-/
+
+open scoped intervalIntegral
+
+/-- Zeitabhängiges reziprokes Doppler-Paar: zu jedem Zeitpunkt t ein `RecipDoppler`
+(Produktidentität und Positivität gelten punktweise). -/
+structure DynRecipDoppler where
+  fPlus : ℝ → ℝ
+  fMinus : ℝ → ℝ
+  f0 : ℝ
+  hf0 : 0 &lt; f0
+  hfPlus : ∀ t, 0 &lt; fPlus t
+  hfMinus : ∀ t, 0 &lt; fMinus t
+  hprod : ∀ t, fPlus t * fMinus t = f0 ^ 2
+
+variable (D : DynRecipDoppler)
+
+/-- Punktweise Instanz: zu jedem Zeitpunkt t ein `RecipDoppler`. -/
+def atTime (t : ℝ) : RecipDoppler where
+  fPlus := D.fPlus t
+  fMinus := D.fMinus t
+  f0 := D.f0
+  hfPlus := D.hfPlus t
+  hfMinus := D.hfMinus t
+  hf0 := D.hf0
+  hprod := D.hprod t
+
+/-- Zeitabhängiger Geschwindigkeitsparameter β(t). -/
+noncomputable def betaDyn : ℝ → ℝ := fun t =&gt; betaRec (atTime D t)
+
+/-- Zeitabhängiger Lorentzfaktor γ(t). -/
+noncomputable def gammaDyn : ℝ → ℝ := fun t =&gt; gammaRec (atTime D t)
+
+/-- Zeitabhängiger Einheitskreisfaktor D(t) = 1/γ(t). -/
+noncomputable def dDyn : ℝ → ℝ := fun t =&gt; dRec (atTime D t)
+
+/-- Zeitabhängige Rapidität η(t). -/
+noncomputable def rapidityDyn : ℝ → ℝ := fun t =&gt; rapidityRec (atTime D t)
+
+theorem betaDyn_eq_tanh_rapidityDyn (t : ℝ) : betaDyn D t = Real.tanh (rapidityDyn D t) :=
+  betaRec_eq_tanh_rapidity (atTime D t)
+
+theorem gammaDyn_eq_cosh_rapidityDyn (t : ℝ) : gammaDyn D t = Real.cosh (rapidityDyn D t) :=
+  gammaRec_eq_cosh_rapidity (atTime D t)
+
+theorem dDyn_eq_inv_gammaDyn (t : ℝ) : dDyn D t = 1 / gammaDyn D t :=
+  dRec_eq_inv_gammaRec (atTime D t)
+
+/-- Koordinatenbeschleunigung (1D) aus der Quotientenregel:
+`dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`. -/
+theorem hasDerivAt_betaDyn (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (betaDyn D)
+      (2 * (D.fMinus t * dp - D.fPlus t * dm) / (D.fPlus t + D.fMinus t) ^ 2) t := by
+  unfold betaDyn betaRec atTime
+  have hsum : D.fPlus t + D.fMinus t ≠ 0 := ne_of_gt (add_pos (D.hfPlus t) (D.hfMinus t))
+  convert (hp.sub hm).div (hp.add hm) hsum using 1
+  simp only [Pi.sub_apply, Pi.add_apply]
+  ring
+
+/-- Koordinatenbeschleunigung mit Lichtgeschwindigkeit c: `a = c·dβ/dt`. -/
+theorem hasDerivAt_coordAccel (c t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (fun t =&gt; c * betaDyn D t)
+      (c * (2 * (D.fMinus t * dp - D.fPlus t * dm) / (D.fPlus t + D.fMinus t) ^ 2)) t :=
+  (hasDerivAt_betaDyn D t dp dm hp hm).const_mul c
+
+/-- Rapiditätsänderungsrate: `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)`. -/
+theorem hasDerivAt_rapidityDyn (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (rapidityDyn D)
+      ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t)) t := by
+  unfold rapidityDyn rapidityRec atTime
+  have hm0 : D.fMinus t ≠ 0 := ne_of_gt (D.hfMinus t)
+  have hp0 : D.fPlus t ≠ 0 := ne_of_gt (D.hfPlus t)
+  have hlog := (hp.div hm hm0).log (div_ne_zero hp0 hm0)
+  convert hlog.const_mul (1 / 2 : ℝ) using 1
+  simp only [Pi.div_apply]
+  field_simp [hp0, hm0]
+
+/-- Sekans hyperbolicus: `sech x = 1/cosh x`. -/
+noncomputable def sech (x : ℝ) : ℝ := 1 / Real.cosh x
+
+theorem sech_sq_eq_one_sub_tanh_sq (x : ℝ) : sech x ^ 2 = 1 - Real.tanh x ^ 2 := by
+  rw [Real.tanh_eq_sinh_div_cosh]
+  unfold sech
+  rw [div_pow, div_pow]
+  field_simp [ne_of_gt (Real.cosh_pos x)]
+  nlinarith [Real.cosh_sq_sub_sinh_sq x]
+
+/-- Kettenregel für tanh: `d/dt tanh(f(t)) = sech²(f(t))·f&#x27;(t)`. -/
+theorem hasDerivAt_tanh_chain {f : ℝ → ℝ} {f&#x27; t : ℝ} (hf : HasDerivAt f f&#x27; t) :
+    HasDerivAt (fun t =&gt; Real.tanh (f t)) (sech (f t) ^ 2 * f&#x27;) t := by
+  have h := hf.sinh.div hf.cosh (ne_of_gt (Real.cosh_pos (f t)))
+  have hfun : (fun t =&gt; Real.tanh (f t)) = (fun t =&gt; Real.sinh (f t) / Real.cosh (f t)) := by
+    funext s
+    rw [Real.tanh_eq_sinh_div_cosh]
+  rw [hfun]
+  convert h using 1
+  unfold sech
+  have hcs&#x27; : f&#x27; * (Real.cosh (f t) ^ 2 - Real.sinh (f t) ^ 2) = f&#x27; := by
+    rw [Real.cosh_sq_sub_sinh_sq (f t), mul_one]
+  field_simp [ne_of_gt (Real.cosh_pos (f t))]
+  nlinarith
+
+/-- Beschleunigung in Rapiditätsform: `dβ/dt = sech²η·η̇`. -/
+theorem hasDerivAt_betaDyn_sech (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (betaDyn D)
+      (sech (rapidityDyn D t) ^ 2 * ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t))) t := by
+  have hfun : betaDyn D = fun t =&gt; Real.tanh (rapidityDyn D t) := by
+    funext s
+    exact betaDyn_eq_tanh_rapidityDyn D s
+  rw [hfun]
+  exact hasDerivAt_tanh_chain (hasDerivAt_rapidityDyn D t dp dm hp hm)
+
+/-- Koordinatenbeschleunigung in Rapiditätsform: `a = c·sech²η·η̇`. -/
+theorem hasDerivAt_coordAccel_sech (c t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (fun t =&gt; c * betaDyn D t)
+      (c * (sech (rapidityDyn D t) ^ 2 *
+        ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t)))) t :=
+  (hasDerivAt_betaDyn_sech D t dp dm hp hm).const_mul c
+
+/-- Eigenzeitintegrand: `dRec(t) = 2√(f₊f₋)/(f₊+f₋) = 1/γ(t)`. -/
+noncomputable def properTimeIntegrand : ℝ → ℝ := dDyn D
+
+theorem properTimeIntegrand_eq (t : ℝ) :
+    properTimeIntegrand D t = 2 * D.f0 / (D.fPlus t + D.fMinus t) :=
+  dRec_eq_div (atTime D t)
+
+theorem properTimeIntegrand_eq_inv_gammaDyn (t : ℝ) :
+    properTimeIntegrand D t = 1 / gammaDyn D t :=
+  dRec_eq_inv_gammaRec (atTime D t)
+
+/-- Eigenzeitintegral: `τ = ∫_a^b dRec dt = ∫_a^b 2f₀/(f₊+f₋) dt`
+(Integranden sind auf dem Intervall gleich; es werden keine Grenzwerte vertauscht). -/
+theorem integral_properTime_eq (a b : ℝ) :
+    (∫ t in a..b, properTimeIntegrand D t) = ∫ t in a..b, 2 * D.f0 / (D.fPlus t + D.fMinus t) := by
+  apply intervalIntegral.integral_congr
+  intro t ht
+  exact properTimeIntegrand_eq D t
+
+end SSZ.V26.Freq
+</pre></details></div></section>
+
+<section><h2>8. Wissenschaftliche Bedeutung, Gültigkeitsgrenzen und Historie</h2><div class="panel">
+<p>Die offene Schranke −1&lt;β&lt;1 charakterisiert den zulässigen Parameterbereich der
+rekonstruierten Geschwindigkeitsgröße und ist die Definitionsvoraussetzung für spätere
+Rapiditätsformeln. Deren gesonderte Beweise werden durch diese Seite <strong>nicht</strong>
+mitverifiziert. Zusammen mit den eigenständig kuratierten Identitäten
+<a href="ssz-v26-freq-betarec-sq-add-drec-sq.html">β²+D²=1</a> und
+<a href="ssz-v26-freq-drec-eq-inv-gammarec.html">D=1/γ</a> wird der algebraische
+Parameterzusammenhang sichtbar; daraus folgt keine physikalische Uhrenselektion.</p>
+<p><strong>Gültigkeitsgrenzen:</strong> Die Doppler-Produktidentität ist eine Annahme der
+Struktur, wird für diese beiden Schranken aber nicht verwendet. Aus dem Theorem folgen keine
+Messanordnung und keine empirische Bestätigung. Die Gegenbeispiele in Abschnitt 5 zeigen
+konkret das Versagen bei verletzter Positivität; der totalisierte Divisionsfall beweist keine
+allgemeine Unabhängigkeit von Voraussetzungen.</p>
+<p><strong>Quellenrevision und Historie:</strong> Das Theorem ist in den Fassungen
+<code>e033990af3ba34e1dca1d2f21a4570ee6141f190</code>,
+<code>2dc7467bae070633b8525f39697ec8c4ab312c8d</code> und am aktuellen HEAD
+<code>0bf3722a4e9bb07344f3b615fa00cf148182b36c</code> in Zeilen 73–74
+<strong>byte-identisch</strong> (111 Bytes, Block-SHA-256
+<code>e9d579b118f58717cfd2c882f6d3ccbbe9003e140518424aa593862050a35d5e</code>), direkt per
+<code>git show</code> verglichen: <a href="../data/proof-atlas/evidence/v26_freq_betarec_mem_ioo_b64ceaa0_0bf3722/history-verification.json">history-verification.json</a>.
+Eine allgemeine Versionsunabhängigkeit über diese drei Fassungen hinaus wird nicht behauptet;
+dieser Datensatz ist die erste individuelle Kuration.</p></div></section>
+
+<section><h2>9. English version</h2><div class="panel">
+<h3>Statement and hypotheses</h3>
+<p>For every <code>RecipDoppler</code> structure <code>R</code> with positive
+<code>fPlus</code>, <code>fMinus</code>, <code>f0</code> and
+<code>fPlus·fMinus=f0²</code>, the reconstructed parameter
+<code>β=(fPlus−fMinus)/(fPlus+fMinus)</code> belongs to the <strong>open</strong> interval
+<code>Set.Ioo (-1) 1</code>, i.e. <strong>−1 &lt; β &lt; 1</strong>. The product identity is
+part of the structure but is not needed for these two bounds.</p>
+<h3>Derivation</h3>
+<ol><li><code>Set.Ioo</code> membership is a pair of strict inequalities.</li>
+<li><code>neg_one_lt_betaRec R</code> proves the lower bound: after unfolding and
+<code>lt_div_iff₀ (fSum_pos R)</code>, <code>linarith [R.hfPlus]</code> reduces it to
+<code>0 &lt; 2·fPlus</code>.</li>
+<li><code>betaRec_lt_one R</code> proves the upper bound: <code>div_lt_one (fSum_pos R)</code>
+and <code>linarith [R.hfMinus]</code> reduce it to <code>0 &lt; 2·fMinus</code>.
+The target term combines exactly these two theorems with <code>And.intro</code>.</li></ol>
+<h3>Examples, counterexamples and limits</h3>
+<p>With u=fPlus/fMinus&gt;0, β=(u−1)/(u+1). Thus u=4 gives β=3/5, u=1 gives 0,
+u=1/4 gives −3/5, and u=2 gives 1/3. As u→∞ or u→0⁺, β approaches +1 or −1 without
+reaching either endpoint. If fPlus=2 and fMinus=−1, then β=3, refuting the upper bound
+outside the hypotheses; if fPlus=−1 and fMinus=2, then β=−3, refuting the lower bound.
+Lean's totalized division can produce degenerate membership when the denominator is zero;
+this is not a proof of general hypothesis independence.</p>
+<h3>Formal scope</h3>
+<p>The target record has 13 typeDeps and 14 proofDeps and exactly the standard axioms
+<code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code>. Evidence comprises
+a fresh warning-as-error compile, trustLevel-0 export, a target-first 41/41 axiom probe without
+<code>sorryAx</code>, and two byte-identical reproduction runs with pin equality. No physical
+clock selection, measurement validation, independent Nanoda replay, external third-party review,
+or whole-repository build is claimed.</p></div></section>
+</main><script>
+(function(){
+var logu=document.getElementById('logu'),f0el=document.getElementById('f0');
+var presets={'0':0,'1':1,'2':2,'-1':-1,'-2':-2};
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function frac(n,d){var g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?String(n):n+'/'+d;}
+function X(b){return 70+(b+1)/2*440;}
+function exactBeta(n){
+  if(!Number.isInteger(n)||Math.abs(n)>30)return null;
+  if(n>=0){var p=Math.pow(2,n);return {n:p-1,d:p+1};}
+  var q=Math.pow(2,-n);return {n:1-q,d:1+q};
+}
+function update(){
+  var u=Math.pow(2,Number(logu.value)),f0=Number(f0el.value);
+  var sq=Math.sqrt(u),fPlus=f0*sq,fMinus=f0/sq;
+  var betaFreq=(fPlus-fMinus)/(fPlus+fMinus);
+  var betaU=(u-1)/(u+1),delta=betaFreq-betaU;
+  var lower=betaFreq+1,upper=1-betaFreq;
+  var x=X(betaFreq),p=document.getElementById('beta-point');
+  p.setAttribute('cx',x);
+  document.getElementById('point-label').setAttribute('x',Number(x)+12);
+  var lines=['u=f₊/f₋='+u.toFixed(6)+',  f₀='+f0.toFixed(2)+' Hz',
+    'f₊='+fPlus.toFixed(9)+',  f₋='+fMinus.toFixed(9),
+    'β(Frequenzen)=(f₊−f₋)/(f₊+f₋)='+betaFreq.toFixed(9),
+    'β(u)=(u−1)/(u+1)='+betaU.toFixed(9)+',  Differenz='+delta.toExponential(3),
+    'β+1='+lower.toFixed(9)+' > 0: '+(lower>0),
+    '1−β='+upper.toFixed(9)+' > 0: '+(upper>0),
+    'offene Mitgliedschaft −1<β<1: '+(lower>0&&upper>0)];
+  var exact=exactBeta(Number(logu.value));
+  if(exact){
+    var bn=exact.n,bd=exact.d;
+    lines.push('exakt: β='+frac(bn,bd)+', β+1='+frac(bn+bd,bd)+', 1−β='+frac(bd-bn,bd));
+  }
+  document.getElementById('calc').textContent=lines.join(String.fromCharCode(10));
+}
+document.querySelectorAll('[data-preset]').forEach(function(b){
+  b.onclick=function(){logu.value=String(presets[b.getAttribute('data-preset')]);f0el.value='10';update();};});
+logu.oninput=update;f0el.oninput=update;
+document.querySelector('.proof-player').addEventListener('proofstep',function(e){
+  var f=e.detail.step.getAttribute('data-formula');
+  document.getElementById('step-formula').textContent=f;
+});
+update();})();
+</script></body></html>

@@ -1,40 +1,4 @@
 {
-  "id": "a-8b6baf2f14",
-  "fullName": "RHPhaseParity.A",
-  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
-  "sourceHash": "504484e0c0bbc3bd",
-  "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/xi_phase_a.jsonl",
-    "recordName": "RHPhaseParity.A",
-    "sha256": "33ff27255eb0116e0ccaa60e6e4516f79433c938484d819c8144cfe0101f08ee",
-    "fullExportPath": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-full.jsonl",
-    "fullExportSha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920",
-    "trustLevel": 0
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/receipt.json",
-    "sha256": "9fec834d329174d9fb056120dfbc717d5a6ef0f4c9e87f0be6a05af22c2c9a43",
-    "negativeControlPassed": true,
-    "note": "Frisch kompiliert mit -DwarningAsError=true (sorry waere ein Fehler); die Negativkontrollen (eingeschmuggeltes Axiom, sorry, Nanoda-Ablehnung) stammen aus dem hash-gepinnten strengen Volldiagnose-Nanoda-Replay desselben Tages (siehe receipt.json strictReplayReference)."
-  },
-  "kernelExportReceipt": {
-    "path": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-receipt.json",
-    "sha256": "a67ca89b25535166f1f4622a442899e6363c2a4f581c672d7516124621404b0b"
-  },
-  "detailPage": {
-    "path": "proofs/xi-phase-a.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/xi-phase-a.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/xi-phase-a.html",
-    "anchor": "visualization"
-  },
-  "explanation": "A(t) = Re ξ(1/2+it) schränkt die zentrierte ganze Xi-Funktion auf die kritische Gerade ein; A_real beweist, dass ξ(1/2+it) überhaupt reell ist. Der interaktive Explorer zeigt A(t) numerisch (ζ über eine Euler-transformierte η-Reihe, Γ über Lanczos mit Reflexionsformel), die Nullstellen-Dips an den externen Ordinaten 14.134725…/21.022040…/25.010858… sowie den Laguerre-Ausdruck L(t)=A′(t)²−A(t)·A″(t) als exakten Randterm des transversalen Zählers P. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
   "derivation": [
     "Definitionskette: A(t) = (X (t·I)).re mit X(z) = xi(1/2+z) und xi(s) = 2·mellinExtension s; für s≠0,1 liefert xi_eq_completed (XiCenter) xi(s) = s(s−1)/2·completedRiemannZeta s, und die klassische Form s(s−1)/2·π^(−s/2)·Γ(s/2)·ζ(s) folgt durch Aufklappen der Mathlib-Definition von completedRiemannZeta. Die imaginäre Achse in z entspricht der kritischen Geraden Re s = 1/2.",
     "A_real: Aus X_conj und X_neg (XiCenter) folgt conj(X(t·I)) = X(conj(t·I)) = X(−t·I) = X(t·I); Complex.ext mit ofReal_im schließt (A t : ℂ) = X(t·I). Also ist X(t·I) reell und A(t) ist der volle Wert ξ(1/2+it) als reelle Zahl.",
@@ -44,20 +8,64 @@
     "laguerre_boundary/limit: P_derivative 0 t (XiPhase, Zeile 74) gibt die Ableitung von P(·,t) bei u=0 als (deriv (deriv X) (t·I)·conj(X (t·I))).re + ‖deriv X (t·I)‖²; mit (X (t·I)).im = 0 (aus A_real), X_deriv_axis, A_derivative, A_second und ring wird dies zu deriv A t ^ 2 − A t·deriv (deriv A) t = A′(t)² − A(t)·A″(t) =: L(t). Mit P_axis (P 0 t = 0, XiTransverse) und tendsto_slope_zero folgt P(u,t)/u → L(t) für u→0, u≠0."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "xi-math-review + xi-math-review-compact (unabhängige mathematische Read-only-Subagenten, jeweils derivationVerified=true) und xi-code-review (technisch, mit Follow-up); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/xi-phase-a.md",
-    "evidence": "data/proof-atlas/review/xi-phase-a.md"
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/xi-phase-a.html"
   },
-  "scopeNote": "Dokumentation der öffentlichen Definition RHPhaseParity.A und ihrer im Modul XiPhase bewiesenen Nachbarn (A_real bis laguerre_limit). Kein RH-Beweis: Das Vorzeichen von P bzw. L bleibt offen (rh_of_P_region ist eine bedingte Implikation), und alle numerischen Browserwerte sind Approximationen, keine Beweise.",
+  "explanation": "A(t) = Re ξ(1/2+it) schränkt die zentrierte ganze Xi-Funktion auf die kritische Gerade ein; A_real beweist, dass ξ(1/2+it) überhaupt reell ist. Der interaktive Explorer zeigt A(t) numerisch (ζ über eine Euler-transformierte η-Reihe, Γ über Lanczos mit Reflexionsformel), die Nullstellen-Dips an den externen Ordinaten 14.134725…/21.022040…/25.010858… sowie den Laguerre-Ausdruck L(t)=A′(t)²−A(t)·A″(t) als exakten Randterm des transversalen Zählers P. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise.",
+  "fullName": "RHPhaseParity.A",
+  "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "id": "a-8b6baf2f14",
+  "kernelEvidence": {
+    "fullExportPath": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920",
+    "path": "data/proof-atlas/kernel-exports/xi_phase_a.jsonl",
+    "recordName": "RHPhaseParity.A",
+    "sha256": "33ff27255eb0116e0ccaa60e6e4516f79433c938484d819c8144cfe0101f08ee",
+    "trustLevel": 0
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "a67ca89b25535166f1f4622a442899e6363c2a4f581c672d7516124621404b0b"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/xi-phase-a.html"
+  },
   "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/xi-phase-a.html",
-    "httpStatus": 200,
+    "appliesToContentSha256": "58980cd173f3c56b1ac72be0dffd97b894dc98fc37ea08cb045286d41177abf8",
     "checkedAt": "2026-12-21T22:55:52.259934Z",
     "contentSha256": "58980cd173f3c56b1ac72be0dffd97b894dc98fc37ea08cb045286d41177abf8",
-    "sourceHash": "504484e0c0bbc3bd",
-    "portalCommit": "e054f2181af308170abd416f956c7325faa8c1eb",
     "deploymentPublishedAt": "2026-12-21T22:54:18Z",
-    "evidenceDir": "data/proof-atlas/qa/public-e054f21"
+    "evidenceDir": "data/proof-atlas/qa/public-e054f21",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "portalCommit": "e054f2181af308170abd416f956c7325faa8c1eb",
+    "sourceHash": "504484e0c0bbc3bd",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "0f99c3d042be69f3f3f3b5ca43f47d86fed461597dcc20f5db5bbb4dcc60f5b0",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/xi-phase-a.html"
+  },
+  "replayEvidence": {
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true (sorry waere ein Fehler); die Negativkontrollen (eingeschmuggeltes Axiom, sorry, Nanoda-Ablehnung) stammen aus dem hash-gepinnten strengen Volldiagnose-Nanoda-Replay desselben Tages (siehe receipt.json strictReplayReference).",
+    "path": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/receipt.json",
+    "sha256": "9fec834d329174d9fb056120dfbc717d5a6ef0f4c9e87f0be6a05af22c2c9a43"
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/xi-phase-a.md",
+    "reviewer": "xi-math-review + xi-math-review-compact (unabhängige mathematische Read-only-Subagenten, jeweils derivationVerified=true) und xi-code-review (technisch, mit Follow-up); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/xi-phase-a.md",
+    "status": "verified"
+  },
+  "scopeNote": "Dokumentation der öffentlichen Definition RHPhaseParity.A und ihrer im Modul XiPhase bewiesenen Nachbarn (A_real bis laguerre_limit). Kein RH-Beweis: Das Vorzeichen von P bzw. L bleibt offen (rh_of_P_region ist eine bedingte Implikation), und alle numerischen Browserwerte sind Approximationen, keine Beweise.",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "504484e0c0bbc3bd",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/xi-phase-a.html"
   }
 }

@@ -1,8 +1,40 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico"><title>endpoint_C_positive – Positivität der Endpoint-Abschätzungskonstanten</title>
-<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
-<body><main>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Riemann &amp; Zahlentheorie</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">EndpointBounds.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">endpoint_C_positive</span>
+</nav>
 <nav class="small"><a href="../proofs.html">← Proofs-Bibliothek</a> · <a href="../proof-atlas.html#id=endpoint_c_positive-1552b4abf4">Proof Atlas: endpoint_C_positive</a> · <a href="../index.html">Portal-Übersicht</a> · <a href="../proof-atlas.html#id=exp_bound_small-0fd7029226">Schwester theorem exp_bound_small (separat)</a></nav>
 <header id="theorem-detail"><span class="badge">KERNEL_AUDITED · NUR DIESE DEKLARATION</span>
 <h1><code>endpoint_C_positive</code></h1>
@@ -202,7 +234,12 @@ The source uses C in an exponential endpoint bound. This page proves only the po
 <h3>Interactive mathematics</h3><p>The four sliders independently vary m, β, α, and p₀, including invalid values. The page computes d, both divisions in B, B itself, \(1/p_0\), both summands, and C. Signed bars visualize the summands; live badges show hm, hβ, hp₀, mathematical definability, and applicability of the original proof. Exact presets give C=13, 293 for α=±7, 5576, and 2002001 for gap 0.001. The α sign is irrelevant because only |α| occurs.</p>
 <h3>Counterexamples and totalization</h3><p>At m=2, β=1, α=0, p₀=−1, C=−8, so the conclusion fails. At m=−1, β=−2, α=0, p₀=1, B=0 and the second summand is zero while C=1: the conclusion may remain true outside hβ, but the original “both summands positive” route does not apply. A separate control proves the weaker conclusion from \(m\neβ\) and \(p_0&gt;0\). At p₀=0 or m=β, the mathematical expression is undefined; Lean's totalized division can still return a finite value, which is not a mathematical endpoint value or hypothesis independence.</p>
 <h3>Formal evidence and scope</h3><p>The trustLevel-0 record has 32 typeDeps and 233 proofDeps, including tactic- and typeclass-generated components, and exactly <code>Classical.choice</code>, <code>Quot.sound</code>, and <code>propext</code>. Self, sibling, <code>Real.exp</code>, and <code>Real.log</code> are not direct proofDeps. Evidence includes a fresh warning-as-error compile, target-first 2/2 axiom probe, two byte-identical official runs, and 15 independent Mathlib-only Lean controls in two byte-identical runs. A separate control proves the stronger bound \(C&gt;1/d^2+1/p_0\) under the original hypotheses; this is not the original statement. Three path-explicit history snapshots are byte-identical, but no general version independence, external blob verification, Nanoda replay, external third-party review, whole-repository build, physical prediction, or empirical confirmation is claimed.</p></div></section>
-</main><script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
 (function(){
 var ids=['m','beta','alpha','p0'],activeExact=null;
 var presets={

@@ -2,8 +2,40 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../favicon.ico">
 <title>fixed_budget_not_closed – interaktives Gegenmodell</title>
-<link rel="stylesheet" href="../assets/css/proof-page.css"><script defer src="../assets/js/proof-page.js"></script></head>
-<body><main>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Euler &amp; Sagnac</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">RationalLorentzGroup.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">SSZ.V27.RationalGroup.fixed_budget_not_closed</span>
+</nav>
 <header id="theorem-detail"><span class="badge">KERNEL_AUDITED · EXPLIZITES GEGENBEISPIEL</span>
 <h1><code>SSZ.V27.RationalGroup.fixed_budget_not_closed</code></h1>
 <p class="muted">Eigene Beweisseite · beweise@<code>91657a9</code> · RationalLorentzGroup.lean:101<br>Quell-SHA-256: <code>a508b7520ff86cf76bb51320e84e701f6b155782c5e02d3a5f4f4df1cd12f438</code></p>
@@ -34,7 +66,12 @@
 <article class="step"><h3>3. Ganzzahliger Widerspruch</h3><p class="formula">u+v=u+9u=10u=4.</p><p>Die Gleichung <code>10u=4</code> hat keine natürliche Lösung. Äquivalent sind die einzigen positiven Kandidaten <code>(1,3),(2,2),(3,1)</code>, und keiner erfüllt <code>9u=v</code>. <code>omega</code> schließt den endlichen arithmetischen Widerspruch.</p><pre>omega</pre></article>
 </div></section>
 <section><h2>Grenzfälle, Abhängigkeiten und Bedeutung</h2><div class="grid"><div class="panel"><h3>Was das Gegenmodell zeigt</h3><ul><li>Die Ausgangspaare haben jeweils Budget 4.</li><li>Die Komposition erhält dieses feste Budget nicht einmal bis auf die geforderte ganzzahlige Repräsentation.</li><li>Das Kürzen auf <code>1:9</code> ändert die Unmöglichkeit nicht: <code>9u=v</code> und <code>u+v=4</code> bleiben unvereinbar.</li></ul></div><div class="panel"><h3>Abhängigkeiten und Bedeutung</h3><p>Verwendet werden die expliziten Zeugen, <code>norm_num</code> für die endlichen Rechnungen, <code>rintro</code> für die Negationsannahme und <code>omega</code> für Presburger-Arithmetik über ℕ.</p><p>Zusammen mit <code>betaOfRatio_mul</code> trennt das Ergebnis zwei Aussagen: Die β-Kompositionsformel gilt, aber ein festes endliches Budget ist darunter nicht abgeschlossen. Das ist ein mathematisches Gegenmodell, kein empirischer Physiktest.</p></div></div></section>
-</main><script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
 (function(){const U=document.getElementById('u');function update(){const u=Number(U.value),v=4-u,nine=9*u;document.getElementById('bar-u').setAttribute('width',25*u);document.getElementById('bar-v').setAttribute('width',25*v);document.getElementById('bar-labels').textContent=`u=${u}, v=${v}, 9u=${nine}`;document.getElementById('calc').textContent=`Gewähltes u=${u}, v=4−u=${v}\n9u=${nine}, v=${v}, gleich: ${nine===v}\nu+v=${u+v}\n10u=${10*u}, benötigte Gleichung 10u=4: ${10*u===4}`;const rows=document.getElementById('rows');rows.innerHTML='';for(let x=1;x<=3;x++){const y=4-x,tr=document.createElement('tr');tr.innerHTML=`<td>${x}</td><td>${y}</td><td>${9*x}</td><td>${9*x===y?'ja':'nein'}</td><td>${10*x===4?'ja':'nein'}</td>`;if(x===u)tr.style.background='#21304d';rows.appendChild(tr);}}
 U.oninput=update;update();})();
 </script></body></html>

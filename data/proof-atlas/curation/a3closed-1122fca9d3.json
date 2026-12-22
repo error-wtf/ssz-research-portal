@@ -1,75 +1,4 @@
 {
-  "id": "a3closed-1122fca9d3",
-  "fullName": "TotDeriv.a3closed",
-  "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
-  "sourceHash": "3195a7bce959c8f5",
-  "fullSourceSha256": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a",
-  "kernelEvidence": {
-    "path": "data/proof-atlas/kernel-exports/totderiv_a3closed.jsonl",
-    "recordName": "TotDeriv.a3closed",
-    "sha256": "c4a3f9691b63972b8c66fc62da06b6f9ef14e674ab735764fe68e37ffd47c0af",
-    "note": "Versionsunabhaengiger Deklarations-Record: die a3closed-Deklarationszeile (eigen/ssz Zeile 102, projekte Zeile 102, Korrekturfassung Zeile 101) ist in allen drei Dateifassungen byte-identisch (zeilenweiser SHA-256 c1044cb4f8e1cd14e40981d998d04d1681a4d34eec30e0546761c057edea8f07, im Evidenz-Receipt assertiert und mit dem bereits in der Schwester-Evidenz a3_totderiv_3195a7bc_91657a9 dokumentierten Wert abgeglichen); eigen/ssz und projekte sind als ganze Dateien byte-identisch (cmp). Empirisch bestaetigt wurde die Versionsunabhaengigkeit zusaetzlich dadurch, dass der aus dem Minimal-Auszug DIESER Fassung (3195a7bc…) exportierte Kernel-Record TotDeriv.a3closed deep-JSON-gleich (alle Felder, Werte, Array-Reihenfolgen identisch, differingKeys: []) mit dem Record ist, der frisch aus einem Ganzdatei-Compile der STRENG_NANODA-Korrekturfassung 7d005c89… (Exit 0 bei beweise@b5b44c4) exportiert wurde — excerptRecordEqualsKorrekturRecord=true im Receipt. Der gepinnte Einzelrecord stammt aus dem Korrektur-Export (gleiche Konvention wie totderiv_a3.jsonl). Elaborierter Typ Real → Real → Real → Real → Real, typeDeps [Real], proofDeps direkte Konstanten des elaborierten Wertterms (Exporter-Semantik: getUsedConstants; die ._proof_1-Eintraege sind auto-generierte OfNat-Literal-Hilfslemmata — per #print/pp.all verifiziert: TotDeriv.a3closed._proof_1 : (3+1).AtLeastTwo fuer Literal 4, TotDeriv.a1._proof_1 : (1+1).AtLeastTwo fuer Literal 2 (zuerst benoetigt im Rumpf von a1 selbst, -r^2*q/2), modulweit geteilt und nach der ersten nutzenden Definition benannt, KEINE fachliche Abhaengigkeit von a1; der Wertterm ist woertlich fun r p F q => q * (p * r ^ 2 / 4 - r * F / 2)), Axiome (transitive Huelle) nur propext/Classical.choice/Quot.sound. Die Kernel-Felder dieses Items ruhen auf diesem Record, NICHT auf einem Compile der Gesamtdatei (die an 9 Taktik-Fehlern in Theorem-Beweisskripten scheitert). Namenskollision transparent: der FullName TotDeriv.a3closed wird von drei Queue-Items geteilt (a3closed-1122fca9d3 diese eigen/ssz-Fassung; a3closed-48a02cfd15 projekte, byte-identische Datei; a3closed-fada94f6f5 Korrekturfassung 7d005c89…)."
-  },
-  "replayEvidence": {
-    "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/receipt.json",
-    "sha256": "caa2614e0cc3854f4a49a82fcb49e4aaf6a6a410a64127606162fbafb1dec029",
-    "note": "Frischer Compile-Versuch der Gesamtdatei eigen/ssz/Mathverify/E067B2A3Derivative.lean (3195a7bc…, per cmp byte-identisch mit projekte/mathverify/…) bei beweise@b5b44c4 mit -DwarningAsError=true (Lean v4.35.0-rc4): scheitert dokumentiert mit Exit 1 und genau 9 Fehlern in den Zeilen 78, 80, 88, 116, 128, 131, 151, 168, 186 — ausschliesslich in Theorem-Beweisskripten, keiner in den Slot-Definitionszeilen 99-102 (inkl. a3closed Zeile 102); das Log ist byte-identisch mit dem bereits veroeffentlichten projekte-Compile-Probe-Log (deterministische Ausgabe). Minimal-Auszug aus byte-exakten Zeilenbereichen (1, 21-28, 98-102, 189: Import, Struktur+Namespace, die vier Slot-Definitionen inkl. a3closed, end) kompiliert fehlerfrei (Exit 0, olean-SHA-256 im Receipt); dokumentierter Auszug, KEIN Ersatz fuer den Gesamt-Compile. Kernel-Export aus dem Excerpt-olean (trustLevel 0, 24 Records) und aus einem frischen Ganzdatei-Compile der Korrekturfassung 7d005c89… (Exit 0): Ziel-Record deep-JSON-gleich. Excerpt- und Korrektur-Axiom-Probe (a3closed Ziel voran, a1, a4, a3; Vollstaendigkeits-Assertion gegen die per Source-Parsing geparsten Auszugs-Deklarationen): nur Standardaxiome, kein sorryAx. Aussagen-Abgleich frisch STATEMENT_COMPARE_OK; abgelegter Eintrag: 21 Deklarationen, 0 Aussage-Abweichungen, Korrekturart ausschliesslich \"Beweis\". Strict-Replay-Referenz (hash-gepinnte Volld-Quittung SHA-256 6c34e772…): diese Fassung (eigen/ssz wie projekte) nur VORLAGE_GEPRUEFT; die Korrekturfassung 7d005c89… dort STRENG_NANODA (Exit 0, 55 Theoreme/nanoda) — frisch durch den Korrektur-Gegencompile bestaetigt. Es wird kein Compile-, Replay- oder Nanoda-Erfolg fuer diese Fassung behauptet; die drei Ableitungs-Theoreme (deriv_a3_prule, deriv_a3closed_explicit, deriv_forms_consistent) existieren in dieser Fassung nur als sorryAx-admittierte Deklarationen (Lean-Fehlerrecovery, #print-axioms-Ausgabe im Compile-Log), waehrend a3_eq_closed (Zeilen 105-107) in dieser Fassung intakt ist (kein Fehler, #print axioms nur Standardaxiome).",
-    "compileAttemptLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/compile-attempt-E067B2A3Derivative.log",
-      "sha256": "aebde72eb78b1608746f92e308135ec2dc33071d5b3f79a2c420b860ec71b86a"
-    },
-    "minimalExcerptCompileLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/minimal-excerpt-compile-E067B2A3Derivative.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "note": "Dokumentierter Minimal-Auszug (Zeilen 1, 21-28, 98-102, 189), Exit 0; KEIN Ersatz fuer den Gesamt-Compile."
-    },
-    "excerptKernelExportLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/minimal-excerpt-kernel-export.raw.log",
-      "sha256": "9ca37cc713e08437fb8afab0490267df4fb8dc281a1cfae7cd0b83f74f30560e"
-    },
-    "excerptAxiomProbeLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/axiom-probe-excerpt-a3closed.log",
-      "sha256": "e832afa8fc21ed9525a3dea4e38319dc3373801cbc28c6db5f8e3622fc1c238b"
-    },
-    "korrekturCompileLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/korrektur-compile-E067B2A3Derivative.log",
-      "sha256": "7c9542bd9e6592da944c66764a405a5241c9aa1f9e38b48eb5b52a09bda100ad",
-      "note": "Frischer Ganzdatei-Compile der STRENG_NANODA-Korrekturfassung 7d005c89… bei beweise@b5b44c4, Exit 0."
-    },
-    "korrekturKernelExportLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/korrektur-kernel-export.raw.log",
-      "sha256": "17878d2a57dfcf8e56a2f465b91abf9d5c282f6308cd30c23e8419f740ea3dd2"
-    },
-    "korrekturAxiomProbeLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/axiom-probe-korrektur-a3closed.log",
-      "sha256": "e832afa8fc21ed9525a3dea4e38319dc3373801cbc28c6db5f8e3622fc1c238b"
-    },
-    "strictReplayExcerpt": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/strict-replay-quittung-excerpt.json",
-      "sha256": "d46a042d780341b92d11342d47cad88333f8518c5a9e04e5b0fd7d3d67776e75"
-    },
-    "statementComparisonEntry": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/statement-comparison-entry.json",
-      "sha256": "4b242f0f6dc0f2414e6663d77403283b7db4f847971cfeb100f1340c39d34f4f"
-    },
-    "statementComparisonCheckLog": {
-      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/compare-statements-check.log",
-      "sha256": "81fc2a4ae4b66e54dda0ed7b203a2d414aec0c9e5056daeb959b9b934d205ecf"
-    }
-  },
-  "detailPage": {
-    "path": "proofs/totderiv-a3closed.html",
-    "anchor": "theorem-detail"
-  },
-  "proofPlayer": {
-    "path": "proofs/totderiv-a3closed.html",
-    "anchor": "proof-player"
-  },
-  "visualization": {
-    "path": "proofs/totderiv-a3closed.html",
-    "anchor": "visualization"
-  },
-  "explanation": "a3closed(r,p,F,q) = q·(p·r²/4 − r·F/2) ist die geschlossene Form des zusammengesetzten Slots a3 der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), indexiert aus eigen/ssz/Mathverify/E067B2A3Derivative.lean:102 (Namespace TotDeriv, Domain mathverify; GitHub: https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/eigen/ssz/Mathverify/E067B2A3Derivative.lean#L102; SHA-256 3195a7bc…). Die Datei ist per cmp byte-identisch mit der projekte-Fassung (Queue-Item a3closed-48a02cfd15); die Deklarationszeile ist in allen drei Fassungen byte-identisch (zeilenweiser SHA-256 c1044cb4…), sodass der Kernel-Record versionsunabhaengig ist (deep-JSON-Gleichheit zwischen Excerpt-Export dieser Fassung und frischem Export aus der STRENG_NANODA-Korrekturfassung 7d005c89… assertiert). Die geschlossene Form macht die Polynomstruktur sichtbar: in r quadratisch (term1 = p·r²/4), in r und F linear (term2 = r·F/2), insgesamt q-linear; die Ring-Identitaet a3 = a3closed ist durch a3_eq_closed (Zeilen 105–107, in dieser Fassung intakt) bewiesen. Ehrlicher Status: die Gesamtdatei dieser Fassung kompiliert nicht (9 Taktik-Fehler in anderen Theorem-Beweisskripten); die Deklaration selbst elaboriert fehlerfrei (Minimal-Auszug, Exit 0).",
   "derivation": [
     "Schritt 1 — Slot-Konvention (eigen/ssz/Mathverify/E067B2A3Derivative.lean:98-100): a1(r,q) = −r²·q/2 und a4(F,q) = F·q/2; q, F, p sind im Modul freie reelle Parameter (Repo-Konvention q = √(f·h), F = 2−φ nur fuer die konkrete P5-Kette).",
     "Schritt 2 — zusammengesetzter Slot (Zeile 101): a3(r,p,F,q) = −p·a1(r,q)/2 − r·a4(F,q); kombiniert a1 mit Vorfaktor p und a4 mit Radialfaktor r.",
@@ -79,20 +8,99 @@
     "Schritt 6 — Kernel-Fakten und Scope: Kernel-Record (trustLevel 0) kind=def, Typ ℝ→ℝ→ℝ→ℝ→ℝ, Wertterm woertlich die Quellformel (#print-verifiziert), Axiome nur propext/Classical.choice/Quot.sound (transitiv, kein sorryAx); Record versionsunabhaengig (deep-JSON-gleich mit frischem Export aus der STRENG_NANODA-Korrekturfassung 7d005c89…); Gesamtdatei dieser Fassung kompiliert nicht (9 Fehler in anderen Theoremen), die Ableitungs-Theoreme ueber a3closed sind hier sorryAx-admittiert — kein Compile-Erfolg der Gesamtdatei und keine physikalische Aussage behauptet."
   ],
   "derivationVerified": true,
-  "review": {
-    "status": "verified",
-    "reviewer": "a3closed-math-review + a3closed-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten dieser Einheit); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/totderiv-a3closed.md",
-    "evidence": "data/proof-atlas/review/totderiv-a3closed.md"
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/totderiv-a3closed.html"
   },
-  "scopeNote": "Abstrakte algebraische Definition samt Ring-Identitaet im mathverify-Zweig E-067c-B2b. Kuratiert wird TotDeriv.a3closed so, wie sie aus eigen/ssz/Mathverify/E067B2A3Derivative.lean (3195a7bc…) indexiert wurde; diese Datei ist per cmp byte-identisch mit der projekte-Fassung (Item a3closed-48a02cfd15). Deren Gesamt-Compile scheitert an 9 Taktik-Fehlern in Theorem-Beweisskripten (Zeilen 78/80/88/116/128/131/151/168/186) — das wird auf der Seite ausdruecklich dokumentiert und nicht als verifiziert ausgegeben. Die Ableitungs-Theoreme ueber a3closed (deriv_a3_prule, deriv_a3closed_explicit, deriv_forms_consistent) sind in dieser Fassung sorryAx-admittiert; ihre verifizierten Beweise liegen in der Korrekturfassung 7d005c89… (STRENG_NANODA). a3_eq_closed (Zeilen 105-107) ist dagegen in dieser Fassung intakt. Keine physikalische Uhrenselektion oder Metrik-Aussage; die Seite zeigt eine mathematische Definition samt bewiesener Ring-Identitaet und versionsunabhaengigen Kernel-Fakten.",
+  "explanation": "a3closed(r,p,F,q) = q·(p·r²/4 − r·F/2) ist die geschlossene Form des zusammengesetzten Slots a3 der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), indexiert aus eigen/ssz/Mathverify/E067B2A3Derivative.lean:102 (Namespace TotDeriv, Domain mathverify; GitHub: https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/eigen/ssz/Mathverify/E067B2A3Derivative.lean#L102; SHA-256 3195a7bc…). Die Datei ist per cmp byte-identisch mit der projekte-Fassung (Queue-Item a3closed-48a02cfd15); die Deklarationszeile ist in allen drei Fassungen byte-identisch (zeilenweiser SHA-256 c1044cb4…), sodass der Kernel-Record versionsunabhaengig ist (deep-JSON-Gleichheit zwischen Excerpt-Export dieser Fassung und frischem Export aus der STRENG_NANODA-Korrekturfassung 7d005c89… assertiert). Die geschlossene Form macht die Polynomstruktur sichtbar: in r quadratisch (term1 = p·r²/4), in r und F linear (term2 = r·F/2), insgesamt q-linear; die Ring-Identitaet a3 = a3closed ist durch a3_eq_closed (Zeilen 105–107, in dieser Fassung intakt) bewiesen. Ehrlicher Status: die Gesamtdatei dieser Fassung kompiliert nicht (9 Taktik-Fehler in anderen Theorem-Beweisskripten); die Deklaration selbst elaboriert fehlerfrei (Minimal-Auszug, Exit 0).",
+  "fullName": "TotDeriv.a3closed",
+  "fullSourceSha256": "3195a7bce959c8f5f9e1597005b685827e09448bd0e4c56ec4f48fc4db1e060a",
+  "id": "a3closed-1122fca9d3",
+  "kernelEvidence": {
+    "note": "Versionsunabhaengiger Deklarations-Record: die a3closed-Deklarationszeile (eigen/ssz Zeile 102, projekte Zeile 102, Korrekturfassung Zeile 101) ist in allen drei Dateifassungen byte-identisch (zeilenweiser SHA-256 c1044cb4f8e1cd14e40981d998d04d1681a4d34eec30e0546761c057edea8f07, im Evidenz-Receipt assertiert und mit dem bereits in der Schwester-Evidenz a3_totderiv_3195a7bc_91657a9 dokumentierten Wert abgeglichen); eigen/ssz und projekte sind als ganze Dateien byte-identisch (cmp). Empirisch bestaetigt wurde die Versionsunabhaengigkeit zusaetzlich dadurch, dass der aus dem Minimal-Auszug DIESER Fassung (3195a7bc…) exportierte Kernel-Record TotDeriv.a3closed deep-JSON-gleich (alle Felder, Werte, Array-Reihenfolgen identisch, differingKeys: []) mit dem Record ist, der frisch aus einem Ganzdatei-Compile der STRENG_NANODA-Korrekturfassung 7d005c89… (Exit 0 bei beweise@b5b44c4) exportiert wurde — excerptRecordEqualsKorrekturRecord=true im Receipt. Der gepinnte Einzelrecord stammt aus dem Korrektur-Export (gleiche Konvention wie totderiv_a3.jsonl). Elaborierter Typ Real → Real → Real → Real → Real, typeDeps [Real], proofDeps direkte Konstanten des elaborierten Wertterms (Exporter-Semantik: getUsedConstants; die ._proof_1-Eintraege sind auto-generierte OfNat-Literal-Hilfslemmata — per #print/pp.all verifiziert: TotDeriv.a3closed._proof_1 : (3+1).AtLeastTwo fuer Literal 4, TotDeriv.a1._proof_1 : (1+1).AtLeastTwo fuer Literal 2 (zuerst benoetigt im Rumpf von a1 selbst, -r^2*q/2), modulweit geteilt und nach der ersten nutzenden Definition benannt, KEINE fachliche Abhaengigkeit von a1; der Wertterm ist woertlich fun r p F q => q * (p * r ^ 2 / 4 - r * F / 2)), Axiome (transitive Huelle) nur propext/Classical.choice/Quot.sound. Die Kernel-Felder dieses Items ruhen auf diesem Record, NICHT auf einem Compile der Gesamtdatei (die an 9 Taktik-Fehlern in Theorem-Beweisskripten scheitert). Namenskollision transparent: der FullName TotDeriv.a3closed wird von drei Queue-Items geteilt (a3closed-1122fca9d3 diese eigen/ssz-Fassung; a3closed-48a02cfd15 projekte, byte-identische Datei; a3closed-fada94f6f5 Korrekturfassung 7d005c89…).",
+    "path": "data/proof-atlas/kernel-exports/totderiv_a3closed.jsonl",
+    "recordName": "TotDeriv.a3closed",
+    "sha256": "c4a3f9691b63972b8c66fc62da06b6f9ef14e674ab735764fe68e37ffd47c0af"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/totderiv-a3closed.html"
+  },
   "publicEvidence": {
-    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a3closed.html",
-    "httpStatus": 200,
+    "appliesToContentSha256": "2ca2f098936f876ccf041f816baa39f4ca4e952761d8d5c48fc7ab7e819e636b",
     "checkedAt": "2026-12-22T06:40:25.468Z",
     "contentSha256": "2ca2f098936f876ccf041f816baa39f4ca4e952761d8d5c48fc7ab7e819e636b",
-    "sourceHash": "3195a7bce959c8f5",
-    "portalCommit": "dc4655eeb8123d547e85df029db2a922cafa9607",
     "deploymentPublishedAt": "2026-12-22T06:39:24Z",
-    "evidenceDir": "data/proof-atlas/qa/public-dc4655e"
+    "evidenceDir": "data/proof-atlas/qa/public-dc4655e",
+    "evidenceStatus": "superseded-by-native-shell-pending-public-reverification",
+    "httpStatus": 200,
+    "portalCommit": "dc4655eeb8123d547e85df029db2a922cafa9607",
+    "sourceHash": "3195a7bce959c8f5",
+    "supersededBy": {
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "localContentSha256": "650b2e2e0c4062755c9938ee6b374607f61dc290a9051d21ab849320f2470f1b",
+      "localShellVersion": "20261222.4",
+      "publicReverification": "pending-phase-1"
+    },
+    "url": "https://error-wtf.github.io/ssz-research-portal/proofs/totderiv-a3closed.html"
+  },
+  "replayEvidence": {
+    "compileAttemptLog": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/compile-attempt-E067B2A3Derivative.log",
+      "sha256": "aebde72eb78b1608746f92e308135ec2dc33071d5b3f79a2c420b860ec71b86a"
+    },
+    "excerptAxiomProbeLog": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/axiom-probe-excerpt-a3closed.log",
+      "sha256": "e832afa8fc21ed9525a3dea4e38319dc3373801cbc28c6db5f8e3622fc1c238b"
+    },
+    "excerptKernelExportLog": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/minimal-excerpt-kernel-export.raw.log",
+      "sha256": "9ca37cc713e08437fb8afab0490267df4fb8dc281a1cfae7cd0b83f74f30560e"
+    },
+    "korrekturAxiomProbeLog": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/axiom-probe-korrektur-a3closed.log",
+      "sha256": "e832afa8fc21ed9525a3dea4e38319dc3373801cbc28c6db5f8e3622fc1c238b"
+    },
+    "korrekturCompileLog": {
+      "note": "Frischer Ganzdatei-Compile der STRENG_NANODA-Korrekturfassung 7d005c89… bei beweise@b5b44c4, Exit 0.",
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/korrektur-compile-E067B2A3Derivative.log",
+      "sha256": "7c9542bd9e6592da944c66764a405a5241c9aa1f9e38b48eb5b52a09bda100ad"
+    },
+    "korrekturKernelExportLog": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/korrektur-kernel-export.raw.log",
+      "sha256": "17878d2a57dfcf8e56a2f465b91abf9d5c282f6308cd30c23e8419f740ea3dd2"
+    },
+    "minimalExcerptCompileLog": {
+      "note": "Dokumentierter Minimal-Auszug (Zeilen 1, 21-28, 98-102, 189), Exit 0; KEIN Ersatz fuer den Gesamt-Compile.",
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/minimal-excerpt-compile-E067B2A3Derivative.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "note": "Frischer Compile-Versuch der Gesamtdatei eigen/ssz/Mathverify/E067B2A3Derivative.lean (3195a7bc…, per cmp byte-identisch mit projekte/mathverify/…) bei beweise@b5b44c4 mit -DwarningAsError=true (Lean v4.35.0-rc4): scheitert dokumentiert mit Exit 1 und genau 9 Fehlern in den Zeilen 78, 80, 88, 116, 128, 131, 151, 168, 186 — ausschliesslich in Theorem-Beweisskripten, keiner in den Slot-Definitionszeilen 99-102 (inkl. a3closed Zeile 102); das Log ist byte-identisch mit dem bereits veroeffentlichten projekte-Compile-Probe-Log (deterministische Ausgabe). Minimal-Auszug aus byte-exakten Zeilenbereichen (1, 21-28, 98-102, 189: Import, Struktur+Namespace, die vier Slot-Definitionen inkl. a3closed, end) kompiliert fehlerfrei (Exit 0, olean-SHA-256 im Receipt); dokumentierter Auszug, KEIN Ersatz fuer den Gesamt-Compile. Kernel-Export aus dem Excerpt-olean (trustLevel 0, 24 Records) und aus einem frischen Ganzdatei-Compile der Korrekturfassung 7d005c89… (Exit 0): Ziel-Record deep-JSON-gleich. Excerpt- und Korrektur-Axiom-Probe (a3closed Ziel voran, a1, a4, a3; Vollstaendigkeits-Assertion gegen die per Source-Parsing geparsten Auszugs-Deklarationen): nur Standardaxiome, kein sorryAx. Aussagen-Abgleich frisch STATEMENT_COMPARE_OK; abgelegter Eintrag: 21 Deklarationen, 0 Aussage-Abweichungen, Korrekturart ausschliesslich \"Beweis\". Strict-Replay-Referenz (hash-gepinnte Volld-Quittung SHA-256 6c34e772…): diese Fassung (eigen/ssz wie projekte) nur VORLAGE_GEPRUEFT; die Korrekturfassung 7d005c89… dort STRENG_NANODA (Exit 0, 55 Theoreme/nanoda) — frisch durch den Korrektur-Gegencompile bestaetigt. Es wird kein Compile-, Replay- oder Nanoda-Erfolg fuer diese Fassung behauptet; die drei Ableitungs-Theoreme (deriv_a3_prule, deriv_a3closed_explicit, deriv_forms_consistent) existieren in dieser Fassung nur als sorryAx-admittierte Deklarationen (Lean-Fehlerrecovery, #print-axioms-Ausgabe im Compile-Log), waehrend a3_eq_closed (Zeilen 105-107) in dieser Fassung intakt ist (kein Fehler, #print axioms nur Standardaxiome).",
+    "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/receipt.json",
+    "sha256": "caa2614e0cc3854f4a49a82fcb49e4aaf6a6a410a64127606162fbafb1dec029",
+    "statementComparisonCheckLog": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/compare-statements-check.log",
+      "sha256": "81fc2a4ae4b66e54dda0ed7b203a2d414aec0c9e5056daeb959b9b934d205ecf"
+    },
+    "statementComparisonEntry": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/statement-comparison-entry.json",
+      "sha256": "4b242f0f6dc0f2414e6663d77403283b7db4f847971cfeb100f1340c39d34f4f"
+    },
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a3closed_eigenssz_3195a7bc_b5b44c4/strict-replay-quittung-excerpt.json",
+      "sha256": "d46a042d780341b92d11342d47cad88333f8518c5a9e04e5b0fd7d3d67776e75"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/totderiv-a3closed.md",
+    "reviewer": "a3closed-math-review + a3closed-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten dieser Einheit); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/totderiv-a3closed.md",
+    "status": "verified"
+  },
+  "scopeNote": "Abstrakte algebraische Definition samt Ring-Identitaet im mathverify-Zweig E-067c-B2b. Kuratiert wird TotDeriv.a3closed so, wie sie aus eigen/ssz/Mathverify/E067B2A3Derivative.lean (3195a7bc…) indexiert wurde; diese Datei ist per cmp byte-identisch mit der projekte-Fassung (Item a3closed-48a02cfd15). Deren Gesamt-Compile scheitert an 9 Taktik-Fehlern in Theorem-Beweisskripten (Zeilen 78/80/88/116/128/131/151/168/186) — das wird auf der Seite ausdruecklich dokumentiert und nicht als verifiziert ausgegeben. Die Ableitungs-Theoreme ueber a3closed (deriv_a3_prule, deriv_a3closed_explicit, deriv_forms_consistent) sind in dieser Fassung sorryAx-admittiert; ihre verifizierten Beweise liegen in der Korrekturfassung 7d005c89… (STRENG_NANODA). a3_eq_closed (Zeilen 105-107) ist dagegen in dieser Fassung intakt. Keine physikalische Uhrenselektion oder Metrik-Aussage; die Seite zeigt eine mathematische Definition samt bewiesener Ring-Identitaet und versionsunabhaengigen Kernel-Fakten.",
+  "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
+  "sourceHash": "3195a7bce959c8f5",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/totderiv-a3closed.html"
   }
 }

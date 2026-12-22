@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "unit": "energy_reduction-1aed8cb6e3",
+  "status": "FAILED_TECHNICAL_PATH_NORMALIZATION",
+  "step": "finalize_energy_reduction_evidence.py initial run",
+  "error": "ValueError: historical evidence path under beweise-repo was passed to a portal-root-relative artifact helper",
+  "impact": "No source-record.json or history-verification.json was written by that run. Official run1/run2 and negative-control artifacts were already complete and are unchanged. No mathematical counterexample or target failure.",
+  "correction": "Historical artifacts are now labeled with repository=beweise and a repository-relative path; portal artifacts retain portal-relative paths.",
+  "resume": "Rerun python3 -IB scripts/finalize_energy_reduction_evidence.py and validate both output files."
+}

@@ -1,0 +1,92 @@
+{
+  "artifactSha256": {
+    "brokenTargetCompileLog": "3e10abfd9247847274ecea4b029e2c65afbaeba395c42249c0657c7199ce2303",
+    "brokenTargetSource": "e9ed19adfa211bb1353a0e772781a5a33295f1ec92ca0b6f9ea664a3213947f1",
+    "contaminationAxiomProbeLog": "559e46b6ea73aa52d55cbe60ed972832a5b0e8403fc268d10367a7f604cb0760",
+    "contaminationCompileLog": "e6e0e36bb0c50e56856a5fe8d99e26fe46f54fa75ca1d4a202797fe5fdd7986d",
+    "contaminationProbeSource": "fa9d4c5464374e8455866829e38bf50bab1b30d96add48bb840299c99866956c",
+    "contaminationSource": "5aea9eb567fa8df13ae39801ffc01935feda1480abb0c81f9e6a43e78597566d",
+    "counterexampleProbeSource": "273e1fb154c077d4fc899c5bb807a81009b2f5f87b7b5e2f240ce2972a9a4d0d",
+    "counterexamplesAxiomProbeLog": "7c7d8fffe28ae4ddf895c508affe63b4f17a614b7ce393402af5b44194358fa6",
+    "counterexamplesCompileLog": "cd85910abb5d27c3cec32a165d79e3b6c630939a173d7f312ec9d8c82f248e6e",
+    "counterexamplesOlean": "f533f2ad1f40d124c1676e45d7a78a1e0a8cba295c7608020b4a218ecd218905",
+    "counterexamplesSource": "decb2a854dacee857afcb207c7140512d7504545ffae409f46a81780b170f256",
+    "sorryControlCompileLog": "9a395266db556dc3ecf79e492e384176027db443fbbe59fe73541d8d638ccc9d",
+    "sorryControlSource": "bc6e62f26f29be0e03f18b198904e4be57d4c5388d4b20d4c427b5dd5db05376"
+  },
+  "boundaries": [
+    "The three valid counterexamples disprove only statements with hprod removed, hdAP removed, or coefficient 2 changed to 3.",
+    "They are not counterexamples to energy_reduction and do not alter its source, pin, or official runs.",
+    "Contamination and sorry modules are isolated intentional failures and are never imported by target evidence.",
+    "No Nanoda replay, RH proof, empirical validation, or external third-party review is claimed."
+  ],
+  "brokenTarget": {
+    "oleanProduced": false,
+    "singleHypothesisCoefficientMutation": "2 -> 3",
+    "strictCompileRejected": true
+  },
+  "contamination": {
+    "detected": true,
+    "detectedAxioms": [
+      "energyReductionArchiveContamination"
+    ],
+    "injectedAxiom": "energyReductionArchiveContamination",
+    "whitelistRejected": true
+  },
+  "counterexampleAxioms": {
+    "control_coefficient_two_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "control_hdAP_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "control_hprod_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counterexamples": [
+    "control_hprod_necessary",
+    "control_hdAP_necessary",
+    "control_coefficient_two_necessary"
+  ],
+  "exitCodes": {
+    "brokenTarget": 1,
+    "contamination": 0,
+    "contaminationProbe": 0,
+    "counterexampleProbe": 0,
+    "counterexamples": 0,
+    "sorryControl": 1
+  },
+  "inputsSha256": "d7f12dfd603c218c777865b1259d0092aed10edaad6c590f1758cf5365a6a20e",
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "ok": true,
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "purpose": "Falsification and audit controls; counterexamples apply only to weakened/altered statements, never to the original target theorem.",
+  "schemaVersion": 1,
+  "scriptSha256": "f60e27e0421d34127ccd77af29abbda915870593067c51b5ab7b166f60e6a01d",
+  "sorryControl": {
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "targetInputsSha256": "6eff349849c6a68b0590f5e110269cc9cb27327affaed6749d9d2d6bf2731913",
+  "targetPinSha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7",
+  "targetSourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+  "unit": "energy_reduction-1aed8cb6e3"
+}

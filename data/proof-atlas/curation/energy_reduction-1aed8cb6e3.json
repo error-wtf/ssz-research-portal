@@ -1,0 +1,344 @@
+{
+  "derivation": [
+    "Schritt 1 — rw [hdAP]: Ersetze dAP durch Eh'+2φ'H; es entsteht (Eh'+2φ'H)−2APφ'.",
+    "Schritt 2 — linear_combination -(2 * φ') * hprod: Aus AP=H folgt −2φ'(AP−H)=0; die gemischten Terme werden zu Eh'+2φ'H−2Hφ' umförmt.",
+    "Schritt 3 — ring: Kommutativität φ'H=Hφ' lässt 2φ'H−2Hφ'=0 verschwinden; es bleibt Eh'. Die drei Schritte sind didaktische calc-Zeilen, keine behaupteten InfoTree-Zwischenziele."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "VERIFIED_LOCAL_L0 nur für energy_reduction-1aed8cb6e3: drei unabhängige read-only Review-Turns ohne verbleibende P0/P1/P2, exakter Quellblock und Pin, 18 typeDeps/127 proofDeps, nur Classical.choice/Quot.sound/propext, zwei frische byte-identische Coordinator-Lean-Läufe, zwei Kontrollläufe, Schema-2-Goldset und Coordinator-QA 302/302 sowie 14/14 Builder. Nicht verifiziert oder behauptet: hprod/hdAP-Herleitung, Analysis, RH/M1/T09/SSZ-Abschluss, Nanoda, Gesamt-Repository-Build, externe Drittprüfung, InfoTree-Zwischenziele, öffentliche Erreichbarkeit und andere Kopien-IDs.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/rh-energy-reduction.html"
+  },
+  "explanation": "energy_reduction beweist für beliebige reelle A,P,dAP,H,E,h',φ' aus AP=H und dAP=Eh'+2φ'H die Identität dAP−2APφ'=Eh'. Die individuelle Seite erklärt die rein kommutative Ringkürzung, zeigt den exakten elaborierten Typ und synchronisiert ein Labor für beide Hypothesenresiduen, die Kürzungsterme und das Schlussresiduum mit drei didaktischen Schritten entlang rw/linear_combination/ring. hprod und hdAP bleiben nicht hergeleitete Voraussetzungen; keine Analysis, RH, M1/T09 oder SSZ folgt. Zwei frische offizielle Lean-Läufe und zwei Kontrollläufe sind von Nanoda und externer Drittprüfung ausdrücklich getrennt.",
+  "finalization": {
+    "finalizedAt": "2026-12-22T20:59:53.161355+00:00",
+    "independentReviewTurns": 3,
+    "note": "P3-Hinweise sind dokumentiert und im lokalen Scope geschlossen; externe/Nanoda-Prüfung wird nicht behauptet. Registrierte lokale QA 302/302 mit aktuellem Seiten-Hash; Public Evidence fehlt absichtlich noch.",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "openP3": 0,
+    "status": "VERIFIED_LOCAL_L0_AWAITING_PUBLIC_VERIFICATION"
+  },
+  "fullName": "energy_reduction",
+  "fullSourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+  "historyEvidence": {
+    "note": "Drei per git show erzeugte byte-identische Snapshots an zwei Pfaden; Coordinator-Evidenz, keine allgemeine Versionsunabhängigkeit.",
+    "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/history-verification.json",
+    "sha256": "384ba5c816f0bc9063f46f1c90f88abd0104dd6b5a9f65ab59ef204922dc44b9"
+  },
+  "id": "energy_reduction-1aed8cb6e3",
+  "integrityAudit": {
+    "auditor": "energy-math-review (read-only Mathematik/Artefakte, Turns 1–3) plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-22T20:59:53.161355+00:00",
+    "goldSet": "data/proof-atlas/review/rh-energy-reduction-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/rh-energy-reduction.md",
+    "reproduction": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "TrustLevel-0-Record aus zwei frischen offiziellen Läufen; 18 typeDeps/127 proofDeps; nur Classical.choice/Quot.sound/propext; kein Nanoda-Replay.",
+    "path": "data/proof-atlas/kernel-exports/energy_reduction.jsonl",
+    "recordName": "energy_reduction",
+    "sha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7"
+  },
+  "localQaEvidence": {
+    "builder": {
+      "path": "scripts/build_rh_energy_reduction_page.py",
+      "sha256": "1634e8bc5044027a6b5615dba7ddd47c904db6c935e55f81dd0a06a2c82da9cd"
+    },
+    "mode": "local-registered-current-page-bytes",
+    "pageSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+    "passed": 302,
+    "path": "data/proof-atlas/qa/rh-energy-reduction-registered-local/report.json",
+    "qaScript": {
+      "path": "scripts/qa_rh_energy_reduction_page.py",
+      "sha256": "d7dc6522e131c0a0123c0c2ad4a5c96ff246fb378ee87071ae497a28603afeb0"
+    },
+    "revisionRecord": {
+      "path": "data/proof-atlas/qa/rh-energy-reduction-revisions.json",
+      "sha256": "9c0bdc6de1edd888be472b90a7b8291a19db2b9aed04ab38dbcaaaad6a789578"
+    },
+    "sha256": "4145eb55e63c5c68d4c0021746ca8ace9e97dfb8f9ea1fcf3e773759f38ef084",
+    "total": 302
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/rh-energy-reduction.html"
+  },
+  "publicEvidenceHistory": [],
+  "qualityEvidence": {
+    "axioms_checked": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Lean + Coordinator-QA",
+      "contentSha256": "59ecd6c117ffd54a233a0887f3d14088be74174931019e030b38fbcac3e647a4",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/axiom-probe.log",
+      "procedure": "Target-first Axiomprobe beider Modultheoreme",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "deps_checked": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Lean Export + Read-only Review + QA",
+      "contentSha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/energy_reduction.jsonl",
+      "procedure": "Vollständige typeDeps/proofDeps und Negativliste",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_complete": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Read-only Review + Coordinator-QA",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "proofs/rh-energy-reduction.html",
+      "procedure": "Drei calc-Schritte vollständig",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_verified": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "energy-math-review Turns 1–3",
+      "contentSha256": "ad4d6a57c0a24d45374e703b1f645448ebb6888163ebe245fe034e475247311f",
+      "error": null,
+      "evidencePath": "data/proof-atlas/review/rh-energy-reduction.md",
+      "procedure": "Unabhängige Herleitung und Artefaktprüfung",
+      "result": "PASS_LOCAL_L0",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "detail_page": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "proofs/rh-energy-reduction.html",
+      "procedure": "Individuelle Seite lokal gerendert",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "explanation_present": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Read-only Review + Coordinator-QA",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "proofs/rh-energy-reduction.html",
+      "procedure": "Individuelle deutsche/englische Erklärung",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "indexed": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator/Ingest",
+      "contentSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+      "error": null,
+      "evidencePath": "data/proof-atlas/queue-items.json",
+      "procedure": "Atlas-Inventar",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "kernel_receipt": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-Lean",
+      "contentSha256": "2bc90926dd4cfe9e1501842c4876ed367249c79a6892c5952699321a05ecbcb8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/reproduction.json",
+      "procedure": "Zwei frische Compile/Export/Probe-Reports",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "nanoda_receipt": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Kein Nanoda-Nachweis; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Nanoda nicht ausgeführt",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "navigation_verified": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "ccfe759420220ba5c1e2d2e66f9b05ec5a2bbcfb3a3e9482dd87a83788e0c67e",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-energy-final/report.json",
+      "procedure": "Hauptnavigation/Breadcrumbs/Mobile/Links",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "portal_shell_verified": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "ccfe759420220ba5c1e2d2e66f9b05ec5a2bbcfb3a3e9482dd87a83788e0c67e",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-energy-final/report.json",
+      "procedure": "39/39 native Shell-Seiten",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "proofs/rh-energy-reduction.html#proof-player",
+      "procedure": "Drei synchronisierte Beweisschritte",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player_complete": {
+      "checkedAt": "2026-12-22T20:59:53.161355+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "4145eb55e63c5c68d4c0021746ca8ace9e97dfb8f9ea1fcf3e773759f38ef084",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-energy-reduction-registered-local/report.json",
+      "procedure": "Direktauswahl/Auto/Pause/Timeline/Tastatur/Fullscreen/Mobile",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_content_verified": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch kein Public-Claim.",
+      "evidencePath": null,
+      "procedure": "Öffentliche Bytes/Interaktionen noch nicht geprüft",
+      "result": "PENDING",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "publicly_reachable": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch kein Public-Claim.",
+      "evidencePath": null,
+      "procedure": "Öffentliches Deployment noch nicht geprüft",
+      "result": "PENDING",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "revision_current": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA/Git",
+      "contentSha256": "bebc3d0c08f7be1e08952894b176d5840540fb1707f36fad89bf162d78ae661c",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/source-record.json",
+      "procedure": "Source Commit und voller Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "source_linked": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "proofs/rh-energy-reduction.html",
+      "procedure": "GitHub-Quelllink und Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "type_verified": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Lean Kernel Export + Coordinator-QA",
+      "contentSha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/energy_reduction.jsonl",
+      "procedure": "TrustLevel-0 elaborierter Typ",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_browser_tested": {
+      "checkedAt": "2026-12-22T20:59:53.161355+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "4145eb55e63c5c68d4c0021746ca8ace9e97dfb8f9ea1fcf3e773759f38ef084",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-energy-reduction-registered-local/report.json",
+      "procedure": "Presets/Slider/SVG/Desktop/Mobile",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_implemented": {
+      "checkedAt": "2026-12-22T20:59:17.149866+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "dc563c86e51970aefcd3d8a8bd7c6074c277363e2f355f3b88804a146675cd3f",
+      "error": null,
+      "evidencePath": "proofs/rh-energy-reduction.html#visualization",
+      "procedure": "Interaktives Residuum-Labor",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_math_verified": {
+      "checkedAt": "2026-12-22T20:59:53.161355+00:00",
+      "checker": "Fraction + Read-only Review + QA",
+      "contentSha256": "4145eb55e63c5c68d4c0021746ca8ace9e97dfb8f9ea1fcf3e773759f38ef084",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/rh-energy-reduction-registered-local/report.json",
+      "procedure": "Exakte Fixtures und unabhängige Neuberechnung",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    }
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/reproduction-inputs.json",
+      "sha256": "6eff349849c6a68b0590f5e110269cc9cb27327affaed6749d9d2d6bf2731913"
+    },
+    "negativeControls": {
+      "run1": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/negative-controls/run1/reproduction.json",
+        "sha256": "416f5d0a4b4e8fa01cb5cc5b448172b7908f962dd0f828e60ed7448da5475a1f"
+      },
+      "run2": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/negative-controls/run2/reproduction.json",
+        "sha256": "416f5d0a4b4e8fa01cb5cc5b448172b7908f962dd0f828e60ed7448da5475a1f"
+      },
+      "script": {
+        "path": "scripts/reproduce_energy_reduction_negative_controls.py",
+        "sha256": "f60e27e0421d34127ccd77af29abbda915870593067c51b5ab7b166f60e6a01d"
+      }
+    },
+    "note": "Beide offiziellen Reports recordEqualsPin=true/noSorryAx=true und Exit 0 für Compile/Export/Axiomprobe; sechs Textartefakte und olean byte-identisch. Preliminary nur Pin-Erstellung. Kein Nanoda und keine externe Drittprüfung.",
+    "result": "FRESH_TWO_OFFICIAL_LEAN_COMPILES_KERNEL_EXPORT_AND_AXIOM_PROBES_PLUS_TWO_CONTROL_RUNS",
+    "run1": {
+      "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/reproduction.json",
+      "sha256": "2bc90926dd4cfe9e1501842c4876ed367249c79a6892c5952699321a05ecbcb8"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run2/reproduction.json",
+      "sha256": "2bc90926dd4cfe9e1501842c4876ed367249c79a6892c5952699321a05ecbcb8"
+    },
+    "script": {
+      "path": "scripts/reproduce_energy_reduction_unit.py",
+      "sha256": "aee6007ef5ecb1d01f9cb9eae6c62e9b1a6c3bd9d7390ed966c0662878bc11ab"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/rh-energy-reduction.md",
+    "reviewer": "energy-math-review (Explore, strikt read-only, Turns 1–3); finale Metadaten-Hashbindung durch Coordinator-Ingest und Validatoren",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/rh-energy-reduction-principles.csv",
+      "sha256": "69762bdaf3023396858ed5073ca3bb72da513491dd2b283306dfc611379f61fb"
+    },
+    "report": {
+      "path": "data/proof-atlas/review/rh-energy-reduction.md",
+      "sha256": "a68281aed402693cffed1c17cd6deda7d1c39513588acb22b4fc8913b4e4598d"
+    }
+  },
+  "scopeNote": "VERIFIED_LOCAL_L0_FINAL_CANDIDATE nur für energy_reduction-1aed8cb6e3. Öffentliche Erreichbarkeit ist noch nicht nachgewiesen und wird nicht behauptet. Kein RH-Fortschritt, keine hprod/hdAP-Herleitung, kein Nanoda-Replay, kein InfoTree-Export und kein Abschluss anderer Kopien-IDs. Das bestehende globale Ingest-Matching setzt bei byte-identischen gleichen Namen nur formale Felder, keine Kuration oder Vollständigkeit.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "eda102a09c308727",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/rh-energy-reduction.html"
+  }
+}

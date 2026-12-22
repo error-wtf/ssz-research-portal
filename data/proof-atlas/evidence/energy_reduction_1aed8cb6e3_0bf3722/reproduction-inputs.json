@@ -1,0 +1,145 @@
+{
+  "acceptance": {
+    "elaboratedTypeExact": "∀ {A P dAP H E h' φ' : Real},\n  Eq (instHMul.hMul A P) H →\n    Eq dAP (instHAdd.hAdd (instHMul.hMul E h') (instHMul.hMul (instHMul.hMul 2 φ') H)) →\n      Eq (instHSub.hSub dAP (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 A) P) φ')) (instHMul.hMul E h')",
+    "elaboratedTypeSubstrings": [
+      "∀ {A P dAP H E h' φ' : Real}",
+      "Eq (instHMul.hMul A P) H",
+      "instHSub.hSub dAP",
+      "instHMul.hMul E h'"
+    ],
+    "expectedProofDepCount": 127,
+    "expectedTargetAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expectedTypeDepCount": 18,
+    "forbidProofDeps": [
+      "energy_reduction",
+      "weighted_split",
+      "RiemannHypothesis",
+      "sorryAx",
+      "Real.exp",
+      "Real.log",
+      "deriv"
+    ],
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalOleanHashesAcrossInvocations": true,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "AxiomProbe.lean",
+      "compile.log",
+      "kernel-export.raw.log",
+      "axiom-probe.log",
+      "target.jsonl",
+      "reproduction.json"
+    ],
+    "requireExactTargetFullName": true,
+    "requireExporterExit0": true,
+    "requireNonemptyElaboratedType": true,
+    "requireProbeExit0": true,
+    "requireProofDeps": [
+      "Eq.mpr",
+      "congrArg",
+      "Mathlib.Tactic.LinearCombination.eq_of_eq",
+      "Mathlib.Tactic.LinearCombination.mul_const_eq",
+      "Mathlib.Tactic.LinearCombination.eq_rearrange",
+      "Mathlib.Tactic.Ring.of_eq"
+    ],
+    "requireTargetCompileExit0": true,
+    "requireTargetKind": "theorem",
+    "scope": "OFFICIAL FROZEN INPUTS: exact kernel-normal elaborated type, dependency counts, required ring/linear-combination components and forbidden self/sibling/RH dependencies fixed before official run1/run2."
+  },
+  "declaration": "energy_reduction",
+  "exporter": {
+    "path": "scripts/export_kernel_deps.lean",
+    "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+    "trustLevel": 0
+  },
+  "fixedExpectationBasis": {
+    "note": "Vollständiger Preliminary-Export; nur Pin-Erstellung und Erwartungsbildung, keine offizielle Evidenz. Vor official run1/run2 eingefroren.",
+    "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/preliminary-pin-creation/kernel-export.raw.log",
+    "sha256": "508aaca2ba5834d5961f41fcd522364d96b9d2f4093cd21cfe26dd8dc47fcba9"
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "pinCreation": {
+    "note": "Nur Pin-Erstellung, keine offizielle Evidenz.",
+    "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/preliminary-pin-creation/reproduction.json",
+    "pin": "data/proof-atlas/kernel-exports/energy_reduction.jsonl",
+    "pinSha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7",
+    "recordEqualsPin": false,
+    "sha256": "d4421c83d84fd62e62df1b33f64fd2830067d7bef1dfce5ed19f18d3d5a297d6"
+  },
+  "preexistingEvidence": [
+    {
+      "path": "evidence/mathverify-20261203/declarations/Mathverify.EnergyReduction.json",
+      "sha256": "1fea6a2c882fa820fdda94173bb41f4e003db788f5e11bfcbc7b930d355ec123"
+    },
+    {
+      "path": "forschung/belege/replay-20261221/typen/Mathverify__Mathverify_EnergyReduction.json",
+      "sha256": "d68c844e206dbc45cc5e1e98421d106ae0e75adc430d415dfe6c54b1f9971715"
+    },
+    {
+      "path": "forschung/belege/replay-20261221/logs/Mathverify__Mathverify_EnergyReduction.compile.log",
+      "sha256": "59ecd6c117ffd54a233a0887f3d14088be74174931019e030b38fbcac3e647a4"
+    }
+  ],
+  "probe": {
+    "allowSorryAx": false,
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedTheoremLemmaCount": 2,
+    "requireCompleteCoverage": true,
+    "requireUniqueNames": true,
+    "targetFirst": true
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "aee6007ef5ecb1d01f9cb9eae6c62e9b1a6c3bd9d7390ed966c0662878bc11ab",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "buildCopy": {
+      "path": "projekte/mathverify/Mathverify/EnergyReduction.lean",
+      "sha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333"
+    },
+    "target": {
+      "module": "EnergyReduction",
+      "path": "eigen/riemann/lean-bridge/EnergyReduction.lean",
+      "sha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+      "targetBlock": [
+        "theorem energy_reduction {A P dAP H E h' φ' : ℝ}",
+        "    (hprod : A * P = H)",
+        "    (hdAP : dAP = E * h' + 2 * φ' * H) :",
+        "    dAP - 2 * A * P * φ' = E * h' := by",
+        "  calc",
+        "    dAP - 2 * A * P * φ' = (E * h' + 2 * φ' * H) - 2 * A * P * φ' := by rw [hdAP]",
+        "    _ = E * h' + 2 * φ' * H - 2 * H * φ' := by linear_combination -(2 * φ') * hprod",
+        "    _ = E * h' := by ring"
+      ],
+      "targetEndLine": 29,
+      "targetLine": 22,
+      "targetProofSignature": "    _ = E * h' := by ring",
+      "targetSignature": "theorem energy_reduction {A P dAP H E h' φ' : ℝ}"
+    }
+  },
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "energy_reduction-1aed8cb6e3"
+}

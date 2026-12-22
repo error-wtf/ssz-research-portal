@@ -1,0 +1,182 @@
+{
+  "consumerScan": {
+    "formalConsumerOrImportFound": false,
+    "moduleReferenceLines": [
+      "HEAD:eigen/riemann/lean-bridge/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean).",
+      "HEAD:eigen/riemann/math-verify/Mathverify/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean).",
+      "HEAD:forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean).",
+      "HEAD:projekte/mathverify/Mathverify/LyapunovEntries.lean:13:(Ableitungswerte als Hypothesen-Schnittstelle, wie in EnergyReduction.lean)."
+    ],
+    "note": "Vier LyapunovEntries-Fassungen erwähnen EnergyReduction.lean nur im Kommentar als Hypothesen-Schnittstelle. Keine allgemeine Aussage über externe Repositories oder sämtliche Historie.",
+    "scope": "git grep am getrackten Lean-Bestand von HEAD; EnergyReduction.lean-Dateien für Deklarationssuchen ausgeschlossen",
+    "theoremReferencesOutsideEnergyReductionFiles": []
+  },
+  "createdAt": "2026-12-22T20:45:33.049589+00:00",
+  "declaration": "energy_reduction",
+  "evidenceStatus": "FRESH_TWO_OFFICIAL_LEAN_COMPILES_KERNEL_EXPORT_AND_AXIOM_PROBES_PLUS_TWO_CONTROL_RUNS",
+  "fixedInputs": {
+    "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/reproduction-inputs.json",
+    "sha256": "6eff349849c6a68b0590f5e110269cc9cb27327affaed6749d9d2d6bf2731913"
+  },
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "mathlibRevision": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+  "negativeControls": {
+    "artifactsByteIdentical": [
+      "ContaminationAxiomProbe.lean",
+      "CounterexampleAxiomProbe.lean",
+      "brokenTarget-compile.log",
+      "contamination-axiom-probe.log",
+      "contamination-compile.log",
+      "counterexamples-axiom-probe.log",
+      "counterexamples-compile.log",
+      "reproduction.json",
+      "sorryControl-compile.log"
+    ],
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/negative-controls/reproduction-inputs.json",
+      "sha256": "d7f12dfd603c218c777865b1259d0092aed10edaad6c590f1758cf5365a6a20e"
+    },
+    "injectedAxiomDetectedAndRejected": true,
+    "runs": [
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/negative-controls/run1/reproduction.json",
+          "sha256": "416f5d0a4b4e8fa01cb5cc5b448172b7908f962dd0f828e60ed7448da5475a1f"
+        },
+        "run": "run1"
+      },
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/negative-controls/run2/reproduction.json",
+          "sha256": "416f5d0a4b4e8fa01cb5cc5b448172b7908f962dd0f828e60ed7448da5475a1f"
+        },
+        "run": "run2"
+      }
+    ],
+    "script": {
+      "path": "scripts/reproduce_energy_reduction_negative_controls.py",
+      "sha256": "f60e27e0421d34127ccd77af29abbda915870593067c51b5ab7b166f60e6a01d"
+    },
+    "singleHypothesisMutationStrictCompileRejected": true,
+    "sorryStrictCompileRejected": true,
+    "validCounterexamplesToAlteredStatements": [
+      "control_hprod_necessary",
+      "control_hdAP_necessary",
+      "control_coefficient_two_necessary"
+    ]
+  },
+  "officialTextArtifactsByteIdentical": [
+    "AxiomProbe.lean",
+    "compile.log",
+    "kernel-export.raw.log",
+    "axiom-probe.log",
+    "target.jsonl",
+    "reproduction.json"
+  ],
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "pin": {
+    "path": "data/proof-atlas/kernel-exports/energy_reduction.jsonl",
+    "sha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7"
+  },
+  "preexistingEvidence": [
+    {
+      "path": "evidence/mathverify-20261203/declarations/Mathverify.EnergyReduction.json",
+      "repository": "beweise",
+      "sha256": "1fea6a2c882fa820fdda94173bb41f4e003db788f5e11bfcbc7b930d355ec123"
+    },
+    {
+      "path": "forschung/belege/replay-20261221/typen/Mathverify__Mathverify_EnergyReduction.json",
+      "repository": "beweise",
+      "sha256": "d68c844e206dbc45cc5e1e98421d106ae0e75adc430d415dfe6c54b1f9971715"
+    }
+  ],
+  "preexistingEvidenceNote": "Historische Typen verwenden ein anderes Pretty-Format als der Kernel-Normalform-String; nur der ausdrücklich geprüfte menschliche Typ und die Axiommenge werden verglichen, nicht String-Gleichheit mit dem neuen Export.",
+  "record": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "elaboratedType": "∀ {A P dAP H E h' φ' : Real},\n  Eq (instHMul.hMul A P) H →\n    Eq dAP (instHAdd.hAdd (instHMul.hMul E h') (instHMul.hMul (instHMul.hMul 2 φ') H)) →\n      Eq (instHSub.hSub dAP (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 A) P) φ')) (instHMul.hMul E h')",
+    "kind": "theorem",
+    "module": "EnergyReduction",
+    "name": "energy_reduction",
+    "proofDepCount": 127,
+    "typeDepCount": 18
+  },
+  "recordsDeepEqual": true,
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionScript": {
+    "path": "scripts/reproduce_energy_reduction_unit.py",
+    "sha256": "aee6007ef5ecb1d01f9cb9eae6c62e9b1a6c3bd9d7390ed966c0662878bc11ab"
+  },
+  "runs": [
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/axiom-probe.log",
+        "sha256": "59ecd6c117ffd54a233a0887f3d14088be74174931019e030b38fbcac3e647a4"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/compile.log",
+        "sha256": "a3ff78f66094e81a5a6afec243c139ffd489d134be8c81aef66660441fa237f5"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/kernel-export.raw.log",
+        "sha256": "508aaca2ba5834d5961f41fcd522364d96b9d2f4093cd21cfe26dd8dc47fcba9"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/reproduction.json",
+        "sha256": "2bc90926dd4cfe9e1501842c4876ed367249c79a6892c5952699321a05ecbcb8"
+      },
+      "run": "run1",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run1/target.jsonl",
+        "sha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7"
+      }
+    },
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run2/axiom-probe.log",
+        "sha256": "59ecd6c117ffd54a233a0887f3d14088be74174931019e030b38fbcac3e647a4"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run2/compile.log",
+        "sha256": "a3ff78f66094e81a5a6afec243c139ffd489d134be8c81aef66660441fa237f5"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run2/kernel-export.raw.log",
+        "sha256": "508aaca2ba5834d5961f41fcd522364d96b9d2f4093cd21cfe26dd8dc47fcba9"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run2/reproduction.json",
+        "sha256": "2bc90926dd4cfe9e1501842c4876ed367249c79a6892c5952699321a05ecbcb8"
+      },
+      "run": "run2",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/energy_reduction_1aed8cb6e3_0bf3722/run2/target.jsonl",
+        "sha256": "3f7dabd4937a2927579fdfde43d44f65673b32dad6c8429be7e684bd708d95f7"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Nur energy_reduction-1aed8cb6e3 und die byte-identische Build-Kopie. Zwei frische Coordinator-Prozesse mit identischen Artefakten; kein unabhängiger Nanoda-Kernel, keine externe Drittprüfung, kein Gesamt-Repository-Build. hprod/hdAP und jegliche Analysis bleiben Voraussetzungen beziehungsweise offen. Kein RH-, M1/T09- oder SSZ-Abschluss und keine Übertragbarkeit auf andere Kopien-IDs.",
+  "sourceBytes": 1816,
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourcePath": "eigen/riemann/lean-bridge/EnergyReduction.lean",
+  "sourceSha256": "eda102a09c30872785cfb20bf5484b6c8aee7e8f573d0276a31a4f62057a9333",
+  "targetOleanSha256BothRuns": "28e23428465b9cb83eec6838008745a370a9e4bd7d9e10001058d6eae4a55ec2",
+  "theoremBlockBytes": 364,
+  "theoremBlockSha256": "916950655fa389cb546810da5241246ec12dd9f70cecd8c17474232e0751598a",
+  "theoremLines": "22-29",
+  "unit": "energy_reduction-1aed8cb6e3"
+}

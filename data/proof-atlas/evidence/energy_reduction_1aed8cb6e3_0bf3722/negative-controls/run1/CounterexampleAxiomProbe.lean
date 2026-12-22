@@ -1,0 +1,4 @@
+import Counterexamples
+#print axioms EnergyReductionControls.control_hprod_necessary
+#print axioms EnergyReductionControls.control_hdAP_necessary
+#print axioms EnergyReductionControls.control_coefficient_two_necessary

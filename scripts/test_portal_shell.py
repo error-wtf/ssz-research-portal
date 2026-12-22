@@ -16,9 +16,9 @@ from portal_shell import _inline_scripts, _structural_html, ensure_main_closed, 
 QA = ROOT / "data/proof-atlas/qa/portal-shell-migration"
 BASELINE = QA / "pre-migration"
 BASELINE_PAGE_COUNT = 37
-ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html"})
+ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html", "proofs/rh-energy-reduction.html"})
 BASELINE_BUILDER_COUNT = 12
-ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py"})
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py"})
 MAIN_RE = re.compile(r"<main(?:\s[^>]*)?>(.*?)</main\s*>", re.DOTALL)
 
 

@@ -1,0 +1,60 @@
+{
+  "id": "a2_apply-428480261e",
+  "fullName": "ContinuousSpectralCertificate.A2_apply",
+  "sourceCommit": "91657a998625fdf77502494b60793dad094ee4cc",
+  "sourceHash": "979416dd77cf1c42",
+  "fullSourceSha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
+  "kernelEvidence": {
+    "path": "data/proof-atlas/kernel-exports/csc_a2_apply.jsonl",
+    "recordName": "ContinuousSpectralCertificate.A2_apply",
+    "sha256": "814ad69d8c5d73fe0f71b3c211c5d63264213f788a55afc22c451a6ffc7afa24",
+    "fullExportPath": "data/proof-atlas/evidence/a2_apply_replay_91657a9/kernel-export-full.jsonl",
+    "fullExportSha256": "a8cf03ff2df69f5fd7e64dde4425d06ad7638db94f5aea9c3d22ca67ed63ea9c",
+    "kernelKindNote": "Der Kernel-Export meldet kind='theorem': Lean elaboriert `lemma` als thmInfo. Das Queue-kind 'lemma' stammt aus dem Source-Parsing; beide bezeichnen dieselbe Deklaration (exakter FullName-Abgleich, oeffentlicher Record).",
+    "sharedArtifactNote": "fullExportSha256, strictReplayExcerpt.sha256 und kernelExportReceipt.sha256 sind mit der Schwester-Einheit a2-234e24229c identisch, weil es sich um modulweite, deterministische Artefakte derselben Quelldatei und gepinnten Toolchain handelt (gleicher Full-Export desselben Moduls, gleiche hash-gepinnte Replay-Quittung, gleiche Export-Quittung bei deterministischem Rebuild). Die deklarationsspezifischen Artefakte unterscheiden sich dagegen korrekt: Einzelrecord csc_a2_apply.jsonl, receipt.json (unit-/deklarationsbezogene Felder) und axiom-probe-a2-apply.log haben eigene, von der Schwester-Einheit verschiedene Hashes."
+  },
+  "replayEvidence": {
+    "path": "data/proof-atlas/evidence/a2_apply_replay_91657a9/receipt.json",
+    "sha256": "49b4e2e7f3f038ad3c014f36b91015eec908ca39618a71a0a233feede9bf653c",
+    "strictReplayExcerpt": {
+      "path": "data/proof-atlas/evidence/a2_apply_replay_91657a9/strict-replay-quittung-excerpt.json",
+      "sha256": "8d1cd95a8a187594de3005e8e43ed09d32a43a124578c902b3516b66844ddff9"
+    },
+    "negativeControlPassed": true,
+    "note": "Frisch kompiliert mit -DwarningAsError=true aus eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean (import Mathlib, exit 0; Quell-Hash byte-identisch mit Queue und Strict-Replay-Eintrag SSZ-Operatoren/ContinuousSpectralCertificate, STRENG_NANODA auf Modul-Ebene, exit 0, 47 Theoreme nanoda); abhaengige Paket-Pins gegen die hash-gepinnte Volld-Replay-Quittung geprueft. Namespace-Eindeutigkeit im Receipt verifiziert (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch, hash-benannt und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA wird nicht als deklarationsbezogener Beleg ausgegeben; die deklarationsbezogene Evidenz fuer A2_apply stammt aus frischem Compile, Axiom-Probe (17 Deklarationen, 17/17 nur propext/Classical.choice/Quot.sound, inklusive A2_apply) und Kernel-Export (trustLevel=0) dieser Einheit."
+  },
+  "kernelExportReceipt": {
+    "path": "data/proof-atlas/evidence/a2_apply_replay_91657a9/kernel-export-receipt.json",
+    "sha256": "e1664eda71feef2fefb31b461bdeded252028088addb63ac9cecae8d0a26337c"
+  },
+  "detailPage": {
+    "path": "proofs/csc-a2-apply.html",
+    "anchor": "theorem-detail"
+  },
+  "proofPlayer": {
+    "path": "proofs/csc-a2-apply.html",
+    "anchor": "proof-player"
+  },
+  "visualization": {
+    "path": "proofs/csc-a2-apply.html",
+    "anchor": "visualization"
+  },
+  "explanation": "A2_apply (Zeile 236) ist das punktweise Rechenlemma zur Definition A2 := (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ)) (Schwester-Seite proofs/csc-a2.html, Gegenbeispiel-Operator diag(0,1) des Moduls ContinuousSpectralCertificate §5, versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions): fuer JEDES u : EuclideanSpace ℝ (Fin 2) — ohne jede Voraussetzung, u darf 0 sein und es gilt keine Normbedingung — gilt A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ), in 0-indizierten Koordinaten A2 (x0, x1) = (0, x1). Bewiesen mit simp [A2, ContinuousLinearMap.smulRight_apply]: Entfalten der Definition, smulRight_apply ((f.smulRight v) u = (f u) • v) und Auswertung der Koordinatenprojektion proj 1 zu u 1 (kernel-seitig u. a. PiLp.proj_apply). Das interaktive Operatorformel-Labor der Seite berechnet die Operatorwirkung auf drei Wegen — Definitionsroute (s = proj 1 u = x1, dann s • e1), Lemma-Route ((u 1) • single 1 1) und Matrix-Route diag(0,1) (Konsistenz-Anzeige, kein zusätzlicher formaler Satz) — mit Residuum zwischen Definitions- und Lemma-Route (muss 0 sein; beide Routen teilen die Browser-Gleitkomma-Arithmetik, die Anzeige ist eine Konsistenz-Darstellung, kein unabhängiger Beweis), fuer frei veraenderliche Koordinaten x0, x1 in [-2, 2] inklusive Nullvektor und nicht normierter Punkte. Das Lemma ist die Rechenbruecke des Moduls: quadForm_A2 startet mit rw [A2_apply, …], darauf bauen A2_apply_e0 (Eigenwert 0), weylInsufficient (Eigenwert 1) und ueber quadForm_A2 + single11_apply auch negativeProbeExplicit (gridCert = 1). Kernel-Kind ehrlich annotiert: der Export meldet kind='theorem' (Lean elaboriert lemma als thmInfo), das Queue-kind 'lemma' stammt aus dem Source-Parsing. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei; .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung) — keine FullName-Kollision. Alle Browserwerte sind Gleitkomma-Approximationen und keine Beweise; die rationalen Beispiele (z. B. u = (3/5, 4/5) → A2 u = (0, 4/5)) sind exakt nachgerechnet.",
+  "derivation": [
+    "Aussage (Zeile 236): lemma A2_apply (u : EuclideanSpace ℝ (Fin 2)) : A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ) — fuer jedes u ohne Voraussetzungen (kein u ≠ 0, keine Normbedingung); in Koordinaten A2 (x0, x1) = (0, x1) = diag(0,1) angewendet.",
+    "Beweisschritt 1 — Definition entfalten: simp [A2, …] entfaltet A2 := (EuclideanSpace.proj 1).smulRight (EuclideanSpace.single 1 (1:ℝ)) (Zeile 233, Schwester-Deklaration mit eigener Seite proofs/csc-a2.html).",
+    "Beweisschritt 2 — smulRight_apply: ContinuousLinearMap.smulRight_apply besagt (f.smulRight v) u = (f u) • v; mit f = proj 1 und v = e₁ = single 1 1 folgt A2 u = ((proj 1) u) • e₁.",
+    "Beweisschritt 3 — Koordinatenprojektion: (EuclideanSpace.proj 1) u = u 1 (kernel-seitig u. a. ueber PiLp.proj_apply, siehe proofDeps des Kernel-Records); Einsetzen liefert genau die Lemma-Formel A2 u = (u 1) • e₁.",
+    "Ergebnis in Koordinaten: mit e₁ = (0,1) ist (u 1) • e₁ = (0, u 1); das Operatorformel-Labor zeigt Definitionsroute, Lemma-Route und Matrix-Route (diag(0,1), Konsistenz-Anzeige) mit Residuum 0 — auch fuer u = 0 (A2 0 = 0 = 0 • e₁; das Lemma braucht kein v ≠ 0; zur Einordnung: A2_apply_e0 ist selbst eine bedingungslose Gleichung, die Nichtnull-Bedingung fuer die Eigenvektor-Interpretation bringen erst weylInsufficient (v ≠ 0 in der Aussage) und A2_rayleighAssumption (ueber single_one_ne_zero) ein).",
+    "Verwendung im Modul: quadForm_A2 (Zeile 241) startet mit rw [A2_apply, real_inner_smul_right, EuclideanSpace.inner_single_right, one_mul, conj_trivial, pow_two] und beweist ⟪u, A2 u⟫_ℝ = (u 1)²; darauf bauen A2_apply_e0 (Zeile 271, Eigenwert 0 zu e₀), weylInsufficient (Zeile 350, Eigenwert 1 zu e₁) und ueber quadForm_A2 + single11_apply auch negativeProbeExplicit (Zeile 331, gridCert = 1).",
+    "Scope: idealisierter Operator auf ℝ²; der Modulkommentar stellt ausdrücklich klar, dass ein kompilierter Satz ueber idealisierte Eingaben keine reale Produktionskette zertifiziert; keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen; alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise."
+  ],
+  "derivationVerified": true,
+  "review": {
+    "status": "verified",
+    "reviewer": "csc-apply-math-review + csc-apply-fitness-review (unabhaengige mathematische bzw. Fitness-/Ehrlichkeits-Read-only-Subagenten, jeweils derivationVerified=true); Befunde eingearbeitet, dokumentiert in data/proof-atlas/review/csc-a2-apply.md",
+    "evidence": "data/proof-atlas/review/csc-a2-apply.md"
+  },
+  "scopeNote": "Punktweises Rechenlemma A2 u = (u 1) • e₁ (fuer jedes u, ohne Voraussetzungen) zur Definition A2 = diag(0,1) auf EuclideanSpace ℝ (Fin 2) im Modul ContinuousSpectralCertificate §5 (versionierter Operatoren-Ordner eigen/ssz/ergaenzungen/operatoren/979416dd77cf, Domain ssz-versions); Rechenbruecke fuer quadForm_A2, A2_apply_e0, weylInsufficient und die Negativprobe-Kette. Kernel-Kind ehrlich annotiert (Export: theorem, da lemma als thmInfo elaboriert wird; Queue: lemma aus Source-Parsing). Der Modulkommentar erklaert ausdrücklich, dass ein kompilierter Satz ueber idealisierte Eingaben keine reale Produktionskette zertifiziert; diese Kuration behauptet keine RH-, Producer-, M1/T09- oder SSZ-Physik-Aussagen. Der Namespace ContinuousSpectralCertificate ist eindeutig (genau eine eigenstaendige Quelldatei, .audit/altbestand-Kopie byte-identisch und keine konkurrierende Fassung). Der Modul-Status STRENG_NANODA ist ein Modul-Replay-Status; die deklarationsbezogene Evidenz fuer A2_apply stammt aus frischem Compile (-DwarningAsError=true), Axiom-Probe (17/17 nur Standardaxiome) und Kernel-Export (trustLevel=0) dieser Einheit. Alle Browserwerte sind Gleitkomma-Approximationen, keine Beweise; die Matrix-Route im Labor ist eine Konsistenz-Anzeige, kein zusaetzlicher formaler Satz.",
+  "publicEvidence": null
+}

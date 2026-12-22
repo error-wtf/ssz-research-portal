@@ -1,0 +1,324 @@
+theorem ContinuousSpectralCertificate.A2._proof_1 :
+  IsScalarTower Real Real (WithLp (OfNat.ofNat 2) (Fin (OfNat.ofNat 2) → Real)) :=
+  _
+
+theorem ContinuousSpectralCertificate.A2._proof_2 : ContinuousSMul Real (EuclideanSpace Real (Fin (OfNat.ofNat 2))) := _
+
+theorem ContinuousSpectralCertificate.A2._proof_3 : NeZero (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem ContinuousSpectralCertificate.A2.eq_1 :
+  Eq ContinuousSpectralCertificate.A2
+    (ContinuousLinearMap.smulRight (EuclideanSpace.proj (OfNat.ofNat 1))
+      (EuclideanSpace.single (OfNat.ofNat 1) (OfNat.ofNat 1))) :=
+  _
+
+theorem ContinuousSpectralCertificate.A2_apply (u : EuclideanSpace Real (Fin (OfNat.ofNat 2))) :
+  Eq (DFunLike.coe ContinuousSpectralCertificate.A2 u)
+    (HSMul.hSMul (WithLp.ofLp u (OfNat.ofNat 1)) (EuclideanSpace.single (OfNat.ofNat 1) (OfNat.ofNat 1))) :=
+  _
+
+theorem ContinuousSpectralCertificate.A2_apply_e0 :
+  Eq (DFunLike.coe ContinuousSpectralCertificate.A2 (EuclideanSpace.single (OfNat.ofNat 0) (OfNat.ofNat 1)))
+    (HSMul.hSMul (OfNat.ofNat 0) (EuclideanSpace.single (OfNat.ofNat 0) (OfNat.ofNat 1))) :=
+  _
+
+theorem ContinuousSpectralCertificate.A2_rayleighAssumption :
+  ContinuousSpectralCertificate.RayleighAssumption ContinuousSpectralCertificate.A2 (OfNat.ofNat 0) :=
+  _
+
+theorem ContinuousSpectralCertificate.RayleighAssumption.eigvec.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.277462373._hygCtx._hyg.13 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.277462373._hygCtx._hyg.16 : InnerProductSpace Real E]
+    {A : ContinuousLinearMap (RingHom.id Real) E E} {μ : Real},
+  ContinuousSpectralCertificate.RayleighAssumption A μ → Exists
+    (fun (v : E) => And (Ne v (OfNat.ofNat 0)) (Eq (DFunLike.coe A v) (HSMul.hSMul μ v))) :=
+  _
+
+theorem ContinuousSpectralCertificate.RayleighAssumption.lower.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.277462373._hygCtx._hyg.13 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.277462373._hygCtx._hyg.16 : InnerProductSpace Real E]
+    {A : ContinuousLinearMap (RingHom.id Real) E E} {μ : Real},
+  ContinuousSpectralCertificate.RayleighAssumption A μ → (forall (u : E),
+  LE.le (HMul.hMul μ (HPow.hPow (Norm.norm u) (OfNat.ofNat 2))) (Inner.inner Real u (DFunLike.coe A u))) :=
+  _
+
+theorem ContinuousSpectralCertificate.bddBelow_coe (Q : Finset Real) : BddBelow (SetLike.coe Q) := _
+
+theorem ContinuousSpectralCertificate.gridCert.eq_1.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.1126644953._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.1126644953._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) (G : Finset E),
+  Eq (ContinuousSpectralCertificate.gridCert A G)
+    (InfSet.sInf (SetLike.coe (Finset.image (fun (u : E) => Inner.inner Real u (DFunLike.coe A u)) G))) :=
+  _
+
+theorem ContinuousSpectralCertificate.gridCert_A2_pos :
+  forall {G : Finset (EuclideanSpace Real (Fin (OfNat.ofNat 2)))},
+  Finset.Nonempty G → (forall (u : EuclideanSpace Real (Fin (OfNat.ofNat 2))),
+    Membership.mem G u → Ne (WithLp.ofLp u (OfNat.ofNat 1)) (OfNat.ofNat 0)) →
+  LT.lt (OfNat.ofNat 0) (ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 G) :=
+  _
+
+theorem ContinuousSpectralCertificate.gridCert_le.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.1329975763._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.1329975763._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {G : Finset E} {u : E},
+  Membership.mem G u → LE.le (ContinuousSpectralCertificate.gridCert A G) (Inner.inner Real u (DFunLike.coe A u)) :=
+  _
+
+theorem ContinuousSpectralCertificate.le_rayleighMin_of_forall.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.4043781417._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.4043781417._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {c : Real},
+  (forall (u : E),
+    LE.le (HMul.hMul c (HPow.hPow (Norm.norm u) (OfNat.ofNat 2))) (Inner.inner Real u (DFunLike.coe A u))) →
+  Exists (fun (w : E) => Eq (Norm.norm w) (OfNat.ofNat 1)) → LE.le c (ContinuousSpectralCertificate.rayleighMin A) :=
+  _
+
+theorem ContinuousSpectralCertificate.lipGate.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.3717250540._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.3717250540._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {G : Finset E} {L h : Real},
+  LE.le (OfNat.ofNat 0) L → (forall (u : E), Membership.mem G u → Eq (Norm.norm u) (OfNat.ofNat 1)) → (forall (w :
+        E),
+    Eq (Norm.norm w) (OfNat.ofNat 1) → Exists (fun (g : E) => And (Membership.mem G g) (LE.le (Dist.dist w g) h))) →
+  (forall (w₁ w₂ : E),
+    Eq (Norm.norm w₁) (OfNat.ofNat 1) → Eq (Norm.norm w₂) (OfNat.ofNat 1) → LE.le
+      (abs (HSub.hSub (Inner.inner Real w₁ (DFunLike.coe A w₁)) (Inner.inner Real w₂ (DFunLike.coe A w₂))))
+      (HMul.hMul L (Dist.dist w₁ w₂))) →
+  Exists
+      (fun (v : E) =>
+      And (Eq (Norm.norm v) (OfNat.ofNat 1))
+        (Eq (ContinuousSpectralCertificate.rayleighMin A) (Inner.inner Real v (DFunLike.coe A v)))) →
+  GE.ge (ContinuousSpectralCertificate.rayleighMin A)
+    (HSub.hSub (ContinuousSpectralCertificate.gridCert A G) (HMul.hMul L h)) :=
+  _
+
+theorem ContinuousSpectralCertificate.negativeProbe :
+  forall {G : Finset (EuclideanSpace Real (Fin (OfNat.ofNat 2)))},
+  Finset.Nonempty G → (forall (u : EuclideanSpace Real (Fin (OfNat.ofNat 2))),
+    Membership.mem G u → Ne (WithLp.ofLp u (OfNat.ofNat 1)) (OfNat.ofNat 0)) →
+  And (LT.lt (OfNat.ofNat 0) (ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 G))
+    (Not
+      (GE.ge (ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2)
+        (ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 G))) :=
+  _
+
+theorem ContinuousSpectralCertificate.negativeProbeExplicit :
+  And
+    (LT.lt (OfNat.ofNat 0)
+      (ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2
+        (Singleton.singleton (EuclideanSpace.single (OfNat.ofNat 1) (OfNat.ofNat 1)))))
+    (And (Eq (ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2) (OfNat.ofNat 0))
+      (Not
+        (GE.ge (ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2)
+          (ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2
+            (Singleton.singleton (EuclideanSpace.single (OfNat.ofNat 1) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem ContinuousSpectralCertificate.norm_ne_zero_of_ne_zero.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.922897891._hygCtx._hyg.3 : NormedAddCommGroup E] {u : E},
+  Ne u (OfNat.ofNat 0) → Ne (Norm.norm u) (OfNat.ofNat 0) :=
+  _
+
+theorem ContinuousSpectralCertificate.norm_single_one (i : Fin (OfNat.ofNat 2)) :
+  Eq (Norm.norm (EuclideanSpace.single i (OfNat.ofNat 1))) (OfNat.ofNat 1) :=
+  _
+
+theorem ContinuousSpectralCertificate.norm_smul_inv_self.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.3293269705._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.3293269705._hygCtx._hyg.6 : InnerProductSpace Real E] {u : E},
+  Ne u (OfNat.ofNat 0) → Eq (Norm.norm (HSMul.hSMul (Inv.inv (Norm.norm u)) u)) (OfNat.ofNat 1) :=
+  _
+
+theorem ContinuousSpectralCertificate.quadForm_A2 (u : EuclideanSpace Real (Fin (OfNat.ofNat 2))) :
+  Eq (Inner.inner Real u (DFunLike.coe ContinuousSpectralCertificate.A2 u))
+    (HPow.hPow (WithLp.ofLp u (OfNat.ofNat 1)) (OfNat.ofNat 2)) :=
+  _
+
+theorem ContinuousSpectralCertificate.quadForm_smul.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.4114715472._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.4114715472._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) (t : Real) (u : E),
+  Eq (Inner.inner Real (HSMul.hSMul t u) (DFunLike.coe A (HSMul.hSMul t u)))
+    (HMul.hMul (HMul.hMul t t) (Inner.inner Real u (DFunLike.coe A u))) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_A2_eq_zero :
+  Eq (ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2) (OfNat.ofNat 0) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_bddBelow.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.2953797578._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.2953797578._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E),
+  BddBelow
+    (Set.image (fun (u : E) => Inner.inner Real u (DFunLike.coe A u))
+      (Set.ofPred (fun (u : E) => Eq (Norm.norm u) (OfNat.ofNat 1)))) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_eq_of_rayleighAssumption.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.599941072._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.599941072._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {μ : Real},
+  ContinuousSpectralCertificate.RayleighAssumption A μ → Exists (fun (w : E) => Eq (Norm.norm w) (OfNat.ofNat 1)) →
+  Eq (ContinuousSpectralCertificate.rayleighMin A) μ :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_ge_iff.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.3969954333._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.3969954333._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) (c : Real),
+  Exists (fun (u : E) => Eq (Norm.norm u) (OfNat.ofNat 1)) → Iff
+    (LE.le c (ContinuousSpectralCertificate.rayleighMin A))
+    (forall (u : E),
+    LE.le (HMul.hMul c (HPow.hPow (Norm.norm u) (OfNat.ofNat 2))) (Inner.inner Real u (DFunLike.coe A u))) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.240729233._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.240729233._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {u : E},
+  Eq (Norm.norm u) (OfNat.ofNat 1) → LE.le (ContinuousSpectralCertificate.rayleighMin A)
+    (Inner.inner Real u (DFunLike.coe A u)) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_gridCert.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.20024659._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.20024659._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {G : Finset E},
+  Finset.Nonempty G → (forall (u : E), Membership.mem G u → Eq (Norm.norm u) (OfNat.ofNat 1)) → LE.le
+    (ContinuousSpectralCertificate.rayleighMin A) (ContinuousSpectralCertificate.gridCert A G) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.123181818._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.123181818._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) (μ : Real),
+  Exists (fun (v : E) => And (Ne v (OfNat.ofNat 0)) (Eq (DFunLike.coe A v) (HSMul.hSMul μ v))) → LE.le
+    (ContinuousSpectralCertificate.rayleighMin A) μ :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient.{u_1} :
+  forall {E : Type u_1} [inst._@.ContinuousSpectralCertificate.2874641573._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.ContinuousSpectralCertificate.2874641573._hygCtx._hyg.6 : InnerProductSpace Real E]
+    (A : ContinuousLinearMap (RingHom.id Real) E E) {u : E},
+  Ne u (OfNat.ofNat 0) → LE.le (ContinuousSpectralCertificate.rayleighMin A)
+    (HDiv.hDiv (Inner.inner Real u (DFunLike.coe A u)) (HPow.hPow (Norm.norm u) (OfNat.ofNat 2))) :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem ContinuousSpectralCertificate.single11_apply :
+  Eq (WithLp.ofLp (EuclideanSpace.single (OfNat.ofNat 1) (OfNat.ofNat 1)) (OfNat.ofNat 1)) (OfNat.ofNat 1) :=
+  _
+
+theorem ContinuousSpectralCertificate.single_one_ne_zero (i : Fin (OfNat.ofNat 2)) :
+  Ne (EuclideanSpace.single i (OfNat.ofNat 1)) (OfNat.ofNat 0) :=
+  _
+
+theorem ContinuousSpectralCertificate.weylInsufficient :
+  Exists
+    (fun (v : EuclideanSpace Real (Fin (OfNat.ofNat 2))) =>
+    And (Ne v (OfNat.ofNat 0))
+      (And (Eq (DFunLike.coe ContinuousSpectralCertificate.A2 v) (HSMul.hSMul (OfNat.ofNat 1) v))
+        (LT.lt (ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2) (OfNat.ofNat 1)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

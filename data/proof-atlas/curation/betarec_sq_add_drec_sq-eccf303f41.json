@@ -1,0 +1,90 @@
+{
+  "derivation": [
+    "Schritt 1 (unfold betaRec dRec): Ziel ((f+-f-)/(f++f-))^2 + (2*sqrt(f+*f-)/(f++f-))^2 = 1; die Visualisierung zeigt genau diese beiden Groessen als Punkt (beta,D).",
+    "Schritt 2 (div_pow zweimal, <- add_div): beide Bruchquadrate werden auf den gemeinsamen Nenner (f++f-)^2 gebracht; Zaehler (f+-f-)^2 + (2*sqrt(f+*f-))^2.",
+    "Schritt 3 (mul_pow, Real.sq_sqrt (le_of_lt (mul_pos R.hfPlus R.hfMinus))): (2*sqrt(f+*f-))^2 = 4*(sqrt(f+*f-))^2 = 4*f+*f-; hier gehen hfPlus/hfMinus tatsaechlich ein. Schritte 2 und 3 stehen im Original in einer rw-Kette und werden nur didaktisch getrennt.",
+    "Schritt 4 (div_eq_one_iff_eq (pow_ne_zero 2 (ne_of_gt (fSum_pos R)))): fSum_pos liefert 0<f++f-, also Nenner ungleich null; das Ziel wird zu (f+-f-)^2 + 4*f+*f- = (f++f-)^2.",
+    "Schritt 5 (ring): beide Seiten normalisieren zu f+^2 + 2*f+*f- + f-^2; die Identität ist bewiesen. Verifiziert sind nur hfPlus, hfMinus und fSum_pos; hf0 und hprod sind Strukturhypothesen fuer Schwester-Saetze und tragen dieses Beweisziel nicht (unabhaengig ueber die Pin-proofDeps bestaetigt: kein hf0/hprod enthalten)."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Verifiziert sind genau die Theoremaussage betaRec R ^ 2 + dRec R ^ 2 = 1, ihre fuenf Herleitungsschritte entlang der tatsaechlichen Taktiken, die exakten Beispiele (u=1, 4, 1/4, 2) und Gegenbeispiele, die deklarationsbezogenen Kernel-/Axiom-Fakten am HEAD 0bf3722 (Pin deep-JSON-gleich, nur drei Standardaxiome, Probe 41/41 ohne sorryAx), die Zwei-Lauf-Reproduktion mit byte-identischen Artefakten und die Seiteninteraktionen (Browser-QA separat versioniert). Ausgeschlossen: physikalische Uhrenselektion, Messanordnung, empirische Vorhersage, Beschleunigungsrekonstruktion/Eigenzeitintegral (andere Einheiten), Nanoda-Replay, externe Drittpruefung, Gesamt-Repository-Build und allgemeine Versionsunabhaengigkeit.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/ssz-v26-freq-betarec-sq-add-drec-sq.html"
+  },
+  "explanation": "Die Einheitskreisidentitaet in Frequenzform: fuer ein RecipDoppler-Paar positiver Frequenzen f+,f- mit Referenz f0 erfuellen betaRec=(f+-f-)/(f++f-) und dRec=2*sqrt(f+*f-)/(f++f-) exakt beta^2+dRec^2=1. Die interaktive Seite parametrisiert ueber u=f+/f->0 und f0>0 (f+=f0*sqrt(u), f-=f0/sqrt(u)), zeigt den Punkt (beta,D) auf dem Einheitshalbkreis, rechnet das Residuum beta^2+D^2-1 live aus den Frequenzwerten und liefert bei dyadischen Presets exakte rationale Werte (u=4,f0=10: f+=20,f-=5,beta=3/5,D=4/5,gamma=5/4). Fuenf-Schritt-Player entlang der tatsaechlichen Taktiken unfold/div_pow/add_div/mul_pow/Real.sq_sqrt/div_eq_one_iff_eq/ring; vollstaendige Originalquelle byte-exakt eingebettet; Gegenbeispiele bei verletzter Positivitaet dokumentiert.",
+  "fullName": "SSZ.V26.Freq.betaRec_sq_add_dRec_sq",
+  "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
+  "id": "betarec_sq_add_drec_sq-eccf303f41",
+  "integrityAudit": {
+    "auditor": "v26-freq-reviewer (read-only L0) plus koordinierte Schema-/Hash-Pruefung; keine externe Drittpruefung",
+    "checkedAt": "2026-12-22T09:06:57.210679+00:00",
+    "goldSet": "data/proof-atlas/review/v26-freq-betarec-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/v26-freq-betarec.md",
+    "reproduction": "data/proof-atlas/evidence/v26_freq_betarec_b64ceaa0_0bf3722/run1/reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "note": "Deklarations-Kernel-Pin aus frischem trustLevel-0-Export am Quell-HEAD 0bf3722: genau ein Record, kind=theorem, module=DynamicReciprocalFrequencyReconstruction, oeffentlich/nicht intern, elaborierter Typ in Kernel-Normalform, typeDeps 18 und proofDeps 174 echte Export-Arrays, Axiome genau Classical.choice/Quot.sound/propext. Frischer Zielrecord deep-JSON-gleich mit diesem Pin (recordEqualsPin=true in beiden Reproduktionslaeufen). Kein Wertterm-Feld; der Beweisrumpf folgt aus der byte-exakt eingebetteten Quelle Zeilen 103-108.",
+    "path": "data/proof-atlas/kernel-exports/ssz_v26_freq_betarec_sq_add_drec_sq.jsonl",
+    "recordName": "SSZ.V26.Freq.betaRec_sq_add_dRec_sq",
+    "sha256": "07c307a8a93d49d5bc31ef2df40dd10d2feb6179582240065cb343b118cdbeba"
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/ssz-v26-freq-betarec-sq-add-drec-sq.html"
+  },
+  "publicEvidence": null,
+  "replayEvidence": {
+    "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhaengigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx, zwei byte-identische Reproduktionslaeufe mit identischen Olean-Hashes. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittpruefung.",
+    "path": "data/proof-atlas/evidence/v26_freq_betarec_b64ceaa0_0bf3722/receipt.json",
+    "sha256": "49d397f7a5ba84d3c80a6fee9ccbbc26f7d5ccaea92d0377e88cb83a4719bad8"
+  },
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionEvidence": {
+    "inputs": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_b64ceaa0_0bf3722/reproduction-inputs.json",
+      "sha256": "1d105505d7ac888add8ecc8e780a20dc02e3a6644a960cb9aab6ed7f2a61da15"
+    },
+    "result": "Zwei unabhaengige Invocationen: compile.log, kernel-export.raw.log, axiom-probe.log, target.jsonl und reproduction.json jeweils byte-identisch; beide Olean-Hashes identisch; recordEqualsPin=true, noSorryAx=true, exitCodes compile=0/kernelExport=0/axiomProbe=0. Nach einem ersten Laufpaar wurde der Reproduzierer um die Integritaetsfelder ergaenzt; das erste Paar wurde verworfen und beide finalen Laeufe frisch wiederholt (Fixed Inputs unveraendert, in Review P06 offengelegt).",
+    "run1": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_b64ceaa0_0bf3722/run1/reproduction.json",
+      "sha256": "f242f60b67c0c60b2ef165a8440459ca52849bdfef562ae3fdf4620ebee4ce66"
+    },
+    "run2": {
+      "path": "data/proof-atlas/evidence/v26_freq_betarec_b64ceaa0_0bf3722/run2/reproduction.json",
+      "sha256": "f242f60b67c0c60b2ef165a8440459ca52849bdfef562ae3fdf4620ebee4ce66"
+    },
+    "script": {
+      "path": "scripts/reproduce_v26_freq_beta_unit.py",
+      "sha256": "17bb9936017800d377b92ec973395664fa02f35bf27bd2ea87e17be4ace8c4e4"
+    }
+  },
+  "review": {
+    "evidence": "data/proof-atlas/review/v26-freq-betarec.md",
+    "reviewer": "v26-freq-reviewer (Explore, read-only L0-Hash/Text-Audit): R1-R7 alle PASS, keine P0/P1, drei kosmetische P2 geschlossen; keine Lean-Ausfuehrung im Review, keine externe Drittpruefung; frische Kompilierung/Reproduktion durch Coordinator",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "goldSet": {
+      "path": "data/proof-atlas/review/v26-freq-betarec-principles.csv",
+      "sha256": "43061593de42499a774c053f6e1f6b2e90f5ec2b91c35dfb149267eb4a942dc9"
+    },
+    "integrityBasis": "review-schema-2-eight-principles",
+    "report": {
+      "path": "data/proof-atlas/review/v26-freq-betarec.md",
+      "sha256": "bdb484e174bb13fd4d3f862dbe5797159cbd236982ace6aca9d27d82d5e16ed9"
+    }
+  },
+  "scopeNote": "Exakte Algebra der definierten Frequenzgroessen unter der Strukturhypothese f+*f-=f0^2; keine unabhaengige physikalische Uhrenselektion, keine Messanordnung, keine empirische Bestaetigung. Die Positivitaetshypothesen sind tragend (Gegenbeispiele: f+=2,f-=-1 ergibt wegen Real.sqrt(-2)=0 die Summe 9; f+=1,f-=-1 ergibt Nenner 0 und Summe 0). Endliche positive Frequenzen erreichen (±1,0) nur asymptotisch.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "b64ceaa0d815846d",
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/ssz-v26-freq-betarec-sq-add-drec-sq.html"
+  }
+}

@@ -28,7 +28,7 @@ THEME_REPORT = ROOT / "data/proof-atlas/qa/theme-portal-laguerre-limit-full-01/r
 # unit (see process-incidents.md) before any --verified build; the assertions
 # below fail closed if they do not match the real report.
 THEME_PAGE_COUNT = 76
-THEME_MIN_CHECKS = 1012
+THEME_MIN_CHECKS = 1026
 THEME_CONSOLE_ERRORS = 90
 THEME_PAGE_ERRORS = 2
 

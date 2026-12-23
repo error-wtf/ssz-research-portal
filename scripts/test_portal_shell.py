@@ -16,9 +16,9 @@ from portal_shell import _inline_scripts, _structural_html, ensure_main_closed, 
 QA = ROOT / "data/proof-atlas/qa/portal-shell-migration"
 BASELINE = QA / "pre-migration"
 BASELINE_PAGE_COUNT = 37
-ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html", "proofs/rh-energy-reduction.html", "proofs/rh-weighted-split.html", "proofs/e067b2a3radial-a4.html", "proofs/xi-phase-a-derivative.html", "proofs/xi-phase-a-second.html", "proofs/xi-phase-p-derivative.html", "proofs/xi-phase-laguerre-boundary.html"})
+ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html", "proofs/rh-energy-reduction.html", "proofs/rh-weighted-split.html", "proofs/e067b2a3radial-a4.html", "proofs/xi-phase-a-derivative.html", "proofs/xi-phase-a-second.html", "proofs/xi-phase-p-derivative.html", "proofs/xi-phase-laguerre-boundary.html", "proofs/xi-phase-laguerre-limit.html"})
 BASELINE_BUILDER_COUNT = 12
-ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py", "build_xi_phase_a_derivative_page.py", "build_xi_phase_a_second_page.py", "build_xi_phase_p_derivative_page.py", "build_xi_phase_laguerre_boundary_page.py"})
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py", "build_xi_phase_a_derivative_page.py", "build_xi_phase_a_second_page.py", "build_xi_phase_p_derivative_page.py", "build_xi_phase_laguerre_boundary_page.py", "build_xi_phase_laguerre_limit_page.py"})
 MAIN_RE = re.compile(r"<main(?:\s[^>]*)?>(.*?)</main\s*>", re.DOTALL)
 THEME_MANIFEST = ROOT / "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json"
 FAVICON_MANIFEST = ROOT / "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/favicon-delta/manifest.json"
@@ -217,7 +217,7 @@ class PortalShellArtifactTest(unittest.TestCase):
                 self.assertEqual(sha(current_path), entry["afterSha256"])
                 self.assertEqual(move_favicon_to_head(before, entry["reconstructionMode"]), current_path.read_text(encoding="utf-8"))
         pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "proofs").rglob("*.html"))
-        self.assertEqual(len(pages), 75)
+        self.assertEqual(len(pages), 76)
         for path in pages:
             with self.subTest(page=path.relative_to(ROOT).as_posix()):
                 text = path.read_text(encoding="utf-8")

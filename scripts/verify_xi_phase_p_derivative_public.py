@@ -19,7 +19,7 @@ PREFIX = "https://error-wtf.github.io/ssz-research-portal/"
 UNIT = "p_derivative-031384e8ce"
 FINAL_REL = "data/proof-atlas/qa/xi-phase-p-derivative-public-finalization.json"
 CURATION_REL = f"data/proof-atlas/curation/{UNIT}.json"
-C1 = "__C1_COMMIT__"
+C1 = "a99403f2d7a043f8b7f8bed3c802c6b34b549952"
 C2 = "__C2_COMMIT__"
 PAGE_SHA = "e87561be378b7fd5f461e94f99ac642e5b1dcec1547c223264df00c0c281dd7b"
 

@@ -17,7 +17,7 @@
     "Achsensymmetrie und ring: X_deriv_axis setzt Re X'(it)=0, him setzt Im X(it)=0, A entfaltet A(t)=Re X(it); beide Seiten reduzieren sich auf (Im X'(it))²+Re X(it)·Re X''(it), und ring schließt die polynomielle Identität.",
     "Konsument und Grenzen: laguerre_limit verwendet (laguerre_boundary t).tendsto_slope_zero für P(u,t)/u bei u→0. Umgekehrt fehlen laguerre_limit, Selbstreferenz, RH-Zielaussagen und sorryAx in den eigenen Zielabhängigkeiten; der einzige direkte Kernel-Konsument ist laguerre_limit. Kein RH-, Vorzeichen-, Laguerre-Ungleichungs-, M1/T09- oder SSZ-Abschluss."
   ],
-  "derivationVerified": false,
+  "derivationVerified": true,
   "derivationVerifiedScope": "Nur die sechs autorisierten Schritte zur HasDerivAt-Achsenidentität und ihre tatsächliche Lean-Bindung. Ausdrücklich ausgeschlossen: numerische Browserapproximationen als Beweise, der 20-Modul-Cache als Frisch-Build, ein neuer Nanoda-Replay, externe Drittprüfung sowie RH-, Sign-Gate-, Laguerre-Ungleichungs-, M1/T09-, SSZ-, physikalische oder empirische Abschlüsse.",
   "detailPage": {
     "anchor": "theorem-detail",
@@ -27,7 +27,7 @@
   "formalEvidence": {
     "browserQA": {
       "bytes": 22475,
-      "path": "data/proof-atlas/qa/xi-phase-laguerre-boundary-local-preliminary-02/report.json",
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-boundary-local-repeat-01/report.json",
       "sha256": "9ce272966c9921fa2b48726e88a0b8dca27d1e4ec6c5d60c789978320e3139cf"
     },
     "controlReports": [
@@ -70,15 +70,15 @@
   "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
   "id": "laguerre_boundary-476ac6558f",
   "integrityAudit": {
-    "auditor": "pending-independent-integrity-review",
-    "checkedAt": "2026-12-23T04:13:36.065136+00:00",
+    "auditor": "laguerre-boundary-independent-review (Turn 1 + Delta) plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-23T05:05:05.846454+00:00",
     "goldSet": "data/proof-atlas/review/xi-phase-laguerre-boundary-principles.csv",
     "openFindings": [],
     "policy": "docs/SCIENTIFIC_INTEGRITY.md",
     "report": "data/proof-atlas/review/xi-phase-laguerre-boundary.md",
     "reproduction": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/integrity-reproduction.json",
     "schemaVersion": 1,
-    "status": "pending"
+    "status": "verified"
   },
   "kernelEvidence": {
     "evidenceSummary": {
@@ -103,14 +103,14 @@
     "path": "proofs/xi-phase-laguerre-boundary.html"
   },
   "publicEvidence": null,
-  "recordBuiltAt": "2026-12-23T04:13:36.065136+00:00",
+  "recordBuiltAt": "2026-12-23T05:05:05.846454+00:00",
   "review": {
-    "deltaEvidence": null,
+    "deltaEvidence": "data/proof-atlas/review/xi-phase-laguerre-boundary-delta.md",
     "evidence": "data/proof-atlas/review/xi-phase-laguerre-boundary.md",
     "pendingPlaceholder": "data/proof-atlas/review/xi-phase-laguerre-boundary-pending.md",
-    "reviewer": "pending-independent-read-only-review",
+    "reviewer": "laguerre-boundary-independent-review (Explore, strikt read-only), Turn 1 LOCAL_L0_PASS und Delta mit bestätigtem Fortbestand für die aktuelle Seitenrevision; finale Hashbindung und QA durch Coordinator",
     "schemaVersion": 2,
-    "status": "pending"
+    "status": "verified"
   },
   "scopeNote": "Nur RHPhaseParity.laguerre_boundary an Commit 0bf3722. Kein RH-Beweis, kein geschlossenes Vorzeichentor, keine Laguerre-Ungleichung, kein M1/T09-/SSZ-Ergebnis. P_derivative, A_derivative, A_second, A_real und X_deriv_axis sind tatsächliche Vorgängerdependenzen; der Konsument laguerre_limit wird nicht als eigene Kuration übertragen. Sister-Evidenz und die numerische Engine der XiPhase-Seiten werden nicht als eigene Review- oder Public-Evidenz übernommen. Generische Quell-Stepper und Visualisierungsvorschläge zählen nicht als Kuration.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
@@ -119,12 +119,16 @@
     "affectedLegacyCurationRecords": 0,
     "changedLegacyPages": 0,
     "mathematicalPageSha256": "80904e3adbecf033fd6562bdb80a90144a0983db39ccffc25f29c52ca4ed63b7",
-    "portalChecks": 0,
-    "portalPages": 0,
-    "portalReport": null,
+    "portalChecks": 1012,
+    "portalPages": 75,
+    "portalReport": {
+      "bytes": 565898,
+      "path": "data/proof-atlas/qa/theme-portal-laguerre-boundary-full-01/report.json",
+      "sha256": "151ca26a91dee8d158366d187614f277f156524e7eb9de76e1f93cf19e35c648"
+    },
     "residualDiagnostics": "CSP-Console-Diagnosen und Atlas-Seitenfehler bleiben separat ausgewiesen; Details stehen im Theme-Report.",
     "sharedCssChanged": false,
-    "status": "pending"
+    "status": "VERIFIED_LOCAL_L0_PUBLIC_REBINDING_PENDING"
   },
   "visualization": {
     "anchor": "visualization",

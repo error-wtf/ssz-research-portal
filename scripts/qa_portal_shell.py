@@ -128,7 +128,12 @@ def main() -> int:
                       document.body.appendChild(probe);
                       const expectedColor = getComputedStyle(probe).color;
                       const rows = [...document.querySelectorAll('main.proof-detail mjx-container svg')].map(svg => {
-                        const glyph = svg.querySelector('g');
+                        // MathJax font cache: formula-heavy pages emit svgs whose only
+                        // glyph-bearing child is <use> referencing the shared cache
+                        // instead of an inline <g>. Check the same contrast invariants
+                        // on whichever glyph element is present.
+                        const glyph = svg.querySelector('g') || svg.querySelector('use');
+                        if (!glyph) return null;
                         const svgStyle = getComputedStyle(svg);
                         const glyphStyle = getComputedStyle(glyph);
                         return {
@@ -143,7 +148,7 @@ def main() -> int:
                           height: svg.getBoundingClientRect().height,
                           rendered: svg.getClientRects().length > 0
                         };
-                      });
+                      }).filter(row => row !== null);
                       probe.remove();
                       return rows;
                     }""")

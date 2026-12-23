@@ -1,0 +1,116 @@
+{
+  "acceptance": {
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "target-for-controls-compile.log",
+      "construction-compile.log",
+      "construction-axiom-probe.log",
+      "contamination-compile.log",
+      "contamination-axiom-probe.log",
+      "sorryControl-compile.log",
+      "brokenTarget-compile.log",
+      "reproduction.json"
+    ]
+  },
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "brokenTargetRequiredLogSubstrings": [
+      "Type mismatch",
+      "+ ‖deriv X (↑x + ↑t * I)‖ ^ 2) x\nbut is expected to have type",
+      "- ‖deriv X (↑x + ↑t * I)‖ ^ 2) x\nTry this:"
+    ],
+    "constructionChecksImportActualTargetOlean": true,
+    "expectedConstructionCheckAxioms": {
+      "independent_chain_no_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_deriv_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_reapplication": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "expectedConstructionCheckNames": [
+      "target_reapplication",
+      "target_deriv_eq",
+      "independent_chain_no_target"
+    ],
+    "expectedFreshTargetOleans": {
+      "XiCenter": "f82002b7847a594fc2af8f73e2a14012d6c5113cb58a896099b7e389a6b918fc",
+      "XiPhase": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189",
+      "XiTransverse": "c97e351c78ef445e111d000b85ca0acc20a417c7ffbef959b8ac7e30c9666566"
+    },
+    "requireContaminationDetectedAndWhitelistRejected": true,
+    "requireStrictCompileRejected": [
+      "sorryControl",
+      "brokenTarget"
+    ]
+  },
+  "fixedExpectationBasis": {
+    "failedImportRuns": [
+      "preliminary-control-validation-01-failed-import",
+      "preliminary-control-validation-02-failed-control-imports"
+    ],
+    "isolatedFailureNote": "The broken-target log contains sorryAx only in Lean renderings of declarations downstream of the intentional failure; the isolated control is never imported by target evidence.",
+    "note": "Preliminary control validation precedes freezing of actual sign-specific rejection text. Preliminary evidence is not official.",
+    "preliminaryBrokenLogSha256": "34e7f2420e34a3519f2ced1bf4ad0e37195e8ea75489ff70e31d672ff6cf9707",
+    "successfulPreliminary": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/preliminary-control-validation-03/reproduction.json",
+    "successfulPreliminarySha256": "b4dda32146f58d9c4925b5b53585fa9b1740ecb372e137f00619d5cd8ddf6dbc"
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "officialTargetReportSha256": "47d1a555a2165911cfcba1402a989ef53efe86605f4fe130980805a62728543b",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "2dd8fdb0d8d0d09fa4cc299c0368164c06674fb154635d49f0ab624c47a971ea",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "brokenTarget": {
+      "file": "BrokenTarget.lean",
+      "sha256": "5b51c2ddd95109b2d7c139fb3e34afefa46e6faff878faac6dd7db69278937f8"
+    },
+    "construction": {
+      "file": "ConstructionChecks.lean",
+      "sha256": "d230184fd5cb9b669bbf65861403ddb474d69c83c9894e027f9fba3a71d5b064"
+    },
+    "contamination": {
+      "file": "Contamination.lean",
+      "sha256": "e0f823199ee7a96d7d7ace79f82ac6954c77b678b366c6621d3a3f5b01ca8e08"
+    },
+    "sorryControl": {
+      "file": "SorryControl.lean",
+      "sha256": "5b8ff59ebf5501a9ec728dae5deb591b5e6640ceb892de5f8f602fbfb0424ae9"
+    }
+  },
+  "targetInputsSha256": "8e08311f589423a04729447d8ea589bd8c431dab33d70f8047c3edc1591011a6",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "p_derivative-031384e8ce"
+}

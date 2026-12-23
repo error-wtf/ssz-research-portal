@@ -1,0 +1,131 @@
+{
+  "dependencyCacheEvidence": {
+    "closureCount": 20,
+    "freshModules": [
+      "XiCenter",
+      "XiTransverse",
+      "XiPhase"
+    ],
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT_NOT_NEW_NANODA"
+  },
+  "derivation": [
+    "Produktform: P(x,t)=Re(X'(x+it)·conj X(x+it)) wird als Realteil von F(u)·G(u) mit F(u)=X'(u+it) und G(u)=conj X(u+it) geschrieben; keine Division durch X ist nötig.",
+    "Einbettung hl: hasDerivAt_id', .add_const (t*I) und .comp_ofReal liefern für u↦u+it die Tangente 1.",
+    "Erster Faktor hd: X_entire.deriv liefert die Differenzierbarkeit von deriv X; Komposition mit hl und rw [mul_one] ergeben F'=X''(x+it).",
+    "Zweiter Faktor und Produktregel: X_horizontal liefert die Ableitung von X(u+it), .star überträgt sie auf den Konjugierten; hd.mul erzeugt X''·conj X + X'·conj X'.",
+    "Realprojektion: reCLM.hasFDerivAt.comp_hasDerivAt nimmt den Realteil; Complex.mul_conj und Complex.normSq_eq_norm_sq identifizieren Re(X'·conj X') mit ‖X'‖² und erzeugen genau die Zielsumme.",
+    "Folgerung und Grenzen: .deriv liefert die Gleichheit für deriv (fun u => P u t) x. laguerre_boundary ist direkter Konsument, laguerre_limit nur indirekt; beide sowie A_derivative/A_second und RH-Zielaussagen fehlen in den Ziel-proofDeps. Kein RH-, Vorzeichen-, M1/T09- oder SSZ-Abschluss."
+  ],
+  "derivationVerified": false,
+  "derivationVerifiedScope": "Nur die sechs autorisierten Schritte zur HasDerivAt-Produktregel und ihre tatsächliche Lean-Bindung. Ausdrücklich ausgeschlossen: numerische Browserapproximationen als Beweise, der 20-Modul-Cache als Frisch-Build, ein neuer Nanoda-Replay, externe Drittprüfung sowie RH-, Sign-Gate-, M1/T09-, SSZ-, physikalische oder empirische Abschlüsse.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/xi-phase-a-second.html"
+  },
+  "explanation": "P_derivative beweist für alle reellen x,t die Produktregel für P(x,t)=Re(X'(x+it)·conj X(x+it)): die Ableitung nach x ist Re(X''(z)·conj X(z))+‖X'(z)‖². Die individuelle Seite erklärt Einbettung, Kettenregel für deriv X, X_horizontal/star, die Produktregel und die Identifikation des zweiten Terms als Normquadrat. Ein interaktives Labor variiert x,t,h und vergleicht den ersten zentralen Quotienten mit beiden Produktregeltermen samt Residuum; alle Browserwerte sind Approximationen, keine Beweise.",
+  "formalEvidence": {
+    "browserQA": null,
+    "controlReports": [
+      {
+        "bytes": 5593,
+        "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/official-control-run1/reproduction.json",
+        "sha256": "9a22262d6f6422b5e4c52348d7e831af855930fd649bc87fb824e315f2ed865e"
+      },
+      {
+        "bytes": 5593,
+        "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/official-control-run2/reproduction.json",
+        "sha256": "9a22262d6f6422b5e4c52348d7e831af855930fd649bc87fb824e315f2ed865e"
+      }
+    ],
+    "history": {
+      "bytes": 1790,
+      "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/history-verification.json",
+      "sha256": "058b750a6617742e45b4ab072e552f72e5cbb2fe063e3cbf517ed79df94a407a"
+    },
+    "normalizedIntegrityReproduction": {
+      "bytes": 3562,
+      "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/integrity-reproduction.json",
+      "sha256": "230eb62e0097de777a335ca38babca6f94cdd766470bd8274baf9770089a6c55"
+    },
+    "status": "TWO_OFFICIAL_TARGET_RUNS_AND_TWO_CONTROL_RUNS_BYTE_IDENTICAL",
+    "targetReports": [
+      {
+        "bytes": 13232,
+        "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/official-run1/reproduction.json",
+        "sha256": "47d1a555a2165911cfcba1402a989ef53efe86605f4fe130980805a62728543b"
+      },
+      {
+        "bytes": 13232,
+        "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/official-run2/reproduction.json",
+        "sha256": "47d1a555a2165911cfcba1402a989ef53efe86605f4fe130980805a62728543b"
+      }
+    ]
+  },
+  "fullName": "RHPhaseParity.P_derivative",
+  "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "id": "p_derivative-031384e8ce",
+  "integrityAudit": {
+    "auditor": "pending-independent-integrity-review",
+    "checkedAt": "2026-12-23T02:08:16.735654+00:00",
+    "goldSet": "data/proof-atlas/review/xi-phase-a-second-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/xi-phase-a-second.md",
+    "reproduction": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/integrity-reproduction.json",
+    "schemaVersion": 1,
+    "status": "pending"
+  },
+  "kernelEvidence": {
+    "evidenceSummary": {
+      "bytes": 1327,
+      "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/evidence-summary.json",
+      "sha256": "3433110decb924b98bbb0d73a1c7e3cb2f19b94ebc5ead51013cc040f72303d5"
+    },
+    "fullExportPath": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/official-run1/kernel-export.raw.log",
+    "fullExportSha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920",
+    "path": "data/proof-atlas/kernel-exports/xi_phase_p_derivative.jsonl",
+    "recordName": "RHPhaseParity.P_derivative",
+    "sha256": "cd5c7e48be5e9ae7bbcb9c5f88f2681a4eb9dd5831e90c2182dceabd17a257df",
+    "sourceRecord": {
+      "bytes": 20058,
+      "path": "data/proof-atlas/evidence/p_derivative-031384e8ce_0bf3722/source-record.json",
+      "sha256": "85468105223f203916a844a76ba8f41ce0f8af9ddc86b5525d4b85e8e35f53c5"
+    },
+    "trustLevel": 0
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/xi-phase-a-second.html"
+  },
+  "publicEvidence": null,
+  "recordBuiltAt": "2026-12-23T02:08:16.735654+00:00",
+  "review": {
+    "evidence": "data/proof-atlas/review/xi-phase-a-second.md",
+    "reviewer": "pending-independent-read-only-review",
+    "schemaVersion": 2,
+    "status": "pending"
+  },
+  "scopeNote": "Nur RHPhaseParity.P_derivative an Commit 0bf3722. Kein RH-Beweis, kein geschlossenes Vorzeichentor, kein M1/T09-/SSZ-Ergebnis. X_horizontal und X_entire.deriv sind tatsächliche Vorgängerdependenzen; A_derivative/A_second und die Konsumenten laguerre_boundary/laguerre_limit werden nicht als Dependenzen oder eigene Kuration übertragen. Sister-Evidenz und die numerische Engine der XiPhase-Seiten werden nicht als eigene Review- oder Public-Evidenz übernommen. Generische Quell-Stepper und Visualisierungsvorschläge zählen nicht als Kuration.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "504484e0c0bbc3bd",
+  "themeEvidence": {
+    "affectedLegacyCurationRecords": 0,
+    "changedLegacyPages": 0,
+    "mathematicalPageSha256": "6f2c4fbdeaa01cb973bcbcb8e83b8ed4149e11978dde6392af042c7f059efffc",
+    "portalChecks": 984,
+    "portalPages": 73,
+    "portalReport": {
+      "bytes": 548829,
+      "path": "data/proof-atlas/qa/theme-portal-a-second-full-01/report.json",
+      "sha256": "14ba129659c00836f5dec01db595c158bc7ab69c11efc62483b130b6e82944bf"
+    },
+    "residualDiagnostics": "90 CSP console diagnostics and two atlas.html page errors remain separate; eight library samplePageErrors remain after the earlier metric title fix.",
+    "sharedCssChanged": false,
+    "status": "pending"
+  },
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/xi-phase-a-second.html"
+  }
+}

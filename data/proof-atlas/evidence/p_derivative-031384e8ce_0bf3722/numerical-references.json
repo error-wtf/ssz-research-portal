@@ -1,0 +1,138 @@
+{
+  "boundaries": [
+    "Display values are rounded from 60-dps coordinator mpmath calculations, not exact special-value theorems.",
+    "Independent browser QA recomputes derivatives at 50 dps and compares with absolute/relative tolerances.",
+    "The external zero ordinate is only a fixed numerical input; no zero verification or RH claim is made.",
+    "Central differences have truncation error and amplified roundoff for small h; numerical agreement is not a formal proof.",
+    "At an exact zero X=0 the formal formula reduces to |X'|^2; the numerical external ordinate is not asserted to be an exact zero."
+  ],
+  "declaration": "RHPhaseParity.P_derivative",
+  "derivativeConvention": "P=Re(X'*conj(X)); D=Re(X''*conj(X))+|X'|^2; central=(P(x+h)-P(x-h))/(2h)",
+  "fixedInputs": {
+    "centralH": "0.001",
+    "fitting": false,
+    "pairs": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0.25",
+        "0"
+      ],
+      [
+        "-0.25",
+        "0"
+      ],
+      [
+        "0",
+        "14.134725141734695"
+      ],
+      [
+        "0.2",
+        "-5"
+      ]
+    ],
+    "selection": "FIXED_BEFORE_BROWSER_VALIDATION"
+  },
+  "generator": "scripts/reference_xi_phase_p_derivative.py",
+  "generatorSha256": "e45661bd5e46188f423485faa04936342ab1343ee360cd6fb65e873fa48c76e0",
+  "mpmathDps": 60,
+  "mpmathVersion": "1.4.1",
+  "role": "NUMERICAL_ILLUSTRATION_NOT_PROOF_NOT_FITTING",
+  "rows": [
+    {
+      "P": "9.00353246137994144940666893408e-72",
+      "X": "(0.497120778188314109912773739685 + 0.0j)",
+      "Xp": "(1.81113581576534247350182385818e-71 + 0.0j)",
+      "Xpp": "(0.0229719443151454375352498764976 + 0.0j)",
+      "centralDifference": "0.011419831343781095305040877415",
+      "derivative": "0.0114198308344437183373462368242",
+      "displayCentral": "0.01141983134378109531",
+      "displayDerivative": "0.01141983083444371834",
+      "displayNorm": "3.280212943147992555e−142",
+      "displayP": "9.003532461379941449e−72",
+      "displayProduct": "0.01141983083444371834",
+      "normTerm": "3.28021294314799255458543241648e-142",
+      "productTerm": "0.0114198308344437183373462368242",
+      "residual": "5.09337376967694640590886869674e-10",
+      "t": "0",
+      "x": "0"
+    },
+    {
+      "P": "0.00286292684721466466352015008919",
+      "X": "(0.49783913388588070994741641494 + 0.0j)",
+      "Xp": "(0.00575070670894854005279140410432 + 0.0j)",
+      "Xpp": "(0.0230646309249574507275137502169 + 0.0j)",
+      "centralDifference": "0.011515547026958087514405403217",
+      "derivative": "0.0115155465107306626991057949734",
+      "displayCentral": "0.01151554702695808751",
+      "displayDerivative": "0.0115155465107306627",
+      "displayNorm": "0.00003307062765234574855",
+      "displayP": "0.002862926847214664664",
+      "displayProduct": "0.01148247588307831695",
+      "normTerm": "0.0000330706276523457485536881316466",
+      "productTerm": "0.0114824758830783169505521068417",
+      "residual": "5.16227424815299608243650568317e-10",
+      "t": "0",
+      "x": "0.25"
+    },
+    {
+      "P": "-0.00286292684721466466352015008919",
+      "X": "(0.49783913388588070994741641494 + 0.0j)",
+      "Xp": "(-0.00575070670894854005279140410432 + 0.0j)",
+      "Xpp": "(0.0230646309249574507275137502169 + 0.0j)",
+      "centralDifference": "0.011515547026958087514405403217",
+      "derivative": "0.0115155465107306626991057949734",
+      "displayCentral": "0.01151554702695808751",
+      "displayDerivative": "0.0115155465107306627",
+      "displayNorm": "0.00003307062765234574855",
+      "displayP": "−0.002862926847214664664",
+      "displayProduct": "0.01148247588307831695",
+      "normTerm": "0.0000330706276523457485536881316466",
+      "productTerm": "0.0114824758830783169505521068417",
+      "residual": "5.16227424815299608243650568317e-10",
+      "t": "0",
+      "x": "-0.25"
+    },
+    {
+      "P": "-1.25310107498336215638805845455e-73",
+      "X": "(-1.67245784690541255597514801052e-18 - 9.06258606506720256328280944801e-71j)",
+      "Xp": "(1.13995837816204566805336213618e-79 + 0.00138271908921625223724539179272j)",
+      "Xpp": "(-0.00160293252834421682861583514263 - 2.13671966382142045230808639058e-83j)",
+      "centralDifference": "0.00000191191233848984061226564213522",
+      "derivative": "0.0000019119120796830247948401701375",
+      "displayCentral": "1.911912338489840612e−6",
+      "displayDerivative": "1.911912079683024795e−6",
+      "displayNorm": "1.911912079683022114e−6",
+      "displayP": "−1.253101074983362156e−73",
+      "displayProduct": "2.680837085089218061e−21",
+      "normTerm": "0.00000191191207968302211400308504828",
+      "productTerm": "2.68083708508921806128763454842e-21",
+      "residual": "2.58806815817425471997722483762e-13",
+      "t": "14.134725141734695",
+      "x": "0"
+    },
+    {
+      "P": "0.00080427273738930925872054103914",
+      "X": "(0.275520166668044729143879642359 - 0.0133091981981203123891184361256j)",
+      "Xp": "(-0.000299181647609204150461742429179 - 0.0666233458697646030962581694743j)",
+      "Xpp": "(-0.00151341306625973881365222931173 - 0.00116072350705434980719779022648j)",
+      "centralDifference": "0.00403723240333508447094223248595",
+      "derivative": "0.00403723220349567013941603439617",
+      "displayCentral": "0.004037232403335084471",
+      "displayDerivative": "0.004037232203495670139",
+      "displayNorm": "0.004438759724540546356",
+      "displayP": "0.0008042727373893092587",
+      "displayProduct": "−0.0004015275210448762168",
+      "normTerm": "0.00443875972454054635624217715662",
+      "productTerm": "-0.000401527521044876216826142760445",
+      "residual": "1.99839414331526198089780402047e-10",
+      "t": "-5",
+      "x": "0.2"
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "p_derivative-031384e8ce",
+  "xiConvention": "xi(s)=s(s-1)/2*pi^(-s/2)*gamma(s/2)*zeta(s); z=1/2+x+i*t"
+}

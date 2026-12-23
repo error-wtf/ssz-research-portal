@@ -20,7 +20,7 @@ UNIT = "p_derivative-031384e8ce"
 FINAL_REL = "data/proof-atlas/qa/xi-phase-p-derivative-public-finalization.json"
 CURATION_REL = f"data/proof-atlas/curation/{UNIT}.json"
 C1 = "a99403f2d7a043f8b7f8bed3c802c6b34b549952"
-C2 = "__C2_COMMIT__"
+C2 = "9f57e23d3eb849330574e1a55a7d7db48f1acc60"
 PAGE_SHA = "e87561be378b7fd5f461e94f99ac642e5b1dcec1547c223264df00c0c281dd7b"
 
 
@@ -91,7 +91,7 @@ def main():
         "data/proof-atlas/review/xi-phase-p-derivative-pending.md",
         "data/proof-atlas/review/xi-phase-p-derivative-principles.csv",
         "data/proof-atlas/qa/xi-phase-p-derivative-local-finalization.json",
-        "data/proof-atlas/qa/xi-phase-p-derivative-public-c1-pre/registration.json",
+        "data/proof-atlas/qa/xi-phase-p-derivative-public-c1b-pre/registration.json",
         "data/proof-atlas/curation-index.json",
         "data/proof-atlas/work-queue.json",
         "data/proof-atlas/queue-items.json",

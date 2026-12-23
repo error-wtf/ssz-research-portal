@@ -13,6 +13,18 @@
     "path": "proofs/ssz-v26-freq-one-le-gammarec.html"
   },
   "explanation": "Die Lorentzfaktor-Schranke 1 ≤ gammaRec als saubere AM-GM-Formalisierung: fuer ein RecipDoppler-Paar positiver Frequenzen ist γ=(f₊+f₋)/(2√(f₊·f₋)) genau das Verhältnis arithmetisches zu geometrischem Mittel, und (√f₊−√f₋)²≥0 liefert 2√(f₊·f₋)≤f₊+f₋, also γ≥1 mit Gleichheit genau bei f₊=f₋. Die interaktive Seite vergleicht die Balken 2G und f₊+f₋ mit u/f₀-Slidern, rechnet A, G, γ, γ−1 und die Quadrat-Differenz live aus den Frequenzen und liefert bei dyadischen Presets exakte rationale Werte (u=4,f₀=10: f₊=20,f₋=5,A=25/2,G=10,γ=5/4,A−G=5/2). Fuenf-Schritt-Player entlang der tatsaechlichen Taktiken (Real.sqrt_mul, Real.sq_sqrt, positivity/nlinarith, gammaRec_eq_div/one_le_div mit hf0, calc mit sqrt_fPlus_fMinus); byte-exakte Gesamtquelle; Gegenbeispiele bei verletzter Positivitaet (f₊=2,f₋=−1 → γ=1/0=0 in Lean).",
+  "finalization": {
+    "previousStatus": null,
+    "status": "PUBLIC_THEME_DELTA_REGISTERED_POST_QA_PENDING",
+    "themeDelta": {
+      "contentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "portalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+      "previousContentSha256": "ae7dd1bfc0d9e0b36f4089fc8bdecc31856a3eed55f38abc7c41595a009b0145",
+      "report": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
+      "reportSha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
+      "status": "PUBLIC_C1_REGISTERED_POST_QA_PENDING"
+    }
+  },
   "fullName": "SSZ.V26.Freq.one_le_gammaRec",
   "fullSourceSha256": "b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82",
   "id": "one_le_gammarec-b6b8de8aa6",
@@ -38,18 +50,26 @@
     "path": "proofs/ssz-v26-freq-one-le-gammarec.html"
   },
   "publicEvidence": {
-    "browserCheckCount": 28,
-    "browserReport": "data/proof-atlas/qa/portal-shell-public-12e35be/report.json",
-    "browserReportSha256": "f0709f4268461e1e704ade5c2e132993346d480df68ba3e1ae994ce3f597b5bd",
-    "checkedAt": "2026-12-22T19:57:12.002650+00:00",
-    "contentSha256": "ae7dd1bfc0d9e0b36f4089fc8bdecc31856a3eed55f38abc7c41595a009b0145",
+    "browserCheckCount": 14,
+    "browserCheckTotal": 14,
+    "browserReport": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
+    "browserReportSha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
+    "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+    "contentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
     "contentVerified": "public-bytes-byte-identical-to-local",
     "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
-    "deploymentPublishedAt": "2026-12-22T19:52:55Z",
-    "evidenceDir": "data/proof-atlas/qa/portal-shell-public-12e35be",
+    "deploymentPublishedAt": "2026-12-23T00:28:24Z",
+    "evidenceDir": "data/proof-atlas/qa/theme-portal-public-c1-pre",
     "httpStatus": 200,
-    "portalCommit": "12e35be22aedb17d8ede13a3803c4d8aa0a4a51f",
+    "portalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+    "portalThemeCheckCount": 970,
+    "portalThemePageCount": 72,
+    "previousContentSha256": "ae7dd1bfc0d9e0b36f4089fc8bdecc31856a3eed55f38abc7c41595a009b0145",
     "sourceHash": "b64ceaa0d815846d",
+    "themeDeltaManifest": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json",
+    "themeDeltaManifestSha256": "ab14fc3f4b95fa58b2b8acd9ceb431032fd97726071c1ae700b6a7e0589caada",
+    "themeDeltaReview": "data/proof-atlas/review/xi-phase-a-derivative-theme-delta.md",
+    "themeDeltaReviewSha256": "599a9406e149027a4ca6c89068a99a94305842d9a089081036b8ac91f82d1f47",
     "url": "https://error-wtf.github.io/ssz-research-portal/proofs/ssz-v26-freq-one-le-gammarec.html"
   },
   "publicEvidenceHistory": [
@@ -96,8 +116,61 @@
       },
       "reason": "native-portal-shell-20261222.4",
       "supersededAt": "2026-12-22T19:57:12.002650+00:00"
+    },
+    {
+      "browserCheckCount": 28,
+      "browserReport": "data/proof-atlas/qa/portal-shell-public-12e35be/report.json",
+      "browserReportSha256": "f0709f4268461e1e704ade5c2e132993346d480df68ba3e1ae994ce3f597b5bd",
+      "checkedAt": "2026-12-22T19:57:12.002650+00:00",
+      "contentSha256": "ae7dd1bfc0d9e0b36f4089fc8bdecc31856a3eed55f38abc7c41595a009b0145",
+      "contentVerified": "public-bytes-byte-identical-to-local",
+      "deltaReview": "data/proof-atlas/review/portal-shell-migration-delta.md",
+      "deploymentPublishedAt": "2026-12-22T19:52:55Z",
+      "evidenceDir": "data/proof-atlas/qa/portal-shell-public-12e35be",
+      "httpStatus": 200,
+      "portalCommit": "12e35be22aedb17d8ede13a3803c4d8aa0a4a51f",
+      "sourceHash": "b64ceaa0d815846d",
+      "supersededAt": "2026-12-23T00:34:17.051850+00:00",
+      "supersededByContentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "supersededByPortalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+      "supersededReason": "portal-wide-technical-theme-delta",
+      "url": "https://error-wtf.github.io/ssz-research-portal/proofs/ssz-v26-freq-one-le-gammarec.html"
     }
   ],
+  "publicQaEvidence": {
+    "themeC1Pre": {
+      "mode": "public-theme-c1-pre",
+      "pageSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
+      "portalChecks": 970,
+      "portalPages": 72,
+      "sha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
+      "total": 14
+    }
+  },
+  "qualityEvidence": {
+    "public_content_verified": {
+      "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
+      "procedure": "Actual canonical public byte identity and portal-wide light/dark/mobile theme interactions",
+      "result": "PASS_C1_THEME_PRE_POST_PENDING",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "publicly_reachable": {
+      "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
+      "procedure": "Actual canonical public byte identity and portal-wide light/dark/mobile theme interactions",
+      "result": "PASS_C1_THEME_PRE_POST_PENDING",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    }
+  },
   "replayEvidence": {
     "note": "Deklarationsbezogener Receipt: frischer Compile von Zielmodul und direkter Importabhaengigkeit mit -DwarningAsError=true (Exit 0, ENDE 0), trustLevel-0-Export, Ziel-voran-Axiomprobe 41/41 ohne sorryAx, zwei byte-identische Reproduktionslaeufe mit identischen Olean-Hashes und Pin-Gleichheit. Kein Gesamt-Repository-Build, kein Nanoda-Replay, keine externe Drittpruefung.",
     "path": "data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/receipt.json",
@@ -143,6 +216,7 @@
   "scopeNote": "Exakte AM-GM-Ungleichung für die definierte Frequenzgröße gammaRec unter der Strukturhypothese f₊·f₋=f₀² (die hier über sqrt_fPlus_fMinus transitiv eingeht); keine unabhängige physikalische Uhrenselektion, keine Messanordnung, keine empirische Bestätigung. Gleichheit genau bei f₊=f₋; γ ist für u→∞/u→0⁺ unbeschränkt (im Gegensatz zu β). Gegenbeispiele bei verletzter Positivität: f₊=2,f₋=−1 ergibt in Lean γ=1/0=0, also wäre 1≤γ falsch.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "b64ceaa0d815846d",
+  "themeDeltaScopeNote": "PUBLIC_THEME_C1_REGISTERED_POST_QA_PENDING: neue öffentliche Theme-Bytes sind byte-identisch und der portalweite C1-Theme-Report ist grün. Vorherige Public Evidence bleibt in publicEvidenceHistory. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-Nachweise bleiben ausstehend; keine neue mathematische Verifikation oder RH-/M1/T09-/SSZ-Aussage folgt aus der Präsentationänderung.",
   "visualization": {
     "anchor": "visualization",
     "path": "proofs/ssz-v26-freq-one-le-gammarec.html"

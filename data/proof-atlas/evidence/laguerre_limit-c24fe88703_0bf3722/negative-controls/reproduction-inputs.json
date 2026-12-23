@@ -1,0 +1,115 @@
+{
+  "acceptance": {
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "target-for-controls-compile.log",
+      "construction-compile.log",
+      "construction-axiom-probe.log",
+      "contamination-compile.log",
+      "contamination-axiom-probe.log",
+      "sorryControl-compile.log",
+      "brokenTarget-compile.log",
+      "reproduction.json"
+    ]
+  },
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "brokenTargetRequiredLogSubstrings": [
+      "Type mismatch",
+      "but is expected to have type",
+      "(deriv A t ^ 2 + A t * deriv (deriv A) t))",
+      "(deriv A t ^ 2 - A t * deriv (deriv A) t))",
+      "'RHPhaseParity.laguerre_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "constructionChecksImportActualTargetOlean": true,
+    "expectedConstructionCheckAxioms": {
+      "independent_chain_no_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_limit_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_reapplication": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "expectedConstructionCheckNames": [
+      "target_reapplication",
+      "target_limit_unique",
+      "independent_chain_no_target"
+    ],
+    "expectedFreshTargetOleans": {
+      "XiCenter": "f82002b7847a594fc2af8f73e2a14012d6c5113cb58a896099b7e389a6b918fc",
+      "XiPhase": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189",
+      "XiTransverse": "c97e351c78ef445e111d000b85ca0acc20a417c7ffbef959b8ac7e30c9666566"
+    },
+    "requireContaminationDetectedAndWhitelistRejected": true,
+    "requireStrictCompileRejected": [
+      "sorryControl",
+      "brokenTarget"
+    ]
+  },
+  "fixedExpectationBasis": {
+    "failedPreliminaryRuns": [],
+    "isolatedFailureNote": "The broken-target log contains sorryAx only in the Lean rendering of laguerre_limit downstream of the intentional failure (required substring documents this honestly); the isolated control is never imported by target evidence and produces no olean.",
+    "note": "Required broken-target log substrings discovered from the preserved green discovery run (preliminary-control-discovery-pretest) and frozen here BEFORE official-control-run1/run2. The discovery run is preserved and is not official evidence. The independent chain references neither laguerre_limit, laguerre_boundary nor P_derivative (inlined product rule plus tendsto_slope_zero); target_reapplication and target_limit_unique intentionally use the actual target.",
+    "preliminaryBrokenLogSha256": "1839f6231a9be3cd445e4ab9e8eab097fc12d758d38627a212c51016b107bbd3",
+    "successfulDiscovery": "preliminary-control-discovery-pretest/reproduction.json",
+    "successfulDiscoverySha256": "117874f7f51e285e007724570dd0940b61c4b46ec1cf7f5467b1cb560dbaf9f0"
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "officialTargetReportSha256": "74671f0b859dfb119d432077e11ba3bdadd4f027c9048c4a13a3444bf51c1da0",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "9f016a0b65c7e955104b388e16a35e76317563d123dbadf17810f14b01014785",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "brokenTarget": {
+      "file": "BrokenTarget.lean",
+      "sha256": "dba7ea92c50368f604260aa94044681493a0573ee54d9545d6f5e1411de25359"
+    },
+    "construction": {
+      "file": "ConstructionChecks.lean",
+      "sha256": "3d19b60635c2996c0bcc25e0557aef9e3f113aa9953d2607871076c02506d237"
+    },
+    "contamination": {
+      "file": "Contamination.lean",
+      "sha256": "e4b022554772b7d87ae025309eb267242ebe498b165c34b78a42bbd1e113462a"
+    },
+    "sorryControl": {
+      "file": "SorryControl.lean",
+      "sha256": "f2fa4fd67ba8d59f2c5e9cb0ef11e96845dd929bba5e1b4b6db040986f3c9112"
+    }
+  },
+  "targetInputsSha256": "638ec7abf607a71584adbe8c09c14089687ccbcb4b79aabf9bc38b6ddd944d81",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "laguerre_limit-c24fe88703"
+}

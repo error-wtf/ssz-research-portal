@@ -1,0 +1,389 @@
+{
+  "cacheBoundary": {
+    "closureCount": 20,
+    "freshModules": [
+      "XiCenter",
+      "XiTransverse",
+      "XiPhase"
+    ],
+    "freshOleanHashesMatchReplayReceipt": true,
+    "quittung": {
+      "path": "workspace-local:.local/share/beweise-main-full-20261221/quittung.json",
+      "sha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca"
+    },
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT"
+  },
+  "consumerScan": {
+    "directKernelConsumers": [],
+    "externalFullyQualifiedReferences": [],
+    "indirectConsumers": [],
+    "moduleReferenceLines": [
+      "HEAD:forschung/riemann/xi/XiKernel.lean:1:import XiPhase"
+    ],
+    "note": "XiKernel importiert das Modul, referenziert das Ziel aber nicht direkt. laguerre_limit hat innerhalb des 15-Record-Exports keine Konsumenten und es existieren keine externen qualifizierten Referenzen. laguerre_limit routet nachweislich durch den bereits formal verifizierten Vorgaenger laguerre_boundary (in proofDeps); laguerre_boundary referenziert laguerre_limit umgekehrt in keinen proofDeps/typeDeps (Antizirkularitaet beide Richtungen). Kein Anspruch ueber externe Repositories.",
+    "predecessorDependency": "RHPhaseParity.laguerre_boundary (bereits formal verifiziert und oeffentlich publiziert)",
+    "targetDependsOnConsumers": false,
+    "textualLines": [
+      "HEAD:forschung/riemann/xi/XiPhase.lean:94:theorem laguerre_limit (t : ℝ) :",
+      "HEAD:forschung/riemann/xi/XiPhase.lean:111:#print axioms RHPhaseParity.laguerre_limit"
+    ],
+    "textualScope": "git grep laguerre_limit am getrackten Lean-Bestand von HEAD"
+  },
+  "createdAt": "2026-12-23T06:42:57.856809+00:00",
+  "declaration": "RHPhaseParity.laguerre_limit",
+  "declarationLines": "94-98",
+  "evidenceStatus": "FORMAL_VERIFIED_TWO_OFFICIAL_TARGET_RUNS_AND_TWO_CONTROL_RUNS_CURATION_PENDING",
+  "failedAttempts": [],
+  "failedAttemptsNote": "Keine fehlgeschlagenen Versuche: Target-Preliminary-01, Kontroll-Discovery-Pretest und alle offiziellen Läufe waren beim ersten Versuch grün. Die preservierten Nicht-offiziellen Läufe sind gesondert aufgeführt.",
+  "fixedInputs": {
+    "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/reproduction-inputs.json",
+    "sha256": "638ec7abf607a71584adbe8c09c14089687ccbcb4b79aabf9bc38b6ddd944d81"
+  },
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "mathlibRevision": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+  "negativeControls": {
+    "artifactsByteIdentical": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "brokenTarget-compile.log",
+      "construction-axiom-probe.log",
+      "construction-compile.log",
+      "contamination-axiom-probe.log",
+      "contamination-compile.log",
+      "reproduction.json",
+      "sorryControl-compile.log",
+      "target-for-controls-compile.log"
+    ],
+    "constructionChecks": [
+      "target_reapplication",
+      "target_limit_unique",
+      "independent_chain_no_target"
+    ],
+    "controlRevision": 1,
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/negative-controls/reproduction-inputs.json",
+      "sha256": "6b23a19859ab42a2f37a7bb079511b318890a71f3ff8fd1f043174e48f0e1e40"
+    },
+    "independentChainUsesTarget": false,
+    "injectedAxiomDetectedAndRejected": true,
+    "runs": [
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-control-run1/reproduction.json",
+          "sha256": "2ce869329f4df250acfb262f863d16d166ed8d9dece05ec07284e0a347b3029c"
+        },
+        "run": "official-control-run1"
+      },
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-control-run2/reproduction.json",
+          "sha256": "2ce869329f4df250acfb262f863d16d166ed8d9dece05ec07284e0a347b3029c"
+        },
+        "run": "official-control-run2"
+      }
+    ],
+    "script": {
+      "path": "scripts/reproduce_xi_phase_laguerre_limit_controls.py",
+      "sha256": "9f016a0b65c7e955104b388e16a35e76317563d123dbadf17810f14b01014785"
+    },
+    "signMutatedTargetStrictCompileRejected": true,
+    "sorryStrictCompileRejected": true
+  },
+  "officialTextArtifactsByteIdentical": [
+    "AxiomProbe.lean",
+    "axiom-probe.log",
+    "cache-closure.json",
+    "compile.log",
+    "kernel-export.raw.log",
+    "reproduction.json",
+    "target.jsonl"
+  ],
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "pin": {
+    "path": "data/proof-atlas/kernel-exports/xi_phase_laguerre_limit.jsonl",
+    "sha256": "465da493aa48530c0246d131b9dc60e577e3e25f2e0c0796b90d12b1ec53e4a2"
+  },
+  "preexistingEvidence": [
+    {
+      "comparison": {
+        "path": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-full.jsonl",
+        "sha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920"
+      },
+      "fullFreshExportByteIdentical": true,
+      "recordDeepEqualToNewPin": true,
+      "role": "SISTER_EVIDENCE_COMPARISON_ONLY_NOT_NEW_VERIFICATION"
+    }
+  ],
+  "preservedNonOfficialRuns": [
+    {
+      "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/preliminary-target-validation-01",
+      "reason": "Grüner Target-Preliminary-Lauf vor dem Freeze (recordEqualsPin=False, Pin existierte noch nicht); als PRELIMINARY_NOT_OFFICIAL preserviert und im Freeze hash-gebunden. Kein offizieller Nachweis."
+    },
+    {
+      "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/preliminary-control-discovery-pretest",
+      "reason": "Grüner Kontroll-Discovery-Lauf mit bewusst leeren Broken-Target-Log-Substrings; die tatsächlichen Log-Inhalte wurden inspected und die Required-Substrings erst danach vor official-control-run1/run2 eingefroren. Kein offizieller Nachweis."
+    }
+  ],
+  "record": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "elaboratedType": "∀ (t : Real),\n  Filter.Tendsto (fun u ↦ instHDiv.hDiv (RHPhaseParity.P u t) u)\n    (nhdsWithin 0 (Set.instCompl.compl (Set.instSingletonSet.singleton 0)))\n    (nhds\n      (instHSub.hSub (instHPow.hPow (deriv RHPhaseParity.A t) 2)\n        (instHMul.hMul (RHPhaseParity.A t) (deriv (deriv RHPhaseParity.A) t))))",
+    "kind": "theorem",
+    "module": "XiPhase",
+    "name": "RHPhaseParity.laguerre_limit",
+    "proofDepCount": 110,
+    "proofDeps": [
+      "Real",
+      "Eq.mpr",
+      "Filter.Tendsto",
+      "HDiv.hDiv",
+      "instHDiv",
+      "DivInvMonoid.toDiv",
+      "Real.instDivInvMonoid",
+      "RHPhaseParity.P",
+      "nhdsWithin",
+      "UniformSpace.toTopologicalSpace",
+      "PseudoMetricSpace.toUniformSpace",
+      "Real.pseudoMetricSpace",
+      "OfNat.ofNat",
+      "Zero.toOfNat0",
+      "Real.instZero",
+      "Compl.compl",
+      "Set",
+      "Set.instCompl",
+      "Singleton.singleton",
+      "Set.instSingletonSet",
+      "nhds",
+      "HSub.hSub",
+      "instHSub",
+      "Real.instSub",
+      "HPow.hPow",
+      "Nat",
+      "instHPow",
+      "NPow.toPow",
+      "Monoid.toNPow",
+      "Real.instMonoid",
+      "deriv",
+      "DenselyNormedField.toNontriviallyNormedField",
+      "Real.denselyNormedField",
+      "Real.instAddCommGroup",
+      "Semiring.toModule",
+      "CommSemiring.toSemiring",
+      "Semifield.toCommSemiring",
+      "Field.toSemifield",
+      "NormedField.toField",
+      "NontriviallyNormedField.toNormedField",
+      "RHPhaseParity.A",
+      "instOfNatNat",
+      "HMul.hMul",
+      "instHMul",
+      "Real.instMul",
+      "MulOne.toMul",
+      "MulOneClass.toMulOne",
+      "Monoid.toMulOneClass",
+      "DivInvMonoid.toMonoid",
+      "DivisionMonoid.toDivInvMonoid",
+      "DivisionCommMonoid.toDivisionMonoid",
+      "CommGroupWithZero.toDivisionCommMonoid",
+      "Semifield.toCommGroupWithZero",
+      "Real.instField",
+      "Inv.inv",
+      "InvOneClass.toInv",
+      "DivInvOneMonoid.toInvOneClass",
+      "DivisionMonoid.toDivInvOneMonoid",
+      "id",
+      "Eq",
+      "congrFun'",
+      "Filter",
+      "congrArg",
+      "funext",
+      "div_eq_inv_mul",
+      "Eq.mp",
+      "HSMul.hSMul",
+      "instHSMul",
+      "SMulZeroClass.toSMul",
+      "AddZero.toZero",
+      "AddZeroClass.toAddZero",
+      "AddMonoid.toAddZeroClass",
+      "SubNegMonoid.toAddMonoid",
+      "AddGroup.toSubNegMonoid",
+      "AddCommGroup.toAddGroup",
+      "NormedAddCommGroup.toAddCommGroup",
+      "Real.normedAddCommGroup",
+      "DistribSMul.toSMulZeroClass",
+      "DistribMulAction.toDistribSMul",
+      "Semiring.toMonoid",
+      "Module.toDistribMulAction",
+      "AddCommGroup.toAddCommMonoid",
+      "NormedSpace.toModule",
+      "NormedAddCommGroup.toSeminormedAddCommGroup",
+      "InnerProductSpace.toNormedSpace",
+      "Real.instRCLike",
+      "RCLike.toInnerProductSpaceReal",
+      "SubNegMonoid.toSub",
+      "HAdd.hAdd",
+      "instHAdd",
+      "Distrib.toAdd",
+      "instDistribOfSemiring",
+      "SeminormedRing.toPseudoMetricSpace",
+      "SeminormedCommRing.toSeminormedRing",
+      "NormedCommRing.toSeminormedCommRing",
+      "NormedField.toNormedCommRing",
+      "MulZeroClass.toZero",
+      "instMulZeroClassOfSemiring",
+      "SeminormedAddCommGroup.toPseudoMetricSpace",
+      "Eq.trans",
+      "congr",
+      "zero_add",
+      "Real.instAddMonoid",
+      "RHPhaseParity.P_axis",
+      "sub_zero",
+      "SubtractionMonoid.toSubNegZeroMonoid",
+      "SubtractionCommMonoid.toSubtractionMonoid",
+      "AddCommGroup.toDivisionAddCommMonoid",
+      "HasDerivAt.tendsto_slope_zero",
+      "RHPhaseParity.laguerre_boundary"
+    ],
+    "typeDepCount": 44,
+    "typeDeps": [
+      "Real",
+      "Filter.Tendsto",
+      "HDiv.hDiv",
+      "instHDiv",
+      "DivInvMonoid.toDiv",
+      "Real.instDivInvMonoid",
+      "RHPhaseParity.P",
+      "nhdsWithin",
+      "UniformSpace.toTopologicalSpace",
+      "PseudoMetricSpace.toUniformSpace",
+      "Real.pseudoMetricSpace",
+      "OfNat.ofNat",
+      "Zero.toOfNat0",
+      "Real.instZero",
+      "Compl.compl",
+      "Set",
+      "Set.instCompl",
+      "Singleton.singleton",
+      "Set.instSingletonSet",
+      "nhds",
+      "HSub.hSub",
+      "instHSub",
+      "Real.instSub",
+      "HPow.hPow",
+      "Nat",
+      "instHPow",
+      "NPow.toPow",
+      "Monoid.toNPow",
+      "Real.instMonoid",
+      "deriv",
+      "DenselyNormedField.toNontriviallyNormedField",
+      "Real.denselyNormedField",
+      "Real.instAddCommGroup",
+      "Semiring.toModule",
+      "CommSemiring.toSemiring",
+      "Semifield.toCommSemiring",
+      "Field.toSemifield",
+      "NormedField.toField",
+      "NontriviallyNormedField.toNormedField",
+      "RHPhaseParity.A",
+      "instOfNatNat",
+      "HMul.hMul",
+      "instHMul",
+      "Real.instMul"
+    ]
+  },
+  "recordsDeepEqual": true,
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionScript": {
+    "path": "scripts/reproduce_xi_phase_laguerre_limit_unit.py",
+    "sha256": "16db07f9ae090c1327a76cc4eaaa8a4ba5b69cf171be70a1ac1be8e2f982e33c"
+  },
+  "runs": [
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run1/axiom-probe.log",
+        "sha256": "4b3efa6aa5228559dc2441713c7f008a65262201b502c6ea6c8e5e0142094b59"
+      },
+      "cacheClosure": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run1/cache-closure.json",
+        "sha256": "48ce72fb75ab383f54180b542c29e34bd0841a796f0297398098c336fce44095"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run1/compile.log",
+        "sha256": "48fc487c7a534c2b6ff5e20e0b1c09e19fc19d2ccb1de4287c9d07aa60c9a05d"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run1/kernel-export.raw.log",
+        "sha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run1/reproduction.json",
+        "sha256": "74671f0b859dfb119d432077e11ba3bdadd4f027c9048c4a13a3444bf51c1da0"
+      },
+      "run": "official-run1",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run1/target.jsonl",
+        "sha256": "465da493aa48530c0246d131b9dc60e577e3e25f2e0c0796b90d12b1ec53e4a2"
+      }
+    },
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run2/axiom-probe.log",
+        "sha256": "4b3efa6aa5228559dc2441713c7f008a65262201b502c6ea6c8e5e0142094b59"
+      },
+      "cacheClosure": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run2/cache-closure.json",
+        "sha256": "48ce72fb75ab383f54180b542c29e34bd0841a796f0297398098c336fce44095"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run2/compile.log",
+        "sha256": "48fc487c7a534c2b6ff5e20e0b1c09e19fc19d2ccb1de4287c9d07aa60c9a05d"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run2/kernel-export.raw.log",
+        "sha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run2/reproduction.json",
+        "sha256": "74671f0b859dfb119d432077e11ba3bdadd4f027c9048c4a13a3444bf51c1da0"
+      },
+      "run": "official-run2",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/official-run2/target.jsonl",
+        "sha256": "465da493aa48530c0246d131b9dc60e577e3e25f2e0c0796b90d12b1ec53e4a2"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Nur laguerre_limit-c24fe88703 / RHPhaseParity.laguerre_limit. Zwei frische Coordinator-Läufe mit je drei frisch kompilierten Modulen, 20 Modulen hash-gepinntem Abhängigkeitscache, Kernel-Export und 15 Axiom-Proben sowie zwei byte-identische Kontrollläufe. Kein neuer Nanoda-Replay, kein Gesamt-Repository-Build, keine externe Drittprüfung, keine öffentliche Kuration und kein RH-/Sign-Gate-/M1/T09-/SSZ-Abschluss.",
+  "sourceBytes": 5023,
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourcePath": "forschung/riemann/xi/XiPhase.lean",
+  "sourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "targetBlockBytes": 274,
+  "targetBlockSha256": "8a8a4629dd673c94d3b30844f89e267f5a23bacc3ade9bea2b713ad09d413085",
+  "targetOleanSha256BothRuns": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189",
+  "unit": "laguerre_limit-c24fe88703",
+  "warningScope": {
+    "axiomProbeWarningAsError": false,
+    "axiomProbeWarnings": 0,
+    "kernelExportWarnings": 0,
+    "note": "Probe intentionally covers all 15 constants including helpers without warningAsError; no warning occurred. Three modules were freshly compiled under warningAsError=true.",
+    "probeCoverage": 15,
+    "strictCompileWarnings": 0,
+    "strictFreshCompileWarningAsError": true
+  }
+}

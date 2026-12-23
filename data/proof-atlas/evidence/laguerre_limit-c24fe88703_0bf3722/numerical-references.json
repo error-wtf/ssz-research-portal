@@ -3,7 +3,7 @@
     "Display values are rounded from 60-dps coordinator mpmath calculations, not exact special-value theorems.",
     "Independent browser QA recomputes the same quantities at 50 dps and compares with absolute/relative tolerances.",
     "The external zero ordinate 14.134725141734695 is only a fixed numerical input; no zero verification or RH claim is made.",
-    "Q(u,t)=P(u,t)/u converges to T(t) two-sided as u->0 (punctured); the residual is O(u) plus roundoff amplified by 1/|u|, so very small |u| loses digits; numerical agreement is not a formal proof.",
+    "Q(u,t)=P(u,t)/u converges to T(t) two-sided as u->0 (punctured); the residual is O(u^2) (P odd in x: only odd powers appear, the linear term cancels in Q-T) plus roundoff amplified by 1/|u|, so very small |u| loses digits; numerical agreement is not a formal proof.",
     "pAxisValue P(0,t) is numerically ~0 and only illustrates the proven theorem P_axis (P 0 t = 0); it is not a verification of it.",
     "The P_derivative-form cross-check Re(X''*conj(X))+|X'|^2 at the axis is an independent algebraic route to the same limit value; both routes share the same numerically approximated X', X''.",
     "convergenceObserved is a fixed-input numerical observation on the frozen u grid, not a proof of the Tendsto statement; the formal proof is the Lean theorem laguerre_limit."
@@ -34,7 +34,7 @@
     ]
   },
   "generator": "scripts/reference_xi_phase_laguerre_limit.py",
-  "generatorSha256": "14265d972177653a8261031ab5236792819a3e15cb7a2a229a7a171746f74db9",
+  "generatorSha256": "01a28608d953cdeec7ef71397d29ab84ecfca97224467f7b184a9fe7f2c67510",
   "mpmathDps": 60,
   "mpmathVersion": "1.4.1",
   "role": "NUMERICAL_ILLUSTRATION_NOT_PROOF_NOT_FITTING",

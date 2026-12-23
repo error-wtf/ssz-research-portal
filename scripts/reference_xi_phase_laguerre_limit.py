@@ -20,8 +20,9 @@ the published laguerre_boundary unit for cross-unit consistency):
                        (P(u,t)-P(0,t))/(u-0) at 0)
 X' and X'' at i*t are computed by mpmath.diff along the real direction
 (holomorphic derivative, direction-independent). Q(u,t) must converge to
-T(t) two-sided as u -> 0 (punctured); the residual Q-T is O(u) up to
-roundoff amplified by 1/|u|.
+T(t) two-sided as u -> 0 (punctured); the residual Q-T is O(u^2) up to
+roundoff amplified by 1/|u| (P is odd in x by P_horizontal, so P(u,t)
+contains only odd powers of u and the linear term cancels in Q-T).
 """
 import hashlib
 import json
@@ -133,7 +134,7 @@ def main():
             "Display values are rounded from 60-dps coordinator mpmath calculations, not exact special-value theorems.",
             "Independent browser QA recomputes the same quantities at 50 dps and compares with absolute/relative tolerances.",
             "The external zero ordinate 14.134725141734695 is only a fixed numerical input; no zero verification or RH claim is made.",
-            "Q(u,t)=P(u,t)/u converges to T(t) two-sided as u->0 (punctured); the residual is O(u) plus roundoff amplified by 1/|u|, so very small |u| loses digits; numerical agreement is not a formal proof.",
+            "Q(u,t)=P(u,t)/u converges to T(t) two-sided as u->0 (punctured); the residual is O(u^2) (P odd in x: only odd powers appear, the linear term cancels in Q-T) plus roundoff amplified by 1/|u|, so very small |u| loses digits; numerical agreement is not a formal proof.",
             "pAxisValue P(0,t) is numerically ~0 and only illustrates the proven theorem P_axis (P 0 t = 0); it is not a verification of it.",
             "The P_derivative-form cross-check Re(X''*conj(X))+|X'|^2 at the axis is an independent algebraic route to the same limit value; both routes share the same numerically approximated X', X''.",
             "convergenceObserved is a fixed-input numerical observation on the frozen u grid, not a proof of the Tendsto statement; the formal proof is the Lean theorem laguerre_limit.",

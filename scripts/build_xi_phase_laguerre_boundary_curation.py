@@ -24,10 +24,10 @@ PENDING_REVIEW = ROOT / "data/proof-atlas/review/xi-phase-laguerre-boundary-pend
 GOLD = ROOT / "data/proof-atlas/review/xi-phase-laguerre-boundary-principles.csv"
 TURN1_PAGE_SHA = "be9f4bd138aad607a6d35c718806a5a17de1cec922399c9a7522f9a13e4a47fe"
 THEME_REPORT = ROOT / "data/proof-atlas/qa/theme-portal-laguerre-boundary-full-01/report.json"
-THEME_PAGE_COUNT = "__FILL_AFTER_THEME_QA__"
-THEME_MIN_CHECKS = "__FILL_AFTER_THEME_QA__"
-THEME_CONSOLE_ERRORS = "__FILL_AFTER_THEME_QA__"
-THEME_PAGE_ERRORS = "__FILL_AFTER_THEME_QA__"
+THEME_PAGE_COUNT = 75
+THEME_MIN_CHECKS = 1012
+THEME_CONSOLE_ERRORS = 90
+THEME_PAGE_ERRORS = 2
 
 
 def sha(path):

@@ -1,0 +1,459 @@
+{
+  "cacheBoundary": {
+    "closureCount": 20,
+    "freshModules": [
+      "XiCenter",
+      "XiTransverse",
+      "XiPhase"
+    ],
+    "freshOleanHashesMatchReplayReceipt": true,
+    "quittung": {
+      "path": "workspace-local:.local/share/beweise-main-full-20261221/quittung.json",
+      "sha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca"
+    },
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT"
+  },
+  "consumerScan": {
+    "directKernelConsumers": [
+      "RHPhaseParity.laguerre_boundary"
+    ],
+    "externalFullyQualifiedReferences": [],
+    "indirectConsumers": [
+      "RHPhaseParity.laguerre_limit (via laguerre_boundary)"
+    ],
+    "moduleReferenceLines": [
+      "HEAD:forschung/riemann/xi/XiKernel.lean:1:import XiPhase"
+    ],
+    "note": "XiKernel importiert das Modul, referenziert das Ziel aber nicht direkt. laguerre_boundary ist direkter proofDep-Konsument; laguerre_limit ist nur indirekt. Kein Konsument steht in den A_second-proofDeps; A_second verwendet stattdessen das bereits verifizierte Vorgängertheorem A_derivative. Kein Anspruch über externe Repositories.",
+    "targetDependsOnConsumers": false,
+    "textualLines": [
+      "HEAD:forschung/riemann/xi/XiPhase.lean:66:theorem A_second (t : ℝ) : HasDerivAt (deriv A) (-(deriv (deriv X) (t*I)).re) t := by",
+      "HEAD:forschung/riemann/xi/XiPhase.lean:90:  rw [(A_derivative t).deriv, (A_second t).deriv, ofReal_zero, zero_add, Complex.sq_norm,",
+      "HEAD:forschung/riemann/xi/XiPhase.lean:108:#print axioms RHPhaseParity.A_second"
+    ],
+    "textualScope": "git grep A_second am getrackten Lean-Bestand von HEAD"
+  },
+  "createdAt": "2026-12-23T01:00:46.459090+00:00",
+  "declaration": "RHPhaseParity.A_second",
+  "declarationLines": "66-72",
+  "evidenceStatus": "FORMAL_VERIFIED_TWO_OFFICIAL_TARGET_RUNS_AND_TWO_CONTROL_RUNS_CURATION_PENDING",
+  "failedAttempts": [
+    {
+      "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/preliminary-target-validation",
+      "reason": "Erster Preliminary-Lauf stoppte an einem noch auf A_derivative zeigenden Evidence-Pfad (wrong unit), bevor eine offizielle Evidenz erzeugt wurde."
+    },
+    {
+      "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/preliminary-target-validation-02",
+      "reason": "Zweiter Preliminary-Lauf stoppte an einer aus der Vorgängerakte übernommenen Type-Substring-Erwartung. Der tatsächliche A_second-Record wurde geprüft; exakter Typ und 74/148-Abhängigkeitszahlen wurden anschließend vor dem erfolgreichen Preliminary-Lauf 03 und vor allen offiziellen Läufen eingefroren."
+    }
+  ],
+  "fixedInputs": {
+    "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/reproduction-inputs.json",
+    "sha256": "02ac9b39e36c28af5ee05de194bfa19fd880373506ab6063d41caeed0f8a6d10"
+  },
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "mathlibRevision": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+  "negativeControls": {
+    "artifactsByteIdentical": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "brokenTarget-compile.log",
+      "construction-axiom-probe.log",
+      "construction-compile.log",
+      "contamination-axiom-probe.log",
+      "contamination-compile.log",
+      "reproduction.json",
+      "sorryControl-compile.log",
+      "target-for-controls-compile.log"
+    ],
+    "constructionChecks": [
+      "target_reapplication",
+      "target_deriv_eq",
+      "independent_chain_no_target"
+    ],
+    "controlRevision": 1,
+    "fixedInputs": {
+      "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/negative-controls/reproduction-inputs.json",
+      "sha256": "d651d5f5b20b8128906a3b978388e31044f9546f81d798c7ef7a3e4d36d0282a"
+    },
+    "independentChainUsesTarget": false,
+    "injectedAxiomDetectedAndRejected": true,
+    "runs": [
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-control-run1/reproduction.json",
+          "sha256": "9d189cd35c05dcd93413c2ab81b21d5690118ee3e6a24cff4085c4c3cfe698a3"
+        },
+        "run": "official-control-run1"
+      },
+      {
+        "reproduction": {
+          "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-control-run2/reproduction.json",
+          "sha256": "9d189cd35c05dcd93413c2ab81b21d5690118ee3e6a24cff4085c4c3cfe698a3"
+        },
+        "run": "official-control-run2"
+      }
+    ],
+    "script": {
+      "path": "scripts/reproduce_xi_phase_a_second_negative_controls.py",
+      "sha256": "2a76d8d252297132a16c74999cb629a9a538f4262c8878a1906899d267bf4ee3"
+    },
+    "signMutatedTargetStrictCompileRejected": true,
+    "sorryStrictCompileRejected": true
+  },
+  "officialTextArtifactsByteIdentical": [
+    "AxiomProbe.lean",
+    "axiom-probe.log",
+    "cache-closure.json",
+    "compile.log",
+    "kernel-export.raw.log",
+    "reproduction.json",
+    "target.jsonl"
+  ],
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "pin": {
+    "path": "data/proof-atlas/kernel-exports/xi_phase_a_second.jsonl",
+    "sha256": "a7df26822819c817d4f307c9179f48dc133b021de721fc04cdffe93a9c06dab2"
+  },
+  "preexistingEvidence": [
+    {
+      "comparison": {
+        "path": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9/kernel-export-full.jsonl",
+        "sha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920"
+      },
+      "fullFreshExportByteIdentical": true,
+      "recordDeepEqualToNewPin": true,
+      "role": "SISTER_EVIDENCE_COMPARISON_ONLY_NOT_NEW_VERIFICATION"
+    }
+  ],
+  "record": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "elaboratedType": "∀ (t : Real),\n  HasDerivAt (deriv RHPhaseParity.A)\n    (Real.instNeg.neg (deriv (deriv RHPhaseParity.X) (instHMul.hMul (Complex.ofReal t) Complex.I)).re) t",
+    "kind": "theorem",
+    "module": "XiPhase",
+    "name": "RHPhaseParity.A_second",
+    "proofDepCount": 148,
+    "proofDeps": [
+      "Real",
+      "Eq.mpr",
+      "HasDerivAt",
+      "DenselyNormedField.toNontriviallyNormedField",
+      "Real.denselyNormedField",
+      "Real.instAddCommGroup",
+      "Semiring.toModule",
+      "CommSemiring.toSemiring",
+      "Semifield.toCommSemiring",
+      "Field.toSemifield",
+      "NormedField.toField",
+      "NontriviallyNormedField.toNormedField",
+      "UniformSpace.toTopologicalSpace",
+      "PseudoMetricSpace.toUniformSpace",
+      "Real.pseudoMetricSpace",
+      "PolynormableSpace.continuousSMul",
+      "Real.normedField",
+      "LocallyConvexSpace.toPolynormableSpace",
+      "Real.instRCLike",
+      "Real.semiring",
+      "IsScalarTower.right",
+      "Real.instCommSemiring",
+      "Algebra.id",
+      "IsModuleTopology.toContinuousSMul",
+      "Real.instAdd",
+      "SMulZeroClass.toSMul",
+      "AddZero.toZero",
+      "AddZeroClass.toAddZero",
+      "AddMonoid.toAddZeroClass",
+      "SubNegMonoid.toAddMonoid",
+      "AddGroup.toSubNegMonoid",
+      "AddCommGroup.toAddGroup",
+      "DistribSMul.toSMulZeroClass",
+      "DistribMulAction.toDistribSMul",
+      "Real.instMonoid",
+      "Module.toDistribMulAction",
+      "AddCommGroup.toAddCommMonoid",
+      "IsTopologicalSemiring.toIsModuleTopology",
+      "IsTopologicalRing.toIsTopologicalSemiring",
+      "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+      "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+      "CommRing.toNonUnitalCommRing",
+      "Real.commRing",
+      "instIsTopologicalRingReal",
+      "instIsTopologicalAddGroupReal",
+      "SeminormedRing.toPseudoMetricSpace",
+      "SeminormedCommRing.toSeminormedRing",
+      "NormedCommRing.toSeminormedCommRing",
+      "NormedField.toNormedCommRing",
+      "DenselyNormedField.toNormedField",
+      "RCLike.toDenselyNormedField",
+      "Semiring.toMonoid",
+      "NormedSpace.toLocallyConvexSpace",
+      "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+      "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+      "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+      "Real.normedCommRing",
+      "InnerProductSpace.toNormedSpace",
+      "RCLike.toInnerProductSpaceReal",
+      "deriv",
+      "RHPhaseParity.A",
+      "Neg.neg",
+      "Real.instNeg",
+      "Complex.re",
+      "Complex",
+      "Complex.instDenselyNormedField",
+      "Complex.addCommGroup",
+      "CommCStarAlgebra.toNormedCommRing",
+      "instCommCStarAlgebraComplex",
+      "RHPhaseParity.X",
+      "HMul.hMul",
+      "instHMul",
+      "Complex.instMul",
+      "Complex.ofReal",
+      "Complex.I",
+      "Complex.im",
+      "id",
+      "Eq",
+      "congrArg",
+      "funext",
+      "HasDerivAt.deriv",
+      "Real.normedAddCommGroup",
+      "NormedAddCommGroup.toSeminormedAddCommGroup",
+      "RHPhaseParity.A_derivative",
+      "NormedSpace.toModule",
+      "Complex.instNormedField",
+      "NormedSpace.complexToReal",
+      "NormedField.toNormedSpace",
+      "instPolynormableSpaceOfIsNormableSpace",
+      "instIsNormableSpace",
+      "Distrib.toMul",
+      "instDistribOfSemiring",
+      "Ring.toSemiring",
+      "NormedRing.toRing",
+      "CStarAlgebra.toNormedRing",
+      "CommCStarAlgebra.toCStarAlgebra",
+      "OfNat.ofNat",
+      "One.toOfNat1",
+      "AddMonoidWithOne.toOne",
+      "AddGroupWithOne.toAddMonoidWithOne",
+      "Ring.toAddGroupWithOne",
+      "DivisionRing.toRing",
+      "Field.toDivisionRing",
+      "HasDerivAt.comp_ofReal",
+      "HasDerivAt.mul_const",
+      "CStarAlgebra.toNormedAlgebra",
+      "hasDerivAt_id'",
+      "Ring.toAddCommGroup",
+      "NormedAlgebra.toNormedSpace",
+      "RCLike.toNormedAlgebra",
+      "Complex.instRCLike",
+      "Function.comp",
+      "NormedAddCommGroup.toAddCommGroup",
+      "Complex.instNormedAddCommGroup",
+      "NonUnitalCStarAlgebra.toNormedSpace",
+      "NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra",
+      "CommCStarAlgebra.toNonUnitalCommCStarAlgebra",
+      "SeminormedAddCommGroup.toPseudoMetricSpace",
+      "HasDerivAt.comp",
+      "DifferentiableAt.hasDerivAt",
+      "Differentiable.deriv",
+      "Complex.instCompleteSpace",
+      "RHPhaseParity.X_entire",
+      "Eq.mp",
+      "Pi.instNeg",
+      "NegZeroClass.toNeg",
+      "SubNegZeroMonoid.toNegZeroClass",
+      "SubtractionMonoid.toSubNegZeroMonoid",
+      "SubtractionCommMonoid.toSubtractionMonoid",
+      "AddCommGroup.toDivisionAddCommMonoid",
+      "DFunLike.coe",
+      "ContinuousLinearMap",
+      "RingHom.id",
+      "Semiring.toNonAssocSemiring",
+      "ContinuousLinearMap.funLike",
+      "Complex.imCLM",
+      "instInnerProductSpaceRealComplex",
+      "HasDerivAt.congr_simp",
+      "Eq.refl",
+      "Eq.trans",
+      "one_mul",
+      "MulZeroOneClass.toMulOneClass",
+      "instMulZeroOneClassOfSemiring",
+      "Complex.instSemiring",
+      "Complex.mul_I_im",
+      "HasDerivAt.neg",
+      "HasFDerivAt.comp_hasDerivAt",
+      "ContinuousLinearMap.hasFDerivAt"
+    ],
+    "typeDepCount": 74,
+    "typeDeps": [
+      "Real",
+      "HasDerivAt",
+      "DenselyNormedField.toNontriviallyNormedField",
+      "Real.denselyNormedField",
+      "Real.instAddCommGroup",
+      "Semiring.toModule",
+      "CommSemiring.toSemiring",
+      "Semifield.toCommSemiring",
+      "Field.toSemifield",
+      "NormedField.toField",
+      "NontriviallyNormedField.toNormedField",
+      "UniformSpace.toTopologicalSpace",
+      "PseudoMetricSpace.toUniformSpace",
+      "Real.pseudoMetricSpace",
+      "PolynormableSpace.continuousSMul",
+      "Real.normedField",
+      "LocallyConvexSpace.toPolynormableSpace",
+      "Real.instRCLike",
+      "Real.semiring",
+      "IsScalarTower.right",
+      "Real.instCommSemiring",
+      "Algebra.id",
+      "IsModuleTopology.toContinuousSMul",
+      "Real.instAdd",
+      "SMulZeroClass.toSMul",
+      "AddZero.toZero",
+      "AddZeroClass.toAddZero",
+      "AddMonoid.toAddZeroClass",
+      "SubNegMonoid.toAddMonoid",
+      "AddGroup.toSubNegMonoid",
+      "AddCommGroup.toAddGroup",
+      "DistribSMul.toSMulZeroClass",
+      "DistribMulAction.toDistribSMul",
+      "Real.instMonoid",
+      "Module.toDistribMulAction",
+      "AddCommGroup.toAddCommMonoid",
+      "IsTopologicalSemiring.toIsModuleTopology",
+      "IsTopologicalRing.toIsTopologicalSemiring",
+      "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+      "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+      "CommRing.toNonUnitalCommRing",
+      "Real.commRing",
+      "instIsTopologicalRingReal",
+      "instIsTopologicalAddGroupReal",
+      "SeminormedRing.toPseudoMetricSpace",
+      "SeminormedCommRing.toSeminormedRing",
+      "NormedCommRing.toSeminormedCommRing",
+      "NormedField.toNormedCommRing",
+      "DenselyNormedField.toNormedField",
+      "RCLike.toDenselyNormedField",
+      "Semiring.toMonoid",
+      "NormedSpace.toLocallyConvexSpace",
+      "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+      "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+      "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+      "Real.normedCommRing",
+      "InnerProductSpace.toNormedSpace",
+      "RCLike.toInnerProductSpaceReal",
+      "deriv",
+      "RHPhaseParity.A",
+      "Neg.neg",
+      "Real.instNeg",
+      "Complex.re",
+      "Complex",
+      "Complex.instDenselyNormedField",
+      "Complex.addCommGroup",
+      "CommCStarAlgebra.toNormedCommRing",
+      "instCommCStarAlgebraComplex",
+      "RHPhaseParity.X",
+      "HMul.hMul",
+      "instHMul",
+      "Complex.instMul",
+      "Complex.ofReal",
+      "Complex.I"
+    ]
+  },
+  "recordsDeepEqual": true,
+  "repoHeadAtLastValidationTime": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "reproductionScript": {
+    "path": "scripts/reproduce_xi_phase_a_second_unit.py",
+    "sha256": "ea6bac1792f2f0ed5f667a80414cf86bcac113e29546886a95be5a425846dc8b"
+  },
+  "runs": [
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run1/axiom-probe.log",
+        "sha256": "a416c1a624cf04442b90203b4bf30ad91f07607bf62cfbc5ddc76693d79a3002"
+      },
+      "cacheClosure": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run1/cache-closure.json",
+        "sha256": "167532d1314455f5d1c8b6c36ebbd4280c5a3c28c077c2b6f01ce8c39246d56b"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run1/compile.log",
+        "sha256": "48fc487c7a534c2b6ff5e20e0b1c09e19fc19d2ccb1de4287c9d07aa60c9a05d"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run1/kernel-export.raw.log",
+        "sha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run1/reproduction.json",
+        "sha256": "16aeccac95cd65da68138c92839d5ca5faec53b88b3a152d9d842801bfb9a350"
+      },
+      "run": "official-run1",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run1/target.jsonl",
+        "sha256": "a7df26822819c817d4f307c9179f48dc133b021de721fc04cdffe93a9c06dab2"
+      }
+    },
+    {
+      "axiomProbeLog": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run2/axiom-probe.log",
+        "sha256": "a416c1a624cf04442b90203b4bf30ad91f07607bf62cfbc5ddc76693d79a3002"
+      },
+      "cacheClosure": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run2/cache-closure.json",
+        "sha256": "167532d1314455f5d1c8b6c36ebbd4280c5a3c28c077c2b6f01ce8c39246d56b"
+      },
+      "compileLog": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run2/compile.log",
+        "sha256": "48fc487c7a534c2b6ff5e20e0b1c09e19fc19d2ccb1de4287c9d07aa60c9a05d"
+      },
+      "rawLog": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run2/kernel-export.raw.log",
+        "sha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920"
+      },
+      "reproduction": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run2/reproduction.json",
+        "sha256": "16aeccac95cd65da68138c92839d5ca5faec53b88b3a152d9d842801bfb9a350"
+      },
+      "run": "official-run2",
+      "targetPin": {
+        "path": "data/proof-atlas/evidence/a_second-1c16dda788_0bf3722/official-run2/target.jsonl",
+        "sha256": "a7df26822819c817d4f307c9179f48dc133b021de721fc04cdffe93a9c06dab2"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Nur a_second-1c16dda788 / RHPhaseParity.A_second. Zwei frische Coordinator-Läufe mit je drei frisch kompilierten Modulen, 20 Modulen hash-gepinntem Abhängigkeitscache, Kernel-Export und 15 Axiom-Proben sowie zwei byte-identische Kontrollläufe. Kein neuer Nanoda-Replay, kein Gesamt-Repository-Build, keine externe Drittprüfung, keine öffentliche Kuration und kein RH-/Sign-Gate-/M1/T09-/SSZ-Abschluss.",
+  "sourceBytes": 5023,
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourcePath": "forschung/riemann/xi/XiPhase.lean",
+  "sourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "targetBlockBytes": 437,
+  "targetBlockSha256": "8da5050c5ca14b2d3b918953141c8236164c4a01c020a6fcfc32c7b5784fe99a",
+  "targetOleanSha256BothRuns": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189",
+  "unit": "a_second-1c16dda788",
+  "warningScope": {
+    "axiomProbeWarningAsError": false,
+    "axiomProbeWarnings": 0,
+    "kernelExportWarnings": 0,
+    "note": "Probe intentionally covers all 15 constants including helpers without warningAsError; no warning occurred. Three modules were freshly compiled under warningAsError=true.",
+    "probeCoverage": 15,
+    "strictCompileWarnings": 0,
+    "strictFreshCompileWarningAsError": true
+  }
+}

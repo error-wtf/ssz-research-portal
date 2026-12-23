@@ -1,0 +1,116 @@
+{
+  "artifactSha256": {
+    "brokenTargetCompileLog": "36e80548c866bac401a6eb768d94b106e9cde7e6460673f5efa60f3d632b90a4",
+    "brokenTargetSource": "5667bdfaa983f3593d4e2e4e9c2ec7879b4eaff795109f1b22532ddabfdb664e",
+    "constructionAxiomProbeLog": "b3789f9cff3c723113fb35967d3f5f7373100bcae842f2aa3c8054fcd71a9a5a",
+    "constructionCompileLog": "da37ff19d055f0f096b60dcb94cc31dca926864c9d5d4199f63feab3c918870a",
+    "constructionOlean": "36a1c46753413464c47199379444498632166b406463e65b1434c7c0244a4721",
+    "constructionProbeSource": "105846191ea89963978d8cc33cfc30ebf614e0d9abf172ad97d72097e8fa676e",
+    "constructionSource": "9b78e9bed32351c52284090fba32e3f59f586c664916573185e6d370ef3227be",
+    "contaminationAxiomProbeLog": "44f552df0eabfde13956923e7e6247ec8dde1ea1685085f3e4e1740c7bd43703",
+    "contaminationCompileLog": "9da3b4fa657e863be4b541220f8ad611e486809421cde7a0902419aa7c1c9243",
+    "contaminationProbeSource": "dfcbdbd67ede120b9d09c2e951d2365729f4a02213c0f585332226e9f0e4972b",
+    "contaminationSource": "4f34f79649224bb7c07814017b09272b426305a02e31efb7714a1c2d13efd77f",
+    "sorryControlCompileLog": "9a395266db556dc3ecf79e492e384176027db443fbbe59fe73541d8d638ccc9d",
+    "sorryControlSource": "bf68f8e672c0a083c5edbaca5c87184b2764c684da60b11228805f9d162385d3",
+    "targetForControlsCompileLog": "2ec190c3fbcce3adbcabfc0beb71dc4290f0c93a2ff799d6b1b107167876b277",
+    "targetForControlsOleans": "[{\"module\": \"XiCenter\", \"oleanSha256\": \"f82002b7847a594fc2af8f73e2a14012d6c5113cb58a896099b7e389a6b918fc\"}, {\"module\": \"XiTransverse\", \"oleanSha256\": \"c97e351c78ef445e111d000b85ca0acc20a417c7ffbef959b8ac7e30c9666566\"}, {\"module\": \"XiPhase\", \"oleanSha256\": \"642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189\"}]"
+  },
+  "boundaries": [
+    "Construction checks import freshly compiled XiCenter/XiTransverse/XiPhase; the cached XiPhase olean is not used for these checks.",
+    "target_reapplication and target_deriv_eq use the actual target; independent_chain_no_target proves the chain rule without referencing it.",
+    "BrokenTarget is exactly the original XiPhase source with only the target derivative sign mutated; its strict failure supports necessity of that sign in this proof, not an RH conclusion.",
+    "Contamination and SorryControl are isolated intentional audit modules and are never imported by target evidence.",
+    "No new Nanoda replay, RH proof, sign-gate closure, M1/T09/SSZ result, empirical validation or external third-party review is claimed."
+  ],
+  "brokenTarget": {
+    "mutation": "remove negation before (deriv (deriv X) (t*I)).re",
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "constructionCheckAxioms": {
+    "independent_chain_no_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "target_deriv_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "target_reapplication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "constructionChecks": [
+    "target_reapplication",
+    "target_deriv_eq",
+    "independent_chain_no_target"
+  ],
+  "contamination": {
+    "detected": true,
+    "detectedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "aSecondArchiveContamination",
+      "propext"
+    ],
+    "injectedAxiom": "aSecondArchiveContamination",
+    "whitelistRejected": true
+  },
+  "exitCodes": {
+    "brokenTarget": 1,
+    "construction": 0,
+    "constructionProbe": 0,
+    "contamination": 0,
+    "contaminationProbe": 0,
+    "sorryControl": 1,
+    "targetXiCenter": 0,
+    "targetXiPhase": 0,
+    "targetXiTransverse": 0
+  },
+  "freshTargetForControls": [
+    {
+      "module": "XiCenter",
+      "oleanSha256": "f82002b7847a594fc2af8f73e2a14012d6c5113cb58a896099b7e389a6b918fc"
+    },
+    {
+      "module": "XiTransverse",
+      "oleanSha256": "c97e351c78ef445e111d000b85ca0acc20a417c7ffbef959b8ac7e30c9666566"
+    },
+    {
+      "module": "XiPhase",
+      "oleanSha256": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189"
+    }
+  ],
+  "independentChainUsesTarget": false,
+  "inputsSha256": "ec152bb7df473c98a2e8174b9d3bb265a852e88f54ddc57c16f03963beafd41f",
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "officialTargetReportSha256": "16aeccac95cd65da68138c92839d5ca5faec53b88b3a152d9d842801bfb9a350",
+  "ok": true,
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "2a76d8d252297132a16c74999cb629a9a538f4262c8878a1906899d267bf4ee3",
+  "sorryControl": {
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "targetInputsSha256": "02ac9b39e36c28af5ee05de194bfa19fd880373506ab6063d41caeed0f8a6d10",
+  "targetPinSha256": "a7df26822819c817d4f307c9179f48dc133b021de721fc04cdffe93a9c06dab2",
+  "targetSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "unit": "a_second-1c16dda788"
+}

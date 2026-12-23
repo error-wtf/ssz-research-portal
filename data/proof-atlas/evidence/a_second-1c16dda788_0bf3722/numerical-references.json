@@ -1,0 +1,96 @@
+{
+  "boundaries": [
+    "Display values are rounded from 60-dps coordinator mpmath calculations; they are not exact special-value theorems.",
+    "Independent browser QA separately recomputes references at 50 dps; near-zero values are compared with absolute tolerance.",
+    "External zero ordinates are fixed numerical inputs only; no zero verification, RH proof, sign-gate closure or empirical prediction is claimed.",
+    "Second central differences have O(h^2) truncation error and amplified roundoff for small h; numerical agreement is not a formal derivative proof."
+  ],
+  "declaration": "RHPhaseParity.A_second",
+  "derivativeConvention": "Ap=diff(A,t); App=diff(A,t,2); Xpp=diff(u=>xi(1/2+u+i*t),0,2); target=-Re(Xpp)=Re(i^2*Xpp)",
+  "fixedInputs": {
+    "fitting": false,
+    "selection": "FIXED_BEFORE_BROWSER_VALIDATION",
+    "tValues": [
+      "0",
+      "5",
+      "-5",
+      "14.134725141734695",
+      "21.022039638771552"
+    ]
+  },
+  "generator": "scripts/reference_xi_phase_a_second.py",
+  "generatorSha256": "f47da4a82e547908fc4c4c10f7cbc8ce9d3b06b5ba33be6f7ab91a8d884de9ed",
+  "mpmathDps": 60,
+  "mpmathVersion": "1.4.1",
+  "role": "NUMERICAL_ILLUSTRATION_NOT_PROOF_NOT_FITTING",
+  "rows": [
+    {
+      "A": "0.497120778188314109912773739685",
+      "Ap": "0.0",
+      "App": "-0.0229719443151454375352498764976",
+      "Xp": "(1.81113581576534247350182385818e-71 + 0.0j)",
+      "Xpp": "(0.0229719443151454375352498764976 + 0.0j)",
+      "displayA": "0.4971207781883141099",
+      "displayAp": "0",
+      "displayApp": "−0.02297194431514543754",
+      "minusReXpp": "-0.0229719443151454375352498764976",
+      "rotatedRe": "-0.0229719443151454375352498764976",
+      "t": "0"
+    },
+    {
+      "A": "0.275549997344204192229042338096",
+      "Ap": "-0.0665073235575526166161117363027",
+      "App": "0.00148716115447751863435425767157",
+      "Xp": "(1.81113581576534247350182385818e-71 + 0.0665073235575526166161117363027j)",
+      "Xpp": "(-0.00148716115447751863435425767157 + 3.53647669542650837816253433769e-75j)",
+      "displayA": "0.2755499973442041922",
+      "displayAp": "−0.06650732355755261662",
+      "displayApp": "+0.001487161154477518634",
+      "minusReXpp": "0.00148716115447751863435425767157",
+      "rotatedRe": "0.00148716115447751863435425767157",
+      "t": "5"
+    },
+    {
+      "A": "0.275549997344204192229042338096",
+      "Ap": "0.0665073235575526166161117363027",
+      "App": "0.00148716115447751863435425767157",
+      "Xp": "(1.81113581576534247350182385818e-71 - 0.0665073235575526166161117363027j)",
+      "Xpp": "(-0.00148716115447751863435425767157 - 3.53647669542650837816253433769e-75j)",
+      "displayA": "0.2755499973442041922",
+      "displayAp": "+0.06650732355755261662",
+      "displayApp": "+0.001487161154477518634",
+      "minusReXpp": "0.00148716115447751863435425767157",
+      "rotatedRe": "0.00148716115447751863435425767157",
+      "t": "-5"
+    },
+    {
+      "A": "-1.67245784690541255597514801052e-18",
+      "Ap": "-0.00138271908921625223724539179272",
+      "App": "0.00160293252834421682861583514263",
+      "Xp": "(1.13995837816204566805336213618e-79 + 0.00138271908921625223724539179272j)",
+      "Xpp": "(-0.00160293252834421682861583514263 - 2.13671966382142045230808639058e-83j)",
+      "displayA": "≈−1.67·10⁻¹⁸",
+      "displayAp": "−0.001382719089216252237",
+      "displayApp": "+0.001602932528344216829",
+      "minusReXpp": "0.00160293252834421682861583514263",
+      "rotatedRe": "0.00160293252834421682861583514263",
+      "t": "14.134725141734695"
+    },
+    {
+      "A": "-5.31184857778072199842848073242e-20",
+      "Ap": "0.0000177497762051023383608278219033",
+      "App": "-0.0000268020022521841980682281805387",
+      "Xp": "(1.6147379615350949594112804671e-82 - 0.0000177497762051023383608278219033j)",
+      "Xpp": "(0.0000268020022521841980682281805387 - 9.01567165549794044464528782146e-85j)",
+      "displayA": "≈−5.31·10⁻²⁰",
+      "displayAp": "+0.00001774977620510233836",
+      "displayApp": "−0.00002680200225218419807",
+      "minusReXpp": "-0.0000268020022521841980682281805387",
+      "rotatedRe": "-0.0000268020022521841980682281805387",
+      "t": "21.022039638771552"
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "a_second-1c16dda788",
+  "xiConvention": "xi(s)=s(s-1)/2*pi^(-s/2)*gamma(s/2)*zeta(s); A(t)=Re xi(1/2+i*t)"
+}

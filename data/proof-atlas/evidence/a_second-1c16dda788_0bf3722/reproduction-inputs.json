@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "unit": "a_second-1c16dda788",
+  "declaration": "RHPhaseParity.A_second",
+  "status": "OFFICIAL_FROZEN_AFTER_PRELIMINARY",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "scriptSha256": "ea6bac1792f2f0ed5f667a80414cf86bcac113e29546886a95be5a425846dc8b",
+  "exporter": {
+    "path": "scripts/export_kernel_deps.lean",
+    "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+    "trustLevel": 0
+  },
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "replayCache": {
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "expectedClosureCount": 20,
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT"
+  },
+  "sources": {
+    "XiCenter": {
+      "path": "forschung/riemann/xi/XiCenter.lean",
+      "sha256": "7909977b9fd69522e0efec9d7b412c5c112f28887e485b21bb8756813215a939"
+    },
+    "XiTransverse": {
+      "path": "forschung/riemann/xi/XiTransverse.lean",
+      "sha256": "f277cbac0a5752cd0a787454992041415576721b51073ab8169e32c3add6cb58"
+    },
+    "XiPhase": {
+      "path": "forschung/riemann/xi/XiPhase.lean",
+      "sha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+      "targetLine": 66,
+      "targetEndLine": 72,
+      "targetSignature": "theorem A_second (t : ℝ) : HasDerivAt (deriv A) (-(deriv (deriv X) (t*I)).re) t := by",
+      "targetProofSignature": "    (imCLM.hasFDerivAt.comp_hasDerivAt t hd).neg",
+      "targetBlock": [
+        "theorem A_second (t : ℝ) : HasDerivAt (deriv A) (-(deriv (deriv X) (t*I)).re) t := by",
+        "  rw [show deriv A = fun v : ℝ => -(deriv X (v*I)).im by",
+        "        funext v; exact (A_derivative v).deriv]",
+        "  have hv := ((hasDerivAt_id' (t:ℂ)).mul_const I).comp_ofReal",
+        "  have hd := (X_entire.deriv (t*I)).hasDerivAt.comp t hv",
+        "  simpa only [Function.comp_def, one_mul, imCLM_apply, mul_I_im] using!",
+        "    (imCLM.hasFDerivAt.comp_hasDerivAt t hd).neg"
+      ]
+    },
+    "RiemannXiKernel": {
+      "path": "eigen/riemann/replay/src/RiemannXiKernel.lean",
+      "sha256": "250fee58bf13c11edd7607580b94f16d01d1b04de5e98a896f1862b8349d6661"
+    }
+  },
+  "probe": {
+    "expectedKernelRecordCount": 15,
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetFirst": true,
+    "requireCompleteCoverage": true
+  },
+  "acceptance": {
+    "requireTargetKind": "theorem",
+    "elaboratedTypeSubstrings": [
+      "∀ (t : Real)",
+      "HasDerivAt (deriv RHPhaseParity.A)",
+      "deriv (deriv RHPhaseParity.X)",
+      "Complex.I"
+    ],
+    "elaboratedTypeExact": "∀ (t : Real),\n  HasDerivAt (deriv RHPhaseParity.A)\n    (Real.instNeg.neg (deriv (deriv RHPhaseParity.X) (instHMul.hMul (Complex.ofReal t) Complex.I)).re) t",
+    "expectedTypeDepCount": 74,
+    "expectedProofDepCount": 148,
+    "expectedTargetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "requireProofDeps": [
+      "RHPhaseParity.A_derivative",
+      "HasDerivAt.deriv",
+      "Differentiable.deriv",
+      "HasDerivAt.comp_ofReal",
+      "HasDerivAt.mul_const",
+      "hasDerivAt_id'",
+      "HasDerivAt.comp",
+      "RHPhaseParity.X_entire",
+      "Complex.imCLM",
+      "HasFDerivAt.comp_hasDerivAt",
+      "Complex.mul_I_im",
+      "HasDerivAt.neg",
+      "Neg.neg",
+      "Complex.re"
+    ],
+    "forbidProofDeps": [
+      "RHPhaseParity.A_second",
+      "RHPhaseParity.laguerre_boundary",
+      "RHPhaseParity.laguerre_limit",
+      "RiemannHypothesis",
+      "RHPhaseParity.RiemannHypothesis",
+      "RHPhaseParity.rh_of_P_region",
+      "sorryAx"
+    ],
+    "forbidTypeDeps": [
+      "RHPhaseParity.A_second",
+      "RHPhaseParity.laguerre_boundary",
+      "RiemannHypothesis",
+      "sorryAx"
+    ]
+  },
+  "preexistingEvidence": {
+    "role": "SISTER_EVIDENCE_COMPARISON_ONLY_NOT_NEW_VERIFICATION",
+    "directory": "data/proof-atlas/evidence/xi_phase_a_replay_91657a9",
+    "kernelExportFullSha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920",
+    "receiptSha256": "9fec834d329174d9fb056120dfbc717d5a6ef0f4c9e87f0be6a05af22c2c9a43",
+    "kernelExportReceiptSha256": "a67ca89b25535166f1f4622a442899e6363c2a4f581c672d7516124621404b0b"
+  },
+  "versionedKernelPin": {
+    "path": "data/proof-atlas/kernel-exports/xi_phase_a_second.jsonl",
+    "sha256": "a7df26822819c817d4f307c9179f48dc133b021de721fc04cdffe93a9c06dab2"
+  },
+  "preliminaryEvidence": {
+    "role": "PRELIMINARY_NOT_OFFICIAL",
+    "failedWrongUnit": "preliminary-target-validation",
+    "failedTypeSubstrings": "preliminary-target-validation-02",
+    "successful": "preliminary-target-validation-03/reproduction.json",
+    "successfulSha256": "c20f8770b34bf5a7f408330017fd97ce9c0e72ea2fdd90af06a1c829a9397153"
+  }
+}

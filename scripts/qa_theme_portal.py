@@ -119,7 +119,7 @@ def main():
               "pageCount": len(files), "pages": [], "consoleErrors": [], "pageErrors": [], "responseErrors": [],
               "ok": False}
     screenshot_pages = {"index.html", "proofs.html", "proof-atlas.html", "euler-controller.html",
-                        "proofs/xi-phase-a-derivative.html", "proofs/xi-phase-a.html"}
+                        "proofs/xi-phase-a-derivative.html", "proofs/xi-phase-a-second.html", "proofs/xi-phase-a.html"}
 
     def contrast_row(page, theme, snap):
         rows = []

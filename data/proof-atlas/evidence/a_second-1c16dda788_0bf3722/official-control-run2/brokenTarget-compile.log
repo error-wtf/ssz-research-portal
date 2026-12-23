@@ -1,0 +1,30 @@
+=== BrokenTarget ===
+exitCode=1
+BrokenTarget.lean:71:2: error: Type mismatch: After simplification, term
+  HasDerivAt.neg (HasFDerivAt.comp_hasDerivAt t (ContinuousLinearMap.hasFDerivAt imCLM) hd)
+ has type
+  HasDerivAt (-fun x => (deriv X (↑x * I)).im) (-(deriv (deriv X) (↑t * I)).re) t
+but is expected to have type
+  HasDerivAt (fun v => -(deriv X (↑v * I)).im) (deriv (deriv X) (↑t * I)).re t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+BrokenTarget.lean:87:53: error: unsolved goals
+t : ℝ
+him : (X (↑t * I)).im = 0
+⊢ (deriv X (↑t * I)).im ^ 2 - (X (↑t * I)).re * (deriv (deriv X) (↑t * I)).re =
+    (deriv X (↑t * I)).im ^ 2 + (X (↑t * I)).re * (deriv (deriv X) (↑t * I)).re
+'RHPhaseParity.localLog_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.localLog_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.log_norm_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.phase_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.A_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.X_deriv_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.A_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.A_second' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHPhaseParity.P_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.laguerre_boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHPhaseParity.laguerre_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

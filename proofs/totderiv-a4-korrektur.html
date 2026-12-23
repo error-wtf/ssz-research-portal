@@ -442,6 +442,7 @@ end TotDeriv
     while(svg.firstChild){svg.removeChild(svg.firstChild);}
     var NS='http://www.w3.org/2000/svg';
     function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+    svg.appendChild(el('rect',{x:0,y:0,width:'100%',height:'100%',class:'plot-background'}));
     var W=640,H=420,pad=40;
     var pw=W-2*pad, ph=H-2*pad;
     var lo=-5, hi=5;

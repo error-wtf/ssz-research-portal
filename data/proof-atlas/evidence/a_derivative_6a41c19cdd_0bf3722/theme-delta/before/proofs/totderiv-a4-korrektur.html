@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>TotDeriv.a4 – Korrekturfassung 7d005c89… (Ganzdatei kompiliert, Exit 0; STRENG_NANODA als Modul-Fakt referenziert)</title>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Mathverify</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">E067B2A3Derivative.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">TotDeriv.a4</span>
+</nav>
+<header id="theorem-detail"><span class="badge">ÖFFENTLICHE DEFINITION · KORREKTURFASSUNG 7d005c89… · GANZDATEI KOMPILIERT (EXIT 0) · DEKLARATIONS-PROBE VERIFIZIERT · STRENG_NANODA (Modul-Fakt, referenziert)</span>
+<h1><code>TotDeriv.a4</code> <span class="muted">— Korrekturfassung <code>7d005c89…</code> (streng geprüft)</span></h1>
+<p class="muted">Individuelle Definitionsseite · Queue-Item <code>a4-0d6546b1a1</code> · beweise@<code>b5b44c4</code> · <code>forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean:99</code> (Namespace <code>TotDeriv</code>)<br>
+Quell-SHA-256: <code>7d005c8948c1d7ace968862b60d2a80481004121db257f4c82dfaacb8a1771ca</code><br>
+Kernel-Name: <code>TotDeriv.a4</code> (öffentlich, exakter FullName-Abgleich). Namenskollision transparent: denselben FullName teilen drei Queue-Items (<code>a4-2fa23dbcce</code> eigen/ssz, <code>a4-2ec5c2e4eb</code> projekte, <code>a4-0d6546b1a1</code> diese Korrekturfassung); die Deklarationszeile ist in allen drei Fassungen <strong>byte-identisch</strong> (Zeilen-SHA-256 <code>86539368…</code>), steht aber in der Korrekturfassung in Zeile 99, in den 3195a7bc-Fassungen in Zeile 100. <strong>Eine deep-JSON-Gleichheit der Kernel-Records über Fassungen hinweg wird für a4 nicht behauptet</strong> (anders als bei a3closed); die Schwester-Items kuratieren ihre eigenen Fassungen.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean#L99">Original-Lean-Quelle (GitHub, Zeile 99)</a> ·
+<a href="../data/proof-atlas/kernel-exports/totderiv_a4.jsonl">Deklarations-Kernel-Pin</a> ·
+<a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/receipt.json">Evidenz-Receipt</a> ·
+<a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/whole-file-compile-E067B2A3Derivative.log">Ganzdatei-Compile-Log (Exit 0)</a> ·
+<a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/axiom-probe-a4.log">Deklarations-Axiom-Probe</a> ·
+<a href="totderiv-a3closed-korrektur.html">Schwesterseite: TotDeriv.a3closed (gleiche Datei)</a> ·
+<a href="totderiv-a3closed.html">Schwesterseite: 3195a7bc-Fassungen</a></p></header>
+
+<section class="panel" id="version-status"><h2>Versionsstatus dieser Datei — verbindlich lesen</h2>
+<p>Diese Seite kuratiert die Deklaration <code>TotDeriv.a4</code> aus der <strong>Korrekturfassung</strong> <code>forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean</code> (SHA-256 <code>7d005c89…</code>, 203 Zeilen). Der ehrliche Status ist:</p>
+<table><tr><th>Aspekt</th><th>Status und Evidenz</th></tr>
+<tr><td><strong>Ganzdatei kompiliert</strong></td><td>Frischer Compile dieser Datei mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4, bei beweise@<code>b5b44c4</code>, Paket-Pins frisch gegen die Quittung <code>6c34e772…</code> verifiziert): <strong>Exit 0</strong>, olean-SHA-256 <code>cb7d7390a9e5a3b2bd52c9f06a48f10ce0c7afb19bb76063232b6aa76d7cabf4</code>, Log-SHA-256 <code>7c9542bd9e6592da944c66764a405a5241c9aa1f9e38b48eb5b52a09bda100ad</code>. Log und olean sind <strong>byte-identisch</strong> mit dem Frisch-Compile der Einheit <code>a3closed-fada94f6f5</code> (gleiche Datei, gleiches Commit, deterministischer Build) — eine Reproduktions-Bestätigung, keine Doppelzählung. <a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/whole-file-compile-E067B2A3Derivative.log">Compile-Log</a>.</td></tr>
+<tr><td>Deklarations-Axiom-Probe</td><td>Frische Probe nur für <code>TotDeriv.a4</code> (Ziel voran, <code>import E067B2A3Derivative</code> + <code>#print axioms TotDeriv.a4</code>): Exit 0, nur die drei Standardaxiome, kein sorryAx. <a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/axiom-probe-a4.log">Probe-Log</a> (SHA-256 <code>a88df1dcbff8435f809184b7a221583c7a2931111088fb23211ace8b411bff2a</code>). Ein <code>sorry</code> irgendwo in der Datei wäre beim Ganzdatei-Compile mit <code>-DwarningAsError=true</code> als Fehler aufgefallen (Exit 0).</td></tr>
+<tr><td>Kernel-Pin (Provenienz ehrlich)</td><td>Der Pin <a href="../data/proof-atlas/kernel-exports/totderiv_a4.jsonl">totderiv_a4.jsonl</a> (SHA-256 <code>be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729</code>) enthält den Record <code>TotDeriv.a4</code> (kind=<code>def</code>, Typ <code>ℝ→ℝ→ℝ</code>, Axiome transitiv nur Standardaxiome), <strong>exakt per FullName extrahiert</strong> aus dem Ganzdatei-Kernel-Export der Einheit <code>a3closed-fada94f6f5</code> (gleiche Datei, gleiches Commit; Export mit trustLevel 0 dort dokumentiert; deep-JSON-Vergleich gegen den Rohlog-Eintrag assertiert). Modulweite Fakten (72 Records, STRENG_NANODA im hash-gepinnten Volld-Replay, STATEMENT_COMPARE_OK) werden an die Evidenz jener Einheit referenziert (Receipt-SHA-256 <code>303e304e6a893599c8aa01756105135061b8c047aa8fba10c6884439e1dcc35d</code>), nicht als eigene Neu-Erhebung ausgegeben.</td></tr>
+<tr><td>Kontrast zu den 3195a7bc-Fassungen</td><td>Die Originalvorlagen (eigen/ssz wie projekte, byte-identisch untereinander) kompilieren <strong>nicht</strong> als Ganzes (9 Taktik-Fehler in Theorem-Beweisskripten) und sind im Volld-Replay nur VORLAGE_GEPRUEFT. Die a4-Deklarationszeile ist dort byte-identisch (Zeile 100), aber <strong>kein</strong> Record-Abgleich über Fassungen wird für a4 behauptet. Deren Kuration ist den Schwester-Items <code>a4-2fa23dbcce</code>/<code>a4-2ec5c2e4eb</code> vorbehalten; der Status der 3195a7bc-Dateien ist auf <a href="totderiv-a3closed.html">proofs/totderiv-a3closed.html</a> dokumentiert.</td></tr></table></section>
+
+<section class="panel" id="definition-panel"><h2>Exakte Definition, Voraussetzungen und Intuition</h2>
+<p><strong>Aussage (Definition):</strong> Für alle <code>F, q ∈ ℝ</code> ist</p>
+<p><code>a4(F, q) = F · q / 2</code></p>
+<p><strong>Elaborierter Typ (Kernel):</strong> <code>ℝ → ℝ → ℝ</code>. <strong>Elaborierter Wertterm</strong> (Kernel-Record): <code>fun F q =&gt; F * q / 2</code>.</p>
+<p><strong>Rolle im Modul:</strong> <code>a4</code> ist der <strong>F-q-Slot</strong> der E-067-Slot-Konvention (<code>a1 = −r²·q/2</code>, <code>a4 = F·q/2</code>, <code>a3 = −p·a1/2 − r·a4</code>, <code>a3closed = q·(p·r²/4 − r·F/2)</code>; <code>r</code>, <code>p</code>, <code>F</code>, <code>q</code> sind im Modul freie reelle Parameter). In <code>a3</code> (Zeile 100) geht <code>a4</code> mit Radialfaktor <code>r</code> ein und liefert den Term <code>−r·F·q/2</code>; die Ring-Identität <code>a3_eq_closed</code> (Zeilen 104–106) zeigt die Übereinstimmung mit der geschlossenen Form. <strong>Ableitungs-Kontext:</strong> Aus den TotDeriv-Axiomen (<code>hmul</code>, <code>div_two</code>) plus der <code>a4</code>-Definition folgt die Produktregel-Form <code>D(a4) = (D F·q + F·D q)/2</code> — analog in <code>deriv_scale_q2</code> (Zeilen 120–127, dort für <code>r·F/2</code>) bewiesen. In <code>deriv_a3_prule</code> (Zeilen 131–155, <strong>in dieser Fassung verifiziert</strong>, in den 3195a7bc-Fassungen sorryAx-admittiert) wird die Produktregel auf <code>r·a4</code> angewandt (<code>h2</code>, Zeilen 137–138), wobei <code>T.D (a4 F q)</code> auf der rechten Seite unexpandiert bleibt. Das Produktregel-Labor unten instanziiert <code>D</code> und rechnet die ableitbare Formel mit veränderbaren Parametern nach.</p>
+<p><strong>Voraussetzungen:</strong> keine — die Definition ist total auf ℝ² (einziger Nenner: die Konstante 2). <strong>Abhängigkeiten:</strong> der Wertterm referenziert fachlich nur <code>F</code>, <code>q</code> und Ring-Operationen; der im Kernel-Record erscheinende Eintrag <code>TotDeriv.a1._proof_1</code> ist ein auto-generiertes OfNat-Literal-2-Hilfslemma (zuerst benötigt im Rumpf von <code>a1</code>), <strong>keine fachliche Abhängigkeit von a1</strong> (siehe Panel „Formale Abhängigkeiten").</p>
+<details><summary>Exakte LaTeX-Quelle</summary><pre>\[
+a_4(F,q)=\frac{F\,q}{2}
+\]
+Die Definition ist total auf \(\mathbb{R}^2\) (einziger Nenner: die Konstante 2).
+\(a_4\) ist eine <em>bilineare</em> Form: \(a_4(F_1+F_2,q)=a_4(F_1,q)+a_4(F_2,q)\),
+\(a_4(F,q_1+q_2)=a_4(F,q_1)+a_4(F,q_2)\) und \(a_4(\lambda F,q)=\lambda\,a_4(F,q)\).
+Im Slot-Kontext des Moduls (E-067c-B2b) gilt
+\[
+a_3(r,p,F,q)=-\frac{p\,a_1(r,q)}{2}-r\,a_4(F,q)
+=-\frac{p\,a_1(r,q)}{2}-\frac{r\,F\,q}{2},
+\]
+d.\,h. \(a_4\) liefert in \(a_3\) den Term \(-r\,F\,q/2\); in der geschlossenen Form
+\(a_3^{\mathrm{closed}}=q\,(p\,r^2/4-r\,F/2)\) entspricht das genau \(q\cdot(-r\,F/2)\).
+Unter dem abstrakten Leibniz-Operator \(D\) (structure \(\textit{TotDeriv}\)) folgt aus der
+Produktregel-Form (aus den TotDeriv-Axiomen plus \(a_4\)-Definition ableitbar; analog in \(\textit{deriv\_scale\_q2}\) bewiesen):
+\[
+D(a_4(F,q))=\frac{D(F)\,q+F\,D(q)}{2}.
+\]</pre></details></section>
+
+<section id="visualization"><h2>Interaktive Visualisierung: Bilinear-Explorer und Produktregel-Labor</h2>
+<div class="panel" id="explorer-panel"><h3>Bilinear-Explorer: a4(F,q) = F·q/2 in der (F,q)-Ebene</h3>
+<p class="small muted">Schrittweite 0.25: alle Slider-Werte sind dyadisch (k/4); alle Zwischenergebnisse bleiben dyadisch mit Nenner ≤ 32 und sind in float64 <strong>exakt</strong> darstellbar. Die Farbfläche zeigt das Vorzeichen und die Größe von <code>a4</code> in der (F,q)-Ebene (blau: positiv, rot: negativ); die eingezeichneten Hyperbeläste sind Niveaulinien <code>a4 = +1</code> bzw. <code>a4 = −1</code> (d. h. <code>F·q = ±2</code>) — die Levels einer Bilinearform sind Hyperbeln, kein Sattelpunkt-Flachland. Der Marker zeigt die aktuelle Parameterwahl.</p>
+<div class="controls"><label>F <input id="F" type="range" min="-5" max="5" step="0.25" value="2"></label>
+<label>q <input id="q" type="range" min="-5" max="5" step="0.25" value="4"></label>
+<label>r (Kontext) <input id="r" type="range" min="-5" max="5" step="0.25" value="1"></label></div>
+<pre id="slot-calc" class="viz-output" aria-live="polite"></pre>
+<svg id="contour-svg" viewBox="0 0 640 420" width="100%" role="img" aria-label="Vorzeichen- und Niveaudarstellung von a4 in der F-q-Ebene"></svg>
+<p id="contour-note" class="small muted" aria-live="polite"></p></div>
+<div class="panel" id="prule-panel"><h3>Produktregel-Labor: D(a4) = (D F·q + F·D q)/2</h3>
+<p class="small muted">Instanziierung des abstrakten Leibniz-Operators <code>D</code> aus der structure <code>TotDeriv</code>: <code>F</code> und <code>q</code> werden als lineare Funktionen mit Werten <code>F, q</code> und Ableitungen <code>DF, Dq</code> gewählt. Das Labor instanziiert die Produktregel-Form <code>D(a4) = (D F·q + F·D q)/2</code>, die aus den TotDeriv-Axiomen plus der <code>a4</code>-Definition folgt (analog in <code>deriv_scale_q2</code>, Zeilen 120–127, bewiesen); in <code>deriv_a3_prule</code> (Zeilen 131–155, in dieser Fassung verifiziert) wird die Produktregel auf <code>r·a4</code> angewandt (<code>h2</code>), wobei <code>T.D (a4 F q)</code> unexpandiert bleibt. Bei dyadischen Slider-Werten ist die Rechnung float64-exakt.</p>
+<div class="controls"><label>DF <input id="DF" type="range" min="-3" max="3" step="0.25" value="1"></label>
+<label>Dq <input id="Dq" type="range" min="-3" max="3" step="0.25" value="0.5"></label></div>
+<pre id="prule-calc" class="viz-output" aria-live="polite"></pre></div>
+</section>
+
+<section id="proof-player" class="proof-player" tabindex="0"><h2>Individueller Definitions- und Herleitungsplayer</h2><div class="panel">
+<p class="small muted">Die fünf Schritte sind mathematisch autoriert und mit den tatsächlichen Quellstellen dieser Korrekturfassung <code>7d005c89…</code> verbunden (Zeilen 97–106, 131–155 sowie Kernel-Fakten). Es werden keine Tactic-InfoTree-Zwischenziele erfunden; die angezeigten Lean-Zeilen sind Originalquelltext (Volltext im Quellenblock unten). Die Zeile <strong>Schritt-Rechnung</strong> rechnet bei jedem Schritt mit den <em>aktuellen Labor-Werten</em> live mit.</p>
+<div class="controls"><button id="prev">◀</button><button id="next">▶</button><button id="play">Automatisch ▶</button><button id="reset">↺</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="4" value="0" style="width:100%" aria-label="Herleitungsschritt auswählen">
+<pre id="step-calc" class="viz-output" aria-live="polite"></pre>
+<article class="step active"><h3>1. Die Definition a4 (Ziel-Deklaration)</h3>
+<p><code>a4(F, q) = F·q/2</code> (Zeile 99) — die Ziel-Deklaration dieser Seite. Die Definition ist total auf ℝ² (einziger Nenner: die Konstante 2) und <strong>bilinear</strong>: linear in <code>F</code> bei festem <code>q</code> und linear in <code>q</code> bei festem <code>F</code>. Der Bilinear-Explorer zeigt genau das: Niveaulinien sind Hyperbeln <code>F·q = const</code>.</p>
+<pre>noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2</pre></article>
+<article class="step"><h3>2. Einbettung in die Slot-Konvention</h3>
+<p>Der Modulkommentar (Zeile 97) legt die E-067-Slot-Konvention fest: <code>a1 = −r²·q/2</code> (Zeile 98), <code>a4 = F·q/2</code> (Zeile 99), <code>a3 = −p·a1/2 − r·a4</code> (Zeile 100), <code>a3closed = q·(p·r²/4 − r·F/2)</code> (Zeile 101). <code>a4</code> ist der Slot, der die Parameter <code>F</code> und <code>q</code> koppelt; in <code>a3</code> geht er mit Radialfaktor <code>r</code> ein. <code>r</code>, <code>p</code>, <code>F</code>, <code>q</code> sind im Modul freie reelle Parameter (die Repo-Konvention <code>q = √(f·h)</code>, <code>F = 2−φ</code> ist physikalisch motiviert, aber nicht Teil der formalisierten Definition).</p>
+<pre>/-- Slot-Definitionen. -/
+noncomputable def a1 (r q : ℝ) : ℝ := -r ^ 2 * q / 2
+noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2
+noncomputable def a3 (r p F q : ℝ) : ℝ := -p * a1 r q / 2 - r * a4 F q</pre></article>
+<article class="step"><h3>3. Beitrag in a3 und Ring-Identität</h3>
+<p>In <code>a3</code> liefert <code>a4</code> den Term <code>−r·a4(F,q) = −r·F·q/2</code>. Das Theorem <code>a3_eq_closed</code> (Zeilen 104–106, <code>simp only [a3, a1, a4, a3closed]; ring</code>) beweist <code>a3 = a3closed</code> allgemein über ℝ⁴: in der geschlossenen Form entspricht der <code>a4</code>-Beitrag genau <code>q·(−r·F/2) = −r·F·q/2</code>. Die Schritt-Rechnung zeigt beide Terme mit den aktuellen Werten (bei dyadischen Werten exakt gleich).</p>
+<pre>theorem a3_eq_closed (r p F q : ℝ) : a3 r p F q = a3closed r p F q := by
+  simp only [a3, a1, a4, a3closed]
+  ring</pre></article>
+<article class="step"><h3>4. Produktregel-Kontext: D(a4) aus den TotDeriv-Axiomen</h3>
+<p>Theorem <code>deriv_a3_prule</code> (Zeilen 131–155) expandiert die totale Ableitung von <code>a3</code> über den abstrakten Leibniz-Operator <code>TotDeriv</code>; die Produktregel wird auf <code>r·a4</code> angewandt (<code>h2</code>, Zeilen 137–138), wobei <code>T.D (a4 F q)</code> auf der rechten Seite unexpandiert bleibt. Aus den TotDeriv-Axiomen plus der <code>a4</code>-Definition folgt die Expansion <code>D(a4(F,q)) = (D F·q + F·D q)/2</code> (analog in <code>deriv_scale_q2</code>, Zeilen 120–127, bewiesen). <strong>Das Theorem ist in dieser Korrekturfassung verifiziert bewiesen</strong> (Ganzdatei-Compile Exit 0; in den 3195a7bc-Fassungen sorryAx-admittiert). Das Produktregel-Labor instanziiert die ableitbare Formel mit veränderbaren Werten und Ableitungen.</p>
+<pre>theorem deriv_a3_prule (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q)
+      = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+        - (T.D r * a4 F q + r * T.D (a4 F q)) := by
+  ... (Beweis über T.hmul, T.hadd, T.const_mul, T.div_two, T.neg_one; Zeilen 135–155)</pre></article>
+<article class="step"><h3>5. Kernel-Fakten, Verifikation und ehrlicher Scope</h3>
+<p>Kernel-Pin (aus dem Ganzdatei-Export der Einheit <code>a3closed-fada94f6f5</code> extrahiert, gleiche Datei/gleiches Commit): <code>kind = def</code>, elaborierter Typ <code>ℝ → ℝ → ℝ</code>, Wertterm <code>fun F q =&gt; F * q / 2</code>, Axiome transitiv nur <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code>; <code>proofDeps</code> enthalten <code>TotDeriv.a1._proof_1</code> — ein auto-generiertes OfNat-Literal-2-Hilfslemma, <strong>keine fachliche Abhängigkeit von a1</strong>. Deklarations-Axiom-Probe frisch: nur Standardaxiome, kein sorryAx. Ganzdatei dieser Fassung: Exit 0 mit <code>-DwarningAsError=true</code>; im hash-gepinnten Volld-Replay STRENG_NANODA (Modul-Fakten referenziert aus der Evidenz der Einheit <code>a3closed-fada94f6f5</code>). <strong>Scope:</strong> mathematische Definition samt Slot-Einbettung und Produktregel-Kontext — keine physikalische Uhrenselektion oder Metrik-Aussage; keine Record-Gleichheit über Fassungen hinweg für a4 behauptet.</p>
+<pre>-- Kernel-Pin TotDeriv.a4 (Auszug):
+-- kind: def, elaboratedType: Real → Real → Real
+-- axioms: [propext, Classical.choice, Quot.sound]  (transitiv, kein sorryAx)
+-- whole-file compile: exit 0 (-DwarningAsError=true), STRENG_NANODA (Modul)</pre></article>
+</div></section>
+
+<section><h2>Beispiele, Grenzfälle und Einordnung</h2><div class="grid">
+<div class="panel"><h3>Berechnete Beispiele (exakt rational)</h3>
+<table><tr><th>F</th><th>q</th><th>a4 = F·q/2</th></tr>
+<tr><td>2</td><td>4</td><td>4</td></tr>
+<tr><td>1</td><td>-2</td><td>-1</td></tr>
+<tr><td>0</td><td>5</td><td>0</td></tr>
+<tr><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>-2</td><td>-4</td><td>4</td></tr>
+<tr><td>0.25</td><td>1.5</td><td>0.1875</td></tr>
+</table>
+<p class="small muted">Alle Werte mit exakter rationaler Arithmetik gerechnet (Generator, Fraction).</p></div>
+<div class="panel"><h3>Grenzfälle</h3>
+<ul>
+<li><strong>F = 0 oder q = 0:</strong> <code>a4 = 0</code> (degeneriert; die Niveaulinie <code>a4 = 0</code> ist das Achsenkreuz).</li>
+<li><strong>Vorzeichen:</strong> <code>a4 &gt; 0</code> genau in den Quadranten I/III, <code>a4 &lt; 0</code> in II/IV — im Explorer als Blau/Rot sichtbar.</li>
+<li><strong>Bilinearität:</strong> <code>a4(F₁+F₂, q) = a4(F₁,q) + a4(F₂,q)</code> und <code>a4(λF, q) = λ·a4(F,q)</code> — an der Farbfläche ablesbar (Levels skalieren linear).</li>
+<li><strong>Keine Definitionslücken:</strong> einziger Nenner ist die Konstante 2; die Definition ist total auf ℝ².</li>
+<li><strong>Produktregel-Grenzfall:</strong> bei <code>DF = Dq = 0</code> (konstante Parameter) verschwindet <code>D(a4)</code> im Labor.</li>
+</ul></div>
+<div class="panel"><h3>Einordnung und Gültigkeitsgrenzen</h3>
+<p><strong>Was hier verifiziert ist:</strong> die Ganzdatei dieser Korrekturfassung kompiliert mit <code>-DwarningAsError=true</code> (Exit 0, frisch in dieser Einheit); die Deklaration <code>a4</code> samt Einbettung (<code>a3</code>, <code>a3_eq_closed</code>) und Produktregel-Kontext (<code>deriv_a3_prule</code>) ist verifiziert; die deklarationsbezogene Axiom-Probe zeigt nur Standardaxiome; der Kernel-Pin ist per exaktem FullName aus dem Ganzdatei-Export der Schwester-Einheit extrahiert (Provenienz dokumentiert).</p>
+<p><strong>Was hier nicht behauptet wird:</strong> keine Record-Gleichheit über Fassungen hinweg für <code>a4</code> (die 3195a7bc-Fassungen kompilieren nicht als Ganzes; deren Kuration liegt bei den Schwester-Items); keine physikalische Uhrenselektion oder Metrik-Aussage — dies ist eine mathematische Definition im Slot-Kontext; das Produktregel-Labor ist eine Veranschaulichung der aus den TotDeriv-Axiomen ableitbaren Produktregel-Form (analog in <code>deriv_scale_q2</code> formalisiert), kein zusätzlicher formaler Beweis.</p></div>
+</div></section>
+
+<section><h2>Originalquelle und tatsächliche formale Abhängigkeiten</h2><div class="panel">
+<h3>Slot-Konvention mit Zielzeile (byte-exakter Auszug, Zeilen 97–101)</h3>
+<pre>/-- Slot-Definitionen. -/
+noncomputable def a1 (r q : ℝ) : ℝ := -r ^ 2 * q / 2
+noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2
+noncomputable def a3 (r p F q : ℝ) : ℝ := -p * a1 r q / 2 - r * a4 F q
+noncomputable def a3closed (r p F q : ℝ) : ℝ := q * (p * r ^ 2 / 4 - r * F / 2)</pre>
+<h3>Vollständige Originaldatei (203 Zeilen, byte-exakt)</h3>
+<button id="copy-proof" type="button">Lean-Quelltext kopieren</button> <span id="copy-status" class="small"></span>
+<pre id="lean-proof">import Mathlib
+
+/-!
+# E-067c-B2b: a3&#x27;-Ableitungsidentitaeten (Lean-Zertifikat)
+
+Slot-Definitionen (Repo-Konvention): a1 = -r^2*q/2, a4 = F*q/2,
+a3 = -p*a1/2 - r*a4, q = sqrt(f*h), F = 2 - phi (abstrakt: q, F, p frei).
+
+Kernsaetze (fuer EINEN beliebigen Leibniz-Operator D = totale Ableitung):
+  (1) a3 = q*(p*r^2/4 - r*F/2)            geschlossene Form
+  (2) D(a3) = D(a3closed)                 Weg A ≡ Weg C (B2b-Kernbefund)
+  (3) D(a3) = Produktregel-Expansion      Weg A
+  (4) explizite geschlossene D-Form       Weg B
+  (5) Konsistenz (3)=(4)
+
+Extern, NICHT hier bewiesen: die numerische Abdeckung der konkreten
+P5-Kette (B2b-Forensik: Stream-a3 ≡ Definition bit-genau; alle vier
+analytischen Wege -0.250002 @r=44.34; jet9d8 -11.086 = 44x Fehler).
+-/
+
+/-- Abstrakter Ableitungsoperator: Additivitaet + Leibniz. -/
+structure TotDeriv where
+  D : ℝ → ℝ
+  hadd : ∀ x y : ℝ, D (x + y) = D x + D y
+  hmul : ∀ x y : ℝ, D (x * y) = D x * y + x * D y
+
+namespace TotDeriv
+
+theorem zero&#x27; (T : TotDeriv) : T.D 0 = 0 := by
+  have h := T.hadd 0 0
+  simp only [add_zero] at h
+  linarith
+
+theorem one (T : TotDeriv) : T.D 1 = 0 := by
+  have h := T.hmul 1 1
+  simp [one_mul, mul_one] at h
+  linarith
+
+theorem nat_const (T : TotDeriv) (n : ℕ) : T.D (n : ℝ) = 0 := by
+  induction n with
+  | zero =&gt; simpa using T.zero&#x27;
+  | succ k ih =&gt;
+      have hcast : ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 := by push_cast; ring
+      have h := T.hadd (k : ℝ) 1
+      rw [T.one, ih] at h
+      rw [hcast]
+      simpa using h
+
+theorem neg_one (T : TotDeriv) : T.D (-1 : ℝ) = 0 := by
+  have h : (-1 : ℝ) = -(1 : ℝ) := by ring
+  rw [h]
+  have h2 := T.hadd 1 (-1)
+  rw [T.one] at h2
+  simp only [add_neg_cancel] at h2
+  linarith [T.zero&#x27;]
+
+theorem const_mul (T : TotDeriv) (c x : ℝ) (hc : T.D c = 0) :
+    T.D (c * x) = c * T.D x := by
+  have h := T.hmul c x
+  rw [hc] at h
+  linarith
+
+theorem inv_const (T : TotDeriv) (c : ℝ) (hc : T.D c = 0) (hne : c ≠ 0) :
+    T.D (c⁻¹) = 0 := by
+  have h2 := T.hmul c (c⁻¹)
+  rw [mul_inv_cancel₀ hne, T.one] at h2
+  have h4 : T.D c * c⁻¹ = 0 := by rw [hc, zero_mul]
+  rw [h4] at h2
+  have h3 : c * T.D (c⁻¹) = 0 := by linarith
+  rcases mul_eq_zero.mp h3 with h | h
+  · exact absurd h hne
+  · exact h
+
+theorem div_two (T : TotDeriv) (x : ℝ) : T.D (x / 2) = T.D x / 2 := by
+  have h2c : T.D ((2 : ℝ)) = 0 := by simpa using T.nat_const 2
+  have hinv := T.inv_const 2 h2c (by norm_num)
+  have h := T.hmul x (2⁻¹)
+  have hh : x / 2 = x * (2⁻¹) := by field_simp
+  rw [hh, h, hinv]
+  field_simp
+  ring
+
+theorem div_four (T : TotDeriv) (x : ℝ) : T.D (x / 4) = T.D x / 4 := by
+  have h4c : T.D ((4 : ℝ)) = 0 := by simpa using T.nat_const 4
+  have hinv := T.inv_const 4 h4c (by norm_num)
+  have h := T.hmul x (4⁻¹)
+  have hh : x / 4 = x * (4⁻¹) := by field_simp
+  rw [hh, h, hinv]
+  field_simp
+  ring
+
+theorem sq (T : TotDeriv) (x : ℝ) : T.D (x ^ 2) = 2 * x * T.D x := by
+  have hxx : x ^ 2 = x * x := pow_two x
+  rw [hxx, T.hmul x x]
+  ring
+
+/-- Slot-Definitionen. -/
+noncomputable def a1 (r q : ℝ) : ℝ := -r ^ 2 * q / 2
+noncomputable def a4 (F q : ℝ) : ℝ := F * q / 2
+noncomputable def a3 (r p F q : ℝ) : ℝ := -p * a1 r q / 2 - r * a4 F q
+noncomputable def a3closed (r p F q : ℝ) : ℝ := q * (p * r ^ 2 / 4 - r * F / 2)
+
+/-- (1) urspruengliche Definition = geschlossene Form. -/
+theorem a3_eq_closed (r p F q : ℝ) : a3 r p F q = a3closed r p F q := by
+  simp only [a3, a1, a4, a3closed]
+  ring
+
+/-- Hilfssatz: D(q * (p*r^2/4)) — der erste gemischte Term. -/
+theorem deriv_scale_q1 (T : TotDeriv) (r p q : ℝ) :
+    T.D (q * (p * r ^ 2 / 4))
+      = T.D q * (p * r ^ 2 / 4) + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2) := by
+  rw [T.hmul q (p * r ^ 2 / 4)]
+  have h2 : T.D (p * r ^ 2 / 4) = (T.D p * r ^ 2 + p * (2 * r * T.D r)) / 4 := by
+    rw [T.div_four (p * r ^ 2), T.hmul p (r ^ 2), T.sq r]
+  rw [h2]
+  field_simp
+  ring
+
+/-- Hilfssatz: D(q * (r*F/2)) — der zweite gemischte Term. -/
+theorem deriv_scale_q2 (T : TotDeriv) (r F q : ℝ) :
+    T.D (q * (r * F / 2))
+      = T.D q * (r * F / 2) + q * (T.D r * F / 2 + r * T.D F / 2) := by
+  rw [T.hmul q (r * F / 2)]
+  have h2 : T.D (r * F / 2) = (T.D r * F + r * T.D F) / 2 := by
+    rw [T.div_two (r * F), T.hmul r F]
+  rw [h2]
+  field_simp
+
+/-- (3) Totale Ableitung der a3-DEFINITION == Produktregel-Expansion
+(Weg A = Weg C der B2b-Forensik). -/
+theorem deriv_a3_prule (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q)
+      = -(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+        - (T.D r * a4 F q + r * T.D (a4 F q)) := by
+  have h1 : T.D (p * a1 r q) = T.D p * a1 r q + p * T.D (a1 r q) :=
+    T.hmul p (a1 r q)
+  have h2 : T.D (r * a4 F q) = T.D r * a4 F q + r * T.D (a4 F q) :=
+    T.hmul r (a4 F q)
+  have h3 : a3 r p F q = -(p * a1 r q) / 2 - r * a4 F q := by
+    simp only [a3, a1, a4]
+    ring
+  have hs : T.D (-(p * a1 r q) / 2) = -(T.D (p * a1 r q)) / 2 := by
+    have hn : -(p * a1 r q) / 2 = (-1 : ℝ) * ((p * a1 r q) / 2) := by ring
+    have hcm := T.const_mul (-1) ((p * a1 r q) / 2) (T.neg_one)
+    rw [hn, hcm, T.div_two]
+    ring
+  have hsplit : -(p * a1 r q) / 2 - r * a4 F q
+      = -(p * a1 r q) / 2 + -(r * a4 F q) := by ring
+  have hneg : T.D (-(r * a4 F q)) = -(T.D (r * a4 F q)) := by
+    have hn2 : -(r * a4 F q) = (-1 : ℝ) * (r * a4 F q) := by ring
+    have hcm2 := T.const_mul (-1) (r * a4 F q) T.neg_one
+    rw [hn2, hcm2]
+    ring
+  rw [h3, hsplit, T.hadd, hs, hneg, h1, h2]
+  ring
+
+/-- (2) Kernsatz: D(a3-DEFINITION) = D(a3-GESCHLOSSEN)
+(Weg A ≡ Weg C der B2b-Forensik). -/
+theorem deriv_a3_eq_closed (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3 r p F q) = T.D (a3closed r p F q) := by
+  have h := a3_eq_closed r p F q
+  rw [← h]
+
+/-- (4) Explizite geschlossene Ableitungsform (Weg B). -/
+theorem deriv_a3closed_explicit (T : TotDeriv) (r p F q : ℝ) :
+    T.D (a3closed r p F q)
+      = T.D q * (p * r ^ 2 / 4 - r * F / 2)
+        + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2) := by
+  have e1 := deriv_scale_q1 T r p q
+  have e2 := deriv_scale_q2 T r F q
+  have hs2 : T.D (-(q * (r * F / 2))) = -(T.D (q * (r * F / 2))) := by
+    have hn : -(q * (r * F / 2)) = (-1 : ℝ) * (q * (r * F / 2)) := by ring
+    have hcm := T.const_mul (-1) (q * (r * F / 2)) T.neg_one
+    rw [hn, hcm]
+    ring
+  have hs3 : q * (p * r ^ 2 / 4 - r * F / 2)
+      = q * (p * r ^ 2 / 4) + -(q * (r * F / 2)) := by ring
+  rw [a3closed]
+  rw [hs3, T.hadd, hs2, e1, e2]
+  ring
+
+/-- (5) Konsistenz der Expansionen. -/
+theorem deriv_forms_consistent (T : TotDeriv) (r p F q : ℝ) :
+    (-(T.D p * a1 r q + p * T.D (a1 r q)) / 2
+      - (T.D r * a4 F q + r * T.D (a4 F q)))
+      = (T.D q * (p * r ^ 2 / 4 - r * F / 2)
+        + q * (T.D p * r ^ 2 / 4 + p * r * T.D r / 2 - T.D F * r / 2 - F * T.D r / 2)) := by
+  have h1 := deriv_a3_prule T r p F q
+  have h2 := deriv_a3_eq_closed T r p F q
+  have h3 := deriv_a3closed_explicit T r p F q
+  rw [← h2] at h3
+  rw [← h1]
+  exact h3
+
+end TotDeriv
+
+#print axioms TotDeriv.a3_eq_closed
+#print axioms TotDeriv.sq
+#print axioms TotDeriv.deriv_a3_prule
+#print axioms TotDeriv.deriv_a3_eq_closed
+#print axioms TotDeriv.deriv_a3closed_explicit
+#print axioms TotDeriv.deriv_forms_consistent
+#print axioms TotDeriv.one
+</pre>
+</div>
+<div class="panel"><h3>Tatsächliche formale Abhängigkeiten (Kernel-Pin-Record)</h3>
+<table><tr><th>Feld</th><th>Wert</th></tr>
+<tr><td>name / module / kind</td><td><code>TotDeriv.a4</code> · <code>E067B2A3Derivative</code> · <code>def</code></td></tr>
+<tr><td>elaboratedType</td><td><code>Real → Real → Real</code></td></tr>
+<tr><td>typeDeps (direkt, Typ)</td><td><code>Real</code></td></tr>
+<tr><td>proofDeps (direkt, elaborierter Wertterm)</td><td><ul><li><code>Real</code></li>
+<li><code>HDiv.hDiv</code></li>
+<li><code>instHDiv</code></li>
+<li><code>DivInvMonoid.toDiv</code></li>
+<li><code>Real.instDivInvMonoid</code></li>
+<li><code>HMul.hMul</code></li>
+<li><code>instHMul</code></li>
+<li><code>Real.instMul</code></li>
+<li><code>OfNat.ofNat</code></li>
+<li><code>instOfNatAtLeastTwo</code></li>
+<li><code>Real.instNatCast</code></li>
+<li><code>TotDeriv.a1._proof_1</code></li></ul></td></tr>
+<tr><td>axioms (transitive Hülle)</td><td><code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code> — kein sorryAx</td></tr></table>
+<p class="small muted"><strong>Exporter-Semantik:</strong> <code>typeDeps</code>/<code>proofDeps</code> sind die direkten Konstanten von Typ bzw. elaboriertem Wertterm; <code>axioms</code> ist die transitive Hülle. <strong>Note zu <code>TotDeriv.a1._proof_1</code>:</strong> auto-generiertes OfNat-Literal-2-Hilfslemma (Typ <code>(1+1).AtLeastTwo</code>), zuerst benötigt im Rumpf von <code>a1</code> (<code>-r^2*q/2</code>), modulweit geteilt — <strong>keine fachliche Abhängigkeit von a1</strong>; der Wertterm von <code>a4</code> ist wörtlich <code>fun F q =&gt; F * q / 2</code>.</p>
+<p class="small muted">Links: <a href="../data/proof-atlas/kernel-exports/totderiv_a4.jsonl">Kernel-Pin</a> · <a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/receipt.json">Evidenz-Receipt</a> (Receipt-SHA-256 <code>daec6c42daf8fbe1524d0c8ea556576d9d3b4beee7f0e3b122400da0e4be3df8</code>) · <a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/whole-file-compile-E067B2A3Derivative.log">Ganzdatei-Compile-Log</a> · <a href="../data/proof-atlas/evidence/a4_korrektur_7d005c89_b5b44c4/axiom-probe-a4.log">Deklarations-Axiom-Probe</a> · <a href="../data/proof-atlas/evidence/a3closed_korrektur_7d005c89_b5b44c4/receipt.json">Modul-Evidenz (Referenz, Einheit a3closed-fada94f6f5)</a>.</p></div>
+</section>
+
+<section><div class="panel"><h3>Verifikation</h3>
+<table><tr><th>Prüfung</th><th>Ergebnis und Beleg</th></tr>
+<tr><td>Frischer Ganzdatei-Compile</td><td>Exit 0 mit <code>-DwarningAsError=true</code> (Lean v4.35.0-rc4, bei beweise@<code>b5b44c4</code>, Paket-Pins frisch gegen Quittung <code>6c34e772…</code> verifiziert); olean-SHA-256 <code>cb7d7390a9e5a3b2bd52c9f06a48f10ce0c7afb19bb76063232b6aa76d7cabf4</code>; Log-SHA-256 <code>7c9542bd9e6592da944c66764a405a5241c9aa1f9e38b48eb5b52a09bda100ad</code> (byte-identisch mit dem Compile der Einheit a3closed-fada94f6f5 — deterministische Reproduktion).</td></tr>
+<tr><td>Deklarations-Axiom-Probe</td><td>Frisch, nur <code>TotDeriv.a4</code> (Ziel voran): Exit 0, nur <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code>, kein sorryAx; Log-SHA-256 <code>a88df1dcbff8435f809184b7a221583c7a2931111088fb23211ace8b411bff2a</code>.</td></tr>
+<tr><td>Kernel-Pin</td><td><code>totderiv_a4.jsonl</code> SHA-256 <code>be871493d6784e86a6928d3881e3fd3a3bf0bc6ef24f4d97b025bd54e677a729</code>; Record per exaktem FullName aus dem Ganzdatei-Export (72 Records, trustLevel 0) der Einheit a3closed-fada94f6f5 extrahiert, deep-JSON-Vergleich gegen den Rohlog-Eintrag assertiert; kind=<code>def</code>, Typ <code>ℝ→ℝ→ℝ</code>.</td></tr>
+<tr><td>Modulweite Fakten (Referenz)</td><td>Ganzdatei-Compile mit 7 eigenen #print-Ausgaben, modulweite Probe 20/20, STATEMENT_COMPARE_OK (21 Deklarationen, 0 Abweichungen), STRENG_NANODA im hash-gepinnten Volld-Replay — dokumentiert in der Evidenz der Einheit a3closed-fada94f6f5 (Receipt-SHA-256 <code>303e304e6a893599c8aa01756105135061b8c047aa8fba10c6884439e1dcc35d</code>), gleiche Datei/gleiches Commit; hier referenziert, nicht doppelt erhoben.</td></tr>
+<tr><td>Deklarationszeilen-Abgleich</td><td>a4-Zeile in allen drei Fassungen byte-identisch (Zeilen-SHA-256 <code>8653936835e4…</code>); Zeilen: Korrektur 99, eigen/ssz 100, projekte 100; eigen/ssz und projekte byte-identisch untereinander.</td></tr>
+<tr><td>Unabhängige Reviews</td><td>Zwei Read-only-Reviews (Mathematik und Fitness); Review-Dokument: <a href="../data/proof-atlas/review/totderiv-a4-korrektur.md">data/proof-atlas/review/totderiv-a4-korrektur.md</a>.</td></tr>
+<tr><td>QA</td><td>Versioniertes QA-Skript <a href="../scripts/qa_totderiv_a4_korrektur_page.py">scripts/qa_totderiv_a4_korrektur_page.py</a> (lokale und öffentliche Checks inkl. Browser; Reports versioniert unter <code>data/proof-atlas/qa/</code>).</td></tr></table>
+<p class="small muted">Quellrevision: beweise@<code>b5b44c41028742449ac9ce5bdf80b3219718f2b6</code> · Portal-Seite generiert aus der byte-exakten Originalquelle · Stand der Evidenz: Receipt <code>a4_korrektur_7d005c89_b5b44c4</code>.</p></div></section>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+<script>
+(function(){
+  'use strict';
+  function $(id){return document.getElementById(id);}
+  function num(id){return Number($(id).value);}
+  function fmt(x){
+    if (!isFinite(x)) return String(x);
+    return (Math.round(x * 1024) / 1024).toString();
+  }
+  function vals(){
+    var F=num('F'), q=num('q'), r=num('r'), DF=num('DF'), Dq=num('Dq');
+    var a4=F*q/2;
+    var Da4=(DF*q + F*Dq)/2;
+    var beitragA3=-r*a4;
+    var beitragClosed=q*(-r*F/2);
+    return {F:F,q:q,r:r,DF:DF,Dq:Dq,a4:a4,Da4:Da4,beitragA3:beitragA3,beitragClosed:beitragClosed,
+            diff:beitragA3-beitragClosed};
+  }
+  function renderExplorer(){
+    var v=vals();
+    $('slot-calc').textContent =
+      'a4(F,q) = F*q/2 = (' + fmt(v.F) + ')*(' + fmt(v.q) + ')/2 = ' + fmt(v.a4) + '\n' +
+      'Beitrag in a3: -r*a4 = -(' + fmt(v.r) + ')*(' + fmt(v.a4) + ') = ' + fmt(v.beitragA3) + '\n' +
+      'Entsprechung in a3closed: q*(-r*F/2) = ' + fmt(v.beitragClosed) + '\n' +
+      'Differenz = ' + fmt(v.diff) + (v.diff === 0 ? '  (exakt 0: dyadische Werte, float64-exakt)' : '');
+    renderContour(v);
+    renderPrule(v);
+    renderStepCalc(currentStep);
+  }
+  function renderContour(v){
+    var svg=$('contour-svg');
+    while(svg.firstChild){svg.removeChild(svg.firstChild);}
+    var NS='http://www.w3.org/2000/svg';
+    function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+    var W=640,H=420,pad=40;
+    var pw=W-2*pad, ph=H-2*pad;
+    var lo=-5, hi=5;
+    function X(F){return pad+(F-lo)/(hi-lo)*pw;}
+    function Y(q){return pad+ph-(q-lo)/(hi-lo)*ph;}
+    var N=32, cw=pw/N, ch=ph/N;
+    var maxAbs=0.5;
+    for(var i=0;i<N;i++){
+      for(var j=0;j<N;j++){
+        var F=lo+(hi-lo)*(i+0.5)/N, q=lo+(hi-lo)*(j+0.5)/N;
+        maxAbs=Math.max(maxAbs,Math.abs(F*q/2));
+      }
+    }
+    for(var i2=0;i2<N;i2++){
+      for(var j2=0;j2<N;j2++){
+        var F2=lo+(hi-lo)*(i2+0.5)/N, q2=lo+(hi-lo)*(j2+0.5)/N;
+        var val=F2*q2/2;
+        var t=Math.min(1,Math.abs(val)/maxAbs);
+        var fill = val>0 ? 'rgba(59,130,246,'+(0.12+0.75*t)+')'
+                 : val<0 ? 'rgba(239,68,68,'+(0.12+0.75*t)+')'
+                 : 'rgba(136,136,136,0.25)';
+        svg.appendChild(el('rect',{x:X(lo+(hi-lo)*i2/N),y:Y(lo+(hi-lo)*(j2+1)/N),
+          width:cw+0.5,height:ch+0.5,fill:fill}));
+      }
+    }
+    svg.appendChild(el('line',{x1:pad,y1:Y(0),x2:W-pad,y2:Y(0),stroke:'#888','stroke-width':1}));
+    svg.appendChild(el('line',{x1:X(0),y1:pad,x2:X(0),y2:H-pad,stroke:'#888','stroke-width':1}));
+    function hyperbola(c){
+      var d='';
+      var started=false;
+      for(var k=0;k<=200;k++){
+        var F=lo+(hi-lo)*k/200;
+        if(Math.abs(F)<0.35){started=false;continue;}
+        var q=c/F;
+        if(q<lo||q>hi){started=false;continue;}
+        d+=(started?'L':'M')+X(F).toFixed(2)+' '+Y(q).toFixed(2)+' ';
+        started=true;
+      }
+      return d;
+    }
+    svg.appendChild(el('path',{d:hyperbola(2),fill:'none',stroke:'#1d4ed8','stroke-width':2,'stroke-dasharray':'5 4'}));
+    svg.appendChild(el('path',{d:hyperbola(-2),fill:'none',stroke:'#b91c1c','stroke-width':2,'stroke-dasharray':'5 4'}));
+    svg.appendChild(el('circle',{cx:X(v.F),cy:Y(v.q),r:7,fill:'#111',stroke:'#fff','stroke-width':2}));
+    var t1=el('text',{x:pad+6,y:pad+16,'font-size':12,fill:'#1d4ed8'});
+    t1.textContent='Niveaulinie a4=+1 (F*q=2)';
+    svg.appendChild(t1);
+    var t2=el('text',{x:pad+6,y:pad+32,'font-size':12,fill:'#b91c1c'});
+    t2.textContent='Niveaulinie a4=-1 (F*q=-2)';
+    svg.appendChild(t2);
+    var t3=el('text',{x:W-pad-70,y:H-14,'font-size':12,fill:'#555'});
+    t3.textContent='F (horizontal), q (vertikal)';
+    svg.appendChild(t3);
+    $('contour-note').textContent='Aktuell F='+fmt(v.F)+', q='+fmt(v.q)+': a4='+fmt(v.a4)+
+      (v.a4>0?' (positiv, Quadrant I/III)':v.a4<0?' (negativ, Quadrant II/IV)':' (null, auf dem Achsenkreuz)')+'.';
+  }
+  function renderPrule(v){
+    $('prule-calc').textContent =
+      'Werte: F='+fmt(v.F)+', q='+fmt(v.q)+'; Ableitungen: DF='+fmt(v.DF)+', Dq='+fmt(v.Dq)+'\n' +
+      'D(a4) = (DF*q + F*Dq)/2 = (('+fmt(v.DF)+')*('+fmt(v.q)+') + ('+fmt(v.F)+')*('+fmt(v.Dq)+'))/2 = '+fmt(v.Da4)+'\n' +
+      '(aus den TotDeriv-Axiomen + a4-Definition ableitbar, analog deriv_scale_q2 Z. 120-127; deriv_a3_prule Z. 131-155 wendet hmul auf r*a4 an, T.D(a4) bleibt dort unexpandiert)';
+  }
+  var currentStep=0;
+  function renderStepCalc(idx){
+    var v=vals();
+    var out='';
+    if(idx===0){
+      out='Schritt 1 — Definition mit aktuellen Werten:\na4(F,q) = F*q/2 = ('+fmt(v.F)+')*('+fmt(v.q)+')/2 = '+fmt(v.a4);
+    } else if(idx===1){
+      out='Schritt 2 — Slot-Kontext:\na4(F,q) = '+fmt(v.a4)+' (F-q-Slot); a1(r,q) = -r^2*q/2 mit r='+fmt(v.r)+' = '+fmt(-v.r*v.r*v.q/2)+'\na3 = -p*a1/2 - r*a4 (p frei); a4 geht mit Radialfaktor r='+fmt(v.r)+' ein.';
+    } else if(idx===2){
+      out='Schritt 3 — Beitrag in a3 vs. a3closed:\n-r*a4 = '+fmt(v.beitragA3)+'\nq*(-r*F/2) = '+fmt(v.beitragClosed)+'\nDifferenz = '+fmt(v.diff)+(v.diff===0?' (exakt 0: Ring-Identitaet a3_eq_closed)':'');
+    } else if(idx===3){
+      out='Schritt 4 — Produktregel-Form (aus TotDeriv-Axiomen ableitbar; deriv_a3_prule wendet hmul auf r*a4 an):\nD(a4) = (DF*q + F*Dq)/2 = (('+fmt(v.DF)+')*('+fmt(v.q)+') + ('+fmt(v.F)+')*('+fmt(v.Dq)+'))/2 = '+fmt(v.Da4);
+    } else {
+      out='Schritt 5 — Kernel-Fakten:\na4(aktuelle Werte) = '+fmt(v.a4)+'\nkind=def, Typ Real→Real→Real, Axiome nur propext/Classical.choice/Quot.sound (transitiv); Ganzdatei dieser Fassung kompiliert (Exit 0, STRENG_NANODA als Modul-Fakt referenziert).';
+    }
+    $('step-calc').textContent=out;
+  }
+  function bindSlider(id){ $(id).addEventListener('input',renderExplorer); }
+  ['F','q','r','DF','Dq'].forEach(bindSlider);
+  var player=document.querySelector('.proof-player');
+  if(player){
+    player.addEventListener('proofstep',function(ev){
+      currentStep=ev.detail.index;
+      renderStepCalc(currentStep);
+    });
+  }
+  $('copy-proof').onclick=async function(){
+    var status=$('copy-status');
+    try{
+      await navigator.clipboard.writeText($('lean-proof').textContent);
+      status.textContent='Kopiert.';
+    }catch(e){
+      status.textContent='Kopieren nicht verfügbar.';
+    }
+  };
+  renderExplorer();
+})();
+
+</script>
+</body></html>

@@ -18,7 +18,10 @@
 .rh-controls input[type=range] { width:100%; accent-color:var(--gold); }
 .rh-canvas { width:100%; min-height:280px; display:block; border:1px solid var(--line); border-radius:.9rem; background:var(--surface); transition:background-color .3s ease,border-color .3s ease; }
 .rh-equation { padding:1rem; border-left:3px solid var(--gold); background:color-mix(in srgb,var(--gold-light) 38%,var(--surface)); overflow:auto; }
-.rh-proof-step { position:relative; display:grid; grid-template-columns:2.5rem 1fr; gap:1rem; padding:1.15rem 0; border-bottom:1px solid var(--line); }
+.rh-proof-step { position:relative; display:grid; grid-template-columns:2.5rem minmax(0,1fr); gap:1rem; padding:1.15rem 0; border-bottom:1px solid var(--line); }
+.rh-proof-step > div { min-width:0; }
+.rh-page main p mjx-container,.rh-page main li mjx-container { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; }
+.rh-manuscript-body code { overflow-wrap:anywhere; word-break:break-word; }
 .rh-proof-step:last-child { border-bottom:0; }
 .rh-proof-step .num { width:2.2rem; height:2.2rem; display:grid; place-items:center; border-radius:50%; background:var(--deep); color:var(--bg); font-weight:800; }
 .rh-proof-step.is-active .num { background:var(--gold); color:#111; box-shadow:0 0 0 .35rem color-mix(in srgb,var(--gold) 16%,transparent); }

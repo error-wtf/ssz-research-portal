@@ -464,6 +464,7 @@ end TotDeriv
     items.forEach(function(it){maxAbs=Math.max(maxAbs,Math.abs(it[1]));});
     var cx=320, half=280, rowH=40, top=20;
     function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+    svg.appendChild(el('rect',{x:0,y:0,width:'100%',height:'100%',class:'plot-background'}));
     svg.appendChild(el('line',{x1:cx,y1:10,x2:cx,y2:190,stroke:'#888','stroke-width':1}));
     items.forEach(function(it,i){
       var y=top+i*rowH;
@@ -480,6 +481,7 @@ end TotDeriv
     while(svg.firstChild){svg.removeChild(svg.firstChild);}
     var NS='http://www.w3.org/2000/svg';
     function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+    svg.appendChild(el('rect',{x:0,y:0,width:'100%',height:'100%',class:'plot-background'}));
     var W=640,H=360,padL=60,padR=20,padT=20,padB=40;
     var pw=W-padL-padR, ph=H-padT-padB;
     var rMin=-10,rMax=10;

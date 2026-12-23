@@ -1256,7 +1256,13 @@
     element.dataset.explained = "true";
     const text = element.textContent.replace(/\s+/g, " ").trim();
     const heading = headingFor(element);
-    const rule = ruleForFormula(text, heading);
+    const rule = ruleForFormula(text, heading) || {
+      title: `Quantitative statement for ${heading || "this section"}`,
+      purpose: `This displayed relation is the quantitative step used by the surrounding ${heading || "discussion"}.`,
+      reading: "Read equality signs from left to right, keep definitions fixed, and check that every additive term has the same units.",
+      meaning: "The equation makes the prose testable within its declared inputs and domain.",
+      limit: "Its conclusion is no broader than the assumptions and domain stated in the surrounding section."
+    };
     const page = location.pathname.split("/").pop() || "index.html";
     const details = explainerDetails("formula", rule.title, [
       ["Purpose", rule.purpose],

@@ -1,0 +1,25 @@
+=== BrokenTarget ===
+exitCode=1
+BrokenTarget.lean:63:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp_hasDerivAt t (ContinuousLinearMap.hasFDerivAt reCLM) hd
+ has type
+  HasDerivAt (fun x => (X (↑x * I)).re) (-(deriv X (↑t * I)).im) t
+but is expected to have type
+  HasDerivAt A (deriv X (↑t * I)).im t
+BrokenTarget.lean:68:18: error: Type mismatch
+  HasDerivAt.deriv (A_derivative v)
+has type
+  deriv A v = (deriv X (↑v * I)).im
+but is expected to have type
+  deriv A v = -(deriv X (↑v * I)).im
+'RHPhaseParity.localLog_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.localLog_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.log_norm_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.phase_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.A_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.X_deriv_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.A_derivative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHPhaseParity.A_second' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHPhaseParity.P_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHPhaseParity.laguerre_boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHPhaseParity.laguerre_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

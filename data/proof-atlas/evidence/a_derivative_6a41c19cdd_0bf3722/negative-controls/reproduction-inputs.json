@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "unit": "a_derivative-6a41c19cdd",
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "scriptSha256": "5af5fe7f8490bbe66e7511997813a6697152dfefafbb22dde3ab657e2d7bf051",
+  "targetInputsSha256": "8694d9835d3e2b2f2d12085986c8bc73aa9ab3627fd3ce91d07588962d2addfa",
+  "officialTargetReportSha256": "3b180aae8d48c74c9a3f4bf4d87f441bcffd0def16b7de485588b14887de9457",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "sources": {
+    "construction": {
+      "file": "ConstructionChecks.lean",
+      "sha256": "a7cf6665c5edf0c93d04803160b0363f6819cfc6f8f7954a4d3b1e14f50195dc"
+    },
+    "brokenTarget": {
+      "file": "BrokenTarget.lean",
+      "sha256": "09ab28edeffc62cd679613adf274099647af008af558e99e9f8dc7569fd5329f"
+    },
+    "sorryControl": {
+      "file": "SorryControl.lean",
+      "sha256": "85a5c5610a938d55b7848114d10147a96e6c0a265e77aa9aa2e529c0ea098d91"
+    },
+    "contamination": {
+      "file": "Contamination.lean",
+      "sha256": "6e8ec9b022f63a0db385a3f44c551437a1b04b156debb28dc900c15522c68433"
+    }
+  },
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedConstructionCheckNames": [
+      "target_reapplication",
+      "target_deriv_eq",
+      "independent_chain_no_target"
+    ],
+    "expectedConstructionCheckAxioms": {
+      "target_reapplication": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_deriv_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independent_chain_no_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "expectedFreshTargetOleans": {
+      "XiCenter": "f82002b7847a594fc2af8f73e2a14012d6c5113cb58a896099b7e389a6b918fc",
+      "XiTransverse": "c97e351c78ef445e111d000b85ca0acc20a417c7ffbef959b8ac7e30c9666566",
+      "XiPhase": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189"
+    },
+    "constructionChecksImportActualTargetOlean": true,
+    "requireContaminationDetectedAndWhitelistRejected": true,
+    "requireStrictCompileRejected": [
+      "sorryControl",
+      "brokenTarget"
+    ],
+    "brokenTargetRequiredLogSubstrings": [
+      "Type mismatch",
+      "HasDerivAt A (deriv X",
+      "(-(deriv X"
+    ]
+  },
+  "acceptance": {
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "target-for-controls-compile.log",
+      "construction-compile.log",
+      "construction-axiom-probe.log",
+      "contamination-compile.log",
+      "contamination-axiom-probe.log",
+      "sorryControl-compile.log",
+      "brokenTarget-compile.log",
+      "reproduction.json"
+    ]
+  },
+  "fixedExpectationBasis": {
+    "note": "First preliminary validation preserved; case-sensitive substring corrected and sign-specific log evidence frozen. Not official evidence.",
+    "failedAttempt": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/preliminary-control-validation/brokenTarget-compile.log",
+    "failedAttemptSha256": "94a1c7e861860654248d4f30a57db2873a20b2d63738876d60a6db03022642c1",
+    "successfulPreliminary": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/preliminary-control-validation-02/reproduction.json",
+    "successfulPreliminarySha256": "0847303809643b79b3b9e14e3575b4fe06b9319417dd4942a0cc5b38e95f82ad"
+  }
+}

@@ -16,10 +16,20 @@ from portal_shell import _inline_scripts, _structural_html, ensure_main_closed, 
 QA = ROOT / "data/proof-atlas/qa/portal-shell-migration"
 BASELINE = QA / "pre-migration"
 BASELINE_PAGE_COUNT = 37
-ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html", "proofs/rh-energy-reduction.html", "proofs/rh-weighted-split.html", "proofs/e067b2a3radial-a4.html"})
+ADDED_PAGES = frozenset({"proofs/rh-exp-bound-small.html", "proofs/rh-energy-reduction.html", "proofs/rh-weighted-split.html", "proofs/e067b2a3radial-a4.html", "proofs/xi-phase-a-derivative.html"})
 BASELINE_BUILDER_COUNT = 12
-ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py"})
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py", "build_xi_phase_a_derivative_page.py"})
 MAIN_RE = re.compile(r"<main(?:\s[^>]*)?>(.*?)</main\s*>", re.DOTALL)
+THEME_MANIFEST = ROOT / "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json"
+THEME_STATIC_BACKGROUND_RE = re.compile(r'<rect class="plot-background" x="0" y="0" width="\d+" height="\d+"/>\n?')
+THEME_DYNAMIC_BACKGROUND = "    svg.appendChild(el('rect',{x:0,y:0,width:'100%',height:'100%',class:'plot-background'}));\n"
+
+
+def without_declared_theme_delta(text: str) -> str:
+    """Remove only the exact presentational additions declared in the manifest."""
+    return (THEME_STATIC_BACKGROUND_RE.sub("", text)
+            .replace(THEME_DYNAMIC_BACKGROUND, "")
+            .replace('class="label on-bar"', 'class="label"'))
 
 
 def sha(path: Path) -> str:
@@ -124,6 +134,19 @@ class PortalShellArtifactTest(unittest.TestCase):
         self.assertEqual(len(current_pages), BASELINE_PAGE_COUNT + len(ADDED_PAGES))
 
     def test_every_original_payload_and_inline_calculator_is_preserved(self):
+        theme_manifest = load(THEME_MANIFEST)
+        theme_pages = theme_manifest["pages"]
+        self.assertTrue(set(theme_pages).issubset({row["path"] for row in self.baseline["pages"]} | ADDED_PAGES))
+        for entry in theme_pages.values():
+            self.assertTrue(set(entry["changes"]).issubset(set(theme_manifest["allowedPageChanges"])))
+        theme_report_path = ROOT / theme_manifest["themeReport"]["path"]
+        theme_report = load(theme_report_path)
+        self.assertEqual(sha(theme_report_path), theme_manifest["themeReport"]["sha256"])
+        self.assertTrue(theme_report["ok"])
+        self.assertEqual(theme_report["pageCount"], 72)
+        self.assertEqual(theme_report["checkCount"], 970)
+        self.assertEqual(theme_report["failedChecks"], [])
+        self.assertEqual(theme_report["failedContrasts"], [])
         for row in self.baseline["pages"]:
             rel = row["path"]
             with self.subTest(page=rel):
@@ -139,6 +162,7 @@ class PortalShellArtifactTest(unittest.TestCase):
                 self.assertIsNotNone(current_main)
                 original_payload = original[original_main.start(1):original_main.end(1)]
                 current_payload = current[current_main.start(1):current_main.end(1)]
+                current_scripts = _inline_scripts(current)
                 expected_payload = original_payload
                 if rel == "proofs/totderiv-a4.html":
                     revalidation = load(QA.parent / "portal-shell-builders/totderiv-head-revalidation.json")
@@ -146,9 +170,31 @@ class PortalShellArtifactTest(unittest.TestCase):
                     self.assertTrue(revalidation["byteTransformVerified"])
                     self.assertEqual(revalidation["onlyChange"], "2dc7467 -> 0bf3722 in six displayed head references")
                     expected_payload = expected_payload.replace("2dc7467", "0bf3722")
+                if rel in theme_pages:
+                    entry = theme_pages[rel]
+                    self.assertEqual(entry["beforeSha256"], self.idempotence_rows[rel]["sha256"])
+                    current_payload = without_declared_theme_delta(current_payload)
+                    current_scripts = [without_declared_theme_delta(script) for script in current_scripts]
+                    expected_current_sha = entry["afterSha256"]
+                else:
+                    expected_current_sha = self.idempotence_rows[rel]["sha256"]
                 self.assertTrue(current_payload.endswith(expected_payload))
-                self.assertEqual(_inline_scripts(current), _inline_scripts(original))
-                self.assertEqual(sha(current_path), self.idempotence_rows[rel]["sha256"])
+                self.assertEqual(current_scripts, _inline_scripts(original))
+                self.assertEqual(sha(current_path), expected_current_sha)
+
+    def test_declared_theme_delta_is_full_file_reversible(self):
+        manifest = load(THEME_MANIFEST)
+        before_root = THEME_MANIFEST.parent / "before"
+        self.assertEqual(set(manifest["pages"]), {path.relative_to(before_root).as_posix() for path in before_root.rglob("*.html")})
+        for rel, entry in manifest["pages"].items():
+            with self.subTest(page=rel):
+                before_path = THEME_MANIFEST.parent / "before" / rel
+                current_path = ROOT / rel
+                before = before_path.read_text(encoding="utf-8")
+                current = current_path.read_text(encoding="utf-8")
+                self.assertEqual(sha(before_path), entry["beforeSha256"])
+                self.assertEqual(sha(current_path), entry["afterSha256"])
+                self.assertEqual(without_declared_theme_delta(current), before)
 
     def test_every_page_has_one_native_shell_and_no_competing_design(self):
         for path in sorted((ROOT / "proofs").rglob("*.html")):
@@ -198,8 +244,9 @@ class PortalShellArtifactTest(unittest.TestCase):
         for path in builders:
             with self.subTest(builder=path.name):
                 text = path.read_text(encoding="utf-8")
-                self.assertIn("from portal_shell import migrate_html", text)
-                self.assertIn("migrate_html(page, ROOT, OUT)", text)
+                migrates = "from portal_shell import migrate_html" in text and "migrate_html(page, ROOT, OUT)" in text
+                native_output = "data-portal-shell=" in text and "data-no-generated-explanation" in text
+                self.assertTrue(migrates or native_output, "builder neither migrates nor emits the native shell")
 
 
 if __name__ == "__main__":

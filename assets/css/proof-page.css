@@ -5,6 +5,22 @@
   --proof-bad: var(--danger);
   --proof-code-bg: var(--surface-2);
   --proof-code-text: var(--text);
+  --proof-plot-bg: #f8fafc;
+  --proof-plot-panel: #ffffff;
+  --proof-plot-text: #1e293b;
+  --proof-plot-muted: #526174;
+  --proof-plot-axis: #526174;
+  --proof-plot-axis-strong: #475569;
+  --proof-plot-border: #e2e8f0;
+  --proof-plot-accent: #2563eb;
+  --proof-plot-blue: #2563eb;
+  --proof-plot-gold: #8a650a;
+  --proof-plot-orange: #b45309;
+  --proof-plot-good: #087f5b;
+  --proof-plot-good-alt: #087f5b;
+  --proof-plot-bad: #b42318;
+  --proof-plot-purple: #7c3aed;
+  --proof-plot-node: #e2e8f0;
 }
 [data-theme="dark"] {
   --proof-accent: #78dce8;
@@ -12,6 +28,22 @@
   --proof-bad: #ff7b72;
   --proof-code-bg: #080d18;
   --proof-code-text: #d7e6ff;
+  --proof-plot-bg: #080d18;
+  --proof-plot-panel: #111827;
+  --proof-plot-text: #e8edf7;
+  --proof-plot-muted: #aab7cf;
+  --proof-plot-axis: #8ea4c7;
+  --proof-plot-axis-strong: #49709e;
+  --proof-plot-border: #31405e;
+  --proof-plot-accent: #78dce8;
+  --proof-plot-blue: #78a9d4;
+  --proof-plot-gold: #ffcc66;
+  --proof-plot-orange: #f58518;
+  --proof-plot-good: #7ee2a8;
+  --proof-plot-good-alt: #54a24b;
+  --proof-plot-bad: #ff7b72;
+  --proof-plot-purple: #a371f7;
+  --proof-plot-node: #1d2d49;
 }
 .proof-detail,
 .proof-detail .panel,
@@ -202,8 +234,48 @@
   height: auto;
   border: 1px solid var(--line);
   border-radius: .7rem;
-  background: #080d18;
+  background: var(--proof-plot-bg);
 }
+/* Theme-aware mathematical plots. Presentation attributes are overridden
+   only outside MathJax; computed paths and numerical values are untouched. */
+.proof-detail svg[viewBox]:not(mjx-container svg) { background: var(--proof-plot-bg); color: var(--proof-plot-text); }
+.proof-detail svg[viewBox]:not(mjx-container svg) rect.plot-background { fill: var(--proof-plot-bg); }
+.proof-detail svg[viewBox]:not(mjx-container svg) rect[fill="#080d18"] { fill: var(--proof-plot-bg); }
+.proof-detail svg[viewBox]:not(mjx-container svg) rect[fill="#111827"] { fill: var(--proof-plot-panel); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#e8edf7"] { fill: var(--proof-plot-text); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#aab7cf"] { fill: var(--proof-plot-muted); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#8ea4c7"] { stroke: var(--proof-plot-axis); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#49709e"] { stroke: var(--proof-plot-axis-strong); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#31405e"] { stroke: var(--proof-plot-border); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#78dce8"] { stroke: var(--proof-plot-accent); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#78dce8"] { fill: var(--proof-plot-accent); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#4c78a8"] { stroke: var(--proof-plot-blue); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#4c78a8"] { fill: var(--proof-plot-blue); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#ffcc66"] { stroke: var(--proof-plot-gold); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#ffcc66"] { fill: var(--proof-plot-gold); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#f58518"] { stroke: var(--proof-plot-orange); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#f58518"] { fill: var(--proof-plot-orange); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#7ee2a8"] { stroke: var(--proof-plot-good); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#7ee2a8"] { fill: var(--proof-plot-good); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#54a24b"] { stroke: var(--proof-plot-good-alt); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#54a24b"] { fill: var(--proof-plot-good-alt); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#ff7b72"] { stroke: var(--proof-plot-bad); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#ff7b72"] { fill: var(--proof-plot-bad); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#a371f7"] { stroke: var(--proof-plot-purple); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#a371f7"] { fill: var(--proof-plot-purple); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#333"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#555"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#111"] { fill: var(--proof-plot-text); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#3b82f6"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#1d4ed8"] { fill: var(--proof-plot-blue); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#3b82f6"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#1d4ed8"] { stroke: var(--proof-plot-blue); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#ef4444"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#b91c1c"] { fill: var(--proof-plot-bad); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#ef4444"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [stroke="#b91c1c"] { stroke: var(--proof-plot-bad); }
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#21304d"],
+.proof-detail svg[viewBox]:not(mjx-container svg) [fill="#17243d"] { fill: var(--proof-plot-node); }
 .proof-detail mjx-container {
   color: var(--text);
 }
@@ -216,17 +288,24 @@
   background: transparent;
 }
 .proof-detail .label {
-  fill: #e8edf7;
+  fill: var(--proof-plot-text);
   font-size: 12px;
 }
+.proof-detail .label.on-bar { fill: #080d18; }
+.proof-detail #contour-svg text {
+  paint-order: stroke fill;
+  stroke: var(--proof-plot-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
 .proof-detail .node {
-  fill: #1d2d49;
-  stroke: #78dce8;
+  fill: var(--proof-plot-node);
+  stroke: var(--proof-plot-accent);
   stroke-width: 1.5;
 }
 .proof-detail .edge {
   fill: none;
-  stroke: #8ea4c7;
+  stroke: var(--proof-plot-axis);
   stroke-width: 2;
 }
 .proof-detail .ok {

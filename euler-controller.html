@@ -5,15 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.ico">
 <title>SSZ · Dual Euler Transformation Controller (V26/V27)</title>
+<script defer src="assets/js/theme.js"></script>
 <style>
   :root {
-    --bg: #0e1116; --panel: #161b22; --border: #30363d;
-    --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --bg: #f8fafc; --panel: #ffffff; --border: #e2e8f0; --header-bg: #ffffff;
+    --fg: #1e293b; --muted: #526174; --accent: #2563eb; --control-bg: #f1f5f9; --button-bg: #e2e8f0;
+    --ok: #087f5b; --warn: #8a650a; --err: #b42318; --gold: #8a650a; --purple: #7c3aed;
+    --hover-bg: rgba(37,99,235,0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1116; --panel: #161b22; --border: #30363d; --header-bg: #0b0e12;
+    --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --control-bg: #0d1117; --button-bg: #21262d;
     --ok: #3fb950; --warn: #d29922; --err: #f85149; --gold: #e3b341; --purple: #a371f7;
+    --hover-bg: rgba(255,255,255,0.04);
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.45; }
-  header { padding: 18px 24px; border-bottom: 1px solid var(--border); background: #0b0e12; }
+  header { padding: 18px 24px; border-bottom: 1px solid var(--border); background: var(--header-bg); }
   header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
   header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
   main { max-width: 1180px; margin: 20px auto; padding: 0 20px 40px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 18px; }
@@ -24,38 +32,52 @@
   .ctrl label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; gap: 8px; }
   .ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
   .ctrl input[type=number], .ctrl select {
-    background: #0d1117; color: var(--fg); border: 1px solid var(--border); border-radius: 6px;
+    background: var(--control-bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px;
     padding: 5px 8px; font-size: 0.84rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
   .row label { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
   .btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-  button { background: #21262d; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer; }
+  button { background: var(--button-bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer; }
   button:hover { border-color: var(--accent); }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
   @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  .metric { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+  .metric { background: var(--control-bg); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
   .metric .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .metric .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.98rem; margin-top: 2px; word-break: break-all; }
   .metric .sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
   .ok { color: var(--ok); } .warn { color: var(--warn); } .err { color: var(--err); } .gold { color: var(--gold); } .purple { color: var(--purple); }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--border); background: #0d1117; margin-left: 6px; }
-  svg { width: 100%; height: auto; display: block; background: #0d1117; border: 1px solid var(--border); border-radius: 8px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--border); background: var(--control-bg); margin-left: 6px; }
+  svg { width: 100%; height: auto; display: block; background: var(--control-bg); border: 1px solid var(--border); border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   th, td { border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: right; }
   th:first-child, td:first-child { text-align: left; }
   tr.sel { background: rgba(88,166,255,0.14); }
-  tr:hover { background: rgba(255,255,255,0.04); cursor: pointer; }
+  tr:hover { background: var(--hover-bg); cursor: pointer; }
   .note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); }
-  .scroll { max-height: 220px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; }
+  .scroll { max-height: 220px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--control-bg); }
+  svg [stroke="#30363d"] { stroke: var(--border); }
+  svg [fill="#21262d"] { fill: var(--button-bg); }
+  svg [stroke="#8b949e"] { stroke: var(--muted); }
+  svg [fill="#8b949e"] { fill: var(--muted); }
+  svg [stroke="#58a6ff"] { stroke: var(--accent); }
+  svg [fill="#58a6ff"] { fill: var(--accent); }
+  svg [stroke="#3fb950"] { stroke: var(--ok); }
+  svg [fill="#3fb950"] { fill: var(--ok); }
+  svg [stroke="#f85149"] { stroke: var(--err); }
+  svg [fill="#f85149"] { fill: var(--err); }
+  svg [stroke="#e3b341"] { stroke: var(--gold); }
+  svg [fill="#e3b341"] { fill: var(--gold); }
+  svg [stroke="#a371f7"] { stroke: var(--purple); }
+  svg [fill="#a371f7"] { fill: var(--purple); }
 </style>
 </head>
 <body>
 <header>
   <h1>SSZ · Dual Euler Transformation Controller (V26/V27)</h1>
   <p>Vollständig offline · Rückführbar auf <code>V26_SagnacClosure/</code> (V26 + V27 diskrete Ticks, diophantische Schließung &amp; rationale Boostgruppe · 0 <code>sorry</code>)</p>
-  <p style="margin:8px 0 0;font-size:0.85rem"><a href="index.html" style="color:var(--accent)">← Portal-Übersicht</a> · <a href="proofs.html" style="color:var(--accent)">Proofs</a> · <a href="proof-atlas.html" style="color:var(--accent)">Proof Atlas</a></p>
+  <p style="margin:8px 0 0;font-size:0.85rem"><a href="index.html" style="color:var(--accent)">← Portal-Übersicht</a> · <a href="proofs.html" style="color:var(--accent)">Proofs</a> · <a href="proof-atlas.html" style="color:var(--accent)">Proof Atlas</a> · <button type="button" data-theme-toggle aria-pressed="false" aria-label="Zum dunklen Theme wechseln">◐ Theme</button></p>
 </header>
 <main>
   <section class="card">

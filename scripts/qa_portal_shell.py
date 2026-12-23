@@ -101,12 +101,17 @@ def main() -> int:
                 controls = computed("main.proof-detail .controls", ["padding", "borderTopWidth", "backgroundColor"])
                 if controls is not None:
                     check("computed-controls-reset", controls == {"padding": "0px", "borderTopWidth": "0px", "backgroundColor": "rgba(0, 0, 0, 0)"}, controls)
+                dark_theme = page.evaluate("document.documentElement.dataset.theme") == "dark"
+                expected_node = ({"fill": "rgb(29, 45, 73)", "stroke": "rgb(120, 220, 232)", "strokeWidth": "1.5px"} if dark_theme else
+                                 {"fill": "rgb(226, 232, 240)", "stroke": "rgb(37, 99, 235)", "strokeWidth": "1.5px"})
+                expected_edge = ({"fill": "none", "stroke": "rgb(142, 164, 199)", "strokeWidth": "2px"} if dark_theme else
+                                 {"fill": "none", "stroke": "rgb(82, 97, 116)", "strokeWidth": "2px"})
                 node = computed("main.proof-detail .node", ["fill", "stroke", "strokeWidth"])
                 if node is not None:
-                    check("computed-node-restored", node == {"fill": "rgb(29, 45, 73)", "stroke": "rgb(120, 220, 232)", "strokeWidth": "1.5px"}, node)
+                    check("computed-node-restored", node == expected_node, {"expected": expected_node, "actual": node})
                 edge = computed("main.proof-detail .edge", ["fill", "stroke", "strokeWidth"])
                 if edge is not None:
-                    check("computed-edge-restored", edge == {"fill": "none", "stroke": "rgb(142, 164, 199)", "strokeWidth": "2px"}, edge)
+                    check("computed-edge-restored", edge == expected_edge, {"expected": expected_edge, "actual": edge})
                 header_cell = computed("main.proof-detail th", ["position", "textTransform", "letterSpacing"])
                 if header_cell is not None:
                     check("computed-table-header-static", header_cell == {"position": "static", "textTransform": "none", "letterSpacing": "normal"}, header_cell)

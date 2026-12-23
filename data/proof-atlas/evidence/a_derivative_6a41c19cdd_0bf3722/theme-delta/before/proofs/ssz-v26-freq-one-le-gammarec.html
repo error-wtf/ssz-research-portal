@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico">
+<title>one_le_gammaRec – interaktiver AM-GM-Beweis (γ ≥ 1)</title>
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<nav class="breadcrumbs small" aria-label="Breadcrumb">
+  <a href="../index.html">Overview</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span>
+  <a href="../proofs.html#domains">Euler &amp; Sagnac</a><span aria-hidden="true">→</span>
+  <a href="../proof-atlas.html">DynamicReciprocalFrequencyReconstruction.lean</a><span aria-hidden="true">→</span>
+  <span aria-current="page">SSZ.V26.Freq.one_le_gammaRec</span>
+</nav>
+<nav class="small"><a href="../proofs.html">← Proofs-Bibliothek</a> · <a href="../proof-atlas.html">Proof Atlas</a> · <a href="../index.html">Portal-Übersicht</a> · <a href="ssz-v26-freq-betarec-sq-add-drec-sq.html">Schwester-Seite β²+D²=1</a></nav>
+<header id="theorem-detail"><span class="badge">KERNEL_AUDITED · UNBEDINGT IM FORMALEN KONTEXT</span>
+<h1><code>SSZ.V26.Freq.one_le_gammaRec</code></h1>
+<p class="muted">Eigene Beweisseite · beweise@<code>0bf3722</code> · DynamicReciprocalFrequencyReconstruction.lean:111–126<br>
+Quell-SHA-256: <code>b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82</code></p>
+<p><a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean#L111-L126">Original-Lean-Quelle</a> · <a href="../data/proof-atlas/kernel-exports/ssz_v26_freq_one_le_gammarec.jsonl">Kernel-Export (Pin)</a> · <a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/receipt.json">Prüf-Receipt</a> · <a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/reproduction.json">Reproduktion Lauf 1</a> · <a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run2/reproduction.json">Lauf 2</a></p></header>
+
+<section class="panel"><h2>1. Exakte Aussage, Voraussetzungen und Definitionen</h2>
+<pre>theorem one_le_gammaRec : 1 ≤ gammaRec R := by
+  have hsqrt_mul : Real.sqrt (R.fPlus * R.fMinus) =
+      Real.sqrt R.fPlus * Real.sqrt R.fMinus :=
+    Real.sqrt_mul (le_of_lt R.hfPlus) R.fMinus
+  have hsq1 : (Real.sqrt R.fPlus) ^ 2 = R.fPlus := Real.sq_sqrt (le_of_lt R.hfPlus)
+  have hsq2 : (Real.sqrt R.fMinus) ^ 2 = R.fMinus := Real.sq_sqrt (le_of_lt R.hfMinus)
+  have hamgm : 2 * Real.sqrt (R.fPlus * R.fMinus) ≤ R.fPlus + R.fMinus := by
+    rw [hsqrt_mul]
+    have hnonneg : 0 ≤ (Real.sqrt R.fPlus - Real.sqrt R.fMinus) ^ 2 := by positivity
+    nlinarith
+  rw [gammaRec_eq_div R]
+  apply (one_le_div (by linarith [R.hf0] : 0 &lt; 2 * R.f0)).mpr
+  calc
+    (2 : ℝ) * R.f0 = 2 * Real.sqrt (R.fPlus * R.fMinus) := by
+      rw [sqrt_fPlus_fMinus R]
+    _ ≤ R.fPlus + R.fMinus := hamgm</pre>
+<p class="formula">Behauptung: 1 ≤ γ &nbsp; mit &nbsp; γ = (f₊+f₋)/(2√(f₊·f₋)).</p>
+<p>Die Struktur <code>RecipDoppler</code> (Zeilen 35–42) liefert <code>0 &lt; fPlus</code>,
+<code>0 &lt; fMinus</code>, <code>0 &lt; f0</code> und <code>fPlus * fMinus = f0 ^ 2</code>.
+Die Definition <code>gammaRec</code> steht in Zeile 50.</p>
+<p><strong>Abhängigkeiten dieses Beweises (ehrlich abgegrenzt):</strong> Verwendet werden
+<code>hfPlus</code>, <code>hfMinus</code> und <code>hf0</code> direkt sowie die Schwester-Theoreme
+<code>gammaRec_eq_div</code> und <code>sqrt_fPlus_fMinus</code>. Über
+<code>sqrt_fPlus_fMinus</code> (dessen Beweis <code>R.hprod</code> benutzt) geht die
+Produktidentität f₊·f₋ = f₀² <strong>transitiv</strong> in diesen Beweis ein — anders als bei der
+Schwester-Einheit <a href="ssz-v26-freq-betarec-sq-add-drec-sq.html">β²+D²=1</a>, die ohne
+<code>hf0</code>/<code>hprod</code> auskommt. <code>fSum_pos</code> wird hier nicht verwendet.
+Die Doppler-Beziehung bleibt dennoch eine <strong>angenommene Strukturhypothese</strong>, keine
+aus der Physik abgeleitete Aussage.</p>
+<h3>Elaborierter Typ (Kernel-Export, trustLevel 0)</h3>
+<pre>∀ (R : SSZ.V26.Freq.RecipDoppler), Real.instLE.le 1 (SSZ.V26.Freq.gammaRec R)</pre>
+<table><tr><th>Prüfung</th><th>Evidenz</th></tr>
+<tr><td>Frischer Compile</td><td>Zielmodul + direkte Importabhängigkeit, <code>-DwarningAsError=true</code>, Exit 0, <a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/compile.log">compile.log</a> (endet <code>ENDE 0</code>)</td></tr>
+<tr><td>Kernel/Typ</td><td>Elaborierter Typ, typeDeps/proofDeps und Axiome im <a href="../data/proof-atlas/kernel-exports/ssz_v26_freq_one_le_gammarec.jsonl">Pin-Record</a>; Erzeugung durch <code>scripts/export_kernel_deps.lean</code> mit trustLevel 0</td></tr>
+<tr><td>Axiome</td><td>Genau <code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code>; Ziel-voran-Probe über alle 41 Theoreme/Lemmata des Moduls, 41/41 abgedeckt, kein <code>sorryAx</code>: <a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/axiom-probe.log">axiom-probe.log</a></td></tr>
+<tr><td>Reproduktion</td><td>Zwei unabhängige Invocationen von <a href="../scripts/reproduce_v26_freq_onele_unit.py">reproduce_v26_freq_onele_unit.py</a>: alle fünf Textartefakte byte-identisch, beide Olean-Hashes identisch, Zielrecord deep-JSON-gleich mit dem Pin</td></tr>
+<tr><td>Mathematischer Review</td><td><span class="ok">Herleitung unabhängig geprüft</span>; <a href="../data/proof-atlas/review/v26-freq-onele.md">Review mit Schema-2-Integritätsaudit</a> und <a href="../data/proof-atlas/review/v26-freq-onele-principles.csv">achtzeiligem Goldset</a></td></tr></table></section>
+
+<section id="visualization"><h2>2. Interaktive Veranschaulichung: arithmetisches vs. geometrisches Mittel</h2><div class="panel">
+<p>Parametrisierung wie auf der Schwester-Seite: <span class="formula">u = f₊/f₋ &gt; 0</span>,
+<span class="formula">f₊ = f₀·√u, f₋ = f₀/√u</span>. Dann ist das geometrische Mittel
+<span class="formula">G = √(f₊·f₋) = f₀</span> und das arithmetische Mittel
+<span class="formula">A = (f₊+f₋)/2</span>, also <span class="formula">γ = A/G = (u+1)/(2√u)</span>.
+Der Beweis ist genau die AM-GM-Ungleichung <span class="formula">2G ≤ f₊+f₋</span>, äquivalent zu
+<span class="formula">(√f₊ − √f₋)² = f₊+f₋ − 2G ≥ 0</span>. Die Balken vergleichen beide Seiten;
+die Differenz wird live aus den Frequenzen nachgerechnet, nicht aus der Behauptung gewonnen.</p>
+<div class="controls">
+<label>log₂(u) <input id="logu" type="range" min="-4" max="4" step="0.05" value="2"></label>
+<label>f₀ <input id="f0" type="range" min="1" max="20" step="0.5" value="10"> Hz</label>
+</div>
+<div class="controls">
+<button data-preset="0">u=1 (Gleichheit)</button><button data-preset="1">u=2</button><button data-preset="2">u=4</button>
+<button data-preset="-1">u=1/2</button><button data-preset="-2">u=1/4</button>
+<span class="small muted">γ(u) = γ(1/u): die Presets u und 1/u liefern denselben Lorentzfaktor.</span>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Balkenvergleich 2G gegen f Plus f Minus">
+<text x="20" y="80" class="label">2·G = 2·√(f₊·f₋) = 2·f₀</text>
+<rect id="bar-g" x="20" y="95" width="100" height="34" fill="#78dce8"/>
+<text id="label-g" x="20" y="150" class="label"></text>
+<text x="20" y="185" class="label">f₊ + f₋ = 2·A</text>
+<rect id="bar-s" x="20" y="200" width="100" height="34" fill="#7ee2a8"/>
+<text id="label-s" x="20" y="255" class="label"></text>
+<line x1="20" y1="275" x2="500" y2="275" stroke="#8ea4c7"/>
+</svg>
+<pre id="calc" class="viz-output"></pre>
+<p class="small">Synchronisation mit dem Proof Player: <span id="step-formula" class="formula">Schritt 1: Wurzelprodukt spalten</span></p>
+</div></section>
+
+<section id="proof-player" class="proof-player"><h2>3. Vollständige Herleitung mit Proof Player (5 Schritte)</h2><div class="panel">
+<p class="small muted">Die Schritte folgen der tatsächlichen Taktikfolge des Lean-Beweises; jede Formel
+ist das tatsächliche Zwischenziel, es werden keine formalen Ziele erfunden.</p>
+<div class="controls"><button id="prev">◀ Zurück</button><button id="next">Weiter ▶</button><button id="play">Automatisch ▶</button><button id="reset">↺ Neustart</button><button id="fullscreen">Vollbild</button><label>Tempo <input id="speed" type="range" min="500" max="4000" step="100" value="1800"></label><span id="step-count"></span></div>
+<input id="step-slider" type="range" min="0" max="4" value="0" style="width:100%" aria-label="Beweisschritt">
+<article class="step" data-formula="Schritt 1: √(f₊·f₋) = √f₊ · √f₋"><h3>1. Das Wurzelprodukt spalten</h3>
+<p class="formula">hsqrt_mul: √(f₊·f₋) = √f₊ · √f₋</p>
+<p><code>Real.sqrt_mul (le_of_lt R.hfPlus) R.fMinus</code> spaltet die Wurzel des Produkts —
+zulässig wegen <code>0 ≤ f₊</code>. Die Visualisierung zeigt ab hier G = √f₊·√f₋ = f₀.</p>
+<pre>have hsqrt_mul : Real.sqrt (R.fPlus * R.fMinus) =
+    Real.sqrt R.fPlus * Real.sqrt R.fMinus :=
+  Real.sqrt_mul (le_of_lt R.hfPlus) R.fMinus</pre></article>
+<article class="step" data-formula="Schritt 2: (√f₊)² = f₊ und (√f₋)² = f₋"><h3>2. Die Wurzelquadrate auflösen</h3>
+<p class="formula">hsq1: (√f₊)² = f₊ &nbsp;·&nbsp; hsq2: (√f₋)² = f₋</p>
+<p><code>Real.sq_sqrt</code> mit den Positivitätshypothesen liefert die beiden Quadrier-Identitäten,
+die <code>nlinarith</code> im nächsten Schritt verbraucht.</p>
+<pre>have hsq1 : (Real.sqrt R.fPlus) ^ 2 = R.fPlus := Real.sq_sqrt (le_of_lt R.hfPlus)
+have hsq2 : (Real.sqrt R.fMinus) ^ 2 = R.fMinus := Real.sq_sqrt (le_of_lt R.hfMinus)</pre></article>
+<article class="step" data-formula="Schritt 3: AM-GM-Kern 2√(f₊·f₋) ≤ f₊+f₋"><h3>3. Der AM-GM-Kern: ein Quadrat ist nichtnegativ</h3>
+<p class="formula">hamgm: 2·√(f₊·f₋) ≤ f₊ + f₋</p>
+<p>Nach <code>rw [hsqrt_mul]</code> lautet das Ziel 2·√f₊·√f₋ ≤ f₊+f₋. Mit
+<code>hnonneg : 0 ≤ (√f₊ − √f₋)²</code> (<code>positivity</code>) und <code>nlinarith</code>
+(unter Verwendung von hsq1/hsq2) folgt es aus
+<span class="formula">(√f₊−√f₋)² = f₊+f₋−2√f₊√f₋ ≥ 0</span>. Genau diese Differenz zeigt der
+Balkenvergleich in der Visualisierung.</p>
+<pre>have hamgm : 2 * Real.sqrt (R.fPlus * R.fMinus) ≤ R.fPlus + R.fMinus := by
+  rw [hsqrt_mul]
+  have hnonneg : 0 ≤ (Real.sqrt R.fPlus - Real.sqrt R.fMinus) ^ 2 := by positivity
+  nlinarith</pre></article>
+<article class="step" data-formula="Schritt 4: γ in dividierter Form — Ziel 2·f₀ ≤ f₊+f₋"><h3>4. Auf die dividierte Form wechseln (hier geht f₀ ein)</h3>
+<p class="formula">Ziel nach rw [gammaRec_eq_div R] und one_le_div: 2·f₀ ≤ f₊ + f₋</p>
+<p><code>gammaRec_eq_div</code> formt γ zu (f₊+f₋)/(2·f₀) um; <code>one_le_div</code> mit
+<code>0 &lt; 2·f₀</code> (aus <code>R.hf0</code> via <code>linarith</code>) reduziert
+1 ≤ (f₊+f₋)/(2f₀) auf 2f₀ ≤ f₊+f₋. An dieser Stelle werden <code>hf0</code> und — über
+<code>gammaRec_eq_div</code> — die Produktidentität tatsächlich benutzt.</p>
+<pre>rw [gammaRec_eq_div R]
+apply (one_le_div (by linarith [R.hf0] : 0 &lt; 2 * R.f0)).mpr</pre></article>
+<article class="step" data-formula="Schritt 5: calc — 2f₀ = 2√(f₊f₋) ≤ f₊+f₋"><h3>5. Die calc-Kette schließt den Beweis</h3>
+<p class="formula">2·f₀ = 2·√(f₊·f₋) ≤ f₊ + f₋</p>
+<p>Der erste calc-Schritt benutzt <code>sqrt_fPlus_fMinus</code> (√(f₊·f₋) = f₀, dessen Beweis
+die Produktidentität <code>hprod</code> verwendet), der zweite ist genau <code>hamgm</code> aus
+Schritt 3. Damit ist 1 ≤ γ bewiesen; Gleichheit gilt genau dann, wenn √f₊ = √f₋, also f₊ = f₋.</p>
+<pre>calc
+  (2 : ℝ) * R.f0 = 2 * Real.sqrt (R.fPlus * R.fMinus) := by
+    rw [sqrt_fPlus_fMinus R]
+  _ ≤ R.fPlus + R.fMinus := hamgm</pre></article>
+</div></section>
+
+<section><h2>4. Berechenbare Beispiele (exakt)</h2><div class="panel">
+<table><tr><th>u = f₊/f₋</th><th>f₀ = G</th><th>f₊</th><th>f₋</th><th>A = (f₊+f₋)/2</th><th>γ = A/G</th><th>A − G</th><th>(√f₊−√f₋)² = f₊+f₋−2G</th></tr>
+<tr><td>1</td><td>10</td><td>10</td><td>10</td><td>10</td><td><strong>1 (Gleichheit)</strong></td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>10</td><td>20</td><td>5</td><td>25/2</td><td>5/4</td><td>5/2</td><td>5</td></tr>
+<tr><td>1/4</td><td>10</td><td>5</td><td>20</td><td>25/2</td><td>5/4</td><td>5/2</td><td>5</td></tr>
+<tr><td>2</td><td>10</td><td>10√2</td><td>5√2</td><td>15√2/2</td><td>3√2/4</td><td>15√2/2 − 10</td><td>15√2 − 20</td></tr></table>
+<p class="small">u=4 und u=1/4 liefern denselben γ-Wert (Symmetrie γ(u)=γ(1/u)), aber vertauschte
+Frequenzen. Bei u=1 ist genau der Gleichheitsfall der AM-GM-Ungleichung erreicht; für u≠1 gilt
+strikt γ&gt;1. Die Presets der Visualisierung reproduzieren diese Zeilen exakt.</p></div></section>
+
+<section><h2>5. Grenzfälle und Gegenbeispiele</h2><div class="grid">
+<div class="panel"><h3>Grenzfälle</h3><ul>
+<li><code>u=1</code> (f₊=f₋): γ=1, der Gleichheitsfall; zugleich β=0 und D=1 (Schwester-Seite).</li>
+<li><code>u→∞</code> oder <code>u→0⁺</code>: γ=(u+1)/(2√u) → ∞ — der Lorentzfaktor ist im Gegensatz
+zu β∈(−1,1) <strong>unbeschränkt</strong>; endliche Frequenzen liefern endliche γ&gt;1.</li>
+<li>γ(u)=γ(1/u): Vertauschen der beiden Frequenzen ändert γ nicht.</li>
+<li>Mit <code>gammaRec_pos</code> folgt 0&lt;1≤γ; mit <code>dRec_eq_inv_gammaRec</code> folgt 0&lt;D≤1.</li></ul></div>
+<div class="panel"><h3>Gegenbeispiele bei verletzten Voraussetzungen</h3><ul>
+<li><code>f₊=2, f₋=−1</code> (verletzt <code>hfMinus</code>): Lean setzt <code>Real.sqrt(−2)=0</code>,
+damit Nenner 2·0=0 und <code>gammaRec = 1/0 = 0</code> (Division durch null ist in Lean 0);
+die Behauptung 1≤0 wäre <strong>falsch</strong>.</li>
+<li><code>f₊=1, f₋=−1</code>: Zähler 0, Nenner 0, also γ=0/0=0; wieder 1≤0 falsch.</li>
+<li>Ohne <code>hf0</code> wäre außerdem der Schritt <code>one_le_div</code> in Schritt 4 nicht
+zulässig. Die Hypothesen sind tragend, nicht dekorativ.</li></ul></div></div></section>
+
+<section><h2>6. Tatsächliche formale Abhängigkeiten, Axiome und Prüfbelege</h2><div class="panel">
+<p><strong>Direkte Importabhängigkeit:</strong> <a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean">DiscreteSagnacTicks.lean</a>
+(SHA-256 <code>6148e6e12aed0525ef8bd9f709064293f53564a9d84bf32d54cd67892ab4de60</code>), die ihrerseits nur Mathlib importiert. Der Kernel-Record listet
+<strong>typeDeps</strong> (8 Einträge) und <strong>proofDeps</strong>
+(211 Einträge) getrennt; die syntaktischen Domain-<code>deps</code> des Atlas
+werden nicht als formale Beweisabhängigkeiten ausgegeben. In den proofDeps enthalten sind unter
+anderem <code>hfPlus</code>, <code>hfMinus</code>, <code>hf0</code>, <code>gammaRec_eq_div</code>,
+<code>sqrt_fPlus_fMinus</code>, <code>Real.sqrt_mul</code>, <code>Real.sq_sqrt</code> und
+<code>one_le_div</code>; <code>fSum_pos</code> und <code>hprod</code> (direkt) fehlen — die
+Produktidentität wirkt transitiv über <code>sqrt_fPlus_fMinus</code>.</p>
+<details><summary>typeDeps (8 Einträge, vollständig)</summary><ul><li><code>SSZ.V26.Freq.RecipDoppler</code></li><li><code>LE.le</code></li><li><code>Real</code></li><li><code>Real.instLE</code></li><li><code>OfNat.ofNat</code></li><li><code>One.toOfNat1</code></li><li><code>Real.instOne</code></li><li><code>SSZ.V26.Freq.gammaRec</code></li></ul></details>
+<details><summary>proofDeps (211 Einträge, vollständig)</summary><ul><li><code>SSZ.V26.Freq.RecipDoppler</code></li><li><code>Eq</code></li><li><code>Real</code></li><li><code>Real.sqrt</code></li><li><code>HMul.hMul</code></li><li><code>instHMul</code></li><li><code>Real.instMul</code></li><li><code>SSZ.V26.Freq.RecipDoppler.fPlus</code></li><li><code>SSZ.V26.Freq.RecipDoppler.fMinus</code></li><li><code>Real.sqrt_mul</code></li><li><code>le_of_lt</code></li><li><code>Real.instPreorder</code></li><li><code>OfNat.ofNat</code></li><li><code>Zero.toOfNat0</code></li><li><code>Real.instZero</code></li><li><code>SSZ.V26.Freq.RecipDoppler.hfPlus</code></li><li><code>HPow.hPow</code></li><li><code>Nat</code></li><li><code>instHPow</code></li><li><code>NPow.toPow</code></li><li><code>Monoid.toNPow</code></li><li><code>Real.instMonoid</code></li><li><code>instOfNatNat</code></li><li><code>Real.sq_sqrt</code></li><li><code>SSZ.V26.Freq.RecipDoppler.hfMinus</code></li><li><code>LE.le</code></li><li><code>Real.instLE</code></li><li><code>instOfNatAtLeastTwo</code></li><li><code>Real.instNatCast</code></li><li><code>Nat.instAtLeastTwoHAddOfNat</code></li><li><code>Nat.instNeZeroSucc</code></li><li><code>HAdd.hAdd</code></li><li><code>instHAdd</code></li><li><code>Real.instAdd</code></li><li><code>Eq.mpr</code></li><li><code>id</code></li><li><code>congrArg</code></li><li><code>HSub.hSub</code></li><li><code>instHSub</code></li><li><code>Real.instSub</code></li><li><code>Even.pow_nonneg</code></li><li><code>Ring.toSemiring</code></li><li><code>Real.instRing</code></li><li><code>Real.linearOrder</code></li><li><code>IsStrictOrderedRing.toIsOrderedRing</code></li><li><code>SemilatticeInf.toPartialOrder</code></li><li><code>Lattice.toSemilatticeInf</code></li><li><code>DistribLattice.toLattice</code></li><li><code>instDistribLatticeOfLinearOrder</code></li><li><code>Real.instIsStrictOrderedRing</code></li><li><code>AddGroup.existsAddOfLE</code></li><li><code>AddGroupWithOne.toAddGroup</code></li><li><code>Ring.toAddGroupWithOne</code></li><li><code>Preorder.toLE</code></li><li><code>PartialOrder.toPreorder</code></li><li><code>Distrib.toMul</code></li><li><code>instDistribOfSemiring</code></li><li><code>Nat.instSemiring</code></li><li><code>AddMonoidWithOne.toNatCast</code></li><li><code>AddCommMonoidWithOne.toAddMonoidWithOne</code></li><li><code>NonAssocSemiring.toAddCommMonoidWithOne</code></li><li><code>Semiring.toNonAssocSemiring</code></li><li><code>even_two_mul</code></li><li><code>le_of_not_gt</code></li><li><code>LT.lt</code></li><li><code>Preorder.toLT</code></li><li><code>LinearOrder.toPartialOrder</code></li><li><code>Mathlib.Tactic.Linarith.lt_irrefl</code></li><li><code>Eq.mp</code></li><li><code>Real.partialOrder</code></li><li><code>AddSemigroup.toAdd</code></li><li><code>AddMonoid.toAddSemigroup</code></li><li><code>Real.instAddMonoid</code></li><li><code>SubNegMonoid.toSub</code></li><li><code>AddGroup.toSubNegMonoid</code></li><li><code>MulZeroClass.toZero</code></li><li><code>instMulZeroClassOfSemiring</code></li><li><code>Real.semiring</code></li><li><code>Semiring.toMonoid</code></li><li><code>Real.instAddGroup</code></li><li><code>Mathlib.Tactic.Ring.of_eq</code></li><li><code>CommSemiring.toSemiring</code></li><li><code>Real.instCommSemiring</code></li><li><code>Mathlib.Tactic.Ring.Common.add_congr</code></li><li><code>Distrib.toAdd</code></li><li><code>Nat.rawCast</code></li><li><code>Nat.instCommSemiring</code></li><li><code>Mathlib.Meta.NormNum.instAddMonoidWithOne</code></li><li><code>inferInstance</code></li><li><code>Ring</code></li><li><code>CommRing.toRing</code></li><li><code>Real.commRing</code></li><li><code>Int.rawCast</code></li><li><code>Int.negOfNat</code></li><li><code>Mathlib.Tactic.Ring.Common.sub_congr</code></li><li><code>Mathlib.Tactic.Ring.cast_zero</code></li><li><code>Mathlib.Meta.NormNum.isNat_ofNat</code></li><li><code>AddGroupWithOne.toAddMonoidWithOne</code></li><li><code>Nat.cast_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_congr</code></li><li><code>Mathlib.Tactic.Ring.Common.atom_pf</code></li><li><code>rfl</code></li><li><code>Eq.symm</code></li><li><code>Eq.refl</code></li><li><code>Mathlib.Tactic.Ring.Common.sub_pf</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_add</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_mul</code></li><li><code>Mathlib.Meta.NormNum.IsInt.to_raw_eq</code></li><li><code>Neg.neg</code></li><li><code>NegZeroClass.toNeg</code></li><li><code>SubNegZeroMonoid.toNegZeroClass</code></li><li><code>SubtractionMonoid.toSubNegZeroMonoid</code></li><li><code>SubtractionCommMonoid.toSubtractionMonoid</code></li><li><code>AddCommGroup.toDivisionAddCommMonoid</code></li><li><code>Ring.toAddCommGroup</code></li><li><code>Mathlib.Meta.NormNum.isInt_neg</code></li><li><code>Int.ofNat</code></li><li><code>Mathlib.Meta.NormNum.IsNat.to_isInt</code></li><li><code>Mathlib.Meta.NormNum.IsNat.of_raw</code></li><li><code>Int</code></li><li><code>Mathlib.Tactic.Ring.Common.neg_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_lt</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_zero_add</code></li><li><code>Mathlib.Tactic.Ring.cast_pos</code></li><li><code>Nat.instAddMonoidWithOne</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_add</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_nat</code></li><li><code>Mathlib.Tactic.Ring.Common.coeff_one</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat</code></li><li><code>Mathlib.Meta.NormNum.IsNat.mk</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_bit0</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_one</code></li><li><code>Mathlib.Tactic.Ring.Common.add_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_add</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap</code></li><li><code>Mathlib.Meta.NormNum.IsNat.to_raw_eq</code></li><li><code>Mathlib.Meta.NormNum.isNat_add</code></li><li><code>Mathlib.Meta.NormNum.isNat_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pf_left</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pf_right</code></li><li><code>Mathlib.Meta.NormNum.isInt_mul</code></li><li><code>Mathlib.Meta.NormNum.IsInt.of_raw</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_gt</code></li><li><code>Mathlib.Meta.NormNum.IsInt.to_isNat</code></li><li><code>Mathlib.Tactic.Ring.Common.zero_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_overlap</code></li><li><code>Mathlib.Tactic.Ring.Common.add_overlap_pf</code></li><li><code>Mathlib.Meta.NormNum.isInt_add</code></li><li><code>Mathlib.Tactic.Ring.Common.pow_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.single_pow</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_pow_mul</code></li><li><code>Mathlib.Tactic.Ring.Common.one_pow</code></li><li><code>Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.add_overlap_pf_zero</code></li><li><code>Mathlib.Tactic.Ring.Common.mul_congr</code></li><li><code>Mathlib.Meta.NormNum.instAtLeastTwo</code></li><li><code>Mathlib.Tactic.Linarith.add_lt_of_le_of_neg</code></li><li><code>Mathlib.Tactic.Linarith.le_of_le_of_eq</code></li><li><code>Mathlib.Tactic.Linarith.sub_nonpos_of_le</code></li><li><code>Real.instIsOrderedRing</code></li><li><code>sq_nonneg</code></li><li><code>StarOrderedRing.toExistsAddOfLE</code></li><li><code>NonUnitalCommSemiring.toNonUnitalSemiring</code></li><li><code>NonUnitalCommRing.toNonUnitalCommSemiring</code></li><li><code>CommRing.toNonUnitalCommRing</code></li><li><code>instStarRingReal</code></li><li><code>Real.instStarOrderedRing</code></li><li><code>IsOrderedRing.toPosMulMono</code></li><li><code>IsOrderedAddMonoid.toAddLeftMono</code></li><li><code>Real.instAddCommMonoid</code></li><li><code>Real.instIsOrderedAddMonoid</code></li><li><code>sub_eq_zero_of_eq</code></li><li><code>Mathlib.Tactic.Linarith.sub_neg_of_lt</code></li><li><code>One.toOfNat1</code></li><li><code>Real.instOne</code></li><li><code>SSZ.V26.Freq.gammaRec</code></li><li><code>HDiv.hDiv</code></li><li><code>instHDiv</code></li><li><code>DivInvMonoid.toDiv</code></li><li><code>Real.instDivInvMonoid</code></li><li><code>SSZ.V26.Freq.RecipDoppler.f0</code></li><li><code>SSZ.V26.Freq.gammaRec_eq_div</code></li><li><code>Iff.mpr</code></li><li><code>AddMonoidWithOne.toOne</code></li><li><code>Semifield.toCommSemiring</code></li><li><code>Field.toSemifield</code></li><li><code>Real.instField</code></li><li><code>GroupWithZero.toDivInvMonoid</code></li><li><code>DivisionSemiring.toGroupWithZero</code></li><li><code>Semifield.toDivisionSemiring</code></li><li><code>one_le_div</code></li><li><code>PosMulReflectLE.toPosMulReflectLT</code></li><li><code>PosMulStrictMono.toPosMulReflectLE</code></li><li><code>MulZeroClass.toMul</code></li><li><code>IsStrictOrderedRing.toPosMulStrictMono</code></li><li><code>lt_of_not_ge</code></li><li><code>instAddNat</code></li><li><code>instNeZeroNatHAdd_1</code></li><li><code>Mathlib.Tactic.Linarith.mul_neg</code></li><li><code>SSZ.V26.Freq.RecipDoppler.hf0</code></li><li><code>Mathlib.Meta.NormNum.isNat_lt_true</code></li><li><code>FloorSemiring.instCharZero</code></li><li><code>FloorRing.toFloorSemiring</code></li><li><code>Real.instFloorRing</code></li><li><code>Bool</code></li><li><code>Bool.false</code></li><li><code>Trans.trans</code></li><li><code>instTransEq</code></li><li><code>SSZ.V26.Freq.sqrt_fPlus_fMinus</code></li></ul></details>
+<p><strong>Axiome des Ziels:</strong> genau <code>Classical.choice</code>, <code>Quot.sound</code>,
+<code>propext</code> — deckungsgleich mit der Whitelist. Die Ziel-voran-Axiomprobe deckt alle 41
+Theoreme/Lemmata des Moduls ab (41/41, kein <code>sorryAx</code>). <strong>Prüfbelege:</strong>
+<a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/compile.log">Compile</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/kernel-export.raw.log">Kernel-Export roh</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/axiom-probe.log">Axiomprobe</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/run1/target.jsonl">Zielrecord</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/receipt.json">Receipt</a> ·
+<a href="../data/proof-atlas/evidence/v26_freq_onele_b64ceaa0_0bf3722/reproduction-inputs.json">Fixed Inputs</a>.
+Zwei unabhängige Reproduktionsläufe erzeugten byte-identische Artefakte und identische
+Olean-Hashes; der Zielrecord ist deep-JSON-gleich mit dem Pin. <strong>Nicht behauptet:</strong>
+ein unabhängiger Nanoda-Replay, eine externe Drittprüfung oder ein Gesamt-Repository-Build.</p></div></section>
+
+<section><h2>7. Vollständiger Original-Lean-Code (byte-exakt)</h2><div class="panel">
+<p class="small">Gesamte Datei <code>DynamicReciprocalFrequencyReconstruction.lean</code>, 21582 Bytes,
+SHA-256 <code>b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82</code>, Stand Commit <code>0bf3722</code>. Das Theorem steht in Zeilen 111–126.</p>
+<details><summary>Gesamte Quelle anzeigen</summary><pre>import DiscreteSagnacTicks
+
+/-!
+# DynamicReciprocalFrequencyReconstruction — frequenzbasierte Euler–Sagnac-Rekonstruktion (algebraischer Kern)
+
+Erweiterung der Euler–Sagnac-Rekonstruktion des Dossiers V26_SagnacClosure um die
+Frequenzperspektive: statt aus den Tick-Anzahlen n₊, n₋ (Modul `DiscreteSagnacTicks`,
+Namespace `SSZ.V27`) werden Geschwindigkeitsparameter β, Lorentzfaktor γ und
+Einheitskreisfaktor D aus einem reziproken Doppler-Paar f₊, f₋ mit Referenzfrequenz f₀
+rekonstruiert; zusätzlich werden die diskreten Eigenzeit- und Phasengrößen τ̃ und J̃ aus
+n₊, n₋, f₀ hergeleitet und mit γ verknüpft.
+
+EHRLICHKEIT / Scope (verbindlich):
+- Die reziproke Doppler-Beziehung f₊ · f₋ = f₀² ist eine HYPOTHESE der Struktur
+  `RecipDoppler` (analog zum Leibniz-Axiom der Struktur `TotDeriv`), KEINE aus der
+  Physik abgeleitete Aussage. Aus diesem Modul folgt keine unabhängige physikalische
+  Uhrenselektion.
+- Die Messanordnung (Synchronisation, Signalrichtung, Signallaufzeit) und die Frage,
+  ob gemessene Doppler-Frequenzen mit gezählten Traversal-Zeiten gleichgesetzt werden
+  dürfen, bleiben außerhalb dieses Moduls.
+- Nicht enthalten (spätere Einheiten): Beschleunigungsrekonstruktion aus
+  Frequenzänderungen (HasDerivAt), das Eigenzeitintegral und die Konvergenz der
+  diskreten Approximation.
+
+Alle Sätze sind ohne `sorry` und ausschließlich auf den Standardaxiomen
+[propext, Classical.choice, Quot.sound] bewiesen.
+-/
+
+set_option autoImplicit false
+
+namespace SSZ.V26.Freq
+
+/-- Reziprokes Doppler-Paar: zwei positive Frequenzen f₊, f₋ um eine positive
+Referenzfrequenz f₀ mit der Produktidentität f₊ · f₋ = f₀² (ANNAHME, s. Modulkopf). -/
+structure RecipDoppler where
+  fPlus : ℝ
+  fMinus : ℝ
+  f0 : ℝ
+  hfPlus : 0 &lt; fPlus
+  hfMinus : 0 &lt; fMinus
+  hf0 : 0 &lt; f0
+  hprod : fPlus * fMinus = f0 ^ 2
+
+variable (R : RecipDoppler)
+
+/-- Rekonstruierter Geschwindigkeitsparameter β = (f₊ − f₋)/(f₊ + f₋). -/
+noncomputable def betaRec : ℝ := (R.fPlus - R.fMinus) / (R.fPlus + R.fMinus)
+
+/-- Rekonstruierter Lorentzfaktor γ = (f₊ + f₋)/(2·√(f₊·f₋)). -/
+noncomputable def gammaRec : ℝ := (R.fPlus + R.fMinus) / (2 * Real.sqrt (R.fPlus * R.fMinus))
+
+/-- Rekonstruierter Einheitskreisfaktor D = 2·√(f₊·f₋)/(f₊ + f₋) = 1/γ. -/
+noncomputable def dRec : ℝ := 2 * Real.sqrt (R.fPlus * R.fMinus) / (R.fPlus + R.fMinus)
+
+/-- Rekonstruierte Rapidität η = ½·log(f₊/f₋). -/
+noncomputable def rapidityRec : ℝ := (1 / 2 : ℝ) * Real.log (R.fPlus / R.fMinus)
+
+theorem fSum_pos : 0 &lt; R.fPlus + R.fMinus := add_pos R.hfPlus R.hfMinus
+
+/-- Aus der Produktidentität folgt √(f₊·f₋) = f₀. -/
+theorem sqrt_fPlus_fMinus : Real.sqrt (R.fPlus * R.fMinus) = R.f0 := by
+  rw [R.hprod, Real.sqrt_sq (le_of_lt R.hf0)]
+
+theorem betaRec_lt_one : betaRec R &lt; 1 := by
+  unfold betaRec
+  exact (div_lt_one (fSum_pos R)).mpr (by linarith [R.hfMinus])
+
+theorem neg_one_lt_betaRec : -1 &lt; betaRec R := by
+  unfold betaRec
+  rw [lt_div_iff₀ (fSum_pos R)]
+  linarith [R.hfPlus]
+
+theorem betaRec_mem_Ioo : betaRec R ∈ Set.Ioo (-1 : ℝ) 1 :=
+  ⟨neg_one_lt_betaRec R, betaRec_lt_one R⟩
+
+theorem betaRec_mem_Icc : betaRec R ∈ Set.Icc (-1 : ℝ) 1 :=
+  Set.Ioo_subset_Icc_self (betaRec_mem_Ioo R)
+
+/-- γ in der vereinfachten Form (f₊ + f₋)/(2·f₀). -/
+theorem gammaRec_eq_div : gammaRec R = (R.fPlus + R.fMinus) / (2 * R.f0) := by
+  unfold gammaRec
+  rw [sqrt_fPlus_fMinus R]
+
+/-- D in der vereinfachten Form 2·f₀/(f₊ + f₋). -/
+theorem dRec_eq_div : dRec R = 2 * R.f0 / (R.fPlus + R.fMinus) := by
+  unfold dRec
+  rw [sqrt_fPlus_fMinus R]
+
+theorem gammaRec_pos : 0 &lt; gammaRec R := by
+  rw [gammaRec_eq_div R]
+  exact div_pos (fSum_pos R) (by linarith [R.hf0])
+
+theorem dRec_pos : 0 &lt; dRec R := by
+  rw [dRec_eq_div R]
+  exact div_pos (by linarith [R.hf0]) (fSum_pos R)
+
+/-- Reziprozität der Rekonstruktion: D = 1/γ. -/
+theorem dRec_eq_inv_gammaRec : dRec R = 1 / gammaRec R := by
+  rw [gammaRec_eq_div R, dRec_eq_div R]
+  field_simp [ne_of_gt (fSum_pos R), ne_of_gt R.hf0]
+
+/-- Einheitskreisidentität in Frequenzform: β² + D² = 1. -/
+theorem betaRec_sq_add_dRec_sq : betaRec R ^ 2 + dRec R ^ 2 = 1 := by
+  unfold betaRec dRec
+  rw [div_pow, div_pow, ← add_div, mul_pow,
+    Real.sq_sqrt (le_of_lt (mul_pos R.hfPlus R.hfMinus))]
+  rw [div_eq_one_iff_eq (pow_ne_zero 2 (ne_of_gt (fSum_pos R)))]
+  ring
+
+/-- γ ≥ 1 (AM-GM auf f₊, f₋). -/
+theorem one_le_gammaRec : 1 ≤ gammaRec R := by
+  have hsqrt_mul : Real.sqrt (R.fPlus * R.fMinus) =
+      Real.sqrt R.fPlus * Real.sqrt R.fMinus :=
+    Real.sqrt_mul (le_of_lt R.hfPlus) R.fMinus
+  have hsq1 : (Real.sqrt R.fPlus) ^ 2 = R.fPlus := Real.sq_sqrt (le_of_lt R.hfPlus)
+  have hsq2 : (Real.sqrt R.fMinus) ^ 2 = R.fMinus := Real.sq_sqrt (le_of_lt R.hfMinus)
+  have hamgm : 2 * Real.sqrt (R.fPlus * R.fMinus) ≤ R.fPlus + R.fMinus := by
+    rw [hsqrt_mul]
+    have hnonneg : 0 ≤ (Real.sqrt R.fPlus - Real.sqrt R.fMinus) ^ 2 := by positivity
+    nlinarith
+  rw [gammaRec_eq_div R]
+  apply (one_le_div (by linarith [R.hf0] : 0 &lt; 2 * R.f0)).mpr
+  calc
+    (2 : ℝ) * R.f0 = 2 * Real.sqrt (R.fPlus * R.fMinus) := by
+      rw [sqrt_fPlus_fMinus R]
+    _ ≤ R.fPlus + R.fMinus := hamgm
+
+/-- Frequenzverhältnis aus β: (1 + β)/(1 − β) = f₊/f₋. -/
+theorem ratio_eq : (1 + betaRec R) / (1 - betaRec R) = R.fPlus / R.fMinus := by
+  have hsum : 0 &lt; R.fPlus + R.fMinus := fSum_pos R
+  have hnum : 1 + betaRec R = 2 * R.fPlus / (R.fPlus + R.fMinus) := by
+    unfold betaRec
+    field_simp [ne_of_gt hsum]
+    ring
+  have hden : 1 - betaRec R = 2 * R.fMinus / (R.fPlus + R.fMinus) := by
+    unfold betaRec
+    field_simp [ne_of_gt hsum]
+    ring
+  rw [hnum, hden]
+  field_simp [ne_of_gt R.hfMinus, ne_of_gt hsum]
+
+/-- Die rekonstruierte Rapidität ist der artanh von β. -/
+theorem artanh_betaRec : Real.artanh (betaRec R) = rapidityRec R := by
+  rw [Real.artanh_eq_half_log (betaRec_mem_Icc R)]
+  unfold rapidityRec
+  rw [ratio_eq R]
+
+/-- β = tanh η: Geschwindigkeitsrekonstruktion aus der Rapidität. -/
+theorem betaRec_eq_tanh_rapidity : betaRec R = Real.tanh (rapidityRec R) := by
+  rw [← artanh_betaRec R, Real.tanh_artanh (betaRec_mem_Ioo R)]
+
+/-- D = √(1 − β²). -/
+theorem dRec_eq_sqrt_one_sub_betaRec_sq : dRec R = Real.sqrt (1 - betaRec R ^ 2) := by
+  have hsq : 1 - betaRec R ^ 2 = dRec R ^ 2 := by
+    linarith [betaRec_sq_add_dRec_sq R]
+  rw [hsq, Real.sqrt_sq (le_of_lt (dRec_pos R))]
+
+/-- γ = cosh η: Lorentzfaktor als hyperbolischer Kosinus der Rapidität. -/
+theorem gammaRec_eq_cosh_rapidity : gammaRec R = Real.cosh (rapidityRec R) := by
+  rw [← artanh_betaRec R, Real.cosh_artanh (betaRec_mem_Ioo R),
+    ← dRec_eq_sqrt_one_sub_betaRec_sq R, dRec_eq_inv_gammaRec R]
+  field_simp [ne_of_gt (gammaRec_pos R)]
+
+/-- Doppler-Paar aus Frequenzverhältnis u &gt; 0 und Referenzfrequenz f₀ &gt; 0:
+f₊ = f₀·u, f₋ = f₀/u (erfüllt die Produktidentität konstruktiv). -/
+noncomputable def ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) : RecipDoppler where
+  fPlus := f0 * u
+  fMinus := f0 / u
+  f0 := f0
+  hfPlus := mul_pos hf0 hu
+  hfMinus := div_pos hf0 hu
+  hf0 := hf0
+  hprod := by
+    field_simp [ne_of_gt hu]
+
+theorem betaRec_ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) :
+    betaRec (ofRatio u f0 hu hf0) = (u ^ 2 - 1) / (u ^ 2 + 1) := by
+  unfold betaRec ofRatio
+  have hsum : f0 * u + f0 / u ≠ 0 := by positivity
+  have hu2 : u ^ 2 + 1 ≠ 0 := by positivity
+  field_simp [ne_of_gt hu, ne_of_gt hf0, hsum, hu2]
+
+theorem gammaRec_ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) :
+    gammaRec (ofRatio u f0 hu hf0) = (u ^ 2 + 1) / (2 * u) := by
+  rw [gammaRec_eq_div]
+  unfold ofRatio
+  have h2u : 2 * u ≠ 0 := by positivity
+  have h2f0 : 2 * f0 ≠ 0 := by positivity
+  field_simp [ne_of_gt hu, ne_of_gt hf0, h2u, h2f0]
+
+theorem rapidityRec_ofRatio (u f0 : ℝ) (hu : 0 &lt; u) (hf0 : 0 &lt; f0) :
+    rapidityRec (ofRatio u f0 hu hf0) = Real.log u := by
+  unfold rapidityRec ofRatio
+  have hratio : (f0 * u) / (f0 / u) = u ^ 2 := by
+    field_simp [ne_of_gt hu, ne_of_gt hf0]
+  rw [hratio]
+  rw [show u ^ 2 = u * u by ring, Real.log_mul (ne_of_gt hu) (ne_of_gt hu)]
+  ring
+
+/-- Positivität des Tick-Einheitskreisfaktors (Hilfssatz zur Brücke nach SSZ.V27). -/
+theorem tickD_pos {nPlus nMinus : ℕ} (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus) :
+    0 &lt; SSZ.V27.tickD nPlus nMinus := by
+  unfold SSZ.V27.tickD
+  apply div_pos
+  · have h : 0 &lt; Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) :=
+      Real.sqrt_pos.mpr (mul_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))
+    linarith
+  · exact_mod_cast Nat.add_pos_left hnPlus nMinus
+
+/-- Doppler-Paar aus diskreten Tick-Anzahlen: u = √(n₊/n₋). -/
+noncomputable def ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) : RecipDoppler :=
+  ofRatio (Real.sqrt ((nPlus : ℝ) / (nMinus : ℝ))) f0
+    (Real.sqrt_pos.mpr (div_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))) hf0
+
+/-- Brücke zur diskreten Rekonstruktion: die Frequenz-Rekonstruktion von β
+reproduziert exakt `SSZ.V27.tickBeta`. -/
+theorem betaRec_ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) :
+    betaRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) = SSZ.V27.tickBeta nPlus nMinus := by
+  unfold ofTicks
+  rw [betaRec_ofRatio]
+  unfold SSZ.V27.tickBeta
+  have hu_sq : (Real.sqrt ((nPlus : ℝ) / (nMinus : ℝ))) ^ 2 = (nPlus : ℝ) / (nMinus : ℝ) :=
+    Real.sq_sqrt (by positivity)
+  rw [hu_sq]
+  have hnM : (nMinus : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hnMinus)
+  field_simp [hnM]
+
+/-- Brücke zur diskreten Rekonstruktion: die Frequenz-Rekonstruktion von D
+reproduziert exakt `SSZ.V27.tickD` (über die Einheitskreisidentitäten). -/
+theorem dRec_ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) :
+    dRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) = SSZ.V27.tickD nPlus nMinus := by
+  set R := ofTicks nPlus nMinus f0 hnPlus hnMinus hf0
+  have hcircle := betaRec_sq_add_dRec_sq R
+  rw [betaRec_ofTicks nPlus nMinus f0 hnPlus hnMinus hf0] at hcircle
+  have htick := SSZ.V27.tick_unit_circle hnPlus hnMinus
+  have hsq : dRec R ^ 2 = SSZ.V27.tickD nPlus nMinus ^ 2 := by linarith
+  have hfactor : (dRec R - SSZ.V27.tickD nPlus nMinus) *
+      (dRec R + SSZ.V27.tickD nPlus nMinus) = 0 := by nlinarith
+  have hsum_ne : dRec R + SSZ.V27.tickD nPlus nMinus ≠ 0 := by
+    linarith [dRec_pos R, tickD_pos hnPlus hnMinus]
+  have hsub : dRec R - SSZ.V27.tickD nPlus nMinus = 0 :=
+    (mul_eq_zero.mp hfactor).resolve_right hsum_ne
+  linarith
+
+/-- Brücke zur diskreten Rekonstruktion: die Frequenz-Rekonstruktion von γ
+reproduziert exakt `SSZ.V27.tickGamma` (über D = 1/γ und D·γ = 1). -/
+theorem gammaRec_ofTicks (nPlus nMinus : ℕ) (f0 : ℝ) (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus)
+    (hf0 : 0 &lt; f0) :
+    gammaRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) = SSZ.V27.tickGamma nPlus nMinus := by
+  set R := ofTicks nPlus nMinus f0 hnPlus hnMinus hf0
+  have hd := dRec_ofTicks nPlus nMinus f0 hnPlus hnMinus hf0
+  have hinv := dRec_eq_inv_gammaRec R
+  rw [hd] at hinv
+  have htick := SSZ.V27.tickD_mul_tickGamma hnPlus hnMinus
+  have hgamma_pos : 0 &lt; gammaRec R := gammaRec_pos R
+  have h1 : SSZ.V27.tickD nPlus nMinus * gammaRec R = 1 := by
+    rw [hinv]
+    field_simp [ne_of_gt hgamma_pos]
+  have hfactor : SSZ.V27.tickD nPlus nMinus * (gammaRec R - SSZ.V27.tickGamma nPlus nMinus) = 0 := by
+    nlinarith
+  have htickD_ne : SSZ.V27.tickD nPlus nMinus ≠ 0 := ne_of_gt (tickD_pos hnPlus hnMinus)
+  have hsub := (mul_eq_zero.mp hfactor).resolve_left htickD_ne
+  linarith
+
+/-- Gemittelte Koordinatenzeit t̃ = (n₊ + n₋)/(2·f₀) aus Tick-Anzahlen und Referenzfrequenz. -/
+noncomputable def tickMeanTime (nPlus nMinus : ℕ) (f0 : ℝ) : ℝ :=
+  ((nPlus : ℝ) + (nMinus : ℝ)) / (2 * f0)
+
+/-- Rekonstruierte Eigenzeit τ̃ = √(n₊·n₋)/f₀. -/
+noncomputable def tickProperTime (nPlus nMinus : ℕ) (f0 : ℝ) : ℝ :=
+  Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) / f0
+
+/-- Rekonstruierte Schwingungszahl J̃ = √(n₊·n₋). -/
+noncomputable def tickPhase (nPlus nMinus : ℕ) : ℝ := Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ))
+
+/-- Eigenzeitrekonstruktion: τ̃ = t̃/γ (mit dem diskreten γ aus SSZ.V27). -/
+theorem tickProperTime_eq_meanTime_div_tickGamma (nPlus nMinus : ℕ) (f0 : ℝ)
+    (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus) (hf0 : 0 &lt; f0) :
+    tickProperTime nPlus nMinus f0 =
+      tickMeanTime nPlus nMinus f0 / SSZ.V27.tickGamma nPlus nMinus := by
+  unfold tickProperTime tickMeanTime SSZ.V27.tickGamma
+  have hsqrt : 0 &lt; Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) :=
+    Real.sqrt_pos.mpr (mul_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))
+  have hsum : 0 &lt; (nPlus : ℝ) + (nMinus : ℝ) := by exact_mod_cast Nat.add_pos_left hnPlus nMinus
+  field_simp [ne_of_gt hf0, ne_of_gt hsqrt, ne_of_gt hsum]
+
+/-- Phasenrekonstruktion: J̃ = f₀·τ̃. -/
+theorem tickPhase_eq_f0_mul_tickProperTime (nPlus nMinus : ℕ) (f0 : ℝ) (hf0 : 0 &lt; f0) :
+    tickPhase nPlus nMinus = f0 * tickProperTime nPlus nMinus f0 := by
+  unfold tickPhase tickProperTime
+  field_simp [ne_of_gt hf0]
+
+/-- Kombinierte Rekonstruktion: γ·τ̃ = t̃ mit dem frequenzrekonstruierten γ. -/
+theorem gammaRec_mul_tickProperTime_eq_tickMeanTime (nPlus nMinus : ℕ) (f0 : ℝ)
+    (hnPlus : 0 &lt; nPlus) (hnMinus : 0 &lt; nMinus) (hf0 : 0 &lt; f0) :
+    gammaRec (ofTicks nPlus nMinus f0 hnPlus hnMinus hf0) * tickProperTime nPlus nMinus f0 =
+      tickMeanTime nPlus nMinus f0 := by
+  rw [gammaRec_ofTicks nPlus nMinus f0 hnPlus hnMinus hf0]
+  unfold SSZ.V27.tickGamma tickProperTime tickMeanTime
+  have hsqrt : 0 &lt; Real.sqrt ((nPlus : ℝ) * (nMinus : ℝ)) :=
+    Real.sqrt_pos.mpr (mul_pos (by exact_mod_cast hnPlus) (by exact_mod_cast hnMinus))
+  have hsum : 0 &lt; (nPlus : ℝ) + (nMinus : ℝ) := by exact_mod_cast Nat.add_pos_left hnPlus nMinus
+  field_simp [ne_of_gt hf0, ne_of_gt hsqrt, ne_of_gt hsum]
+
+/-- Zahlenbeispiel (Vorgabe aus der Forschungsnotiz): n₊ = 16, n₋ = 4, f₀ = 10 Hz
+ergibt β = 3/5, γ = 5/4, t̃ = 1 s, τ̃ = 4/5 s, J̃ = 8. -/
+example : betaRec (ofTicks 16 4 10 (by norm_num) (by norm_num) (by norm_num)) = 3 / 5 := by
+  rw [betaRec_ofTicks]
+  unfold SSZ.V27.tickBeta
+  norm_num
+
+example : gammaRec (ofTicks 16 4 10 (by norm_num) (by norm_num) (by norm_num)) = 5 / 4 := by
+  rw [gammaRec_ofTicks]
+  unfold SSZ.V27.tickGamma
+  norm_num
+
+example : tickMeanTime 16 4 10 = 1 := by
+  unfold tickMeanTime
+  norm_num
+
+example : tickProperTime 16 4 10 = 4 / 5 := by
+  unfold tickProperTime
+  norm_num
+
+example : tickPhase 16 4 = 8 := by
+  unfold tickPhase
+  norm_num
+
+/-! ## Dynamik-Erweiterung: zeitabhängige Frequenzen, Beschleunigung, Eigenzeitintegral
+
+Erweiterung um die zeitabhängige Perspektive:
+- Zeitabhängiges Doppler-Paar `DynRecipDoppler` (zu jedem Zeitpunkt t ein `RecipDoppler`).
+- Koordinatenbeschleunigung (1D) aus der Quotientenregel:
+  `dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`, mit Lichtgeschwindigkeit `a = c·dβ/dt`.
+- Rapiditätsform: `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)` und `dβ/dt = sech²η·η̇` mit `sech = 1/cosh`.
+- Eigenzeitintegrand: `dRec = 2√(f₊·f₋)/(f₊+f₋) = 2f₀/(f₊+f₋) = 1/γ`, damit
+  `τ = ∫ dRec dt = ∫ 2f₀/(f₊+f₋) dt` (Integranden-Gleichheit auf dem Intervall).
+
+Scope (verbindlich): Differenzierbarkeit wird als `HasDerivAt`-Hypothese getragen;
+die physikalische Interpretation (Messanordnung, Uhrenselektion, Signallaufzeit)
+bleibt außerhalb. Die Konvergenz der diskreten Approximation ist weiterhin offen.
+-/
+
+open scoped intervalIntegral
+
+/-- Zeitabhängiges reziprokes Doppler-Paar: zu jedem Zeitpunkt t ein `RecipDoppler`
+(Produktidentität und Positivität gelten punktweise). -/
+structure DynRecipDoppler where
+  fPlus : ℝ → ℝ
+  fMinus : ℝ → ℝ
+  f0 : ℝ
+  hf0 : 0 &lt; f0
+  hfPlus : ∀ t, 0 &lt; fPlus t
+  hfMinus : ∀ t, 0 &lt; fMinus t
+  hprod : ∀ t, fPlus t * fMinus t = f0 ^ 2
+
+variable (D : DynRecipDoppler)
+
+/-- Punktweise Instanz: zu jedem Zeitpunkt t ein `RecipDoppler`. -/
+def atTime (t : ℝ) : RecipDoppler where
+  fPlus := D.fPlus t
+  fMinus := D.fMinus t
+  f0 := D.f0
+  hfPlus := D.hfPlus t
+  hfMinus := D.hfMinus t
+  hf0 := D.hf0
+  hprod := D.hprod t
+
+/-- Zeitabhängiger Geschwindigkeitsparameter β(t). -/
+noncomputable def betaDyn : ℝ → ℝ := fun t =&gt; betaRec (atTime D t)
+
+/-- Zeitabhängiger Lorentzfaktor γ(t). -/
+noncomputable def gammaDyn : ℝ → ℝ := fun t =&gt; gammaRec (atTime D t)
+
+/-- Zeitabhängiger Einheitskreisfaktor D(t) = 1/γ(t). -/
+noncomputable def dDyn : ℝ → ℝ := fun t =&gt; dRec (atTime D t)
+
+/-- Zeitabhängige Rapidität η(t). -/
+noncomputable def rapidityDyn : ℝ → ℝ := fun t =&gt; rapidityRec (atTime D t)
+
+theorem betaDyn_eq_tanh_rapidityDyn (t : ℝ) : betaDyn D t = Real.tanh (rapidityDyn D t) :=
+  betaRec_eq_tanh_rapidity (atTime D t)
+
+theorem gammaDyn_eq_cosh_rapidityDyn (t : ℝ) : gammaDyn D t = Real.cosh (rapidityDyn D t) :=
+  gammaRec_eq_cosh_rapidity (atTime D t)
+
+theorem dDyn_eq_inv_gammaDyn (t : ℝ) : dDyn D t = 1 / gammaDyn D t :=
+  dRec_eq_inv_gammaRec (atTime D t)
+
+/-- Koordinatenbeschleunigung (1D) aus der Quotientenregel:
+`dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`. -/
+theorem hasDerivAt_betaDyn (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (betaDyn D)
+      (2 * (D.fMinus t * dp - D.fPlus t * dm) / (D.fPlus t + D.fMinus t) ^ 2) t := by
+  unfold betaDyn betaRec atTime
+  have hsum : D.fPlus t + D.fMinus t ≠ 0 := ne_of_gt (add_pos (D.hfPlus t) (D.hfMinus t))
+  convert (hp.sub hm).div (hp.add hm) hsum using 1
+  simp only [Pi.sub_apply, Pi.add_apply]
+  ring
+
+/-- Koordinatenbeschleunigung mit Lichtgeschwindigkeit c: `a = c·dβ/dt`. -/
+theorem hasDerivAt_coordAccel (c t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (fun t =&gt; c * betaDyn D t)
+      (c * (2 * (D.fMinus t * dp - D.fPlus t * dm) / (D.fPlus t + D.fMinus t) ^ 2)) t :=
+  (hasDerivAt_betaDyn D t dp dm hp hm).const_mul c
+
+/-- Rapiditätsänderungsrate: `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)`. -/
+theorem hasDerivAt_rapidityDyn (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (rapidityDyn D)
+      ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t)) t := by
+  unfold rapidityDyn rapidityRec atTime
+  have hm0 : D.fMinus t ≠ 0 := ne_of_gt (D.hfMinus t)
+  have hp0 : D.fPlus t ≠ 0 := ne_of_gt (D.hfPlus t)
+  have hlog := (hp.div hm hm0).log (div_ne_zero hp0 hm0)
+  convert hlog.const_mul (1 / 2 : ℝ) using 1
+  simp only [Pi.div_apply]
+  field_simp [hp0, hm0]
+
+/-- Sekans hyperbolicus: `sech x = 1/cosh x`. -/
+noncomputable def sech (x : ℝ) : ℝ := 1 / Real.cosh x
+
+theorem sech_sq_eq_one_sub_tanh_sq (x : ℝ) : sech x ^ 2 = 1 - Real.tanh x ^ 2 := by
+  rw [Real.tanh_eq_sinh_div_cosh]
+  unfold sech
+  rw [div_pow, div_pow]
+  field_simp [ne_of_gt (Real.cosh_pos x)]
+  nlinarith [Real.cosh_sq_sub_sinh_sq x]
+
+/-- Kettenregel für tanh: `d/dt tanh(f(t)) = sech²(f(t))·f&#x27;(t)`. -/
+theorem hasDerivAt_tanh_chain {f : ℝ → ℝ} {f&#x27; t : ℝ} (hf : HasDerivAt f f&#x27; t) :
+    HasDerivAt (fun t =&gt; Real.tanh (f t)) (sech (f t) ^ 2 * f&#x27;) t := by
+  have h := hf.sinh.div hf.cosh (ne_of_gt (Real.cosh_pos (f t)))
+  have hfun : (fun t =&gt; Real.tanh (f t)) = (fun t =&gt; Real.sinh (f t) / Real.cosh (f t)) := by
+    funext s
+    rw [Real.tanh_eq_sinh_div_cosh]
+  rw [hfun]
+  convert h using 1
+  unfold sech
+  have hcs&#x27; : f&#x27; * (Real.cosh (f t) ^ 2 - Real.sinh (f t) ^ 2) = f&#x27; := by
+    rw [Real.cosh_sq_sub_sinh_sq (f t), mul_one]
+  field_simp [ne_of_gt (Real.cosh_pos (f t))]
+  nlinarith
+
+/-- Beschleunigung in Rapiditätsform: `dβ/dt = sech²η·η̇`. -/
+theorem hasDerivAt_betaDyn_sech (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (betaDyn D)
+      (sech (rapidityDyn D t) ^ 2 * ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t))) t := by
+  have hfun : betaDyn D = fun t =&gt; Real.tanh (rapidityDyn D t) := by
+    funext s
+    exact betaDyn_eq_tanh_rapidityDyn D s
+  rw [hfun]
+  exact hasDerivAt_tanh_chain (hasDerivAt_rapidityDyn D t dp dm hp hm)
+
+/-- Koordinatenbeschleunigung in Rapiditätsform: `a = c·sech²η·η̇`. -/
+theorem hasDerivAt_coordAccel_sech (c t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (fun t =&gt; c * betaDyn D t)
+      (c * (sech (rapidityDyn D t) ^ 2 *
+        ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t)))) t :=
+  (hasDerivAt_betaDyn_sech D t dp dm hp hm).const_mul c
+
+/-- Eigenzeitintegrand: `dRec(t) = 2√(f₊f₋)/(f₊+f₋) = 1/γ(t)`. -/
+noncomputable def properTimeIntegrand : ℝ → ℝ := dDyn D
+
+theorem properTimeIntegrand_eq (t : ℝ) :
+    properTimeIntegrand D t = 2 * D.f0 / (D.fPlus t + D.fMinus t) :=
+  dRec_eq_div (atTime D t)
+
+theorem properTimeIntegrand_eq_inv_gammaDyn (t : ℝ) :
+    properTimeIntegrand D t = 1 / gammaDyn D t :=
+  dRec_eq_inv_gammaRec (atTime D t)
+
+/-- Eigenzeitintegral: `τ = ∫_a^b dRec dt = ∫_a^b 2f₀/(f₊+f₋) dt`
+(Integranden sind auf dem Intervall gleich; es werden keine Grenzwerte vertauscht). -/
+theorem integral_properTime_eq (a b : ℝ) :
+    (∫ t in a..b, properTimeIntegrand D t) = ∫ t in a..b, 2 * D.f0 / (D.fPlus t + D.fMinus t) := by
+  apply intervalIntegral.integral_congr
+  intro t ht
+  exact properTimeIntegrand_eq D t
+
+end SSZ.V26.Freq
+</pre></details></div></section>
+
+<section><h2>8. Wissenschaftliche Bedeutung, Gültigkeitsgrenzen und Historie</h2><div class="panel">
+<p>γ≥1 ist die typische Lorentzfaktor-Bedingung: Zusammen mit
+<a href="ssz-v26-freq-betarec-sq-add-drec-sq.html">β²+D²=1</a> und
+<code>dRec_eq_inv_gammaRec</code> (D=1/γ) legt sie die Geometrie des rekonstruierten
+Parameterbereichs fest — der Punkt (β,D) liegt auf dem oberen Einheitshalbkreis und γ=1/D≥1.
+Der Gleichheitsfall γ=1 entspricht genau f₊=f₋, also β=0 (ruhende Symmetrie der beiden
+Frequenzen). Der Beweis ist eine saubere Formalisierung der AM-GM-Ungleichung über
+<code>positivity</code> und <code>nlinarith</code>, ohne zusätzliche Axiome.</p>
+<p><strong>Gültigkeitsgrenzen:</strong> Die reziproke Doppler-Beziehung f₊·f₋=f₀² ist eine
+Hypothese der Struktur und geht hier über <code>sqrt_fPlus_fMinus</code> transitiv ein; aus
+diesem Theorem folgt keine unabhängige physikalische Uhrenselektion, keine Aussage über
+Messanordnungen und keine empirische Bestätigung. Beschleunigungsrekonstruktion,
+Eigenzeitintegral und Konvergenz der diskreten Approximation sind nicht Gegenstand dieses
+Theorems.</p>
+<p><strong>Quellenrevision und Historie:</strong> Das Theorem wurde in Commit <code>e033990</code>
+(„algebraischer Kern“, 28/28 Sätze) eingeführt und ist in der aktuellen Fassung am HEAD
+<code>0bf3722a4e9bb07344f3b615fa00cf148182b36c</code> unverändert enthalten
+(Quell-SHA-256 <code>b64ceaa0d815846d1b1d567cd7d5d49938e2770e3f9a10643128c2d796cd8d82</code>; der Modul wurde in <code>2dc7467</code> um die Dynamik
+erweitert). Ältere kuratierte Fassungen dieser Deklaration existieren nicht; dieser Datensatz
+ist die erste individuelle Kuration.</p></div></section>
+
+<section><h2>9. English version</h2><div class="panel">
+<h3>Statement</h3>
+<p>For any <code>RecipDoppler</code> structure <code>R</code> — positive reals <code>fPlus</code>,
+<code>fMinus</code>, <code>f0</code> with <code>fPlus·fMinus = f0²</code> — the reconstructed
+Lorentz factor <code>γ = (f₊+f₋)/(2√(f₊·f₋))</code> satisfies <strong>1 ≤ γ</strong>.
+The proof uses <code>hfPlus</code>, <code>hfMinus</code>, <code>hf0</code> directly and the
+sibling theorems <code>gammaRec_eq_div</code> and <code>sqrt_fPlus_fMinus</code>; the product
+identity enters transitively through <code>sqrt_fPlus_fMinus</code> (unlike the sibling unit
+β²+D²=1, which needs neither <code>hf0</code> nor <code>hprod</code>). <code>fSum_pos</code> is
+not used.</p>
+<h3>Derivation (matching the actual Lean tactics)</h3>
+<ol>
+<li><code>Real.sqrt_mul</code>: √(f₊·f₋) = √f₊·√f₋.</li>
+<li><code>Real.sq_sqrt</code> twice: (√f₊)²=f₊, (√f₋)²=f₋.</li>
+<li>AM-GM core: with <code>hnonneg : 0 ≤ (√f₊−√f₋)²</code> (<code>positivity</code>) and
+<code>nlinarith</code>, conclude 2√(f₊·f₋) ≤ f₊+f₋.</li>
+<li><code>rw [gammaRec_eq_div]</code> and <code>one_le_div</code> with <code>0 &lt; 2·f₀</code>
+(from <code>hf0</code>): goal becomes 2·f₀ ≤ f₊+f₋.</li>
+<li><code>calc</code>: 2f₀ = 2√(f₊·f₋) (by <code>sqrt_fPlus_fMinus</code>) ≤ f₊+f₋ (by AM-GM). ∎</li></ol>
+<h3>Examples and limits</h3>
+<p>With u=f₊/f₋ and f₀=10: u=1 gives γ=1 (equality case of AM-GM); u=4 gives f₊=20, f₋=5,
+A=25/2, G=10, γ=5/4, A−G=5/2 and (√f₊−√f₋)²=5; u=1/4 gives the same γ=5/4 (symmetry
+γ(u)=γ(1/u)); u=2 gives γ=3√2/4. As u→∞ or u→0⁺, γ→∞ — unlike β, the Lorentz factor is
+unbounded. Violating positivity breaks the statement: f₊=2, f₋=−1 yields γ=1/0=0 in Lean
+(division by zero is 0 and <code>Real.sqrt</code> of a negative number is 0), so 1≤γ would be
+false; this shows the hypotheses are load-bearing.</p>
+<h3>Scope</h3>
+<p>The reciprocal Doppler relation is an assumption of the structure and enters transitively via
+<code>sqrt_fPlus_fMinus</code>. The theorem proves an exact inequality inside the formal context;
+it does not select a physical clock, does not validate a measurement setup and claims no empirical
+confirmation. Formal evidence: fresh compile with <code>-DwarningAsError=true</code>, trustLevel-0
+kernel export, target-first axiom probe over all 41 module theorems (only <code>propext</code>,
+<code>Classical.choice</code>, <code>Quot.sound</code>, no <code>sorryAx</code>), and two
+byte-identical independent reproduction runs with pin equality. No independent Nanoda replay or
+external third-party review is claimed.</p></div></section>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer><script>
+(function(){
+var logu=document.getElementById('logu'),f0el=document.getElementById('f0');
+var presets={'0':0,'1':1,'2':2,'-1':-1,'-2':-2};
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function perfectSquareRoot(x){if(x<0)return null;var r=Math.round(Math.sqrt(x));return r*r===x?r:null;}
+function rationalSqrt(u){
+  var found=null;
+  for(var q=1;q<=64&&!found;q++){var p=u*q;if(Math.abs(p-Math.round(p))<1e-12){
+    p=Math.round(p);var rp=perfectSquareRoot(p),rq=perfectSquareRoot(q);
+    if(rp!==null&&rq!==null)found={n:rp,d:rq};}}
+  return found;
+}
+function frac(n,d){var g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?String(n):n+'/'+d;}
+function update(){
+  var u=Math.pow(2,Number(logu.value)),f0=Number(f0el.value);
+  var sq=Math.sqrt(u),fPlus=f0*sq,fMinus=f0/sq;
+  var G=Math.sqrt(fPlus*fMinus),A=(fPlus+fMinus)/2,gamma=A/G;
+  var diff=fPlus+fMinus-2*G; /* = (sqrt(fPlus)-sqrt(fMinus))^2 */
+  var scale=440/Math.max(fPlus+fMinus,2*G);
+  document.getElementById('bar-g').setAttribute('width',Math.max(2,2*G*scale));
+  document.getElementById('bar-s').setAttribute('width',Math.max(2,(fPlus+fMinus)*scale));
+  document.getElementById('label-g').textContent='2G='+(2*G).toFixed(6);
+  document.getElementById('label-s').textContent='f₊+f₋='+(fPlus+fMinus).toFixed(6)+'  (Differenz '+diff.toExponential(3)+' ≥ 0)';
+  var lines=['u=f₊/f₋='+u.toFixed(6)+',  f₀='+f0.toFixed(2)+' Hz',
+    'f₊='+fPlus.toFixed(9)+',  f₋='+fMinus.toFixed(9),
+    'G=√(f₊·f₋)='+G.toFixed(9)+'  (f₀='+f0.toFixed(9)+', Differenz '+(G-f0).toExponential(3)+')',
+    'A=(f₊+f₋)/2='+A.toFixed(9),
+    'γ=A/G='+gamma.toFixed(9)+',  γ−1='+(gamma-1).toExponential(3)+' (≥ 0)',
+    '(√f₊−√f₋)²=f₊+f₋−2G='+diff.toFixed(9)+'  (≥ 0)'];
+  var rs=rationalSqrt(u);
+  if(rs&&Math.abs((rs.n*rs.n)/(rs.d*rs.d)-u)>1e-9)rs=null;
+  if(rs&&Math.abs(f0-Math.round(f0))<1e-12){
+    var F0=Math.round(f0);
+    var fpN=F0*rs.n,fpD=rs.d,fmN=F0*rs.d,fmD=rs.n;
+    var sumN=fpN*fmD+fmN*fpD,sumD=fpD*fmD;       /* fPlus+fMinus = sumN/sumD */
+    /* A = sumN/(2*sumD), G = F0, gamma = sumN/(2*sumD*F0) */
+    var aN=sumN,aD=2*sumD;
+    var gN=sumN,gD=2*sumD*F0;
+    lines.push('exakt: f₊='+frac(fpN,fpD)+', f₋='+frac(fmN,fmD)+', A='+frac(aN,aD)+
+      ', G='+F0+', γ='+frac(gN,gD));
+    lines.push('exakt: A−G='+frac(sumN-2*F0*sumD,2*sumD)+', (√f₊−√f₋)²=f₊+f₋−2G='+frac(sumN-2*F0*sumD,sumD));
+  }
+  document.getElementById('calc').textContent=lines.join('\n');
+}
+document.querySelectorAll('[data-preset]').forEach(function(b){
+  b.onclick=function(){logu.value=String(presets[b.getAttribute('data-preset')]);f0el.value='10';update();};});
+logu.oninput=update;f0el.oninput=update;
+document.querySelector('.proof-player').addEventListener('proofstep',function(e){
+  var f=e.detail.step.getAttribute('data-formula');
+  document.getElementById('step-formula').textContent=f;
+});
+update();})();
+</script></body></html>

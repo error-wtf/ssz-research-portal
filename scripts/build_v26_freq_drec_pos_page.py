@@ -180,6 +180,7 @@ Voraussetzung des Beweises.</p>
 <button data-preset="-2">u=1/4</button><button data-preset="4">u=16</button><button data-preset="-4">u=1/16</button>
 <button data-preset="8">u=256</button><button data-preset="-8">u=1/256</button></div>
 <svg viewBox="0 0 560 330" role="img" aria-label="Positive doppelte Referenzfrequenz und positive Frequenzsumme ergeben positiven D-Wert">
+<rect class="plot-background" x="0" y="0" width="560" height="330"/>
 <text x="70" y="35" class="label">N = 2·f₀ &gt; 0</text><line x1="70" y1="48" x2="510" y2="48" stroke="#8ea4c7"/>
 <rect id="numerator-bar" x="70" y="54" width="180" height="24" fill="#7ee2a8"/><text id="numerator-label" x="70" y="98" class="label"></text>
 <text x="70" y="130" class="label">S = f₊+f₋ &gt; 0</text><line x1="70" y1="143" x2="510" y2="143" stroke="#8ea4c7"/>

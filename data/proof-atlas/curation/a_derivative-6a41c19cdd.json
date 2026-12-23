@@ -1,0 +1,492 @@
+{
+  "dependencyCacheEvidence": {
+    "closureCount": 20,
+    "freshModules": [
+      "XiCenter",
+      "XiTransverse",
+      "XiPhase"
+    ],
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT_NOT_NEW_NANODA"
+  },
+  "derivation": [
+    "Definition und Einbettung: A(t)=(X(t·I)).re; mit v(t)=t·I ist A=Re∘X∘v. Die imaginäre z-Achse entspricht nach X(z)=xi(1/2+z) der kritischen Geraden.",
+    "hv: hasDerivAt_id' für die komplexe Identität, .mul_const I und .comp_ofReal liefern die Ableitung I der reell-komplexen Einbettung v.",
+    "hd: (X_entire (t·I)).hasDerivAt liefert die komplexe Ableitung in it; .comp t hv wendet die Kettenregel auf v an. Der Richtungsfaktor ist w·I mit w=deriv X(it).",
+    "Projektion und Vorzeichen: reCLM.hasFDerivAt.comp_hasDerivAt komponiert die stetige lineare Realteilprojektion. simpa mit A, Function.comp_def, one_mul, reCLM_apply und Complex.mul_I_re verwendet Re(w·I)=−Im(w), genau den Zieltyp.",
+    "Folgerung und Grenzen: .deriv ergibt deriv A t=−(deriv X(t·I)).im. Frische Kernel-Deps nennen A_second und laguerre_boundary als direkte Konsumenten, laguerre_limit nur indirekt; keiner steht in den Ziel-proofDeps. Kein RH-, Vorzeichen-, M1/T09- oder SSZ-Abschluss."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Nur die fünf autorisierten Schritte zur HasDerivAt-Aussage und ihre tatsächliche Lean-Bindung. Ausdrücklich ausgeschlossen: numerische Browserapproximationen als Beweise, der 20-Modul-Cache als Frisch-Build, ein neuer Nanoda-Replay, externe Drittprüfung sowie RH-, Sign-Gate-, M1/T09-, SSZ-, physikalische oder empirische Abschlüsse.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/xi-phase-a-derivative.html"
+  },
+  "explanation": "A_derivative beweist für jedes reelle t die Kettenregel A′(t)=−Im X′(it) für A(t)=Re X(it). Die individuelle Seite erklärt die Einbettung t↦it, die komplexe Kettenregel über X_entire, die reelle Projektion reCLM und die Vorzeichenidentität Re(wI)=−Im w. Ein interaktives Labor variiert t und h, zeigt w und iw in der komplexen Ebene und vergleicht zwei numerische Differenzenwege samt Residuum; alle Browserwerte sind Approximationen, keine Beweise.",
+  "finalization": {
+    "finalizedAt": "2026-12-23T00:06:32.801019+00:00",
+    "independentReviewTurns": 2,
+    "note": "Initial INVALID preserved; final mathematical delta VALID and technical theme-delta VALID for exact revisions. LOCAL_L0 only. Public evidence, legacy theme rebinding and Nanoda NOT_RUN. No external third-party review or RH/M1/T09/SSZ closure.",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "publicEvidence": null,
+    "status": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING"
+  },
+  "formalEvidence": {
+    "browserQA": {
+      "path": "data/proof-atlas/qa/xi-phase-a-derivative-local-final/report.json",
+      "sha256": "6f1a59545adec7976a06c8a5c6221284a792c95718f08fa63940c27abcdc4aaf"
+    },
+    "controlReports": [
+      {
+        "bytes": 5583,
+        "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-control-run1/reproduction.json",
+        "sha256": "e3a863748e08fb845a2e7b067305c706495c97c6c6101c4ea42f0db6dfa19313"
+      },
+      {
+        "bytes": 5583,
+        "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-control-run2/reproduction.json",
+        "sha256": "e3a863748e08fb845a2e7b067305c706495c97c6c6101c4ea42f0db6dfa19313"
+      }
+    ],
+    "history": {
+      "bytes": 1790,
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/history-verification.json",
+      "sha256": "bbc68856190357e098afd692fb7b5296649377e64a6110d1d32f58ada3e29870"
+    },
+    "normalizedIntegrityReproduction": {
+      "bytes": 3560,
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/integrity-reproduction.json",
+      "sha256": "0f1262ed52682550f51d1d9bd8eb150edf31b9ef243d166a7bf2adb89e7719bc"
+    },
+    "status": "TWO_OFFICIAL_TARGET_RUNS_AND_TWO_CONTROL_RUNS_BYTE_IDENTICAL",
+    "targetReports": [
+      {
+        "bytes": 9993,
+        "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-run1/reproduction.json",
+        "sha256": "3b180aae8d48c74c9a3f4bf4d87f441bcffd0def16b7de485588b14887de9457"
+      },
+      {
+        "bytes": 9993,
+        "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-run2/reproduction.json",
+        "sha256": "3b180aae8d48c74c9a3f4bf4d87f441bcffd0def16b7de485588b14887de9457"
+      }
+    ]
+  },
+  "fullName": "RHPhaseParity.A_derivative",
+  "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "id": "a_derivative-6a41c19cdd",
+  "integrityAudit": {
+    "auditor": "a-derivative-independent-review plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-23T00:03:23.309193+00:00",
+    "goldSet": "data/proof-atlas/review/xi-phase-a-derivative-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/xi-phase-a-derivative.md",
+    "reproduction": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/integrity-reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "evidenceSummary": {
+      "bytes": 1327,
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/evidence-summary.json",
+      "sha256": "4f35c5a97d67ee4f41a01c2187f9281b217b1f1ed68a64a75c5398f1c77057e8"
+    },
+    "fullExportPath": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-run1/kernel-export.raw.log",
+    "fullExportSha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920",
+    "path": "data/proof-atlas/kernel-exports/xi_phase_a_derivative.jsonl",
+    "recordName": "RHPhaseParity.A_derivative",
+    "sha256": "f29befbc03cf9a665471c5ac0e79e139d66362fb83d9a3e0f5fe81c6da1a22d8",
+    "sourceRecord": {
+      "bytes": 16909,
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/source-record.json",
+      "sha256": "04fb980613fb34f4b80a372ece4fb34fc0c84a2494506ed33ca39106adc3b674"
+    },
+    "trustLevel": 0
+  },
+  "localQaEvidence": {
+    "atlas": {
+      "path": "data/proof-atlas/qa/xi-phase-a-derivative-local-atlas-final/report.json",
+      "sha256": "44feeff2cc8dce02d5dbc9dbd916e17353dc4973467faba9f82b2e61a5ecb2a8"
+    },
+    "binding": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-binding.md",
+      "sha256": "df358c619f3150bc1963ec08f718c6cf8728713c280cde3d49b6c9b600e71d52"
+    },
+    "builders": {
+      "byteIdentical": 16,
+      "count": 17,
+      "curatedOverrides": 1,
+      "path": "data/proof-atlas/qa/portal-shell-builders/report.json",
+      "sha256": "89b5b9aec23e209d12e7937c6b2977b5628c6ae43fbdd77c1c1466c7fff7dd38"
+    },
+    "finalizationScript": {
+      "path": "scripts/finalize_xi_phase_a_derivative_local.py",
+      "sha256": "52d2ad88a9dd98ff9c57a28b2fd33e1e0e5ce0acbb65ec8ca2efe6d087d32640"
+    },
+    "library": {
+      "path": "data/proof-atlas/qa/proofs-library-local-a-derivative-final/report.json",
+      "sha256": "65d07caec61cbdaf2ea4ea770ef87b5c9acfbbada8cd2a1b4e86dcc96cec9aee"
+    },
+    "mode": "local-registered-current-page-bytes",
+    "numericalReferences": {
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/numerical-references.json",
+      "sha256": "98ba8f633f29c30a4d4675013f084d6a5dede0863f5772f2158882c17f2ec41a"
+    },
+    "pageSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+    "passed": 72,
+    "report": {
+      "path": "data/proof-atlas/qa/xi-phase-a-derivative-local-final/report.json",
+      "sha256": "6f1a59545adec7976a06c8a5c6221284a792c95718f08fa63940c27abcdc4aaf"
+    },
+    "shell": {
+      "checks": 1175,
+      "failedLinks": 0,
+      "links": 444,
+      "pages": 42,
+      "path": "data/proof-atlas/qa/portal-shell-local-a-derivative-final/report.json",
+      "sha256": "8c409f459417179e0ff8880fee4790e083a957c39ada6901182adb76383b0a21"
+    },
+    "theme": {
+      "checks": 970,
+      "failedChecks": 0,
+      "failedContrasts": 0,
+      "pages": 72,
+      "path": "data/proof-atlas/qa/theme-portal-full-03/report.json",
+      "separateConsoleDiagnostics": 90,
+      "separatePageErrors": 2,
+      "sha256": "8d8e48a38b7cc58582352fc666dda758dd5cbe85d36895489fa93e567c7b3319"
+    },
+    "themeManifest": {
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json",
+      "sha256": "ab14fc3f4b95fa58b2b8acd9ceb431032fd97726071c1ae700b6a7e0589caada"
+    },
+    "themeReview": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-theme-delta.md",
+      "sha256": "599a9406e149027a4ca6c89068a99a94305842d9a089081036b8ac91f82d1f47"
+    },
+    "total": 72,
+    "unittests": {
+      "path": "data/proof-atlas/qa/portal-unittests-local-a-derivative-final.json",
+      "sha256": "537ef1a3be959b44cdabc9923c9b05fbd8bde3db20052e271ed10d093da5d0d4"
+    }
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/xi-phase-a-derivative.html"
+  },
+  "publicEvidence": null,
+  "qualityEvidence": {
+    "atlas_deep_link_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "44feeff2cc8dce02d5dbc9dbd916e17353dc4973467faba9f82b2e61a5ecb2a8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-local-atlas-final/report.json",
+      "procedure": "Lokaler Proofs → Atlas → Einzelseiten-Deep-Link",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "axioms_checked": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Lean + Coordinator-QA",
+      "contentSha256": "8dfeeaff14dfee69f418e3d880d7250c013c38bcec3968a6e588ad57e21a21bd",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-run1/axiom-probe.log",
+      "procedure": "Target-first Axiomprobe aller 15 Modulkonstanten",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "deps_checked": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Lean Export + Read-only Review",
+      "contentSha256": "f29befbc03cf9a665471c5ac0e79e139d66362fb83d9a3e0f5fe81c6da1a22d8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/xi_phase_a_derivative.jsonl",
+      "procedure": "Vollständige 74 typeDeps/103 proofDeps und Negativliste",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_complete": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "error": null,
+      "evidencePath": "proofs/xi-phase-a-derivative.html",
+      "procedure": "Fünf individuelle Kettenregelschritte vollständig",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "a_derivative_review + Coordinator-Bindung",
+      "contentSha256": "df358c619f3150bc1963ec08f718c6cf8728713c280cde3d49b6c9b600e71d52",
+      "error": null,
+      "evidencePath": "data/proof-atlas/review/xi-phase-a-derivative-binding.md",
+      "procedure": "Unabhängiger Delta-Review nach initialem INVALID",
+      "result": "PASS_LOCAL_L0",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "detail_page": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "error": null,
+      "evidencePath": "proofs/xi-phase-a-derivative.html",
+      "procedure": "Individuelle Theoremseite lokal gerendert",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "explanation_present": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Read-only Delta-Review + Coordinator-QA",
+      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "error": null,
+      "evidencePath": "proofs/xi-phase-a-derivative.html",
+      "procedure": "Individuelle deutsche/englische Erklärung",
+      "result": "PASS_LOCAL_L0",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "indexed": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator/Ingest",
+      "contentSha256": "60ef5103dcb71bb4ae20954538d2f8ef77b4c45f847af7cd5fe29a1eaaa3193e",
+      "error": null,
+      "evidencePath": "data/proof-atlas/domains/rh.json",
+      "procedure": "Atlas-Inventar",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "kernel_receipt": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-Lean",
+      "contentSha256": "3b180aae8d48c74c9a3f4bf4d87f441bcffd0def16b7de485588b14887de9457",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/official-run1/reproduction.json",
+      "procedure": "Zwei frische Compile/Export/Probe-Reports",
+      "result": "PASS_COORDINATOR",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "nanoda_receipt": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Nicht als erfüllt gezählt; 20-Modul-Cache ist kein Frisch-Build.",
+      "evidencePath": null,
+      "procedure": "Kein neuer deklarationsspezifischer Nanoda-Nachweis",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "navigation_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "8c409f459417179e0ff8880fee4790e083a957c39ada6901182adb76383b0a21",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a-derivative-final/report.json",
+      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "portal_shell_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "8c409f459417179e0ff8880fee4790e083a957c39ada6901182adb76383b0a21",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a-derivative-final/report.json",
+      "procedure": "Native Shell 42/42, 1175 Checks, 444 Links",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "error": null,
+      "evidencePath": "proofs/xi-phase-a-derivative.html#proof-player",
+      "procedure": "Fünf autorisierte Schritte, kein generischer Player",
+      "result": "PASS_INDIVIDUAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player_complete": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "6f1a59545adec7976a06c8a5c6221284a792c95718f08fa63940c27abcdc4aaf",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-local-final/report.json",
+      "procedure": "Direktauswahl/Auto/Pause/Reset/Timeline/Mobile",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_content_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch keine öffentliche Browser-QA.",
+      "evidencePath": null,
+      "procedure": "Öffentliche Inhalts- und Interaktionsprüfung ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_library_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "65d07caec61cbdaf2ea4ea770ef87b5c9acfbbada8cd2a1b4e86dcc96cec9aee",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/proofs-library-local-a-derivative-final/report.json",
+      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "publicly_reachable": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch kein Deployment; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Öffentlicher Nachweis ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "revision_current": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Git",
+      "contentSha256": "04fb980613fb34f4b80a372ece4fb34fc0c84a2494506ed33ca39106adc3b674",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/source-record.json",
+      "procedure": "Source Commit, voller Hash und Zielblock",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "source_linked": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "error": null,
+      "evidencePath": "proofs/xi-phase-a-derivative.html",
+      "procedure": "GitHub-Quelllink und voller Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "theme_portal_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "theme-delta-review + Coordinator-QA/Chromium",
+      "contentSha256": "8d8e48a38b7cc58582352fc666dda758dd5cbe85d36895489fa93e567c7b3319",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/theme-portal-full-03/report.json",
+      "procedure": "72/72 Seiten, 970/970 Theme-Checks; unabhängiger technischer Delta-Review VALID",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "type_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Lean Kernel Export + Coordinator-QA",
+      "contentSha256": "f29befbc03cf9a665471c5ac0e79e139d66362fb83d9a3e0f5fe81c6da1a22d8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/xi_phase_a_derivative.jsonl",
+      "procedure": "TrustLevel-0 elaborierter Typ",
+      "result": "PASS_KERNEL_EXPORT",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_browser_tested": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "6f1a59545adec7976a06c8a5c6221284a792c95718f08fa63940c27abcdc4aaf",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-local-final/report.json",
+      "procedure": "t/h/Presets/Tabelle/SVG/Desktop/Mobile",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_implemented": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "error": null,
+      "evidencePath": "proofs/xi-phase-a-derivative.html#visualization",
+      "procedure": "Individueller t/h-Kettenregel- und Konvergenzexplorer",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_math_verified": {
+      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
+      "checker": "mpmath + Coordinator-QA",
+      "contentSha256": "6f1a59545adec7976a06c8a5c6221284a792c95718f08fa63940c27abcdc4aaf",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-local-final/report.json",
+      "procedure": "Versionierte dps=60-Referenzen und unabhängige dps=50-QA",
+      "result": "PASS_NUMERICAL_NOT_PROOF",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    }
+  },
+  "recordBuiltAt": "2026-12-23T00:03:23.309193+00:00",
+  "review": {
+    "evidence": "data/proof-atlas/review/xi-phase-a-derivative.md",
+    "reviewer": "a-derivative-independent-review (Explore, strikt read-only); finale Hashbindung und QA durch Coordinator",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "deltaManifest": {
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/delta-review-input/manifest.json",
+      "sha256": "2f6d0576fa53f6f601226d55da5584dd4beb8c65e27b686d1f87da7d2b36eaec"
+    },
+    "goldSet": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-principles.csv",
+      "sha256": "602de0f38687478cbd7355173e2803f3ed876a5d4ccce7630d6c7a17c3a01a83"
+    },
+    "initialReport": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-initial.md",
+      "sha256": "0c960a30b599ea537c21a49f85d32584765c46aa359c681c067d5eebff8b525d"
+    },
+    "report": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative.md",
+      "sha256": "30c46c3f5620df5839accfdbe7ec8c3ccf3380658befdea7e3bec63903ba7ac9"
+    },
+    "themeManifest": {
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json",
+      "sha256": "ab14fc3f4b95fa58b2b8acd9ceb431032fd97726071c1ae700b6a7e0589caada"
+    },
+    "themeReview": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-theme-delta.md",
+      "sha256": "599a9406e149027a4ca6c89068a99a94305842d9a089081036b8ac91f82d1f47"
+    },
+    "turnDeltaBinding": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-binding.md",
+      "sha256": "df358c619f3150bc1963ec08f718c6cf8728713c280cde3d49b6c9b600e71d52"
+    }
+  },
+  "scopeNote": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING nur für a_derivative-6a41c19cdd/RHPhaseParity.A_derivative. Initial INVALID und Delta-VALID versioniert; 72/72 lokale QA, Shell 42/42, Builder 16 byte-identisch plus ein dokumentierter a4-Override, Bibliothek 46 Datensätze/42 Seiten, Atlas 10/10, Theme 72/72 Seiten mit 970/970 Checks und 124 Unittests (9 skipped). Technischer Theme-Delta-Review VALID; acht Bibliotheks-CSP-Befunde sowie 90 CSP-/zwei Atlas-Diagnosen bleiben separat. Fail-closed Zwischenstand: 32 vollständig, 13 Legacy-Theme-Public-Pending und diese neue Einheit Public-Pending; alte Content-Hashes werden nicht als Nachweis für neue Bytes verwendet. PublicEvidence und öffentliche Nachbindung bleiben ausstehend. Kein neuer Nanoda-Replay, keine externe Drittprüfung, kein RH-/Sign-Gate-/M1/T09-/SSZ-Abschluss und keine Vollabdeckung der 6.909 Deklarationen.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "504484e0c0bbc3bd",
+  "themeEvidence": {
+    "affectedLegacyCurationRecords": 13,
+    "changedLegacyPages": 11,
+    "independentTechnicalReview": {
+      "bytes": 6926,
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-theme-delta.md",
+      "sha256": "599a9406e149027a4ca6c89068a99a94305842d9a089081036b8ac91f82d1f47"
+    },
+    "manifest": {
+      "bytes": 14301,
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json",
+      "sha256": "ab14fc3f4b95fa58b2b8acd9ceb431032fd97726071c1ae700b6a7e0589caada"
+    },
+    "mathematicalPageSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+    "mathematicalPageUnchanged": true,
+    "portalChecks": 970,
+    "portalPages": 72,
+    "portalReport": {
+      "bytes": 540399,
+      "path": "data/proof-atlas/qa/theme-portal-full-03/report.json",
+      "sha256": "8d8e48a38b7cc58582352fc666dda758dd5cbe85d36895489fa93e567c7b3319"
+    },
+    "residualDiagnostics": "90 CSP console diagnostics and two atlas.html page errors remain separate; eight library samplePageErrors remain after the metric title fix.",
+    "status": "VERIFIED_LOCAL_L0_PUBLIC_REBINDING_PENDING"
+  },
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/xi-phase-a-derivative.html"
+  }
+}

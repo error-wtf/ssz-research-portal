@@ -191,6 +191,7 @@ Die offenen β-Endpunkte sind eine Veranschaulichung, keine Prämisse des Player
 <button data-preset="-2">u=1/4</button><button data-preset="4">u=16</button><button data-preset="-4">u=1/16</button>
 <button data-preset="8">u=256</button><button data-preset="-8">u=1/256</button></div>
 <svg viewBox="0 0 560 390" role="img" aria-label="Beta zwischen offenen Endpunkten und positiver Quotient aus eins plus und eins minus beta">
+<rect class="plot-background" x="0" y="0" width="560" height="390"/>
 <text x="70" y="32" class="label">1+β = 2f₊/(f₊+f₋) &gt; 0</text><line x1="70" y1="45" x2="510" y2="45" stroke="#8ea4c7"/>
 <rect id="numerator-bar" x="70" y="52" width="240" height="22" fill="#7ee2a8"/><text id="numerator-label" x="70" y="94" class="label"></text>
 <text x="70" y="124" class="label">1−β = 2f₋/(f₊+f₋) &gt; 0</text><line x1="70" y1="137" x2="510" y2="137" stroke="#8ea4c7"/>

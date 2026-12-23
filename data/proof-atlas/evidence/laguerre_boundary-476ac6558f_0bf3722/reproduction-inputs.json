@@ -1,0 +1,140 @@
+{
+  "acceptance": {
+    "elaboratedTypeExact": "∀ (t : Real),\n  HasDerivAt (fun u ↦ RHPhaseParity.P u t)\n    (instHSub.hSub (instHPow.hPow (deriv RHPhaseParity.A t) 2)\n      (instHMul.hMul (RHPhaseParity.A t) (deriv (deriv RHPhaseParity.A) t)))\n    0",
+    "elaboratedTypeSubstrings": [
+      "∀ (t : Real)",
+      "HasDerivAt",
+      "RHPhaseParity.P",
+      "RHPhaseParity.A"
+    ],
+    "expectedProofDepCount": 219,
+    "expectedTargetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedTypeDepCount": 76,
+    "forbidProofDeps": [
+      "RHPhaseParity.laguerre_boundary",
+      "RHPhaseParity.laguerre_limit",
+      "RiemannHypothesis",
+      "RHPhaseParity.RiemannHypothesis",
+      "RHPhaseParity.rh_of_P",
+      "RHPhaseParity.rh_of_P_region",
+      "sorryAx"
+    ],
+    "forbidTypeDeps": [
+      "RHPhaseParity.laguerre_boundary",
+      "RiemannHypothesis",
+      "sorryAx"
+    ],
+    "requireProofDeps": [
+      "RHPhaseParity.P_derivative",
+      "RHPhaseParity.A_derivative",
+      "RHPhaseParity.A_second",
+      "RHPhaseParity.A_real",
+      "RHPhaseParity.X_deriv_axis",
+      "RHPhaseParity.A",
+      "RHPhaseParity.P",
+      "RHPhaseParity.X",
+      "Complex.sq_norm",
+      "Complex.normSq_apply",
+      "Complex.mul_re",
+      "Complex.conj_re",
+      "Complex.conj_im",
+      "zero_add",
+      "Complex.ofReal_zero",
+      "Complex.ofReal_im"
+    ],
+    "requireTargetKind": "theorem"
+  },
+  "declaration": "RHPhaseParity.laguerre_boundary",
+  "exporter": {
+    "path": "scripts/export_kernel_deps.lean",
+    "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+    "trustLevel": 0
+  },
+  "freezeNote": "Exact elaborated type, dependency counts (76 type / 219 proof), the 16-entry required proofDep list, forbidden dependencies and the versioned kernel pin frozen after preliminary-target-validation-03 (green) and before official run1/run2. Iteration 01 failed closed on over-specified bare ofReal lemma names; iteration 02 was superseded after Complex.ofReal_zero/Complex.ofReal_im were added to the required list; both are preserved and hash-bound, neither is official evidence.",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "preliminaryEvidence": {
+    "role": "PRELIMINARY_NOT_OFFICIAL",
+    "successful": "preliminary-target-validation-03/reproduction.json",
+    "successfulSha256": "5287c4000e2b753ce27668778d921f9a335691463305dc849b5d02d3581097a8",
+    "supersededIterations": [
+      "preliminary-target-validation-01-failed-requiredeps",
+      "preliminary-target-validation-02-superseded"
+    ],
+    "targetRecordSha256": "2afd4269a77dd8be9046c20ba186c87cf033718d1643d9216d0da7d97458b488"
+  },
+  "probe": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedKernelRecordCount": 15,
+    "requireCompleteCoverage": true,
+    "targetFirst": true
+  },
+  "replayCache": {
+    "expectedClosureCount": 20,
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "ad3cc1246fc0af97e2fd61322313bd0b21d156883cf6422bada482f2c1736c4b",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "RiemannXiKernel": {
+      "path": "eigen/riemann/replay/src/RiemannXiKernel.lean",
+      "sha256": "250fee58bf13c11edd7607580b94f16d01d1b04de5e98a896f1862b8349d6661"
+    },
+    "XiCenter": {
+      "path": "forschung/riemann/xi/XiCenter.lean",
+      "sha256": "7909977b9fd69522e0efec9d7b412c5c112f28887e485b21bb8756813215a939"
+    },
+    "XiPhase": {
+      "path": "forschung/riemann/xi/XiPhase.lean",
+      "sha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+      "targetBlock": [
+        "theorem laguerre_boundary (t : ℝ) :",
+        "    HasDerivAt (fun u => P u t)",
+        "      (deriv A t ^ 2 - A t * deriv (deriv A) t) 0 := by",
+        "  have him : (X (t*I)).im = 0 := by rw [← A_real, ofReal_im]",
+        "  convert P_derivative 0 t using 1",
+        "  rw [(A_derivative t).deriv, (A_second t).deriv, ofReal_zero, zero_add, Complex.sq_norm,",
+        "    normSq_apply, mul_re, conj_re, conj_im, X_deriv_axis, him, A]",
+        "  ring"
+      ],
+      "targetEndLine": 92,
+      "targetLine": 85,
+      "targetProofSignature": "  ring",
+      "targetSignature": "theorem laguerre_boundary (t : ℝ) :"
+    },
+    "XiTransverse": {
+      "path": "forschung/riemann/xi/XiTransverse.lean",
+      "sha256": "f277cbac0a5752cd0a787454992041415576721b51073ab8169e32c3add6cb58"
+    }
+  },
+  "status": "OFFICIAL_FROZEN_AFTER_PRELIMINARY",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "laguerre_boundary-476ac6558f",
+  "versionedKernelPin": {
+    "path": "data/proof-atlas/kernel-exports/xi_phase_laguerre_boundary.jsonl",
+    "sha256": "15f377a0f6490f803fbbc65c7c7fe0eb686a9281fe652a1dfbd132d573c2ba60"
+  }
+}

@@ -1,0 +1,2 @@
+import Contamination
+#print axioms laguerreBoundaryContaminated

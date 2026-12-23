@@ -1,0 +1,117 @@
+{
+  "acceptance": {
+    "freshOutputDirectoryPerInvocation": true,
+    "independentInvocationsRequired": 2,
+    "network": false,
+    "requireByteIdenticalTextArtifactsAcrossInvocations": [
+      "ConstructionAxiomProbe.lean",
+      "ContaminationAxiomProbe.lean",
+      "target-for-controls-compile.log",
+      "construction-compile.log",
+      "construction-axiom-probe.log",
+      "contamination-compile.log",
+      "contamination-axiom-probe.log",
+      "sorryControl-compile.log",
+      "brokenTarget-compile.log",
+      "reproduction.json"
+    ]
+  },
+  "controls": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "brokenTargetRequiredLogSubstrings": [
+      "Type mismatch",
+      "unsolved goals",
+      "(deriv A t ^ 2 + A t * deriv (deriv A) t))\nbut is expected to have type",
+      "(deriv A t ^ 2 - A t * deriv (deriv A) t))",
+      "'RHPhaseParity.laguerre_boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "constructionChecksImportActualTargetOlean": true,
+    "expectedConstructionCheckAxioms": {
+      "independent_chain_no_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_deriv_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "target_reapplication": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "expectedConstructionCheckNames": [
+      "target_reapplication",
+      "target_deriv_eq",
+      "independent_chain_no_target"
+    ],
+    "expectedFreshTargetOleans": {
+      "XiCenter": "f82002b7847a594fc2af8f73e2a14012d6c5113cb58a896099b7e389a6b918fc",
+      "XiPhase": "642fc428219716ba07125e6e47f0a1b928c7e75250f7194031e7f1aea391a189",
+      "XiTransverse": "c97e351c78ef445e111d000b85ca0acc20a417c7ffbef959b8ac7e30c9666566"
+    },
+    "requireContaminationDetectedAndWhitelistRejected": true,
+    "requireStrictCompileRejected": [
+      "sorryControl",
+      "brokenTarget"
+    ]
+  },
+  "fixedExpectationBasis": {
+    "failedPreliminaryRuns": [
+      "preliminary-control-validation-01-failed-axiom-parse"
+    ],
+    "isolatedFailureNote": "The broken-target log contains sorryAx only in Lean renderings of declarations downstream of the intentional failure; the isolated control is never imported by target evidence.",
+    "note": "Expectations discovered by an out-of-repo read-only pretest (preserved as preliminary-control-discovery-pretest, not official evidence), re-validated in-repo by preliminary-control-validation-02 after the wrap-robust axiom parser fix, and frozen here before official-control-run1/run2. Preliminary evidence is not official.",
+    "preliminaryBrokenLogSha256": "5d6729fd12467de93f6d1c2bc7be331118c1ab621909b00b220be771c246a131",
+    "successfulPreliminary": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/preliminary-control-validation-02/reproduction.json",
+    "successfulPreliminarySha256": "74af1c30f3e6fd96d4dbb1ec658af608d052dbe8f515e21ed32cb7ec2290c008"
+  },
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "officialTargetReportSha256": "c60e5a0a661c1ff6225478bf1f37a56a1c9ff9b2b022a14ddb3275e050c08b2a",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "8a55e9ec3f89d5d6e2b06ee5626f4978117247576e9957601e0e6d4b01018edd",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "brokenTarget": {
+      "file": "BrokenTarget.lean",
+      "sha256": "405330a1d5c6a922220245f89f067e542ae06ee607cd7e48eab5d4be21b174a1"
+    },
+    "construction": {
+      "file": "ConstructionChecks.lean",
+      "sha256": "a6e5cda172f21e0f3212cfbe89b916484c9a3d7b8796cfb769efb014de8cf993"
+    },
+    "contamination": {
+      "file": "Contamination.lean",
+      "sha256": "2c1d001b0f3f398d27eaf08f4357e535f9502962c63f04d9080f13e4b13b2fbb"
+    },
+    "sorryControl": {
+      "file": "SorryControl.lean",
+      "sha256": "716884dc1677e28a63b11e1acc5153ab15489a4ab4e57592f739d13a3f0c45ff"
+    }
+  },
+  "targetInputsSha256": "55ed10e3425c23e9e9ae64dca6cf09caaf52e2fe531495dfbe90893735be1626",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "laguerre_boundary-476ac6558f"
+}

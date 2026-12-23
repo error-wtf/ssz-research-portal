@@ -17,7 +17,7 @@
     "Antizirkularität: proofDeps/typeDeps enthalten laguerre_boundary, aber nicht laguerre_limit selbst, keine RiemannHypothesis-/rh_of_P_region-Zielaussagen und kein sorryAx; Axiome genau Classical.choice, Quot.sound, propext. Umgekehrt referenziert laguerre_boundary laguerre_limit in keiner seiner Abhängigkeiten (beide Richtungen maschinell geprüft).",
     "Konsumenten und Grenzen: laguerre_limit hat im 15-Record-Export keine direkten Kernel-Konsumenten und keine externen qualifizierten Referenzen; XiKernel importiert nur das Modul. Kein RH-, Vorzeichen-, Laguerre-Ungleichungs-, M1/T09- oder SSZ-Abschluss; die numerischen Browserwerte des Labors sind Approximationen, keine Beweise."
   ],
-  "derivationVerified": false,
+  "derivationVerified": true,
   "derivationVerifiedScope": "Nur die tatsächliche Lean-Bindung des simpa-Beweises (laguerre_boundary.tendsto_slope_zero + P_axis + Normalform) und ihre echten Abhängigkeiten. Ausdrücklich ausgeschlossen: numerische Browserapproximationen als Beweise, der 20-Modul-Cache als Frisch-Build, ein neuer Nanoda-Replay, externe Drittprüfung sowie RH-, Sign-Gate-, Laguerre-Ungleichungs-, M1/T09-, SSZ-, physikalische oder empirische Abschlüsse.",
   "detailPage": {
     "anchor": "theorem-detail",
@@ -26,9 +26,9 @@
   "explanation": "laguerre_limit beweist für alle reellen t, dass der Quotient P(u,t)/u für u→0 (u≠0) gegen A'(t)²−A(t)·A''(t) konvergiert, mit A(t)=Re X(it) und P(x,t)=Re(X'(x+it)·conj(X(x+it))). Der Beweis ist eine direkte Folgerung aus dem bereits formal verifizierten Vorgänger laguerre_boundary (tendsto_slope_zero) zusammen mit P_axis (P 0 t = 0), das P(u,t)/u als Differenzenquotienten ausweist. Die individuelle Seite erklärt die Grenzaussage, die Achsen-Nullstelle, die simpa-Normalform und die Antizirkularität in beide Richtungen. Ein interaktives Labor variiert t und u (zweiseitig, Vorzeichen umschaltbar) und vergleicht den Quotienten Q(u,t)=P(u,t)/u mit dem Zielwert T(t)=A'²−A·A'' samt Residuum, P-Derivative-Form-Gegenprobe und Achsenwerten; alle Browserwerte sind Approximationen, keine Beweise.",
   "formalEvidence": {
     "browserQA": {
-      "bytes": 30383,
-      "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-local-run-06/report.json",
-      "sha256": "4bb571123d3df00935770c67020b9ff1388099be6a7dff54d411c2dca87d2222"
+      "bytes": 30455,
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-local-verified-repeat-01/report.json",
+      "sha256": "eeefa459be1a5669c731d40a4d4699781a1b640f5364b2a0b3fef25ee09d6474"
     },
     "controlReports": [
       {
@@ -70,15 +70,15 @@
   "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
   "id": "laguerre_limit-c24fe88703",
   "integrityAudit": {
-    "auditor": "pending-independent-integrity-review",
-    "checkedAt": "2026-12-23T07:32:35.952621+00:00",
+    "auditor": "laguerre-limit-independent-review (Turn 1 + Delta) plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-23T07:45:03.304123+00:00",
     "goldSet": "data/proof-atlas/review/xi-phase-laguerre-limit-principles.csv",
     "openFindings": [],
     "policy": "docs/SCIENTIFIC_INTEGRITY.md",
     "report": "data/proof-atlas/review/xi-phase-laguerre-limit.md",
     "reproduction": "data/proof-atlas/evidence/laguerre_limit-c24fe88703_0bf3722/integrity-reproduction.json",
     "schemaVersion": 1,
-    "status": "pending"
+    "status": "verified"
   },
   "kernelEvidence": {
     "evidenceSummary": {
@@ -103,14 +103,14 @@
     "path": "proofs/xi-phase-laguerre-limit.html"
   },
   "publicEvidence": null,
-  "recordBuiltAt": "2026-12-23T07:32:35.952621+00:00",
+  "recordBuiltAt": "2026-12-23T07:45:03.304123+00:00",
   "review": {
-    "deltaEvidence": null,
+    "deltaEvidence": "data/proof-atlas/review/xi-phase-laguerre-limit-delta.md",
     "evidence": "data/proof-atlas/review/xi-phase-laguerre-limit.md",
     "pendingPlaceholder": "data/proof-atlas/review/xi-phase-laguerre-limit-pending.md",
-    "reviewer": "pending-independent-read-only-review",
+    "reviewer": "laguerre-limit-independent-review (Explore, strikt read-only), Turn 1 LOCAL_L0_PASS und Delta mit bestätigtem Fortbestand für die aktuelle Seitenrevision; finale Hashbindung und QA durch Coordinator",
     "schemaVersion": 2,
-    "status": "pending"
+    "status": "verified"
   },
   "scopeNote": "Nur RHPhaseParity.laguerre_limit an Commit 0bf3722. Kein RH-Beweis, kein geschlossenes Vorzeichentor, keine Laguerre-Ungleichung, kein M1/T09-/SSZ-Ergebnis. laguerre_boundary ist tatsächliche Vorgängerdependenz (bereits formal verifiziert und öffentlich publiziert); laguerre_limit hat im 15-Record-Export keine direkten Kernel-Konsumenten und keine externen qualifizierten Referenzen. Sister-Evidenz und die numerische Engine der XiPhase-Seiten werden nicht als eigene Review- oder Public-Evidenz übernommen. Generische Quell-Stepper und Visualisierungsvorschläge zählen nicht als Kuration.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
@@ -119,12 +119,16 @@
     "affectedLegacyCurationRecords": 0,
     "changedLegacyPages": 0,
     "mathematicalPageSha256": "c9b6caa3a9a2f855cbe632c7c2ad3a0bb528f64bde203d8678a2ec7177b32759",
-    "portalChecks": 0,
-    "portalPages": 0,
-    "portalReport": null,
+    "portalChecks": 1026,
+    "portalPages": 76,
+    "portalReport": {
+      "bytes": 574424,
+      "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-full-01/report.json",
+      "sha256": "a73bdde68eedf45656aa5499edcf75cdf66f460b8385d6145a9e309efd35ffff"
+    },
     "residualDiagnostics": "CSP-Console-Diagnosen und Atlas-Seitenfehler bleiben separat ausgewiesen; Details stehen im Theme-Report.",
     "sharedCssChanged": false,
-    "status": "pending"
+    "status": "VERIFIED_LOCAL_L0_PUBLIC_REBINDING_PENDING"
   },
   "visualization": {
     "anchor": "visualization",

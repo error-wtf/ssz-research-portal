@@ -150,7 +150,7 @@ def main():
               and "Verdict: PENDING" in pending_text)
     else:
         check("pending curation does not claim verified review", curation.get("review", {}).get("status") == "pending"
-              and curation.get("publicEvidence") is None and "Verdict: PENDING" in review_text)
+              and curation.get("publicEvidence") is None and curation.get("derivationVerified") is False)
 
     local_bytes = (ROOT / PAGE_REL).read_bytes()
     local_sha = sha_bytes(local_bytes)

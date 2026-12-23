@@ -1,0 +1,133 @@
+{
+  "dependencyCacheEvidence": {
+    "closureCount": 20,
+    "freshModules": [
+      "XiCenter",
+      "XiTransverse",
+      "XiPhase"
+    ],
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "role": "HASH_PINNED_DEPENDENCY_CACHE_NOT_FRESHLY_REBUILT_NOT_NEW_NANODA"
+  },
+  "derivation": [
+    "Achsenrealität him: A_real liefert X(it)=(A t : ℂ), also ist Im X(it)=0; genau dieses Lemma eliminiert am Ende die Imaginärterme.",
+    "Reduktion convert P_derivative 0 t using 1: Die transversale Produktregel an der Stelle x=0 lautet Re(X''(it)·conj X(it))+‖X'(it)‖²; convert reduziert das Ziel auf die Gleichheit mit A'(t)²−A(t)·A''(t).",
+    "Achsenableitungen: (A_derivative t).deriv schreibt A'(t)=−Im X'(it) um, (A_second t).deriv schreibt A''(t)=−Re X''(it) um.",
+    "Ausmultiplizieren: ofReal_zero und zero_add kollabieren 0+t·I zu t·I; Complex.sq_norm und normSq_apply zerlegen ‖X'(it)‖² in Re²+Im²; mul_re, conj_re, conj_im zerlegen Re(X''·conj X) in Re X''·Re X + Im X''·Im X.",
+    "Achsensymmetrie und ring: X_deriv_axis setzt Re X'(it)=0, him setzt Im X(it)=0, A entfaltet A(t)=Re X(it); beide Seiten reduzieren sich auf (Im X'(it))²+Re X(it)·Re X''(it), und ring schließt die polynomielle Identität.",
+    "Konsument und Grenzen: laguerre_limit verwendet (laguerre_boundary t).tendsto_slope_zero für P(u,t)/u bei u→0. Umgekehrt fehlen laguerre_limit, Selbstreferenz, RH-Zielaussagen und sorryAx in den eigenen Zielabhängigkeiten; der einzige direkte Kernel-Konsument ist laguerre_limit. Kein RH-, Vorzeichen-, Laguerre-Ungleichungs-, M1/T09- oder SSZ-Abschluss."
+  ],
+  "derivationVerified": false,
+  "derivationVerifiedScope": "Nur die sechs autorisierten Schritte zur HasDerivAt-Achsenidentität und ihre tatsächliche Lean-Bindung. Ausdrücklich ausgeschlossen: numerische Browserapproximationen als Beweise, der 20-Modul-Cache als Frisch-Build, ein neuer Nanoda-Replay, externe Drittprüfung sowie RH-, Sign-Gate-, Laguerre-Ungleichungs-, M1/T09-, SSZ-, physikalische oder empirische Abschlüsse.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/xi-phase-laguerre-boundary.html"
+  },
+  "explanation": "laguerre_boundary beweist für alle reellen t die exakte transversale Ableitung von P an der Symmetrieachse: ∂ₓP(0,t)=A'(t)²−A(t)·A''(t) mit A(t)=Re X(it). Die individuelle Seite erklärt die Achsenrealität (A_real), die Reduktion auf P_derivative 0 t, die Achsenableitungen A_derivative/A_second, das Ausmultiplizieren mit sq_norm/normSq_apply/mul_re/conj_re/conj_im, die Achsensymmetrie X_deriv_axis und den ring-Abschluss. Ein interaktives Labor variiert t,h und vergleicht den ersten zentralen Quotienten von P an der Achse mit dem Zielwert A'²−A·A'' samt Residuum und P_derivative-Form-Gegenprobe; alle Browserwerte sind Approximationen, keine Beweise.",
+  "formalEvidence": {
+    "browserQA": {
+      "bytes": 22475,
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-boundary-local-preliminary-02/report.json",
+      "sha256": "9ce272966c9921fa2b48726e88a0b8dca27d1e4ec6c5d60c789978320e3139cf"
+    },
+    "controlReports": [
+      {
+        "bytes": 5733,
+        "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/official-control-run1/reproduction.json",
+        "sha256": "89e0bebe10ef7f0315d0dc30608ee639c794fec450d507c32b0d79831cbcb439"
+      },
+      {
+        "bytes": 5733,
+        "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/official-control-run2/reproduction.json",
+        "sha256": "89e0bebe10ef7f0315d0dc30608ee639c794fec450d507c32b0d79831cbcb439"
+      }
+    ],
+    "history": {
+      "bytes": 1810,
+      "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/history-verification.json",
+      "sha256": "67b318d8640c2026666650f8db379735354ea683fbc13f5653e34528b569649a"
+    },
+    "normalizedIntegrityReproduction": {
+      "bytes": 3624,
+      "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/integrity-reproduction.json",
+      "sha256": "bc68ce1ffcc4592c752708f42a2d49055ce001977418313e34b15f88470fea59"
+    },
+    "status": "TWO_OFFICIAL_TARGET_RUNS_AND_TWO_CONTROL_RUNS_BYTE_IDENTICAL",
+    "targetReports": [
+      {
+        "bytes": 13952,
+        "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/official-run1/reproduction.json",
+        "sha256": "c60e5a0a661c1ff6225478bf1f37a56a1c9ff9b2b022a14ddb3275e050c08b2a"
+      },
+      {
+        "bytes": 13952,
+        "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/official-run2/reproduction.json",
+        "sha256": "c60e5a0a661c1ff6225478bf1f37a56a1c9ff9b2b022a14ddb3275e050c08b2a"
+      }
+    ]
+  },
+  "fullName": "RHPhaseParity.laguerre_boundary",
+  "fullSourceSha256": "504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6",
+  "id": "laguerre_boundary-476ac6558f",
+  "integrityAudit": {
+    "auditor": "pending-independent-integrity-review",
+    "checkedAt": "2026-12-23T04:13:36.065136+00:00",
+    "goldSet": "data/proof-atlas/review/xi-phase-laguerre-boundary-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/xi-phase-laguerre-boundary.md",
+    "reproduction": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/integrity-reproduction.json",
+    "schemaVersion": 1,
+    "status": "pending"
+  },
+  "kernelEvidence": {
+    "evidenceSummary": {
+      "bytes": 1347,
+      "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/evidence-summary.json",
+      "sha256": "360ca0f18da7a41a848111346f9a7dc586556986eac4a98c945a044869c530f8"
+    },
+    "fullExportPath": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/official-run1/kernel-export.raw.log",
+    "fullExportSha256": "cb90f30dc86a0f4435d264b4f051e5e17fd68c945a548a830847ab2fccd8b920",
+    "path": "data/proof-atlas/kernel-exports/xi_phase_laguerre_boundary.jsonl",
+    "recordName": "RHPhaseParity.laguerre_boundary",
+    "sha256": "15f377a0f6490f803fbbc65c7c7fe0eb686a9281fe652a1dfbd132d573c2ba60",
+    "sourceRecord": {
+      "bytes": 21375,
+      "path": "data/proof-atlas/evidence/laguerre_boundary-476ac6558f_0bf3722/source-record.json",
+      "sha256": "d976b9416e286ff69f26a7e522912d60a8303a6def9c7b4ce3df888c00e6d590"
+    },
+    "trustLevel": 0
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/xi-phase-laguerre-boundary.html"
+  },
+  "publicEvidence": null,
+  "recordBuiltAt": "2026-12-23T04:13:36.065136+00:00",
+  "review": {
+    "deltaEvidence": null,
+    "evidence": "data/proof-atlas/review/xi-phase-laguerre-boundary.md",
+    "pendingPlaceholder": "data/proof-atlas/review/xi-phase-laguerre-boundary-pending.md",
+    "reviewer": "pending-independent-read-only-review",
+    "schemaVersion": 2,
+    "status": "pending"
+  },
+  "scopeNote": "Nur RHPhaseParity.laguerre_boundary an Commit 0bf3722. Kein RH-Beweis, kein geschlossenes Vorzeichentor, keine Laguerre-Ungleichung, kein M1/T09-/SSZ-Ergebnis. P_derivative, A_derivative, A_second, A_real und X_deriv_axis sind tatsächliche Vorgängerdependenzen; der Konsument laguerre_limit wird nicht als eigene Kuration übertragen. Sister-Evidenz und die numerische Engine der XiPhase-Seiten werden nicht als eigene Review- oder Public-Evidenz übernommen. Generische Quell-Stepper und Visualisierungsvorschläge zählen nicht als Kuration.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "504484e0c0bbc3bd",
+  "themeEvidence": {
+    "affectedLegacyCurationRecords": 0,
+    "changedLegacyPages": 0,
+    "mathematicalPageSha256": "80904e3adbecf033fd6562bdb80a90144a0983db39ccffc25f29c52ca4ed63b7",
+    "portalChecks": 0,
+    "portalPages": 0,
+    "portalReport": null,
+    "residualDiagnostics": "CSP-Console-Diagnosen und Atlas-Seitenfehler bleiben separat ausgewiesen; Details stehen im Theme-Report.",
+    "sharedCssChanged": false,
+    "status": "pending"
+  },
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/xi-phase-laguerre-boundary.html"
+  }
+}

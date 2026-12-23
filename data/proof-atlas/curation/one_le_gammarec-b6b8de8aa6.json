@@ -15,14 +15,15 @@
   "explanation": "Die Lorentzfaktor-Schranke 1 ≤ gammaRec als saubere AM-GM-Formalisierung: fuer ein RecipDoppler-Paar positiver Frequenzen ist γ=(f₊+f₋)/(2√(f₊·f₋)) genau das Verhältnis arithmetisches zu geometrischem Mittel, und (√f₊−√f₋)²≥0 liefert 2√(f₊·f₋)≤f₊+f₋, also γ≥1 mit Gleichheit genau bei f₊=f₋. Die interaktive Seite vergleicht die Balken 2G und f₊+f₋ mit u/f₀-Slidern, rechnet A, G, γ, γ−1 und die Quadrat-Differenz live aus den Frequenzen und liefert bei dyadischen Presets exakte rationale Werte (u=4,f₀=10: f₊=20,f₋=5,A=25/2,G=10,γ=5/4,A−G=5/2). Fuenf-Schritt-Player entlang der tatsaechlichen Taktiken (Real.sqrt_mul, Real.sq_sqrt, positivity/nlinarith, gammaRec_eq_div/one_le_div mit hf0, calc mit sqrt_fPlus_fMinus); byte-exakte Gesamtquelle; Gegenbeispiele bei verletzter Positivitaet (f₊=2,f₋=−1 → γ=1/0=0 in Lean).",
   "finalization": {
     "previousStatus": null,
-    "status": "PUBLIC_THEME_DELTA_REGISTERED_POST_QA_PENDING",
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
     "themeDelta": {
       "contentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
-      "portalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+      "post": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "pre": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
       "previousContentSha256": "ae7dd1bfc0d9e0b36f4089fc8bdecc31856a3eed55f38abc7c41595a009b0145",
-      "report": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "reportSha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
-      "status": "PUBLIC_C1_REGISTERED_POST_QA_PENDING"
+      "repeat": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
+      "verifiedAt": "2026-12-23T00:48:32.583584+00:00"
     }
   },
   "fullName": "SSZ.V26.Freq.one_le_gammaRec",
@@ -147,17 +148,33 @@
       "portalPages": 72,
       "sha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
       "total": 14
+    },
+    "themeC2Post": {
+      "mode": "public-theme-c2-post",
+      "pageSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "sha256": "6bf7b0e74312e6d4c8a4c31eb3273bee8773faf38e1784b5b049c659cee52d4d",
+      "total": 14
+    },
+    "themeC2Repeat": {
+      "mode": "public-theme-c2-repeat",
+      "pageSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "sha256": "d41a6b0fe287ea75daadd5e71129299757a8b5c76779249aee6d8fba02259fa5",
+      "total": 14
     }
   },
   "qualityEvidence": {
     "public_content_verified": {
-      "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
       "contentSha256": "5d992106a1180c29a531d855ab4065d5da1cc4718582c66cc314d937107bd407",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "procedure": "Actual canonical public byte identity and portal-wide light/dark/mobile theme interactions",
-      "result": "PASS_C1_THEME_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "procedure": "Actual public C1 bytes plus public C2 post/repeat light/dark/mobile theme interactions",
+      "result": "PASS_PUBLIC_C2_THEME_DELTA",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
@@ -216,7 +233,7 @@
   "scopeNote": "Exakte AM-GM-Ungleichung für die definierte Frequenzgröße gammaRec unter der Strukturhypothese f₊·f₋=f₀² (die hier über sqrt_fPlus_fMinus transitiv eingeht); keine unabhängige physikalische Uhrenselektion, keine Messanordnung, keine empirische Bestätigung. Gleichheit genau bei f₊=f₋; γ ist für u→∞/u→0⁺ unbeschränkt (im Gegensatz zu β). Gegenbeispiele bei verletzter Positivität: f₊=2,f₋=−1 ergibt in Lean γ=1/0=0, also wäre 1≤γ falsch.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "b64ceaa0d815846d",
-  "themeDeltaScopeNote": "PUBLIC_THEME_C1_REGISTERED_POST_QA_PENDING: neue öffentliche Theme-Bytes sind byte-identisch und der portalweite C1-Theme-Report ist grün. Vorherige Public Evidence bleibt in publicEvidenceHistory. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-Nachweise bleiben ausstehend; keine neue mathematische Verifikation oder RH-/M1/T09-/SSZ-Aussage folgt aus der Präsentationänderung.",
+  "themeDeltaScopeNote": "VERIFIED_PUBLIC_C2_THEME_DELTA_LOCAL_L0: tatsächliche öffentliche C1-Bytes sowie grüne öffentliche C2-Post-/Repeat-Theme-, Shell-, Bibliotheks- und Atlas-Nachweise. Vorherige Public Evidence bleibt in publicEvidenceHistory. Reine Präsentationsänderung; keine neue mathematische Verifikation und kein RH-/M1/T09-/SSZ-Abschluss.",
   "visualization": {
     "anchor": "visualization",
     "path": "proofs/ssz-v26-freq-one-le-gammarec.html"

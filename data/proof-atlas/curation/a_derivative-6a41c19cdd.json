@@ -26,7 +26,7 @@
   "finalization": {
     "finalizedAt": "2026-12-23T00:06:32.801019+00:00",
     "independentReviewTurns": 2,
-    "note": "Initial INVALID preserved; final mathematical delta VALID and technical theme-delta VALID for exact revisions. LOCAL_L0 only. Public evidence, legacy theme rebinding and Nanoda NOT_RUN. No external third-party review or RH/M1/T09/SSZ closure.",
+    "note": "C1-Registrierung plus öffentliche C2-Pre/Post/Repeat/Shell/Bibliotheks-/Atlas-Evidenz. Initial INVALID und Delta-VALID bleiben LOCAL_L0; öffentliche Coordinator-Prüfung ist keine externe Drittprüfung. Kein Nanoda und kein RH/M1/T09/SSZ-Abschluss.",
     "openP0": 0,
     "openP1": 0,
     "openP2": 0,
@@ -46,7 +46,8 @@
       "sourceHash": "504484e0c0bbc3bd",
       "url": "https://error-wtf.github.io/ssz-research-portal/proofs/xi-phase-a-derivative.html"
     },
-    "status": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING"
+    "publicVerifiedAt": "2026-12-23T00:48:32.583584+00:00",
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0"
   },
   "formalEvidence": {
     "browserQA": {
@@ -210,6 +211,25 @@
   },
   "publicEvidenceHistory": [],
   "publicQaEvidence": {
+    "atlasDeepLink": {
+      "mode": "public-c2-atlas",
+      "passed": 10,
+      "path": "data/proof-atlas/qa/xi-phase-a-derivative-public-atlas/report.json",
+      "sha256": "ca5ddf65f0febeb069c34e441cbf4a58d3e20bdb815fd3c0660768e66b3181fd",
+      "total": 10
+    },
+    "finalizationScript": {
+      "path": "scripts/finalize_xi_phase_a_derivative_public.py",
+      "sha256": "955becda0730bd2f19c5fffec0fed8b39c284375fa1c0ba1b3c8b2d4d4093023"
+    },
+    "post": {
+      "mode": "public-c2-post",
+      "pageSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "passed": 72,
+      "path": "data/proof-atlas/qa/xi-phase-a-derivative-public-c2-post/report.json",
+      "sha256": "54e96a9b617122c18b913977b9c0c6f0fab264ed156c14b72ede2fa205cd3b3b",
+      "total": 72
+    },
     "pre": {
       "mode": "public-c1-pre",
       "pageSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
@@ -217,17 +237,77 @@
       "path": "data/proof-atlas/qa/xi-phase-a-derivative-public-c1-pre/report.json",
       "sha256": "54e96a9b617122c18b913977b9c0c6f0fab264ed156c14b72ede2fa205cd3b3b",
       "total": 72
+    },
+    "publicLibrary": {
+      "checks": 210,
+      "curatedHtmlPages": 42,
+      "curationRecords": 46,
+      "knownSampleErrorsCount": 8,
+      "knownSampleErrorsScope": "nur Bestands-CSP-Befunde; der frühere metric.html-Title-Fehler ist nachweisbar behoben; keine neue A_derivative-Regression",
+      "mode": "public-c2-library",
+      "pagesVisited": 70,
+      "path": "data/proof-atlas/qa/proofs-library-public-a-derivative/report.json",
+      "rowsCollected": 6909,
+      "sha256": "6f77db7fd5cf7331ff7c1caf583c4124bf02299f7eba30999a4e96e956a120f2"
+    },
+    "publicShell": {
+      "checks": 1175,
+      "failedLinks": 0,
+      "links": 444,
+      "mode": "public-c2-shell",
+      "pages": 42,
+      "path": "data/proof-atlas/qa/portal-shell-public-a-derivative/report.json",
+      "sha256": "a84447ec4ae5aa24e5bb7c57fe8a4bf71f94a451ada4e7f17ed4027d8e2f15e7"
+    },
+    "repeat": {
+      "mode": "public-c2-repeat-byte-identical-to-pre-post",
+      "pageSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "passed": 72,
+      "path": "data/proof-atlas/qa/xi-phase-a-derivative-public-c2-repeat/report.json",
+      "sha256": "54e96a9b617122c18b913977b9c0c6f0fab264ed156c14b72ede2fa205cd3b3b",
+      "total": 72
+    },
+    "themeManifest": {
+      "path": "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json",
+      "sha256": "ab14fc3f4b95fa58b2b8acd9ceb431032fd97726071c1ae700b6a7e0589caada"
+    },
+    "themePost": {
+      "checks": 970,
+      "pages": 72,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "sha256": "6bf7b0e74312e6d4c8a4c31eb3273bee8773faf38e1784b5b049c659cee52d4d"
+    },
+    "themePre": {
+      "checks": 970,
+      "pages": 72,
+      "path": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
+      "sha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9"
+    },
+    "themeRegistration": {
+      "path": "data/proof-atlas/qa/theme-portal-public-c1-pre/theme-registration.json",
+      "sha256": "49ed01ec64be6064d1b84338d3159a43a77b84a33dfe985a95be12baaba7743b"
+    },
+    "themeRepeat": {
+      "checks": 970,
+      "pages": 72,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "sha256": "d41a6b0fe287ea75daadd5e71129299757a8b5c76779249aee6d8fba02259fa5"
+    },
+    "themeReview": {
+      "path": "data/proof-atlas/review/xi-phase-a-derivative-theme-delta.md",
+      "sha256": "599a9406e149027a4ca6c89068a99a94305842d9a089081036b8ac91f82d1f47"
     }
   },
+  "publicVerificationScope": "PUBLIC_COORDINATOR_C2: tatsächliche öffentliche Bytes und Chromium-Interaktionen; C1 publicEvidence bindet die geprüfte Content-Revision. Pre/Post/Repeat 72/72 byte-identisch, Shell 42/42, Bibliothek 210/210, Atlas 10/10 und Theme 72/72 Seiten mit 970/970 Checks in Pre/Post/Repeat. Initial INVALID und Delta-VALID bleiben LOCAL_L0; Nanoda, Gesamt-Repository-Build und externe Drittprüfung bleiben NOT_RUN. Acht Bestands-CSP-samplePageErrors sowie 90 CSP-/zwei Atlas-Diagnosen bleiben separat ausgewiesen; der metric.html-Title-Fehler ist behoben.",
   "qualityEvidence": {
     "atlas_deep_link_verified": {
-      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "44feeff2cc8dce02d5dbc9dbd916e17353dc4973467faba9f82b2e61a5ecb2a8",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "ca5ddf65f0febeb069c34e441cbf4a58d3e20bdb815fd3c0660768e66b3181fd",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-local-atlas-final/report.json",
-      "procedure": "Lokaler Proofs → Atlas → Einzelseiten-Deep-Link",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-public-atlas/report.json",
+      "procedure": "Public Proofs → Atlas → individual page and interaction",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "axioms_checked": {
@@ -321,23 +401,23 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "navigation_verified": {
-      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "8c409f459417179e0ff8880fee4790e083a957c39ada6901182adb76383b0a21",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "a84447ec4ae5aa24e5bb7c57fe8a4bf71f94a451ada4e7f17ed4027d8e2f15e7",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a-derivative-final/report.json",
-      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/portal-shell-public-a-derivative/report.json",
+      "procedure": "Public navigation/breadcrumbs/theme/mobile",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "portal_shell_verified": {
-      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "8c409f459417179e0ff8880fee4790e083a957c39ada6901182adb76383b0a21",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "a84447ec4ae5aa24e5bb7c57fe8a4bf71f94a451ada4e7f17ed4027d8e2f15e7",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/portal-shell-local-a-derivative-final/report.json",
-      "procedure": "Native Shell 42/42, 1175 Checks, 444 Links",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/portal-shell-public-a-derivative/report.json",
+      "procedure": "Public native shell 42/42, 1175 checks, 444 links",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "proof_player": {
@@ -361,33 +441,33 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_content_verified": {
-      "checkedAt": "2026-12-23T00:34:14.845758+00:00",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
-      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "contentSha256": "54e96a9b617122c18b913977b9c0c6f0fab264ed156c14b72ede2fa205cd3b3b",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-public-c1-pre/report.json",
-      "procedure": "Declaration-specific public Chromium interactions and served artifacts",
-      "result": "PASS_C1_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-public-c2-post/report.json",
+      "procedure": "Public pre/post/repeat Chromium interactions, byte-identical reports",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_library_verified": {
-      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "65d07caec61cbdaf2ea4ea770ef87b5c9acfbbada8cd2a1b4e86dcc96cec9aee",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "6f77db7fd5cf7331ff7c1caf583c4124bf02299f7eba30999a4e96e956a120f2",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/proofs-library-local-a-derivative-final/report.json",
-      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/proofs-library-public-a-derivative/report.json",
+      "procedure": "Public pagination, all 6.909 rows, 46 records/42 pages",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
-      "checkedAt": "2026-12-23T00:34:14.845758+00:00",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
-      "contentSha256": "258dd0d04ec489ff6f0cd921582391440f12c3aa7e238f0d120eca6c30976c3d",
+      "contentSha256": "67a1cd04a882c81c9d0cb6a1b77d4e95836673972b017761731531fa82bcf94a",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-public-c1-pre/report.json",
-      "procedure": "Actual canonical public URL, deployment metadata and byte identity",
-      "result": "PASS_C1_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-a-derivative-public-c1-pre/registration.json",
+      "procedure": "Canonical public URL, C1 deployment metadata and byte identity",
+      "result": "PASS_PUBLIC_C1_BYTE_IDENTICAL",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "revision_current": {
@@ -411,13 +491,13 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "theme_portal_verified": {
-      "checkedAt": "2026-12-23T00:06:32.801019+00:00",
-      "checker": "theme-delta-review + Coordinator-QA/Chromium",
-      "contentSha256": "8d8e48a38b7cc58582352fc666dda758dd5cbe85d36895489fa93e567c7b3319",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "d41a6b0fe287ea75daadd5e71129299757a8b5c76779249aee6d8fba02259fa5",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/theme-portal-full-03/report.json",
-      "procedure": "72/72 Seiten, 970/970 Theme-Checks; unabhängiger technischer Delta-Review VALID",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "procedure": "Public 72/72 pages and 970/970 light/dark/mobile theme checks, pre/post/repeat",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "type_verified": {
@@ -498,7 +578,7 @@
       "sha256": "df358c619f3150bc1963ec08f718c6cf8728713c280cde3d49b6c9b600e71d52"
     }
   },
-  "scopeNote": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING nur für a_derivative-6a41c19cdd/RHPhaseParity.A_derivative. Die tatsächliche öffentliche C1-Seite ist byte-identisch und die öffentliche Pre-QA ist 72/72 grün; publicEvidence ist erstmals registriert. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-Nachweise bleiben ausstehend. Initial INVALID und Delta-VALID bleiben versioniert. Kein neuer Nanoda-Replay, keine externe Drittprüfung und kein RH-/Sign-Gate-/M1/T09-/SSZ-Abschluss.",
+  "scopeNote": "VERIFIED_PUBLIC_C2_LOCAL_L0 nur für a_derivative-6a41c19cdd/RHPhaseParity.A_derivative. Öffentliche Seite byte-identisch, Pre/Post/Repeat 72/72, Shell 42/42, Bibliothek 46 Datensätze/42 Seiten mit 6.909/6.909 Zeilen, Atlas 10/10 und öffentliche Theme-Prüfung 72/72 Seiten mit 970/970 Checks in Pre/Post/Repeat. 13 Legacy-Datensätze sind erst nach tatsächlicher öffentlicher Theme-Nachbindung wieder vollständig. Initial INVALID und Delta-VALID versioniert. Kein neuer Nanoda-Replay, keine externe Drittprüfung, kein RH-/Sign-Gate-/M1/T09-/SSZ-Abschluss und keine Vollabdeckung.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "504484e0c0bbc3bd",
   "themeEvidence": {

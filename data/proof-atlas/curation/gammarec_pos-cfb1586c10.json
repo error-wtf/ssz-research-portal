@@ -13,14 +13,15 @@
   "explanation": "Die Positivität 0 < gammaRec R folgt nach rw [gammaRec_eq_div R] aus div_pos: fSum_pos R liefert den positiven Zähler f₊+f₋ und linarith [R.hf0] den positiven Nenner 2f₀. Die eigene Seite visualisiert S=f₊+f₋>0, N=2f₀>0 und γ=S/N>0 sowie unabhängig γ(u)=(u+1)/(2√u). Acht exakte Tabellenbeispiele, rationale und irrationale Presets, ein ehrlicher Player aus zwei Taktikzeilen plus gekennzeichneter Argument-Zerlegung und 13 echte Lean-Negativkontrollen sind vorhanden. one_le_gammaRec und dRec_pos werden nicht benutzt. Der negative-f₀-Fall wird ausdrücklich als ungültige Rewrite-Formel außerhalb hf0, nicht als Gegenbeispiel zur ursprünglichen Positivität bei positiven Frequenzen, dokumentiert.",
   "finalization": {
     "previousStatus": null,
-    "status": "PUBLIC_THEME_DELTA_REGISTERED_POST_QA_PENDING",
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
     "themeDelta": {
       "contentSha256": "942f7a0353a311af4734d0462e9e3a5f44aaf48bfbf7a0cd9be61ed8f5465e9a",
-      "portalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+      "post": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "pre": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
       "previousContentSha256": "74a8670f06f42db0118a723d4a73fe50043a73b31b5c43dfa734b2416f783439",
-      "report": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "reportSha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
-      "status": "PUBLIC_C1_REGISTERED_POST_QA_PENDING"
+      "repeat": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
+      "verifiedAt": "2026-12-23T00:48:32.583584+00:00"
     }
   },
   "fullName": "SSZ.V26.Freq.gammaRec_pos",
@@ -155,18 +156,34 @@
       "portalPages": 72,
       "sha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
       "total": 14
+    },
+    "themeC2Post": {
+      "mode": "public-theme-c2-post",
+      "pageSha256": "942f7a0353a311af4734d0462e9e3a5f44aaf48bfbf7a0cd9be61ed8f5465e9a",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "sha256": "6bf7b0e74312e6d4c8a4c31eb3273bee8773faf38e1784b5b049c659cee52d4d",
+      "total": 14
+    },
+    "themeC2Repeat": {
+      "mode": "public-theme-c2-repeat",
+      "pageSha256": "942f7a0353a311af4734d0462e9e3a5f44aaf48bfbf7a0cd9be61ed8f5465e9a",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "sha256": "d41a6b0fe287ea75daadd5e71129299757a8b5c76779249aee6d8fba02259fa5",
+      "total": 14
     }
   },
   "publicStatusNote": "Status-Update 2026-12-22T19:46:02.906793+00:00: Die migrierten Seitenbytes sind öffentlich unter Commit 250b99059d0c3f2ef176d4635f7875790f84b793 byte-identisch abrufbar und mit 1.029 Shell-Checks sowie 402/402 Links geprüft. Frühere Formulierungen wie \"öffentliche Pre/Post-QA\", \"publicEvidence\" oder \"14/14 bleiben ausstehend\" in derivationVerifiedScope, review und scopeNote beschreiben den historischen Stand vor dieser Shell-Migration und werden nicht nachträglich umgeschrieben. Maßgeblich für den aktuellen öffentlichen Status sind publicEvidence und publicEvidenceHistory; 14/14 bezeichnet ausschließlich das vorhandene Queue-Modell, nicht den gesamten Forschungsbestand. Re-Verifikation 2026-12-22T19:57:12.002650+00:00: Commit 12e35be22aedb17d8ede13a3803c4d8aa0a4a51f bestätigt dieselben öffentlichen Bytes erneut mit 1.029 Shell-Checks und 402/402 Links; die aktive publicEvidence und die zweite publicEvidenceHistory-Generation sind maßgeblich.",
   "qualityEvidence": {
     "public_content_verified": {
-      "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
       "contentSha256": "942f7a0353a311af4734d0462e9e3a5f44aaf48bfbf7a0cd9be61ed8f5465e9a",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "procedure": "Actual canonical public byte identity and portal-wide light/dark/mobile theme interactions",
-      "result": "PASS_C1_THEME_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "procedure": "Actual public C1 bytes plus public C2 post/repeat light/dark/mobile theme interactions",
+      "result": "PASS_PUBLIC_C2_THEME_DELTA",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
@@ -229,7 +246,7 @@
   "scopeNote": "Exakte Positivität 0 < gammaRec R unter RecipDoppler; direkter Beweis aus gammaRec_eq_div, fSum_pos, hf0 und div_pos, keine Selbstreferenz und keine Verwendung von one_le_gammaRec oder dRec_pos. Negative Controls belegen Semantiken und Gegenbeispiele außerhalb der Struktur. Negatives f0 kann die vereinfachte Rewrite-Formel ungültig machen, während die ursprüngliche Wurzeldefinition positiv bleibt. Keine physikalische Uhrenselektion, Messanordnung oder empirische Bestätigung.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "b64ceaa0d815846d",
-  "themeDeltaScopeNote": "PUBLIC_THEME_C1_REGISTERED_POST_QA_PENDING: neue öffentliche Theme-Bytes sind byte-identisch und der portalweite C1-Theme-Report ist grün. Vorherige Public Evidence bleibt in publicEvidenceHistory. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-Nachweise bleiben ausstehend; keine neue mathematische Verifikation oder RH-/M1/T09-/SSZ-Aussage folgt aus der Präsentationänderung.",
+  "themeDeltaScopeNote": "VERIFIED_PUBLIC_C2_THEME_DELTA_LOCAL_L0: tatsächliche öffentliche C1-Bytes sowie grüne öffentliche C2-Post-/Repeat-Theme-, Shell-, Bibliotheks- und Atlas-Nachweise. Vorherige Public Evidence bleibt in publicEvidenceHistory. Reine Präsentationsänderung; keine neue mathematische Verifikation und kein RH-/M1/T09-/SSZ-Abschluss.",
   "visualization": {
     "anchor": "visualization",
     "path": "proofs/ssz-v26-freq-gammarec-pos.html"

@@ -14,14 +14,15 @@
   "explanation": "a4(F,q) = F·q/2 ist der F-q-Slot der E-067-Slot-Konvention im Modul E067B2A3Derivative (E-067c-B2b), fuer dieses Item indexiert aus forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean:99 (Namespace TotDeriv, Domain mathverify; GitHub: https://github.com/error-wtf/beweise/blob/b5b44c41028742449ac9ce5bdf80b3219718f2b6/forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean#L99; SHA-256 7d005c89…). Die Definition ist total auf ℝ² (einziger Nenner: die Konstante 2) und bilinear: linear in F bei festem q und linear in q bei festem F; Niveaulinien sind Hyperbeln F·q = const (im Bilinear-Explorer als Farbfläche mit Niveaulinien a4=±1 sichtbar). Im Slot-Kontext geht a4 in a3 (Zeile 100) mit Radialfaktor r ein und liefert den Term −r·F·q/2; die Ring-Identitaet a3_eq_closed (Zeilen 104–106) zeigt die Uebereinstimmung mit der geschlossenen Form a3closed. Ableitungs-Kontext: aus den TotDeriv-Axiomen plus der a4-Definition folgt D(a4) = (D F·q + F·D q)/2 (analog in deriv_scale_q2, Zeilen 120–127, bewiesen); deriv_a3_prule (Zeilen 131–155, in dieser Fassung verifiziert) wendet die Produktregel auf r·a4 an (h2), wobei T.D (a4 F q) unexpandiert bleibt. Das Produktregel-Labor der Seite instanziiert die Formel. Ehrlicher Status: Ganzdatei kompiliert (Exit 0, -DwarningAsError=true); Modul-Fakten (STRENG_NANODA u. a.) an die Evidenz der Einheit a3closed-fada94f6f5 referenziert; keine Record-Gleichheit ueber Fassungen fuer a4 behauptet.",
   "finalization": {
     "previousStatus": null,
-    "status": "PUBLIC_THEME_DELTA_REGISTERED_POST_QA_PENDING",
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
     "themeDelta": {
       "contentSha256": "7d683be39f8a8bd5d9bbe4e1ffb905e63d7c797bc6c01521565ffc97838cc85c",
-      "portalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+      "post": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "pre": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
       "previousContentSha256": "dee91bb41932fa29e1f1379abcf5850b7b27776ba84755531339818d6d1b240e",
-      "report": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "reportSha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
-      "status": "PUBLIC_C1_REGISTERED_POST_QA_PENDING"
+      "repeat": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
+      "verifiedAt": "2026-12-23T00:48:32.583584+00:00"
     }
   },
   "fullName": "TotDeriv.a4",
@@ -135,17 +136,33 @@
       "portalPages": 72,
       "sha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
       "total": 14
+    },
+    "themeC2Post": {
+      "mode": "public-theme-c2-post",
+      "pageSha256": "7d683be39f8a8bd5d9bbe4e1ffb905e63d7c797bc6c01521565ffc97838cc85c",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "sha256": "6bf7b0e74312e6d4c8a4c31eb3273bee8773faf38e1784b5b049c659cee52d4d",
+      "total": 14
+    },
+    "themeC2Repeat": {
+      "mode": "public-theme-c2-repeat",
+      "pageSha256": "7d683be39f8a8bd5d9bbe4e1ffb905e63d7c797bc6c01521565ffc97838cc85c",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "sha256": "d41a6b0fe287ea75daadd5e71129299757a8b5c76779249aee6d8fba02259fa5",
+      "total": 14
     }
   },
   "qualityEvidence": {
     "public_content_verified": {
-      "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
       "contentSha256": "7d683be39f8a8bd5d9bbe4e1ffb905e63d7c797bc6c01521565ffc97838cc85c",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "procedure": "Actual canonical public byte identity and portal-wide light/dark/mobile theme interactions",
-      "result": "PASS_C1_THEME_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "procedure": "Actual public C1 bytes plus public C2 post/repeat light/dark/mobile theme interactions",
+      "result": "PASS_PUBLIC_C2_THEME_DELTA",
       "sourceRevision": "b5b44c41028742449ac9ce5bdf80b3219718f2b6"
     },
     "publicly_reachable": {
@@ -188,7 +205,7 @@
   "sisterPageNote": "Eigene Seite proofs/totderiv-a4-korrektur.html (Entscheidung wie Einheit 2i): die Korrekturfassung kompiliert als Ganzes (Exit 0) und ist nicht byte-identisch mit den 3195a7bc-Vorlagen. Schwesterseite proofs/totderiv-a3closed-korrektur.html kuratiert TotDeriv.a3closed aus DERSELBEN Datei (Einheit a3closed-fada94f6f5); dessen publicEvidence bleibt unveraendert gueltig. Die 3195a7bc-Schwester-Items a4-2fa23dbcce/a4-2ec5c2e4eb sind eigene künftige Einheiten (deren Fassungen kompilieren nicht als Ganzes); keine Record-Gleichheit ueber Fassungen fuer a4 behauptet.",
   "sourceCommit": "b5b44c41028742449ac9ce5bdf80b3219718f2b6",
   "sourceHash": "7d005c8948c1d7ac",
-  "themeDeltaScopeNote": "PUBLIC_THEME_C1_REGISTERED_POST_QA_PENDING: neue öffentliche Theme-Bytes sind byte-identisch und der portalweite C1-Theme-Report ist grün. Vorherige Public Evidence bleibt in publicEvidenceHistory. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-Nachweise bleiben ausstehend; keine neue mathematische Verifikation oder RH-/M1/T09-/SSZ-Aussage folgt aus der Präsentationänderung.",
+  "themeDeltaScopeNote": "VERIFIED_PUBLIC_C2_THEME_DELTA_LOCAL_L0: tatsächliche öffentliche C1-Bytes sowie grüne öffentliche C2-Post-/Repeat-Theme-, Shell-, Bibliotheks- und Atlas-Nachweise. Vorherige Public Evidence bleibt in publicEvidenceHistory. Reine Präsentationsänderung; keine neue mathematische Verifikation und kein RH-/M1/T09-/SSZ-Abschluss.",
   "visualization": {
     "anchor": "visualization",
     "path": "proofs/totderiv-a4-korrektur.html"

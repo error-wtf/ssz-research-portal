@@ -13,14 +13,15 @@
   "explanation": "Die Positivität 0 < dRec R folgt nach rw [dRec_eq_div R] aus div_pos: linarith [R.hf0] liefert den positiven Zähler 2f₀ und fSum_pos R den positiven Nenner f₊+f₋. Die eigene Seite visualisiert N>0, S>0 und D=N/S>0 sowie unabhängig D(u)=2√u/(u+1). Acht exakte Tabellenbeispiele, rationale und irrationale Presets, ein ehrlicher Player aus zwei Taktikzeilen plus gekennzeichneter Argument-Zerlegung und 16 echte Lean-Negativkontrollen sind vorhanden und lokal 174/174 browsergeprüft. gammaRec_pos, dRec_eq_inv_gammaRec und one_le_gammaRec werden nicht benutzt. Der optionale Sister-Check ist default-off, rechnet nur numerisch aus der u-Formel und führt keine Lean-Schwester-Theoreme aus. Der negative-f₀-Fall wird ausdrücklich als ungültige Rewrite-Formel außerhalb hf0, nicht als Gegenbeispiel zur ursprünglichen Positivität bei positiven Frequenzen, dokumentiert.",
   "finalization": {
     "previousStatus": null,
-    "status": "PUBLIC_THEME_DELTA_REGISTERED_POST_QA_PENDING",
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
     "themeDelta": {
       "contentSha256": "e193a1b5862c62eb1d6627bd07f6ac6a840a496d072bfc11c9b4cb73d01cfa0f",
-      "portalCommit": "aa31b99cabf886e82925b1dbfbb278d3356c7aee",
+      "post": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "pre": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
       "previousContentSha256": "d062e138ee5033a96a4e5f44a89c0a9fada973202a55efb923f737807dd1762c",
-      "report": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "reportSha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
-      "status": "PUBLIC_C1_REGISTERED_POST_QA_PENDING"
+      "repeat": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
+      "verifiedAt": "2026-12-23T00:48:32.583584+00:00"
     }
   },
   "fullName": "SSZ.V26.Freq.dRec_pos",
@@ -203,18 +204,34 @@
       "portalPages": 72,
       "sha256": "50e6e570c7352388c223df0583d28ec0d6c27f9c712a5bb06045c3f44eecdfe9",
       "total": 14
+    },
+    "themeC2Post": {
+      "mode": "public-theme-c2-post",
+      "pageSha256": "e193a1b5862c62eb1d6627bd07f6ac6a840a496d072bfc11c9b4cb73d01cfa0f",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-post/report.json",
+      "sha256": "6bf7b0e74312e6d4c8a4c31eb3273bee8773faf38e1784b5b049c659cee52d4d",
+      "total": 14
+    },
+    "themeC2Repeat": {
+      "mode": "public-theme-c2-repeat",
+      "pageSha256": "e193a1b5862c62eb1d6627bd07f6ac6a840a496d072bfc11c9b4cb73d01cfa0f",
+      "passed": 14,
+      "path": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "sha256": "d41a6b0fe287ea75daadd5e71129299757a8b5c76779249aee6d8fba02259fa5",
+      "total": 14
     }
   },
   "publicStatusNote": "Status-Update 2026-12-22T19:46:02.906793+00:00: Die migrierten Seitenbytes sind öffentlich unter Commit 250b99059d0c3f2ef176d4635f7875790f84b793 byte-identisch abrufbar und mit 1.029 Shell-Checks sowie 402/402 Links geprüft. Frühere Formulierungen wie \"öffentliche Pre/Post-QA\", \"publicEvidence\" oder \"14/14 bleiben ausstehend\" in derivationVerifiedScope, review und scopeNote beschreiben den historischen Stand vor dieser Shell-Migration und werden nicht nachträglich umgeschrieben. Maßgeblich für den aktuellen öffentlichen Status sind publicEvidence und publicEvidenceHistory; 14/14 bezeichnet ausschließlich das vorhandene Queue-Modell, nicht den gesamten Forschungsbestand. Re-Verifikation 2026-12-22T19:57:12.002650+00:00: Commit 12e35be22aedb17d8ede13a3803c4d8aa0a4a51f bestätigt dieselben öffentlichen Bytes erneut mit 1.029 Shell-Checks und 402/402 Links; die aktive publicEvidence und die zweite publicEvidenceHistory-Generation sind maßgeblich.",
   "qualityEvidence": {
     "public_content_verified": {
-      "checkedAt": "2026-12-23T00:34:17.051850+00:00",
+      "checkedAt": "2026-12-23T00:48:32.583584+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
       "contentSha256": "e193a1b5862c62eb1d6627bd07f6ac6a840a496d072bfc11c9b4cb73d01cfa0f",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c1-pre/report.json",
-      "procedure": "Actual canonical public byte identity and portal-wide light/dark/mobile theme interactions",
-      "result": "PASS_C1_THEME_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/theme-portal-public-c2-repeat/report.json",
+      "procedure": "Actual public C1 bytes plus public C2 post/repeat light/dark/mobile theme interactions",
+      "result": "PASS_PUBLIC_C2_THEME_DELTA",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
@@ -277,7 +294,7 @@
   "scopeNote": "Exakte Positivität 0 < dRec R unter RecipDoppler; direkter Beweis aus dRec_eq_div, fSum_pos, hf0 und div_pos, keine Selbstreferenz und keine Verwendung von gammaRec_pos, dRec_eq_inv_gammaRec oder one_le_gammaRec. Negative Controls belegen Semantiken und Gegenbeispiele außerhalb der Struktur. Negatives f0 kann die vereinfachte Rewrite-Formel ungültig machen, während die ursprüngliche Wurzeldefinition positiv bleibt. Keine physikalische Uhrenselektion, Messanordnung, empirische Bestätigung.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "b64ceaa0d815846d",
-  "themeDeltaScopeNote": "PUBLIC_THEME_C1_REGISTERED_POST_QA_PENDING: neue öffentliche Theme-Bytes sind byte-identisch und der portalweite C1-Theme-Report ist grün. Vorherige Public Evidence bleibt in publicEvidenceHistory. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-Nachweise bleiben ausstehend; keine neue mathematische Verifikation oder RH-/M1/T09-/SSZ-Aussage folgt aus der Präsentationänderung.",
+  "themeDeltaScopeNote": "VERIFIED_PUBLIC_C2_THEME_DELTA_LOCAL_L0: tatsächliche öffentliche C1-Bytes sowie grüne öffentliche C2-Post-/Repeat-Theme-, Shell-, Bibliotheks- und Atlas-Nachweise. Vorherige Public Evidence bleibt in publicEvidenceHistory. Reine Präsentationsänderung; keine neue mathematische Verifikation und kein RH-/M1/T09-/SSZ-Abschluss.",
   "visualization": {
     "anchor": "visualization",
     "path": "proofs/ssz-v26-freq-drec-pos.html"

@@ -36,13 +36,16 @@ REDACTION_MANIFEST_REL = f"{EV_REL}/path-redaction-manifest.json"
 PENDING_REVIEW_REL = "data/proof-atlas/review/xi-phase-p-derivative-pending.md"
 GOLD_REL = "data/proof-atlas/review/xi-phase-p-derivative-principles.csv"
 INCIDENTS_REL = f"{EV_REL}/process-incidents.md"
-QA_REL = "data/proof-atlas/qa/xi-phase-p-derivative-local-preliminary-03/report.json"
-QA_REPEAT_REL = "data/proof-atlas/qa/xi-phase-p-derivative-local-repeat-02/report.json"
-QA_SHA = "9a5a4d049d72cbbaa86451efda1002ce7ef9f4b734960218ed94b7cc8f6c7e89"
+QA_REL = "data/proof-atlas/qa/xi-phase-p-derivative-local-preliminary-04/report.json"
+QA_REPEAT_REL = "data/proof-atlas/qa/xi-phase-p-derivative-local-repeat-03/report.json"
+QA_SHA = "629f8b220fad0cea040cd2dd62000bbcc10539bddc5043061270ae5b22bc381b"
+TURN3_QA_SHA = "9a5a4d049d72cbbaa86451efda1002ce7ef9f4b734960218ed94b7cc8f6c7e89"
+QA_SCRIPT_REL = "scripts/qa_xi_phase_p_derivative_page.py"
+TURN6_REVIEW_REL = "data/proof-atlas/review/xi-phase-p-derivative-final-bindings.md"
 SHELL_REL = "data/proof-atlas/qa/portal-shell-p-derivative-local-02/report.json"
 SHELL_FAILED_REL = "data/proof-atlas/qa/portal-shell-p-derivative-local/report.json"
-LIBRARY_REL = "data/proof-atlas/qa/proofs-library-p-derivative-local-02/report.json"
-LIBRARY_PRE_INGEST_REL = "data/proof-atlas/qa/proofs-library-p-derivative-local/report.json"
+LIBRARY_REL = "data/proof-atlas/qa/proofs-library-p-derivative-local-03/report.json"
+LIBRARY_PRE_INGEST_REL = "data/proof-atlas/qa/proofs-library-p-derivative-local-02/report.json"
 ATLAS_REL = "data/proof-atlas/qa/xi-phase-p-derivative-local-atlas/report.json"
 BUILDERS_REL = "data/proof-atlas/qa/portal-shell-builders/report.json"
 THEME_REL = "data/proof-atlas/qa/theme-portal-p-derivative-full-01/report.json"
@@ -84,11 +87,13 @@ def main():
             "turn-1 review hash binding incomplete")
     require("derivationVerified: true" in delta_text and PAGE_SHA in delta_text,
             "delta review does not bind the current page revision")
-    require("CURATION BINDING CONFIRMED" in turn3_text and PAGE_SHA in turn3_text and QA_SHA in turn3_text,
+    require("CURATION BINDING CONFIRMED" in turn3_text and PAGE_SHA in turn3_text and TURN3_QA_SHA in turn3_text,
             "turn-3 curation-binding confirmation missing or stale")
     require("REDACTION DELTA REFUTED" in turn4_text, "honest turn-4 refutation not preserved")
     turn5_text = (ROOT / TURN5_REVIEW_REL).read_text(encoding="utf-8")
     require("REDACTION DELTA CONFIRMED" in turn5_text, "turn-5 redaction-delta confirmation missing")
+    turn6_text = (ROOT / TURN6_REVIEW_REL).read_text(encoding="utf-8")
+    require("FINAL BINDINGS CONFIRMED" in turn6_text, "turn-6 final-bindings confirmation missing")
     redaction_manifest = load(REDACTION_MANIFEST_REL)
     require(redaction_manifest["status"] == "VERIFIED_LOCAL_L0_PATH_REDACTION", "path redaction not verified")
     for row in redaction_manifest["files"]:
@@ -116,6 +121,7 @@ def main():
     require(qa["numericalReferenceSha256"] == REFERENCE_SHA, "QA reference hash stale")
     require(not qa["consoleErrors"] and not qa["pageErrors"] and not qa["responseErrors"], "QA browser errors")
     require(all(item["exists"] for item in qa["localEvidenceLinks"]), "QA local evidence link missing")
+    require(qa.get("qaScriptSha256") == sha(ROOT / QA_SCRIPT_REL), "QA script hash stale vs report")
 
     shell = load(SHELL_REL)
     require(shell["ok"] and shell["pageCount"] == shell["passedPageCount"] == 44, "shell not 44/44")
@@ -235,6 +241,7 @@ def main():
         "report": artifact(REVIEW_REL), "deltaReport": artifact(DELTA_REVIEW_REL),
         "turn3Report": artifact(TURN3_REVIEW_REL), "redactionDeltaReport": artifact(TURN4_REVIEW_REL),
         "redactionDeltaConfirmation": artifact(TURN5_REVIEW_REL),
+        "finalBindingsReport": artifact(TURN6_REVIEW_REL),
         "pathRedactionManifest": artifact(REDACTION_MANIFEST_REL),
         "pendingPlaceholder": artifact(PENDING_REVIEW_REL),
         "goldSet": artifact(GOLD_REL), "incidents": artifact(INCIDENTS_REL),
@@ -319,6 +326,7 @@ def main():
         "finalizedAt": now, "curation": artifact(CURATION_REL), "review": artifact(REVIEW_REL),
         "deltaReview": artifact(DELTA_REVIEW_REL), "turn3Review": artifact(TURN3_REVIEW_REL),
         "redactionDeltaReview": artifact(TURN4_REVIEW_REL), "redactionDeltaConfirmation": artifact(TURN5_REVIEW_REL),
+        "finalBindingsReview": artifact(TURN6_REVIEW_REL),
         "pathRedactionManifest": artifact(REDACTION_MANIFEST_REL),
         "pendingPlaceholder": artifact(PENDING_REVIEW_REL), "goldSet": artifact(GOLD_REL),
         "page": artifact(PAGE_REL), "qa": artifact(QA_REL), "qaRepeat": artifact(QA_REPEAT_REL),

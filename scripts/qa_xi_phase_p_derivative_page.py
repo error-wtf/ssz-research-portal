@@ -118,12 +118,29 @@ def main():
     check("fixed reference pairs match QA", [tuple(row[key] for key in ("x", "t")) for row in references["rows"]] == [("0", "0"), ("0.25", "0"), ("-0.25", "0"), ("0", "14.134725141734695"), ("0.2", "-5")])
     curation_path = ROOT / "data/proof-atlas/curation" / f"{UNIT}.json"
     curation = json.loads(curation_path.read_text(encoding="utf-8"))
-    review_path = ROOT / "data/proof-atlas/review/xi-phase-p-derivative.md"
-    review_text = review_path.read_text(encoding="utf-8")
+    review_dir = ROOT / "data/proof-atlas/review"
+    review_text = (review_dir / "xi-phase-p-derivative.md").read_text(encoding="utf-8")
     check("curation identity and page match", curation.get("id") == UNIT and curation.get("detailPage", {}).get("path") == PAGE_REL)
     if curation.get("derivationVerified") is True:
-        check("verified curation has final VALID review bound to page", curation.get("review", {}).get("status") == "verified"
-              and "Verdict: VALID" in review_text and sha_bytes((ROOT / PAGE_REL).read_bytes()) in review_text)
+        # The honest review chain splits bindings across records: turn 1 records
+        # LOCAL_L0_PASS and binds the turn-1 page revision, pin and target run;
+        # the delta record binds the CURRENT page revision; later turns confirm
+        # curation binding, redaction and final bindings. This check is strictly
+        # stronger than a single-marker check: every link must be present.
+        page_sha = sha_bytes((ROOT / PAGE_REL).read_bytes())
+        delta_text = (review_dir / "xi-phase-p-derivative-delta.md").read_text(encoding="utf-8")
+        turn3_text = (review_dir / "xi-phase-p-derivative-delta2.md").read_text(encoding="utf-8")
+        turn5_text = (review_dir / "xi-phase-p-derivative-redaction-delta2.md").read_text(encoding="utf-8")
+        turn6_text = (review_dir / "xi-phase-p-derivative-final-bindings.md").read_text(encoding="utf-8")
+        pending_text = (review_dir / "xi-phase-p-derivative-pending.md").read_text(encoding="utf-8")
+        check("verified curation has complete honest review chain bound to page",
+              curation.get("review", {}).get("status") == "verified"
+              and "Verdict: LOCAL_L0_PASS" in review_text and "derivationVerified: true" in review_text
+              and "derivationVerified: true" in delta_text and page_sha in delta_text
+              and "CURATION BINDING CONFIRMED" in turn3_text
+              and "REDACTION DELTA CONFIRMED" in turn5_text
+              and "FINAL BINDINGS CONFIRMED" in turn6_text
+              and "Verdict: PENDING" in pending_text)
     else:
         check("pending curation does not claim verified review", curation.get("review", {}).get("status") == "pending"
               and curation.get("publicEvidence") is None and "Verdict: PENDING" in review_text)

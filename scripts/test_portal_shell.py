@@ -21,6 +21,8 @@ BASELINE_BUILDER_COUNT = 12
 ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py", "build_xi_phase_a_derivative_page.py"})
 MAIN_RE = re.compile(r"<main(?:\s[^>]*)?>(.*?)</main\s*>", re.DOTALL)
 THEME_MANIFEST = ROOT / "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/theme-delta/manifest.json"
+FAVICON_MANIFEST = ROOT / "data/proof-atlas/evidence/a_derivative_6a41c19cdd_0bf3722/favicon-delta/manifest.json"
+FAVICON_ICON = '<link rel="icon" href="favicon.ico">'
 THEME_STATIC_BACKGROUND_RE = re.compile(r'<rect class="plot-background" x="0" y="0" width="\d+" height="\d+"/>\n?')
 THEME_DYNAMIC_BACKGROUND = "    svg.appendChild(el('rect',{x:0,y:0,width:'100%',height:'100%',class:'plot-background'}));\n"
 
@@ -30,6 +32,14 @@ def without_declared_theme_delta(text: str) -> str:
     return (THEME_STATIC_BACKGROUND_RE.sub("", text)
             .replace(THEME_DYNAMIC_BACKGROUND, "")
             .replace('class="label on-bar"', 'class="label"'))
+
+
+def move_favicon_to_head(text: str, mode: str) -> str:
+    """Reproduce only the declared favicon move, including its newline variant."""
+    if text.count(FAVICON_ICON) != 1:
+        raise AssertionError("expected exactly one existing favicon link")
+    removed = text.replace(FAVICON_ICON + ("\n" if mode == "icon-newline" else ""), "", 1)
+    return removed.replace('<link rel="stylesheet"', FAVICON_ICON + '<link rel="stylesheet"', 1)
 
 
 def sha(path: Path) -> str:
@@ -195,6 +205,38 @@ class PortalShellArtifactTest(unittest.TestCase):
                 self.assertEqual(sha(before_path), entry["beforeSha256"])
                 self.assertEqual(sha(current_path), entry["afterSha256"])
                 self.assertEqual(without_declared_theme_delta(current), before)
+
+    def test_favicon_delta_is_exact_head_move_and_all_pages_have_head_icons(self):
+        manifest = load(FAVICON_MANIFEST)
+        for rel, entry in manifest["files"].items():
+            with self.subTest(page=rel):
+                before_path = ROOT / entry["beforeCopy"]
+                before = before_path.read_text(encoding="utf-8")
+                current_path = ROOT / rel
+                self.assertEqual(sha(before_path), entry["beforeSha256"])
+                self.assertEqual(sha(current_path), entry["afterSha256"])
+                self.assertEqual(move_favicon_to_head(before, entry["reconstructionMode"]), current_path.read_text(encoding="utf-8"))
+        pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "proofs").rglob("*.html"))
+        self.assertEqual(len(pages), 72)
+        for path in pages:
+            with self.subTest(page=path.relative_to(ROOT).as_posix()):
+                text = path.read_text(encoding="utf-8")
+                head, remainder = text.split("</head>", 1)
+                prefix = "../" * len(path.parent.relative_to(ROOT).parts)
+                icon = f'<link rel="icon" href="{prefix}favicon.ico">'
+                self.assertEqual(head.count(icon), 1)
+                self.assertEqual(text.count('rel="icon"'), 1)
+                self.assertNotIn('rel="icon"', remainder)
+        post = load(ROOT / manifest["reports"]["localPostFix"]["path"])
+        self.assertTrue(post["ok"])
+        self.assertEqual(post["pageCount"], 72)
+        self.assertEqual(post["checkCount"], 970)
+        self.assertEqual(sha(ROOT / manifest["reports"]["localPostFix"]["path"]), manifest["reports"]["localPostFix"]["sha256"])
+        preserved = ROOT / manifest["reports"]["publicPreFix404"]["preservedCopy"]
+        self.assertEqual(sha(preserved), manifest["reports"]["publicPreFix404"]["sha256"])
+        theme_manifest = load(THEME_MANIFEST)
+        full03 = ROOT / theme_manifest["themeReport"]["path"]
+        self.assertEqual(sha(full03), theme_manifest["themeReport"]["sha256"])
 
     def test_every_page_has_one_native_shell_and_no_competing_design(self):
         for path in sorted((ROOT / "proofs").rglob("*.html")):

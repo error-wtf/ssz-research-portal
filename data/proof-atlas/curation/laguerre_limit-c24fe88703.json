@@ -25,9 +25,10 @@
   },
   "explanation": "laguerre_limit beweist für alle reellen t, dass der Quotient P(u,t)/u für u→0 (u≠0) gegen A'(t)²−A(t)·A''(t) konvergiert, mit A(t)=Re X(it) und P(x,t)=Re(X'(x+it)·conj(X(x+it))). Der Beweis ist eine direkte Folgerung aus dem bereits formal verifizierten Vorgänger laguerre_boundary (tendsto_slope_zero) zusammen mit P_axis (P 0 t = 0), das P(u,t)/u als Differenzenquotienten ausweist. Die individuelle Seite erklärt die Grenzaussage, die Achsen-Nullstelle, die simpa-Normalform und die Antizirkularität in beide Richtungen. Ein interaktives Labor variiert t und u (zweiseitig, Vorzeichen umschaltbar) und vergleicht den Quotienten Q(u,t)=P(u,t)/u mit dem Zielwert T(t)=A'²−A·A'' samt Residuum, P-Derivative-Form-Gegenprobe und Achsenwerten; alle Browserwerte sind Approximationen, keine Beweise.",
   "finalization": {
-    "finalizedAt": "2026-12-23T07:47:17.638689+00:00",
+    "finalizedAt": "2026-12-23T08:22:52.338667+00:00",
+    "firstPublicRegistrationCommit": "18ec61323ed8d92c2c0d10136edac94d70e8e32e",
     "independentReviewTurns": 3,
-    "note": "Turn-1 LOCAL_L0_PASS und Delta-Turns 2+3 (LOCAL_L0_PASS_DELTA_CONFIRMED / LOCAL_L0_PASS_DELTA2_CONFIRMED; derivationVerified: true für die finale Seitenrevision c9b6caa3… und Referenzen 25137b17…) versioniert. Beide Reviewer-P2s wurden über den Delta-Prozess behoben (O(u)->O(u^2)-Erratum mit datenidentischer Regeneration und preserved Altdatei; h-Schritt als klassischer Numerik-Parameter ehrlich klassifiziert); die verbleibenden kosmetischen P3s sind in den Review-Records mit Dispositionen dokumentiert (openP2=0). LOCAL_L0 only. Public evidence und Nanoda NOT_RUN. Keine externe Drittprüfung und kein RH/M1/T09/SSZ-Abschluss.",
+    "note": "Turn-1 LOCAL_L0_PASS and delta turns 2+3 CONFIRMED remain LOCAL_L0. Canonical C1 registration and C2 public post/repeat evidence are bound separately. No separate public theme pre run exists for this unit; git verifies that no HTML/CSS/JS asset changed between C1 and C2, so the C1 public theme surface was byte-identical to C2. All reviewer P2s were resolved via the delta process (openP2=0); cosmetic P3s remain documented with dispositions. Nanoda and external third-party review NOT_RUN. No RH/sign-gate/M1/T09/SSZ closure or full-coverage claim.",
     "openP0": 0,
     "openP1": 0,
     "openP2": 0,
@@ -47,7 +48,8 @@
       "sourceHash": "504484e0c0bbc3bd",
       "url": "https://error-wtf.github.io/ssz-research-portal/proofs/xi-phase-laguerre-limit.html"
     },
-    "status": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING"
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0",
+    "verifiedPublicPortalCommit": "57672658402e5609163b6a9f6c66314f9a33b52f"
   },
   "formalEvidence": {
     "browserQA": {
@@ -213,26 +215,107 @@
     "sourceHash": "504484e0c0bbc3bd",
     "url": "https://error-wtf.github.io/ssz-research-portal/proofs/xi-phase-laguerre-limit.html"
   },
-  "publicEvidenceHistory": [],
-  "publicQaEvidence": {
-    "pre": {
-      "mode": "public-c1-pre",
+  "publicEvidenceHistory": [
+    {
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
       "pageSha256": "c9b6caa3a9a2f855cbe632c7c2ad3a0bb528f64bde203d8678a2ec7177b32759",
+      "portalCommit": "57672658402e5609163b6a9f6c66314f9a33b52f",
+      "postReport": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/report.json",
+      "postReportSha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
+      "repeatReport": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-repeat/report.json",
+      "repeatReportSha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
+      "status": "VERIFIED_PUBLIC_C2_LOCAL_L0"
+    }
+  ],
+  "publicQaEvidence": {
+    "atlas": {
+      "bytes": 1718,
+      "passed": 10,
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-atlas/report.json",
+      "sha256": "ae5f563dd25ada1f3c8ffc78c44242541b2621533e9a5dad8bbeb56a76df904c",
+      "total": 10
+    },
+    "deployment": {
+      "bytes": 158,
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/deployment.json",
+      "sha256": "a582ae0c139a013827c1b53d700c16580012c669f303d39a79557db1fbef1640"
+    },
+    "library": {
+      "bytes": 31463,
+      "checks": 210,
+      "htmlPages": 46,
+      "paginationPages": 70,
+      "path": "data/proof-atlas/qa/proofs-library-laguerre-limit-public-c2/report.json",
+      "records": 50,
+      "rows": 6909,
+      "sha256": "bf2a0b2b2544d24f2bd92e13090d0b7c9f1119f8e6fb888a141b7321def74027"
+    },
+    "post": {
+      "bytes": 30480,
+      "mode": "public-c2-post",
+      "passed": 160,
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/report.json",
+      "sha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
+      "total": 160
+    },
+    "pre": {
+      "bytes": 30480,
+      "mode": "public-c1-pre",
       "passed": 160,
       "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c1-pre/report.json",
       "sha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
       "total": 160
+    },
+    "repeat": {
+      "byteIdenticalToPost": true,
+      "bytes": 30480,
+      "mode": "public-c2-repeat",
+      "passed": 160,
+      "path": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-repeat/report.json",
+      "sha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
+      "total": 160
+    },
+    "shell": {
+      "bytes": 279644,
+      "checks": 1299,
+      "failedLinks": 0,
+      "links": 481,
+      "pages": 46,
+      "path": "data/proof-atlas/qa/portal-shell-laguerre-limit-public-c2/report.json",
+      "sha256": "112b2b96aaf8c3a3e771a9bf93da9c85747ab2ed6b962c293c491e55e9a1dc3d"
+    },
+    "themeLocalFull": {
+      "bytes": 574424,
+      "checks": 1026,
+      "note": "local full run; public pre run replaced by git-verified C1->C2 asset identity (no HTML/CSS/JS change)",
+      "pages": 76,
+      "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-full-01/report.json",
+      "sha256": "a73bdde68eedf45656aa5499edcf75cdf66f460b8385d6145a9e309efd35ffff"
+    },
+    "themePost": {
+      "bytes": 574449,
+      "checks": 1026,
+      "pages": 76,
+      "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-public-c2-post/report.json",
+      "sha256": "9df19d99018c1520cd1f6b2c6aa2d302cd8ad751b447be1abdcc5cc8debd0e94"
+    },
+    "themeRepeat": {
+      "bytes": 574449,
+      "checks": 1026,
+      "pages": 76,
+      "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-public-c2-repeat/report.json",
+      "sha256": "cebf0b1a1605f38355b844d1738a595559fe67bab2ff0f19ff5aeb35ba7cb71d"
     }
   },
   "qualityEvidence": {
     "atlas_deep_link_verified": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "09b16168d999589e8c48ca4c0e3e99ce7e8606f785a850313d3cadf806eb6a3d",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "ae5f563dd25ada1f3c8ffc78c44242541b2621533e9a5dad8bbeb56a76df904c",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-atlas-local-01/report.json",
-      "procedure": "Lokaler Proofs → Atlas → Einzelseiten-Deep-Link",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-atlas/report.json",
+      "procedure": "Public Proofs to Atlas to individual page deep link",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "axioms_checked": {
@@ -326,23 +409,23 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "navigation_verified": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "0d0d1564f15f04bff27c403a1e091eb6ed665979bb5bd68a14471818c97397b0",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "112b2b96aaf8c3a3e771a9bf93da9c85747ab2ed6b962c293c491e55e9a1dc3d",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/portal-shell-laguerre-limit-local/report.json",
-      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/portal-shell-laguerre-limit-public-c2/report.json",
+      "procedure": "Public main navigation, breadcrumbs, theme and mobile navigation",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "portal_shell_verified": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "0d0d1564f15f04bff27c403a1e091eb6ed665979bb5bd68a14471818c97397b0",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "112b2b96aaf8c3a3e771a9bf93da9c85747ab2ed6b962c293c491e55e9a1dc3d",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/portal-shell-laguerre-limit-local/report.json",
-      "procedure": "Native Shell 46/46, 1299 Checks, 481 Links",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/portal-shell-laguerre-limit-public-c2/report.json",
+      "procedure": "Public native shell 46/46, 1299 checks and 481 links",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "proof_player": {
@@ -356,43 +439,43 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "proof_player_complete": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "eeefa459be1a5669c731d40a4d4699781a1b640f5364b2a0b3fef25ee09d6474",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-local-verified-01/report.json",
-      "procedure": "Direktauswahl/Auto/Pause/Reset/Timeline/Mobile",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/report.json",
+      "procedure": "Public individual proof player controls",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_content_verified": {
-      "checkedAt": "2026-12-23T08:01:46.474704+00:00",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
-      "contentSha256": "c9b6caa3a9a2f855cbe632c7c2ad3a0bb528f64bde203d8678a2ec7177b32759",
+      "contentSha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c1-pre/report.json",
-      "procedure": "Declaration-specific public Chromium interactions and served artifacts",
-      "result": "PASS_C1_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/report.json",
+      "procedure": "Public 160/160 post and byte-identical repeat mathematical browser QA",
+      "result": "PASS_PUBLIC_C2_POST_REPEAT",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "public_library_verified": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "7c70f10963a111393ab6b8076c57ab76f40449edc85492f1fcb703e928c6c5a7",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "bf2a0b2b2544d24f2bd92e13090d0b7c9f1119f8e6fb888a141b7321def74027",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/proofs-library-laguerre-limit-local-02/report.json",
-      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/proofs-library-laguerre-limit-public-c2/report.json",
+      "procedure": "Public 210/210 checks and all 6909 rows over 70 pages",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "publicly_reachable": {
-      "checkedAt": "2026-12-23T08:01:46.474704+00:00",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
       "checker": "Coordinator public fetch + Chromium QA",
-      "contentSha256": "c9b6caa3a9a2f855cbe632c7c2ad3a0bb528f64bde203d8678a2ec7177b32759",
+      "contentSha256": "a582ae0c139a013827c1b53d700c16580012c669f303d39a79557db1fbef1640",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c1-pre/report.json",
-      "procedure": "Actual canonical public URL, deployment metadata and byte identity",
-      "result": "PASS_C1_PRE_POST_PENDING",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/deployment.json",
+      "procedure": "Canonical C2 deployment metadata and byte-identical public page",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "revision_current": {
@@ -416,13 +499,13 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "theme_portal_verified": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "a73bdde68eedf45656aa5499edcf75cdf66f460b8385d6145a9e309efd35ffff",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "9df19d99018c1520cd1f6b2c6aa2d302cd8ad751b447be1abdcc5cc8debd0e94",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/theme-portal-laguerre-limit-full-01/report.json",
-      "procedure": "76/76 Seiten, 1026/1026 Theme-Checks; Residualdiagnosen separat",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/theme-portal-laguerre-limit-public-c2-post/report.json",
+      "procedure": "Public 76 pages and 1026/1026 light/dark/mobile checks, post plus repeat; pre replaced by git-verified C1->C2 asset identity",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "type_verified": {
@@ -436,13 +519,13 @@
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "visualization_browser_tested": {
-      "checkedAt": "2026-12-23T07:47:17.638689+00:00",
-      "checker": "Coordinator-QA/Chromium",
-      "contentSha256": "eeefa459be1a5669c731d40a4d4699781a1b640f5364b2a0b3fef25ee09d6474",
+      "checkedAt": "2026-12-23T08:22:52.338667+00:00",
+      "checker": "Coordinator public fetch + Chromium QA",
+      "contentSha256": "c854caa029536dd11f453546aefe2b908ab34bd3abee4098c9b37396bfaefb56",
       "error": null,
-      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-local-verified-01/report.json",
-      "procedure": "t/logu/Vorzeichen/Presets/Tabelle/SVG/Desktop/Mobile",
-      "result": "PASS_LOCAL",
+      "evidencePath": "data/proof-atlas/qa/xi-phase-laguerre-limit-public-c2-post/report.json",
+      "procedure": "Public t/u/sign/presets/table/SVG/desktop/mobile interactions",
+      "result": "PASS_PUBLIC_C2",
       "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
     },
     "visualization_implemented": {
@@ -497,7 +580,7 @@
       "sha256": "ba1b24fcebec5a806d630d3c72e9fe743d6591eccf0e11ef7dbeba70be8c00da"
     }
   },
-  "scopeNote": "PUBLIC_EVIDENCE_REGISTERED_POST_QA_PENDING nur für laguerre_limit-c24fe88703/RHPhaseParity.laguerre_limit. Die tatsächliche öffentliche C1-Seite ist byte-identisch und die öffentliche Pre-QA ist 160/160 grün; publicEvidence ist erstmals registriert. Öffentliche Post-/Repeat-/Shell-/Bibliotheks-/Atlas-/Theme-Nachweise bleiben ausstehend. Turn-1-LOCAL_L0_PASS- und Delta-Turn-2+3-Reviews bleiben versioniert und LOCAL_L0; alle Reviewer-P2s wurden über den Delta-Prozess behoben (openP2=0), kosmetische P3s sind mit Dispositionen dokumentiert. Kein neuer Nanoda-Replay, keine externe Drittprüfung und kein RH-/Sign-Gate-/Laguerre-Ungleichungs-/M1/T09-/SSZ-Abschluss.",
+  "scopeNote": "VERIFIED_PUBLIC_C2_LOCAL_L0 nur für laguerre_limit-c24fe88703/RHPhaseParity.laguerre_limit. C1-Öffentlichregistrierung und kanonische C2-Deployment-Bytes sind getrennt gebunden; öffentliche Pre-/Post-/Repeat-QA jeweils 160/160 und wegen unveränderter Seiten-Bytes zwischen C1 und C2 sogar byte-identisch. Theme Post/Repeat jeweils 76 Seiten und 1026/1026 Checks; ein separater öffentlicher Theme-Pre-Lauf existiert für diese Einheit nicht (C1→C2-Fenster zu kurz); git-verifiziert änderten sich zwischen C1 und C2 keine HTML/CSS/JS-Assets, die öffentliche Theme-Oberfläche war also byte-identisch, Evidence ist Post+Repeat gegen C2 plus der gebundene lokale Full-Lauf. 90 Legacy-CSP- und zwei Atlas-Diagnosen sowie acht Bibliotheks-Stichprobenbefunde bleiben separat. Shell 46/46 mit 1299 Checks/481 Links, Bibliothek 210/210 mit 50 Datensätzen/46 Seiten/allen 6909 Zeilen, Atlas 10/10. Drei unabhängige Review-Turns bleiben LOCAL_L0; alle Reviewer-P2s über den Delta-Prozess behoben; kein neuer Nanoda-Replay, keine externe Drittprüfung, kein RH-/Sign-Gate-/M1/T09-/SSZ-Abschluss und keine Vollabdeckung; die übrigen mathematical_curation-Verpflichtungen bleiben offen.",
   "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
   "sourceHash": "504484e0c0bbc3bd",
   "themeEvidence": {
@@ -511,9 +594,28 @@
       "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-full-01/report.json",
       "sha256": "a73bdde68eedf45656aa5499edcf75cdf66f460b8385d6145a9e309efd35ffff"
     },
+    "publicChecks": 1026,
+    "publicFailedChecks": 0,
+    "publicFailedContrasts": 0,
+    "publicPages": 76,
+    "publicPreRunReplacement": "Kein separater oeffentlicher Theme-Pre-Lauf fuer diese Einheit (C1->C2-Fenster zu kurz fuer einen 25-35-min-Lauf). Git-verifiziert: zwischen C1 und C2 aenderten sich keine HTML/CSS/JS-Assets, die oeffentliche Theme-Oberflaeche war daher byte-identisch; Evidence ist Post+Repeat gegen C2 plus der gebundene lokale Full-Lauf.",
+    "publicReports": {
+      "post": {
+        "bytes": 574449,
+        "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-public-c2-post/report.json",
+        "sha256": "9df19d99018c1520cd1f6b2c6aa2d302cd8ad751b447be1abdcc5cc8debd0e94"
+      },
+      "repeat": {
+        "bytes": 574449,
+        "path": "data/proof-atlas/qa/theme-portal-laguerre-limit-public-c2-repeat/report.json",
+        "sha256": "cebf0b1a1605f38355b844d1738a595559fe67bab2ff0f19ff5aeb35ba7cb71d"
+      }
+    },
     "residualDiagnostics": "CSP-Console-Diagnosen und Atlas-Seitenfehler bleiben separat ausgewiesen; Details stehen im Theme-Report.",
+    "separateConsoleDiagnostics": 90,
+    "separatePageErrors": 2,
     "sharedCssChanged": false,
-    "status": "VERIFIED_LOCAL_L0_PUBLIC_REBINDING_PENDING"
+    "status": "VERIFIED_PUBLIC_C2_LOCAL_L0"
   },
   "visualization": {
     "anchor": "visualization",

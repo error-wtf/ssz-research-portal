@@ -1,0 +1,243 @@
+{
+  "inputs": {
+    "vectors": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        -1,
+        2,
+        -3
+      ],
+      [
+        2,
+        -4,
+        6
+      ],
+      [
+        4,
+        1,
+        -1
+      ]
+    ],
+    "times": [
+      -1,
+      -0.25,
+      0,
+      0.25,
+      1
+    ],
+    "grid": [
+      -3,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      "999/1000",
+      "-999/1000"
+    ],
+    "h": 0.0001,
+    "stencil": "five-point central first derivative",
+    "limits": {
+      "exact": 0,
+      "scaledDerivative": 1e-08
+    },
+    "rotation": "angle t\u00b2+t, z axis",
+    "trajectory": "(1+t,t\u00b2,2-t\u00b3)",
+    "negative": [
+      "wrong determinant sign",
+      "missing Euler term at t=-1/2",
+      "wrong potential sign",
+      "forbidden luminal condition",
+      "changing omega in fixed potential"
+    ]
+  },
+  "sourceSha256": "0d7944aa9eddfc09e4f1bcddb504d804f5b5b13347dd6a136bee93815c832e3d",
+  "scriptSha256": "49dfd31301277e54530cba46e24694354715de5c2c0213b3a1f8d317ab4165a6",
+  "python": "3.14.11",
+  "checkedAt": "2026-12-26T11:37:16.685765+00:00",
+  "scope": "Algebra and fixed-grid illustrations, not empirical tests or formal proofs",
+  "results": {
+    "Vec3": {
+      "kind": "abbrev",
+      "checks": 7,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "dot3": {
+      "kind": "def",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "normSq3": {
+      "kind": "def",
+      "checks": 7,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "cross3": {
+      "kind": "def",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "dot3_cross3_left": {
+      "kind": "theorem",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "dot3_cross3_right": {
+      "kind": "theorem",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "cross3_anticomm": {
+      "kind": "theorem",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "dot3_cross3_cyclic": {
+      "kind": "theorem",
+      "checks": 343,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "bac_cab": {
+      "kind": "theorem",
+      "checks": 343,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "dot3_centrifugal": {
+      "kind": "theorem",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "coriolis_power_zero": {
+      "kind": "theorem",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "euler_power_eq_angular_momentum": {
+      "kind": "theorem",
+      "checks": 343,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "centrifugal_potential_hasDerivAt": {
+      "kind": "theorem",
+      "checks": 35,
+      "maxScaledError": 2.1315450777217043e-11,
+      "failures": [],
+      "worst": "((4, 1, -1), 0.25)"
+    },
+    "matVec": {
+      "kind": "def",
+      "checks": 343,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "matVec_add": {
+      "kind": "theorem",
+      "checks": 343,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "hasDerivAt_matVec": {
+      "kind": "theorem",
+      "checks": 18,
+      "maxScaledError": 1.2926604231466854e-12,
+      "failures": [],
+      "worst": "(0.25, 0)"
+    },
+    "inertialVel_eq": {
+      "kind": "theorem",
+      "checks": 18,
+      "maxScaledError": 1.2926604231466854e-12,
+      "failures": [],
+      "worst": "(0.25, 0)"
+    },
+    "inertialAcc_eq": {
+      "kind": "theorem",
+      "checks": 18,
+      "maxScaledError": 1.3700152123855663e-12,
+      "failures": [],
+      "worst": "(-1, 1)"
+    },
+    "bornGtt": {
+      "kind": "def",
+      "checks": 160,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "bornGtphi": {
+      "kind": "def",
+      "checks": 160,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "bornGphiphi": {
+      "kind": "def",
+      "checks": 160,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "born_metric_det_2d": {
+      "kind": "theorem",
+      "checks": 160,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "born_null_sagnac_dt": {
+      "kind": "theorem",
+      "checks": 138,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "born_clock_rate_eq_D": {
+      "kind": "theorem",
+      "checks": 160,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "sagnac_phase_rate_nonstationary": {
+      "kind": "theorem",
+      "checks": 72,
+      "maxScaledError": 1.1931320795063473e-12,
+      "failures": [],
+      "worst": "(-0.25, -2, 2, 3)"
+    }
+  },
+  "ok": true,
+  "negative": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

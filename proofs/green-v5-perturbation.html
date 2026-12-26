@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Das formale Kernstück von Revision 5: Streifen-Störschranke ‖F_{b,δ} − F_{b,0}‖ ≤ δ·K_B (K_{1/2} &lt; 4), vollständiger Argumentprinzip-/Rouché-Beweis aus cir">
+<title>Rouché-Vielfachheit-1 &amp; Erweitertes Green-No-Go-Theorem · Green V5 · SSZ</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226.4">
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<script defer src="../assets/js/site.js?v=20261226.4"></script>
+<script defer src="../assets/js/green-v5-data.js"></script>
+<script defer src="../assets/js/green-v5.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 5</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="../index.html">Overview</a><a href="../proofs.html">Proofs</a><a href="../theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="../evidence.html">Evidence</a><a href="../reproducibility.html">Reproduce</a><a href="../rh-proof-candidate.html">Riemann-Zeta candidate</a><a href="../green-v4.html">Green-Labor V4</a><a href="../green-v5.html">Green-Labor V5</a></div></details><a href="../strong-field.html">Strong field</a><a href="../tests.html">Tests</a><a href="../repositories.html">Repositories</a><a href="../glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav>
+<main id="main" class="page"><div class="gv">
+<div class="g-links"><a href="../green-v5.html">← Green-Labor V5</a><a href="../green-v4.html">Revision 4</a><span>05 / 07 · <code>FourierPerturbationStability.lean</code></span></div><span class="eyebrow">RH · Green No-Go Revision 5</span><h1>Rouché-Vielfachheit-1 &amp; Erweitertes Green-No-Go-Theorem</h1><p class="lead">Das formale Kernstück von Revision 5: Streifen-Störschranke ‖F_{b,δ} − F_{b,0}‖ ≤ δ·K_B (K_{1/2} &lt; 4), vollständiger Argumentprinzip-/Rouché-Beweis aus circleIntegral und logDeriv, End-to-End-Hauptsatz extended_green_nogo_theorem sowie Persistenz der reellen Laguerre-Verletzung für kleine δ &gt; 0.</p><div class="gv5-theorem-meta"><span><strong>Datei:</strong> <code>docs/rh-green-v5/FourierPerturbationStability.lean</code></span><span><strong>Commit:</strong> <code>a601fe8</code></span><span><strong>Status:</strong> <span class="gv5-pass">PASS · Lean 4.35.0-rc4 · 0 sorry</span></span><span><strong>RH:</strong> <span class="gv5-open">OFFEN</span></span></div><section class="g-field" data-gv5-embed="rouche"><h2 data-gv5-title>Interaktive Grafik</h2><div class="g-plot"><div><div class="gv5-svg-box"><svg viewBox="0 0 600 296" role="img" aria-label="Interaktive Darstellung"></svg></div><div class="gv5-legend" data-gv5-legend></div></div><div class="gv5-controls"><div data-gv5-controls></div><div class="gv5-out" data-gv5-out aria-live="polite"></div></div></div><p class="g-note" data-gv5-explain></p></section><section class="section"><h2>Beweisschritte</h2><ol class="gv5-list-tight"><li>Elementare Gauß-Majorante liefert K_B ≤ 4√(π/10)exp((B+3)²/40), insbesondere K_{1/2} &lt; 4 (KB_half_lt_four; Arb: ≤ 3.04535280).</li><li>Für |Im α| ≤ B gilt ‖F_{b,d}(α) − F_{b,0}(α)‖ ≤ d·K_B und somit lokal gleichmäßige Konvergenz auf jedem horizontalen Streifen.</li><li>Argumentprinzip per Induktion über die Nullstellensumme via dslope und analyticOrderNatAt ergibt rouche_unique_simple_zero: genau eine einfache Nullstelle in B(α₀, r).</li><li>extended_green_nogo_theorem bündelt alle 12 Eigenschaften (Geradheit, Positivität, C^∞, doppelt exp. Abfall, strikte Konvexität, P ≥ 19, P &lt; 22, T &gt; 27t, G_β &gt; 0, Randflüsse → 0, ∃! einfache Nullstelle in B(α₀, r), 0 &lt; Im z &lt; 1/2).</li><li>laguerre_violation_persists_small_delta überträgt die reelle Laguerre-Verletzung per dominierter Konvergenz bis zur 2. Ableitung auf alle hinreichend kleinen δ &gt; 0.</li></ol></section><section class="section"><h2>Geprüfte Lean-Deklarationen (10)</h2><p class="g-note">Exakt aus <code>lean.txt</code> (Commit <code>a601fe8</code>) übernommen — keine gekürzten Zielaussagen.</p><div class="gv5-table-wrap"><table class="gv5-table"><thead><tr><th>Theorem</th><th>Elaborierter Typ (#check)</th><th>Transitive Axiome</th></tr></thead><tbody><tr><td><code>GreenV5.Perturbation.KB_le</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.KB_le {b B : ℝ} (hB : 0 ≤ B) :
+  GreenV5.Perturbation.KB b B ≤ 4 * √(Real.pi / 10) * Real.exp ((B + 3) ^ 2 / 40)</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.KB_half_lt_four</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.KB_half_lt_four (b : ℝ) : GreenV5.Perturbation.KB b (1 / 2) &lt; 4</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.fourierProfile_perturbation_bound</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.fourierProfile_perturbation_bound {b d B : ℝ} (hd : 0 ≤ d) {α : ℂ} (hα : |α.im| ≤ B) :
+  ‖GreenV5.GaussianCosh.fourierProfile b d α - GreenV5.GaussianCosh.fourierProfile b 0 α‖ ≤
+    d * GreenV5.Perturbation.KB b B</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.fourierProfile_tendstoUniformlyOn</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.fourierProfile_tendstoUniformlyOn (b B : ℝ) :
+  TendstoUniformlyOn (fun d =&gt; GreenV5.GaussianCosh.fourierProfile b d) (GreenV5.GaussianCosh.fourierProfile b 0)
+    (nhdsWithin 0 (Set.Ioi 0)) {α | |α.im| ≤ B}</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.fourierProfile_differentiable</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.fourierProfile_differentiable {b d : ℝ} (hd : 0 ≤ d) :
+  Differentiable ℂ (GreenV5.GaussianCosh.fourierProfile b d)</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+  (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∮ (z : ℂ) in C(a, r), logDeriv g z = ∮ (z : ℂ) in C(a, r), logDeriv f z</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (n : ℕ) (q : ℂ → ℂ) :
+  Differentiable ℂ q →
+    (∀ z ∈ Metric.sphere a r, q z ≠ 0) →
+      (∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w ≤ n) →
+        ∃ k,
+          ∮ (z : ℂ) in C(a, r), logDeriv q z = ↑k * (2 * ↑Real.pi * Complex.I) ∧
+            ∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), k = ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.rouche_unique_simple_zero</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.rouche_unique_simple_zero {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (hf : Differentiable ℂ f)
+  (hg : Differentiable ℂ g) (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+  (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∃! z, z ∈ Metric.ball a r ∧ g z = 0 ∧ deriv g z ≠ 0</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.extended_green_nogo_theorem</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.extended_green_nogo_theorem {b d : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) (hd0 : 0 &lt; d)
+  (hd1 : d ≤ 10 ^ (-51) * GreenV5.GaussianCosh.radius b * (2 * b - GreenV5.GaussianCosh.radius b)) :
+  have r := GreenV5.GaussianCosh.radius b;
+  (∀ (t : ℝ), GreenV5.DoubleExp.profile b d (-t) = GreenV5.DoubleExp.profile b d t) ∧
+    (∀ (t : ℝ), 0 &lt; GreenV5.DoubleExp.profile b d t) ∧
+      ContDiff ℝ ⊤ (GreenV5.DoubleExp.profile b d) ∧
+        (∀ (t : ℝ), GreenV5.DoubleExp.profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) ∧
+          StrictConvexOn ℝ Set.univ (GreenV5.DoubleExp.Phi b d) ∧
+            (∀ (t : ℝ), 19 ≤ GreenV5.DoubleExp.P_fn b d t) ∧
+              (∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → GreenV5.DoubleExp.P_fn b d t &lt; 22) ∧
+                (∀ (t : ℝ), 0 &lt; t → 27 * t &lt; GreenV5.DoubleExp.T_fn b d t) ∧
+                  (∀ (β t : ℝ), 0 &lt; β → β ≤ 1 / 2 → 0 &lt; t → 0 &lt; GreenV5.Schur.G_beta b d β t) ∧
+                    (∀ (β α_n : ℝ),
+                        0 &lt; β → Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_n) Filter.atTop (nhds 0)) ∧
+                      (∃! z,
+                          z ∈ Metric.ball (GreenV5.GaussianCosh.alpha0 b) r ∧
+                            GreenV5.GaussianCosh.fourierProfile b d z = 0 ∧
+                              deriv (GreenV5.GaussianCosh.fourierProfile b d) z ≠ 0) ∧
+                        ∃ z, 0 &lt; z.im ∧ z.im &lt; 1 / 2 ∧ GreenV5.GaussianCosh.fourierProfile b d z = 0</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr><tr><td><code>GreenV5.Perturbation.laguerre_violation_persists_small_delta</code></td><td><pre style="margin:0;max-height:11rem;font-size:.8rem">GreenV5.Perturbation.laguerre_violation_persists_small_delta {b : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) :
+  ∃ d0 &gt; 0,
+    ∀ d ∈ Set.Ioc 0 d0,
+      have F := fun x =&gt; (GreenV5.GaussianCosh.fourierProfile b d ↑x).re;
+      deriv F (20 * Real.pi) ^ 2 - F (20 * Real.pi) * deriv (deriv F) (20 * Real.pi) &lt; 0</pre></td><td><span class="gv5-pass">propext, Classical.choice, Quot.sound</span></td></tr></tbody></table></div></section><section class="section"><div class="callout warning"><strong>Geltungsbereich &amp; Antizirkularität:</strong> Der Hauptsatz schließt die gesamte Kombination aus Positivität, Geradheit, Glattheit, Konvexität, lokalen Matrixungleichungen, Korrekturfunktion, Randfluss-Abfall und allgemeinem doppelt exponentiellem Abfall als hinreichende RH-Bedingung aus.</div></section><div class="g-links"><a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/FourierPerturbationStability.lean">Quellcode auf GitHub (<code>a601fe8</code>)</a><a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges lean.txt</a><a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/verify.sh">verify.sh</a><a href="green-v5-arithmetic.html">Weiter · Arithmetik &amp; Dichotomie →</a></div>
+</div></main>
+<footer class="footer"><div class="footer-inner"><div><strong>SSZ Research Portal</strong><p>Green No-Go &amp; Arithmetic Separation · Revision 5 · 26.12.2026</p></div><a href="../proofs.html">Proofs</a><a href="../proof-atlas.html">Proof Atlas</a><a href="../evidence.html">Evidence</a><a href="../reproducibility.html">Reproducibility</a></div></footer>
+</body>
+</html>

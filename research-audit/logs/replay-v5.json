@@ -1,0 +1,53 @@
+{
+  "revision": "rh-green-v5",
+  "date": "2026-12-26",
+  "beweise_repo": "https://github.com/error-wtf/beweise",
+  "beweise_commit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "parent_revision_commit": "a068da608dca95c78b9f27b8c6115f35a7fe7d8f",
+  "toolchain": {
+    "lean": "4.35.0-rc4",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1"
+  },
+  "checks": {
+    "inputs_sha256": "8/8 OK",
+    "lean_warning_as_error": "6 modules + CheckV5.lean PASS (0 sorry, 0 warnings, 0 errors)",
+    "audited_theorems": 65,
+    "deps_records": 300,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "non_standard_axioms": 0,
+    "certificate_cmp": "BYTE-IDENTICAL",
+    "lean_txt_sorted_diff": "IDENTICAL",
+    "bernstein_positive": "56/56 exact rationals > 0, 0 roots on [0,1]",
+    "rev4_boxes_Z256": "100/100 Re Z256 > 25/12",
+    "minimal_window_N32": "20/20 Re Z32 - D32 >= 1.629596",
+    "moebius_sign_flips": "4/4 H=1 FAIL -> H=8 PASS (sigma=0.55, t=33.3, 47.3, 61.3, 75.3)",
+    "laguerre_20pi": "4/4 countermodels NEG (Arb 256-bit) vs F_R POS (mpmath diagnostic)",
+    "external_nanoda_replay": "PENDING",
+    "rh_status": "OPEN",
+    "a11_direct_producer": "OPEN"
+  },
+  "replay_command": "LEAN_BIN=lean PYTHON=python3 ./docs/rh-green-v5/verify.sh",
+  "sha256": {
+    "docs/rh-green-v5/ArithmeticThetaSeparation.lean": "793373dcec4b7374f3cc41a0c89d1567534c190cb53a8a6ef400108fbdc98d69",
+    "docs/rh-green-v5/CheckV5.lean": "dd79f9870a7cbf3fb83abe09c72d17509d2fc39c54ff34eaf98ad00f9b10a27c",
+    "docs/rh-green-v5/CountermodelSchurPositivity.lean": "ff4321b96648276a72599a193fee54993f172637c1e7bef4301ef9c5e0e385ab",
+    "docs/rh-green-v5/DoubleExponentialCountermodel.lean": "7639d6e274b834a8465c7d4d1bca1775b5d6f434cdc9e30b6ce9257969c996e6",
+    "docs/rh-green-v5/FourierPerturbationStability.lean": "d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46",
+    "docs/rh-green-v5/GaussianCoshCountermodel.lean": "852d3f710bac0c6dad8aa37f2973dc73a8d429c45262a8d74d8cdf0a1adbade2",
+    "docs/rh-green-v5/GreenOrientationNoGo.lean": "144eceb7d5c33e5313100aa9262188551233c5c58bd774780a5bb944722f6ce4",
+    "docs/rh-green-v5/INPUTS.sha256": "8412d8d238072decb601d7730198135f56cc7aa1f8a4ca1308100bdfbc77d435",
+    "docs/rh-green-v5/README.md": "e4ab55143606c268394b32182e17604a86834ad35566a2134190c0860af629df",
+    "docs/rh-green-v5/REVIEW.md": "b1793361cbc06f609b25f9be27701419346a6f8fb861f078cff4a22f05b13a4e",
+    "docs/rh-green-v5/certificate_v5.json": "f1942d2991caa085c4d3fc968a00d3f61595d24314a37dfd3c07a675da8e7a15",
+    "docs/rh-green-v5/check_v5.py": "a0cb7520557149ae5ebce03333822c3a74db4323daa52214e337aa486f820451",
+    "docs/rh-green-v5/lean.txt": "e7505f1ab93032807e58b49881a9a8a325cafde2748c8a5aa737c645a5d69567",
+    "docs/rh-green-v5/verify.sh": "98ddc460617ed1ae244c0914d6e313b3568806ad6e80f2a335f63a384b9d33b4"
+  }
+}

@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/proof-atlas/qa/portal-shell-builders"
 BASELINE_BUILDER_COUNT = 12
-ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py", "build_xi_phase_a_derivative_page.py", "build_xi_phase_a_second_page.py", "build_xi_phase_p_derivative_page.py", "build_xi_phase_laguerre_boundary_page.py", "build_xi_phase_laguerre_limit_page.py"})
+ADDED_BUILDERS = frozenset({"build_rh_exp_bound_small_page.py", "build_rh_energy_reduction_page.py", "build_rh_weighted_split_page.py", "build_e067b2a3radial_a4_page.py", "build_xi_phase_a_derivative_page.py", "build_xi_phase_a_second_page.py", "build_xi_phase_p_derivative_page.py", "build_xi_phase_laguerre_boundary_page.py", "build_xi_phase_laguerre_limit_page.py", "build_chebyshev_ramp_a_ramp_page.py"})
 # Published in the initial a4 commit and bound by its publicEvidence. Current
 # atlas metadata would relabel this one breadcrumb; never rewrite those bytes.
 CURATED_BREADCRUMB_OVERRIDES = {

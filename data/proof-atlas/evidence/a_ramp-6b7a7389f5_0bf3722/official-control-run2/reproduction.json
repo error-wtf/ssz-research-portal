@@ -1,0 +1,105 @@
+{
+  "artifactSha256": {
+    "brokenTargetCompileLog": "5355f9f655b50c5d459873aac3f479647f48aaf84e0e6066128e82f6c4fcb380",
+    "constructionCompileLog": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "constructionProbeLog": "631ee07bd543cdc439da236c530af161c7382439370682db9bce9289a999a6ab",
+    "constructionSource": "633a1048dba31d031596383db3fc6e7b5f381bb4b052a0b77c6b0ee2cb1c5b81",
+    "contaminationCompileLog": "959f7bfb97a560bf921165d6000a9e744a91356315bfa57a5d0043c497631d3f",
+    "contaminationSource": "bbbaf58164153dbe7e7e45463bab088b285dc10121950d1995eb4df3492a1ed4",
+    "independentCompileLog": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independentProbeLog": "cb3bcadda295f9b14aaa924e505cf09acb02ad3b9eb1c7dbac17fcebd689af3c",
+    "independentSource": "63fe26011b6069b370efd04e672c78c5b7abd79d17b3e78828e0dbc38cedc74e",
+    "sorryCompileLog": "9deeafff01daeb2e52c53d041b51cb76c258097f9812e81f6280ef58bbb9340b",
+    "sorrySource": "7001eaa1eb47aa0dcdedac4801e083c023db4af827b1959549a1b9d17b147f88"
+  },
+  "brokenTarget": {
+    "exitCode": 1,
+    "mutation": "single sign flip in A_ramp: (1/(n:R) - 1/X) -> (1/(n:R) + 1/X)",
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "constructionCheckAxioms": {
+    "ChebyshevRampARampControls.target_at_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChebyshevRampARampControls.target_at_two_eq_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChebyshevRampARampControls.target_eq_zero_of_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChebyshevRampARampControls.target_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChebyshevRampIndependentChain.independent_aRampAlt_at_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChebyshevRampIndependentChain.independent_aRampAlt_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChebyshevRampIndependentChain.independent_ramp_integral_no_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "constructionChecks": [
+    "ChebyshevRampARampControls.target_eq_zero_of_le_one",
+    "ChebyshevRampARampControls.target_at_two_eq_zero",
+    "ChebyshevRampARampControls.target_at_three",
+    "ChebyshevRampARampControls.target_nonneg"
+  ],
+  "contamination": {
+    "detected": true,
+    "injectedAxiom": "chebyshevRampArchiveContamination",
+    "observedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "chebyshevRampArchiveContamination",
+      "propext"
+    ],
+    "whitelistRejected": true
+  },
+  "declaration": "RH.ChebyshevRamp.A_ramp",
+  "exitCodes": {
+    "brokenTarget": 1,
+    "construction": 0,
+    "constructionProbe": 0,
+    "contamination": 0,
+    "independent": 0,
+    "independentProbe": 0,
+    "sorryControl": 1,
+    "targetChebyshevRamp": 0
+  },
+  "independentChainChecks": [
+    "ChebyshevRampIndependentChain.independent_aRampAlt_at_three",
+    "ChebyshevRampIndependentChain.independent_aRampAlt_nonneg",
+    "ChebyshevRampIndependentChain.independent_ramp_integral_no_target"
+  ],
+  "independentChainIsolatedFromChebyshevRamp": true,
+  "independentChainUsesTarget": false,
+  "inputsSha256": "c27816030c4f55a6c32fe831d9bd8f6eabb53f56ffb7dccb2cad743f566af670",
+  "ok": true,
+  "schemaVersion": 1,
+  "sorryControl": {
+    "exitCode": 1,
+    "oleanProduced": false,
+    "strictCompileRejected": true
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "targetInputsSha256": "71e6209f540b3f465bb19e75f8ad7a10653a23685be74bc6cc499e98e62d9387",
+  "targetPinSha256": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce",
+  "unit": "a_ramp-6b7a7389f5"
+}

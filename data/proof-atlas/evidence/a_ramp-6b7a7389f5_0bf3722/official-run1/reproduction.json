@@ -1,0 +1,126 @@
+{
+  "artifactSha256": {
+    "axiomProbeLog": "7a31eb97623d2f6e33b0b6633ab40475c7e0b3a08f7f071169db8bafcad51502",
+    "cacheClosure": "76c14236849f47cd15353c57c6b03f530615d945c72a803f0e0f53b60d38d949",
+    "compileLog": "07ddfcb7a65452228cc9292886bd1a959e48eff0e39255761b4d7a6a490513d0",
+    "kernelExportLog": "66e1ae9ed57190a71736737520da9e489652d57230746b4030673957dd5751a2",
+    "probeSource": "e75a4777725bac7b6a31925c160f8c1d3c9c59e25c095793d040cf892d69e5af",
+    "targetOlean": "109157ad6aaa0b5e5cdfba2b06436b51ee04ce3bd0e53c5618ee3e8330c84463",
+    "targetPin": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce",
+    "versionedKernelPin": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce"
+  },
+  "axiomProbe": {
+    "coveredCount": 17,
+    "declarationCount": 17,
+    "noSorryAx": true,
+    "targetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetFirst": true,
+    "warningAsError": false,
+    "warningTextPresent": false
+  },
+  "boundaries": [
+    "ChebyshevRamp imports only Mathlib (zero project module imports) and is compiled 100% fresh from current source with warningAsError=true.",
+    "Mathlib and its pinned Lean packages use their prebuilt lake caches at the recorded git revisions; no new Nanoda replay is executed.",
+    "The axiom probe runs without warningAsError to cover every exported constant including compiler-generated helpers; warnings are preserved, not hidden.",
+    "No RH proof, PNT proof, explicit-formula closure, M1/T09/SSZ result, empirical validation or external third-party review is claimed."
+  ],
+  "declaration": "RH.ChebyshevRamp.A_ramp",
+  "exitCodes": {
+    "axiomProbe": 0,
+    "compileChebyshevRamp": 0,
+    "kernelExport": 0
+  },
+  "freshModules": [
+    {
+      "exitCode": 0,
+      "module": "ChebyshevRamp",
+      "oleanSha256": "109157ad6aaa0b5e5cdfba2b06436b51ee04ce3bd0e53c5618ee3e8330c84463",
+      "sourceSha256": "119d01d22fe7bae88f6e788cdb873b5c194920e16d17ed62266aa4e8c012825d"
+    }
+  ],
+  "leanVersion": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
+  "noSorryAx": true,
+  "ok": true,
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "recordCount": 17,
+  "recordEqualsPin": true,
+  "replayCache": {
+    "closureCount": 1,
+    "freshOleanMatchesReceipt": true,
+    "projectOleanCacheUsed": false,
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "receiptOleanSha256": "109157ad6aaa0b5e5cdfba2b06436b51ee04ce3bd0e53c5618ee3e8330c84463",
+    "role": "RECEIPT_COMPARISON_ONLY_MODULE_COMPILED_100_PERCENT_FRESH"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceSha256": "119d01d22fe7bae88f6e788cdb873b5c194920e16d17ed62266aa4e8c012825d",
+  "targetRecord": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "elaboratedType": "Real → Real",
+    "isInternal": false,
+    "isPrivate": false,
+    "kind": "def",
+    "module": "ChebyshevRamp",
+    "name": "RH.ChebyshevRamp.A_ramp",
+    "proofDeps": [
+      "Real",
+      "Finset.sum",
+      "Nat",
+      "Real.instAddCommMonoid",
+      "Finset.Icc",
+      "Nat.instPreorder",
+      "Nat.instLocallyFiniteOrder",
+      "OfNat.ofNat",
+      "instOfNatNat",
+      "Nat.floor",
+      "Real.semiring",
+      "Real.partialOrder",
+      "FloorRing.toFloorSemiring",
+      "Real.instRing",
+      "Real.linearOrder",
+      "Real.instFloorRing",
+      "HMul.hMul",
+      "instHMul",
+      "Real.instMul",
+      "DFunLike.coe",
+      "ArithmeticFunction",
+      "Real.instZero",
+      "ArithmeticFunction.instFunLikeNat",
+      "ArithmeticFunction.vonMangoldt",
+      "HSub.hSub",
+      "instHSub",
+      "Real.instSub",
+      "HDiv.hDiv",
+      "instHDiv",
+      "DivInvMonoid.toDiv",
+      "Real.instDivInvMonoid",
+      "One.toOfNat1",
+      "Real.instOne",
+      "Nat.cast",
+      "Real.instNatCast"
+    ],
+    "typeDeps": [
+      "Real"
+    ]
+  },
+  "unit": "a_ramp-6b7a7389f5"
+}

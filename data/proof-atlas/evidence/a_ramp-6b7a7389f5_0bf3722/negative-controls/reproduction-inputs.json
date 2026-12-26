@@ -1,0 +1,29 @@
+{
+  "brokenTarget": {
+    "mutatedLine": "def A_ramp (X : ℝ) : ℝ :=\n  ∑ n ∈ Finset.Icc 1 (Nat.floor X),\n    ArithmeticFunction.vonMangoldt n * (1 / (n : ℝ) + 1 / X)",
+    "originalLine": "def A_ramp (X : ℝ) : ℝ :=\n  ∑ n ∈ Finset.Icc 1 (Nat.floor X),\n    ArithmeticFunction.vonMangoldt n * (1 / (n : ℝ) - 1 / X)",
+    "requiredSubstrings": [
+      "error: 'change' tactic failed",
+      "is not definitionally equal to target",
+      "error: unsolved goals",
+      "sorryAx"
+    ]
+  },
+  "contamination": {
+    "injectedAxiom": "chebyshevRampArchiveContamination"
+  },
+  "declaration": "RH.ChebyshevRamp.A_ramp",
+  "freezeNote": "Control inputs frozen after preserved preliminary-control-discovery-pretest-05 (green) and before official-control-run1/run2. Earlier discovery attempts 01 (non-unique anchor), 02 (redundant ring), 03 (missing noncomputable section), and 04 (80-column wrapped #print axioms output) are preserved untouched.",
+  "officialStatus": "FROZEN_BEFORE_OFFICIAL_RUN1_RUN2",
+  "schemaVersion": 1,
+  "scriptSha256": "2f2d4be2aa90ce9a415f91504e23c422d60c0cff0ea98835404faf6935ee0fd6",
+  "sorryControl": {
+    "requiredSubstrings": [
+      "error: declaration uses `sorry`"
+    ]
+  },
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "targetInputsSha256": "71e6209f540b3f465bb19e75f8ad7a10653a23685be74bc6cc499e98e62d9387",
+  "targetPinSha256": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce",
+  "unit": "a_ramp-6b7a7389f5"
+}

@@ -1,0 +1,479 @@
+{
+  "dependencyCacheEvidence": {
+    "closureCount": 1,
+    "freshModules": [
+      "ChebyshevRamp"
+    ],
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "role": "RECEIPT_COMPARISON_ONLY_MODULE_COMPILED_100_PERCENT_FRESH"
+  },
+  "derivation": [
+    "Exakte Definition: RH.ChebyshevRamp.A_ramp (X : ℝ) : ℝ := ∑ n ∈ Finset.Icc 1 (Nat.floor X), ArithmeticFunction.vonMangoldt n * (1 / (n : ℝ) - 1 / X).",
+    "Randfall und erste Sprungstelle: Für X ≤ 1 gilt A_ramp X = 0 (leere Summe bzw. Λ(1)=0); bei X=2 tilgt der Rampenfaktor 1/2 − 1/2 = 0 den Beitrag von Λ(2)=ln 2.",
+    "Nichttrivialer Wert und Vorzeichen: Bei X=3 bleibt exakt Λ(2)·(1/2 − 1/3) = ln(2)/6; für alle X > 0 ist jeder Summand nichtnegativ (target_nonneg).",
+    "Modulkontext (Konsumenten): A_ramp_eq_integral_psi beweist A_ramp X = ∫_1^X ψ(t)/t² dt für X ≥ 1; hasDerivAt_A_ramp_of_not_nat beweist A'(X) = ψ(X)/X² für nicht-ganzzahlige X > 1; R_cheb c₀ X := A_ramp X − log X − c₀.",
+    "Antizirkularität: 1 typeDep (Real), 35 proofDeps (nur Mathlib/Std); keine Selbstreferenz, keine Modultheoreme, kein R_cheb, kein RiemannHypothesis, kein sorryAx. Axiome exakt Classical.choice, Quot.sound, propext.",
+    "Frische Kompilierung & Grenzen: 0 Projektimporte, 100 % frisch kompiliert (Olean 109157ad… byte-identisch zum Eintrag in Quittung 6c34e772…), kein neuer Nanoda-Replay, kein PNT-/Mertens-/RH-/M1/T09-/SSZ-Abschluss."
+  ],
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Nur die tatsächliche Lean-Definition RH.ChebyshevRamp.A_ramp, ihre Abhängigkeiten (1 typeDep, 35 proofDeps) und ihre Kontrollen (inkl. isolierter IndependentChain). Ausgeschlossen: numerische Browserwerte als Beweise, neuer Nanoda-Replay, externe Drittprüfung sowie PNT-, Mertens-, R_cheb-Asymptotik-, RH-, M1/T09- oder SSZ-Abschlüsse.",
+  "detailPage": {
+    "anchor": "theorem-detail",
+    "path": "proofs/chebyshev-ramp-a-ramp.html"
+  },
+  "explanation": "RH.ChebyshevRamp.A_ramp definiert die geglättete Chebyshev-Rampe A(X) = ∑_{1 ≤ n ≤ ⌊X⌋} Λ(n)·(1/n − 1/X) als stetige Summe über Primzahlpotenzen. Im selben Modul folgen die Integraldarstellung A(X) = ∫₁ˣ ψ(t)/t² dt (X ≥ 1) und die Ableitung A'(X) = ψ(X)/X² außerhalb ganzzahliger Sprungstellen. Die individuelle Seite dokumentiert Definition, exakte Spezialwerte (A(X)=0 für X≤1, A(2)=0, A(3)=ln 2/6), ein interaktives Labor mit zwei Plots (A_ramp vs. ln X + c₀ sowie R_cheb um 0), 60-dps-Referenz- und Sprungstellen-Tabellen sowie alle formalen Grenzen (kein PNT, kein Mertens, kein RH-Beweis).",
+  "finalization": {
+    "finalizedAt": "2026-12-26T02:55:52.053235+00:00",
+    "independentReviewTurns": 2,
+    "note": "Turn-1 LOCAL_L0_FAIL (preserviert, Seite 2f94dbcc…) und Delta-Turn 2 (LOCAL_L0_PASS_DELTA_CONFIRMED; derivationVerified: true für finale Seitenrevision ba22f1fb… und Referenzen f9b1c0e7…) versioniert. Alle Turn-1-Befunde (1× P1 Exponenten-Abschneidung, 2× P2 QA-Lücke/X=0.5-Marker, 9× P3) wurden vollständig behoben (openP0=openP1=openP2=0). LOCAL_L0 only. Public evidence und Nanoda NOT_RUN. Keine externe Drittprüfung und kein PNT-/Mertens-/R_cheb-/RH-/M1/T09-/SSZ-Abschluss.",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "publicEvidence": null,
+    "status": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING"
+  },
+  "formalEvidence": {
+    "browserQA": {
+      "path": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-verified-01/report.json",
+      "sha256": "b82c700db32beac2127add4ce57f7d13b74eb411ebd728e7c32a90c2b12807d8"
+    },
+    "controlReports": [
+      {
+        "bytes": 3823,
+        "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-control-run1/reproduction.json",
+        "sha256": "fbf09a27f743f54edc2ab5e98b577d37d6566f5c02d78942c3519aa1674bbed8"
+      },
+      {
+        "bytes": 3823,
+        "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-control-run2/reproduction.json",
+        "sha256": "fbf09a27f743f54edc2ab5e98b577d37d6566f5c02d78942c3519aa1674bbed8"
+      }
+    ],
+    "history": {
+      "bytes": 1569,
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/history-verification.json",
+      "sha256": "e75619921a258cce8ec64a089e428b050095be0d408d4dca88381d00f6837654"
+    },
+    "normalizedIntegrityReproduction": {
+      "bytes": 3179,
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/integrity-reproduction.json",
+      "sha256": "73a359f9b8ef02e798c24fa00c5076e0706f85a7c16d11e18bdcbc2dfe962c63"
+    },
+    "status": "TWO_OFFICIAL_TARGET_RUNS_AND_TWO_CONTROL_RUNS_BYTE_IDENTICAL",
+    "targetReports": [
+      {
+        "bytes": 4578,
+        "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-run1/reproduction.json",
+        "sha256": "45bdebc21992df72f30e10d1e888da56887361587cbf622e61d9f1e9532265f2"
+      },
+      {
+        "bytes": 4578,
+        "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-run2/reproduction.json",
+        "sha256": "45bdebc21992df72f30e10d1e888da56887361587cbf622e61d9f1e9532265f2"
+      }
+    ]
+  },
+  "fullName": "RH.ChebyshevRamp.A_ramp",
+  "fullSourceSha256": "119d01d22fe7bae88f6e788cdb873b5c194920e16d17ed62266aa4e8c012825d",
+  "id": "a_ramp-6b7a7389f5",
+  "integrityAudit": {
+    "auditor": "chebyshev-ramp-a-ramp-independent-review plus Coordinator-QA und Schema-2-Validator; keine externe Drittprüfung",
+    "checkedAt": "2026-12-26T02:54:47.308162+00:00",
+    "goldSet": "data/proof-atlas/review/chebyshev-ramp-a-ramp-principles.csv",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/chebyshev-ramp-a-ramp.md",
+    "reproduction": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/integrity-reproduction.json",
+    "schemaVersion": 1,
+    "status": "verified"
+  },
+  "kernelEvidence": {
+    "evidenceSummary": {
+      "bytes": 4260,
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/evidence-summary.json",
+      "sha256": "8b5a70642f15b25cb59a9b721ba4a08e1baff8338e9858f998fee2da40d2fa4a"
+    },
+    "fullExportPath": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-run1/kernel-export.raw.log",
+    "fullExportSha256": "66e1ae9ed57190a71736737520da9e489652d57230746b4030673957dd5751a2",
+    "path": "data/proof-atlas/kernel-exports/chebyshev_ramp_a_ramp.jsonl",
+    "recordName": "RH.ChebyshevRamp.A_ramp",
+    "sha256": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce",
+    "sourceRecord": {
+      "bytes": 2343,
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/source-record.json",
+      "sha256": "fc60f78871b5fc4c36287d0056a7fffaa442faa56603b0a8dc396cb969d12c03"
+    },
+    "trustLevel": 0
+  },
+  "localQaEvidence": {
+    "atlas": {
+      "path": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-atlas-local-03/report.json",
+      "sha256": "036ca354025cf31514580cec47afbc2d1590595aefa7286e556ef72428dbc7ef"
+    },
+    "builders": {
+      "byteIdentical": 21,
+      "count": 22,
+      "curatedOverrides": 1,
+      "path": "data/proof-atlas/qa/portal-shell-builders/report.json",
+      "sha256": "05251b7b2eb37f760eade432a8b84b2143472a84f2ff00fabcd42cf8bfc07de5"
+    },
+    "finalizationScript": {
+      "path": "scripts/finalize_chebyshev_ramp_a_ramp_local.py",
+      "sha256": "e8c2972bda20ff1a4550ed8ea441acb2df06ff37d05c6417f1635b62c7e60e7b"
+    },
+    "incidents": {
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/process-incidents.md",
+      "sha256": "86fa9e8c738447f295d750e3476336eb228b082dcfb5a4ab254ecd4b123d7dde"
+    },
+    "library": {
+      "path": "data/proof-atlas/qa/proofs-library-a-ramp-local-01/report.json",
+      "sha256": "36697a8c3aef0a8bb3aa961d7b3093e9769f5d9d8edca49b462f4c84de80126c"
+    },
+    "mode": "local-registered-current-page-bytes",
+    "numericalReferences": {
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/numerical-references.json",
+      "sha256": "f9b1c0e72bd9dcf35f1c1141a21f762db21f3964e6f2aae55e0c67451c11edfd"
+    },
+    "pageSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+    "passed": 258,
+    "preservedTurn1PageQa": {
+      "path": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-run-01/report.json",
+      "sha256": "77f48e990c4ce75a1d5df9f27b21abda4d3e600b9378afed2c7ec269c535b16f"
+    },
+    "preservedTurn2PendingPageQa": {
+      "path": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-run-02/report.json",
+      "sha256": "77b5084ff2457b960c31b02a7cba88be41508c4af3fb4cc138c47bc597ecda2b"
+    },
+    "repeatReport": {
+      "path": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-verified-repeat-01/report.json",
+      "sha256": "b82c700db32beac2127add4ce57f7d13b74eb411ebd728e7c32a90c2b12807d8"
+    },
+    "report": {
+      "path": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-verified-01/report.json",
+      "sha256": "b82c700db32beac2127add4ce57f7d13b74eb411ebd728e7c32a90c2b12807d8"
+    },
+    "shell": {
+      "checks": 1329,
+      "failedLinks": 0,
+      "links": 488,
+      "pages": 47,
+      "path": "data/proof-atlas/qa/portal-shell-a-ramp-local-02/report.json",
+      "sha256": "b03d374389fddbe2b110eebe170619e7d38f8e792689ff95c81ac2baddf345fd"
+    },
+    "theme": {
+      "checks": 1040,
+      "failedChecks": 0,
+      "failedContrasts": 0,
+      "pages": 77,
+      "path": "data/proof-atlas/qa/theme-portal-a-ramp-full-01/report.json",
+      "separateConsoleDiagnostics": 90,
+      "separatePageErrors": 2,
+      "sha256": "4384b508ff963a300e927393fdc65e4b68af0cedf62e875099b7f8eec26e1b85"
+    },
+    "total": 258,
+    "unittests": {
+      "path": "data/proof-atlas/qa/portal-unittests-a-ramp-local-02.log",
+      "sha256": "8e3a38bd20a66f0a4e2ac2f892e5c50c8afb10cba39f991e3bbeeff12a251f55"
+    }
+  },
+  "proofPlayer": {
+    "anchor": "proof-player",
+    "path": "proofs/chebyshev-ramp-a-ramp.html"
+  },
+  "publicEvidence": null,
+  "qualityEvidence": {
+    "atlas_deep_link_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "036ca354025cf31514580cec47afbc2d1590595aefa7286e556ef72428dbc7ef",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-atlas-local-03/report.json",
+      "procedure": "Lokaler Proofs -> Atlas -> Einzelseiten-Deep-Link",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "axioms_checked": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Lean + Coordinator-QA",
+      "contentSha256": "7a31eb97623d2f6e33b0b6633ab40475c7e0b3a08f7f071169db8bafcad51502",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-run1/axiom-probe.log",
+      "procedure": "Target-first Axiomprobe aller 17 Modulkonstanten (15 #print axioms + 2 Lean.collectAxioms)",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "deps_checked": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Lean Export + Read-only Review",
+      "contentSha256": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/chebyshev_ramp_a_ramp.jsonl",
+      "procedure": "Vollständige 1 typeDep/35 proofDeps und Negativliste",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_complete": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+      "error": null,
+      "evidencePath": "proofs/chebyshev-ramp-a-ramp.html",
+      "procedure": "Sechs individuelle Schritte (Definition, X<=1/X=2, A(3)=ln 2/6, Modulkontext, Antizirkularität, Konsumenten & Grenzen)",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "derivation_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "chebyshev-ramp-a-ramp-independent-review + Coordinator-Bindung",
+      "contentSha256": "8eb06e090df5cb4dd86094ce32da085239a543e6ac1d657a153ececb81400662",
+      "error": null,
+      "evidencePath": "data/proof-atlas/review/chebyshev-ramp-a-ramp-delta.md",
+      "procedure": "Unabhängiger Read-only-Review Turn 1 (LOCAL_L0_FAIL preserviert) + Delta-Turn 2 (LOCAL_L0_PASS_DELTA_CONFIRMED)",
+      "result": "PASS_LOCAL_L0",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "detail_page": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+      "error": null,
+      "evidencePath": "proofs/chebyshev-ramp-a-ramp.html",
+      "procedure": "Individuelle Theoremseite lokal gerendert",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "explanation_present": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Read-only turn-1 and delta review + Coordinator-QA",
+      "contentSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+      "error": null,
+      "evidencePath": "proofs/chebyshev-ramp-a-ramp.html",
+      "procedure": "Individuelle deutsche/englische Erklärung",
+      "result": "PASS_LOCAL_L0",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "indexed": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator/Ingest",
+      "contentSha256": "60ef5103dcb71bb4ae20954538d2f8ef77b4c45f847af7cd5fe29a1eaaa3193e",
+      "error": null,
+      "evidencePath": "data/proof-atlas/domains/rh.json",
+      "procedure": "Atlas-Inventar",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "kernel_receipt": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-Lean",
+      "contentSha256": "45bdebc21992df72f30e10d1e888da56887361587cbf622e61d9f1e9532265f2",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/official-run1/reproduction.json",
+      "procedure": "Zwei 100% frische Compile/Export/Probe-Reports byte-identisch (Olean 109157ad…, Quittung 6c34e772…)",
+      "result": "PASS_COORDINATOR",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "nanoda_receipt": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Nicht als erfüllt gezählt; Quittungsvergleich ist kein neuer Nanoda-Replay.",
+      "evidencePath": null,
+      "procedure": "Kein neuer deklarationsspezifischer Nanoda-Nachweis",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "navigation_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "b03d374389fddbe2b110eebe170619e7d38f8e792689ff95c81ac2baddf345fd",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-a-ramp-local-02/report.json",
+      "procedure": "Hauptnavigation/Breadcrumb/Theme/Mobile lokal",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "portal_shell_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "b03d374389fddbe2b110eebe170619e7d38f8e792689ff95c81ac2baddf345fd",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/portal-shell-a-ramp-local-02/report.json",
+      "procedure": "Native Shell 47/47, 1329 Checks, 488 Links",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+      "error": null,
+      "evidencePath": "proofs/chebyshev-ramp-a-ramp.html#proof-player",
+      "procedure": "Sechs autorierte Schritte, kein generischer Player",
+      "result": "PASS_INDIVIDUAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "proof_player_complete": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "b82c700db32beac2127add4ce57f7d13b74eb411ebd728e7c32a90c2b12807d8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-verified-01/report.json",
+      "procedure": "Direktauswahl/Auto/Pause/Reset/Timeline/Mobile",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_content_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch keine öffentliche Browser-QA.",
+      "evidencePath": null,
+      "procedure": "Öffentliche Inhalts- und Interaktionsprüfung ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "public_library_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "36697a8c3aef0a8bb3aa961d7b3093e9769f5d9d8edca49b462f4c84de80126c",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/proofs-library-a-ramp-local-01/report.json",
+      "procedure": "Lokale Pagination und alle 6.909 Zeilen",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "publicly_reachable": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator",
+      "contentSha256": null,
+      "error": "Noch kein Deployment; nicht als erfüllt gezählt.",
+      "evidencePath": null,
+      "procedure": "Öffentlicher Nachweis ausstehend",
+      "result": "NOT_RUN",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "revision_current": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Git",
+      "contentSha256": "fc60f78871b5fc4c36287d0056a7fffaa442faa56603b0a8dc396cb969d12c03",
+      "error": null,
+      "evidencePath": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/source-record.json",
+      "procedure": "Source Commit, voller Hash und Zielblock",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "source_linked": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+      "error": null,
+      "evidencePath": "proofs/chebyshev-ramp-a-ramp.html",
+      "procedure": "GitHub-Quelllink und voller Hash",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "theme_portal_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "4384b508ff963a300e927393fdc65e4b68af0cedf62e875099b7f8eec26e1b85",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/theme-portal-a-ramp-full-01/report.json",
+      "procedure": "77/77 Seiten, 1040/1040 Theme-Checks; Residualdiagnosen separat",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "type_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Lean Kernel Export + Coordinator-QA",
+      "contentSha256": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce",
+      "error": null,
+      "evidencePath": "data/proof-atlas/kernel-exports/chebyshev_ramp_a_ramp.jsonl",
+      "procedure": "TrustLevel-0 elaborierter Typ",
+      "result": "PASS_KERNEL_EXPORT",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_browser_tested": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA/Chromium",
+      "contentSha256": "b82c700db32beac2127add4ce57f7d13b74eb411ebd728e7c32a90c2b12807d8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-verified-01/report.json",
+      "procedure": "log10(X)/c0/Presets/Tabelle/X=0.5-Randfall/SVG/Desktop/Mobile",
+      "result": "PASS_LOCAL",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_implemented": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "Coordinator-QA",
+      "contentSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+      "error": null,
+      "evidencePath": "proofs/chebyshev-ramp-a-ramp.html#visualization",
+      "procedure": "Zwei interaktive Plots (A_ramp vs. ln X + c0, R_cheb um 0), Slider log10(X), c0-Toggle, 19 feste X-Zeilen, 6 Sprungstellen",
+      "result": "PASS",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    },
+    "visualization_math_verified": {
+      "checkedAt": "2026-12-26T02:55:52.053235+00:00",
+      "checker": "mpmath + Coordinator-QA",
+      "contentSha256": "b82c700db32beac2127add4ce57f7d13b74eb411ebd728e7c32a90c2b12807d8",
+      "error": null,
+      "evidencePath": "data/proof-atlas/qa/chebyshev-ramp-a-ramp-local-verified-01/report.json",
+      "procedure": "Versionierte dps=60-Referenzen, Decimal-Formatierung mit vollen Exponenten und QA aller statischen Restzellen",
+      "result": "PASS_NUMERICAL_NOT_PROOF",
+      "sourceRevision": "0bf3722a4e9bb07344f3b615fa00cf148182b36c"
+    }
+  },
+  "recordBuiltAt": "2026-12-26T02:54:47.308162+00:00",
+  "review": {
+    "deltaEvidence": "data/proof-atlas/review/chebyshev-ramp-a-ramp-delta.md",
+    "evidence": "data/proof-atlas/review/chebyshev-ramp-a-ramp.md",
+    "pendingPlaceholder": "data/proof-atlas/review/chebyshev-ramp-a-ramp-pending.md",
+    "reviewer": "chebyshev-ramp-a-ramp-independent-review (research, strikt read-only), Turn 1 LOCAL_L0_FAIL (preserved) + Delta-Turn 2 LOCAL_L0_PASS_DELTA_CONFIRMED; finale Hashbindung und QA durch Coordinator",
+    "schemaVersion": 2,
+    "status": "verified"
+  },
+  "reviewArtifacts": {
+    "deltaReport": {
+      "path": "data/proof-atlas/review/chebyshev-ramp-a-ramp-delta.md",
+      "sha256": "8eb06e090df5cb4dd86094ce32da085239a543e6ac1d657a153ececb81400662"
+    },
+    "goldSet": {
+      "path": "data/proof-atlas/review/chebyshev-ramp-a-ramp-principles.csv",
+      "sha256": "65d6ebcc97874d0e9b1c073597c5ad6b9b18cc225eb251a6c8bf6439e18ec0d3"
+    },
+    "incidents": {
+      "path": "data/proof-atlas/evidence/a_ramp-6b7a7389f5_0bf3722/process-incidents.md",
+      "sha256": "86fa9e8c738447f295d750e3476336eb228b082dcfb5a4ab254ecd4b123d7dde"
+    },
+    "pendingPlaceholder": {
+      "path": "data/proof-atlas/review/chebyshev-ramp-a-ramp-pending.md",
+      "sha256": "f955cff24648e5f3d8e82a7b4ba027e944cae34e2d99ddddc3c553ef3349a9cc"
+    },
+    "report": {
+      "path": "data/proof-atlas/review/chebyshev-ramp-a-ramp.md",
+      "sha256": "18a3fa13faa27fb70bb64a5ace22697b234de95b5d7189a8e9d5bfa1521056b4"
+    }
+  },
+  "scopeNote": "VERIFIED_LOCAL_L0_PUBLICATION_PENDING nur für a_ramp-6b7a7389f5/RH.ChebyshevRamp.A_ramp. Turn-1 LOCAL_L0_FAIL (preserviert) und Delta-Turn 2 LOCAL_L0_PASS_DELTA_CONFIRMED versioniert; 258/258 lokale QA unter verifizierter Kuration (byte-identischer Repeat, SHA b82c700d…), Shell 47/47, 22 Builder mit 21 byte-identisch plus ein dokumentierter a4-Override, Bibliothek 51 Datensätze/47 Seiten, Atlas 10/10, Theme 77/77 Seiten mit 1040 Checks und 125 Unittests (9 skipped). Acht Bibliotheks-CSP-Befunde sowie 90 CSP-/zwei Atlas-Diagnosen bleiben separat; alle Turn-1-Befunde (1× P1, 2× P2, 9× P3) behoben. Fail-closed Zwischenstand: 50 vollständig und genau diese neue Einheit Public-Pending. PublicEvidence und öffentliche Nachbindung bleiben ausstehend. Kein neuer Nanoda-Replay, keine externe Drittprüfung, kein PNT-/Mertens-/R_cheb-Asymptotik-/RH-/M1/T09-/SSZ-Abschluss und keine Vollabdeckung der 6.909 Deklarationen.",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sourceHash": "119d01d22fe7bae8",
+  "themeEvidence": {
+    "affectedLegacyCurationRecords": 0,
+    "changedLegacyPages": 0,
+    "mathematicalPageSha256": "ba22f1fb4afa5084a80119f813faa734bb5ea00ee8f4dcaa7ed6b5113b2f42ca",
+    "portalChecks": 1040,
+    "portalPages": 77,
+    "portalReport": {
+      "bytes": 582918,
+      "path": "data/proof-atlas/qa/theme-portal-a-ramp-full-01/report.json",
+      "sha256": "4384b508ff963a300e927393fdc65e4b68af0cedf62e875099b7f8eec26e1b85"
+    },
+    "residualDiagnostics": "CSP-Console-Diagnosen und Atlas-Seitenfehler bleiben separat ausgewiesen; Details stehen im Theme-Report.",
+    "sharedCssChanged": false,
+    "status": "VERIFIED_LOCAL_L0_PUBLIC_REBINDING_PENDING"
+  },
+  "visualization": {
+    "anchor": "visualization",
+    "path": "proofs/chebyshev-ramp-a-ramp.html"
+  }
+}

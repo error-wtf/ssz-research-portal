@@ -1,0 +1,117 @@
+{
+  "acceptance": {
+    "elaboratedTypeExact": "Real → Real",
+    "elaboratedTypeSubstrings": [
+      "Real",
+      "Real"
+    ],
+    "expectedProofDepCount": 35,
+    "expectedTargetAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedTypeDepCount": 1,
+    "forbidProofDeps": [
+      "RH.ChebyshevRamp.A_ramp",
+      "RH.ChebyshevRamp.R_cheb",
+      "RH.ChebyshevRamp.A_ramp_eq_integral_psi",
+      "RH.ChebyshevRamp.hasDerivAt_A_ramp_of_not_nat",
+      "RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat",
+      "RiemannHypothesis",
+      "sorryAx"
+    ],
+    "forbidTypeDeps": [
+      "RH.ChebyshevRamp.A_ramp",
+      "RH.ChebyshevRamp.R_cheb",
+      "RH.ChebyshevRamp.A_ramp_eq_integral_psi",
+      "RH.ChebyshevRamp.hasDerivAt_A_ramp_of_not_nat",
+      "RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat",
+      "RiemannHypothesis",
+      "sorryAx"
+    ],
+    "requireProofDeps": [
+      "Finset.sum",
+      "Finset.Icc",
+      "Nat.floor",
+      "ArithmeticFunction.vonMangoldt",
+      "HMul.hMul",
+      "HSub.hSub",
+      "HDiv.hDiv"
+    ],
+    "requireTargetKind": "def"
+  },
+  "declaration": "RH.ChebyshevRamp.A_ramp",
+  "exporter": {
+    "path": "scripts/export_kernel_deps.lean",
+    "sha256": "7b4da2e0c0327d9ba270a383ef74f87705e5e3489d0e748d2f27a0478872ac68",
+    "trustLevel": 0
+  },
+  "freezeNote": "Exact elaborated type, record count (17), dependency counts (1 type / 35 proof), axiom set, and versioned kernel pin frozen after preserved preliminary-02 (green) and before official run1/run2. Every required proofDep is directly visible in ChebyshevRamp.lean:28-30. Preliminary-01 is preserved untouched as an honest failed axiom-probe syntax attempt. Anti-circularity forbid lists and the axiom whitelist were fixed before any run and are unchanged.",
+  "packageRevisions": {
+    "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+    "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+    "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+    "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+    "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+    "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+    "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+    "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+    "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+  },
+  "preliminaryEvidence": {
+    "role": "PRELIMINARY_NOT_OFFICIAL",
+    "successful": "preliminary-target-validation-02/reproduction.json",
+    "successfulSha256": "8fc5403679f7d6b040ae6e8f77788b3cee850371f3328ac034b7ef51bd412700",
+    "supersededIterations": [
+      {
+        "axiomProbeLogSha256": "0a9970277e2e2827a755a75a308529c5529b06ee74ef3c7d2002cc9d32426def",
+        "dir": "preliminary-target-validation-01",
+        "reason": "Compile and kernel export passed, but #print axioms failed on Lean syntax for two _private.ChebyshevRamp.0.* numeric name components. Fixed in script using Lean.collectAxioms for private names while keeping #print axioms target-first for all 15 public/non-private constants."
+      }
+    ],
+    "targetRecordSha256": "4baa18cd0e7e151f2c95af1294c168f0f3377c204f2d5f05b4347d030f5a00ce"
+  },
+  "preliminaryNote": "Fixed inputs frozen BEFORE any validation run: source hash, target block ChebyshevRamp.lean:28-30, exporter hash, replay-cache quittung, package revisions, axiom whitelist, and anti-circularity forbid lists. ChebyshevRamp imports only Mathlib (zero project module imports), so it is compiled completely fresh from source without any project olean cache. Exact elaborated type, record count, dependency counts, and axiom subset remain null until a green preliminary run; they are bound only afterwards before official run1/run2.",
+  "probe": {
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expectedKernelRecordCount": 17,
+    "requireCompleteCoverage": true,
+    "targetFirst": true
+  },
+  "replayCache": {
+    "expectedClosureCount": 1,
+    "moduleId": "RH/ChebyshevRamp",
+    "quittungSha256": "6c34e772cd4261e9196633a200c56e699bbb40d778ddf2a3af7fe33ac0dcc9ca",
+    "role": "RECEIPT_COMPARISON_ONLY_MODULE_COMPILED_100_PERCENT_FRESH"
+  },
+  "schemaVersion": 1,
+  "scriptSha256": "41a7fe45b31e88442b216f57bdbc3c4123898d5399c0af96a4093fa5f8033336",
+  "sourceCommit": "0bf3722a4e9bb07344f3b615fa00cf148182b36c",
+  "sources": {
+    "ChebyshevRamp": {
+      "path": "forschung/riemann/prim-inversion/ChebyshevRamp.lean",
+      "sha256": "119d01d22fe7bae88f6e788cdb873b5c194920e16d17ed62266aa4e8c012825d",
+      "targetBlock": [
+        "def A_ramp (X : ℝ) : ℝ :=",
+        "  ∑ n ∈ Finset.Icc 1 (Nat.floor X),",
+        "    ArithmeticFunction.vonMangoldt n * (1 / (n : ℝ) - 1 / X)"
+      ],
+      "targetEndLine": 30,
+      "targetLine": 28,
+      "targetProofSignature": "    ArithmeticFunction.vonMangoldt n * (1 / (n : ℝ) - 1 / X)",
+      "targetSignature": "def A_ramp (X : ℝ) : ℝ :="
+    }
+  },
+  "status": "OFFICIAL_FROZEN_AFTER_PRELIMINARY",
+  "toolchain": {
+    "jobs": 1,
+    "leanVersion": "4.35.0-rc4",
+    "warningAsError": true
+  },
+  "unit": "a_ramp-6b7a7389f5"
+}

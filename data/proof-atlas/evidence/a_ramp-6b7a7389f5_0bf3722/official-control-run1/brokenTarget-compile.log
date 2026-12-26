@@ -1,0 +1,22 @@
+ChebyshevRampBroken.lean:122:2: error: 'change' tactic failed, pattern
+  ∑ n ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt n * (1 / ↑n - 1 / X) = ?m.816
+is not definitionally equal to target
+  ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ArithmeticFunction.vonMangoldt n * (1 / ↑n + 1 / X) = ∫ (t : ℝ) in 1..X, psi_nat t / t ^ 2
+ChebyshevRampBroken.lean:177:103: error: unsolved goals
+X : ℝ
+hX : 1 < X
+hnot : ∀ (n : ℕ), X ≠ ↑n
+N : ℕ := ⌊X⌋₊
+hX_pos : 0 < X
+hN_lt : ↑N < X
+hX_lt : X < ↑N + 1
+δ : ℝ := min (X - ↑N) (↑N + 1 - X)
+hδ : 0 < δ
+hconst_floor : ∀ y ∈ Metric.ball X δ, ⌊y⌋₊ = N
+y : ℝ
+hy : y ∈ Metric.ball X δ
+⊢ ∑ n ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt n * (1 / ↑n + 1 / y) =
+    (fun y => ∑ n ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt n * (1 / ↑n - 1 / y)) y
+'RH.ChebyshevRamp.A_ramp_eq_integral_psi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.ChebyshevRamp.hasDerivAt_A_ramp_of_not_nat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+claim-id,article,principle,claim-text,status,severity,evidence-level,evidence-summary,required-action,resolution
+P01,isotropic_ratio-614e345a13,Zero Fitting,exp(β I(β)) = √(p/m),PASS,P1,L1,Direkte Auswertung ohne Anpassung an Messdaten.,Keine weitere Maßnahme im formalen Geltungsbereich,closed
+P02,isotropic_ratio-614e345a13,Anti-Circularity,exp(β I(β)) = √(p/m),PASS,P1,L1,Für β≠0 ist I=atanh(β)/β. Die stetige Fortsetzung I(0)=1 liefert auch im symmetrischen Fall βI=η.,Keine weitere Maßnahme im formalen Geltungsbereich,closed
+P03,isotropic_ratio-614e345a13,Independent Derivation,exp(β I(β)) = √(p/m),PASS,P1,L1,Numerische Quadratur von I = ∫₀¹ 1/(1−β²u²) du. Für β=0 gilt I=1. Das Integral ergibt sonst atanh(β)/β.,Keine weitere Maßnahme im formalen Geltungsbereich,closed
+P04,isotropic_ratio-614e345a13,Fixed-Input Validation,exp(β I(β)) = √(p/m),PASS,P1,L1,"Beispiel mit Eingaben {'p': 1, 'm': 4} und Erwartung ['0.5']",Keine weitere Maßnahme im formalen Geltungsbereich,closed
+P05,isotropic_ratio-614e345a13,Predictive Validation,exp(β I(β)) = √(p/m),JUDGMENT,P2,L1,Formale Identität oder Definition ohne empirische Prognose.,Keine weitere Maßnahme im formalen Geltungsbereich,not-applicable
+P06,isotropic_ratio-614e345a13,No Post-hoc Adjustment,exp(β I(β)) = √(p/m),PASS,P1,L1,inputsSha256 bindet die Lean-Reproduktion an den vorher fixierten Quellstand.,Keine weitere Maßnahme im formalen Geltungsbereich,closed
+P07,isotropic_ratio-614e345a13,Independent Verification,exp(β I(β)) = √(p/m),PASS,P1,L1,"Codex Browser-Agent, interne mathematische Gegenprüfung mit mpmath und separater Lean-Lauf.",Keine weitere Maßnahme im formalen Geltungsbereich,closed
+P08,isotropic_ratio-614e345a13,Falsification First,exp(β I(β)) = √(p/m),PASS,P1,L1,Die Reihe 1+β²/3+β⁴/5+… gilt für −1<β<1. Im Diagramm steht der geschlossene Wert. Die Quittung enthält Negativkontrollen.,Keine weitere Maßnahme im formalen Geltungsbereich,closed

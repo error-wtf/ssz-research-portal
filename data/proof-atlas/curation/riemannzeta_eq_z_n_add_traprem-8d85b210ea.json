@@ -1,0 +1,46 @@
+{
+  "id": "riemannzeta_eq_z_n_add_traprem-8d85b210ea",
+  "fullName": "GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "793373dcec4b7374",
+  "fullSourceSha256": "793373dcec4b7374f3cc41a0c89d1567534c190cb53a8a6ef400108fbdc98d69",
+  "detailPage": {
+    "path": "proofs/green-v5-riemannZeta_eq_Z_N_add_trapRem.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-riemannZeta_eq_Z_N_add_trapRem.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-riemannZeta_eq_Z_N_add_trapRem.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus ArithmeticThetaSeparation.lean (Arithmetik & Dichotomie): Analytic continuation of riemannZeta s = Z_N N s + trapRem N s to ALL 0 < Re(s), s ≠ 1!",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `riemannZeta_eq_Z_N_add_trapRem` mit `GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem {N` und Zielaussage `ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :\n  riemannZeta s = GreenV5.Arithmetic.Z_N N s + GreenV5.Arithmetic.trapRem N s`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: Z_N.",
+    "Beweiskern in Lean 4 (ArithmeticThetaSeparation.lean): `(hs : 0 < s.re) (hs1 : s ≠ 1) : | riemannZeta s = Z_N N s + trapRem N s := by | let Ω : Set ℂ := {z : ℂ | 0 < z.re ∧ z ≠ 1}`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/ArithmeticThetaSeparation.lean Zeile 548 (Commit a601fe8), lean.txt und leanchecker Exit 0. Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-riemannZeta_eq_Z_N_add_trapRem.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-riemannZeta_eq_Z_N_add_trapRem.md",
+    "goldSet": "data/proof-atlas/review/green-v5-riemannZeta_eq_Z_N_add_trapRem.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "hasderivat_htailterm1-718eea892a",
+  "fullName": "GreenV6.ThetaTail.hasDerivAt_hTailTerm1",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "67bc00027657a1b6",
+  "fullSourceSha256": "67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1",
+  "detailPage": {
+    "path": "proofs/green-v6-hasDerivAt_hTailTerm1.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-hasDerivAt_hTailTerm1.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-hasDerivAt_hTailTerm1.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `hasDerivAt_hTailTerm1` im Modul `ExactThetaTailGluing.lean` (θ_R-Faktorisierung). Charakteristische Signatur: `GreenV6.ThetaTail.hasDerivAt_hTailTerm1 (t`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `hasDerivAt_hTailTerm1` mit `GreenV6.ThetaTail.hasDerivAt_hTailTerm1 (t` und Zielaussage `ℝ) (k : ℕ) :\n  HasDerivAt (fun u => GreenV6.ThetaTail.hTailTerm1 u k) (GreenV6.ThetaTail.hTailTerm2 t k) t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: hTailTerm1.",
+    "Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `HasDerivAt (fun u : ℝ => hTailTerm1 u k) (hTailTerm2 t k) t := by | unfold hTailTerm1 hTailTerm2; dsimp only | set m : ℝ := ((k + 2 : ℕ) : ℝ)`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailGluing.lean Zeile 520 (Commit be9a340), lean.txt und leanchecker Exit 0. Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-hasDerivAt_hTailTerm1.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-hasDerivAt_hTailTerm1.md",
+    "goldSet": "data/proof-atlas/review/green-v6-hasDerivAt_hTailTerm1.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "p_glue_pos-b087bc4654",
+  "fullName": "GreenV6.GluedPos.P_glue_pos",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "831d828f1bb7b66e",
+  "fullSourceSha256": "831d828f1bb7b66ec5ce2ef2a6132001e0df369424cc8764af70dc4764db0557",
+  "detailPage": {
+    "path": "proofs/green-v6-P_glue_pos.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-P_glue_pos.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-P_glue_pos.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus GluedGreenPositivity.lean (Verklebte Green-Positivität): Strict positivity P_glue b R t > 0 for ALL R ≥ 100 and ALL t > 0.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `P_glue_pos` mit `GreenV6.GluedPos.P_glue_pos {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) (ht : 0 < t) : 0 < GreenV6.GluedPos.P_glue b R t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: P_glue.",
+    "Beweiskern in Lean 4 (GluedGreenPositivity.lean): `by_cases hlt : t < R | · rw [P_glue_eq_P0 hlt] | exact lt_of_lt_of_le (by norm_num) (P_fn_ge_19 (le_refl 0) t)`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Gilt für alle R ≥ R₀_green (analytische Schranke ≈ 174.41) mit ursprünglicher Korrektur A = 10, L = 1.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/GluedGreenPositivity.lean Zeile 72 (Commit be9a340), lean.txt und leanchecker Exit 0. Gilt für alle R ≥ R₀_green (analytische Schranke ≈ 174.41) mit ursprünglicher Korrektur A = 10, L = 1.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-P_glue_pos.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-P_glue_pos.md",
+    "goldSet": "data/proof-atlas/review/green-v6-P_glue_pos.csv"
+  }
+}

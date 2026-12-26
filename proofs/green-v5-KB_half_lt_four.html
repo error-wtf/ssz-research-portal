@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Formale Aussage aus FourierPerturbationStability.lean (Rouché &amp; No-Go): In the strip B = 1/2, K_{1/2} &lt; 4.">
+<title>KB_half_lt_four · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-perturbation.html">FourierPerturbationStability.lean</a><span aria-hidden="true">→</span><span aria-current="page">KB_half_lt_four</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · FourierPerturbationStability.lean</span>
+  <h1><code>KB_half_lt_four</code></h1>
+  <p class="lead">Formale Aussage aus FourierPerturbationStability.lean (Rouché &amp; No-Go): In the strip B = 1/2, K_{1/2} &lt; 4.</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Perturbation.KB_half_lt_four</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 179</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Rouché &amp; No-Go)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu KB_half_lt_four" data-gv-plot="{&quot;mode&quot;: &quot;rouche_pert&quot;, &quot;xMin&quot;: -1, &quot;xMax&quot;: 1, &quot;xLabel&quot;: &quot;Kreisparameter s&quot;, &quot;paramLabel&quot;: &quot;δ (×10⁻⁴⁷)&quot;, &quot;min&quot;: 0, &quot;max&quot;: 6, &quot;step&quot;: 0.2, &quot;val&quot;: 1.0, &quot;seriesLabels&quot;: [&quot;δ·K_B (rel.)&quot;, &quot;Rouché-Schranke (rel.)&quot;, &quot;4δ (rel.)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>δ (×10⁻⁴⁷) <span class="val">1.0</span><input type="range" min="0" max="6" step="0.2" value="1.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>FourierPerturbationStability.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `KB_half_lt_four` mit `GreenV5.Perturbation.KB_half_lt_four (b` und Zielaussage `ℝ) : GreenV5.Perturbation.KB b (1 / 2) &lt; 4`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: KB, KB_le.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (FourierPerturbationStability.lean): `have h1 := KB_le (b := b) (B := 1 / 2) (by norm_num) | have hsqrt_sq : Real.sqrt (Real.pi / 10) ^ 2 = Real.pi / 10 := Real.sq_sqrt (by positivity) | have hexp_sq : Real.exp ((1 / 2 + 3) ^ 2 / 40) ^ 2 = Real.exp (49 / 80) := by`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Perturbation.KB_half_lt_four (b : ℝ) : GreenV5.Perturbation.KB b (1 / 2) &lt; 4</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem KB_half_lt_four (b : ℝ) : KB b (1 / 2) &lt; 4 := by
+  have h1 := KB_le (b := b) (B := 1 / 2) (by norm_num)
+  have hsqrt_sq : Real.sqrt (Real.pi / 10) ^ 2 = Real.pi / 10 := Real.sq_sqrt (by positivity)
+  have hexp_sq : Real.exp ((1 / 2 + 3) ^ 2 / 40) ^ 2 = Real.exp (49 / 80) := by
+    rw [← Real.exp_nat_mul]; congr 1; norm_num
+  have hpi : Real.pi &lt; 3.15 := Real.pi_lt_d2
+  have hexp_lt : Real.exp (49 / 80) &lt; 2 := by
+    have he := Real.exp_one_lt_d9
+    -- (49/80) &lt; 2/3, and exp(2/3)^3 = exp(2) &lt; 7.4 &lt; 8 = 2^3!
+    have h2 : Real.exp (2 / 3) &lt; 2 := by
+      by_contra hge; push Not at hge
+      have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) hge 3
+      rw [← Real.exp_nat_mul, show (3 : ℕ) * (2 / 3 : ℝ) = 2 by norm_num] at hp
+      have he2 : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
+      rw [he2] at hp
+      norm_num at hp
+      nlinarith [Real.exp_nonneg 1]
+    exact (Real.exp_le_exp.mpr (by norm_num : (49 / 80 : ℝ) ≤ 2 / 3)).trans_lt h2
+  have hprod_lt : Real.sqrt (Real.pi / 10) * Real.exp ((1 / 2 + 3) ^ 2 / 40) &lt; 1 := by
+    have hsq : (Real.sqrt (Real.pi / 10) * Real.exp ((1 / 2 + 3) ^ 2 / 40)) ^ 2 &lt; 1 := by
+      rw [mul_pow, hsqrt_sq, hexp_sq]; nlinarith
+    nlinarith [mul_nonneg (Real.sqrt_nonneg (Real.pi / 10)) (Real.exp_nonneg ((1 / 2 + 3) ^ 2 / 40))]
+  linarith</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (2):</strong> <code>KB</code> · <a href="green-v5-KB_le.html"><code>KB_le</code></a></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/FourierPerturbationStability.lean#L179">Quellcode auf GitHub (<code>a601fe8#L179</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-KB_half_lt_four.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-KB_half_lt_four.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-perturbation.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-KB_le.html">← KB_le</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-fourierProfile_perturbation_bound.html">fourierProfile_perturbation_bound →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>FourierPerturbationStability.lean</code> (10)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-KB_le.html">KB_le</a> <a href="green-v5-KB_half_lt_four.html" aria-current="page">KB_half_lt_four</a> <a href="green-v5-fourierProfile_perturbation_bound.html">fourierProfile_perturbation_bound</a> <a href="green-v5-fourierProfile_tendstoUniformlyOn.html">fourierProfile_tendstoUniformlyOn</a> <a href="green-v5-fourierProfile_differentiable.html">fourierProfile_differentiable</a> <a href="green-v5-circleIntegral_logDeriv_eq_of_rouche.html">circleIntegral_logDeriv_eq_of_rouche</a> <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html">circleIntegral_logDeriv_eq_nat_mul</a> <a href="green-v5-rouche_unique_simple_zero.html">rouche_unique_simple_zero</a> <a href="green-v5-extended_green_nogo_theorem.html">extended_green_nogo_theorem</a> <a href="green-v5-laguerre_violation_persists_small_delta.html">laguerre_violation_persists_small_delta</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

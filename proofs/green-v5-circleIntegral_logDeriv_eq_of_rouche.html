@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Formale Aussage aus FourierPerturbationStability.lean (Rouché &amp; No-Go): Helper: ∮ logDeriv (g) = ∮ logDeriv (f) when ‖g - f‖ &lt; ‖f‖ on sphere a r.">
+<title>circleIntegral_logDeriv_eq_of_rouche · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-perturbation.html">FourierPerturbationStability.lean</a><span aria-hidden="true">→</span><span aria-current="page">circleIntegral_logDeriv_eq_of_rouche</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · FourierPerturbationStability.lean</span>
+  <h1><code>circleIntegral_logDeriv_eq_of_rouche</code></h1>
+  <p class="lead">Formale Aussage aus FourierPerturbationStability.lean (Rouché &amp; No-Go): Helper: ∮ logDeriv (g) = ∮ logDeriv (f) when ‖g - f‖ &lt; ‖f‖ on sphere a r.</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 359</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Rouché &amp; No-Go)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu circleIntegral_logDeriv_eq_of_rouche" data-gv-plot="{&quot;mode&quot;: &quot;rouche_pert&quot;, &quot;xMin&quot;: -1, &quot;xMax&quot;: 1, &quot;xLabel&quot;: &quot;Kreisparameter s&quot;, &quot;paramLabel&quot;: &quot;δ (×10⁻⁴⁷)&quot;, &quot;min&quot;: 0, &quot;max&quot;: 6, &quot;step&quot;: 0.2, &quot;val&quot;: 1.0, &quot;seriesLabels&quot;: [&quot;δ·K_B (rel.)&quot;, &quot;Rouché-Schranke (rel.)&quot;, &quot;4δ (rel.)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>δ (×10⁻⁴⁷) <span class="val">1.0</span><input type="range" min="0" max="6" step="0.2" value="1.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>FourierPerturbationStability.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `circleIntegral_logDeriv_eq_of_rouche` mit `GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche {f g` und Zielaussage `ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+  (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∮ (z : ℂ) in C(a, r), logDeriv g z = ∮ (z : ℂ) in C(a, r), logDeriv f`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: logDeriv_mul_eq.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (FourierPerturbationStability.lean): `(hf : Differentiable ℂ f) (hg : Differentiable ℂ g) | (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) : | (∮ z in C(a, r), logDeriv g z) = ∮ z in C(a, r), logDeriv f z := by`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+  (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∮ (z : ℂ) in C(a, r), logDeriv g z = ∮ (z : ℂ) in C(a, r), logDeriv f z</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem circleIntegral_logDeriv_eq_of_rouche {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+    (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
+    (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+    (∮ z in C(a, r), logDeriv g z) = ∮ z in C(a, r), logDeriv f z := by
+  have hf_ne : ∀ z ∈ Metric.sphere a r, f z ≠ 0 := by
+    intro z hz hf0
+    have := hrouche z hz; rw [hf0, norm_zero] at this; linarith [norm_nonneg (g z - 0)]
+  have hg_ne : ∀ z ∈ Metric.sphere a r, g z ≠ 0 := by
+    intro z hz hg0
+    have := hrouche z hz; rw [hg0, zero_sub, norm_neg] at this; exact lt_irrefl _ this
+  let h : ℂ → ℂ := fun z =&gt; g z / f z
+  have h_re_pos : ∀ z ∈ Metric.sphere a r, 0 &lt; (h z).re := by
+    intro z hz
+    have h1 : ‖h z - 1‖ &lt; 1 := by
+      dsimp only [h]
+      have hf0 := hf_ne z hz
+      rw [show g z / f z - 1 = (g z - f z) / f z by field_simp [hf0], norm_div]
+      exact (div_lt_one (norm_pos_iff.mpr hf0)).mpr (hrouche z hz)
+    have hre : |(h z - 1).re| &lt; 1 := (Complex.abs_re_le_norm _).trans_lt h1
+    rw [Complex.sub_re, Complex.one_re, abs_lt] at hre
+    linarith
+  have h_deriv_zero : (∮ z in C(a, r), logDeriv h z) = 0 := by
+    have hd : ∀ z ∈ Metric.sphere a r, HasDerivAt (fun w =&gt; Complex.log (h w)) (logDeriv h z) z := by
+      intro z hz
+      have hh_diff : DifferentiableAt ℂ h z := (hg z).div (hf z) (hf_ne z hz)
+      have hlog := hh_diff.hasDerivAt.clog (Or.inl (h_re_pos z hz))
+      simpa only [logDeriv_apply] using hlog
+    exact circleIntegral.integral_eq_zero_of_hasDerivWithinAt hr.le
+      (fun z hz =&gt; (hd z hz).hasDerivWithinAt)
+  have hdiff_eq : ∀ z ∈ Metric.sphere a r, logDeriv g z - logDeriv f z = logDeriv h z := by
+    intro z hz
+    have hf0 := hf_ne z hz
+    have hg0 := hg_ne z hz
+    have hh0 : h z ≠ 0 := div_ne_zero hg0 hf0
+    have heq : g =ᶠ[nhds z] fun w =&gt; h w * f w := by
+      have hne_nhds : ∀ᶠ w in nhds z, f w ≠ 0 :=
+        (hf z).continuousAt.eventually_ne hf0
+      filter_upwards [hne_nhds] with w hw
+      dsimp only [h]; field_simp [hw]
+    have hld_eq : logDeriv g z = logDeriv (fun w =&gt; h w * f w) z := by
+      simp only [logDeriv_apply, heq.eq_of_nhds, heq.deriv_eq]
+    rw [hld_eq]
+    have hmul := logDeriv_mul_eq (f := h) (g := f) ((hg z).div (hf z) hf0) (hf z) hh0 hf0
+    rw [hmul]
+    ring
+  have hcont_f : ContinuousOn (logDeriv f) (Metric.sphere a r) := by
+    intro z hz
+    exact (((hf.deriv z).div (hf z) (hf_ne z hz)).continuousAt).continuousWithinAt
+  have hcont_g : ContinuousOn (logDeriv g) (Metric.sphere a r) := by
+    intro z hz
+    exact (((hg.deriv z).div (hg z) (hg_ne z hz)).continuousAt).continuousWithinAt
+  have hsub : (∮ z in C(a, r), logDeriv g z) - (∮ z in C(a, r), logDeriv f z) = 0 := by
+    rw [← circleIntegral.integral_sub (hcont_g.circleIntegrable hr.le)
+      (hcont_f.circleIntegrable hr.le)]
+    rw [circleIntegral.integral_congr hr.le hdiff_eq]
+    exact h_deriv_zero
+  exact sub_eq_zero.mp hsub</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>logDeriv_mul_eq</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/FourierPerturbationStability.lean#L359">Quellcode auf GitHub (<code>a601fe8#L359</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_of_rouche.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_of_rouche.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-perturbation.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-fourierProfile_differentiable.html">← fourierProfile_differentiable</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html">circleIntegral_logDeriv_eq_nat_mul →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>FourierPerturbationStability.lean</code> (10)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-KB_le.html">KB_le</a> <a href="green-v5-KB_half_lt_four.html">KB_half_lt_four</a> <a href="green-v5-fourierProfile_perturbation_bound.html">fourierProfile_perturbation_bound</a> <a href="green-v5-fourierProfile_tendstoUniformlyOn.html">fourierProfile_tendstoUniformlyOn</a> <a href="green-v5-fourierProfile_differentiable.html">fourierProfile_differentiable</a> <a href="green-v5-circleIntegral_logDeriv_eq_of_rouche.html" aria-current="page">circleIntegral_logDeriv_eq_of_rouche</a> <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html">circleIntegral_logDeriv_eq_nat_mul</a> <a href="green-v5-rouche_unique_simple_zero.html">rouche_unique_simple_zero</a> <a href="green-v5-extended_green_nogo_theorem.html">extended_green_nogo_theorem</a> <a href="green-v5-laguerre_violation_persists_small_delta.html">laguerre_violation_persists_small_delta</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

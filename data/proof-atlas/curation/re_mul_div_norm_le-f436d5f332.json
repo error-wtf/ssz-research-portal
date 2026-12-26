@@ -1,0 +1,46 @@
+{
+  "id": "re_mul_div_norm_le-f436d5f332",
+  "fullName": "GreenV6.MoebiusNoGo.re_mul_div_norm_le",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "56e7b3c948708fd8",
+  "fullSourceSha256": "56e7b3c948708fd879b79ac2bd9e2e9870ae3656b9c4c30bbe86a0c1ae651607",
+  "detailPage": {
+    "path": "proofs/green-v6-re_mul_div_norm_le.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-re_mul_div_norm_le.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-re_mul_div_norm_le.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus MoebiusRotationNoGo.lean (Rotations-No-Go): Pointwise phase-rotation bound: for M ≠ 0, Re(M * Z) / ‖M‖ ≤ ‖Z‖.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `re_mul_div_norm_le` mit `GreenV6.MoebiusNoGo.re_mul_div_norm_le {M Z` und Zielaussage `ℂ} (hM : M ≠ 0) : (M * Z).re / ‖M‖ ≤ ‖Z‖`.",
+    "Keine internen GreenV5-/GreenV6-Abhängigkeiten: der Beweis arbeitet ausschließlich über Lean-4-Kern und Mathlib-Lemmata.",
+    "Beweiskern in Lean 4 (MoebiusRotationNoGo.lean): `(M * Z).re / ‖M‖ ≤ ‖Z‖ := by | have hMp : 0 < ‖M‖ := norm_pos_iff.mpr hM | rw [div_le_iff₀ hMp]`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Punktweise Phasenrotation überwindet niemals das Betragskriterium |Z| > D. Intervallbox-Vergleich siehe certificate_v6.json.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/MoebiusRotationNoGo.lean Zeile 27 (Commit be9a340), lean.txt und leanchecker Exit 0. Punktweise Phasenrotation überwindet niemals das Betragskriterium |Z| > D. Intervallbox-Vergleich siehe certificate_v6.json.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-re_mul_div_norm_le.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-re_mul_div_norm_le.md",
+    "goldSet": "data/proof-atlas/review/green-v6-re_mul_div_norm_le.csv"
+  }
+}

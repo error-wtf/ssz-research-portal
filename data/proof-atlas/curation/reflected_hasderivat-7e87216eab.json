@@ -1,0 +1,46 @@
+{
+  "id": "reflected_hasderivat-7e87216eab",
+  "fullName": "GreenV5.Orientation.reflected_hasDerivAt",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "144eceb7d5c33e53",
+  "fullSourceSha256": "144eceb7d5c33e5313100aa9262188551233c5c58bd774780a5bb944722f6ce4",
+  "detailPage": {
+    "path": "proofs/green-v5-reflected_hasDerivAt.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-reflected_hasDerivAt.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-reflected_hasDerivAt.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus GreenOrientationNoGo.lean (Orientierung & Schur): Chain rule for the reflected left-half-line quadratic form m(t) = M(-t).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `reflected_hasDerivAt` mit `GreenV5.Orientation.reflected_hasDerivAt {M` und Zielaussage `ℝ → ℝ} {M' t : ℝ} (hM : HasDerivAt M M' (-t)) :\n  HasDerivAt (fun s => M (-s)) (-M') t`.",
+    "Keine internen GreenV5-/GreenV6-Abhängigkeiten: der Beweis arbeitet ausschließlich über Lean-4-Kern und Mathlib-Lemmata.",
+    "Beweiskern in Lean 4 (GreenOrientationNoGo.lean): `(hM : HasDerivAt M M' (-t)) : | HasDerivAt (fun s => M (-s)) (-M') t := by | have hneg : HasDerivAt (fun s : ℝ => -s) (-1) t := hasDerivAt_neg t`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Widerlegt die globale Schlussregel E₋ + E₊ = 0 > 0 der alten Green-Argumentation; lokale Positivitätsaussagen bleiben gültig.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/GreenOrientationNoGo.lean Zeile 21 (Commit a601fe8), lean.txt und leanchecker Exit 0. Widerlegt die globale Schlussregel E₋ + E₊ = 0 > 0 der alten Green-Argumentation; lokale Positivitätsaussagen bleiben gültig.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-reflected_hasDerivAt.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-reflected_hasDerivAt.md",
+    "goldSet": "data/proof-atlas/review/green-v5-reflected_hasDerivAt.csv"
+  }
+}

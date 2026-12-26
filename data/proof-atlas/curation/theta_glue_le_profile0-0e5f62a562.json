@@ -1,0 +1,46 @@
+{
+  "id": "theta_glue_le_profile0-0e5f62a562",
+  "fullName": "GreenV6.ExactTail.Theta_glue_le_profile0",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "2e48857550105860",
+  "fullSourceSha256": "2e488575501058608409612fe0b7931bdd00c5e4e99e66ca123ec3660162fda3",
+  "detailPage": {
+    "path": "proofs/green-v6-Theta_glue_le_profile0.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-Theta_glue_le_profile0.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-Theta_glue_le_profile0.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus ExactTailFourierStability.lean (Exakte-Tail-Fourier): Pointwise domination 0 < Theta_glue b R t ≤ profile b 0 t for ALL t ∈ ℝ (R ≥ 100).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `Theta_glue_le_profile0` mit `GreenV6.ExactTail.Theta_glue_le_profile0 {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) :\n  GreenV6.ExactTail.Theta_glue b R t ≤ GreenV5.DoubleExp.profile b 0 t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: Theta_glue.",
+    "Beweiskern in Lean 4 (ExactTailFourierStability.lean): `Theta_glue b R t ≤ profile b 0 t := by | unfold Theta_glue | rw [profile_eq_exp_neg_Phi]`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Überträgt rouche_unique_simple_zero aus Revision 5 auf das normierte Profil θ̃_R mit exakten θ_R-Rändern.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactTailFourierStability.lean Zeile 279 (Commit be9a340), lean.txt und leanchecker Exit 0. Überträgt rouche_unique_simple_zero aus Revision 5 auf das normierte Profil θ̃_R mit exakten θ_R-Rändern.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-Theta_glue_le_profile0.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-Theta_glue_le_profile0.md",
+    "goldSet": "data/proof-atlas/review/green-v6-Theta_glue_le_profile0.csv"
+  }
+}

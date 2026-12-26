@@ -1,0 +1,46 @@
+{
+  "id": "neg_log_thetatilde-4114477d47",
+  "fullName": "GreenV6.ExactTail.neg_log_thetaTilde",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "2e48857550105860",
+  "fullSourceSha256": "2e488575501058608409612fe0b7931bdd00c5e4e99e66ca123ec3660162fda3",
+  "detailPage": {
+    "path": "proofs/green-v6-neg_log_thetaTilde.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-neg_log_thetaTilde.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-neg_log_thetaTilde.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus ExactTailFourierStability.lean (Exakte-Tail-Fourier): Exact identity -log (thetaTilde b R t) = Phi_glue b R t - C_R b R.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `neg_log_thetaTilde` mit `GreenV6.ExactTail.neg_log_thetaTilde (b R t` und Zielaussage `ℝ) :\n  -Real.log (GreenV6.ExactTail.thetaTilde b R t) = GreenV6.ExactTail.Phi_glue b R t - GreenV6.ExactTail.C_R b R`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: thetaTilde.",
+    "Beweiskern in Lean 4 (ExactTailFourierStability.lean): `-Real.log (thetaTilde b R t) = Phi_glue b R t - C_R b R := by | unfold thetaTilde Theta_glue | rw [Real.log_mul (Real.exp_pos _).ne' (Real.exp_pos _).ne', Real.log_exp, Real.log_exp]`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Überträgt rouche_unique_simple_zero aus Revision 5 auf das normierte Profil θ̃_R mit exakten θ_R-Rändern.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactTailFourierStability.lean Zeile 153 (Commit be9a340), lean.txt und leanchecker Exit 0. Überträgt rouche_unique_simple_zero aus Revision 5 auf das normierte Profil θ̃_R mit exakten θ_R-Rändern.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-neg_log_thetaTilde.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-neg_log_thetaTilde.md",
+    "goldSet": "data/proof-atlas/review/green-v6-neg_log_thetaTilde.csv"
+  }
+}

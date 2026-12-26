@@ -1,0 +1,46 @@
+{
+  "id": "realanalyticasympvar_analyticat-5543ed1b55",
+  "fullName": "GreenV6.ExactTailNoGo.realAnalyticAsympVar_analyticAt",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "111bff8faab6d2f5",
+  "fullSourceSha256": "111bff8faab6d2f56e969e5e6aa974a0026cd43bfe821fc6cc5c7847f7e03b7e",
+  "detailPage": {
+    "path": "proofs/green-v6-realAnalyticAsympVar_analyticAt.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-realAnalyticAsympVar_analyticAt.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-realAnalyticAsympVar_analyticAt.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `realAnalyticAsympVar_analyticAt` im Modul `ExactThetaTailNoGo.lean` (Exact-Tail-No-Go). Charakteristische Signatur: `GreenV6.ExactTailNoGo.realAnalyticAsympVar_analyticAt (ε t`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `realAnalyticAsympVar_analyticAt` mit `GreenV6.ExactTailNoGo.realAnalyticAsympVar_analyticAt (ε t` und Zielaussage `ℝ) :\n  AnalyticAt ℝ (GreenV6.ExactTailNoGo.realAnalyticAsympVar ε) t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: realAnalyticAsympVar.",
+    "Beweiskern in Lean 4 (ExactThetaTailNoGo.lean): `(thetaR_ext_analyticAt t).mul | (analyticAt_const.add (analyticAt_const.mul | (analyticAt_rexp.comp (analyticAt_const.mul (analyticAt_id.pow 2)))))`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Trennt C^∞ (θ̃_R) strikt von C^ω (real_analytic_tail_rigidity). Für realAnalyticAsympVar wird keine nichtreelle Nullstelle behauptet.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailNoGo.lean Zeile 266 (Commit be9a340), lean.txt und leanchecker Exit 0. Trennt C^∞ (θ̃_R) strikt von C^ω (real_analytic_tail_rigidity). Für realAnalyticAsympVar wird keine nichtreelle Nullstelle behauptet.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-realAnalyticAsympVar_analyticAt.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-realAnalyticAsympVar_analyticAt.md",
+    "goldSet": "data/proof-atlas/review/green-v6-realAnalyticAsympVar_analyticAt.csv"
+  }
+}

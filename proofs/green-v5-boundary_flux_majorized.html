@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geprüftes Lean-4-Resultat `boundary_flux_majorized` im Modul `GreenOrientationNoGo.lean` (Orientierung &amp; Schur). Charakteristische Signatur: `GreenV5.Orien">
+<title>boundary_flux_majorized · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-orientation.html">GreenOrientationNoGo.lean</a><span aria-hidden="true">→</span><span aria-current="page">boundary_flux_majorized</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · GreenOrientationNoGo.lean</span>
+  <h1><code>boundary_flux_majorized</code></h1>
+  <p class="lead">Geprüftes Lean-4-Resultat `boundary_flux_majorized` im Modul `GreenOrientationNoGo.lean` (Orientierung &amp; Schur). Charakteristische Signatur: `GreenV5.Orientation.boundary_flux_majorized {β α_norm t θ Φ Φ&#x27; P u F`. Stützt sich auf 1 direkte interne Baustein(e).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Orientation.boundary_flux_majorized</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 105</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Orientierung &amp; Schur)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu boundary_flux_majorized" data-gv-plot="{&quot;mode&quot;: &quot;boundary_decay&quot;, &quot;xMin&quot;: 0, &quot;xMax&quot;: 6, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Parameter β&quot;, &quot;min&quot;: 0.1, &quot;max&quot;: 0.5, &quot;step&quot;: 0.02, &quot;val&quot;: 0.25, &quot;seriesLabels&quot;: [&quot;exp(−2βt)&quot;, &quot;Majorante (β)&quot;, &quot;exp(−4t)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Parameter β <span class="val">0.25</span><input type="range" min="0.1" max="0.5" step="0.02" value="0.25"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>GreenOrientationNoGo.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `boundary_flux_majorized` mit `GreenV5.Orientation.boundary_flux_majorized {β α_norm t θ Φ Φ&#x27; P u F` und Zielaussage `ℝ} (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1 / 2)
+  (hα : 0 ≤ α_norm) (hθ : 0 ≤ θ) (hΦ&#x27; : 9 ≤ Φ&#x27;) (hP : 19 ≤ P) (hu : |u| ≤ θ / (Φ&#x27; - β))
+  (hF : |F| ≤ θ + (Φ&#x27; + α_norm) * |u|) (hwt : θ ^ 2 * Real.exp (2 * Φ - 2 * β * t) ≤ Real.exp (-2`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: boundaryFluxBound.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (GreenOrientationNoGo.lean): `{β α_norm t θ Φ Φ&#x27; P u F : ℝ} | (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1 / 2) (hα : 0 ≤ α_norm) | (hθ : 0 ≤ θ) (hΦ&#x27; : 9 ≤ Φ&#x27;) (hP : 19 ≤ P)`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Orientation.boundary_flux_majorized {β α_norm t θ Φ Φ&#x27; P u F : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1 / 2)
+  (hα : 0 ≤ α_norm) (hθ : 0 ≤ θ) (hΦ&#x27; : 9 ≤ Φ&#x27;) (hP : 19 ≤ P) (hu : |u| ≤ θ / (Φ&#x27; - β))
+  (hF : |F| ≤ θ + (Φ&#x27; + α_norm) * |u|) (hwt : θ ^ 2 * Real.exp (2 * Φ - 2 * β * t) ≤ Real.exp (-2 * β * t)) :
+  (u ^ 2 + F ^ 2 / P) * Real.exp (2 * Φ - 2 * β * t) ≤ GreenV5.Orientation.boundaryFluxBound β α_norm t</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem boundary_flux_majorized
+    {β α_norm t θ Φ Φ&#x27; P u F : ℝ}
+    (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1 / 2) (hα : 0 ≤ α_norm)
+    (hθ : 0 ≤ θ) (hΦ&#x27; : 9 ≤ Φ&#x27;) (hP : 19 ≤ P)
+    (hu : |u| ≤ θ / (Φ&#x27; - β))
+    (hF : |F| ≤ θ + (Φ&#x27; + α_norm) * |u|)
+    (hwt : θ ^ 2 * Real.exp (2 * Φ - 2 * β * t) ≤ Real.exp (-2 * β * t)) :
+    (u ^ 2 + F ^ 2 / P) * Real.exp (2 * Φ - 2 * β * t) ≤ boundaryFluxBound β α_norm t := by
+  have hd_pos : 0 &lt; Φ&#x27; - β := by linarith
+  have h9_pos : 0 &lt; 9 - β := by linarith
+  have hu_le : |u| ≤ θ * (9 - β)⁻¹ := by
+    calc |u| ≤ θ / (Φ&#x27; - β) := hu
+      _ ≤ θ / (9 - β) := div_le_div_of_nonneg_left hθ h9_pos (by linarith)
+      _ = θ * (9 - β)⁻¹ := by ring
+  have hratio : Φ&#x27; / (Φ&#x27; - β) ≤ 9 / (9 - β) := by
+    rw [div_le_div_iff₀ hd_pos h9_pos]
+    nlinarith
+  have hF_le : |F| ≤ θ * (1 + 9 / (9 - β) + α_norm / (9 - β)) := by
+    have h1 : Φ&#x27; * |u| ≤ Φ&#x27; * (θ / (Φ&#x27; - β)) :=
+      mul_le_mul_of_nonneg_left hu (by linarith)
+    have h2 : Φ&#x27; * (θ / (Φ&#x27; - β)) = θ * (Φ&#x27; / (Φ&#x27; - β)) := by ring
+    have h3 : α_norm * |u| ≤ α_norm * (θ / (9 - β)) :=
+      mul_le_mul_of_nonneg_left (by simpa [div_eq_mul_inv] using hu_le) hα
+    have h4 : α_norm * (θ / (9 - β)) = θ * (α_norm / (9 - β)) := by ring
+    have h5 : θ * (Φ&#x27; / (Φ&#x27; - β)) ≤ θ * (9 / (9 - β)) :=
+      mul_le_mul_of_nonneg_left hratio hθ
+    linarith
+  have hu2 : u ^ 2 ≤ θ ^ 2 * (9 - β)⁻¹ ^ 2 := by
+    have := mul_self_le_mul_self (abs_nonneg u) hu_le
+    simpa only [← sq, sq_abs, mul_pow] using this
+  have hF2 : F ^ 2 ≤ θ ^ 2 * (1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 := by
+    have := mul_self_le_mul_self (abs_nonneg F) hF_le
+    simpa only [← sq, sq_abs, mul_pow] using this
+  have hFP : F ^ 2 / P ≤ θ ^ 2 * ((1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 / 19) := by
+    calc F ^ 2 / P ≤ F ^ 2 / 19 := div_le_div_of_nonneg_left (sq_nonneg F) (by norm_num) hP
+      _ ≤ (θ ^ 2 * (1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2) / 19 :=
+          div_le_div_of_nonneg_right hF2 (by norm_num)
+      _ = θ ^ 2 * ((1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 / 19) := by ring
+  unfold boundaryFluxBound
+  have hC_nn : 0 ≤ (9 - β)⁻¹ ^ 2 + (1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 / 19 := by positivity
+  calc (u ^ 2 + F ^ 2 / P) * Real.exp (2 * Φ - 2 * β * t)
+      ≤ (θ ^ 2 * ((9 - β)⁻¹ ^ 2 + (1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 / 19)) *
+          Real.exp (2 * Φ - 2 * β * t) := by
+        exact mul_le_mul_of_nonneg_right (by linarith) (Real.exp_nonneg _)
+    _ = (θ ^ 2 * Real.exp (2 * Φ - 2 * β * t)) *
+          ((9 - β)⁻¹ ^ 2 + (1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 / 19) := by ring
+    _ ≤ Real.exp (-2 * β * t) *
+          ((9 - β)⁻¹ ^ 2 + (1 + 9 / (9 - β) + α_norm / (9 - β)) ^ 2 / 19) :=
+        mul_le_mul_of_nonneg_right hwt hC_nn
+
+/-- Hermitian 2×2 quadratic form `a |v₁|² + 2 Re(conj(v₁) b v₂) + c |v₂|²`. -/
+def hermForm (a c : ℝ) (b v₁ v₂ : ℂ) : ℝ :=
+  a * ‖v₁‖ ^ 2 + 2 * (star v₁ * b * v₂).re + c * ‖v₂‖ ^ 2</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>boundaryFluxBound</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>144eceb7d5c33e5313100aa9262188551233c5c58bd774780a5bb944722f6ce4</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Widerlegt die globale Schlussregel E₋ + E₊ = 0 &gt; 0 der alten Green-Argumentation; lokale Positivitätsaussagen bleiben gültig. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/GreenOrientationNoGo.lean#L105">Quellcode auf GitHub (<code>a601fe8#L105</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-boundary_flux_majorized.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-boundary_flux_majorized.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-orientation.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-boundary_flux_tendsto_zero.html">← boundary_flux_tendsto_zero</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-hermForm_posDef_iff_schur.html">hermForm_posDef_iff_schur →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>GreenOrientationNoGo.lean</code> (9)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-reflected_hasDerivAt.html">reflected_hasDerivAt</a> <a href="green-v5-flux_integral_left.html">flux_integral_left</a> <a href="green-v5-flux_integral_right.html">flux_integral_right</a> <a href="green-v5-flux_limit_balance.html">flux_limit_balance</a> <a href="green-v5-boundary_flux_tendsto_zero.html">boundary_flux_tendsto_zero</a> <a href="green-v5-boundary_flux_majorized.html" aria-current="page">boundary_flux_majorized</a> <a href="green-v5-hermForm_posDef_iff_schur.html">hermForm_posDef_iff_schur</a> <a href="green-v5-right_matrix_posDef.html">right_matrix_posDef</a> <a href="green-v5-left_matrix_posDef.html">left_matrix_posDef</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

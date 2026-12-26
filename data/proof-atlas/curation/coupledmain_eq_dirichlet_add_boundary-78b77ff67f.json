@@ -1,0 +1,46 @@
+{
+  "id": "coupledmain_eq_dirichlet_add_boundary-78b77ff67f",
+  "fullName": "GreenV6.CoupledTrap.coupledMain_eq_dirichlet_add_boundary",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "08c3f34353ca05c0",
+  "fullSourceSha256": "08c3f34353ca05c0f30f5e24d53be5b5ea7fca079596a4d71d67ab217aa3878e",
+  "detailPage": {
+    "path": "proofs/green-v6-coupledMain_eq_dirichlet_add_boundary.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-coupledMain_eq_dirichlet_add_boundary.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-coupledMain_eq_dirichlet_add_boundary.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus MoebiusCoupledTrapezoid.lean (Gekoppelte Trapez-Summe): Split coupledMain = coupledDirichlet + coupledBoundary.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `coupledMain_eq_dirichlet_add_boundary` mit `GreenV6.CoupledTrap.coupledMain_eq_dirichlet_add_boundary (X H` und Zielaussage `ℕ) (s : ℂ) :\n  GreenV6.CoupledTrap.coupledMain X H s =\n    GreenV6.CoupledTrap.coupledDirichlet X H s + GreenV6.CoupledTrap.coupledBoundary X H s`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: coupledMain.",
+    "Beweiskern in Lean 4 (MoebiusCoupledTrapezoid.lean): `coupledMain X H s = coupledDirichlet X H s + coupledBoundary X H s := by | unfold coupledMain coupledDirichlet coupledBoundary Z_N | rw [← Finset.sum_add_distrib]`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Exakte algebraische Identität vor jeder Restgliedabschätzung; beweist noch keine globale RH-Schranke.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/MoebiusCoupledTrapezoid.lean Zeile 94 (Commit be9a340), lean.txt und leanchecker Exit 0. Exakte algebraische Identität vor jeder Restgliedabschätzung; beweist noch keine globale RH-Schranke.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-coupledMain_eq_dirichlet_add_boundary.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-coupledMain_eq_dirichlet_add_boundary.md",
+    "goldSet": "data/proof-atlas/review/green-v6-coupledMain_eq_dirichlet_add_boundary.csv"
+  }
+}

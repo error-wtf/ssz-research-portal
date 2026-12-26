@@ -1,0 +1,46 @@
+{
+  "id": "bernoulli2frac_measurable-9054b123c3",
+  "fullName": "GreenV6.DirectedRem.bernoulli2Frac_measurable",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "a751d0ad263ba3a7",
+  "fullSourceSha256": "a751d0ad263ba3a7229f498ef03a4c4320d7ff4e866ff4cfb938cc98a4840542",
+  "detailPage": {
+    "path": "proofs/green-v6-bernoulli2Frac_measurable.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-bernoulli2Frac_measurable.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-bernoulli2Frac_measurable.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `bernoulli2Frac_measurable` im Modul `DirectedArithmeticRemainder.lean` (Vorzeichen-Restkern). Charakteristische Signatur: `GreenV6.DirectedRem.bernoulli2Frac_measurable`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `bernoulli2Frac_measurable` mit `GreenV6.DirectedRem.bernoulli2Frac_measurable` und Zielaussage `Measurable GreenV6.DirectedRem.bernoulli2Frac`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: bernoulli2Frac.",
+    "Beweiskern in Lean 4 (DirectedArithmeticRemainder.lean): `unfold bernoulli2Frac | have hfl : Measurable (fun x : ℝ => (⌊x⌋ : ℝ)) := | (measurable_of_countable (Int.cast : ℤ → ℝ)).comp Int.measurable_floor`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Exakte (d, 2d)-Randauslöschung und vorzeichenbehafteter Kern; asymptotischer Gewinn gegenüber der naiven Schranke bleibt offen.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/DirectedArithmeticRemainder.lean Zeile 59 (Commit be9a340), lean.txt und leanchecker Exit 0. Exakte (d, 2d)-Randauslöschung und vorzeichenbehafteter Kern; asymptotischer Gewinn gegenüber der naiven Schranke bleibt offen.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-bernoulli2Frac_measurable.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-bernoulli2Frac_measurable.md",
+    "goldSet": "data/proof-atlas/review/green-v6-bernoulli2Frac_measurable.csv"
+  }
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geprüftes Lean-4-Resultat `rouche_unique_simple_zero` im Modul `FourierPerturbationStability.lean` (Rouché &amp; No-Go). Charakteristische Signatur: `GreenV5.P">
+<title>rouche_unique_simple_zero · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-perturbation.html">FourierPerturbationStability.lean</a><span aria-hidden="true">→</span><span aria-current="page">rouche_unique_simple_zero</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · FourierPerturbationStability.lean</span>
+  <h1><code>rouche_unique_simple_zero</code></h1>
+  <p class="lead">Geprüftes Lean-4-Resultat `rouche_unique_simple_zero` im Modul `FourierPerturbationStability.lean` (Rouché &amp; No-Go). Charakteristische Signatur: `GreenV5.Perturbation.rouche_unique_simple_zero {f g`. Stützt sich auf 1 direkte interne Baustein(e).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Perturbation.rouche_unique_simple_zero</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 610</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Rouché &amp; No-Go)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu rouche_unique_simple_zero" data-gv-plot="{&quot;mode&quot;: &quot;rouche_pert&quot;, &quot;xMin&quot;: -1, &quot;xMax&quot;: 1, &quot;xLabel&quot;: &quot;Kreisparameter s&quot;, &quot;paramLabel&quot;: &quot;δ (×10⁻⁴⁷)&quot;, &quot;min&quot;: 0, &quot;max&quot;: 6, &quot;step&quot;: 0.2, &quot;val&quot;: 1.0, &quot;seriesLabels&quot;: [&quot;δ·K_B (rel.)&quot;, &quot;Rouché-Schranke (rel.)&quot;, &quot;4δ (rel.)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>δ (×10⁻⁴⁷) <span class="val">1.0</span><input type="range" min="0" max="6" step="0.2" value="1.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>FourierPerturbationStability.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `rouche_unique_simple_zero` mit `GreenV5.Perturbation.rouche_unique_simple_zero {f g` und Zielaussage `ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (hf : Differentiable ℂ f)
+  (hg : Differentiable ℂ g) (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+  (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0) (hrouche : ∀ z ∈ Metric.sphere a r`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: entire_factor_zero.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (FourierPerturbationStability.lean): `(hf : Differentiable ℂ f) (hg : Differentiable ℂ g) | (hfa : f a = 0) (hfda : deriv f a ≠ 0) | (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0)`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Perturbation.rouche_unique_simple_zero {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (hf : Differentiable ℂ f)
+  (hg : Differentiable ℂ g) (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+  (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∃! z, z ∈ Metric.ball a r ∧ g z = 0 ∧ deriv g z ≠ 0</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem rouche_unique_simple_zero {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+    (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
+    (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+    (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0)
+    (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+    ∃! z : ℂ, z ∈ Metric.ball a r ∧ g z = 0 ∧ deriv g z ≠ 0 := by
+  obtain ⟨f₁, hf₁, hfact_f⟩ := entire_factor_zero hf hfa
+  have hf₁_nz : ∀ z ∈ Metric.closedBall a r, f₁ z ≠ 0 := by
+    intro z hz h0
+    by_cases hza : z = a
+    · have hd : deriv f a = f₁ a := by
+        have hlin_d : HasDerivAt (fun w : ℂ =&gt; w - a) 1 a := by
+          simpa only [Pi.sub_def, id_eq, sub_zero] using (hasDerivAt_id a).sub (hasDerivAt_const a a)
+        have hmul_d : HasDerivAt (fun w : ℂ =&gt; (w - a) * f₁ w) (1 * f₁ a + (a - a) * deriv f₁ a) a :=
+          hlin_d.mul (hf₁ a).hasDerivAt
+        have heq : f = fun w =&gt; (w - a) * f₁ w := funext hfact_f
+        rw [heq]; simpa using hmul_d.deriv
+      rw [hza] at h0
+      exact hfda (hd.trans h0)
+    · exact hf_nz z hz hza (by rw [hfact_f, h0, mul_zero])
+  have hIf : (∮ z in C(a, r), logDeriv f z) = 2 * Real.pi * Complex.I := by
+    have hld : ∀ z ∈ Metric.sphere a r, logDeriv f z = (z - a)⁻¹ + logDeriv f₁ z := by
+      intro z hz
+      have hza : z - a ≠ 0 := sub_ne_zero.mpr fun h =&gt; by
+        subst h; rw [Metric.mem_sphere, dist_self] at hz; linarith
+      have hf_eq : f = fun w =&gt; (w - a) * f₁ w := funext hfact_f
+      rw [hf_eq, logDeriv_mul_eq (f := fun w : ℂ =&gt; w - a) (g := f₁)
+        (differentiableAt_id.sub (differentiableAt_const a))
+        (hf₁ z) hza (hf₁_nz z (Metric.sphere_subset_closedBall hz))]
+      congr 1; simp [logDeriv_apply]
+    have hcont1 : ContinuousOn (fun z : ℂ =&gt; (z - a)⁻¹) (Metric.sphere a r) := by
+      intro z hz
+      have hza : z - a ≠ 0 := sub_ne_zero.mpr fun h =&gt; by
+        subst h; rw [Metric.mem_sphere, dist_self] at hz; linarith
+      exact ((continuousAt_id.sub continuousAt_const).inv₀ hza).continuousWithinAt
+    have hcont2 : ContinuousOn (logDeriv f₁) (Metric.sphere a r) := by
+      intro z hz
+      exact ((hf₁.deriv z).div (hf₁ z) (hf₁_nz z (Metric.sphere_subset_closedBall hz))).continuousAt.continuousWithinAt
+    rw [circleIntegral.integral_congr hr.le hld,
+      circleIntegral.integral_add (hcont1.circleIntegrable hr.le) (hcont2.circleIntegrable hr.le),
+      circleIntegral.integral_sub_inv_of_mem_ball (Metric.mem_ball_self hr),
+      circleIntegral_logDeriv_eq_zero hr hf₁ hf₁_nz, add_zero]
+  have hIg : (∮ z in C(a, r), logDeriv g z) = 2 * Real.pi * Complex.I :=
+    (circleIntegral_logDeriv_eq_of_rouche hr hf hg hrouche).trans hIf
+  have hg_sph_ne : ∀ z ∈ Metric.sphere a r, g z ≠ 0 := by
+    intro z hz hg0
+    have := hrouche z hz; rw [hg0, zero_sub, norm_neg] at this; exact lt_irrefl _ this
+  have hfin_g := finite_zeros_closedBall hr hg hg_sph_ne
+  obtain ⟨k, hk_int, hk_sum⟩ := circleIntegral_logDeriv_eq_nat_mul hr
+    (∑ w ∈ hfin_g.toFinset, analyticOrderNatAt g w) g hg hg_sph_ne (fun h =&gt; by
+      have : h.toFinset = hfin_g.toFinset := by ext z; simp
+      rw [this])
+  have hk_eq_one : k = 1 := by
+    have h2pi_ne : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
+        Complex.I_ne_zero
+    have hmul : (k : ℂ) * (2 * Real.pi * Complex.I) = (1 : ℂ) * (2 * Real.pi * Complex.I) := by
+      rw [one_mul, ← hk_int, hIg]
+    have : (k : ℂ) = 1 := mul_right_cancel₀ h2pi_ne hmul
+    exact_mod_cast this
+  have hsum_one : ∑ w ∈ hfin_g.toFinset, analyticOrderNatAt g w = 1 := by
+    rw [← hk_sum hfin_g, hk_eq_one]
+  have hpos_ord : ∀ w ∈ hfin_g.toFinset, 1 ≤ analyticOrderNatAt g w := by
+    intro w hw
+    have hp := hfin_g.mem_toFinset.mp hw
+    have hana : AnalyticAt ℂ g w := (hg.differentiableOn.analyticOnNhd isOpen_univ) w (Set.mem_univ w)
+    have hord_ne : analyticOrderAt g w ≠ ⊤ := by
+      intro htop
+      have hnz : g (a + (r : ℂ)) ≠ 0 := hg_sph_ne _ (by
+        rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le])
+      exact hnz ((hg.differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero
+        isPreconnected_univ (Set.mem_univ w)
+        ((analyticOrderAt_eq_top.mp htop).filter_mono nhdsWithin_le_nhds).frequently (Set.mem_univ _))
+    have hne0 : analyticOrderAt g w ≠ 0 := hana.analyticOrderAt_ne_zero.mpr hp.2
+    exact Nat.succ_le_of_lt (Nat.pos_of_ne_zero fun h0 =&gt; by
+      rcases ENat.toNat_eq_zero.mp h0 with h | h
+      · exact hne0 h
+      · exact hord_ne h)
+  have hcard_le : hfin_g.toFinset.card ≤ 1 := by
+    calc hfin_g.toFinset.card = ∑ _w ∈ hfin_g.toFinset, 1 := by simp
+      _ ≤ ∑ w ∈ hfin_g.toFinset, analyticOrderNatAt g w := Finset.sum_le_sum hpos_ord
+      _ = 1 := hsum_one
+  have hne_empty : hfin_g.toFinset.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    rw [hemp, Finset.sum_empty] at hsum_one
+    norm_num at hsum_one
+  obtain ⟨z₁, hz₁_mem⟩ := hne_empty
+  have hz₁_pair := hfin_g.mem_toFinset.mp hz₁_mem
+  have hz₁_ball : z₁ ∈ Metric.ball a r := by
+    rw [← Metric.ball_union_sphere] at hz₁_pair
+    rcases hz₁_pair.1 with hb | hs
+    · exact hb
+    · exact absurd hz₁_pair.2 (hg_sph_ne z₁ hs)
+  have hord1 : analyticOrderNatAt g z₁ = 1 := by
+    have hsing : hfin_g.toFinset = {z₁} := Finset.card_eq_one.mp (le_antisymm hcard_le
+      (Finset.one_le_card.mpr ⟨z₁, hz₁_mem⟩)) |&gt;.elim fun x hx =&gt; by
+        rw [hx] at hz₁_mem; simp at hz₁_mem; subst hz₁_mem; exact hx
+    rw [hsing, Finset.sum_singleton] at hsum_one
+    exact hsum_one
+  have hdg₁ : deriv g z₁ ≠ 0 := by
+    intro hd0
+    obtain ⟨g₁, hg₁, hfact_g⟩ := entire_factor_zero hg hz₁_pair.2
+    have hgz1 : g₁ z₁ = 0 := by
+      have := ((hasDerivAt_id z₁).sub (hasDerivAt_const z₁ z₁)).mul (hg₁ z₁).hasDerivAt
+      have heq : g = fun w =&gt; (w - z₁) * g₁ w := funext hfact_g
+      rw [heq] at hd0; simpa using this.deriv.symm.trans hd0
+    have hana1 : AnalyticAt ℂ g₁ z₁ := (hg₁.differentiableOn.analyticOnNhd isOpen_univ) z₁ (Set.mem_univ z₁)
+    have hlin : AnalyticAt ℂ (fun u : ℂ =&gt; u - z₁) z₁ := analyticAt_id.sub analyticAt_const
+    have hne_top : analyticOrderAt g₁ z₁ ≠ ⊤ := by
+      intro htop
+      have hnz : g₁ (a + (r : ℂ)) ≠ 0 := fun h0 =&gt; hg_sph_ne _ (by
+        rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le])
+        (by rw [hfact_g, h0, mul_zero])
+      exact hnz ((hg₁.differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero
+        isPreconnected_univ (Set.mem_univ z₁)
+        ((analyticOrderAt_eq_top.mp htop).filter_mono nhdsWithin_le_nhds).frequently (Set.mem_univ _))
+    have hord_g1_pos : 1 ≤ analyticOrderNatAt g₁ z₁ :=
+      Nat.succ_le_of_lt (Nat.pos_of_ne_zero fun h0 =&gt; by
+        rcases ENat.toNat_eq_zero.mp h0 with h | h
+        · exact (hana1.analyticOrderAt_ne_zero.mpr hgz1) h
+        · exact hne_top h)
+    have hlin_nt : analyticOrderAt (fun u : ℂ =&gt; u - z₁) z₁ ≠ ⊤ := by
+      rw [analyticOrderAt_id_sub_const_self]; exact ENat.natCast_ne_top 1
+    have hgeq : g = fun w =&gt; (w - z₁) * g₁ w := funext hfact_g
+    have h2 : analyticOrderNatAt g z₁ = 1 + analyticOrderNatAt g₁ z₁ := by
+      rw [hgeq]
+      have hm := analyticOrderNatAt_mul (f := fun u : ℂ =&gt; u - z₁) (g := g₁) hlin hana1 hlin_nt hne_top
+      change analyticOrderNatAt ((fun u : ℂ =&gt; u - z₁) * g₁) z₁ = _ at hm
+      rw [show (fun u : ℂ =&gt; (u - z₁) * g₁ u) = (fun u : ℂ =&gt; u - z₁) * g₁ from rfl, hm]
+      simp [analyticOrderNatAt, analyticOrderAt_id_sub_const_self]
+    omega
+  refine ⟨z₁, ⟨hz₁_ball, hz₁_pair.2, hdg₁⟩, ?_⟩
+  rintro z₂ ⟨hz₂_ball, hgz₂, _⟩
+  have hz₂_mem : z₂ ∈ hfin_g.toFinset := hfin_g.mem_toFinset.mpr ⟨Metric.ball_subset_closedBall hz₂_ball, hgz₂⟩
+  exact Finset.card_le_one.mp hcard_le z₂ hz₂_mem z₁ hz₁_mem</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>entire_factor_zero</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/FourierPerturbationStability.lean#L610">Quellcode auf GitHub (<code>a601fe8#L610</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-rouche_unique_simple_zero.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-rouche_unique_simple_zero.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-perturbation.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html">← circleIntegral_logDeriv_eq_nat_mul</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-extended_green_nogo_theorem.html">extended_green_nogo_theorem →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>FourierPerturbationStability.lean</code> (10)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-KB_le.html">KB_le</a> <a href="green-v5-KB_half_lt_four.html">KB_half_lt_four</a> <a href="green-v5-fourierProfile_perturbation_bound.html">fourierProfile_perturbation_bound</a> <a href="green-v5-fourierProfile_tendstoUniformlyOn.html">fourierProfile_tendstoUniformlyOn</a> <a href="green-v5-fourierProfile_differentiable.html">fourierProfile_differentiable</a> <a href="green-v5-circleIntegral_logDeriv_eq_of_rouche.html">circleIntegral_logDeriv_eq_of_rouche</a> <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html">circleIntegral_logDeriv_eq_nat_mul</a> <a href="green-v5-rouche_unique_simple_zero.html" aria-current="page">rouche_unique_simple_zero</a> <a href="green-v5-extended_green_nogo_theorem.html">extended_green_nogo_theorem</a> <a href="green-v5-laguerre_violation_persists_small_delta.html">laguerre_violation_persists_small_delta</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "id": "pow_mul_exp_neg_le_factorial-1f1f369cc9",
+  "fullName": "GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "67bc00027657a1b6",
+  "fullSourceSha256": "67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1",
+  "detailPage": {
+    "path": "proofs/green-v6-pow_mul_exp_neg_le_factorial.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-pow_mul_exp_neg_le_factorial.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-pow_mul_exp_neg_le_factorial.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus ExactThetaTailGluing.lean (θ_R-Faktorisierung): Elementary bound u^p * exp(-u) ≤ (p! : ℝ) for u ≥ 0.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `pow_mul_exp_neg_le_factorial` mit `GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial (p` und Zielaussage `ℕ) {u : ℝ} (hu : 0 ≤ u) : u ^ p * Real.exp (-u) ≤ ↑p.factorial`.",
+    "Keine internen GreenV5-/GreenV6-Abhängigkeiten: der Beweis arbeitet ausschließlich über Lean-4-Kern und Mathlib-Lemmata.",
+    "Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `u ^ p * Real.exp (-u) ≤ ((p.factorial : ℕ) : ℝ) := by | have h := Real.pow_div_factorial_le_exp u hu p | have hf : (0 : ℝ) < (p.factorial : ℕ) := by exact_mod_cast Nat.factorial_pos p`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailGluing.lean Zeile 160 (Commit be9a340), lean.txt und leanchecker Exit 0. Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-pow_mul_exp_neg_le_factorial.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-pow_mul_exp_neg_le_factorial.md",
+    "goldSet": "data/proof-atlas/review/green-v6-pow_mul_exp_neg_le_factorial.csv"
+  }
+}

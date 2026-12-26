@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Formale Aussage aus ArithmeticThetaSeparation.lean (Arithmetik &amp; Dichotomie): Single-interval norm bound for the trapezoid remainder (0 &lt; Re(s)).">
+<title>trapezoid_step_bound · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-arithmetic.html">ArithmeticThetaSeparation.lean</a><span aria-hidden="true">→</span><span aria-current="page">trapezoid_step_bound</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · ArithmeticThetaSeparation.lean</span>
+  <h1><code>trapezoid_step_bound</code></h1>
+  <p class="lead">Formale Aussage aus ArithmeticThetaSeparation.lean (Arithmetik &amp; Dichotomie): Single-interval norm bound for the trapezoid remainder (0 &lt; Re(s)).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Arithmetic.trapezoid_step_bound</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 123</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Arithmetik &amp; Dichotomie)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu trapezoid_step_bound" data-gv-plot="{&quot;mode&quot;: &quot;trapezoid_err&quot;, &quot;xMin&quot;: 4, &quot;xMax&quot;: 64, &quot;xLabel&quot;: &quot;Abschneidung N&quot;, &quot;paramLabel&quot;: &quot;Realteil σ&quot;, &quot;min&quot;: 0.5, &quot;max&quot;: 1.2, &quot;step&quot;: 0.05, &quot;val&quot;: 0.6, &quot;seriesLabels&quot;: [&quot;Restschranke D_N&quot;, &quot;N^{−σ}&quot;, &quot;Referenz 0.1&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Realteil σ <span class="val">0.6</span><input type="range" min="0.5" max="1.2" step="0.05" value="0.6"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>ArithmeticThetaSeparation.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `trapezoid_step_bound` mit `GreenV5.Arithmetic.trapezoid_step_bound {n` und Zielaussage `ℕ} (hn : 1 ≤ n) {s : ℂ} (hs : 0 &lt; s.re) :
+  ‖(↑n ^ (-s) + ↑(n + 1) ^ (-s)) / 2 - ∫ (x : ℝ) in ↑n..↑n + 1, ↑x ^ (-s)‖ ≤
+    ‖s * (s + 1)‖ / (8 * (s.re + 1)) * (↑n ^ (-s.re - 1) - ↑(n + 1) ^ (-s.re - 1))`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: trapKern.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (ArithmeticThetaSeparation.lean): `‖((n : ℂ) ^ (-s) + ((n + 1 : ℕ) : ℂ) ^ (-s)) / 2 - | ∫ x in (n : ℝ)..((n : ℝ) + 1), (x : ℂ) ^ (-s)‖ ≤ | ‖s * (s + 1)‖ / (8 * (s.re + 1)) *`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Arithmetic.trapezoid_step_bound {n : ℕ} (hn : 1 ≤ n) {s : ℂ} (hs : 0 &lt; s.re) :
+  ‖(↑n ^ (-s) + ↑(n + 1) ^ (-s)) / 2 - ∫ (x : ℝ) in ↑n..↑n + 1, ↑x ^ (-s)‖ ≤
+    ‖s * (s + 1)‖ / (8 * (s.re + 1)) * (↑n ^ (-s.re - 1) - ↑(n + 1) ^ (-s.re - 1))</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem trapezoid_step_bound {n : ℕ} (hn : 1 ≤ n) {s : ℂ} (hs : 0 &lt; s.re) :
+    ‖((n : ℂ) ^ (-s) + ((n + 1 : ℕ) : ℂ) ^ (-s)) / 2 -
+      ∫ x in (n : ℝ)..((n : ℝ) + 1), (x : ℂ) ^ (-s)‖ ≤
+    ‖s * (s + 1)‖ / (8 * (s.re + 1)) *
+      ((n : ℝ) ^ (-s.re - 1) - ((n + 1 : ℕ) : ℝ) ^ (-s.re - 1)) := by
+  rw [trapezoid_step_identity hn s, norm_mul]
+  have hpos_int : ∀ x ∈ Set.Icc (n : ℝ) ((n : ℝ) + 1), 0 &lt; x := by
+    intro x hx
+    have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith [hx.1]
+  have hbound : ‖∫ x in (n : ℝ)..((n : ℝ) + 1), (trapKern n x : ℂ) * (x : ℂ) ^ (-s - 2)‖ ≤
+      ∫ x in (n : ℝ)..((n : ℝ) + 1), (1 / 8 : ℝ) * x ^ (-s.re - 2) := by
+    refine intervalIntegral.norm_integral_le_of_norm_le (by linarith) ?_ ?_
+    · filter_upwards with x hx
+      have hxp : 0 &lt; x := hpos_int x ⟨hx.1.le, hx.2⟩
+      have hK := trapKern_nonneg_le hx.1.le hx.2
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hK.1,
+        Complex.norm_cpow_eq_rpow_re_of_pos hxp]
+      have hre : (-s - 2).re = -s.re - 2 := by simp
+      rw [hre]
+      exact mul_le_mul_of_nonneg_right hK.2 (Real.rpow_nonneg hxp.le _)
+    · refine ContinuousOn.intervalIntegrable ?_
+      refine continuousOn_const.mul (ContinuousOn.rpow_const continuousOn_id fun x hx =&gt; ?_)
+      rw [Set.uIcc_of_le (by linarith)] at hx
+      exact Or.inl (hpos_int x hx).ne&#x27;
+  have hint_eval : ∫ x in (n : ℝ)..((n : ℝ) + 1), (1 / 8 : ℝ) * x ^ (-s.re - 2) =
+      (1 / (8 * (s.re + 1))) *
+        ((n : ℝ) ^ (-s.re - 1) - ((n + 1 : ℕ) : ℝ) ^ (-s.re - 1)) := by
+    rw [intervalIntegral.integral_const_mul]
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun x : ℝ =&gt; -(x ^ (-s.re - 1)) / (s.re + 1))
+      (f&#x27; := fun x : ℝ =&gt; x ^ (-s.re - 2))
+      (a := (n : ℝ)) (b := (n : ℝ) + 1)
+      (fun x hx =&gt; by
+        rw [Set.uIcc_of_le (by linarith)] at hx
+        have hxp := hpos_int x hx
+        have hd := ((Real.hasDerivAt_rpow_const (Or.inl hxp.ne&#x27;) (p := -s.re - 1)).neg).div_const
+          (s.re + 1)
+        convert hd using 1
+        rw [show -s.re - 1 - 1 = -s.re - 2 by ring]
+        field_simp [show s.re + 1 ≠ 0 by linarith]; ring)
+      (ContinuousOn.intervalIntegrable fun x hx =&gt; by
+        rw [Set.uIcc_of_le (by linarith)] at hx
+        exact (ContinuousAt.rpow_const continuousAt_id (Or.inl (hpos_int x hx).ne&#x27;)).continuousWithinAt)
+    rw [hftc]; push_cast
+    field_simp [show s.re + 1 ≠ 0 by linarith]
+    ring
+  rw [hint_eval] at hbound
+  calc ‖s * (s + 1)‖ * ‖∫ x in (n : ℝ)..((n : ℝ) + 1), (trapKern n x : ℂ) * (x : ℂ) ^ (-s - 2)‖
+      ≤ ‖s * (s + 1)‖ * ((1 / (8 * (s.re + 1))) *
+          ((n : ℝ) ^ (-s.re - 1) - ((n + 1 : ℕ) : ℝ) ^ (-s.re - 1))) :=
+        mul_le_mul_of_nonneg_left hbound (norm_nonneg _)
+    _ = ‖s * (s + 1)‖ / (8 * (s.re + 1)) *
+          ((n : ℝ) ^ (-s.re - 1) - ((n + 1 : ℕ) : ℝ) ^ (-s.re - 1)) := by ring
+
+/-- Exact remainder term `R_trap N s := ∑&#x27; k, trapRemTerm N s k`. -/
+def trapRemTerm (N : ℕ) (s : ℂ) (k : ℕ) : ℂ :=
+  ((N + k : ℕ) : ℂ) ^ (-s) / 2 + ((N + k + 1 : ℕ) : ℂ) ^ (-s) / 2 -
+    ∫ x in ((N + k : ℕ) : ℝ)..((N + k + 1 : ℕ) : ℝ), (x : ℂ) ^ (-s)
+
+def trapRem (N : ℕ) (s : ℂ) : ℂ :=
+  ∑&#x27; k : ℕ, trapRemTerm N s k</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>trapKern</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>793373dcec4b7374f3cc41a0c89d1567534c190cb53a8a6ef400108fbdc98d69</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L123">Quellcode auf GitHub (<code>a601fe8#L123</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-trapezoid_step_bound.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-trapezoid_step_bound.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-arithmetic.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-trapezoid_step_identity.html">← trapezoid_step_identity</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-trapRem_differentiableOn.html">trapRem_differentiableOn →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>ArithmeticThetaSeparation.lean</code> (17)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-trapezoid_step_identity.html">trapezoid_step_identity</a> <a href="green-v5-trapezoid_step_bound.html" aria-current="page">trapezoid_step_bound</a> <a href="green-v5-trapRem_differentiableOn.html">trapRem_differentiableOn</a> <a href="green-v5-riemannZeta_eq_Z_N_add_trapRem.html">riemannZeta_eq_Z_N_add_trapRem</a> <a href="green-v5-trapezoid_error_bound.html">trapezoid_error_bound</a> <a href="green-v5-moebius_mul_dirichlet_eq.html">moebius_mul_dirichlet_eq</a> <a href="green-v5-truncCoeff_one.html">truncCoeff_one</a> <a href="green-v5-truncCoeff_eq_zero.html">truncCoeff_eq_zero</a> <a href="green-v5-zeta_ne_zero_of_moebius_trapezoid.html">zeta_ne_zero_of_moebius_trapezoid</a> <a href="green-v5-zeta_ne_zero_of_trapezoid_re.html">zeta_ne_zero_of_trapezoid_re</a> <a href="green-v5-riemannZeta_re_gt_two_of_box.html">riemannZeta_re_gt_two_of_box</a> <a href="green-v5-thetaR_lower.html">thetaR_lower</a> <a href="green-v5-thetaR_upper.html">thetaR_upper</a> <a href="green-v5-ratio_dichotomy_lt_two_pi.html">ratio_dichotomy_lt_two_pi</a> <a href="green-v5-ratio_dichotomy_ge_two_pi.html">ratio_dichotomy_ge_two_pi</a> <a href="green-v5-no_countermodel_comparable_to_thetaR.html">no_countermodel_comparable_to_thetaR</a> <a href="green-v5-vaughan_dirichlet_identity.html">vaughan_dirichlet_identity</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

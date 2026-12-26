@@ -103,7 +103,7 @@ class CandidateExtractionTest(unittest.TestCase):
         repo = Path(__file__).resolve().parent.parent.parent / "beweise-repo"
         paths = tracked_lean_paths(repo)
         relatives = {path.relative_to(repo).as_posix() for path in paths}
-        self.assertEqual(len(paths), 2463)
+        self.assertEqual(len(paths), 2480)
         self.assertTrue(any(path.startswith("quellen/") for path in relatives))
         self.assertTrue(any(path.startswith("third-party/") for path in relatives))
 

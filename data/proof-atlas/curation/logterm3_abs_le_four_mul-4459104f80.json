@@ -1,0 +1,46 @@
+{
+  "id": "logterm3_abs_le_four_mul-4459104f80",
+  "fullName": "GreenV5.DoubleExp.logTerm3_abs_le_four_mul",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "7639d6e274b834a8",
+  "fullSourceSha256": "7639d6e274b834a8465c7d4d1bca1775b5d6f434cdc9e30b6ce9257969c996e6",
+  "detailPage": {
+    "path": "proofs/green-v5-logTerm3_abs_le_four_mul.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-logTerm3_abs_le_four_mul.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-logTerm3_abs_le_four_mul.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus DoubleExponentialCountermodel.lean (Doppelt exp. Profil): Mean-value consequence |L'''(t)| ≤ 4|t| for all t ∈ ℝ.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `logTerm3_abs_le_four_mul` mit `GreenV5.DoubleExp.logTerm3_abs_le_four_mul (b t` und Zielaussage `ℝ) : |GreenV5.DoubleExp.logTerm3 b t| ≤ 4 * |t|`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: logTerm3.",
+    "Beweiskern in Lean 4 (DoubleExponentialCountermodel.lean): `have h0 : logTerm3 b 0 = 0 := by simp [logTerm3] | have hmvt := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le | (f := logTerm3 b) (f' := logTerm4 b) (s := Set.univ) (C := 4)`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/DoubleExponentialCountermodel.lean Zeile 293 (Commit a601fe8), lean.txt und leanchecker Exit 0. Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-logTerm3_abs_le_four_mul.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-logTerm3_abs_le_four_mul.md",
+    "goldSet": "data/proof-atlas/review/green-v5-logTerm3_abs_le_four_mul.csv"
+  }
+}

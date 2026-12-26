@@ -1,0 +1,46 @@
+{
+  "id": "htail_real_analytic-82e5d21e3a",
+  "fullName": "GreenV6.ThetaTail.hTail_real_analytic",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "67bc00027657a1b6",
+  "fullSourceSha256": "67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1",
+  "detailPage": {
+    "path": "proofs/green-v6-hTail_real_analytic.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-hTail_real_analytic.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-hTail_real_analytic.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `hTail_real_analytic` im Modul `ExactThetaTailGluing.lean` (θ_R-Faktorisierung). Charakteristische Signatur: `GreenV6.ThetaTail.hTail_real_analytic (t`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `hTail_real_analytic` mit `GreenV6.ThetaTail.hTail_real_analytic (t` und Zielaussage `ℝ) : AnalyticAt ℝ (fun u => ∑' (k : ℕ), GreenV6.ThetaTail.hTailTerm u k) t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: hTailTerm.",
+    "Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `have ha : AnalyticAt ℂ (fun z : ℂ => ∑' k : ℕ, hTailTermC z k) (t : ℂ) := | hTail_analyticOnNhd_strip (t : ℂ) (by simp) | have hcomp : AnalyticAt ℝ (fun u : ℝ => (∑' k : ℕ, hTailTermC (u : ℂ) k).re) t :=`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailGluing.lean Zeile 442 (Commit be9a340), lean.txt und leanchecker Exit 0. Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-hTail_real_analytic.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-hTail_real_analytic.md",
+    "goldSet": "data/proof-atlas/review/green-v6-hTail_real_analytic.csv"
+  }
+}

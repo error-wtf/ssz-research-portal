@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Liefert die R-unabhängigen Schranken c₁/R ≤ q_R(t) ≤ c₂ und |q_R′(t)| ≤ c₃/R im gesamten Übergangsbereich R ≤ t ≤ 2R für alle R ≥ 100.">
+<title>qR_glue_bounds · Green V6 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v6.html">Green-Labor V6</a><span aria-hidden="true">→</span><a href="../green-v6.html#gluing">LogSlopeInterpolation.lean</a><span aria-hidden="true">→</span><span aria-current="page">qR_glue_bounds</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 6 · LogSlopeInterpolation.lean</span>
+  <h1><code>qR_glue_bounds</code></h1>
+  <p class="lead">Liefert die R-unabhängigen Schranken c₁/R ≤ q_R(t) ≤ c₂ und |q_R′(t)| ≤ c₃/R im gesamten Übergangsbereich R ≤ t ≤ 2R für alle R ≥ 100.</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV6.LogSlope.qR_glue_bounds</code></span>
+    <span><strong>Commit:</strong> <code>be9a340</code></span>
+    <span><strong>Zeile:</strong> 426</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (p_R-Interpolation)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu qR_glue_bounds" data-gv-plot="{&quot;mode&quot;: &quot;log_slope_glue&quot;, &quot;xMin&quot;: 0.5, &quot;xMax&quot;: 9, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Übergangsradius R&quot;, &quot;min&quot;: 2, &quot;max&quot;: 5, &quot;step&quot;: 0.2, &quot;val&quot;: 3.0, &quot;seriesLabels&quot;: [&quot;log₁₀ p_R,glue(t)&quot;, &quot;log₁₀ p₀(t)&quot;, &quot;log₁₀ p_R(t)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Übergangsradius R <span class="val">3.0</span><input type="range" min="2" max="5" step="0.2" value="3.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>LogSlopeInterpolation.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `qR_glue_bounds` mit `GreenV6.LogSlope.qR_glue_bounds {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  GreenV6.LogSlope.c1_const / R ≤ GreenV6.LogSlope.qR_glue b R t ∧
+    GreenV6.LogSlope.qR_glue b R t ≤ GreenV6.LogSlope.c2_const ∧
+      |deriv (GreenV6.LogSlope.qR_glue b R) t| ≤ GreenV`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: c1_const.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (LogSlopeInterpolation.lean): `c1_const / R ≤ qR_glue b R t ∧ qR_glue b R t ≤ c2_const ∧ | |deriv (qR_glue b R) t| ≤ c3_const / R := by | have hRpos : 0 &lt; R := by linarith`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV6.LogSlope.qR_glue_bounds {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  GreenV6.LogSlope.c1_const / R ≤ GreenV6.LogSlope.qR_glue b R t ∧
+    GreenV6.LogSlope.qR_glue b R t ≤ GreenV6.LogSlope.c2_const ∧
+      |deriv (GreenV6.LogSlope.qR_glue b R) t| ≤ GreenV6.LogSlope.c3_const / R</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem qR_glue_bounds {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+    c1_const / R ≤ qR_glue b R t ∧ qR_glue b R t ≤ c2_const ∧
+    |deriv (qR_glue b R) t| ≤ c3_const / R := by
+  have hRpos : 0 &lt; R := by linarith
+  have ht0 : 0 &lt; t := by linarith
+  have ht50 : 50 ≤ t := by linarith
+  have hhalf : R / 2 &lt; t := by linarith
+  have hχ0 := chiR_nonneg R t
+  have hχ1 := chiR_le_one R t
+  have hχ&#x27;0 := deriv_chiR_nonneg hRpos t
+  have hχ&#x27;_hi := deriv_chiR_le (t := t) hRpos
+  have hχ&#x27;&#x27;_bd := deriv2_chiR_abs_le (t := t) hRpos
+  have hp0_lo := (p0_bounds (b := b) ht0.le).1
+  have hp0_hi := (p0_bounds (b := b) ht0.le).2
+  have hp0_pos : 0 &lt; p0 b t := by linarith
+  have hd0_lo := (deriv_p0_bounds b t).1
+  have hd0_hi := (deriv_p0_bounds b t).2
+  have hr0_hi : deriv (p0 b) t / p0 b t ≤ 20 / (19 * R) := by
+    rw [div_le_div_iff₀ hp0_pos (by positivity)]; nlinarith
+  have hr0_nn : 0 ≤ deriv (p0 b) t / p0 b t := by positivity
+  have hrR := pR_ratio_bounds ht50
+  have hlog := log_pR_div_p0_bounds (b := b) ht50
+  have hq_eq := qR_glue_eq (b := b) hR hhalf
+  have hq_lo : c1_const / R ≤ qR_glue b R t := by
+    rw [hq_eq]
+    have hlog_term : 0 ≤ deriv (chiR R) t * Real.log (pR_true t / p0 b t) := mul_nonneg hχ&#x27;0 hlog.1
+    have hR_term : c1_const / R ≤ deriv pR_true t / pR_true t := by
+      unfold c1_const
+      have : (19 / 40 : ℝ) / R ≤ 1 := by rw [div_le_one hRpos]; linarith
+      linarith [hrR.1]
+    by_cases h2R : t ≤ 2 * R
+    · have h0_term : c1_const / R ≤ deriv (p0 b) t / p0 b t := by
+        unfold c1_const
+        rw [div_le_div_iff₀ hRpos hp0_pos]; nlinarith
+      nlinarith
+    · have hχ_eq : chiR R t = 1 := chiR_one_of_ge hRpos (le_of_not_ge h2R)
+      rw [hχ_eq]; linarith
+  have hlog_chi : deriv (chiR R) t * Real.log (pR_true t / p0 b t) ≤ 5 * max M1_chi 0 := by
+    by_cases h2R : t ≤ 2 * R
+    · have hl : Real.log (pR_true t / p0 b t) ≤ 5 * R := by linarith [hlog.2]
+      calc deriv (chiR R) t * Real.log (pR_true t / p0 b t)
+          ≤ (max M1_chi 0 / R) * (5 * R) :=
+            mul_le_mul hχ&#x27;_hi hl hlog.1 (by positivity)
+        _ = 5 * max M1_chi 0 := by field_simp [hRpos.ne&#x27;]
+    · rw [deriv_chiR_zero_of_gt hRpos (lt_of_not_ge h2R), zero_mul]
+      exact mul_nonneg (by norm_num) (le_max_right _ _)
+  have hq_hi : qR_glue b R t ≤ c2_const := by
+    rw [hq_eq]; unfold c2_const
+    have h0_le1 : deriv (p0 b) t / p0 b t ≤ 1 := hr0_hi.trans (by rw [div_le_one (by positivity)]; linarith)
+    nlinarith [hrR.2]
+  have hq_ev : qR_glue b R =ᶠ[nhds t] fun u =&gt;
+      (1 - chiR R u) * (deriv (p0 b) u / p0 b u) +
+      chiR R u * (deriv pR_true u / pR_true u) +
+      deriv (chiR R) u * Real.log (pR_true u / p0 b u) := by
+    filter_upwards [isOpen_Ioi.mem_nhds hhalf] with u hu
+    exact qR_glue_eq hR hu
+  have hχd : HasDerivAt (chiR R) (deriv (chiR R) t) t :=
+    (hasDerivAt_chiR t).congr_deriv (hasDerivAt_chiR t).deriv.symm
+  have hχ&#x27;d : HasDerivAt (deriv (chiR R)) (deriv (deriv (chiR R)) t) t :=
+    (hasDerivAt_deriv_chiR R t).congr_deriv (hasDerivAt_deriv_chiR R t).deriv.symm
+  have hp0d : HasDerivAt (p0 b) (deriv (p0 b) t) t :=
+    (hasDerivAt_p0 b t).congr_deriv (hasDerivAt_p0 b t).deriv.symm
+  have hp0&#x27;d : HasDerivAt (deriv (p0 b)) (deriv (deriv (p0 b)) t) t :=
+    (hasDerivAt_deriv_p0 b t).congr_deriv (hasDerivAt_deriv_p0 b t).deriv.symm
+  have hpRd : HasDerivAt pR_true (deriv pR_true t) t :=
+    (hasDerivAt_pR_true ht0).congr_deriv (hasDerivAt_pR_true ht0).deriv.symm
+  have hpR&#x27;d : HasDerivAt (deriv pR_true) (deriv (deriv pR_true) t) t :=
+    (hasDerivAt_deriv_pR_true ht0).congr_deriv (hasDerivAt_deriv_pR_true ht0).deriv.symm
+  have hr0_d : HasDerivAt (fun u =&gt; deriv (p0 b) u / p0 b u)
+      (deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t) t := by
+    have hd := hp0&#x27;d.div hp0d hp0_pos.ne&#x27;
+    exact hd.congr_deriv hd.deriv.symm
+  have hrR_d : HasDerivAt (fun u =&gt; deriv pR_true u / pR_true u)
+      (deriv (fun u =&gt; deriv pR_true u / pR_true u) t) t := by
+    have hd := hpR&#x27;d.div hpRd (pR_true_pos_ge50 ht50).ne&#x27;
+    exact hd.congr_deriv hd.deriv.symm
+  have hlog_d : HasDerivAt (fun u =&gt; Real.log (pR_true u / p0 b u))
+      (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t) t := by
+    have hq := (hpRd.div hp0d hp0_pos.ne&#x27;).log (div_pos (pR_true_pos_ge50 ht50) hp0_pos).ne&#x27;
+    exact hq.congr_deriv (by
+      simp only [Pi.div_apply]
+      have hpR_ne := (pR_true_pos_ge50 ht50).ne&#x27;
+      have hp0_ne := hp0_pos.ne&#x27;
+      field_simp [hpR_ne, hp0_ne])
+  have hqd : HasDerivAt (qR_glue b R)
+      (2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t) +
+        (1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t +
+        chiR R t * deriv (fun u =&gt; deriv pR_true u / pR_true u) t +
+        deriv (deriv (chiR R)) t * Real.log (pR_true t / p0 b t)) t := by
+    have h1 := ((hasDerivAt_const t (1 : ℝ)).sub hχd).mul hr0_d
+    have h2 := hχd.mul hrR_d
+    have h3 := hχ&#x27;d.mul hlog_d
+    exact ((h1.add h2).add h3).congr_of_eventuallyEq hq_ev |&gt;.congr_deriv (by
+      simp only [Pi.sub_apply]; ring)
+  have hb_t1 : |2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t)| ≤
+      8 * max M1_chi 0 / R := by
+    have h0_le1 : deriv (p0 b) t / p0 b t ≤ 1 := hr0_hi.trans (by rw [div_le_one (by positivity)]; linarith)
+    have hdiff : |deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t| ≤ 4 := by
+      rw [abs_le]; constructor &lt;;&gt; linarith [hrR.1, hrR.2]
+    rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) &lt; 2), abs_of_nonneg hχ&#x27;0]
+    calc 2 * deriv (chiR R) t * |deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t|
+        ≤ 2 * (max M1_chi 0 / R) * 4 :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hχ&#x27;_hi (by norm_num)) hdiff (abs_nonneg _) (by positivity)
+      _ = 8 * max M1_chi 0 / R := by ring
+  have hb_t2 : |deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t| ≤ 2 / R := by
+    have hd : HasDerivAt (fun u =&gt; deriv (p0 b) u / p0 b u)
+        ((deriv (deriv (p0 b)) t * p0 b t - deriv (p0 b) t ^ 2) / p0 b t ^ 2) t :=
+      (hp0&#x27;d.div hp0d hp0_pos.ne&#x27;).congr_deriv (by ring)
+    rw [hd.deriv, show (deriv (deriv (p0 b)) t * p0 b t - deriv (p0 b) t ^ 2) / p0 b t ^ 2 =
+        deriv (deriv (p0 b)) t / p0 b t - (deriv (p0 b) t / p0 b t) ^ 2 by
+      field_simp [hp0_pos.ne&#x27;]]
+    have h1 : |deriv (deriv (p0 b)) t / p0 b t| ≤ 1 / R := by
+      rw [abs_div, abs_of_pos hp0_pos, div_le_div_iff₀ hp0_pos hRpos]
+      nlinarith [p0_deriv2_abs_le_six b t]
+    have h2 : |(deriv (p0 b) t / p0 b t) ^ 2| ≤ 1 / R := by
+      rw [abs_of_nonneg (sq_nonneg _)]
+      have hsq := pow_le_pow_left₀ hr0_nn hr0_hi 2
+      have hred : (20 / (19 * R)) ^ 2 ≤ 1 / R := by
+        rw [div_pow, div_le_div_iff₀ (by positivity) hRpos]; nlinarith
+      exact hsq.trans hred
+    calc _ ≤ |deriv (deriv (p0 b)) t / p0 b t| + |(deriv (p0 b) t / p0 b t) ^ 2| := abs_sub _ _
+      _ ≤ 1 / R + 1 / R := by linarith
+      _ = 2 / R := by ring
+  have hb_t3 : |deriv (fun u =&gt; deriv pR_true u / pR_true u) t| ≤ 9 / R := by
+    have hE_ge : R ≤ Real.exp (2 * t) := by linarith [Real.add_one_le_exp (2 * t)]
+    exact (pR_ratio_deriv_abs_le ht50).trans (div_le_div_of_nonneg_left (by norm_num) hRpos hE_ge)
+  have hb_t4 : |deriv (deriv (chiR R)) t * Real.log (pR_true t / p0 b t)| ≤ 5 * max M2_chi 0 / R := by
+    by_cases h2R : t ≤ 2 * R
+    · rw [abs_mul, abs_of_nonneg hlog.1]
+      have hl : Real.log (pR_true t / p0 b t) ≤ 5 * R := by linarith [hlog.2]
+      calc |deriv (deriv (chiR R)) t| * Real.log (pR_true t / p0 b t)
+          ≤ (max M2_chi 0 / R ^ 2) * (5 * R) :=
+            mul_le_mul hχ&#x27;&#x27;_bd hl hlog.1 (by positivity)
+        _ = 5 * max M2_chi 0 / R := by field_simp [hRpos.ne&#x27;]
+    · have heq : deriv (chiR R) =ᶠ[nhds t] fun _ =&gt; (0 : ℝ) := by
+        filter_upwards [isOpen_Ioi.mem_nhds (lt_of_not_ge h2R)] with u hu
+        exact deriv_chiR_zero_of_gt hRpos hu
+      rw [heq.deriv_eq, deriv_const, zero_mul, abs_zero]
+      have : 0 ≤ max M2_chi 0 := le_max_right _ _
+      positivity
+  refine ⟨hq_lo, hq_hi, ?_⟩
+  rw [hqd.deriv]
+  unfold c3_const
+  calc |2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t) +
+          (1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t +
+          chiR R t * deriv (fun u =&gt; deriv pR_true u / pR_true u) t +
+          deriv (deriv (chiR R)) t * Real.log (pR_true t / p0 b t)|
+      ≤ |2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t)| +
+          |(1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t| +
+          |chiR R t * deriv (fun u =&gt; deriv pR_true u / pR_true u) t| +
+          |deriv (deriv (chiR R)) t * Real.log (pR_true t / p0 b t)| := by
+        linarith [abs_add_le
+            (2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t) +
+              (1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t +
+              chiR R t * deriv (fun u =&gt; deriv pR_true u / pR_true u) t)
+            (deriv (deriv (chiR R)) t * Real.log (pR_true t / p0 b t)),
+          abs_add_le
+            (2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t) +
+              (1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t)
+            (chiR R t * deriv (fun u =&gt; deriv pR_true u / pR_true u) t),
+          abs_add_le
+            (2 * deriv (chiR R) t * (deriv pR_true t / pR_true t - deriv (p0 b) t / p0 b t))
+            ((1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t)]
+    _ ≤ 8 * max M1_chi 0 / R + 2 / R + 9 / R + 5 * max M2_chi 0 / R := by
+        have h1m : |(1 - chiR R t) * deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t| ≤ 2 / R := by
+          rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ 1 - chiR R t)]
+          nlinarith [abs_nonneg (deriv (fun u =&gt; deriv (p0 b) u / p0 b u) t)]
+        have hch : |chiR R t * deriv (fun u =&gt; deriv pR_true u / pR_true u) t| ≤ 9 / R := by
+          rw [abs_mul, abs_of_nonneg hχ0]
+          nlinarith [abs_nonneg (deriv (fun u =&gt; deriv pR_true u / pR_true u) t)]
+        linarith
+    _ = (8 * max M1_chi 0 + 5 * max M2_chi 0 + 11) / R := by ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>c1_const</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>4fd0c25734a9117f222893bd86b3bba014817fed97b0d2095de5b4d201c6542a</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/LogSlopeInterpolation.lean#L426">Quellcode auf GitHub (<code>be9a340#L426</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/certificate_v6.json"><code>certificate_v6.json</code></a>
+    <a href="../research-audit/logs/replay-v6.json"><code>replay-v6.json</code></a>
+    <a href="../data/proof-atlas/review/green-v6-qR_glue_bounds.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v6-qR_glue_bounds.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../green-v6.html#gluing">Modulübersicht</a>
+    <a href="../green-v6.html">Green-Labor V6</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v6-c_consts_pos.html">← c_consts_pos</a>
+  <a href="../green-v6.html">↑ Alle Theoreme (Rev 6)</a>
+  <a href="green-v6-R0_green_ge_100.html">R0_green_ge_100 →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>LogSlopeInterpolation.lean</code> (32)</h2>
+  <div class="gv6-mod-pills"><a href="green-v6-chiR_contDiff.html">chiR_contDiff</a> <a href="green-v6-chiR_nonneg.html">chiR_nonneg</a> <a href="green-v6-chiR_le_one.html">chiR_le_one</a> <a href="green-v6-chiR_zero_of_le.html">chiR_zero_of_le</a> <a href="green-v6-chiR_one_of_ge.html">chiR_one_of_ge</a> <a href="green-v6-chiR_monotone.html">chiR_monotone</a> <a href="green-v6-hasDerivAt_chiR.html">hasDerivAt_chiR</a> <a href="green-v6-deriv_chiR_nonneg.html">deriv_chiR_nonneg</a> <a href="green-v6-deriv_chiR_zero_of_lt.html">deriv_chiR_zero_of_lt</a> <a href="green-v6-deriv_chiR_zero_of_gt.html">deriv_chiR_zero_of_gt</a> <a href="green-v6-hasDerivAt_deriv_chiR.html">hasDerivAt_deriv_chiR</a> <a href="green-v6-deriv_chi_bound.html">deriv_chi_bound</a> <a href="green-v6-deriv2_chi_bound.html">deriv2_chi_bound</a> <a href="green-v6-deriv_chiR_le.html">deriv_chiR_le</a> <a href="green-v6-deriv2_chiR_abs_le.html">deriv2_chiR_abs_le</a> <a href="green-v6-exp_neg_two_mul_10_27.html">exp_neg_two_mul_10_27</a> <a href="green-v6-pR_true_tight_bounds.html">pR_true_tight_bounds</a> <a href="green-v6-pR_true_pos_ge50.html">pR_true_pos_ge50</a> <a href="green-v6-pR_true_gt_p0.html">pR_true_gt_p0</a> <a href="green-v6-log_pR_div_p0_bounds.html">log_pR_div_p0_bounds</a> <a href="green-v6-pR_ratio_bounds.html">pR_ratio_bounds</a> <a href="green-v6-pR_ratio_deriv_abs_le.html">pR_ratio_deriv_abs_le</a> <a href="green-v6-pR_glue_eq_p0.html">pR_glue_eq_p0</a> <a href="green-v6-pR_glue_eq_exp.html">pR_glue_eq_exp</a> <a href="green-v6-pR_glue_eq_pR_true.html">pR_glue_eq_pR_true</a> <a href="green-v6-pR_glue_eq_rpow.html">pR_glue_eq_rpow</a> <a href="green-v6-pR_glue_pos.html">pR_glue_pos</a> <a href="green-v6-pR_glue_ge_p0.html">pR_glue_ge_p0</a> <a href="green-v6-pR_glue_contDiff.html">pR_glue_contDiff</a> <a href="green-v6-qR_glue_eq.html">qR_glue_eq</a> <a href="green-v6-c_consts_pos.html">c_consts_pos</a> <a href="green-v6-qR_glue_bounds.html" aria-current="page">qR_glue_bounds</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

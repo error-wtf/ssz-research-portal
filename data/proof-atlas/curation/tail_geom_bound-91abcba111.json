@@ -1,0 +1,46 @@
+{
+  "id": "tail_geom_bound-91abcba111",
+  "fullName": "GreenV6.ThetaTail.tail_geom_bound",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "67bc00027657a1b6",
+  "fullSourceSha256": "67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1",
+  "detailPage": {
+    "path": "proofs/green-v6-tail_geom_bound.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-tail_geom_bound.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-tail_geom_bound.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `tail_geom_bound` im Modul `ExactThetaTailGluing.lean` (θ_R-Faktorisierung). Charakteristische Signatur: `GreenV6.ThetaTail.tail_geom_bound {t`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `tail_geom_bound` mit `GreenV6.ThetaTail.tail_geom_bound {t` und Zielaussage `ℝ} (ht : 0 ≤ t) (k : ℕ) :\n  have m := ↑(k + 2);\n  have E := Real.exp (2 * t);\n  m ^ 10 * E ^ 4 * Real.exp (-Real.pi * (m ^ 2 - 1) * E) ≤ 40320 * Real.exp (-2 * t) * Real.exp (-↑k)`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: _proof_1_1.",
+    "Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `let m : ℝ := ((k + 2 : ℕ) : ℝ) | let E : ℝ := Real.exp (2 * t) | m ^ 10 * E ^ 4 * Real.exp (-Real.pi * (m ^ 2 - 1) * E) ≤`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailGluing.lean Zeile 170 (Commit be9a340), lean.txt und leanchecker Exit 0. Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-tail_geom_bound.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-tail_geom_bound.md",
+    "goldSet": "data/proof-atlas/review/green-v6-tail_geom_bound.csv"
+  }
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geprüftes Lean-4-Resultat `circleIntegral_logDeriv_eq_nat_mul` im Modul `FourierPerturbationStability.lean` (Rouché &amp; No-Go). Charakteristische Signatur: `">
+<title>circleIntegral_logDeriv_eq_nat_mul · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-perturbation.html">FourierPerturbationStability.lean</a><span aria-hidden="true">→</span><span aria-current="page">circleIntegral_logDeriv_eq_nat_mul</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · FourierPerturbationStability.lean</span>
+  <h1><code>circleIntegral_logDeriv_eq_nat_mul</code></h1>
+  <p class="lead">Geprüftes Lean-4-Resultat `circleIntegral_logDeriv_eq_nat_mul` im Modul `FourierPerturbationStability.lean` (Rouché &amp; No-Go). Charakteristische Signatur: `GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a`. Stützt sich auf 1 direkte interne Baustein(e).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 466</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Rouché &amp; No-Go)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu circleIntegral_logDeriv_eq_nat_mul" data-gv-plot="{&quot;mode&quot;: &quot;rouche_pert&quot;, &quot;xMin&quot;: -1, &quot;xMax&quot;: 1, &quot;xLabel&quot;: &quot;Kreisparameter s&quot;, &quot;paramLabel&quot;: &quot;δ (×10⁻⁴⁷)&quot;, &quot;min&quot;: 0, &quot;max&quot;: 6, &quot;step&quot;: 0.2, &quot;val&quot;: 1.0, &quot;seriesLabels&quot;: [&quot;δ·K_B (rel.)&quot;, &quot;Rouché-Schranke (rel.)&quot;, &quot;4δ (rel.)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>δ (×10⁻⁴⁷) <span class="val">1.0</span><input type="range" min="0" max="6" step="0.2" value="1.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>FourierPerturbationStability.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `circleIntegral_logDeriv_eq_nat_mul` mit `GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a` und Zielaussage `ℂ} {r : ℝ} (hr : 0 &lt; r) (n : ℕ) (q : ℂ → ℂ) :
+  Differentiable ℂ q →
+    (∀ z ∈ Metric.sphere a r, q z ≠ 0) →
+      (∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), ∑ w ∈ hfin.toFinset, analyticOrderNatAt q `.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: finite_zeros_closedBall.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (FourierPerturbationStability.lean): `∀ (n : ℕ) (q : ℂ → ℂ), Differentiable ℂ q → | (∀ z ∈ Metric.sphere a r, q z ≠ 0) → | (∀ (hfin : {z ∈ Metric.closedBall a r | q z = 0}.Finite),`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (n : ℕ) (q : ℂ → ℂ) :
+  Differentiable ℂ q →
+    (∀ z ∈ Metric.sphere a r, q z ≠ 0) →
+      (∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w ≤ n) →
+        ∃ k,
+          ∮ (z : ℂ) in C(a, r), logDeriv q z = ↑k * (2 * ↑Real.pi * Complex.I) ∧
+            ∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), k = ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem circleIntegral_logDeriv_eq_nat_mul {a : ℂ} {r : ℝ} (hr : 0 &lt; r) :
+    ∀ (n : ℕ) (q : ℂ → ℂ), Differentiable ℂ q →
+      (∀ z ∈ Metric.sphere a r, q z ≠ 0) →
+      (∀ (hfin : {z ∈ Metric.closedBall a r | q z = 0}.Finite),
+        ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w ≤ n) →
+      ∃ k : ℕ, (∮ z in C(a, r), logDeriv q z) = (k : ℂ) * (2 * Real.pi * Complex.I) ∧
+        (∀ (hfin : {z ∈ Metric.closedBall a r | q z = 0}.Finite),
+          k = ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w) := by
+  intro n
+  induction n with
+  | zero =&gt;
+    intro q hq hsphere hle
+    have hfin := finite_zeros_closedBall hr hq hsphere
+    have hsum0 := hle hfin
+    have hne : ∀ z ∈ Metric.closedBall a r, q z ≠ 0 := by
+      intro z hz hqz
+      have hmem : z ∈ hfin.toFinset := hfin.mem_toFinset.mpr ⟨hz, hqz⟩
+      have hana : AnalyticAt ℂ q z := (hq.differentiableOn.analyticOnNhd isOpen_univ) z (Set.mem_univ z)
+      have hord_ne : analyticOrderAt q z ≠ ⊤ := by
+        intro htop
+        have hnz : q (a + (r : ℂ)) ≠ 0 := hsphere _ (by
+          rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le])
+        exact hnz ((hq.differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero
+          isPreconnected_univ (Set.mem_univ z)
+          ((analyticOrderAt_eq_top.mp htop).filter_mono nhdsWithin_le_nhds).frequently (Set.mem_univ _))
+      have hpos : 0 &lt; analyticOrderNatAt q z := by
+        have hne0 : analyticOrderAt q z ≠ 0 := hana.analyticOrderAt_ne_zero.mpr hqz
+        exact Nat.pos_of_ne_zero fun h0 =&gt; by
+          rw [analyticOrderNatAt] at h0
+          rcases ENat.toNat_eq_zero.mp h0 with h | h
+          · exact hne0 h
+          · exact hord_ne h
+      have hle_sum : analyticOrderNatAt q z ≤ ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w :=
+        Finset.single_le_sum (fun _ _ =&gt; Nat.zero_le _) hmem
+      omega
+    refine ⟨0, ?_, fun hfin&#x27; =&gt; ?_⟩
+    · simp only [Nat.cast_zero, zero_mul]
+      exact circleIntegral_logDeriv_eq_zero hr hq hne
+    · symm; refine Finset.sum_eq_zero fun w hw =&gt; ?_
+      have := hfin&#x27;.mem_toFinset.mp hw
+      exact absurd this.2 (hne w this.1)
+  | succ n ih =&gt;
+    intro q hq hsphere hle
+    have hfin := finite_zeros_closedBall hr hq hsphere
+    by_cases hempty : hfin.toFinset = ∅
+    · have hne : ∀ z ∈ Metric.closedBall a r, q z ≠ 0 := fun z hz hqz =&gt; by
+        have : z ∈ hfin.toFinset := hfin.mem_toFinset.mpr ⟨hz, hqz⟩
+        rw [hempty] at this; exact Finset.notMem_empty z this
+      refine ⟨0, by simp [circleIntegral_logDeriv_eq_zero hr hq hne], fun hfin&#x27; =&gt; ?_⟩
+      symm; refine Finset.sum_eq_zero fun w hw =&gt; ?_
+      exact absurd (hfin&#x27;.mem_toFinset.mp hw).2 (hne w (hfin&#x27;.mem_toFinset.mp hw).1)
+    · obtain ⟨w, hw_mem⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+      have hw_pair := hfin.mem_toFinset.mp hw_mem
+      have hw_ball : w ∈ Metric.ball a r := by
+        rw [← Metric.ball_union_sphere] at hw_pair
+        rcases hw_pair.1 with hb | hs
+        · exact hb
+        · exact absurd hw_pair.2 (hsphere w hs)
+      obtain ⟨q₁, hq₁, hfact⟩ := entire_factor_zero hq hw_pair.2
+      have hsphere₁ : ∀ z ∈ Metric.sphere a r, q₁ z ≠ 0 := fun z hz h0 =&gt;
+        hsphere z hz (by rw [hfact, h0, mul_zero])
+      have hfin₁ := finite_zeros_closedBall hr hq₁ hsphere₁
+      have hord_rel : ∀ z : ℂ,
+          analyticOrderNatAt q z = (if z = w then 1 else 0) + analyticOrderNatAt q₁ z := by
+        intro z
+        have hlin : AnalyticAt ℂ (fun u : ℂ =&gt; u - w) z :=
+          analyticAt_id.sub analyticAt_const
+        have hana1 : AnalyticAt ℂ q₁ z :=
+          (hq₁.differentiableOn.analyticOnNhd isOpen_univ) z (Set.mem_univ z)
+        have hnz_lin : analyticOrderAt (fun u : ℂ =&gt; u - w) z ≠ ⊤ := by
+          by_cases hzw : z = w
+          · subst hzw; rw [analyticOrderAt_id_sub_const_self]; exact ENat.natCast_ne_top 1
+          · rw [analyticOrderAt_id_sub_const_of_ne hzw]; exact ENat.zero_ne_top
+        have hnz_q1 : analyticOrderAt q₁ z ≠ ⊤ := by
+          intro htop
+          have hnz : q₁ (a + (r : ℂ)) ≠ 0 := hsphere₁ _ (by
+            rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le])
+          exact hnz ((hq₁.differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero
+            isPreconnected_univ (Set.mem_univ z)
+            ((analyticOrderAt_eq_top.mp htop).filter_mono nhdsWithin_le_nhds).frequently (Set.mem_univ _))
+        have hqeq : q = fun u =&gt; (u - w) * q₁ u := funext hfact
+        rw [hqeq]
+        have hm := analyticOrderNatAt_mul (f := fun u : ℂ =&gt; u - w) (g := q₁) hlin hana1 hnz_lin hnz_q1
+        change analyticOrderNatAt ((fun u : ℂ =&gt; u - w) * q₁) z = _ at hm
+        rw [show (fun u : ℂ =&gt; (u - w) * q₁ u) = (fun u : ℂ =&gt; u - w) * q₁ from rfl, hm]
+        congr 1
+        by_cases hzw : z = w
+        · subst hzw; simp [analyticOrderNatAt, analyticOrderAt_id_sub_const_self]
+        · simp [hzw, analyticOrderNatAt, analyticOrderAt_id_sub_const_of_ne hzw]
+      have hsub : hfin₁.toFinset ⊆ hfin.toFinset := fun z hz =&gt; by
+        have hp := hfin₁.mem_toFinset.mp hz
+        exact hfin.mem_toFinset.mpr ⟨hp.1, by rw [hfact, hp.2, mul_zero]⟩
+      have hsum_eq : ∑ z ∈ hfin.toFinset, analyticOrderNatAt q z =
+          1 + ∑ z ∈ hfin₁.toFinset, analyticOrderNatAt q₁ z := by
+        calc ∑ z ∈ hfin.toFinset, analyticOrderNatAt q z
+            = ∑ z ∈ hfin.toFinset, ((if z = w then 1 else 0) + analyticOrderNatAt q₁ z) :=
+              Finset.sum_congr rfl fun z _ =&gt; hord_rel z
+          _ = (∑ z ∈ hfin.toFinset, if z = w then 1 else 0) +
+                ∑ z ∈ hfin.toFinset, analyticOrderNatAt q₁ z := Finset.sum_add_distrib
+          _ = 1 + ∑ z ∈ hfin₁.toFinset, analyticOrderNatAt q₁ z := by
+              congr 1
+              · rw [Finset.sum_ite_eq&#x27; hfin.toFinset w (fun _ =&gt; 1), ite_eq_left hw_mem]
+              · symm; refine Finset.sum_subset hsub fun z hz hz1 =&gt; ?_
+                have hnz : q₁ z ≠ 0 := fun h0 =&gt; hz1 (hfin₁.mem_toFinset.mpr
+                  ⟨(hfin.mem_toFinset.mp hz).1, h0⟩)
+                have hana1 : AnalyticAt ℂ q₁ z :=
+                  (hq₁.differentiableOn.analyticOnNhd isOpen_univ) z (Set.mem_univ z)
+                simp [analyticOrderNatAt, hana1.analyticOrderAt_eq_zero.mpr hnz]
+      have hle₁ : ∀ (hfin&#x27; : {z ∈ Metric.closedBall a r | q₁ z = 0}.Finite),
+          ∑ z ∈ hfin&#x27;.toFinset, analyticOrderNatAt q₁ z ≤ n := by
+        intro hfin&#x27;
+        have htot := hle hfin
+        have heq_f : hfin&#x27;.toFinset = hfin₁.toFinset := by ext z; simp
+        rw [heq_f]; omega
+      obtain ⟨k, hk, hkeq⟩ := ih q₁ hq₁ hsphere₁ hle₁
+      refine ⟨k + 1, ?_, fun hfin&#x27; =&gt; ?_⟩
+      · have hld : ∀ z ∈ Metric.sphere a r, logDeriv q z = (z - w)⁻¹ + logDeriv q₁ z := by
+          intro z hz
+          have hzw : z - w ≠ 0 := sub_ne_zero.mpr fun h =&gt; by
+            subst h; rw [Metric.mem_sphere] at hz; rw [Metric.mem_ball] at hw_ball; linarith
+          have hq_eq : q = fun u =&gt; (u - w) * q₁ u := funext hfact
+          rw [hq_eq, logDeriv_mul_eq (f := fun u : ℂ =&gt; u - w) (g := q₁)
+            (differentiableAt_id.sub (differentiableAt_const w))
+            (hq₁ z) hzw (hsphere₁ z hz)]
+          congr 1
+          simp [logDeriv_apply]
+        have hcont1 : ContinuousOn (fun z : ℂ =&gt; (z - w)⁻¹) (Metric.sphere a r) := by
+          intro z hz
+          have hzw : z - w ≠ 0 := sub_ne_zero.mpr fun h =&gt; by
+            subst h; rw [Metric.mem_sphere] at hz; rw [Metric.mem_ball] at hw_ball; linarith
+          exact ((continuousAt_id.sub continuousAt_const).inv₀ hzw).continuousWithinAt
+        have hcont2 : ContinuousOn (logDeriv q₁) (Metric.sphere a r) := by
+          intro z hz
+          exact ((hq₁.deriv z).div (hq₁ z) (hsphere₁ z hz)).continuousAt.continuousWithinAt
+        rw [circleIntegral.integral_congr hr.le hld,
+          circleIntegral.integral_add (hcont1.circleIntegrable hr.le) (hcont2.circleIntegrable hr.le),
+          circleIntegral.integral_sub_inv_of_mem_ball hw_ball, hk]
+        push_cast; ring
+      · have heq_f : hfin&#x27;.toFinset = hfin.toFinset := by ext z; simp
+        rw [heq_f, hsum_eq, hkeq hfin₁]; omega</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>finite_zeros_closedBall</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/FourierPerturbationStability.lean#L466">Quellcode auf GitHub (<code>a601fe8#L466</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_nat_mul.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_nat_mul.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-perturbation.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-circleIntegral_logDeriv_eq_of_rouche.html">← circleIntegral_logDeriv_eq_of_rouche</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-rouche_unique_simple_zero.html">rouche_unique_simple_zero →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>FourierPerturbationStability.lean</code> (10)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-KB_le.html">KB_le</a> <a href="green-v5-KB_half_lt_four.html">KB_half_lt_four</a> <a href="green-v5-fourierProfile_perturbation_bound.html">fourierProfile_perturbation_bound</a> <a href="green-v5-fourierProfile_tendstoUniformlyOn.html">fourierProfile_tendstoUniformlyOn</a> <a href="green-v5-fourierProfile_differentiable.html">fourierProfile_differentiable</a> <a href="green-v5-circleIntegral_logDeriv_eq_of_rouche.html">circleIntegral_logDeriv_eq_of_rouche</a> <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html" aria-current="page">circleIntegral_logDeriv_eq_nat_mul</a> <a href="green-v5-rouche_unique_simple_zero.html">rouche_unique_simple_zero</a> <a href="green-v5-extended_green_nogo_theorem.html">extended_green_nogo_theorem</a> <a href="green-v5-laguerre_violation_persists_small_delta.html">laguerre_violation_persists_small_delta</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

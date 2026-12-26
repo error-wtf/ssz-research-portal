@@ -1,0 +1,46 @@
+{
+  "id": "moebius_two_mul_of_odd-8e3c29f54e",
+  "fullName": "GreenV6.DirectedRem.moebius_two_mul_of_odd",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "a751d0ad263ba3a7",
+  "fullSourceSha256": "a751d0ad263ba3a7229f498ef03a4c4320d7ff4e866ff4cfb938cc98a4840542",
+  "detailPage": {
+    "path": "proofs/green-v6-moebius_two_mul_of_odd.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-moebius_two_mul_of_odd.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-moebius_two_mul_of_odd.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus DirectedArithmeticRemainder.lean (Vorzeichen-Restkern): **Exact Möbius sign flip for (d, 2d)**: for every odd d, μ(2 * d) = -μ(d).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `moebius_two_mul_of_odd` mit `GreenV6.DirectedRem.moebius_two_mul_of_odd {d` und Zielaussage `ℕ} (hodd : Odd d) :\n  ArithmeticFunction.moebius (2 * d) = -ArithmeticFunction.moebius d`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: _proof_1_1.",
+    "Beweiskern in Lean 4 (DirectedArithmeticRemainder.lean): `ArithmeticFunction.moebius (2 * d) = -ArithmeticFunction.moebius d := by | have hcop : Nat.Coprime 2 d := Nat.prime_two.coprime_iff_not_dvd.mpr fun h => by | obtain ⟨k, rfl⟩ := hodd`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Exakte (d, 2d)-Randauslöschung und vorzeichenbehafteter Kern; asymptotischer Gewinn gegenüber der naiven Schranke bleibt offen.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/DirectedArithmeticRemainder.lean Zeile 280 (Commit be9a340), lean.txt und leanchecker Exit 0. Exakte (d, 2d)-Randauslöschung und vorzeichenbehafteter Kern; asymptotischer Gewinn gegenüber der naiven Schranke bleibt offen.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-moebius_two_mul_of_odd.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-moebius_two_mul_of_odd.md",
+    "goldSet": "data/proof-atlas/review/green-v6-moebius_two_mul_of_odd.csv"
+  }
+}

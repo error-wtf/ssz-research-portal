@@ -1,0 +1,46 @@
+{
+  "id": "no_countermodel_comparable_to_thetar-77a7d9e4c7",
+  "fullName": "GreenV5.Arithmetic.no_countermodel_comparable_to_thetaR",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "793373dcec4b7374",
+  "fullSourceSha256": "793373dcec4b7374f3cc41a0c89d1567534c190cb53a8a6ef400108fbdc98d69",
+  "detailPage": {
+    "path": "proofs/green-v5-no_countermodel_comparable_to_thetaR.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-no_countermodel_comparable_to_thetaR.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-no_countermodel_comparable_to_thetaR.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Zeigt die asymptotische Dichotomie der bisherigen Gegenmodellfamilie θ_{b,d}: Für kein d ≥ 0 ist θ_{b,d}(t) / θ_R(t) gegen eine endliche positive Konstante konvergent.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `no_countermodel_comparable_to_thetaR` mit `GreenV5.Arithmetic.no_countermodel_comparable_to_thetaR {b d` und Zielaussage `ℝ} (hd : 0 ≤ d) :\n  ¬∃ C₁ C₂,\n      0 < C₁ ∧\n        0 < C₂ ∧\n          ∀ (t : ℝ),\n            0 ≤ t →\n              C₁ ≤ GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t ∧\n                GreenV5.DoubleExp.`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: profile.",
+    "Beweiskern in Lean 4 (ArithmeticThetaSeparation.lean): `¬ ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧ ∀ t : ℝ, 0 ≤ t → | C₁ ≤ GreenV5.DoubleExp.profile b d t / thetaR t ∧ | GreenV5.DoubleExp.profile b d t / thetaR t ≤ C₂ := by`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/ArithmeticThetaSeparation.lean Zeile 1107 (Commit a601fe8), lean.txt und leanchecker Exit 0. Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-no_countermodel_comparable_to_thetaR.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-no_countermodel_comparable_to_thetaR.md",
+    "goldSet": "data/proof-atlas/review/green-v5-no_countermodel_comparable_to_thetaR.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "kb_le-8dd5a832e7",
+  "fullName": "GreenV5.Perturbation.KB_le",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "d3a047cc343d208d",
+  "fullSourceSha256": "d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46",
+  "detailPage": {
+    "path": "proofs/green-v5-KB_le.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-KB_le.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-KB_le.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus FourierPerturbationStability.lean (Rouché & No-Go): Explicit upper bound K_B ≤ 4 √(π/10) exp((B + 3)² / 40) for B ≥ 0.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `KB_le` mit `GreenV5.Perturbation.KB_le {b B` und Zielaussage `ℝ} (hB : 0 ≤ B) :\n  GreenV5.Perturbation.KB b B ≤ 4 * √(Real.pi / 10) * Real.exp ((B + 3) ^ 2 / 40)`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: KB.",
+    "Beweiskern in Lean 4 (FourierPerturbationStability.lean): `KB b B ≤ 4 * Real.sqrt (Real.pi / 10) * Real.exp ((B + 3) ^ 2 / 40) := by | unfold KB | have hpt : ∀ t : ℝ, profile b 0 t * Real.cosh (2 * t) * Real.exp (B * |t|) ≤`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/FourierPerturbationStability.lean Zeile 129 (Commit a601fe8), lean.txt und leanchecker Exit 0. Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-KB_le.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-KB_le.md",
+    "goldSet": "data/proof-atlas/review/green-v5-KB_le.csv"
+  }
+}

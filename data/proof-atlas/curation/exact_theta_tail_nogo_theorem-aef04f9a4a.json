@@ -1,0 +1,46 @@
+{
+  "id": "exact_theta_tail_nogo_theorem-aef04f9a4a",
+  "fullName": "GreenV6.ExactTailNoGo.exact_theta_tail_nogo_theorem",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "111bff8faab6d2f5",
+  "fullSourceSha256": "111bff8faab6d2f56e969e5e6aa974a0026cd43bfe821fc6cc5c7847f7e03b7e",
+  "detailPage": {
+    "path": "proofs/green-v6-exact_theta_tail_nogo_theorem.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-exact_theta_tail_nogo_theorem.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-exact_theta_tail_nogo_theorem.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Haupttheorem von Revision 6: Selbst exakte Übereinstimmung mit der vollständigen Riemann-Theta-Reihe außerhalb [−2R, 2R] schließt bei glatten (C^∞) Profilen eine einfache nichtreelle Fourier-Nullstelle nicht aus.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `exact_theta_tail_nogo_theorem` mit `GreenV6.ExactTailNoGo.exact_theta_tail_nogo_theorem {b` und Zielaussage `ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) :\n  ∃ R₁,\n    GreenV6.GluedPos.R0_green ≤ R₁ ∧\n      ∀ (R : ℝ),\n        R₁ ≤ R →\n          have θ := GreenV6.ExactTail.thetaTilde b R;\n          (∀ (t : ℝ), θ (-t) = θ t) ∧\n            `.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: R0_green.",
+    "Beweiskern in Lean 4 (ExactThetaTailNoGo.lean): `∃ R₁ : ℝ, R0_green ≤ R₁ ∧ ∀ R : ℝ, R₁ ≤ R → | let θ := thetaTilde b R | (∀ t : ℝ, θ (-t) = θ t) ∧`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Trennt C^∞ (θ̃_R) strikt von C^ω (real_analytic_tail_rigidity). Für realAnalyticAsympVar wird keine nichtreelle Nullstelle behauptet.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailNoGo.lean Zeile 84 (Commit be9a340), lean.txt und leanchecker Exit 0. Trennt C^∞ (θ̃_R) strikt von C^ω (real_analytic_tail_rigidity). Für realAnalyticAsympVar wird keine nichtreelle Nullstelle behauptet.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-exact_theta_tail_nogo_theorem.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-exact_theta_tail_nogo_theorem.md",
+    "goldSet": "data/proof-atlas/review/green-v6-exact_theta_tail_nogo_theorem.csv"
+  }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geprüftes Lean-4-Resultat `moebius_mul_zeta_eq_coupled` im Modul `MoebiusCoupledTrapezoid.lean` (Gekoppelte Trapez-Summe). Charakteristische Signatur: `Gre">
+<title>moebius_mul_zeta_eq_coupled · Green V6 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v6.html">Green-Labor V6</a><span aria-hidden="true">→</span><a href="../green-v6.html#coupled">MoebiusCoupledTrapezoid.lean</a><span aria-hidden="true">→</span><span aria-current="page">moebius_mul_zeta_eq_coupled</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 6 · MoebiusCoupledTrapezoid.lean</span>
+  <h1><code>moebius_mul_zeta_eq_coupled</code></h1>
+  <p class="lead">Geprüftes Lean-4-Resultat `moebius_mul_zeta_eq_coupled` im Modul `MoebiusCoupledTrapezoid.lean` (Gekoppelte Trapez-Summe). Charakteristische Signatur: `GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled {X H`. Stützt sich auf 1 direkte interne Baustein(e).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled</code></span>
+    <span><strong>Commit:</strong> <code>be9a340</code></span>
+    <span><strong>Zeile:</strong> 182</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Gekoppelte Trapez-Summe)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu moebius_mul_zeta_eq_coupled" data-gv-plot="{&quot;mode&quot;: &quot;coupled_cH&quot;, &quot;xMin&quot;: 1, &quot;xMax&quot;: 40, &quot;xLabel&quot;: &quot;n&quot;, &quot;discrete&quot;: true, &quot;paramLabel&quot;: &quot;Horizont H&quot;, &quot;min&quot;: 4, &quot;max&quot;: 25, &quot;step&quot;: 1, &quot;val&quot;: 12, &quot;seriesLabels&quot;: [&quot;c_H(n)&quot;, &quot;Nulllinie&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Horizont H <span class="val">12</span><input type="range" min="4" max="25" step="1" value="12"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>MoebiusCoupledTrapezoid.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `moebius_mul_zeta_eq_coupled` mit `GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled {X H` und Zielaussage `ℕ} (hH : 1 ≤ H) (hHX : H ≤ X) {s : ℂ} (hs : 0 &lt; s.re)
+  (hs1 : s ≠ 1) :
+  GreenV5.Arithmetic.moebiusPoly H s * riemannZeta s =
+    GreenV6.CoupledTrap.coupledMain X H s + GreenV6.CoupledTrap.coupledRem X H s`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: moebiusPoly.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (MoebiusCoupledTrapezoid.lean): `(hs : 0 &lt; s.re) (hs1 : s ≠ 1) : | moebiusPoly H s * riemannZeta s = coupledMain X H s + coupledRem X H s := by | have _ := hH`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled {X H : ℕ} (hH : 1 ≤ H) (hHX : H ≤ X) {s : ℂ} (hs : 0 &lt; s.re)
+  (hs1 : s ≠ 1) :
+  GreenV5.Arithmetic.moebiusPoly H s * riemannZeta s =
+    GreenV6.CoupledTrap.coupledMain X H s + GreenV6.CoupledTrap.coupledRem X H s</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem moebius_mul_zeta_eq_coupled {X H : ℕ} (hH : 1 ≤ H) (hHX : H ≤ X) {s : ℂ}
+    (hs : 0 &lt; s.re) (hs1 : s ≠ 1) :
+    moebiusPoly H s * riemannZeta s = coupledMain X H s + coupledRem X H s := by
+  have _ := hH
+  unfold moebiusPoly coupledMain coupledRem
+  rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun d hd =&gt; ?_
+  have hd_le : d ≤ H := (Finset.mem_Icc.mp hd).2
+  have hNd : 1 ≤ X / d := Nat.div_pos (hd_le.trans hHX) (Finset.mem_Icc.mp hd).1
+  rw [riemannZeta_eq_Z_N_add_trapRem hNd hs hs1]
+  ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>moebiusPoly</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>08c3f34353ca05c0f30f5e24d53be5b5ea7fca079596a4d71d67ab217aa3878e</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Exakte algebraische Identität vor jeder Restgliedabschätzung; beweist noch keine globale RH-Schranke. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/MoebiusCoupledTrapezoid.lean#L182">Quellcode auf GitHub (<code>be9a340#L182</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/certificate_v6.json"><code>certificate_v6.json</code></a>
+    <a href="../research-audit/logs/replay-v6.json"><code>replay-v6.json</code></a>
+    <a href="../data/proof-atlas/review/green-v6-moebius_mul_zeta_eq_coupled.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v6-moebius_mul_zeta_eq_coupled.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../green-v6.html#coupled">Modulübersicht</a>
+    <a href="../green-v6.html">Green-Labor V6</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v6-coupledDirichlet_cancelled.html">← coupledDirichlet_cancelled</a>
+  <a href="../green-v6.html">↑ Alle Theoreme (Rev 6)</a>
+  <a href="green-v6-moebius_mul_zeta_cancelled.html">moebius_mul_zeta_cancelled →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>MoebiusCoupledTrapezoid.lean</code> (8)</h2>
+  <div class="gv6-mod-pills"><a href="green-v6-cH_one.html">cH_one</a> <a href="green-v6-cH_eq_zero.html">cH_eq_zero</a> <a href="green-v6-coupledMain_eq_dirichlet_add_boundary.html">coupledMain_eq_dirichlet_add_boundary</a> <a href="green-v6-coupledDirichlet_eq_sum_cH.html">coupledDirichlet_eq_sum_cH</a> <a href="green-v6-coupledDirichlet_cancelled.html">coupledDirichlet_cancelled</a> <a href="green-v6-moebius_mul_zeta_eq_coupled.html" aria-current="page">moebius_mul_zeta_eq_coupled</a> <a href="green-v6-moebius_mul_zeta_cancelled.html">moebius_mul_zeta_cancelled</a> <a href="green-v6-norm_coupledRem_le.html">norm_coupledRem_le</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

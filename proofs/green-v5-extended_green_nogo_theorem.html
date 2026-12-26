@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Das erweiterte No-Go-Theorem aus Revision 5: Geradheit, Glattheit, Positivität, Konvexität, P ≥ 19, T &gt; 27t, H₊/H₋ ≻ 0, doppelt exponentieller Abfall und v">
+<title>extended_green_nogo_theorem · Green V5 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v5.html">Green-Labor V5</a><span aria-hidden="true">→</span><a href="../proofs/green-v5-perturbation.html">FourierPerturbationStability.lean</a><span aria-hidden="true">→</span><span aria-current="page">extended_green_nogo_theorem</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 5 · FourierPerturbationStability.lean</span>
+  <h1><code>extended_green_nogo_theorem</code></h1>
+  <p class="lead">Das erweiterte No-Go-Theorem aus Revision 5: Geradheit, Glattheit, Positivität, Konvexität, P ≥ 19, T &gt; 27t, H₊/H₋ ≻ 0, doppelt exponentieller Abfall und verschwindende Randflüsse erzwingen keine reellen Fourier-Nullstellen.</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV5.Perturbation.extended_green_nogo_theorem</code></span>
+    <span><strong>Commit:</strong> <code>a601fe8</code></span>
+    <span><strong>Zeile:</strong> 756</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Rouché &amp; No-Go)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu extended_green_nogo_theorem" data-gv-plot="{&quot;mode&quot;: &quot;rouche_pert&quot;, &quot;xMin&quot;: -1, &quot;xMax&quot;: 1, &quot;xLabel&quot;: &quot;Kreisparameter s&quot;, &quot;paramLabel&quot;: &quot;δ (×10⁻⁴⁷)&quot;, &quot;min&quot;: 0, &quot;max&quot;: 6, &quot;step&quot;: 0.2, &quot;val&quot;: 1.0, &quot;seriesLabels&quot;: [&quot;δ·K_B (rel.)&quot;, &quot;Rouché-Schranke (rel.)&quot;, &quot;4δ (rel.)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>δ (×10⁻⁴⁷) <span class="val">1.0</span><input type="range" min="0" max="6" step="0.2" value="1.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>FourierPerturbationStability.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `extended_green_nogo_theorem` mit `GreenV5.Perturbation.extended_green_nogo_theorem {b d` und Zielaussage `ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) (hd0 : 0 &lt; d)
+  (hd1 : d ≤ 10 ^ (-51) * GreenV5.GaussianCosh.radius b * (2 * b - GreenV5.GaussianCosh.radius b)) :
+  have r := GreenV5.GaussianCosh.radius b;
+  (∀ (t : ℝ), GreenV5.Doubl`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: radius.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (FourierPerturbationStability.lean): `(hd0 : 0 &lt; d) (hd1 : d ≤ (10 : ℝ) ^ (-51 : ℤ) * radius b * (2 * b - radius b)) : | let r := radius b | (∀ t : ℝ, profile b d (-t) = profile b d t) ∧`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV5.Perturbation.extended_green_nogo_theorem {b d : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) (hd0 : 0 &lt; d)
+  (hd1 : d ≤ 10 ^ (-51) * GreenV5.GaussianCosh.radius b * (2 * b - GreenV5.GaussianCosh.radius b)) :
+  have r := GreenV5.GaussianCosh.radius b;
+  (∀ (t : ℝ), GreenV5.DoubleExp.profile b d (-t) = GreenV5.DoubleExp.profile b d t) ∧
+    (∀ (t : ℝ), 0 &lt; GreenV5.DoubleExp.profile b d t) ∧
+      ContDiff ℝ ⊤ (GreenV5.DoubleExp.profile b d) ∧
+        (∀ (t : ℝ), GreenV5.DoubleExp.profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) ∧
+          StrictConvexOn ℝ Set.univ (GreenV5.DoubleExp.Phi b d) ∧
+            (∀ (t : ℝ), 19 ≤ GreenV5.DoubleExp.P_fn b d t) ∧
+              (∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → GreenV5.DoubleExp.P_fn b d t &lt; 22) ∧
+                (∀ (t : ℝ), 0 &lt; t → 27 * t &lt; GreenV5.DoubleExp.T_fn b d t) ∧
+                  (∀ (β t : ℝ), 0 &lt; β → β ≤ 1 / 2 → 0 &lt; t → 0 &lt; GreenV5.Schur.G_beta b d β t) ∧
+                    (∀ (β α_n : ℝ),
+                        0 &lt; β → Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_n) Filter.atTop (nhds 0)) ∧
+                      (∃! z,
+                          z ∈ Metric.ball (GreenV5.GaussianCosh.alpha0 b) r ∧
+                            GreenV5.GaussianCosh.fourierProfile b d z = 0 ∧
+                              deriv (GreenV5.GaussianCosh.fourierProfile b d) z ≠ 0) ∧
+                        ∃ z, 0 &lt; z.im ∧ z.im &lt; 1 / 2 ∧ GreenV5.GaussianCosh.fourierProfile b d z = 0</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem extended_green_nogo_theorem {b d : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2)
+    (hd0 : 0 &lt; d) (hd1 : d ≤ (10 : ℝ) ^ (-51 : ℤ) * radius b * (2 * b - radius b)) :
+    let r := radius b
+    (∀ t : ℝ, profile b d (-t) = profile b d t) ∧
+    (∀ t : ℝ, 0 &lt; profile b d t) ∧
+    ContDiff ℝ ⊤ (profile b d) ∧
+    (∀ t : ℝ, profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) ∧
+    StrictConvexOn ℝ Set.univ (Phi b d) ∧
+    (∀ t : ℝ, 19 ≤ P_fn b d t) ∧
+    (∀ t : ℝ, 0 ≤ t → t ≤ 1 / 2 → P_fn b d t &lt; 22) ∧
+    (∀ t : ℝ, 0 &lt; t → 27 * t &lt; T_fn b d t) ∧
+    (∀ β t : ℝ, 0 &lt; β → β ≤ 1 / 2 → 0 &lt; t → 0 &lt; G_beta b d β t) ∧
+    (∀ β α_n : ℝ, 0 &lt; β → Tendsto (boundaryFluxBound β α_n) atTop (nhds 0)) ∧
+    (∃! z : ℂ, z ∈ Metric.ball (alpha0 b) r ∧ fourierProfile b d z = 0 ∧
+      deriv (fourierProfile b d) z ≠ 0) ∧
+    (∃ z : ℂ, 0 &lt; z.im ∧ z.im &lt; 1 / 2 ∧ fourierProfile b d z = 0) := by
+  dsimp only
+  have hr_pos := radius_pos hb0 hb1
+  have hrb := radius_lt_b hb0
+  have hstrip := radius_strip hb0 hb1
+  have hd_quarter : d ≤ 1 / 4 := by
+    have h1 : radius b ≤ 1 / 1024 := (min_le_right _ _).trans (min_le_right _ _)
+    have h2 : 2 * b - radius b &lt; 1 := by linarith
+    have h3 : (10 : ℝ) ^ (-51 : ℤ) &lt; 1 / 4 := by norm_num
+    have hprod_le : radius b * (2 * b - radius b) ≤ 1 := by nlinarith
+    have h4 : (10 : ℝ) ^ (-51 : ℤ) * (radius b * (2 * b - radius b)) ≤ (10 : ℝ) ^ (-51 : ℤ) * 1 :=
+      mul_le_mul_of_nonneg_left hprod_le (by positivity)
+    rw [mul_one] at h4
+    rw [mul_assoc] at hd1
+    exact hd1.trans (h4.trans h3.le)
+  have hrouche : ∀ z ∈ Metric.sphere (alpha0 b) (radius b),
+      ‖fourierProfile b d z - fourierProfile b 0 z‖ &lt; ‖fourierProfile b 0 z‖ := by
+    intro z hz
+    have hdist : ‖z - alpha0 b‖ = radius b := by simpa [Metric.mem_sphere, dist_eq_norm] using hz
+    have him : |z.im| ≤ 1 / 2 := by
+      have h1 : |z.im - (alpha0 b).im| ≤ ‖z - alpha0 b‖ := by
+        simpa [Complex.sub_im] using Complex.abs_im_le_norm (z - alpha0 b)
+      have hb_im : (alpha0 b).im = b := by unfold alpha0; simp
+      rw [hb_im, hdist] at h1
+      rw [abs_le] at h1 ⊢
+      constructor &lt;;&gt; linarith [hstrip.1, hstrip.2, hb_im]
+    have hpert := fourierProfile_perturbation_bound hd0.le him (b := b)
+    have hK := KB_half_lt_four b
+    have hlb := fourierProfile_zero_sphere_lower hb0 hb1 hz
+    have hm_pos := margin_pos hb0 hb1
+    have h4d : d * KB b (1 / 2) &lt; margin b := by
+      unfold margin
+      have h10 : 4 * (10 : ℝ) ^ (-51 : ℤ) &lt; (10 : ℝ) ^ (-44 : ℤ) / 12800 := by norm_num
+      have hprod_pos : 0 &lt; radius b * (2 * b - radius b) := mul_pos hr_pos (by linarith)
+      calc d * KB b (1 / 2) &lt; d * 4 := mul_lt_mul_of_pos_left hK hd0
+        _ ≤ ((10 : ℝ) ^ (-51 : ℤ) * radius b * (2 * b - radius b)) * 4 :=
+            mul_le_mul_of_nonneg_right hd1 (by norm_num)
+        _ = (4 * (10 : ℝ) ^ (-51 : ℤ)) * (radius b * (2 * b - radius b)) := by ring
+        _ &lt; ((10 : ℝ) ^ (-44 : ℤ) / 12800) * (radius b * (2 * b - radius b)) :=
+            mul_lt_mul_of_pos_right h10 hprod_pos
+        _ = (10 : ℝ) ^ (-44 : ℤ) * radius b * (2 * b - radius b) / 12800 := by ring
+    linarith
+  have hf_nz : ∀ z ∈ Metric.closedBall (alpha0 b) (radius b), z ≠ alpha0 b →
+      fourierProfile b 0 z ≠ 0 := by
+    intro z hz hne h0
+    rw [fourierProfile_zero_eq_zero_iff] at h0
+    obtain ⟨k, hk | hk⟩ := h0
+    · have hre : z.re = (2 * (k : ℝ) + 1) * 20 * Real.pi := by rw [hk]; simp
+      have ha_re : (alpha0 b).re = 20 * Real.pi := by unfold alpha0; simp
+      have hdist : ‖z - alpha0 b‖ ≤ radius b := by simpa [Metric.mem_closedBall, dist_eq_norm] using hz
+      have hre_d : |z.re - (alpha0 b).re| ≤ radius b :=
+        (Complex.abs_re_le_norm (z - alpha0 b)).trans hdist
+      rw [hre, ha_re] at hre_d
+      have hpi : 3 &lt; Real.pi := Real.pi_gt_three
+      have hr_sm : radius b ≤ 1 / 1024 := (min_le_right _ _).trans (min_le_right _ _)
+      have hk0 : k = 0 := by
+        by_contra hkne
+        have h1 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hkne
+        have h2 : |((2 * (k : ℝ) + 1) * 20 * Real.pi - 20 * Real.pi)| = 40 * Real.pi * |(k : ℝ)| := by
+          rw [show (2 * (k : ℝ) + 1) * 20 * Real.pi - 20 * Real.pi = 40 * Real.pi * (k : ℝ) by ring,
+            abs_mul, abs_of_pos (by linarith)]
+        rw [h2] at hre_d; nlinarith
+      subst hk0
+      exact hne (by rw [hk]; unfold alpha0; push_cast; ring)
+    · have him : z.im = -b := by rw [hk]; simp
+      have ha_im : (alpha0 b).im = b := by unfold alpha0; simp
+      have hdist : ‖z - alpha0 b‖ ≤ radius b := by simpa [Metric.mem_closedBall, dist_eq_norm] using hz
+      have him_d : |z.im - (alpha0 b).im| ≤ radius b :=
+        (Complex.abs_im_le_norm (z - alpha0 b)).trans hdist
+      rw [him, ha_im, show -b - b = -(2 * b) by ring, abs_neg, abs_of_pos (by linarith)] at him_d
+      linarith
+  have huniq := rouche_unique_simple_zero hr_pos (fourierProfile_zero_differentiable b)
+    (fourierProfile_differentiable hd0.le) (fourierProfile_zero_root b)
+    (fourierProfile_zero_simple hb0) hf_nz hrouche
+  have ⟨z, ⟨hz_ball, hgz, _⟩, _⟩ := huniq
+  have hzd : ‖z - alpha0 b‖ &lt; radius b := by simpa [Metric.mem_ball, dist_eq_norm] using hz_ball
+  have hzim := (Complex.abs_im_le_norm (z - alpha0 b)).trans_lt hzd
+  rw [Complex.sub_im] at hzim
+  exact ⟨profile_even b d, profile_pos b d, profile_smooth b d, double_exp_upper hd0.le,
+    Phi_strictConvexOn hd0.le, P_fn_ge_19 hd0.le, fun t ht0 ht1 =&gt; P_fn_lt_22 hd_quarter ht0 ht1,
+    fun t ht =&gt; T_fn_gt_27 hd0.le ht,
+    fun β t hβ0 hβ1 ht =&gt; G_beta_pos_all hd0.le hd_quarter hβ0 hβ1 ht,
+    fun β α_n hβ =&gt; boundary_flux_tendsto_zero hβ,
+    huniq,
+    ⟨z, by linarith [(abs_lt.mp hzim).1, hstrip.1],
+      by linarith [(abs_lt.mp hzim).2, hstrip.2], hgz⟩⟩</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>radius</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/FourierPerturbationStability.lean#L756">Quellcode auf GitHub (<code>a601fe8#L756</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json"><code>certificate_v5.json</code></a>
+    <a href="../research-audit/logs/replay-v5.json"><code>replay-v5.json</code></a>
+    <a href="../data/proof-atlas/review/green-v5-extended_green_nogo_theorem.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v5-extended_green_nogo_theorem.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../proofs/green-v5-perturbation.html">Modulübersicht</a>
+    <a href="../green-v5.html">Green-Labor V5</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v5-rouche_unique_simple_zero.html">← rouche_unique_simple_zero</a>
+  <a href="../green-v5.html">↑ Alle Theoreme (Rev 5)</a>
+  <a href="green-v5-laguerre_violation_persists_small_delta.html">laguerre_violation_persists_small_delta →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>FourierPerturbationStability.lean</code> (10)</h2>
+  <div class="gv6-mod-pills"><a href="green-v5-KB_le.html">KB_le</a> <a href="green-v5-KB_half_lt_four.html">KB_half_lt_four</a> <a href="green-v5-fourierProfile_perturbation_bound.html">fourierProfile_perturbation_bound</a> <a href="green-v5-fourierProfile_tendstoUniformlyOn.html">fourierProfile_tendstoUniformlyOn</a> <a href="green-v5-fourierProfile_differentiable.html">fourierProfile_differentiable</a> <a href="green-v5-circleIntegral_logDeriv_eq_of_rouche.html">circleIntegral_logDeriv_eq_of_rouche</a> <a href="green-v5-circleIntegral_logDeriv_eq_nat_mul.html">circleIntegral_logDeriv_eq_nat_mul</a> <a href="green-v5-rouche_unique_simple_zero.html">rouche_unique_simple_zero</a> <a href="green-v5-extended_green_nogo_theorem.html" aria-current="page">extended_green_nogo_theorem</a> <a href="green-v5-laguerre_violation_persists_small_delta.html">laguerre_violation_persists_small_delta</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

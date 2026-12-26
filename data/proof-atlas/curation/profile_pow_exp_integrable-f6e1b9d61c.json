@@ -1,0 +1,46 @@
+{
+  "id": "profile_pow_exp_integrable-f6e1b9d61c",
+  "fullName": "GreenV5.DoubleExp.profile_pow_exp_integrable",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "7639d6e274b834a8",
+  "fullSourceSha256": "7639d6e274b834a8465c7d4d1bca1775b5d6f434cdc9e30b6ce9257969c996e6",
+  "detailPage": {
+    "path": "proofs/green-v5-profile_pow_exp_integrable.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-profile_pow_exp_integrable.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-profile_pow_exp_integrable.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus DoubleExponentialCountermodel.lean (Doppelt exp. Profil): Moment integrability for all k : ℕ, B : ℝ, δ ≥ 0.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `profile_pow_exp_integrable` mit `GreenV5.DoubleExp.profile_pow_exp_integrable {b d B` und Zielaussage `ℝ} (hd : 0 ≤ d) (k : ℕ) :\n  MeasureTheory.Integrable (fun t => |t| ^ k * GreenV5.DoubleExp.profile b d t * Real.exp (B * |t|))\n    MeasureTheory.volume`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: profile.",
+    "Beweiskern in Lean 4 (DoubleExponentialCountermodel.lean): `Integrable (fun t : ℝ => |t| ^ k * profile b d t * Real.exp (B * |t|)) := by | let M := |B| + 1 | have hshift_int : ∀ μ : ℝ, Integrable (fun t : ℝ => Real.exp (-(t - μ) ^ 2 + M ^ 2 / 4)) := by`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/DoubleExponentialCountermodel.lean Zeile 477 (Commit a601fe8), lean.txt und leanchecker Exit 0. Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-profile_pow_exp_integrable.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-profile_pow_exp_integrable.md",
+    "goldSet": "data/proof-atlas/review/green-v5-profile_pow_exp_integrable.csv"
+  }
+}

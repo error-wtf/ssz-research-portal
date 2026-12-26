@@ -1,0 +1,46 @@
+{
+  "id": "exists_moebius_re_iff_modulus-319d615552",
+  "fullName": "GreenV6.MoebiusNoGo.exists_moebius_re_iff_modulus",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "56e7b3c948708fd8",
+  "fullSourceSha256": "56e7b3c948708fd879b79ac2bd9e2e9870ae3656b9c4c30bbe86a0c1ae651607",
+  "detailPage": {
+    "path": "proofs/green-v6-exists_moebius_re_iff_modulus.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-exists_moebius_re_iff_modulus.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-exists_moebius_re_iff_modulus.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Punktweises Rotations-No-Go: Es existiert genau dann ein M ≠ 0 mit Re(MZ) > |M|D, wenn bereits das rotationsinvariante Betragskriterium |Z| > D erfüllt ist.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `exists_moebius_re_iff_modulus` mit `GreenV6.MoebiusNoGo.exists_moebius_re_iff_modulus {Z` und Zielaussage `ℂ} {D : ℝ} (hD : 0 ≤ D) : (∃ M, ‖M‖ * D < (M * Z).re) ↔ D < ‖Z‖`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: moebius_re_implies_modulus.",
+    "Beweiskern in Lean 4 (MoebiusRotationNoGo.lean): `(∃ M : ℂ, ‖M‖ * D < (M * Z).re) ↔ D < ‖Z‖ := by | constructor | · rintro ⟨M, hM⟩; exact (moebius_re_implies_modulus hD hM).2`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Punktweise Phasenrotation überwindet niemals das Betragskriterium |Z| > D. Intervallbox-Vergleich siehe certificate_v6.json.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/MoebiusRotationNoGo.lean Zeile 83 (Commit be9a340), lean.txt und leanchecker Exit 0. Punktweise Phasenrotation überwindet niemals das Betragskriterium |Z| > D. Intervallbox-Vergleich siehe certificate_v6.json.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-exists_moebius_re_iff_modulus.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-exists_moebius_re_iff_modulus.md",
+    "goldSet": "data/proof-atlas/review/green-v6-exists_moebius_re_iff_modulus.csv"
+  }
+}

@@ -93,7 +93,7 @@ theorem γ? : True := by trivial
 
     def test_branch_tree_filter_and_remote_only_blobs(self):
         main = INVENTORY["tree_entries"](REPO, "main")
-        self.assertEqual(len(main), 2463)
+        self.assertEqual(len(main), 2480)
         remote = INVENTORY["tree_entries"](REPO, "refs/remotes/origin/research/prime-inversion-traversal")
         main_blobs = {blob for blob, _ in main}
         new_paths = sorted(path for blob, path in remote if blob not in main_blobs)

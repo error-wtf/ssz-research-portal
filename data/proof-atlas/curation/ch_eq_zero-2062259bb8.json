@@ -1,0 +1,46 @@
+{
+  "id": "ch_eq_zero-2062259bb8",
+  "fullName": "GreenV6.CoupledTrap.cH_eq_zero",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "08c3f34353ca05c0",
+  "fullSourceSha256": "08c3f34353ca05c0f30f5e24d53be5b5ea7fca079596a4d71d67ab217aa3878e",
+  "detailPage": {
+    "path": "proofs/green-v6-cH_eq_zero.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-cH_eq_zero.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-cH_eq_zero.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus MoebiusCoupledTrapezoid.lean (Gekoppelte Trapez-Summe): Exact finite Möbius cancellation: c_H(n) = 0 for all 1 < n ≤ H.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `cH_eq_zero` mit `GreenV6.CoupledTrap.cH_eq_zero {H n` und Zielaussage `ℕ} (hn1 : 1 < n) (hnH : n ≤ H) : GreenV6.CoupledTrap.cH H n = 0`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: cH.",
+    "Beweiskern in Lean 4 (MoebiusCoupledTrapezoid.lean): `unfold cH | have heq : (∑ d ∈ Finset.Icc 1 H, if d ∣ n then ArithmeticFunction.moebius d else 0) = | ∑ d ∈ n.divisors, ArithmeticFunction.moebius d := by`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Exakte algebraische Identität vor jeder Restgliedabschätzung; beweist noch keine globale RH-Schranke.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/MoebiusCoupledTrapezoid.lean Zeile 47 (Commit be9a340), lean.txt und leanchecker Exit 0. Exakte algebraische Identität vor jeder Restgliedabschätzung; beweist noch keine globale RH-Schranke.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-cH_eq_zero.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-cH_eq_zero.md",
+    "goldSet": "data/proof-atlas/review/green-v6-cH_eq_zero.csv"
+  }
+}

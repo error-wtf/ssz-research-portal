@@ -1,0 +1,46 @@
+{
+  "id": "ratio_dichotomy_lt_two_pi-6e396a8643",
+  "fullName": "GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "793373dcec4b7374",
+  "fullSourceSha256": "793373dcec4b7374f3cc41a0c89d1567534c190cb53a8a6ef400108fbdc98d69",
+  "detailPage": {
+    "path": "proofs/green-v5-ratio_dichotomy_lt_two_pi.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-ratio_dichotomy_lt_two_pi.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-ratio_dichotomy_lt_two_pi.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `ratio_dichotomy_lt_two_pi` im Modul `ArithmeticThetaSeparation.lean` (Arithmetik & Dichotomie). Charakteristische Signatur: `GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi {b d`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `ratio_dichotomy_lt_two_pi` mit `GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi {b d` und Zielaussage `ℝ} (hd0 : 0 ≤ d) (hd1 : d < 2 * Real.pi) :\n  Filter.Tendsto (fun t => GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t) Filter.atTop Filter.atTop`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: profile.",
+    "Beweiskern in Lean 4 (ArithmeticThetaSeparation.lean): `Tendsto (fun t : ℝ => GreenV5.DoubleExp.profile b d t / thetaR t) atTop atTop := by | have hc : 0 < Real.pi - d / 2 := by linarith | have hpoly : Tendsto (fun t : ℝ =>`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/ArithmeticThetaSeparation.lean Zeile 1045 (Commit a601fe8), lean.txt und leanchecker Exit 0. Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-ratio_dichotomy_lt_two_pi.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-ratio_dichotomy_lt_two_pi.md",
+    "goldSet": "data/proof-atlas/review/green-v5-ratio_dichotomy_lt_two_pi.csv"
+  }
+}

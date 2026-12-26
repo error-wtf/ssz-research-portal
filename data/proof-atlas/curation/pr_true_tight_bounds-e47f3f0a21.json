@@ -1,0 +1,46 @@
+{
+  "id": "pr_true_tight_bounds-e47f3f0a21",
+  "fullName": "GreenV6.LogSlope.pR_true_tight_bounds",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "4fd0c25734a9117f",
+  "fullSourceSha256": "4fd0c25734a9117f222893bd86b3bba014817fed97b0d2095de5b4d201c6542a",
+  "detailPage": {
+    "path": "proofs/green-v6-pR_true_tight_bounds.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-pR_true_tight_bounds.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-pR_true_tight_bounds.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `pR_true_tight_bounds` im Modul `LogSlopeInterpolation.lean` (p_R-Interpolation). Charakteristische Signatur: `GreenV6.LogSlope.pR_true_tight_bounds {t`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `pR_true_tight_bounds` mit `GreenV6.LogSlope.pR_true_tight_bounds {t` und Zielaussage `ℝ} (ht : 50 ≤ t) :\n  5 * Real.exp (2 * t) ≤ GreenV6.ThetaTail.pR_true t ∧\n    GreenV6.ThetaTail.pR_true t ≤ 7 * Real.exp (2 * t) ∧\n      11 * Real.exp (2 * t) ≤ deriv GreenV6.ThetaTail.pR_true t ∧\n        deriv GreenV6.T`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: pR_true.",
+    "Beweiskern in Lean 4 (LogSlopeInterpolation.lean): `5 * Real.exp (2 * t) ≤ pR_true t ∧ pR_true t ≤ 7 * Real.exp (2 * t) ∧ | 11 * Real.exp (2 * t) ≤ deriv pR_true t ∧ deriv pR_true t ≤ 14 * Real.exp (2 * t) ∧ | 24 * Real.exp (2 * t) ≤ deriv (deriv pR_true) t ∧ deriv (deriv pR_true) t ≤ 27 * R`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/LogSlopeInterpolation.lean Zeile 167 (Commit be9a340), lean.txt und leanchecker Exit 0. C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-pR_true_tight_bounds.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-pR_true_tight_bounds.md",
+    "goldSet": "data/proof-atlas/review/green-v6-pR_true_tight_bounds.csv"
+  }
+}

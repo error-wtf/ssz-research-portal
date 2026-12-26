@@ -1,0 +1,46 @@
+{
+  "id": "fourierprofile_zero_sphere_lower-fcfe73c1f2",
+  "fullName": "GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "852d3f710bac0c6d",
+  "fullSourceSha256": "852d3f710bac0c6dad8aa37f2973dc73a8d429c45262a8d74d8cdf0a1adbade2",
+  "detailPage": {
+    "path": "proofs/green-v5-fourierProfile_zero_sphere_lower.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-fourierProfile_zero_sphere_lower.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-fourierProfile_zero_sphere_lower.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus GaussianCoshCountermodel.lean (Fourier & Laguerre): **Explicit lower bound on sphere (alpha0 b) (radius b)**: margin b ≤ ‖F_{b,0}(α)‖.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `fourierProfile_zero_sphere_lower` mit `GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower {b` und Zielaussage `ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) {α : ℂ}\n  (hα : α ∈ Metric.sphere (GreenV5.GaussianCosh.alpha0 b) (GreenV5.GaussianCosh.radius b)) :\n  GreenV5.GaussianCosh.margin b ≤ ‖GreenV5.GaussianCosh.fourierProfile b 0 α‖`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: alpha0.",
+    "Beweiskern in Lean 4 (GaussianCoshCountermodel.lean): `{α : ℂ} (hα : α ∈ Metric.sphere (alpha0 b) (radius b)) : | margin b ≤ ‖fourierProfile b 0 α‖ := by | rw [fourierProfile_zero_eq]; unfold F0_closed margin`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Konstruierte nichtreelle Fourier-Nullstelle bei α₀ = 20π + ib; widerlegt nicht RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/GaussianCoshCountermodel.lean Zeile 378 (Commit a601fe8), lean.txt und leanchecker Exit 0. Konstruierte nichtreelle Fourier-Nullstelle bei α₀ = 20π + ib; widerlegt nicht RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-fourierProfile_zero_sphere_lower.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-fourierProfile_zero_sphere_lower.md",
+    "goldSet": "data/proof-atlas/review/green-v5-fourierProfile_zero_sphere_lower.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "h_plus_and_h_minus_glue_posdef-28313b5d51",
+  "fullName": "GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "831d828f1bb7b66e",
+  "fullSourceSha256": "831d828f1bb7b66ec5ce2ef2a6132001e0df369424cc8764af70dc4764db0557",
+  "detailPage": {
+    "path": "proofs/green-v6-H_plus_and_H_minus_glue_posDef.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-H_plus_and_H_minus_glue_posDef.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-H_plus_and_H_minus_glue_posDef.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `H_plus_and_H_minus_glue_posDef` im Modul `GluedGreenPositivity.lean` (Verklebte Green-Positivität). Charakteristische Signatur: `GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef {b R β t C`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `H_plus_and_H_minus_glue_posDef` mit `GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef {b R β t C` und Zielaussage `ℝ} (Phi_val : ℝ) (hR : GreenV6.GluedPos.R0_green ≤ R)\n  (hβ0 : 0 < β) (hβ1 : β ≤ 1 / 2) (ht : 0 < t) :\n  have q := Real.exp (2 * (Phi_val + C) - 2 * β * t);\n  have P := GreenV6.GluedPos.P_glue b R t;\n  have T := GreenV6.`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: R0_green.",
+    "Beweiskern in Lean 4 (GluedGreenPositivity.lean): `(hR : R0_green ≤ R) (hβ0 : 0 < β) (hβ1 : β ≤ 1 / 2) (ht : 0 < t) : | let q := Real.exp (2 * (Phi_val + C) - 2 * β * t) | let P := P_glue b R t`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Gilt für alle R ≥ R₀_green (analytische Schranke ≈ 174.41) mit ursprünglicher Korrektur A = 10, L = 1.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/GluedGreenPositivity.lean Zeile 178 (Commit be9a340), lean.txt und leanchecker Exit 0. Gilt für alle R ≥ R₀_green (analytische Schranke ≈ 174.41) mit ursprünglicher Korrektur A = 10, L = 1.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-H_plus_and_H_minus_glue_posDef.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-H_plus_and_H_minus_glue_posDef.md",
+    "goldSet": "data/proof-atlas/review/green-v6-H_plus_and_H_minus_glue_posDef.csv"
+  }
+}

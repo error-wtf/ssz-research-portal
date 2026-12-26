@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Formale Aussage aus GluedGreenPositivity.lean (Verklebte Green-Positivität): Exact identity T_R(t) = 2 p_R(t) - q_R(t) - q_R&#x27;(t) / q_R(t) for R ≥ 100, t ≥ ">
+<title>T_glue_eq · Green V6 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v6.html">Green-Labor V6</a><span aria-hidden="true">→</span><a href="../green-v6.html#qpt">GluedGreenPositivity.lean</a><span aria-hidden="true">→</span><span aria-current="page">T_glue_eq</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 6 · GluedGreenPositivity.lean</span>
+  <h1><code>T_glue_eq</code></h1>
+  <p class="lead">Formale Aussage aus GluedGreenPositivity.lean (Verklebte Green-Positivität): Exact identity T_R(t) = 2 p_R(t) - q_R(t) - q_R&#x27;(t) / q_R(t) for R ≥ 100, t ≥ R.</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV6.GluedPos.T_glue_eq</code></span>
+    <span><strong>Commit:</strong> <code>be9a340</code></span>
+    <span><strong>Zeile:</strong> 89</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (Verklebte Green-Positivität)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu T_glue_eq" data-gv-plot="{&quot;mode&quot;: &quot;glued_q_and_T&quot;, &quot;xMin&quot;: 2, &quot;xMax&quot;: 6, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Übergangsradius R&quot;, &quot;min&quot;: 2, &quot;max&quot;: 4, &quot;step&quot;: 0.2, &quot;val&quot;: 2.5, &quot;seriesLabels&quot;: [&quot;T_R(t)&quot;, &quot;27t&quot;, &quot;38t − 175&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Übergangsradius R <span class="val">2.5</span><input type="range" min="2" max="4" step="0.2" value="2.5"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>GluedGreenPositivity.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `T_glue_eq` mit `GreenV6.GluedPos.T_glue_eq {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  GreenV6.GluedPos.T_glue b R t =
+    2 * GreenV6.LogSlope.pR_glue b R t - GreenV6.LogSlope.qR_glue b R t -
+      deriv (GreenV6.LogSlope.qR_glue b R) t / GreenV6.LogSlope.qR_glue b R t`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: T_glue.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (GluedGreenPositivity.lean): `T_glue b R t = 2 * pR_glue b R t - qR_glue b R t - deriv (qR_glue b R) t / qR_glue b R t := by | have ht0 : 0 &lt; t := by linarith | have hp_pos : 0 &lt; pR_glue b R t := pR_glue_pos ht0`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV6.GluedPos.T_glue_eq {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  GreenV6.GluedPos.T_glue b R t =
+    2 * GreenV6.LogSlope.pR_glue b R t - GreenV6.LogSlope.qR_glue b R t -
+      deriv (GreenV6.LogSlope.qR_glue b R) t / GreenV6.LogSlope.qR_glue b R t</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem T_glue_eq {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+    T_glue b R t = 2 * pR_glue b R t - qR_glue b R t - deriv (qR_glue b R) t / qR_glue b R t := by
+  have ht0 : 0 &lt; t := by linarith
+  have hp_pos : 0 &lt; pR_glue b R t := pR_glue_pos ht0
+  have hq_lo := (qR_glue_bounds (b := b) hR ht).1
+  have hq_pos : 0 &lt; qR_glue b R t := lt_of_lt_of_le (div_pos c_consts_pos.1 (by linarith)) hq_lo
+  have hP_ev : P_glue b R =ᶠ[nhds t] fun u =&gt; pR_glue b R u * qR_glue b R u := by
+    filter_upwards [isOpen_Ioi.mem_nhds ht0] with u hu
+    exact P_glue_eq_p_mul_q hu
+  have hp_cd : DifferentiableAt ℝ (pR_glue b R) t :=
+    ((pR_glue_contDiff (b := b) hR).of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)).differentiable (by simp) t
+  have hq_cd : DifferentiableAt ℝ (qR_glue b R) t := by
+    have hp&#x27;_cd_all : ContDiff ℝ ∞ (deriv (pR_glue b R)) :=
+      contDiff_infty.mpr fun n =&gt;
+        ContDiff.deriv&#x27; (n := n)
+          ((pR_glue_contDiff (b := b) hR).of_le (by exact_mod_cast le_top : ((n + 1 : ℕ) : WithTop ℕ∞) ≤ ∞))
+    have hp&#x27;_cd : DifferentiableAt ℝ (deriv (pR_glue b R)) t :=
+      (hp&#x27;_cd_all.of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)).differentiable (by simp) t
+    exact hp&#x27;_cd.div hp_cd hp_pos.ne&#x27;
+  have hPd : HasDerivAt (P_glue b R)
+      (deriv (pR_glue b R) t * qR_glue b R t + pR_glue b R t * deriv (qR_glue b R) t) t :=
+    (hp_cd.hasDerivAt.mul hq_cd.hasDerivAt).congr_of_eventuallyEq hP_ev
+  unfold T_glue
+  rw [hPd.deriv, P_glue_eq_p_mul_q ht0]
+  have hp&#x27; : deriv (pR_glue b R) t = pR_glue b R t * qR_glue b R t := by
+    unfold qR_glue; exact (mul_div_cancel₀ _ hp_pos.ne&#x27;).symm
+  rw [hp&#x27;]
+  field_simp [hp_pos.ne&#x27;, hq_pos.ne&#x27;]
+  ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>T_glue</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>831d828f1bb7b66ec5ce2ef2a6132001e0df369424cc8764af70dc4764db0557</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Gilt für alle R ≥ R₀_green (analytische Schranke ≈ 174.41) mit ursprünglicher Korrektur A = 10, L = 1. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/GluedGreenPositivity.lean#L89">Quellcode auf GitHub (<code>be9a340#L89</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/certificate_v6.json"><code>certificate_v6.json</code></a>
+    <a href="../research-audit/logs/replay-v6.json"><code>replay-v6.json</code></a>
+    <a href="../data/proof-atlas/review/green-v6-T_glue_eq.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v6-T_glue_eq.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../green-v6.html#qpt">Modulübersicht</a>
+    <a href="../green-v6.html">Green-Labor V6</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v6-P_glue_lt_22.html">← P_glue_lt_22</a>
+  <a href="../green-v6.html">↑ Alle Theoreme (Rev 6)</a>
+  <a href="green-v6-T_glue_ge_38t.html">T_glue_ge_38t →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>GluedGreenPositivity.lean</code> (12)</h2>
+  <div class="gv6-mod-pills"><a href="green-v6-R0_green_ge_100.html">R0_green_ge_100</a> <a href="green-v6-R0_green_gt_margin.html">R0_green_gt_margin</a> <a href="green-v6-P_glue_eq_P0.html">P_glue_eq_P0</a> <a href="green-v6-T_glue_eq_T0.html">T_glue_eq_T0</a> <a href="green-v6-P_glue_eq_p_mul_q.html">P_glue_eq_p_mul_q</a> <a href="green-v6-P_glue_pos.html">P_glue_pos</a> <a href="green-v6-P_glue_lt_22.html">P_glue_lt_22</a> <a href="green-v6-T_glue_eq.html" aria-current="page">T_glue_eq</a> <a href="green-v6-T_glue_ge_38t.html">T_glue_ge_38t</a> <a href="green-v6-T_glue_gt_27t.html">T_glue_gt_27t</a> <a href="green-v6-G_beta_glue_pos_all.html">G_beta_glue_pos_all</a> <a href="green-v6-H_plus_and_H_minus_glue_posDef.html">H_plus_and_H_minus_glue_posDef</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

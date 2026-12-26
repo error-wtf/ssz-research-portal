@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geprüftes Lean-4-Resultat `pR_glue_eq_pR_true` im Modul `LogSlopeInterpolation.lean` (p_R-Interpolation). Charakteristische Signatur: `GreenV6.LogSlope.pR_">
+<title>pR_glue_eq_pR_true · Green V6 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v6.html">Green-Labor V6</a><span aria-hidden="true">→</span><a href="../green-v6.html#gluing">LogSlopeInterpolation.lean</a><span aria-hidden="true">→</span><span aria-current="page">pR_glue_eq_pR_true</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 6 · LogSlopeInterpolation.lean</span>
+  <h1><code>pR_glue_eq_pR_true</code></h1>
+  <p class="lead">Geprüftes Lean-4-Resultat `pR_glue_eq_pR_true` im Modul `LogSlopeInterpolation.lean` (p_R-Interpolation). Charakteristische Signatur: `GreenV6.LogSlope.pR_glue_eq_pR_true {b R t`. Stützt sich auf 1 direkte interne Baustein(e).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV6.LogSlope.pR_glue_eq_pR_true</code></span>
+    <span><strong>Commit:</strong> <code>be9a340</code></span>
+    <span><strong>Zeile:</strong> 310</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (p_R-Interpolation)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu pR_glue_eq_pR_true" data-gv-plot="{&quot;mode&quot;: &quot;log_slope_glue&quot;, &quot;xMin&quot;: 0.5, &quot;xMax&quot;: 9, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Übergangsradius R&quot;, &quot;min&quot;: 2, &quot;max&quot;: 5, &quot;step&quot;: 0.2, &quot;val&quot;: 3.0, &quot;seriesLabels&quot;: [&quot;log₁₀ p_R,glue(t)&quot;, &quot;log₁₀ p₀(t)&quot;, &quot;log₁₀ p_R(t)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Übergangsradius R <span class="val">3.0</span><input type="range" min="2" max="5" step="0.2" value="3.0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>LogSlopeInterpolation.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `pR_glue_eq_pR_true` mit `GreenV6.LogSlope.pR_glue_eq_pR_true {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ t) :
+  GreenV6.LogSlope.pR_glue b R t = GreenV6.ThetaTail.pR_true t`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: pR_glue.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (LogSlopeInterpolation.lean): `pR_glue b R t = pR_true t := by | rw [pR_glue_eq_exp hR (by linarith)] | have hχ : chiR R t = 1 := chiR_one_of_ge (by linarith) ht`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV6.LogSlope.pR_glue_eq_pR_true {b R t : ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ t) :
+  GreenV6.LogSlope.pR_glue b R t = GreenV6.ThetaTail.pR_true t</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem pR_glue_eq_pR_true {b R t : ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ t) :
+    pR_glue b R t = pR_true t := by
+  rw [pR_glue_eq_exp hR (by linarith)]
+  have hχ : chiR R t = 1 := chiR_one_of_ge (by linarith) ht
+  have hpR : 0 &lt; pR_true t := pR_true_pos_ge50 (by linarith)
+  simp [hχ, Real.exp_log hpR]</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (1):</strong> <code>pR_glue</code></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>4fd0c25734a9117f222893bd86b3bba014817fed97b0d2095de5b4d201c6542a</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/LogSlopeInterpolation.lean#L310">Quellcode auf GitHub (<code>be9a340#L310</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/certificate_v6.json"><code>certificate_v6.json</code></a>
+    <a href="../research-audit/logs/replay-v6.json"><code>replay-v6.json</code></a>
+    <a href="../data/proof-atlas/review/green-v6-pR_glue_eq_pR_true.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v6-pR_glue_eq_pR_true.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../green-v6.html#gluing">Modulübersicht</a>
+    <a href="../green-v6.html">Green-Labor V6</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v6-pR_glue_eq_exp.html">← pR_glue_eq_exp</a>
+  <a href="../green-v6.html">↑ Alle Theoreme (Rev 6)</a>
+  <a href="green-v6-pR_glue_eq_rpow.html">pR_glue_eq_rpow →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>LogSlopeInterpolation.lean</code> (32)</h2>
+  <div class="gv6-mod-pills"><a href="green-v6-chiR_contDiff.html">chiR_contDiff</a> <a href="green-v6-chiR_nonneg.html">chiR_nonneg</a> <a href="green-v6-chiR_le_one.html">chiR_le_one</a> <a href="green-v6-chiR_zero_of_le.html">chiR_zero_of_le</a> <a href="green-v6-chiR_one_of_ge.html">chiR_one_of_ge</a> <a href="green-v6-chiR_monotone.html">chiR_monotone</a> <a href="green-v6-hasDerivAt_chiR.html">hasDerivAt_chiR</a> <a href="green-v6-deriv_chiR_nonneg.html">deriv_chiR_nonneg</a> <a href="green-v6-deriv_chiR_zero_of_lt.html">deriv_chiR_zero_of_lt</a> <a href="green-v6-deriv_chiR_zero_of_gt.html">deriv_chiR_zero_of_gt</a> <a href="green-v6-hasDerivAt_deriv_chiR.html">hasDerivAt_deriv_chiR</a> <a href="green-v6-deriv_chi_bound.html">deriv_chi_bound</a> <a href="green-v6-deriv2_chi_bound.html">deriv2_chi_bound</a> <a href="green-v6-deriv_chiR_le.html">deriv_chiR_le</a> <a href="green-v6-deriv2_chiR_abs_le.html">deriv2_chiR_abs_le</a> <a href="green-v6-exp_neg_two_mul_10_27.html">exp_neg_two_mul_10_27</a> <a href="green-v6-pR_true_tight_bounds.html">pR_true_tight_bounds</a> <a href="green-v6-pR_true_pos_ge50.html">pR_true_pos_ge50</a> <a href="green-v6-pR_true_gt_p0.html">pR_true_gt_p0</a> <a href="green-v6-log_pR_div_p0_bounds.html">log_pR_div_p0_bounds</a> <a href="green-v6-pR_ratio_bounds.html">pR_ratio_bounds</a> <a href="green-v6-pR_ratio_deriv_abs_le.html">pR_ratio_deriv_abs_le</a> <a href="green-v6-pR_glue_eq_p0.html">pR_glue_eq_p0</a> <a href="green-v6-pR_glue_eq_exp.html">pR_glue_eq_exp</a> <a href="green-v6-pR_glue_eq_pR_true.html" aria-current="page">pR_glue_eq_pR_true</a> <a href="green-v6-pR_glue_eq_rpow.html">pR_glue_eq_rpow</a> <a href="green-v6-pR_glue_pos.html">pR_glue_pos</a> <a href="green-v6-pR_glue_ge_p0.html">pR_glue_ge_p0</a> <a href="green-v6-pR_glue_contDiff.html">pR_glue_contDiff</a> <a href="green-v6-qR_glue_eq.html">qR_glue_eq</a> <a href="green-v6-c_consts_pos.html">c_consts_pos</a> <a href="green-v6-qR_glue_bounds.html">qR_glue_bounds</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

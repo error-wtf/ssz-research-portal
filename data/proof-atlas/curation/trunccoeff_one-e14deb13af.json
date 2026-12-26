@@ -1,0 +1,46 @@
+{
+  "id": "trunccoeff_one-e14deb13af",
+  "fullName": "GreenV5.Arithmetic.truncCoeff_one",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "793373dcec4b7374",
+  "fullSourceSha256": "793373dcec4b7374f3cc41a0c89d1567534c190cb53a8a6ef400108fbdc98d69",
+  "detailPage": {
+    "path": "proofs/green-v5-truncCoeff_one.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-truncCoeff_one.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-truncCoeff_one.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus ArithmeticThetaSeparation.lean (Arithmetik & Dichotomie): Constant term c_{H,N}(1) = 1 for H ≥ 1, N ≥ 1.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `truncCoeff_one` mit `GreenV5.Arithmetic.truncCoeff_one {H N` und Zielaussage `ℕ} (hH : 1 ≤ H) (hN : 1 ≤ N) : GreenV5.Arithmetic.truncCoeff H N 1 = 1`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: truncCoeff.",
+    "Beweiskern in Lean 4 (ArithmeticThetaSeparation.lean): `truncCoeff H N 1 = 1 := by | unfold truncCoeff | rw [Finset.sum_eq_single 1]`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/ArithmeticThetaSeparation.lean Zeile 747 (Commit a601fe8), lean.txt und leanchecker Exit 0. Der klassische Primzahlsatz (PNT) ist bereits bewiesen. Offen bleiben T_*(X) ≥ −C_ε X^{-1/2+ε}, Mertens-Schranken, A11-DIRECT/elemT und RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-truncCoeff_one.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-truncCoeff_one.md",
+    "goldSet": "data/proof-atlas/review/green-v5-truncCoeff_one.csv"
+  }
+}

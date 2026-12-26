@@ -1,0 +1,46 @@
+{
+  "id": "fourierprofile_perturbation_bound-9d94d43843",
+  "fullName": "GreenV5.Perturbation.fourierProfile_perturbation_bound",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "d3a047cc343d208d",
+  "fullSourceSha256": "d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46",
+  "detailPage": {
+    "path": "proofs/green-v5-fourierProfile_perturbation_bound.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-fourierProfile_perturbation_bound.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-fourierProfile_perturbation_bound.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `fourierProfile_perturbation_bound` im Modul `FourierPerturbationStability.lean` (Rouché & No-Go). Charakteristische Signatur: `GreenV5.Perturbation.fourierProfile_perturbation_bound {b d B`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `fourierProfile_perturbation_bound` mit `GreenV5.Perturbation.fourierProfile_perturbation_bound {b d B` und Zielaussage `ℝ} (hd : 0 ≤ d) {α : ℂ} (hα : |α.im| ≤ B) :\n  ‖GreenV5.GaussianCosh.fourierProfile b d α - GreenV5.GaussianCosh.fourierProfile b 0 α‖ ≤\n    d * GreenV5.Perturbation.KB b B`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: fourierProfile.",
+    "Beweiskern in Lean 4 (FourierPerturbationStability.lean): `{α : ℂ} (hα : |α.im| ≤ B) : | ‖fourierProfile b d α - fourierProfile b 0 α‖ ≤ d * KB b B := by | unfold fourierProfile KB`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/FourierPerturbationStability.lean Zeile 220 (Commit a601fe8), lean.txt und leanchecker Exit 0. Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-fourierProfile_perturbation_bound.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-fourierProfile_perturbation_bound.md",
+    "goldSet": "data/proof-atlas/review/green-v5-fourierProfile_perturbation_bound.csv"
+  }
+}

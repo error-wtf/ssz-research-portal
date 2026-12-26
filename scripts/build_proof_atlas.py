@@ -36,7 +36,7 @@ def get_commit(repo: Path) -> str:
 
 def classify_domain(rel: str) -> str:
     low = rel.lower()
-    if "rh_a11" in low or "riemann" in low or "prime" in low or "zeta" in low or "ptatg" in low or "moebius" in low:
+    if "rh_a11" in low or "rh-green" in low or "riemann" in low or "prime" in low or "zeta" in low or "ptatg" in low or "moebius" in low:
         return "rh"
     if "v26_sagnacclosure" in low or "v25" in low or "sagnac" in low or "euler" in low or "diophant" in low:
         return "ssz-v26-v27"
@@ -330,9 +330,9 @@ def legacy_main() -> None:
                 if k:
                     quittung_mods[k] = entry
 
-    # Collect ALL own Lean files across eigen/, forschung/, and projekte/ (excluding third-party/ & quellen/)
+    # Collect ALL own Lean files across eigen/, forschung/, projekte/, and docs/rh-green-v{4,5,6}/ (excluding third-party/ & quellen/)
     lean_paths: list[Path] = []
-    for root_name in ("eigen", "forschung", "projekte"):
+    for root_name in ("eigen", "forschung", "projekte", "docs/rh-green-v4", "docs/rh-green-v5", "docs/rh-green-v6"):
         root_dir = BEWEISE / root_name
         if not root_dir.exists():
             continue

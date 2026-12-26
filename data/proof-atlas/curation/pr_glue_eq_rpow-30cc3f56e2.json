@@ -1,0 +1,46 @@
+{
+  "id": "pr_glue_eq_rpow-30cc3f56e2",
+  "fullName": "GreenV6.LogSlope.pR_glue_eq_rpow",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "4fd0c25734a9117f",
+  "fullSourceSha256": "4fd0c25734a9117f222893bd86b3bba014817fed97b0d2095de5b4d201c6542a",
+  "detailPage": {
+    "path": "proofs/green-v6-pR_glue_eq_rpow.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-pR_glue_eq_rpow.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-pR_glue_eq_rpow.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `pR_glue_eq_rpow` im Modul `LogSlopeInterpolation.lean` (p_R-Interpolation). Charakteristische Signatur: `GreenV6.LogSlope.pR_glue_eq_rpow {b R t`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `pR_glue_eq_rpow` mit `GreenV6.LogSlope.pR_glue_eq_rpow {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) (ht : R / 2 < t) :\n  GreenV6.LogSlope.pR_glue b R t =\n    GreenV6.ThetaTail.p0 b t ^ (1 - GreenV6.LogSlope.chiR R t) * GreenV6.ThetaTail.pR_true t ^ GreenV6.LogSlope.chiR R t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: pR_glue.",
+    "Beweiskern in Lean 4 (LogSlopeInterpolation.lean): `pR_glue b R t = (p0 b t) ^ (1 - chiR R t) * (pR_true t) ^ (chiR R t) := by | rw [pR_glue_eq_exp hR ht, Real.exp_add] | have hp0 : 0 < p0 b t := p0_pos (by linarith)`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/LogSlopeInterpolation.lean Zeile 317 (Commit be9a340), lean.txt und leanchecker Exit 0. C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-pR_glue_eq_rpow.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-pR_glue_eq_rpow.md",
+    "goldSet": "data/proof-atlas/review/green-v6-pR_glue_eq_rpow.csv"
+  }
+}

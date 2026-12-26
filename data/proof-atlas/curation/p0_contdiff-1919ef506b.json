@@ -1,0 +1,46 @@
+{
+  "id": "p0_contdiff-1919ef506b",
+  "fullName": "GreenV6.ThetaTail.p0_contDiff",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "67bc00027657a1b6",
+  "fullSourceSha256": "67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1",
+  "detailPage": {
+    "path": "proofs/green-v6-p0_contDiff.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-p0_contDiff.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-p0_contDiff.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `p0_contDiff` im Modul `ExactThetaTailGluing.lean` (θ_R-Faktorisierung). Charakteristische Signatur: `GreenV6.ThetaTail.p0_contDiff (b`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `p0_contDiff` mit `GreenV6.ThetaTail.p0_contDiff (b` und Zielaussage `ℝ) : ContDiff ℝ ⊤ (GreenV6.ThetaTail.p0 b)`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: p0.",
+    "Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `have heq : p0 b = fun u => 20 * u - cParam b * Real.sinh u / (1 + cParam b * Real.cosh u) := by | ext u; rw [p0_eq]; rfl | rw [heq]`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailGluing.lean Zeile 140 (Commit be9a340), lean.txt und leanchecker Exit 0. Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-p0_contDiff.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-p0_contDiff.md",
+    "goldSet": "data/proof-atlas/review/green-v6-p0_contDiff.csv"
+  }
+}

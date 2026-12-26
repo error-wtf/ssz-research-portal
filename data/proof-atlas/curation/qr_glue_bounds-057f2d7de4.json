@@ -1,0 +1,46 @@
+{
+  "id": "qr_glue_bounds-057f2d7de4",
+  "fullName": "GreenV6.LogSlope.qR_glue_bounds",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "4fd0c25734a9117f",
+  "fullSourceSha256": "4fd0c25734a9117f222893bd86b3bba014817fed97b0d2095de5b4d201c6542a",
+  "detailPage": {
+    "path": "proofs/green-v6-qR_glue_bounds.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-qR_glue_bounds.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-qR_glue_bounds.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Liefert die R-unabhängigen Schranken c₁/R ≤ q_R(t) ≤ c₂ und |q_R′(t)| ≤ c₃/R im gesamten Übergangsbereich R ≤ t ≤ 2R für alle R ≥ 100.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `qR_glue_bounds` mit `GreenV6.LogSlope.qR_glue_bounds {b R t` und Zielaussage `ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :\n  GreenV6.LogSlope.c1_const / R ≤ GreenV6.LogSlope.qR_glue b R t ∧\n    GreenV6.LogSlope.qR_glue b R t ≤ GreenV6.LogSlope.c2_const ∧\n      |deriv (GreenV6.LogSlope.qR_glue b R) t| ≤ GreenV`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: c1_const.",
+    "Beweiskern in Lean 4 (LogSlopeInterpolation.lean): `c1_const / R ≤ qR_glue b R t ∧ qR_glue b R t ≤ c2_const ∧ | |deriv (qR_glue b R) t| ≤ c3_const / R := by | have hRpos : 0 < R := by linarith`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/LogSlopeInterpolation.lean Zeile 426 (Commit be9a340), lean.txt und leanchecker Exit 0. C^∞-Übergang via Real.smoothTransition; explizit nicht global reell-analytisch.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-qR_glue_bounds.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-qR_glue_bounds.md",
+    "goldSet": "data/proof-atlas/review/green-v6-qR_glue_bounds.csv"
+  }
+}

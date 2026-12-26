@@ -1,0 +1,46 @@
+{
+  "id": "phi_strictconvexon-56bfe9ff80",
+  "fullName": "GreenV5.DoubleExp.Phi_strictConvexOn",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "7639d6e274b834a8",
+  "fullSourceSha256": "7639d6e274b834a8465c7d4d1bca1775b5d6f434cdc9e30b6ce9257969c996e6",
+  "detailPage": {
+    "path": "proofs/green-v5-Phi_strictConvexOn.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-Phi_strictConvexOn.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-Phi_strictConvexOn.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `Phi_strictConvexOn` im Modul `DoubleExponentialCountermodel.lean` (Doppelt exp. Profil). Charakteristische Signatur: `GreenV5.DoubleExp.Phi_strictConvexOn {b d`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `Phi_strictConvexOn` mit `GreenV5.DoubleExp.Phi_strictConvexOn {b d` und Zielaussage `ℝ} (hd : 0 ≤ d) : StrictConvexOn ℝ Set.univ (GreenV5.DoubleExp.Phi b d)`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: Phi.",
+    "Beweiskern in Lean 4 (DoubleExponentialCountermodel.lean): `StrictConvexOn ℝ Set.univ (Phi b d) := by | refine strictConvexOn_of_deriv2_pos convex_univ ?_ ?_ | · exact (continuous_iff_continuousAt.mpr`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/DoubleExponentialCountermodel.lean Zeile 399 (Commit a601fe8), lean.txt und leanchecker Exit 0. Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-Phi_strictConvexOn.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-Phi_strictConvexOn.md",
+    "goldSet": "data/proof-atlas/review/green-v5-Phi_strictConvexOn.csv"
+  }
+}

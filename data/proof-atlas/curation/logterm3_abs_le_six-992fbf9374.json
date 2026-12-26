@@ -1,0 +1,46 @@
+{
+  "id": "logterm3_abs_le_six-992fbf9374",
+  "fullName": "GreenV6.ThetaTail.logTerm3_abs_le_six",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "67bc00027657a1b6",
+  "fullSourceSha256": "67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1",
+  "detailPage": {
+    "path": "proofs/green-v6-logTerm3_abs_le_six.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-logTerm3_abs_le_six.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-logTerm3_abs_le_six.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus ExactThetaTailGluing.lean (θ_R-Faktorisierung): Uniform bound |L'''(t)| ≤ 6 for ALL t ∈ ℝ (strengthening 4|t| at large t).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `logTerm3_abs_le_six` mit `GreenV6.ThetaTail.logTerm3_abs_le_six (b t` und Zielaussage `ℝ) : |GreenV5.DoubleExp.logTerm3 b t| ≤ 6`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: logTerm3.",
+    "Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `set c := cParam b | have hc0 : 0 < c := cParam_pos b | have hu : 0 < 1 + c * Real.cosh t := denom_pos b t`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailGluing.lean Zeile 88 (Commit be9a340), lean.txt und leanchecker Exit 0. Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-logTerm3_abs_le_six.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-logTerm3_abs_le_six.md",
+    "goldSet": "data/proof-atlas/review/green-v6-logTerm3_abs_le_six.csv"
+  }
+}

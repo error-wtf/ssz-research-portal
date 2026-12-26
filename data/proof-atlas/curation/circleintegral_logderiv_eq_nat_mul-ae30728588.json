@@ -1,0 +1,46 @@
+{
+  "id": "circleintegral_logderiv_eq_nat_mul-ae30728588",
+  "fullName": "GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "d3a047cc343d208d",
+  "fullSourceSha256": "d3a047cc343d208de03ac747558d9700dda8897bd4e362f04e039d33735efe46",
+  "detailPage": {
+    "path": "proofs/green-v5-circleIntegral_logDeriv_eq_nat_mul.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-circleIntegral_logDeriv_eq_nat_mul.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-circleIntegral_logDeriv_eq_nat_mul.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `circleIntegral_logDeriv_eq_nat_mul` im Modul `FourierPerturbationStability.lean` (Rouché & No-Go). Charakteristische Signatur: `GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `circleIntegral_logDeriv_eq_nat_mul` mit `GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a` und Zielaussage `ℂ} {r : ℝ} (hr : 0 < r) (n : ℕ) (q : ℂ → ℂ) :\n  Differentiable ℂ q →\n    (∀ z ∈ Metric.sphere a r, q z ≠ 0) →\n      (∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), ∑ w ∈ hfin.toFinset, analyticOrderNatAt q `.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: finite_zeros_closedBall.",
+    "Beweiskern in Lean 4 (FourierPerturbationStability.lean): `∀ (n : ℕ) (q : ℂ → ℂ), Differentiable ℂ q → | (∀ z ∈ Metric.sphere a r, q z ≠ 0) → | (∀ (hfin : {z ∈ Metric.closedBall a r | q z = 0}.Finite),`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/FourierPerturbationStability.lean Zeile 466 (Commit a601fe8), lean.txt und leanchecker Exit 0. Beweist Nullstellenstabilität unter analytisch beschränkter Störung δ; keine numerische Parameteroptimierung.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_nat_mul.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_nat_mul.md",
+    "goldSet": "data/proof-atlas/review/green-v5-circleIntegral_logDeriv_eq_nat_mul.csv"
+  }
+}

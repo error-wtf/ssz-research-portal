@@ -1,0 +1,46 @@
+{
+  "id": "t_fn_gt_27-59326f9e78",
+  "fullName": "GreenV5.DoubleExp.T_fn_gt_27",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "7639d6e274b834a8",
+  "fullSourceSha256": "7639d6e274b834a8465c7d4d1bca1775b5d6f434cdc9e30b6ce9257969c996e6",
+  "detailPage": {
+    "path": "proofs/green-v5-T_fn_gt_27.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-T_fn_gt_27.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-T_fn_gt_27.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus DoubleExponentialCountermodel.lean (Doppelt exp. Profil): Unconditional discharge of T_{b,δ}(t) > 27t for ALL t > 0, b : ℝ, δ ≥ 0!",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `T_fn_gt_27` mit `GreenV5.DoubleExp.T_fn_gt_27 {b d t` und Zielaussage `ℝ} (hd : 0 ≤ d) (ht : 0 < t) : 27 * t < GreenV5.DoubleExp.T_fn b d t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: T_fn.",
+    "Beweiskern in Lean 4 (DoubleExponentialCountermodel.lean): `27 * t < T_fn b d t := by | unfold T_fn | have hp : 19 ≤ P_fn b d t := P_fn_ge_19 hd t`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/DoubleExponentialCountermodel.lean Zeile 455 (Commit a601fe8), lean.txt und leanchecker Exit 0. Konstruiertes Gegenmodell mit doppelt exponentiellem Abfall; kein Modell der Riemannschen Xi-Funktion.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-T_fn_gt_27.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-T_fn_gt_27.md",
+    "goldSet": "data/proof-atlas/review/green-v5-T_fn_gt_27.csv"
+  }
+}

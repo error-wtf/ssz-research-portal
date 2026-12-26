@@ -1,0 +1,46 @@
+{
+  "id": "laguerre_f0_at_20pi_neg-a1b8143a01",
+  "fullName": "GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "852d3f710bac0c6d",
+  "fullSourceSha256": "852d3f710bac0c6dad8aa37f2973dc73a8d429c45262a8d74d8cdf0a1adbade2",
+  "detailPage": {
+    "path": "proofs/green-v5-laguerre_F0_at_20pi_neg.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-laguerre_F0_at_20pi_neg.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-laguerre_F0_at_20pi_neg.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `laguerre_F0_at_20pi_neg` im Modul `GaussianCoshCountermodel.lean` (Fourier & Laguerre). Charakteristische Signatur: `GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg {b`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `laguerre_F0_at_20pi_neg` mit `GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg {b` und Zielaussage `ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) :\n  deriv (GreenV5.GaussianCosh.F0_real b) (20 * Real.pi) ^ 2 -\n      GreenV5.GaussianCosh.F0_real b (20 * Real.pi) * deriv (deriv (GreenV5.GaussianCosh.F0_real b)) (20 * Real.pi) <\n   `.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: F0_real.",
+    "Beweiskern in Lean 4 (GaussianCoshCountermodel.lean): `(deriv (F0_real b) (20 * Real.pi)) ^ 2 - | F0_real b (20 * Real.pi) * deriv (deriv (F0_real b)) (20 * Real.pi) < 0 := by | let c := Real.sqrt (Real.pi / 10)`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Konstruierte nichtreelle Fourier-Nullstelle bei α₀ = 20π + ib; widerlegt nicht RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/GaussianCoshCountermodel.lean Zeile 534 (Commit a601fe8), lean.txt und leanchecker Exit 0. Konstruierte nichtreelle Fourier-Nullstelle bei α₀ = 20π + ib; widerlegt nicht RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-laguerre_F0_at_20pi_neg.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-laguerre_F0_at_20pi_neg.md",
+    "goldSet": "data/proof-atlas/review/green-v5-laguerre_F0_at_20pi_neg.csv"
+  }
+}

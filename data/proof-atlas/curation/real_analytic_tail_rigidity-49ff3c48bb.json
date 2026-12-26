@@ -1,0 +1,46 @@
+{
+  "id": "real_analytic_tail_rigidity-49ff3c48bb",
+  "fullName": "GreenV6.ExactTailNoGo.real_analytic_tail_rigidity",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "111bff8faab6d2f5",
+  "fullSourceSha256": "111bff8faab6d2f56e969e5e6aa974a0026cd43bfe821fc6cc5c7847f7e03b7e",
+  "detailPage": {
+    "path": "proofs/green-v6-real_analytic_tail_rigidity.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-real_analytic_tail_rigidity.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-real_analytic_tail_rigidity.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Identitätssatz: Zwei global reell-analytische Funktionen (C^ω), die auf (2R, ∞) übereinstimmen, müssen auf ganz ℝ identisch sein — die exakte Grenze der glatten Verklebung.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `real_analytic_tail_rigidity` mit `GreenV6.ExactTailNoGo.real_analytic_tail_rigidity {f g` und Zielaussage `ℝ → ℝ} {R : ℝ} (hf : AnalyticOnNhd ℝ f Set.univ)\n  (hg : AnalyticOnNhd ℝ g Set.univ) (htail : ∀ (t : ℝ), 2 * R < t → f t = g t) (t : ℝ) : f t = g t`.",
+    "Keine internen GreenV5-/GreenV6-Abhängigkeiten: der Beweis arbeitet ausschließlich über Lean-4-Kern und Mathlib-Lemmata.",
+    "Beweiskern in Lean 4 (ExactThetaTailNoGo.lean): `(hf : AnalyticOnNhd ℝ f Set.univ) (hg : AnalyticOnNhd ℝ g Set.univ) | (htail : ∀ t : ℝ, 2 * R < t → f t = g t) : | ∀ t : ℝ, f t = g t := by`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Trennt C^∞ (θ̃_R) strikt von C^ω (real_analytic_tail_rigidity). Für realAnalyticAsympVar wird keine nichtreelle Nullstelle behauptet.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/ExactThetaTailNoGo.lean Zeile 144 (Commit be9a340), lean.txt und leanchecker Exit 0. Trennt C^∞ (θ̃_R) strikt von C^ω (real_analytic_tail_rigidity). Für realAnalyticAsympVar wird keine nichtreelle Nullstelle behauptet.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-real_analytic_tail_rigidity.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-real_analytic_tail_rigidity.md",
+    "goldSet": "data/proof-atlas/review/green-v6-real_analytic_tail_rigidity.csv"
+  }
+}

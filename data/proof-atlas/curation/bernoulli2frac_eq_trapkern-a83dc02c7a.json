@@ -1,0 +1,46 @@
+{
+  "id": "bernoulli2frac_eq_trapkern-a83dc02c7a",
+  "fullName": "GreenV6.DirectedRem.bernoulli2Frac_eq_trapKern",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "a751d0ad263ba3a7",
+  "fullSourceSha256": "a751d0ad263ba3a7229f498ef03a4c4320d7ff4e866ff4cfb938cc98a4840542",
+  "detailPage": {
+    "path": "proofs/green-v6-bernoulli2Frac_eq_trapKern.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-bernoulli2Frac_eq_trapKern.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-bernoulli2Frac_eq_trapKern.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus DirectedArithmeticRemainder.lean (Vorzeichen-Restkern): On [n, n+1), bernoulli2Frac x = trapKern n x.",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `bernoulli2Frac_eq_trapKern` mit `GreenV6.DirectedRem.bernoulli2Frac_eq_trapKern {n` und Zielaussage `ℕ} {x : ℝ} (h1 : ↑n ≤ x) (h2 : x < ↑n + 1) :\n  GreenV6.DirectedRem.bernoulli2Frac x = GreenV5.Arithmetic.trapKern n x`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: bernoulli2Frac.",
+    "Beweiskern in Lean 4 (DirectedArithmeticRemainder.lean): `bernoulli2Frac x = trapKern n x := by | have hfl : ⌊x⌋ = (n : ℤ) := Int.floor_eq_iff.mpr ⟨by exact_mod_cast h1, by exact_mod_cast h2⟩ | unfold bernoulli2Frac trapKern Int.fract`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Exakte (d, 2d)-Randauslöschung und vorzeichenbehafteter Kern; asymptotischer Gewinn gegenüber der naiven Schranke bleibt offen.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/DirectedArithmeticRemainder.lean Zeile 53 (Commit be9a340), lean.txt und leanchecker Exit 0. Exakte (d, 2d)-Randauslöschung und vorzeichenbehafteter Kern; asymptotischer Gewinn gegenüber der naiven Schranke bleibt offen.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-bernoulli2Frac_eq_trapKern.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-bernoulli2Frac_eq_trapKern.md",
+    "goldSet": "data/proof-atlas/review/green-v6-bernoulli2Frac_eq_trapKern.csv"
+  }
+}

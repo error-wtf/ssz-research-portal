@@ -1,0 +1,46 @@
+{
+  "id": "moebius_re_implies_modulus-4117800d21",
+  "fullName": "GreenV6.MoebiusNoGo.moebius_re_implies_modulus",
+  "sourceCommit": "be9a3409689816090059a0d6efdedb5aded143e8",
+  "sourceHash": "56e7b3c948708fd8",
+  "fullSourceSha256": "56e7b3c948708fd879b79ac2bd9e2e9870ae3656b9c4c30bbe86a0c1ae651607",
+  "detailPage": {
+    "path": "proofs/green-v6-moebius_re_implies_modulus.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v6-moebius_re_implies_modulus.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v6-moebius_re_implies_modulus.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Resultat `moebius_re_implies_modulus` im Modul `MoebiusRotationNoGo.lean` (Rotations-No-Go). Charakteristische Signatur: `GreenV6.MoebiusNoGo.moebius_re_implies_modulus {M Z`. Stützt sich auf 1 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `moebius_re_implies_modulus` mit `GreenV6.MoebiusNoGo.moebius_re_implies_modulus {M Z` und Zielaussage `ℂ} {D : ℝ} (hD : 0 ≤ D) (hpos : ‖M‖ * D < (M * Z).re) :\n  M ≠ 0 ∧ D < ‖Z‖`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: re_mul_div_norm_le.",
+    "Beweiskern in Lean 4 (MoebiusRotationNoGo.lean): `(hpos : ‖M‖ * D < (M * Z).re) : | M ≠ 0 ∧ D < ‖Z‖ := by | have _ := hD`.",
+    "Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Punktweise Phasenrotation überwindet niemals das Betragskriterium |Z| > D. Intervallbox-Vergleich siehe certificate_v6.json.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v6/MoebiusRotationNoGo.lean Zeile 46 (Commit be9a340), lean.txt und leanchecker Exit 0. Punktweise Phasenrotation überwindet niemals das Betragskriterium |Z| > D. Intervallbox-Vergleich siehe certificate_v6.json.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v6-moebius_re_implies_modulus.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v6-moebius_re_implies_modulus.md",
+    "goldSet": "data/proof-atlas/review/green-v6-moebius_re_implies_modulus.csv"
+  }
+}

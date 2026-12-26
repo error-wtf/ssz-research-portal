@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geprüftes Lean-4-Resultat `deriv_p0_eq` im Modul `ExactThetaTailGluing.lean` (θ_R-Faktorisierung). Charakteristische Signatur: `GreenV6.ThetaTail.deriv_p0_">
+<title>deriv_p0_eq · Green V6 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page proof-detail" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="gv">
+<nav class="breadcrumbs small" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">→</span><a href="../proofs.html">Proofs</a><span aria-hidden="true">→</span><a href="../green-v6.html">Green-Labor V6</a><span aria-hidden="true">→</span><a href="../green-v6.html#tail">ExactThetaTailGluing.lean</a><span aria-hidden="true">→</span><span aria-current="page">deriv_p0_eq</span></nav>
+<header id="theorem-detail">
+  <span class="eyebrow">RH · Green No-Go Revision 6 · ExactThetaTailGluing.lean</span>
+  <h1><code>deriv_p0_eq</code></h1>
+  <p class="lead">Geprüftes Lean-4-Resultat `deriv_p0_eq` im Modul `ExactThetaTailGluing.lean` (θ_R-Faktorisierung). Charakteristische Signatur: `GreenV6.ThetaTail.deriv_p0_eq (b t`. Stützt sich auf 3 direkte interne Baustein(e).</p>
+  <div class="gv5-theorem-meta">
+    <span><strong>Vollständiger Name:</strong> <code>GreenV6.ThetaTail.deriv_p0_eq</code></span>
+    <span><strong>Commit:</strong> <code>be9a340</code></span>
+    <span><strong>Zeile:</strong> 73</span>
+    <span><span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span></span>
+    <span class="gv6-status-pill pass">leanchecker PASS</span>
+    <span class="gv6-status-pill warn">RH: OFFEN</span>
+  </div>
+</header>
+
+<section class="g-field" id="visualization" data-gv-viz>
+  <h2>Interaktive Veranschaulichung (θ_R-Faktorisierung)</h2>
+  <div class="g-plot">
+    <div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 270" role="img" aria-label="Interaktive Darstellung zu deriv_p0_eq" data-gv-plot="{&quot;mode&quot;: &quot;theta_tail_factor&quot;, &quot;xMin&quot;: 0, &quot;xMax&quot;: 6, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Vergleichsindex&quot;, &quot;min&quot;: 0, &quot;max&quot;: 2, &quot;step&quot;: 0.5, &quot;val&quot;: 0, &quot;seriesLabels&quot;: [&quot;log₁₀(2π + 645120e^{-2t})&quot;, &quot;log₁₀(2π)&quot;, &quot;log₁₀(Restschranke)&quot;]}"></svg></div>
+      <div class="gv5-legend" data-gv-legend></div>
+    </div>
+    <div class="gv5-controls">
+      <label>Vergleichsindex <span class="val">0</span><input type="range" min="0" max="2" step="0.5" value="0"></label>
+      <button type="button" class="gv6-reset-btn" data-gv-reset>Startwerte</button>
+      <div class="gv5-out" data-gv-out aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="g-note">Die Grafik visualisiert die zugehörige Modell- bzw. Schrankenfamilie des Moduls <code>ExactThetaTailGluing.lean</code>. Die exakte formale Aussage steht im Lean-Abschnitt unten.</p>
+</section>
+
+<section class="section" id="proof-player" data-gv-player>
+  <h2>Interaktiver Beweis-Player</h2>
+  <div class="gv6-player">
+    <div class="gv6-player-head">
+      <div class="gv6-player-btns">
+        <button type="button" data-gv-prev>← Zurück</button>
+        <button type="button" data-gv-next>Weiter →</button>
+      </div>
+      <span class="small" data-gv-counter aria-live="polite">Schritt 1 / 4</span>
+      <div class="gv6-step-dots" data-gv-dots aria-label="Schritte wählen"></div>
+    </div>
+    <div class="gv6-step-body">
+      <article data-gv-step="0"><h3>Schritt 1</h3><p>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `deriv_p0_eq` mit `GreenV6.ThetaTail.deriv_p0_eq (b t` und Zielaussage `ℝ) : deriv (GreenV6.ThetaTail.p0 b) t = 20 - GreenV5.DoubleExp.logTerm2 b t`.</p></article><article data-gv-step="1" hidden><h3>Schritt 2</h3><p>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: p0, logTerm2, hasDerivAt_p0.</p></article><article data-gv-step="2" hidden><h3>Schritt 3</h3><p>Beweiskern in Lean 4 (ExactThetaTailGluing.lean): `(hasDerivAt_p0 b t).deriv`.</p></article><article data-gv-step="3" hidden><h3>Schritt 4</h3><p>Unabhängige Kernprüfung (Rev 6): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Typ (<code>#check</code> aus <code>lean.txt</code>)</h2>
+  <pre class="gv5-math-block">GreenV6.ThetaTail.deriv_p0_eq (b t : ℝ) : deriv (GreenV6.ThetaTail.p0 b) t = 20 - GreenV5.DoubleExp.logTerm2 b t</pre>
+  <h2>Original-Lean-Code</h2>
+  <pre><code>theorem deriv_p0_eq (b t : ℝ) : deriv (p0 b) t = 20 - logTerm2 b t :=
+  (hasDerivAt_p0 b t).deriv</code></pre>
+</section>
+
+<section class="section">
+  <h2>Abhängigkeiten, Axiome &amp; Prüfbelege</h2>
+  <p><strong>Direkte interne <code>DEPS</code> (3):</strong> <code>p0</code> · <code>logTerm2</code> · <a href="green-v6-hasDerivAt_p0.html"><code>hasDerivAt_p0</code></a></p>
+  <p><strong>Transitive Axiome:</strong> <code>propext, Classical.choice, Quot.sound</code> · <strong>Sorry:</strong> <code>0</code> · <strong>Toolchain:</strong> <code>Lean 4.35.0-rc4</code> (<code>-DwarningAsError=true</code>) · <strong>Unabhängiges Replay:</strong> <code>leanchecker</code> Exit 0 (<code>nanoda</code> auf lokalem System nicht installiert).</p>
+  <p><strong>Datei-SHA-256:</strong> <code>67bc00027657a1b6aa7fcbc8e23ebd29aadd1752b1094bfae01ed2c846230eb1</code></p>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Antizirkularität:</strong> Betrifft die vollständige unendliche Riemann-Theta-Reihe θ_R(t), nicht nur den führenden Term. Der klassische Primzahlsatz (PNT) ist bereits klassisch bewiesen; RH, <code>T_*(X) ≥ −C_ε X^{−1/2+ε}</code> und <code>A11-DIRECT</code>/<code>elemT</code> bleiben offen.</div>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/ExactThetaTailGluing.lean#L73">Quellcode auf GitHub (<code>be9a340#L73</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/lean.txt">Vollständiges <code>lean.txt</code></a>
+    <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/certificate_v6.json"><code>certificate_v6.json</code></a>
+    <a href="../research-audit/logs/replay-v6.json"><code>replay-v6.json</code></a>
+    <a href="../data/proof-atlas/review/green-v6-deriv_p0_eq.md">Interne Zweitprüfung (MD)</a>
+    <a href="../data/proof-atlas/review/green-v6-deriv_p0_eq.csv">8-Prinzipien-Audit (CSV)</a>
+    <a href="../green-v6.html#tail">Modulübersicht</a>
+    <a href="../green-v6.html">Green-Labor V6</a>
+  </div>
+</section>
+
+<nav class="gv6-sib-nav" aria-label="Benachbarte Theoreme">
+  <a href="green-v6-hasDerivAt_p0.html">← hasDerivAt_p0</a>
+  <a href="../green-v6.html">↑ Alle Theoreme (Rev 6)</a>
+  <a href="green-v6-deriv_p0_bounds.html">deriv_p0_bounds →</a>
+</nav>
+
+<section class="section">
+  <h2>Alle Theoreme in <code>ExactThetaTailGluing.lean</code> (39)</h2>
+  <div class="gv6-mod-pills"><a href="green-v6-p0_eq.html">p0_eq</a> <a href="green-v6-p0_bounds.html">p0_bounds</a> <a href="green-v6-p0_pos.html">p0_pos</a> <a href="green-v6-hasDerivAt_p0.html">hasDerivAt_p0</a> <a href="green-v6-deriv_p0_eq.html" aria-current="page">deriv_p0_eq</a> <a href="green-v6-deriv_p0_bounds.html">deriv_p0_bounds</a> <a href="green-v6-hasDerivAt_deriv_p0.html">hasDerivAt_deriv_p0</a> <a href="green-v6-logTerm3_abs_le_six.html">logTerm3_abs_le_six</a> <a href="green-v6-p0_deriv2_abs_le_six.html">p0_deriv2_abs_le_six</a> <a href="green-v6-p0_contDiff.html">p0_contDiff</a> <a href="green-v6-hTailTerm_nonneg.html">hTailTerm_nonneg</a> <a href="green-v6-pow_mul_exp_neg_le_factorial.html">pow_mul_exp_neg_le_factorial</a> <a href="green-v6-tail_geom_bound.html">tail_geom_bound</a> <a href="green-v6-pow_le_m10_E4.html">pow_le_m10_E4</a> <a href="green-v6-hTailTerm_le.html">hTailTerm_le</a> <a href="green-v6-hTail_summable.html">hTail_summable</a> <a href="green-v6-hTail_sum_le.html">hTail_sum_le</a> <a href="green-v6-thetaR_eq_factor.html">thetaR_eq_factor</a> <a href="green-v6-hTheta_ge_three.html">hTheta_ge_three</a> <a href="green-v6-thetaR_pos.html">thetaR_pos</a> <a href="green-v6-hTail_analyticOnNhd_strip.html">hTail_analyticOnNhd_strip</a> <a href="green-v6-hTail_real_analytic.html">hTail_real_analytic</a> <a href="green-v6-hTheta_analyticAt.html">hTheta_analyticAt</a> <a href="green-v6-hTheta_contDiff.html">hTheta_contDiff</a> <a href="green-v6-thetaR_contDiffOn_Ioi.html">thetaR_contDiffOn_Ioi</a> <a href="green-v6-thetaR_contDiffAt.html">thetaR_contDiffAt</a> <a href="green-v6-hasDerivAt_hTailTerm.html">hasDerivAt_hTailTerm</a> <a href="green-v6-hasDerivAt_hTailTerm1.html">hasDerivAt_hTailTerm1</a> <a href="green-v6-hasDerivAt_hTailTerm2.html">hasDerivAt_hTailTerm2</a> <a href="green-v6-hTailTerm_derivs_abs_le.html">hTailTerm_derivs_abs_le</a> <a href="green-v6-hasDerivAt_hTheta.html">hasDerivAt_hTheta</a> <a href="green-v6-hasDerivAt_hTheta1.html">hasDerivAt_hTheta1</a> <a href="green-v6-hasDerivAt_hTheta2.html">hasDerivAt_hTheta2</a> <a href="green-v6-hTheta_derivs_abs_le.html">hTheta_derivs_abs_le</a> <a href="green-v6-pR_true_eq.html">pR_true_eq</a> <a href="green-v6-hasDerivAt_pR_true.html">hasDerivAt_pR_true</a> <a href="green-v6-hasDerivAt_deriv_pR_true.html">hasDerivAt_deriv_pR_true</a> <a href="green-v6-pR_true_asymp.html">pR_true_asymp</a> <a href="green-v6-pR_true_contDiffAt.html">pR_true_contDiffAt</a></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "id": "flux_integral_right-1aedb4f295",
+  "fullName": "GreenV5.Orientation.flux_integral_right",
+  "sourceCommit": "a601fe8405de5d7e2d9392aec03ee2a7dd876611",
+  "sourceHash": "144eceb7d5c33e53",
+  "fullSourceSha256": "144eceb7d5c33e5313100aa9262188551233c5c58bd774780a5bb944722f6ce4",
+  "detailPage": {
+    "path": "proofs/green-v5-flux_integral_right.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v5-flux_integral_right.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v5-flux_integral_right.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Formale Aussage aus GreenOrientationNoGo.lean (Orientierung & Schur): Right-half-line outward energy integral via FTC: E₊(R) = ∫₀ᴿ M₊'(t) dt = M₊(R) - M₊(0).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `flux_integral_right` mit `GreenV5.Orientation.flux_integral_right {M_plus M_plus'` und Zielaussage `ℝ → ℝ} {R : ℝ}\n  (hderiv : ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_plus (M_plus' t) t)\n  (hint : IntervalIntegrable M_plus' MeasureTheory.volume 0 R) : ∫ (t : ℝ) in 0..R, M_plus' t = M_plus R - M_plus 0`.",
+    "Keine internen GreenV5-/GreenV6-Abhängigkeiten: der Beweis arbeitet ausschließlich über Lean-4-Kern und Mathlib-Lemmata.",
+    "Beweiskern in Lean 4 (GreenOrientationNoGo.lean): `(hderiv : ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_plus (M_plus' t) t) | (hint : IntervalIntegrable M_plus' MeasureTheory.volume 0 R) : | ∫ t in (0 : ℝ)..R, M_plus' t = M_plus R - M_plus 0 :=`.",
+    "Unabhängige Kernprüfung (Rev 5): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, und `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0."
+  ],
+  "scopeNote": "Widerlegt die globale Schlussregel E₋ + E₊ = 0 > 0 der alten Green-Argumentation; lokale Positivitätsaussagen bleiben gültig.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v5/GreenOrientationNoGo.lean Zeile 37 (Commit a601fe8), lean.txt und leanchecker Exit 0. Widerlegt die globale Schlussregel E₋ + E₊ = 0 > 0 der alten Green-Argumentation; lokale Positivitätsaussagen bleiben gültig.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "evidence": "data/proof-atlas/review/green-v5-flux_integral_right.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb)",
+    "checkedAt": "2026-12-26T12:40:55.365243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v5-flux_integral_right.md",
+    "goldSet": "data/proof-atlas/review/green-v5-flux_integral_right.csv"
+  }
+}

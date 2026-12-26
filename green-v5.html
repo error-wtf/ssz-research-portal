@@ -14,7 +14,7 @@
 <script defer src="assets/js/green-v5.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Zum Inhalt</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 5</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="index.html">Overview</a><a href="proofs.html">Proofs</a><a href="theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="evidence.html">Evidence</a><a href="reproducibility.html">Reproduce</a><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a><a href="green-v4.html">Green-Labor V4</a><a href="green-v5.html">Green-Labor V5</a></div></details><a href="strong-field.html">Strong field</a><a href="tests.html">Tests</a><a href="repositories.html">Repositories</a><a href="glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav>
+<a class="skip-link" href="#main">Zum Inhalt</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 5</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="index.html">Overview</a><a href="proofs.html">Proofs</a><a href="theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="evidence.html">Evidence</a><a href="reproducibility.html">Reproduce</a><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a><a href="green-v4.html">Green-Labor V4</a><a href="green-v5.html">Green-Labor V5</a><a href="green-v6.html">Green-Labor V6</a></div></details><a href="strong-field.html">Strong field</a><a href="tests.html">Tests</a><a href="repositories.html">Repositories</a><a href="glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav>
 <main id="main" class="page"><div class="gv">
 <span class="eyebrow">Analytische Zahlentheorie · Revision 5 · 26.12.2026</span>
 <h1>Green-No-Go &amp; Arithmetische Trennung</h1>
@@ -23,9 +23,9 @@
   <span class="gv5-badge ok">Lean 4.35.0-rc4 · 4.121 Zeilen · 0 sorry</span>
   <span class="gv5-badge ok">65 Theoreme · nur Standardaxiome</span>
   <span class="gv5-badge ok">verify.sh &amp; certificate_v5.json byte-identisch</span>
-  <span class="gv5-badge open">RH / PNT / Mertens / A11-DIRECT: OFFEN</span>
+  <span class="gv5-badge open">RH / Mertens / T_* / A11-DIRECT: OFFEN</span>
 </div>
-<div class="callout warning"><strong>Strikte Integritätsgrenze:</strong> Revision 5 beweist <strong>nicht</strong> die Riemannsche Vermutung, den Primzahlsatz oder Mertens-Schranken. Die Gleichheit E₋ = E₊ erzeugt keinen Widerspruch; die notwendige Laguerre-Bedingung und endliche Möbius-Flips ersetzen keinen gleichmäßigen arithmetischen Producer (<code>elemT</code> / <code>A11-DIRECT</code>). <a href="green-v4.html">Revision 4 (GreenV4.lean)</a> bleibt unverändert erhalten.</div>
+<div class="callout warning"><strong>Strikte Integritätsgrenze:</strong> Revision 5 beweist <strong>nicht</strong> die Riemannsche Vermutung oder RH-äquivalente Fehlerabschätzungen (<code>T_*(X) ≥ −C_ε X<sup>−1/2+ε</sup></code>, Mertens-Schranken). Der <strong>klassische Primzahlsatz (PNT)</strong> ist bereits klassisch bewiesen; offen bleiben hier gegebenenfalls die eigene formale Herleitung sowie der gleichmäßige arithmetische Producer (<code>elemT</code> / <code>A11-DIRECT</code>). Die Gleichheit E₋ = E₊ erzeugt keinen Widerspruch. <a href="green-v4.html">Revision 4 (GreenV4.lean)</a> bleibt unverändert erhalten.</div>
 
 <div class="gv5-kpis">
   <div class="gv5-kpi"><strong>6 + 1</strong><span>Lean-Module + CheckV5.lean</span></div>
@@ -74,6 +74,7 @@
   <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/verify.sh">verify.sh</a>
   <a href="research-audit/logs/replay-v5.json">replay-v5.json</a>
   <a href="green-v4.html">← Revision 4</a>
+  <a href="green-v6.html">Revision 6 (209 Einzelseiten) →</a>
 </div>
 
 <section class="section">
@@ -129,7 +130,7 @@
         <li><strong>Unbedingter RH-Producer (<code>elemT</code> / <code>A11-DIRECT</code>):</strong> weiterhin unbewiesen.</li>
         <li><strong>Gleichmäßige Kontrolle von <code>M_H(s)·ζ(s)</code>:</strong> für <code>σ → 1/2⁺</code> und alle <code>t</code> ungelöst (Mertens-Barriere).</li>
         <li><strong>Globales Positivitätskriterium für <code>θ_R</code>:</strong> bisher kein Ersatz für die defekte Green-Schlussregel.</li>
-        <li><strong>Externer Nanoda-Replay:</strong> für <code>docs/rh-green-v5/</code> noch ausstehend (lokal: Lean 4.35.0-rc4).</li>
+        <li><strong>Externer Nanoda-Replay:</strong> lokal nicht installiert; <strong>leanchecker-Kernel-Replay 6/6 PASS</strong> (Exit 0). Alle 65 Theoreme besitzen nun individuelle interaktive Seiten unter <a href="green-v6.html#all-theorems">Revision 6 → Alle Theoreme</a>.</li>
         <li><strong>RH / PNT / Mertens:</strong> sämtlich offen.</li>
       </ul>
     </div>

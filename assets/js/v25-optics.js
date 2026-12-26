@@ -65,3 +65,11 @@
  show(0);
  draw();
 })();
+
+// Resolve the portal icon relative to the script on project Pages.
+if (document.currentScript && !document.querySelector('link[rel~="icon"]')) {
+  const icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.href = new URL('../../favicon.ico', document.currentScript.src).href;
+  document.head.append(icon);
+}

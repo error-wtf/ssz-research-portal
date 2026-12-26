@@ -24,3 +24,11 @@ $('next').onclick=()=>{cursor++;draw()};$('prev').onclick=()=>{cursor--;draw()};
 $('reset').onclick=()=>{$('beta').value=60;$('length').value=12;$('speed').value=3;cursor=0;draw()};
 document.querySelectorAll('input').forEach(n=>n.oninput=draw);draw();
 })();
+
+// Resolve the portal icon relative to the script on project Pages.
+if (document.currentScript && !document.querySelector('link[rel~="icon"]')) {
+  const icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.href = new URL('../../favicon.ico', document.currentScript.src).href;
+  document.head.append(icon);
+}

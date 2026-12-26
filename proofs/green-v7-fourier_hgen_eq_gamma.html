@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.ThetaInversion.fourier_hGen_eq_gamma (RH Revision 7).">
+<title>fourier_hGen_eq_gamma · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>DirectThetaMoebiusInversion.lean</code> / <strong>fourier_hGen_eq_gamma</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Theta-Möbius-Inversion · Lean 4.35.0-rc4</span>
+  <h1><code>fourier_hGen_eq_gamma</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.ThetaInversion.fourier_hGen_eq_gamma</code></p>
+  <p class="lead">**Explicit Gamma transform of the elementary generator `hGen`:** for `s = 1/2 + i α` with `0 &lt; s.re`: `∫ t : ℝ, hGen(t) e^{i α t} dt = (s (s - 1) / 4) * π^{-s/2} * Γ(s / 2)`. Formalisiert als `GreenV7.ThetaInversion.fourier_hGen_eq_gamma` in `DirectThetaMoebiusInversion.lean` (Theta-Möbius-Inversion; 7 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;theta_inversion&quot;, &quot;xMin&quot;: -1.8, &quot;xMax&quot;: 0.8, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Abschneideparameter H&quot;, &quot;min&quot;: 1, &quot;max&quot;: 18, &quot;step&quot;: 1, &quot;val&quot;: 6, &quot;seriesLabels&quot;: [&quot;h(t)&quot;, &quot;h_H(t)&quot;, &quot;r_H(t)&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu fourier_hGen_eq_gamma"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Abschneideparameter H <span class="val">6</span><input type="range" data-p1 min="1" max="18" step="1" value="6"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `fourier_hGen_eq_gamma` mit `(ohne explizite Zusatzparameter)` und Zielaussage `GreenV7.ThetaInversion.fourier_hGen_eq_gamma]`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: hGen, _simp_1_1, _simp_1_2, _simp_1_3, _proof_1, _proof_2 (+1 weitere).</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (DirectThetaMoebiusInversion.lean): `let s : ℂ := (1 / 2 : ℂ) + Complex.I * α | ∫ t : ℝ, (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) = | s * (s - 1) / 4 * (Real.pi : ℂ) ^ (-s / 2) * Complex.Gamma (s / 2) := by`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.ThetaInversion.fourier_hGen_eq_gamma]</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/DirectThetaMoebiusInversion.lean:438</code>)</h2>
+  <pre class="gv6-code"><code>theorem fourier_hGen_eq_gamma (α : ℂ) (hs : 0 &lt; ((1 / 2 : ℂ) + Complex.I * α).re) :
+    let s : ℂ := (1 / 2 : ℂ) + Complex.I * α
+    ∫ t : ℝ, (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) =
+      s * (s - 1) / 4 * (Real.pi : ℂ) ^ (-s / 2) * Complex.Gamma (s / 2) := by
+  dsimp only
+  set s : ℂ := (1 / 2 : ℂ) + Complex.I * α
+  have hre : 0 &lt; (s / 2).re := by simp [div_ofNat_re]; linarith
+  have hre1 : 0 &lt; (s / 2 + 1).re := by simp; linarith
+  have hre2 : 0 &lt; (s / 2 + 2).re := by simp; linarith
+  have hsub : ∫ t : ℝ, (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) =
+      ((Real.pi : ℂ) ^ (-s / 2) / 2) *
+        ∫ z in Ioi (0 : ℝ), ((2 * z - 3) * Real.exp (-z) : ℂ) * (z : ℂ) ^ (s / 2) := by
+    let φ : ℝ → ℝ := fun t =&gt; Real.pi * Real.exp (2 * t)
+    have hφ_deriv : ∀ t : ℝ, HasDerivAt φ (2 * φ t) t := fun t =&gt; by
+      have := ((hasDerivAt_id t).const_mul 2).exp.const_mul Real.pi
+      exact this.congr_deriv (by dsimp [φ]; ring)
+    have hφ_inj : Set.InjOn φ Set.univ := fun a _ b _ h =&gt; by
+      dsimp [φ] at h
+      have := Real.exp_injective (mul_left_cancel₀ Real.pi_pos.ne&#x27; h); linarith
+    have hφ_img : φ &#x27;&#x27; Set.univ = Ioi (0 : ℝ) := by
+      ext z; simp only [Set.mem_image, Set.mem_univ, true_and, Set.mem_Ioi, φ]
+      constructor
+      · rintro ⟨t, rfl⟩; positivity
+      · intro hz
+        refine ⟨Real.log (z / Real.pi) / 2, ?_⟩
+        rw [show 2 * (Real.log (z / Real.pi) / 2) = Real.log (z / Real.pi) by ring,
+          Real.exp_log (div_pos hz Real.pi_pos)]
+        field_simp [Real.pi_pos.ne&#x27;]
+    let G : ℝ → ℂ := fun z =&gt;
+      ((Real.pi : ℂ) ^ (-s / 2) / 2) * (((2 * z - 3) * Real.exp (-z) : ℂ) * (z : ℂ) ^ (s / 2))
+    have hcov := MeasureTheory.integral_image_eq_integral_abs_deriv_smul
+      (s := Set.univ) MeasurableSet.univ (fun t _ =&gt; (hφ_deriv t).hasDerivWithinAt) hφ_inj G
+    rw [hφ_img, setIntegral_univ] at hcov
+    rw [← integral_const_mul]
+    rw [show ∫ z in Ioi (0 : ℝ), ((Real.pi : ℂ) ^ (-s / 2) / 2) *
+          (((2 * z - 3) * Real.exp (-z) : ℂ) * (z : ℂ) ^ (s / 2)) =
+        ∫ z in Ioi (0 : ℝ), G z from rfl, hcov]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun t =&gt; ?_)
+    have hφ_pos : 0 &lt; φ t := mul_pos Real.pi_pos (Real.exp_pos _)
+    dsimp only
+    rw [abs_of_pos (by linarith : 0 &lt; 2 * φ t), Complex.real_smul]
+    dsimp only [G, hGen, φ]
+    have hexp_s : ((Real.pi * Real.exp (2 * t) : ℝ) : ℂ) ^ (s / 2) =
+        (Real.pi : ℂ) ^ (s / 2) * Complex.exp (s * (t : ℂ)) := by
+      rw [Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg Real.pi_pos.le (Real.exp_pos _).le]
+      congr 1
+      rw [Complex.ofReal_exp, Complex.cpow_def_of_ne_zero (Complex.exp_ne_zero _),
+        ← Complex.ofReal_exp, ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp]
+      congr 1; push_cast; ring
+    rw [hexp_s]
+    have hpi_cancel : (Real.pi : ℂ) ^ (-s / 2) * (Real.pi : ℂ) ^ (s / 2) = 1 := by
+      rw [← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr Real.pi_pos.ne&#x27;),
+        show -s / 2 + s / 2 = 0 by ring, Complex.cpow_zero]
+    have hexp_comb : Complex.exp (s * (t : ℂ)) * Complex.exp ((2 * t : ℝ) : ℂ) =
+        Complex.exp ((5 * t / 2 : ℝ) : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) := by
+      rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; dsimp [s]; push_cast; ring
+    push_cast
+    calc (Real.pi : ℂ) * Complex.exp (5 * (t : ℂ) / 2) *
+            (2 * (Real.pi : ℂ) * Complex.exp (2 * (t : ℂ)) - 3) *
+            Complex.exp (-(Real.pi : ℂ) * Complex.exp (2 * (t : ℂ))) *
+            Complex.exp (Complex.I * α * (t : ℂ))
+        = (Real.pi : ℂ) * (2 * (Real.pi : ℂ) * Complex.exp (2 * (t : ℂ)) - 3) *
+            Complex.exp (-(Real.pi : ℂ) * Complex.exp (2 * (t : ℂ))) *
+            (Complex.exp ((5 * t / 2 : ℝ) : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))) := by push_cast; ring
+      _ = (Real.pi : ℂ) * (2 * (Real.pi : ℂ) * Complex.exp (2 * (t : ℂ)) - 3) *
+            Complex.exp (-(Real.pi : ℂ) * Complex.exp (2 * (t : ℂ))) *
+            (((Real.pi : ℂ) ^ (-s / 2) * (Real.pi : ℂ) ^ (s / 2)) *
+              (Complex.exp (s * (t : ℂ)) * Complex.exp ((2 * t : ℝ) : ℂ))) := by
+            rw [← hexp_comb, hpi_cancel, one_mul]
+      _ = (2 * (Real.pi : ℂ) * Complex.exp (2 * (t : ℂ))) *
+            ((Real.pi : ℂ) ^ (-s / 2) / 2 *
+              ((2 * ((Real.pi : ℂ) * Complex.exp (2 * (t : ℂ))) - 3) *
+                Complex.exp (-((Real.pi : ℂ) * Complex.exp (2 * (t : ℂ)))) *
+                ((Real.pi : ℂ) ^ (s / 2) * Complex.exp (s * (t : ℂ))))) := by push_cast; ring
+      _ = (2 * ((Real.pi : ℂ) * Complex.exp (2 * (t : ℂ)))) *
+            ((Real.pi : ℂ) ^ (-s / 2) / 2 *
+              ((2 * ((Real.pi : ℂ) * Complex.exp (2 * (t : ℂ))) - 3) *
+                Complex.exp (-((Real.pi : ℂ) * Complex.exp (2 * (t : ℂ)))) *
+                ((Real.pi : ℂ) ^ (s / 2) * Complex.exp (s * (t : ℂ))))) := by ring
+  rw [hsub]
+  have hG1 : ∫ z in Ioi (0 : ℝ), (z : ℂ) ^ (s / 2) * Complex.exp (-(z : ℂ)) = Complex.Gamma (s / 2 + 1) := by
+    rw [Complex.Gamma_eq_integral hre1]
+    refine setIntegral_congr_fun measurableSet_Ioi fun z _ =&gt; ?_
+    rw [show s / 2 + 1 - 1 = s / 2 by ring, mul_comm, Complex.ofReal_exp]; push_cast; rfl
+  have hG2 : ∫ z in Ioi (0 : ℝ), (z : ℂ) ^ (s / 2 + 1) * Complex.exp (-(z : ℂ)) = Complex.Gamma (s / 2 + 2) := by
+    rw [Complex.Gamma_eq_integral hre2]
+    refine setIntegral_congr_fun measurableSet_Ioi fun z _ =&gt; ?_
+    rw [show s / 2 + 2 - 1 = s / 2 + 1 by ring, mul_comm, Complex.ofReal_exp]; push_cast; rfl
+  have hi1 : IntegrableOn (fun z : ℝ =&gt; (z : ℂ) ^ (s / 2) * Complex.exp (-(z : ℂ))) (Ioi 0) :=
+    (Complex.GammaIntegral_convergent hre1).congr_fun (fun z _ =&gt; by
+      dsimp only; rw [show s / 2 + 1 - 1 = s / 2 by ring, mul_comm, Complex.ofReal_exp]; push_cast; rfl)
+      measurableSet_Ioi
+  have hi2 : IntegrableOn (fun z : ℝ =&gt; (z : ℂ) ^ (s / 2 + 1) * Complex.exp (-(z : ℂ))) (Ioi 0) :=
+    (Complex.GammaIntegral_convergent hre2).congr_fun (fun z _ =&gt; by
+      dsimp only; rw [show s / 2 + 2 - 1 = s / 2 + 1 by ring, mul_comm, Complex.ofReal_exp]; push_cast; rfl)
+      measurableSet_Ioi
+  have hsplit : ∫ z in Ioi (0 : ℝ), ((2 * z - 3) * Real.exp (-z) : ℂ) * (z : ℂ) ^ (s / 2) =
+      2 * Complex.Gamma (s / 2 + 2) - 3 * Complex.Gamma (s / 2 + 1) := by
+    have heq : EqOn (fun z : ℝ =&gt; ((2 * z - 3) * Real.exp (-z) : ℂ) * (z : ℂ) ^ (s / 2))
+        (fun z : ℝ =&gt; 2 * ((z : ℂ) ^ (s / 2 + 1) * Complex.exp (-(z : ℂ))) -
+          3 * ((z : ℂ) ^ (s / 2) * Complex.exp (-(z : ℂ)))) (Ioi 0) := by
+      intro z hz
+      dsimp only
+      have hz0 : (z : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hz.ne&#x27;
+      rw [Complex.cpow_add _ _ hz0, Complex.cpow_one, Complex.ofReal_exp]
+      push_cast; ring
+    rw [setIntegral_congr_fun measurableSet_Ioi heq,
+      integral_sub (hi2.const_mul 2) (hi1.const_mul 3),
+      integral_const_mul, integral_const_mul, hG2, hG1]
+  rw [hsplit]
+  have hrec1 : Complex.Gamma (s / 2 + 1) = (s / 2) * Complex.Gamma (s / 2) :=
+    Complex.Gamma_add_one (s / 2) (by intro h; have := congrArg Complex.re h; simp at this; linarith)
+  have hrec2 : Complex.Gamma (s / 2 + 2) = (s / 2 + 1) * Complex.Gamma (s / 2 + 1) := by
+    rw [show s / 2 + 2 = (s / 2 + 1) + 1 by ring]
+    exact Complex.Gamma_add_one (s / 2 + 1) (by intro h; have := congrArg Complex.re h; simp at this; linarith)
+  rw [hrec2, hrec1]; ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (7)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_2</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_3</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen._proof_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen._proof_2</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen._proof_3</code></span></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/DirectThetaMoebiusInversion.lean#L438">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>ec08f38f74883a245fe731ec52b589c5ba12950174dfd14dd74911ea6c000f4f</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>DirectThetaMoebiusInversion.lean</code> (13)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-rpow_mul_hgen_shift.html"><code>rpow_mul_hGen_shift</code></a> <a class="" href="green-v7-abs_hgen_le.html"><code>abs_hGen_le</code></a> <a class="" href="green-v7-hgen_shift_summable.html"><code>hGen_shift_summable</code></a> <a class="" href="green-v7-thetar_eq_tsum_hgen.html"><code>thetaR_eq_tsum_hGen</code></a> <a class="" href="green-v7-moebius_theta_double_summable.html"><code>moebius_theta_double_summable</code></a> <a class="" href="green-v7-hgen_eq_moebius_thetar.html"><code>hGen_eq_moebius_thetaR</code></a> <a class="is-here" href="green-v7-fourier_hgen_eq_gamma.html"><code>fourier_hGen_eq_gamma</code></a> <a class="" href="green-v7-fourier_hgen_ne_zero.html"><code>fourier_hGen_ne_zero</code></a> <a class="" href="green-v7-fourier_hfinite_eq.html"><code>fourier_hFinite_eq</code></a> <a class="" href="green-v7-fourier_rdefect_eq_rescaled.html"><code>fourier_rDefect_eq_rescaled</code></a> <a class="" href="green-v7-thetar_fourier_ne_zero_of_defect_tendsto_zero.html"><code>thetaR_fourier_ne_zero_of_defect_tendsto_zero</code></a> <a class="" href="green-v7-negative_control_defect_const.html"><code>negative_control_defect_const</code></a> <a class="" href="green-v7-left_tail_hgen_bound.html"><code>left_tail_hGen_bound</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-hgen_eq_moebius_thetar.html">← hGen_eq_moebius_thetaR</a><a href="green-v7-fourier_hgen_ne_zero.html">fourier_hGen_ne_zero →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

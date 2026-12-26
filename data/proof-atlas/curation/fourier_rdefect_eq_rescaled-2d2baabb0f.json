@@ -1,0 +1,46 @@
+{
+  "id": "fourier_rdefect_eq_rescaled-2d2baabb0f",
+  "fullName": "GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "ec08f38f74883a24",
+  "fullSourceSha256": "ec08f38f74883a245fe731ec52b589c5ba12950174dfd14dd74911ea6c000f4f",
+  "detailPage": {
+    "path": "proofs/green-v7-fourier_rdefect_eq_rescaled.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-fourier_rdefect_eq_rescaled.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-fourier_rdefect_eq_rescaled.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Exact moving-coordinate Fourier rescaling: `∫_ℝ r_H(t) e^{i α t} dt = H^{-s} * ∫_ℝ B_H(u) e^{i α u} du` for `H ≥ 1` and `s = 1/2 + i α`. Formalisiert als `GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled` in `DirectThetaMoebiusInversion.lean` (Theta-Möbius-Inversion; 3 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `fourier_rDefect_eq_rescaled` mit `GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled {H` und Zielaussage `ℕ} (hH : 1 ≤ H) (α : ℂ) :\n  have s := 1 / 2 + Complex.I * α;\n  ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.rDefect H t) * Complex.exp (Complex.I * α * ↑t) =\n    ↑H ^ (-s) * ∫ (u : ℝ), ↑(GreenV7.ThetaInversion.boundaryLayer H u) `.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: rDefect, boundaryLayer, _proof_1_1.",
+    "Beweiskern in Lean 4 (DirectThetaMoebiusInversion.lean): `let s : ℂ := (1 / 2 : ℂ) + Complex.I * α | ∫ t : ℝ, (rDefect H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) = | (H : ℂ) ^ (-s) * ∫ u : ℝ, (boundaryLayer H u : ℂ) * Complex.exp (Complex.I * α * (u : ℂ)) := by`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/DirectThetaMoebiusInversion.lean Zeile 670 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-fourier_rdefect_eq_rescaled.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-fourier_rdefect_eq_rescaled.md",
+    "goldSet": "data/proof-atlas/review/green-v7-fourier_rdefect_eq_rescaled.csv"
+  }
+}

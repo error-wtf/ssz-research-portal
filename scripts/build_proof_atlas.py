@@ -330,9 +330,9 @@ def legacy_main() -> None:
                 if k:
                     quittung_mods[k] = entry
 
-    # Collect ALL own Lean files across eigen/, forschung/, projekte/, and docs/rh-green-v{4,5,6}/ (excluding third-party/ & quellen/)
+    # Collect ALL own Lean files across eigen/, forschung/, projekte/, and docs/rh-green-v{4,5,6,7}/ (excluding third-party/ & quellen/)
     lean_paths: list[Path] = []
-    for root_name in ("eigen", "forschung", "projekte", "docs/rh-green-v4", "docs/rh-green-v5", "docs/rh-green-v6"):
+    for root_name in ("eigen", "forschung", "projekte", "docs/rh-green-v4", "docs/rh-green-v5", "docs/rh-green-v6", "docs/rh-green-v7"):
         root_dir = BEWEISE / root_name
         if not root_dir.exists():
             continue

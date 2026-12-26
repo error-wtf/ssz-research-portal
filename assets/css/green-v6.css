@@ -41,3 +41,21 @@
 .proof-detail .gv h1{max-width:none;font-size:clamp(1.65rem,3.1vw,2.6rem);margin:.6rem 0 .8rem}
 .proof-detail .gv .g-plot{align-items:start}
 @media(max-width:760px){.gv .gv6-decl-grid{grid-template-columns:minmax(0,1fr)}.gv .gv6-sib-nav{flex-direction:column}}
+/* Revision 7 Arithmetic-Curvature Lab & individual theorem page layout/wrapping */
+.gv .gv6-breadcrumb,.gv .gv6-fullname,.gv .gv6-theorem-head h1,.gv .gv6-theorem-head code,.gv .gv-step,.gv .gv-step span,.gv .gv-step code{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.gv .gv6-code{overflow-x:auto;max-width:100%;padding:.85rem 1rem;border-radius:.75rem;border:1px solid var(--line);background:var(--surface-2);font-size:.82rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.gv .gv-player-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.5rem 0 .85rem}
+.gv .gv-steps{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.gv .gv-step{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.65rem;align-items:start;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);cursor:pointer}
+.gv .gv-step.is-active{border-color:var(--blue);background:var(--surface-2)}
+.gv .gv-step-idx{display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:700;font-size:.8rem}
+.gv .gv-step.is-active .gv-step-idx{background:var(--blue);border-color:var(--blue);color:#fff}
+.gv .gv6-filter-bar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:.85rem 0 1rem}
+.gv .gv6-filter-bar input[type="search"],.gv .gv6-filter-bar select{flex:1 1 220px;min-width:0;max-width:100%;min-height:42px;padding:.45rem .75rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);color:var(--text);font-size:.92rem}
+.gv .gv6-deps,.gv .gv6-siblings{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.gv .gv6-deps a,.gv .gv6-siblings a,.gv .gv6-dep-ext{padding:.22rem .55rem;border-radius:.5rem;border:1px solid var(--line);background:var(--surface-2);font-size:.8rem;text-decoration:none;overflow-wrap:anywhere}
+.gv .gv6-siblings a.is-here{border-color:var(--blue);background:var(--blue);color:#fff}
+.gv .gv6-prevnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem;margin:1.25rem 0 0;padding-top:.85rem;border-top:1px solid var(--line)}
+.gv .table-wrap{overflow-x:auto;max-width:100%;margin:.75rem 0 1.25rem}
+.gv .gv-readout{font-size:.84rem;color:var(--muted);margin-top:.45rem;overflow-wrap:anywhere}
+

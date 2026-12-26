@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.A11Seam.jump_sum_eq_boundary_integral (RH Revision 7).">
+<title>jump_sum_eq_boundary_integral · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>TruncatedMoebiusDivisorSeam.lean</code> / <strong>jump_sum_eq_boundary_integral</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Möbius-Naht &amp; A11-Rand · Lean 4.35.0-rc4</span>
+  <h1><code>jump_sum_eq_boundary_integral</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral</code></p>
+  <p class="lead">Key partial integration lemma on a single half-open interval `[a, b)` for `K_H&#x27;`: `∑_{n ∈ [⌈a⌉, ⌈b⌉)} c_H(n) / n = K_H&#x27;(b-)/b - K_H&#x27;(a-)/a + ∫_a^b K_H&#x27;(u)/u² du + A_H log(b/a)`. Formalisiert als `GreenV7.A11Seam.jump_sum_eq_boundary_integral` in `TruncatedMoebiusDivisorSeam.lean` (Möbius-Naht &amp; A11-Rand; 26 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Exakte Auslöschung der Hintergrundkrümmung und Reduktion auf Randwerte/Integrale; die Producer-Schranke T_*(X) ≥ −C_ε X^{-1/2+ε} bleibt OFFEN. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;a11_window&quot;, &quot;xMin&quot;: 1.0, &quot;xMax&quot;: 2.05, &quot;xLabel&quot;: &quot;u / X&quot;, &quot;paramLabel&quot;: &quot;Fensterposition X&quot;, &quot;min&quot;: 20, &quot;max&quot;: 100, &quot;step&quot;: 2, &quot;val&quot;: 50, &quot;seriesLabels&quot;: [&quot;W_*(u/X)&quot;, &quot;K_{⌊X⌋}′(u)/√X&quot;, &quot;Nulllinie&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu jump_sum_eq_boundary_integral"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Fensterposition X <span class="val">50</span><input type="range" data-p1 min="20" max="100" step="2" value="50"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `jump_sum_eq_boundary_integral` mit `GreenV7.A11Seam.jump_sum_eq_boundary_integral (H` und Zielaussage `ℕ) {a b : ℝ} (ha : 0 &lt; a) (hab : a ≤ b) :
+  ∑ n ∈ Finset.Ico ⌈a⌉₊ ⌈b⌉₊, ↑(GreenV6.CoupledTrap.cH H n) / ↑n =
+    (GreenV7.Curvature.KHDerivLeft H b / b - GreenV7.Curvature.KHDerivLeft H a / a +
+        ∫ (u : ℝ) in a..b,`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: cH, KHDerivLeft, KHDeriv, ahHarmonic, mertens, _proof_1_1 (+20 weitere).</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (TruncatedMoebiusDivisorSeam.lean): `∑ n ∈ Finset.Ico ⌈a⌉₊ ⌈b⌉₊, (cH H n : ℝ) / (n : ℝ) = | KHDerivLeft H b / b - KHDerivLeft H a / a + | (∫ u in a..b, KHDeriv H u / u ^ 2) + ahHarmonic H * Real.log (b / a) := by`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral (H : ℕ) {a b : ℝ} (ha : 0 &lt; a) (hab : a ≤ b) :
+  ∑ n ∈ Finset.Ico ⌈a⌉₊ ⌈b⌉₊, ↑(GreenV6.CoupledTrap.cH H n) / ↑n =
+    (GreenV7.Curvature.KHDerivLeft H b / b - GreenV7.Curvature.KHDerivLeft H a / a +
+        ∫ (u : ℝ) in a..b, GreenV7.Curvature.KHDeriv H u / u ^ 2) +
+      GreenV7.Curvature.ahHarmonic H * Real.log (b / a)</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/TruncatedMoebiusDivisorSeam.lean:200</code>)</h2>
+  <pre class="gv6-code"><code>theorem jump_sum_eq_boundary_integral (H : ℕ) {a b : ℝ} (ha : 0 &lt; a) (hab : a ≤ b) :
+    ∑ n ∈ Finset.Ico ⌈a⌉₊ ⌈b⌉₊, (cH H n : ℝ) / (n : ℝ) =
+      KHDerivLeft H b / b - KHDerivLeft H a / a +
+        (∫ u in a..b, KHDeriv H u / u ^ 2) + ahHarmonic H * Real.log (b / a) := by
+  -- Helper: evaluate on a jump-free interval [u, v) where no integer lies in (u, v)
+  have hsingle : ∀ {u v : ℝ}, 0 &lt; u → u &lt; v →
+      (∀ n : ℕ, u &lt; (n : ℝ) → (n : ℝ) &lt; v → False) →
+      (KHDerivLeft H v / v - KHDeriv H u / u +
+        (∫ t in u..v, KHDeriv H t / t ^ 2) + ahHarmonic H * Real.log (v / u) = 0) := by
+    intro u v hu hlt hno
+    have huv : u ≤ v := hlt.le
+    · -- On (u, v), KHDeriv H t = C₀ - A_H * t where C₀ = M(H)/2 + ∑_{n ≤ ⌊u⌋} c_H(n)
+      set C₀ : ℝ := (mertens H : ℝ) / 2 + ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, (cH H n : ℝ)
+      have hfloor_eq : ∀ t : ℝ, u ≤ t → t &lt; v → ⌊t⌋₊ = ⌊u⌋₊ := by
+        intro t hut htv
+        have h1 : ⌊u⌋₊ ≤ ⌊t⌋₊ := Nat.floor_mono hut
+        by_contra hne
+        have h2 : ⌊u⌋₊ + 1 ≤ ⌊t⌋₊ := by omega
+        have hpos1 : u &lt; ((⌊u⌋₊ + 1 : ℕ) : ℝ) := by push_cast; exact Nat.lt_floor_add_one u
+        have hpos2 : ((⌊u⌋₊ + 1 : ℕ) : ℝ) ≤ t := le_trans (by exact_mod_cast h2) (Nat.floor_le (by linarith))
+        exact hno (⌊u⌋₊ + 1) hpos1 (lt_of_le_of_lt hpos2 htv)
+      have hK_eq : ∀ t : ℝ, u ≤ t → t &lt; v → KHDeriv H t = C₀ - ahHarmonic H * t := by
+        intro t hut htv
+        unfold KHDeriv; rw [hfloor_eq t hut htv]; dsimp only [C₀]; ring
+      have hKL_v : KHDerivLeft H v = C₀ - ahHarmonic H * v := by
+        unfold KHDerivLeft; dsimp only [C₀]
+        have hsum_eq : (∑ n ∈ Finset.Icc 1 ⌊v⌋₊, if (n : ℝ) &lt; v then (cH H n : ℝ) else 0) =
+            ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, (cH H n : ℝ) := by
+          have hsub : Finset.Icc 1 ⌊u⌋₊ ⊆ Finset.Icc 1 ⌊v⌋₊ := Finset.Icc_subset_Icc_right (Nat.floor_mono huv)
+          rw [← Finset.sum_subset hsub]
+          · refine Finset.sum_congr rfl fun n hn =&gt; ?_
+            have hle : (n : ℝ) ≤ u := (Nat.le_floor_iff hu.le).mp (Finset.mem_Icc.mp hn).2
+            simp [lt_of_le_of_lt hle hlt]
+          · intro n hn hnot
+            simp only [Finset.mem_Icc] at hn hnot
+            have hgt : ⌊u⌋₊ &lt; n := by omega
+            have hn_gt : u &lt; (n : ℝ) := lt_of_lt_of_le (Nat.lt_floor_add_one u) (by exact_mod_cast hgt)
+            have : ¬((n : ℝ) &lt; v) := fun hnv =&gt; hno n hn_gt hnv
+            simp [this]
+        rw [hsum_eq]; ring
+      have hK_u : KHDeriv H u = C₀ - ahHarmonic H * u := hK_eq u le_rfl hlt
+      have hint : ∫ t in u..v, KHDeriv H t / t ^ 2 =
+          ∫ t in u..v, (C₀ / t ^ 2 - ahHarmonic H / t) := by
+        refine intervalIntegral.integral_congr_ae ?_
+        have hne : ∀ᵐ t ∂volume, t ≠ v := by simp [ae_iff]
+        filter_upwards [hne] with t htv htmem
+        rw [Set.uIoc_of_le huv] at htmem
+        rw [hK_eq t htmem.1.le (lt_of_le_of_ne htmem.2 htv)]; field_simp [show t ≠ 0 by linarith [htmem.1]]
+      have hFTC : ∫ t in u..v, (C₀ / t ^ 2 - ahHarmonic H / t) =
+          (-C₀ / v - ahHarmonic H * Real.log v) - (-C₀ / u - ahHarmonic H * Real.log u) := by
+        refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t =&gt; -C₀ / t - ahHarmonic H * Real.log t) ?_ ?_
+        · intro t ht
+          rw [Set.uIcc_of_le huv] at ht
+          have ht0 : 0 &lt; t := lt_of_lt_of_le hu ht.1
+          have h1 : HasDerivAt (fun s : ℝ =&gt; -C₀ / s) (C₀ / t ^ 2) t := by
+            simpa only [div_eq_mul_inv] using ((hasDerivAt_inv ht0.ne&#x27;).const_mul (-C₀)).congr_deriv (by ring)
+          have h2 : HasDerivAt (fun s : ℝ =&gt; ahHarmonic H * Real.log s) (ahHarmonic H / t) t := by
+            simpa only [div_eq_mul_inv] using (Real.hasDerivAt_log ht0.ne&#x27;).const_mul (ahHarmonic H)
+          exact h1.sub h2
+        · apply ContinuousOn.intervalIntegrable
+          rw [Set.uIcc_of_le huv]
+          intro t ht
+          have ht0 : (0 : ℝ) &lt; t := lt_of_lt_of_le hu ht.1
+          exact ((continuousAt_const.div (continuousAt_id.pow 2) (pow_pos ht0 2).ne&#x27;).sub
+            (continuousAt_const.div continuousAt_id ht0.ne&#x27;)).continuousWithinAt
+      rw [hKL_v, hK_u, hint, hFTC, Real.log_div (lt_of_lt_of_le hu huv).ne&#x27; hu.ne&#x27;]
+      field_simp [hu.ne&#x27;, (lt_of_lt_of_le hu huv).ne&#x27;]
+      ring
+  -- Now prove the general statement by induction on the number of jumps k = ⌈b⌉₊ - ⌈a⌉₊!
+  have hgen : ∀ k : ℕ, ∀ {a b : ℝ}, 0 &lt; a → a ≤ b → ⌈b⌉₊ - ⌈a⌉₊ = k →
+      ∑ n ∈ Finset.Ico ⌈a⌉₊ ⌈b⌉₊, (cH H n : ℝ) / (n : ℝ) =
+        KHDerivLeft H b / b - KHDerivLeft H a / a +
+          (∫ u in a..b, KHDeriv H u / u ^ 2) + ahHarmonic H * Real.log (b / a) := by
+    intro k
+    induction k with
+    | zero =&gt;
+      intro a b ha hab hk
+      have hceil_eq : ⌈a⌉₊ = ⌈b⌉₊ := by
+        have := Nat.ceil_mono hab; omega
+      rw [show Finset.Ico ⌈a⌉₊ ⌈b⌉₊ = ∅ by simp [hceil_eq], Finset.sum_empty]
+      rcases eq_or_lt_of_le hab with rfl | hlt
+      · simp [ha.ne&#x27;]
+      · have hno : ∀ n : ℕ, a &lt; (n : ℝ) → (n : ℝ) &lt; b → False := by
+          intro n han hnb
+          have h1 : ⌈a⌉₊ ≤ n := Nat.ceil_le.mpr han.le
+          have h2 : n &lt; ⌈b⌉₊ := by
+            have := Nat.lt_ceil.mpr hnb; exact this
+          omega
+        have ha_nonint : Int.fract a ≠ 0 := by
+          intro hz
+          have ha_eq : a = (⌈a⌉₊ : ℝ) := by
+            have hf : ⌊a⌋ = (⌊a⌋₊ : ℤ) := Int.floor_eq_iff.mpr
+              ⟨by exact_mod_cast Nat.floor_le ha.le, by exact_mod_cast Nat.lt_floor_add_one a⟩
+            have : a = (⌊a⌋₊ : ℝ) := by unfold Int.fract at hz; rw [hf] at hz; push_cast at hz; linarith
+            rw [this, Nat.ceil_natCast]
+          have h1 : ⌈a⌉₊ &lt; ⌈b⌉₊ := Nat.lt_ceil.mpr (by rw [← ha_eq]; exact hlt)
+          omega
+        have hKa := KHDeriv_eq_left_of_non_int H ha ha_nonint
+        have h0 := hsingle ha hlt hno
+        rw [hKa] at h0
+        linarith
+    | succ k ih =&gt;
+      intro a b ha hab hk
+      have hceil_lt : ⌈a⌉₊ &lt; ⌈b⌉₊ := by omega
+      set m : ℕ := ⌈a⌉₊
+      have hm_ge : a ≤ (m : ℝ) := Nat.le_ceil a
+      have hm_lt : (m : ℝ) &lt; b := by
+        by_contra hge; push Not at hge
+        have := Nat.ceil_le.mpr hge; omega
+      have hm_pos : 0 &lt; (m : ℝ) := lt_of_lt_of_le ha hm_ge
+      have hm1 : 1 ≤ m := by
+        by_contra h0; push Not at h0
+        have : m = 0 := by omega
+        rw [this] at hm_pos; norm_num at hm_pos
+      have hm_ceil : ⌈(m : ℝ)⌉₊ = m := Nat.ceil_natCast m
+      have hno_left : ∀ n : ℕ, a &lt; (n : ℝ) → (n : ℝ) &lt; (m : ℝ) → False := by
+        intro n han hnm
+        have : m ≤ n := Nat.ceil_le.mpr han.le
+        have : (m : ℝ) ≤ (n : ℝ) := by exact_mod_cast this
+        linarith
+      have hleft_eq : KHDerivLeft H (m : ℝ) / (m : ℝ) - KHDerivLeft H a / a +
+          (∫ u in a..(m : ℝ), KHDeriv H u / u ^ 2) + ahHarmonic H * Real.log ((m : ℝ) / a) = 0 := by
+        rcases eq_or_lt_of_le hm_ge with heq | ham
+        · rw [heq]; simp [hm_pos.ne&#x27;]
+        · have ha_nonint : Int.fract a ≠ 0 := by
+            intro hz
+            have hf : ⌊a⌋ = (⌊a⌋₊ : ℤ) := Int.floor_eq_iff.mpr
+              ⟨by exact_mod_cast Nat.floor_le ha.le, by exact_mod_cast Nat.lt_floor_add_one a⟩
+            have ha_eq : a = (⌊a⌋₊ : ℝ) := by unfold Int.fract at hz; rw [hf] at hz; push_cast at hz; linarith
+            have : m = ⌊a⌋₊ := by dsimp [m]; rw [ha_eq, Nat.ceil_natCast, Nat.floor_natCast]
+            rw [this] at ham; linarith
+          have h0 := hsingle ha ham hno_left
+          rw [KHDeriv_eq_left_of_non_int H ha ha_nonint] at h0
+          exact h0
+      have hjump : KHDeriv H (m : ℝ) / (m : ℝ) - KHDerivLeft H (m : ℝ) / (m : ℝ) = (cH H m : ℝ) / (m : ℝ) := by
+        rw [← sub_div, KHDeriv_jump_at_nat H m hm1]
+      set δ : ℝ := min (1 / 2) (b - (m : ℝ))
+      have hδ_pos : 0 &lt; δ := lt_min (by norm_num) (by linarith)
+      set m&#x27; : ℝ := (m : ℝ) + δ
+      have hm&#x27;_le_b : m&#x27; ≤ b := by dsimp [m&#x27;, δ]; linarith [min_le_right (1 / 2 : ℝ) (b - m)]
+      have hm&#x27;_ceil : ⌈m&#x27;⌉₊ = m + 1 := by
+        apply Nat.ceil_eq_iff (by omega) |&gt;.mpr
+        constructor
+        · push_cast; dsimp [m&#x27;]; linarith
+        · push_cast; dsimp [m&#x27;, δ]; linarith [min_le_left (1 / 2 : ℝ) (b - m)]
+      have hno_mid : ∀ n : ℕ, (m : ℝ) &lt; (n : ℝ) → (n : ℝ) &lt; m&#x27; → False := by
+        intro n h1 h2
+        have h1&#x27; : m + 1 ≤ n := by exact_mod_cast (by
+          have : m &lt; n := by exact_mod_cast h1
+          omega : m + 1 ≤ n)
+        have h1&#x27;&#x27; : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast h1&#x27;
+        have : m&#x27; &lt; (m : ℝ) + 1 := by dsimp [m&#x27;, δ]; linarith [min_le_left (1 / 2 : ℝ) (b - m)]
+        linarith
+      have hmid_eq := hsingle hm_pos (by dsimp [m&#x27;]; linarith) hno_mid
+      have hright := ih (by linarith : 0 &lt; m&#x27;) hm&#x27;_le_b (by rw [hm&#x27;_ceil]; omega)
+      have hint_K : ∀ {u v : ℝ}, 0 &lt; u → u ≤ v → IntervalIntegrable (fun t =&gt; KHDeriv H t / t ^ 2) volume u v := by
+        intro u v hu huv
+        have hbdd : ∃ M : ℝ, ∀ t ∈ Set.Icc u v, |KHDeriv H t / t ^ 2| ≤ M := by
+          have hc_sum : ∀ t ∈ Set.Icc u v,
+              |KHDeriv H t| ≤ |(mertens H : ℝ) / 2| + |ahHarmonic H| * v +
+                ∑ n ∈ Finset.Icc 1 ⌊v⌋₊, |(cH H n : ℝ)| := by
+            intro t ht; unfold KHDeriv
+            calc |(mertens H : ℝ) / 2 - ahHarmonic H * t + ∑ n ∈ Finset.Icc 1 ⌊t⌋₊, (cH H n : ℝ)|
+                ≤ |(mertens H : ℝ) / 2| + |ahHarmonic H * t| + |∑ n ∈ Finset.Icc 1 ⌊t⌋₊, (cH H n : ℝ)| := by
+                  have h1 := abs_add_le ((mertens H : ℝ) / 2 - ahHarmonic H * t) (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, (cH H n : ℝ))
+                  have h2 := abs_sub ((mertens H : ℝ) / 2) (ahHarmonic H * t)
+                  linarith
+              _ ≤ |(mertens H : ℝ) / 2| + |ahHarmonic H| * v + ∑ n ∈ Finset.Icc 1 ⌊v⌋₊, |(cH H n : ℝ)| := by
+                  have hA : |ahHarmonic H * t| ≤ |ahHarmonic H| * v := by
+                    rw [abs_mul, abs_of_nonneg (lt_of_lt_of_le hu ht.1).le]
+                    exact mul_le_mul_of_nonneg_left ht.2 (abs_nonneg _)
+                  have hS : |∑ n ∈ Finset.Icc 1 ⌊t⌋₊, (cH H n : ℝ)| ≤ ∑ n ∈ Finset.Icc 1 ⌊v⌋₊, |(cH H n : ℝ)| :=
+                    (Finset.abs_sum_le_sum_abs _ _).trans
+                      (Finset.sum_le_sum_of_subset_of_nonneg (Finset.Icc_subset_Icc_right (Nat.floor_mono ht.2))
+                        fun _ _ _ =&gt; abs_nonneg _)
+                  linarith
+          refine ⟨(|(mertens H : ℝ) / 2| + |ahHarmonic H| * v + ∑ n ∈ Finset.Icc 1 ⌊v⌋₊, |(cH H n : ℝ)|) / u ^ 2, ?_⟩
+          intro t ht
+          rw [abs_div, abs_of_pos (pow_pos (lt_of_lt_of_le hu ht.1) 2)]
+          have hnum_nn : 0 ≤ |(mertens H : ℝ) / 2| + |ahHarmonic H| * v + ∑ n ∈ Finset.Icc 1 ⌊v⌋₊, |(cH H n : ℝ)| :=
+            add_nonneg (add_nonneg (abs_nonneg _) (mul_nonneg (abs_nonneg _) (by linarith)))
+              (Finset.sum_nonneg fun _ _ =&gt; abs_nonneg _)
+          exact div_le_div₀ hnum_nn (hc_sum t ht) (pow_pos hu 2)
+            (pow_le_pow_left₀ hu.le ht.1 2)
+        obtain ⟨M, hM⟩ := hbdd
+        let fStep : ℝ → ℝ := fun t =&gt;
+          ((mertens H : ℝ) / 2 - ahHarmonic H * t +
+            ∑ n ∈ Finset.Icc 1 ⌊v⌋₊, if n ≤ ⌊t⌋₊ then (cH H n : ℝ) else 0) / t ^ 2
+        have hmeas_step : Measurable fStep := by
+          refine Measurable.div ?_ (measurable_id.pow_const 2)
+          refine (measurable_const.sub (measurable_const.mul measurable_id)).add ?_
+          exact Finset.measurable_sum _ fun n _ =&gt;
+            Measurable.ite (measurableSet_le measurable_const Nat.measurable_floor) measurable_const measurable_const
+        have hcongr_ioc : ∀ t ∈ Set.Ioc u v, fStep t = KHDeriv H t / t ^ 2 := by
+          intro t ht; dsimp only [fStep]; unfold KHDeriv; congr 2
+          rw [← Finset.sum_filter]
+          refine Finset.sum_congr ?_ fun _ _ =&gt; rfl
+          ext n; simp only [Finset.mem_filter, Finset.mem_Icc]
+          have hfv : ⌊t⌋₊ ≤ ⌊v⌋₊ := Nat.floor_mono ht.2
+          omega
+        rw [intervalIntegrable_iff_integrableOn_Ioc_of_le huv]
+        exact (integrableOn_const (C := M) (by simp : volume (Set.Ioc u v) ≠ ⊤)).mono&#x27;
+          (hmeas_step.aestronglyMeasurable.congr
+            (by filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht; exact hcongr_ioc t ht))
+          (by filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+              rw [Real.norm_eq_abs]; exact hM t ⟨ht.1.le, ht.2⟩)
+      have hint_split : ∫ u in a..b, KHDeriv H u / u ^ 2 =
+          (∫ u in a..(m : ℝ), KHDeriv H u / u ^ 2) +
+          (∫ u in (m : ℝ)..m&#x27;, KHDeriv H u / u ^ 2) +
+          (∫ u in m&#x27;..b, KHDeriv H u / u ^ 2) := by
+        rw [intervalIntegral.integral_add_adjacent_intervals (hint_K ha hm_ge) (hint_K hm_pos (by dsimp [m&#x27;]; linarith)),
+          intervalIntegral.integral_add_adjacent_intervals
+            ((hint_K ha hm_ge).trans (hint_K hm_pos (by dsimp [m&#x27;]; linarith)))
+            (hint_K (by linarith) hm&#x27;_le_b)]
+      have hlog_split : Real.log (b / a) =
+          Real.log ((m : ℝ) / a) + Real.log (m&#x27; / (m : ℝ)) + Real.log (b / m&#x27;) := by
+        rw [← Real.log_mul (div_pos hm_pos ha).ne&#x27; (div_pos (by linarith) hm_pos).ne&#x27;,
+          ← Real.log_mul (mul_pos (div_pos hm_pos ha) (div_pos (by linarith) hm_pos)).ne&#x27;
+            (div_pos (lt_of_lt_of_le ha hab) (by linarith)).ne&#x27;]
+        congr 1; field_simp [ha.ne&#x27;, hm_pos.ne&#x27;, (show m&#x27; ≠ 0 by linarith)]
+      have hsum_split : ∑ n ∈ Finset.Ico m ⌈b⌉₊, (cH H n : ℝ) / (n : ℝ) =
+          (cH H m : ℝ) / (m : ℝ) + ∑ n ∈ Finset.Ico (m + 1) ⌈b⌉₊, (cH H n : ℝ) / (n : ℝ) := by
+        have hIco : Finset.Ico m ⌈b⌉₊ = insert m (Finset.Ico (m + 1) ⌈b⌉₊) := by
+          ext n; simp only [Finset.mem_Ico, Finset.mem_insert]; omega
+        rw [hIco, Finset.sum_insert (by simp)]
+      rw [hsum_split, hm&#x27;_ceil] at *
+      rw [hright, hint_split, hlog_split]
+      linarith
+  exact hgen (⌈b⌉₊ - ⌈a⌉₊) ha hab rfl</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (26)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV6.CoupledTrap.cH</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.KHDerivLeft</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.KHDeriv</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.ahHarmonic</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.mertens</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.kCore._proof_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_3</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_2</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_4</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_12</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_13</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_14</code></span> <a href="green-v7-khderiv_eq_left_of_non_int.html"><code>KHDeriv_eq_left_of_non_int</code></a> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_15</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_16</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_17</code></span> <a href="green-v7-khderiv_jump_at_nat.html"><code>KHDeriv_jump_at_nat</code></a> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_18</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_19</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_20</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_21</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_22</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_24</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_25</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_26</code></span></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/TruncatedMoebiusDivisorSeam.lean#L200">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>081316b681e90c997c4870cc3010c13b8c0ea3cb0a4b523d358c402d6bf59ae4</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>TruncatedMoebiusDivisorSeam.lean</code> (12)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-elem_order_and_geom.html"><code>elem_order_and_geom</code></a> <a class="" href="green-v7-ch_seam_eq_neg_moebius.html"><code>cH_seam_eq_neg_moebius</code></a> <a class="" href="green-v7-ch_three_regimes.html"><code>cH_three_regimes</code></a> <a class="" href="green-v7-a11_index_in_seam.html"><code>a11_index_in_seam</code></a> <a class="" href="green-v7-elemw_haar_moment_zero.html"><code>elemW_haar_moment_zero</code></a> <a class="" href="green-v7-a11_background_curvature_cancel.html"><code>a11_background_curvature_cancel</code></a> <a class="" href="green-v7-elemt_eq_neg_jump_sum.html"><code>elemT_eq_neg_jump_sum</code></a> <a class="is-here" href="green-v7-jump_sum_eq_boundary_integral.html"><code>jump_sum_eq_boundary_integral</code></a> <a class="" href="green-v7-elemt_eq_deriv_boundary_integral.html"><code>elemT_eq_deriv_boundary_integral</code></a> <a class="" href="green-v7-integral_khderiv_div_sq.html"><code>integral_KHDeriv_div_sq</code></a> <a class="" href="green-v7-elemt_eq_potential_boundary_integral.html"><code>elemT_eq_potential_boundary_integral</code></a> <a class="" href="green-v7-elemt_sub_floor_abs_le.html"><code>elemT_sub_floor_abs_le</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-elemt_eq_neg_jump_sum.html">← elemT_eq_neg_jump_sum</a><a href="green-v7-elemt_eq_deriv_boundary_integral.html">elemT_eq_deriv_boundary_integral →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

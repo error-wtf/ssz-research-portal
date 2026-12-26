@@ -1,0 +1,46 @@
+{
+  "id": "khderiv_jump_at_nat-fe13c2473a",
+  "fullName": "GreenV7.Curvature.KHDeriv_jump_at_nat",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "c8183cdf20dd595e",
+  "fullSourceSha256": "c8183cdf20dd595eb6528ac9bdcb9017d31442c83af8aebcb5750e1b25384c0d",
+  "detailPage": {
+    "path": "proofs/green-v7-khderiv_jump_at_nat.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-khderiv_jump_at_nat.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-khderiv_jump_at_nat.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Exact jump of `K_H'` at every integer `n ≥ 1`: `K_H'(n+) - K_H'(n-) = c_H(n)`. Formalisiert als `GreenV7.Curvature.KHDeriv_jump_at_nat` in `CoupledKernelCurvature.lean` (Krümmungskern K_H; 6 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `KHDeriv_jump_at_nat` mit `GreenV7.Curvature.KHDeriv_jump_at_nat (H n` und Zielaussage `ℕ) (hn : 1 ≤ n) :\n  GreenV7.Curvature.KHDeriv H ↑n - GreenV7.Curvature.KHDerivLeft H ↑n = ↑(GreenV6.CoupledTrap.cH H n)`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: KHDeriv, KHDerivLeft, cH, mertens, _proof_1, ahHarmonic.",
+    "Beweiskern in Lean 4 (CoupledKernelCurvature.lean): `KHDeriv H (n : ℝ) - KHDerivLeft H (n : ℝ) = (cH H n : ℝ) := by | unfold KHDeriv KHDerivLeft | rw [Nat.floor_natCast]`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Unbedingt bewiesene Identitäten und einseitige Ableitungen des endlichen gekoppelten Kerns; keine RH-Annahme.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/CoupledKernelCurvature.lean Zeile 316 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Unbedingt bewiesene Identitäten und einseitige Ableitungen des endlichen gekoppelten Kerns; keine RH-Annahme.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-khderiv_jump_at_nat.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-khderiv_jump_at_nat.md",
+    "goldSet": "data/proof-atlas/review/green-v7-khderiv_jump_at_nat.csv"
+  }
+}

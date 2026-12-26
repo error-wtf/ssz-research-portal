@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.A11Seam.elemT_sub_floor_abs_le (RH Revision 7).">
+<title>elemT_sub_floor_abs_le · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>TruncatedMoebiusDivisorSeam.lean</code> / <strong>elemT_sub_floor_abs_le</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Möbius-Naht &amp; A11-Rand · Lean 4.35.0-rc4</span>
+  <h1><code>elemT_sub_floor_abs_le</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le</code></p>
+  <p class="lead">**Exact integer reduction:** `|T_*(X) - T_*(⌊X⌋₊)| ≤ 8 / ⌊X⌋₊` for all `X ≥ 1`. Formalisiert als `GreenV7.A11Seam.elemT_sub_floor_abs_le` in `TruncatedMoebiusDivisorSeam.lean` (Möbius-Naht &amp; A11-Rand; 16 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Exakte Auslöschung der Hintergrundkrümmung und Reduktion auf Randwerte/Integrale; die Producer-Schranke T_*(X) ≥ −C_ε X^{-1/2+ε} bleibt OFFEN. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;a11_window&quot;, &quot;xMin&quot;: 1.0, &quot;xMax&quot;: 2.05, &quot;xLabel&quot;: &quot;u / X&quot;, &quot;paramLabel&quot;: &quot;Fensterposition X&quot;, &quot;min&quot;: 20, &quot;max&quot;: 100, &quot;step&quot;: 2, &quot;val&quot;: 50, &quot;seriesLabels&quot;: [&quot;W_*(u/X)&quot;, &quot;K_{⌊X⌋}′(u)/√X&quot;, &quot;Nulllinie&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu elemT_sub_floor_abs_le"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Fensterposition X <span class="val">50</span><input type="range" data-p1 min="20" max="100" step="2" value="50"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `elemT_sub_floor_abs_le` mit `GreenV7.A11Seam.elemT_sub_floor_abs_le {X` und Zielaussage `ℝ} (hX : 1 ≤ X) :
+  |GreenV7.A11Seam.elemT X - GreenV7.A11Seam.elemT ↑⌊X⌋₊| ≤ 8 / ↑⌊X⌋₊`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: elemT, match_1_1, _simp_1_4, _proof_1_5, _simp_1_3, _proof_1_6 (+10 weitere).</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (TruncatedMoebiusDivisorSeam.lean): `|elemT X - elemT (⌊X⌋₊ : ℝ)| ≤ 8 / (⌊X⌋₊ : ℝ) := by | set N : ℕ := ⌊X⌋₊ | have hN1 : 1 ≤ N := Nat.le_floor (by exact_mod_cast hX : ((1 : ℕ) : ℝ) ≤ X)`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le {X : ℝ} (hX : 1 ≤ X) :
+  |GreenV7.A11Seam.elemT X - GreenV7.A11Seam.elemT ↑⌊X⌋₊| ≤ 8 / ↑⌊X⌋₊</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/TruncatedMoebiusDivisorSeam.lean:595</code>)</h2>
+  <pre class="gv6-code"><code>theorem elemT_sub_floor_abs_le {X : ℝ} (hX : 1 ≤ X) :
+    |elemT X - elemT (⌊X⌋₊ : ℝ)| ≤ 8 / (⌊X⌋₊ : ℝ) := by
+  set N : ℕ := ⌊X⌋₊
+  have hN1 : 1 ≤ N := Nat.le_floor (by exact_mod_cast hX : ((1 : ℕ) : ℝ) ≤ X)
+  have hN_pos : (0 : ℝ) &lt; (N : ℝ) := by exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one hN1
+  have hNX : (N : ℝ) ≤ X := Nat.floor_le (by linarith)
+  have hXN1 : X &lt; (N : ℝ) + 1 := Nat.lt_floor_add_one X
+  have hdiff_Ico : ∀ {α : ℝ}, 1 ≤ α → α ≤ 2 →
+      ∀ {β : ℝ}, α ≤ β → β ≤ 2 →
+      |(∑ n ∈ Finset.Ico ⌈α * X⌉₊ ⌈β * X⌉₊, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+       (∑ n ∈ Finset.Ico ⌈α * (N : ℝ)⌉₊ ⌈β * (N : ℝ)⌉₊, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ))|
+      ≤ 4 / (N : ℝ) := by
+    intro α hα1 hα2 β hαβ hβ2
+    set s1 := Finset.Ico ⌈α * X⌉₊ ⌈β * X⌉₊
+    set s2 := Finset.Ico ⌈α * (N : ℝ)⌉₊ ⌈β * (N : ℝ)⌉₊
+    have hceil_step : ∀ {γ : ℝ}, 1 ≤ γ → γ ≤ 2 → ⌈γ * (N : ℝ)⌉₊ ≤ ⌈γ * X⌉₊ ∧ ⌈γ * X⌉₊ ≤ ⌈γ * (N : ℝ)⌉₊ + 2 := by
+      intro γ hγ1 hγ2
+      refine ⟨Nat.ceil_mono (by nlinarith), ?_⟩
+      exact Nat.ceil_le.mpr (by
+        have h1 : γ * (N : ℝ) ≤ (⌈γ * (N : ℝ)⌉₊ : ℝ) := Nat.le_ceil _
+        push_cast; nlinarith)
+    have ⟨ha1, ha2⟩ := hceil_step hα1 hα2
+    have ⟨hb1, hb2⟩ := hceil_step (le_trans hα1 hαβ) hβ2
+    have hterm_le : ∀ n : ℕ, n ∈ s1 ∪ s2 → |(ArithmeticFunction.moebius n : ℝ) / (n : ℝ)| ≤ 1 / (N : ℝ) := by
+      intro n hn
+      have hn_ge : N ≤ n := by
+        have h1 : (N : ℝ) ≤ α * (N : ℝ) := by nlinarith
+        have h2 : N ≤ ⌈α * (N : ℝ)⌉₊ := by exact_mod_cast (h1.trans (Nat.le_ceil _))
+        rcases Finset.mem_union.mp hn with h | h
+        · exact h2.trans (ha1.trans (Finset.mem_Ico.mp h).1)
+        · exact h2.trans (Finset.mem_Ico.mp h).1
+      have hμ : |(ArithmeticFunction.moebius n : ℝ)| ≤ 1 := by
+        have := ArithmeticFunction.abs_moebius_le_one (n := n)
+        exact_mod_cast this
+      have hn_pos : (0 : ℝ) &lt; (n : ℝ) := lt_of_lt_of_le hN_pos (by exact_mod_cast hn_ge)
+      rw [abs_div, abs_of_pos hn_pos]
+      exact div_le_div₀ (by norm_num) hμ hN_pos (by exact_mod_cast hn_ge)
+    -- Bound symmetric difference cardinality ≤ 4
+    have hcard : ((s1 \ s2).card + (s2 \ s1).card) ≤ 4 := by
+      have hsub1 : s1 \ s2 ⊆ Finset.Ico ⌈β * (N : ℝ)⌉₊ ⌈β * X⌉₊ := by
+        intro n hn; simp only [s1, s2, Finset.mem_sdiff, Finset.mem_Ico] at hn ⊢; omega
+      have hsub2 : s2 \ s1 ⊆ Finset.Ico ⌈α * (N : ℝ)⌉₊ ⌈α * X⌉₊ := by
+        intro n hn; simp only [s1, s2, Finset.mem_sdiff, Finset.mem_Ico] at hn ⊢; omega
+      have hc1 := (Finset.card_le_card hsub1).trans (by rw [Nat.card_Ico])
+      have hc2 := (Finset.card_le_card hsub2).trans (by rw [Nat.card_Ico])
+      omega
+    have hdiff_eq : (∑ n ∈ s1, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+        (∑ n ∈ s2, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) =
+        (∑ n ∈ s1 \ s2, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+        (∑ n ∈ s2 \ s1, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) := by
+      rw [← Finset.sum_sdiff (Finset.inter_subset_left (s₁ := s1) (s₂ := s2)),
+        ← Finset.sum_sdiff (Finset.inter_subset_right (s₁ := s1) (s₂ := s2))]
+      simp only [Finset.sdiff_inter_self_left, Finset.sdiff_inter_self_right]; ring
+    rw [hdiff_eq]
+    calc |(∑ n ∈ s1 \ s2, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+            (∑ n ∈ s2 \ s1, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ))|
+        ≤ (∑ n ∈ s1 \ s2, |(ArithmeticFunction.moebius n : ℝ) / (n : ℝ)|) +
+          (∑ n ∈ s2 \ s1, |(ArithmeticFunction.moebius n : ℝ) / (n : ℝ)|) :=
+          (abs_sub _ _).trans (add_le_add (Finset.abs_sum_le_sum_abs _ _) (Finset.abs_sum_le_sum_abs _ _))
+      _ ≤ (∑ _n ∈ s1 \ s2, (1 : ℝ) / (N : ℝ)) + (∑ _n ∈ s2 \ s1, (1 : ℝ) / (N : ℝ)) :=
+          add_le_add
+            (Finset.sum_le_sum fun n hn =&gt; hterm_le n (Finset.mem_union_left _ (Finset.mem_sdiff.mp hn).1))
+            (Finset.sum_le_sum fun n hn =&gt; hterm_le n (Finset.mem_union_right _ (Finset.mem_sdiff.mp hn).1))
+      _ = (((s1 \ s2).card + (s2 \ s1).card : ℕ) : ℝ) / (N : ℝ) := by
+          simp only [Finset.sum_const, nsmul_eq_mul]; push_cast; ring
+      _ ≤ 4 / (N : ℝ) := by
+          exact div_le_div_of_nonneg_right (by exact_mod_cast hcard) hN_pos.le
+  unfold elemT
+  have h1 := hdiff_Ico (α := eA) (β := eB) (by unfold eA; norm_num) (by unfold eA; norm_num)
+    (by unfold eA eB; norm_num) (by unfold eB; norm_num)
+  have h2 := hdiff_Ico (α := eB) (β := eC) (by unfold eB; norm_num) (by unfold eB; norm_num)
+    (by unfold eB eC; norm_num) (by unfold eC; norm_num)
+  have hre : ∀ a b c d : ℝ, (a - b) - (c - d) = (a - c) - (b - d) := by intros; ring
+  rw [hre]
+  calc |(∑ n ∈ Finset.Ico ⌈eA * X⌉₊ ⌈eB * X⌉₊, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+          (∑ n ∈ Finset.Ico ⌈eA * (N : ℝ)⌉₊ ⌈eB * (N : ℝ)⌉₊, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+        ((∑ n ∈ Finset.Ico ⌈eB * X⌉₊ ⌈eC * X⌉₊, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)) -
+          (∑ n ∈ Finset.Ico ⌈eB * (N : ℝ)⌉₊ ⌈eC * (N : ℝ)⌉₊, (ArithmeticFunction.moebius n : ℝ) / (n : ℝ)))|
+      ≤ 4 / (N : ℝ) + 4 / (N : ℝ) := (abs_sub _ _).trans (add_le_add h1 h2)
+    _ = 8 / (N : ℝ) := by ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (16)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le.match_1_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le._simp_1_4</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_5</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le._simp_1_3</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_6</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_7</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eA</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eB</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eA._proof_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eA._proof_2</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eB._proof_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eB._proof_2</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eC</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eC._proof_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.A11Seam.eC._proof_2</code></span></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/TruncatedMoebiusDivisorSeam.lean#L595">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>081316b681e90c997c4870cc3010c13b8c0ea3cb0a4b523d358c402d6bf59ae4</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>TruncatedMoebiusDivisorSeam.lean</code> (12)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-elem_order_and_geom.html"><code>elem_order_and_geom</code></a> <a class="" href="green-v7-ch_seam_eq_neg_moebius.html"><code>cH_seam_eq_neg_moebius</code></a> <a class="" href="green-v7-ch_three_regimes.html"><code>cH_three_regimes</code></a> <a class="" href="green-v7-a11_index_in_seam.html"><code>a11_index_in_seam</code></a> <a class="" href="green-v7-elemw_haar_moment_zero.html"><code>elemW_haar_moment_zero</code></a> <a class="" href="green-v7-a11_background_curvature_cancel.html"><code>a11_background_curvature_cancel</code></a> <a class="" href="green-v7-elemt_eq_neg_jump_sum.html"><code>elemT_eq_neg_jump_sum</code></a> <a class="" href="green-v7-jump_sum_eq_boundary_integral.html"><code>jump_sum_eq_boundary_integral</code></a> <a class="" href="green-v7-elemt_eq_deriv_boundary_integral.html"><code>elemT_eq_deriv_boundary_integral</code></a> <a class="" href="green-v7-integral_khderiv_div_sq.html"><code>integral_KHDeriv_div_sq</code></a> <a class="" href="green-v7-elemt_eq_potential_boundary_integral.html"><code>elemT_eq_potential_boundary_integral</code></a> <a class="is-here" href="green-v7-elemt_sub_floor_abs_le.html"><code>elemT_sub_floor_abs_le</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-elemt_eq_potential_boundary_integral.html">← elemT_eq_potential_boundary_integral</a><a href="green-v7-primp_periodic.html">primP_periodic →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

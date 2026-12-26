@@ -1,0 +1,46 @@
+{
+  "id": "qh_hasderivat-816f34326e",
+  "fullName": "GreenV7.CenteredRem.QH_hasDerivAt",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "406dd2709cde771a",
+  "fullSourceSha256": "406dd2709cde771afc599f42d44436f84bfc74d95b4072f7f357336f82de77b6",
+  "detailPage": {
+    "path": "proofs/green-v7-qh_hasderivat.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-qh_hasderivat.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-qh_hasderivat.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Exact derivative of `Q_H`: `Q_H'(u) = K_H(u) - (1/12) ∑_{d ≤ H} μ(d) d`. Formalisiert als `GreenV7.CenteredRem.QH_hasDerivAt` in `PeriodicBernoulliPrimitive.lean` (Stammfunktion P & Q_H; 8 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `QH_hasDerivAt` mit `GreenV7.CenteredRem.QH_hasDerivAt (H` und Zielaussage `ℕ) (u : ℝ) :\n  HasDerivAt (GreenV7.CenteredRem.QH H) (GreenV7.Curvature.KH H u - ↑(GreenV7.CenteredRem.moebiusLinearSum H) / 12) u`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: QH, KH, moebiusLinearSum, gCore, primP, primP_hasDerivAt (+2 weitere).",
+    "Beweiskern in Lean 4 (PeriodicBernoulliPrimitive.lean): `HasDerivAt (QH H) (KH H u - (moebiusLinearSum H : ℝ) / 12) u := by | have hd : HasDerivAt (QH H) | (∑ d ∈ Finset.Icc 1 H, (ArithmeticFunction.moebius d : ℝ) * (d : ℝ) ^ 2 *`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/PeriodicBernoulliPrimitive.lean Zeile 134 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-qh_hasderivat.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-qh_hasderivat.md",
+    "goldSet": "data/proof-atlas/review/green-v7-qh_hasderivat.csv"
+  }
+}

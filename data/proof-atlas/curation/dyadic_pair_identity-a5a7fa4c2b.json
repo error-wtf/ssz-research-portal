@@ -1,0 +1,46 @@
+{
+  "id": "dyadic_pair_identity-a5a7fa4c2b",
+  "fullName": "GreenV7.Channels.dyadic_pair_identity",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "55c50c73ee106bce",
+  "fullSourceSha256": "55c50c73ee106bcef233a4ab1fb269af140a659762b2d9da47dcc503608e7aeb",
+  "detailPage": {
+    "path": "proofs/green-v7-dyadic_pair_identity.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-dyadic_pair_identity.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-dyadic_pair_identity.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Exact odd-`d` Möbius dyadic pairing. Formalisiert als `GreenV7.Channels.dyadic_pair_identity` in `PrimeChannelAndGcdCorrelation.lean` (Primzahl- & GCD-Kanäle; 5 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `dyadic_pair_identity` mit `GreenV7.Channels.dyadic_pair_identity {d` und Zielaussage `ℕ} (hd : 1 ≤ d) (hodd : Odd d) (u : ℝ) :\n  ↑(ArithmeticFunction.moebius d) * ↑d * GreenV7.Curvature.kCore (u / ↑d) +\n      ↑(ArithmeticFunction.moebius (2 * d)) * ↑(2 * d) * GreenV7.Curvature.kCore (u / ↑(2 * d)) =\n    -`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: kCore, distInt, _proof_1_1, _proof_1_2, dyadic_kCore_identity.",
+    "Beweiskern in Lean 4 (PrimeChannelAndGcdCorrelation.lean): `(ArithmeticFunction.moebius d : ℝ) * (d : ℝ) * kCore (u / (d : ℝ)) + | (ArithmeticFunction.moebius (2 * d) : ℝ) * ((2 * d : ℕ) : ℝ) * kCore (u / ((2 * d : ℕ) : ℝ)) = | -(ArithmeticFunction.moebius d : ℝ) * (d : ℝ) * (distInt (u / ((2 * d : `.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Exakte Nichtpositivität D_p ≤ 0 und scharfe globale Ordnung RMS(K_H′) = Θ(√H); die lokale L²-Schranke auf [AX, CX] bleibt OFFEN.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/PrimeChannelAndGcdCorrelation.lean Zeile 60 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Exakte Nichtpositivität D_p ≤ 0 und scharfe globale Ordnung RMS(K_H′) = Θ(√H); die lokale L²-Schranke auf [AX, CX] bleibt OFFEN.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-dyadic_pair_identity.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-dyadic_pair_identity.md",
+    "goldSet": "data/proof-atlas/review/green-v7-dyadic_pair_identity.csv"
+  }
+}

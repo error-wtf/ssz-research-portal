@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero (RH Revision 7).">
+<title>thetaR_fourier_ne_zero_of_defect_tendsto_zero · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>DirectThetaMoebiusInversion.lean</code> / <strong>thetaR_fourier_ne_zero_of_defect_tendsto_zero</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Theta-Möbius-Inversion · Lean 4.35.0-rc4</span>
+  <h1><code>thetaR_fourier_ne_zero_of_defect_tendsto_zero</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero</code></p>
+  <p class="lead">**Conditional zero exclusion via the central boundary layer:** if `∫_ℝ r_H(t) e^{i α t} dt → 0` as `H → ∞`, then `θ̂_R(α) ≠ 0` throughout `0 &lt; Re(1/2 + i α) &lt; 1`. Formalisiert als `GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero` in `DirectThetaMoebiusInversion.lean` (Theta-Möbius-Inversion; 7 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;theta_inversion&quot;, &quot;xMin&quot;: -1.8, &quot;xMax&quot;: 0.8, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Abschneideparameter H&quot;, &quot;min&quot;: 1, &quot;max&quot;: 18, &quot;step&quot;: 1, &quot;val&quot;: 6, &quot;seriesLabels&quot;: [&quot;h(t)&quot;, &quot;h_H(t)&quot;, &quot;r_H(t)&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu thetaR_fourier_ne_zero_of_defect_tendsto_zero"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Abschneideparameter H <span class="val">6</span><input type="range" data-p1 min="1" max="18" step="1" value="6"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `thetaR_fourier_ne_zero_of_defect_tendsto_zero` mit `GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero (α` und Zielaussage `ℂ) (h0 : 0 &lt; (1 / 2 + Complex.I * α).re)
+  (h1 : (1 / 2 + Complex.I * α).re &lt; 1)
+  (hint_h :
+    MeasureTheory.Integrable (fun t =&gt; ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α * ↑t))
+      MeasureTheory`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: hGen, thetaR, rDefect, hFinite, moebiusPoly, fourier_hFinite_eq (+1 weitere).</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (DirectThetaMoebiusInversion.lean): `(h0 : 0 &lt; ((1 / 2 : ℂ) + Complex.I * α).re) | (h1 : ((1 / 2 : ℂ) + Complex.I * α).re &lt; 1) | (hint_h : Integrable (fun t : ℝ =&gt; (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))))`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero (α : ℂ) (h0 : 0 &lt; (1 / 2 + Complex.I * α).re)
+  (h1 : (1 / 2 + Complex.I * α).re &lt; 1)
+  (hint_h :
+    MeasureTheory.Integrable (fun t =&gt; ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α * ↑t))
+      MeasureTheory.volume)
+  (hint_θ :
+    MeasureTheory.Integrable (fun t =&gt; ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α * ↑t))
+      MeasureTheory.volume)
+  (hdef :
+    Filter.Tendsto (fun H =&gt; ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.rDefect H t) * Complex.exp (Complex.I * α * ↑t))
+      Filter.atTop (nhds 0)) :
+  ∫ (t : ℝ), ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α * ↑t) ≠ 0</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/DirectThetaMoebiusInversion.lean:727</code>)</h2>
+  <pre class="gv6-code"><code>theorem thetaR_fourier_ne_zero_of_defect_tendsto_zero (α : ℂ)
+    (h0 : 0 &lt; ((1 / 2 : ℂ) + Complex.I * α).re)
+    (h1 : ((1 / 2 : ℂ) + Complex.I * α).re &lt; 1)
+    (hint_h : Integrable (fun t : ℝ =&gt; (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))))
+    (hint_θ : Integrable (fun t : ℝ =&gt; (thetaR t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))))
+    (hdef : Tendsto (fun H : ℕ =&gt; ∫ t : ℝ, (rDefect H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)))
+      atTop (nhds 0)) :
+    ∫ t : ℝ, (thetaR t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) ≠ 0 := by
+  intro hzero
+  have hfin_zero : ∀ H : ℕ, ∫ t : ℝ, (hFinite H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) = 0 := by
+    intro H; rw [fourier_hFinite_eq H α hint_θ, hzero, mul_zero]
+  have hconst : ∀ H : ℕ,
+      ∫ t : ℝ, (rDefect H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) =
+        ∫ t : ℝ, (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) := by
+    intro H
+    have hsplit : (fun t : ℝ =&gt; (rDefect H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))) =
+        fun t =&gt; (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) -
+          (hFinite H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) := by
+      ext t; unfold rDefect; push_cast; ring
+    rw [hsplit, integral_sub hint_h (hFinite_fourier_integrable H α hint_θ), hfin_zero H, sub_zero]
+  have hlim_c : Tendsto (fun H : ℕ =&gt; ∫ t : ℝ, (rDefect H t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)))
+      atTop (nhds (∫ t : ℝ, (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)))) := by
+    simp_rw [hconst]; exact tendsto_const_nhds
+  exact fourier_hGen_ne_zero α h0 h1 (tendsto_nhds_unique hlim_c hdef)</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (7)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen</code></span> <span class="gv6-dep-ext"><code>GreenV5.Arithmetic.thetaR</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.rDefect</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hFinite</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.moebiusPoly</code></span> <a href="green-v7-fourier_hfinite_eq.html"><code>fourier_hFinite_eq</code></a> <a href="green-v7-fourier_hgen_ne_zero.html"><code>fourier_hGen_ne_zero</code></a></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/DirectThetaMoebiusInversion.lean#L727">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>ec08f38f74883a245fe731ec52b589c5ba12950174dfd14dd74911ea6c000f4f</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>DirectThetaMoebiusInversion.lean</code> (13)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-rpow_mul_hgen_shift.html"><code>rpow_mul_hGen_shift</code></a> <a class="" href="green-v7-abs_hgen_le.html"><code>abs_hGen_le</code></a> <a class="" href="green-v7-hgen_shift_summable.html"><code>hGen_shift_summable</code></a> <a class="" href="green-v7-thetar_eq_tsum_hgen.html"><code>thetaR_eq_tsum_hGen</code></a> <a class="" href="green-v7-moebius_theta_double_summable.html"><code>moebius_theta_double_summable</code></a> <a class="" href="green-v7-hgen_eq_moebius_thetar.html"><code>hGen_eq_moebius_thetaR</code></a> <a class="" href="green-v7-fourier_hgen_eq_gamma.html"><code>fourier_hGen_eq_gamma</code></a> <a class="" href="green-v7-fourier_hgen_ne_zero.html"><code>fourier_hGen_ne_zero</code></a> <a class="" href="green-v7-fourier_hfinite_eq.html"><code>fourier_hFinite_eq</code></a> <a class="" href="green-v7-fourier_rdefect_eq_rescaled.html"><code>fourier_rDefect_eq_rescaled</code></a> <a class="is-here" href="green-v7-thetar_fourier_ne_zero_of_defect_tendsto_zero.html"><code>thetaR_fourier_ne_zero_of_defect_tendsto_zero</code></a> <a class="" href="green-v7-negative_control_defect_const.html"><code>negative_control_defect_const</code></a> <a class="" href="green-v7-left_tail_hgen_bound.html"><code>left_tail_hGen_bound</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-fourier_rdefect_eq_rescaled.html">← fourier_rDefect_eq_rescaled</a><a href="green-v7-negative_control_defect_const.html">negative_control_defect_const →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

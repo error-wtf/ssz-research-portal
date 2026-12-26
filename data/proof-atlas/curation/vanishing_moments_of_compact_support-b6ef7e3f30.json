@@ -1,0 +1,46 @@
+{
+  "id": "vanishing_moments_of_compact_support-b6ef7e3f30",
+  "fullName": "GreenV7.SmoothProducer.vanishing_moments_of_compact_support",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "80f4783b107f6a47",
+  "fullSourceSha256": "80f4783b107f6a47bb308520780d922eb10f4c946f0da78a2c21d4ccd50995f1",
+  "detailPage": {
+    "path": "proofs/green-v7-vanishing_moments_of_compact_support.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-vanishing_moments_of_compact_support.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-vanishing_moments_of_compact_support.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "**Two exact vanishing moments of `w = φ''`** for any `C²` function supported strictly inside `(eA, eC)`. Formalisiert als `GreenV7.SmoothProducer.vanishing_moments_of_compact_support` in `SmoothTwoMomentProducer.lean` (B-Spline & Mellin W(s); 2 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `vanishing_moments_of_compact_support` mit `GreenV7.SmoothProducer.vanishing_moments_of_compact_support {φ` und Zielaussage `ℝ → ℝ} (hc1 : Differentiable ℝ φ)\n  (hc2 : Differentiable ℝ (deriv φ))\n  (hint2 : IntervalIntegrable (deriv (deriv φ)) MeasureTheory.volume GreenV7.A11Seam.eA GreenV7.A11Seam.eC)\n  (hint1 : IntervalIntegrable (deriv φ) M`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: eA, eC.",
+    "Beweiskern in Lean 4 (SmoothTwoMomentProducer.lean): `(hc1 : Differentiable ℝ φ) (hc2 : Differentiable ℝ (deriv φ)) | (hint2 : IntervalIntegrable (deriv (deriv φ)) volume eA eC) | (hint1 : IntervalIntegrable (deriv φ) volume eA eC)`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Beweist Mellin-Nullstellenfreiheit und Cauchy–Schwarz-Brücke; B_w(X) ≥ −C_ε X^{1/2+ε} bleibt OFFEN.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/SmoothTwoMomentProducer.lean Zeile 246 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Beweist Mellin-Nullstellenfreiheit und Cauchy–Schwarz-Brücke; B_w(X) ≥ −C_ε X^{1/2+ε} bleibt OFFEN.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-vanishing_moments_of_compact_support.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-vanishing_moments_of_compact_support.md",
+    "goldSet": "data/proof-atlas/review/green-v7-vanishing_moments_of_compact_support.csv"
+  }
+}

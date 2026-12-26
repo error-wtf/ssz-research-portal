@@ -1,0 +1,46 @@
+{
+  "id": "fourier_hgen_eq_gamma-05cddda747",
+  "fullName": "GreenV7.ThetaInversion.fourier_hGen_eq_gamma",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "ec08f38f74883a24",
+  "fullSourceSha256": "ec08f38f74883a245fe731ec52b589c5ba12950174dfd14dd74911ea6c000f4f",
+  "detailPage": {
+    "path": "proofs/green-v7-fourier_hgen_eq_gamma.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-fourier_hgen_eq_gamma.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-fourier_hgen_eq_gamma.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "**Explicit Gamma transform of the elementary generator `hGen`:** for `s = 1/2 + i α` with `0 < s.re`: `∫ t : ℝ, hGen(t) e^{i α t} dt = (s (s - 1) / 4) * π^{-s/2} * Γ(s / 2)`. Formalisiert als `GreenV7.ThetaInversion.fourier_hGen_eq_gamma` in `DirectThetaMoebiusInversion.lean` (Theta-Möbius-Inversion; 7 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `fourier_hGen_eq_gamma` mit `(ohne explizite Zusatzparameter)` und Zielaussage `GreenV7.ThetaInversion.fourier_hGen_eq_gamma]`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: hGen, _simp_1_1, _simp_1_2, _simp_1_3, _proof_1, _proof_2 (+1 weitere).",
+    "Beweiskern in Lean 4 (DirectThetaMoebiusInversion.lean): `let s : ℂ := (1 / 2 : ℂ) + Complex.I * α | ∫ t : ℝ, (hGen t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) = | s * (s - 1) / 4 * (Real.pi : ℂ) ^ (-s / 2) * Complex.Gamma (s / 2) := by`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/DirectThetaMoebiusInversion.lean Zeile 438 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-fourier_hgen_eq_gamma.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-fourier_hgen_eq_gamma.md",
+    "goldSet": "data/proof-atlas/review/green-v7-fourier_hgen_eq_gamma.csv"
+  }
+}

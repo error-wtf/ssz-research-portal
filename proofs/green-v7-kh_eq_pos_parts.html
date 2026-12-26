@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.Curvature.KH_eq_pos_parts (RH Revision 7).">
+<title>KH_eq_pos_parts · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>CoupledKernelCurvature.lean</code> / <strong>KH_eq_pos_parts</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Krümmungskern K_H · Lean 4.35.0-rc4</span>
+  <h1><code>KH_eq_pos_parts</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.Curvature.KH_eq_pos_parts</code></p>
+  <p class="lead">**Exact coupled Möbius kernel curvature identity (finite form):** `K_H(u) = M(H) u/2 - A_H u²/2 + ∑_{1 ≤ n ≤ ⌊u⌋} c_H(n) (u - n)`. Formalisiert als `GreenV7.Curvature.KH_eq_pos_parts` in `CoupledKernelCurvature.lean` (Krümmungskern K_H; 10 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Unbedingt bewiesene Identitäten und einseitige Ableitungen des endlichen gekoppelten Kerns; keine RH-Annahme. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;kcore_kernel&quot;, &quot;xMin&quot;: 0, &quot;xMax&quot;: 12, &quot;xLabel&quot;: &quot;u&quot;, &quot;paramLabel&quot;: &quot;Abschneideparameter H&quot;, &quot;min&quot;: 2, &quot;max&quot;: 24, &quot;step&quot;: 1, &quot;val&quot;: 10, &quot;seriesLabels&quot;: [&quot;k(u)&quot;, &quot;k′(u)/4&quot;, &quot;K_H(u)/H&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu KH_eq_pos_parts"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Abschneideparameter H <span class="val">10</span><input type="range" data-p1 min="2" max="24" step="1" value="10"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `KH_eq_pos_parts` mit `GreenV7.Curvature.KH_eq_pos_parts (H` und Zielaussage `ℕ) {u : ℝ} (hu : 0 ≤ u) :
+  GreenV7.Curvature.KH H u =
+    ↑(GreenV7.Curvature.mertens H) * u / 2 - GreenV7.Curvature.ahHarmonic H * u ^ 2 / 2 +
+      ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, ↑(GreenV6.CoupledTrap.cH H n) * (u - ↑n)`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: KH, mertens, ahHarmonic, cH, kCore, mul_kCore_eq_pos_parts (+4 weitere).</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (CoupledKernelCurvature.lean): `KH H u = | (mertens H : ℝ) * u / 2 - ahHarmonic H * u ^ 2 / 2 + | ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, (cH H n : ℝ) * (u - (n : ℝ)) := by`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.Curvature.KH_eq_pos_parts (H : ℕ) {u : ℝ} (hu : 0 ≤ u) :
+  GreenV7.Curvature.KH H u =
+    ↑(GreenV7.Curvature.mertens H) * u / 2 - GreenV7.Curvature.ahHarmonic H * u ^ 2 / 2 +
+      ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, ↑(GreenV6.CoupledTrap.cH H n) * (u - ↑n)</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/CoupledKernelCurvature.lean:201</code>)</h2>
+  <pre class="gv6-code"><code>theorem KH_eq_pos_parts (H : ℕ) {u : ℝ} (hu : 0 ≤ u) :
+    KH H u =
+      (mertens H : ℝ) * u / 2 - ahHarmonic H * u ^ 2 / 2 +
+        ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, (cH H n : ℝ) * (u - (n : ℝ)) := by
+  have hstep1 : KH H u =
+      (mertens H : ℝ) * u / 2 - ahHarmonic H * u ^ 2 / 2 +
+        ∑ d ∈ Finset.Icc 1 H, (ArithmeticFunction.moebius d : ℝ) *
+          ∑ j ∈ Finset.Icc 1 ⌊u / (d : ℝ)⌋₊, (u - (j : ℝ) * (d : ℝ)) := by
+    unfold KH mertens ahHarmonic
+    push_cast
+    rw [Finset.sum_mul, Finset.sum_div, Finset.sum_mul, Finset.sum_div]
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun d hd =&gt; ?_
+    have hd1 : 1 ≤ d := (Finset.mem_Icc.mp hd).1
+    rw [mul_assoc, mul_kCore_eq_pos_parts hd1 hu]
+    ring
+  rw [hstep1]; congr 1
+  -- Swap sums via n = j * d
+  have hswap&#x27; : ∑ d ∈ Finset.Icc 1 H, (ArithmeticFunction.moebius d : ℝ) *
+        ∑ j ∈ Finset.Icc 1 ⌊u / (d : ℝ)⌋₊, (u - (j : ℝ) * (d : ℝ)) =
+      ∑ d ∈ Finset.Icc 1 H, ∑ n ∈ (Finset.Icc 1 ⌊u⌋₊).filter (fun n =&gt; d ∣ n),
+        (ArithmeticFunction.moebius d : ℝ) * (u - (n : ℝ)) := by
+    refine Finset.sum_congr rfl fun d hd =&gt; ?_
+    have hd1 : 1 ≤ d := (Finset.mem_Icc.mp hd).1
+    have hd_pos : 0 &lt; d := Nat.lt_of_lt_of_le Nat.zero_lt_one hd1
+    have hd0 : (0 : ℝ) &lt; (d : ℝ) := by exact_mod_cast hd_pos
+    rw [Finset.mul_sum]
+    refine Finset.sum_bij (fun j _ =&gt; j * d) ?_ ?_ ?_ ?_
+    · intro j hj
+      simp only [Finset.mem_filter, Finset.mem_Icc] at hj ⊢
+      refine ⟨⟨Nat.mul_pos (Nat.lt_of_lt_of_le Nat.zero_lt_one hj.1) hd_pos, ?_⟩, dvd_mul_left d j⟩
+      exact Nat.le_floor (by
+        have hj&#x27; : (j : ℝ) ≤ u / (d : ℝ) := (Nat.le_floor_iff (div_nonneg hu hd0.le)).mp hj.2
+        have := (le_div_iff₀ hd0).mp hj&#x27;
+        exact_mod_cast this)
+    · intro j₁ _ j₂ _ heq
+      exact Nat.eq_of_mul_eq_mul_right hd_pos heq
+    · intro n hn
+      simp only [Finset.mem_filter, Finset.mem_Icc] at hn
+      obtain ⟨j, hj⟩ := hn.2
+      refine ⟨j, ?_, by rw [hj, mul_comm]⟩
+      simp only [Finset.mem_Icc]
+      refine ⟨?_, ?_⟩
+      · by_contra h0; push Not at h0
+        have : j = 0 := by omega
+        subst this; simp at hj; omega
+      · exact Nat.le_floor (by
+          have hn&#x27; : (n : ℝ) ≤ u := (Nat.le_floor_iff hu).mp hn.1.2
+          rw [hj] at hn&#x27;; push_cast at hn&#x27;
+          exact (le_div_iff₀ hd0).mpr (by linarith))
+    · intro j _
+      push_cast; ring
+  rw [hswap&#x27;]
+  simp_rw [Finset.sum_filter]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun n _ =&gt; ?_
+  unfold cH
+  push_cast; rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun d _ =&gt; ?_
+  by_cases hdvd : d ∣ n &lt;;&gt; simp [hdvd]</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (10)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.Curvature.KH</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.mertens</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.ahHarmonic</code></span> <span class="gv6-dep-ext"><code>GreenV6.CoupledTrap.cH</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.kCore</code></span> <a href="green-v7-mul_kcore_eq_pos_parts.html"><code>mul_kCore_eq_pos_parts</code></a> <span class="gv6-dep-ext"><code>GreenV7.Curvature.KH_eq_pos_parts._simp_1_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.KH_eq_pos_parts._simp_1_2</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.KH_eq_pos_parts._proof_1_3</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.KH_eq_pos_parts._proof_1_4</code></span></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/CoupledKernelCurvature.lean#L201">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>c8183cdf20dd595eb6528ac9bdcb9017d31442c83af8aebcb5750e1b25384c0d</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>CoupledKernelCurvature.lean</code> (20)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-kcore_eq_bernoulli2.html"><code>kCore_eq_bernoulli2</code></a> <a class="" href="green-v7-gcore_eq_neg_half_bernoulli2.html"><code>gCore_eq_neg_half_bernoulli2</code></a> <a class="" href="green-v7-kcore_eq_bernoulli2frac.html"><code>kCore_eq_bernoulli2Frac</code></a> <a class="" href="green-v7-kh_eq_coupledkernel.html"><code>KH_eq_coupledKernel</code></a> <a class="" href="green-v7-kcore_periodic.html"><code>kCore_periodic</code></a> <a class="" href="green-v7-kcore_add_int.html"><code>kCore_add_int</code></a> <a class="" href="green-v7-kcore_even.html"><code>kCore_even</code></a> <a class="" href="green-v7-kcore_bounds.html"><code>kCore_bounds</code></a> <a class="" href="green-v7-kderiv_eq_kderivleft_of_not_int.html"><code>kDeriv_eq_kDerivLeft_of_not_int</code></a> <a class="" href="green-v7-kderiv_jump_at_int.html"><code>kDeriv_jump_at_int</code></a> <a class="" href="green-v7-kcore_continuous.html"><code>kCore_continuous</code></a> <a class="" href="green-v7-kcore_hasderivat_of_not_int.html"><code>kCore_hasDerivAt_of_not_int</code></a> <a class="" href="green-v7-mul_kcore_eq_pos_parts.html"><code>mul_kCore_eq_pos_parts</code></a> <a class="is-here" href="green-v7-kh_eq_pos_parts.html"><code>KH_eq_pos_parts</code></a> <a class="" href="green-v7-kh_hasderivat_of_non_int.html"><code>KH_hasDerivAt_of_non_int</code></a> <a class="" href="green-v7-khderiv_hasderivat_of_non_int.html"><code>KHDeriv_hasDerivAt_of_non_int</code></a> <a class="" href="green-v7-khderiv_jump_at_nat.html"><code>KHDeriv_jump_at_nat</code></a> <a class="" href="green-v7-kh_continuous.html"><code>KH_continuous</code></a> <a class="" href="green-v7-khderiv_eq_left_of_non_int.html"><code>KHDeriv_eq_left_of_non_int</code></a> <a class="" href="green-v7-khderiv_seam_eq.html"><code>KHDeriv_seam_eq</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-mul_kcore_eq_pos_parts.html">← mul_kCore_eq_pos_parts</a><a href="green-v7-kh_hasderivat_of_non_int.html">KH_hasDerivAt_of_non_int →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

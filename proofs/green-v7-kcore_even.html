@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.Curvature.kCore_even (RH Revision 7).">
+<title>kCore_even · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>CoupledKernelCurvature.lean</code> / <strong>kCore_even</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Krümmungskern K_H · Lean 4.35.0-rc4</span>
+  <h1><code>kCore_even</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.Curvature.kCore_even</code></p>
+  <p class="lead">Geprüftes Lean-4-Theorem `kCore_even` im Modul `CoupledKernelCurvature.lean` (Krümmungskern K_H). Charakteristische Signatur: `GreenV7.Curvature.kCore_even (x`. Stützt sich auf 2 direkte interne Baustein(e).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Unbedingt bewiesene Identitäten und einseitige Ableitungen des endlichen gekoppelten Kerns; keine RH-Annahme. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;kcore_kernel&quot;, &quot;xMin&quot;: 0, &quot;xMax&quot;: 12, &quot;xLabel&quot;: &quot;u&quot;, &quot;paramLabel&quot;: &quot;Abschneideparameter H&quot;, &quot;min&quot;: 2, &quot;max&quot;: 24, &quot;step&quot;: 1, &quot;val&quot;: 10, &quot;seriesLabels&quot;: [&quot;k(u)&quot;, &quot;k′(u)/4&quot;, &quot;K_H(u)/H&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu kCore_even"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Abschneideparameter H <span class="val">10</span><input type="range" data-p1 min="2" max="24" step="1" value="10"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `kCore_even` mit `GreenV7.Curvature.kCore_even (x` und Zielaussage `ℝ) : GreenV7.Curvature.kCore (-x) = GreenV7.Curvature.kCore x`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: kCore, _proof_1.</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (CoupledKernelCurvature.lean): `unfold kCore | by_cases h : Int.fract x = 0 | · rw [Int.fract_neg_eq_zero.mpr h, h]`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.Curvature.kCore_even (x : ℝ) : GreenV7.Curvature.kCore (-x) = GreenV7.Curvature.kCore x</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/CoupledKernelCurvature.lean:89</code>)</h2>
+  <pre class="gv6-code"><code>theorem kCore_even (x : ℝ) : kCore (-x) = kCore x := by
+  unfold kCore
+  by_cases h : Int.fract x = 0
+  · rw [Int.fract_neg_eq_zero.mpr h, h]
+  · rw [Int.fract_neg h]; ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (2)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.Curvature.kCore</code></span> <span class="gv6-dep-ext"><code>GreenV7.Curvature.kCore._proof_1</code></span></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/CoupledKernelCurvature.lean#L89">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>c8183cdf20dd595eb6528ac9bdcb9017d31442c83af8aebcb5750e1b25384c0d</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>CoupledKernelCurvature.lean</code> (20)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-kcore_eq_bernoulli2.html"><code>kCore_eq_bernoulli2</code></a> <a class="" href="green-v7-gcore_eq_neg_half_bernoulli2.html"><code>gCore_eq_neg_half_bernoulli2</code></a> <a class="" href="green-v7-kcore_eq_bernoulli2frac.html"><code>kCore_eq_bernoulli2Frac</code></a> <a class="" href="green-v7-kh_eq_coupledkernel.html"><code>KH_eq_coupledKernel</code></a> <a class="" href="green-v7-kcore_periodic.html"><code>kCore_periodic</code></a> <a class="" href="green-v7-kcore_add_int.html"><code>kCore_add_int</code></a> <a class="is-here" href="green-v7-kcore_even.html"><code>kCore_even</code></a> <a class="" href="green-v7-kcore_bounds.html"><code>kCore_bounds</code></a> <a class="" href="green-v7-kderiv_eq_kderivleft_of_not_int.html"><code>kDeriv_eq_kDerivLeft_of_not_int</code></a> <a class="" href="green-v7-kderiv_jump_at_int.html"><code>kDeriv_jump_at_int</code></a> <a class="" href="green-v7-kcore_continuous.html"><code>kCore_continuous</code></a> <a class="" href="green-v7-kcore_hasderivat_of_not_int.html"><code>kCore_hasDerivAt_of_not_int</code></a> <a class="" href="green-v7-mul_kcore_eq_pos_parts.html"><code>mul_kCore_eq_pos_parts</code></a> <a class="" href="green-v7-kh_eq_pos_parts.html"><code>KH_eq_pos_parts</code></a> <a class="" href="green-v7-kh_hasderivat_of_non_int.html"><code>KH_hasDerivAt_of_non_int</code></a> <a class="" href="green-v7-khderiv_hasderivat_of_non_int.html"><code>KHDeriv_hasDerivAt_of_non_int</code></a> <a class="" href="green-v7-khderiv_jump_at_nat.html"><code>KHDeriv_jump_at_nat</code></a> <a class="" href="green-v7-kh_continuous.html"><code>KH_continuous</code></a> <a class="" href="green-v7-khderiv_eq_left_of_non_int.html"><code>KHDeriv_eq_left_of_non_int</code></a> <a class="" href="green-v7-khderiv_seam_eq.html"><code>KHDeriv_seam_eq</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-kcore_add_int.html">← kCore_add_int</a><a href="green-v7-kcore_bounds.html">kCore_bounds →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

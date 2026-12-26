@@ -1,0 +1,46 @@
+{
+  "id": "khderiv_seam_abs_le_of_mertens-081d3c0b56",
+  "fullName": "GreenV7.SmoothProducer.KHDeriv_seam_abs_le_of_mertens",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "80f4783b107f6a47",
+  "fullSourceSha256": "80f4783b107f6a47bb308520780d922eb10f4c946f0da78a2c21d4ccd50995f1",
+  "detailPage": {
+    "path": "proofs/green-v7-khderiv_seam_abs_le_of_mertens.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-khderiv_seam_abs_le_of_mertens.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-khderiv_seam_abs_le_of_mertens.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "**Reverse direction (Section 31):** a Mertens bound `|M(x)| ≤ C x^{1/2 + ε}` together with `|A(x)| ≤ C' x^{-1/2 + ε}` implies the pointwise seam bound `|K_{⌊X⌋}'(u)| ≤ (1 + 5C/2 + 2C') X^{1/2 + ε}` on `[AX, CX]`, hence the local `L²` bound `∫_{AX}^{CX} |K_{⌊X⌋}'(u)|² du ≤ C'' X^{2 + 2ε}`! Formalisiert als `GreenV7.SmoothProducer.KHDeriv_seam_abs_le_of_mertens` in `SmoothTwoMomentProducer.lean` (B-Spline & Mellin W(s); 10 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `KHDeriv_seam_abs_le_of_mertens` mit `GreenV7.SmoothProducer.KHDeriv_seam_abs_le_of_mertens {X C C' ε` und Zielaussage `ℝ} (hX : 2 ≤ X) (hC : 0 ≤ C) (_hC' : 0 ≤ C')\n  (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) (hM : ∀ (n : ℕ), 1 ≤ n → |↑(GreenV7.Curvature.mertens n)| ≤ C * ↑n ^ (1 / 2 + ε))\n  (hA : |GreenV7.Curvature.ahHarmonic ⌊X⌋₊| ≤ C' * X ^ (-(1 `.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: mertens, ahHarmonic, eA, eC, KHDeriv, _proof_1 (+4 weitere).",
+    "Beweiskern in Lean 4 (SmoothTwoMomentProducer.lean): `(hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) | (hM : ∀ n : ℕ, 1 ≤ n → |(mertens n : ℝ)| ≤ C * (n : ℝ) ^ (1 / 2 + ε)) | (hA : |ahHarmonic ⌊X⌋₊| ≤ C' * X ^ (-(1 / 2) + ε))`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Beweist Mellin-Nullstellenfreiheit und Cauchy–Schwarz-Brücke; B_w(X) ≥ −C_ε X^{1/2+ε} bleibt OFFEN.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/SmoothTwoMomentProducer.lean Zeile 351 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Beweist Mellin-Nullstellenfreiheit und Cauchy–Schwarz-Brücke; B_w(X) ≥ −C_ε X^{1/2+ε} bleibt OFFEN.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-khderiv_seam_abs_le_of_mertens.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-khderiv_seam_abs_le_of_mertens.md",
+    "goldSet": "data/proof-atlas/review/green-v7-khderiv_seam_abs_le_of_mertens.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "raabe_sawtooth-df0a923291",
+  "fullName": "GreenV7.Channels.raabe_sawtooth",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "55c50c73ee106bce",
+  "fullSourceSha256": "55c50c73ee106bcef233a4ab1fb269af140a659762b2d9da47dcc503608e7aeb",
+  "detailPage": {
+    "path": "proofs/green-v7-raabe_sawtooth.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-raabe_sawtooth.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-raabe_sawtooth.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Elementary sawtooth Raabe identity: `∑_{i=0}^{a-1} (1/2 - (i + t)/a) = 1/2 - t`. Formalisiert als `GreenV7.Channels.raabe_sawtooth` in `PrimeChannelAndGcdCorrelation.lean` (Primzahl- & GCD-Kanäle; 1 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `raabe_sawtooth` mit `GreenV7.Channels.raabe_sawtooth {a` und Zielaussage `ℕ} (ha : 1 ≤ a) (t : ℝ) : ∑ i ∈ Finset.range a, (1 / 2 - (↑i + t) / ↑a) = 1 / 2 - t`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: _proof_1_1.",
+    "Beweiskern in Lean 4 (PrimeChannelAndGcdCorrelation.lean): `∑ i ∈ Finset.range a, (1 / 2 - ((i : ℝ) + t) / (a : ℝ)) = 1 / 2 - t := by | have ha0 : (a : ℝ) ≠ 0 := by exact_mod_cast (by omega : a ≠ 0) | have hsum_i : ∀ m : ℕ, ∑ i ∈ Finset.range m, (i : ℝ) = (m : ℝ) * ((m : ℝ) - 1) / 2 := by`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Exakte Nichtpositivität D_p ≤ 0 und scharfe globale Ordnung RMS(K_H′) = Θ(√H); die lokale L²-Schranke auf [AX, CX] bleibt OFFEN.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/PrimeChannelAndGcdCorrelation.lean Zeile 283 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Exakte Nichtpositivität D_p ≤ 0 und scharfe globale Ordnung RMS(K_H′) = Θ(√H); die lokale L²-Schranke auf [AX, CX] bleibt OFFEN.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-raabe_sawtooth.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-raabe_sawtooth.md",
+    "goldSet": "data/proof-atlas/review/green-v7-raabe_sawtooth.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "primp_hasderivat-1ae8524b74",
+  "fullName": "GreenV7.CenteredRem.primP_hasDerivAt",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "406dd2709cde771a",
+  "fullSourceSha256": "406dd2709cde771afc599f42d44436f84bfc74d95b4072f7f357336f82de77b6",
+  "detailPage": {
+    "path": "proofs/green-v7-primp_hasderivat.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-primp_hasderivat.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-primp_hasderivat.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Theorem `primP_hasDerivAt` im Modul `PeriodicBernoulliPrimitive.lean` (Stammfunktion P & Q_H). Charakteristische Signatur: `GreenV7.CenteredRem.primP_hasDerivAt (x`. Stützt sich auf 8 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `primP_hasDerivAt` mit `GreenV7.CenteredRem.primP_hasDerivAt (x` und Zielaussage `ℝ) : HasDerivAt GreenV7.CenteredRem.primP (GreenV7.Curvature.gCore x) x`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: primP, gCore, kCore, _proof_1, _proof_1, primP_int (+2 weitere).",
+    "Beweiskern in Lean 4 (PeriodicBernoulliPrimitive.lean): `by_cases h : Int.fract x = 0 | · have hx : ∃ n : ℤ, x = (n : ℝ) := ⟨⌊x⌋, by unfold Int.fract at h; linarith⟩ | obtain ⟨n, rfl⟩ := hx`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/PeriodicBernoulliPrimitive.lean Zeile 66 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-primp_hasderivat.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-primp_hasderivat.md",
+    "goldSet": "data/proof-atlas/review/green-v7-primp_hasderivat.csv"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "centered_coupled_rem_bound-8d34c082af",
+  "fullName": "GreenV7.CenteredRem.centered_coupled_rem_bound",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "406dd2709cde771a",
+  "fullSourceSha256": "406dd2709cde771afc599f42d44436f84bfc74d95b4072f7f357336f82de77b6",
+  "detailPage": {
+    "path": "proofs/green-v7-centered_coupled_rem_bound.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-centered_coupled_rem_bound.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-centered_coupled_rem_bound.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "**Unconditional centered coupled remainder bound:** `‖∫_X^∞ K_H(u) u^{-s-2} du - (∑_{d≤H} μ(d) d)/(12(s+1)X^{s+1})‖ ≤ (H³/48 X^{σ+2})(1 + ‖s+2‖/(σ+2))`. Formalisiert als `GreenV7.CenteredRem.centered_coupled_rem_bound` in `PeriodicBernoulliPrimitive.lean` (Stammfunktion P & Q_H; 10 direkte interne Abhängigkeiten).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `centered_coupled_rem_bound` mit `GreenV7.CenteredRem.centered_coupled_rem_bound (H` und Zielaussage `ℕ) {X : ℝ} (hX : 0 < X) {s : ℂ} (hs : 0 < s.re) :\n  ‖(∫ (u : ℝ) in Set.Ioi X, ↑(GreenV7.Curvature.KH H u) * ↑u ^ (-s - 2)) -\n        ↑(GreenV7.CenteredRem.moebiusLinearSum H) / (12 * (s + 1) * ↑X ^ (s + 1))‖ ≤\n    ↑H ^ 3`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: KH, moebiusLinearSum, QH, KH_continuous, kCore, kCore_bounds (+4 weitere).",
+    "Beweiskern in Lean 4 (PeriodicBernoulliPrimitive.lean): `‖(∫ u in Ioi X, (KH H u : ℂ) * (u : ℂ) ^ (-s - 2)) - | (moebiusLinearSum H : ℂ) / (12 * (s + 1) * (X : ℂ) ^ (s + 1))‖ ≤ | ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (1 + ‖s + 2‖ / (s.re + 2)) := by`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/PeriodicBernoulliPrimitive.lean Zeile 174 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-centered_coupled_rem_bound.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-centered_coupled_rem_bound.md",
+    "goldSet": "data/proof-atlas/review/green-v7-centered_coupled_rem_bound.csv"
+  }
+}

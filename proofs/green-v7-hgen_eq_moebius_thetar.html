@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.ThetaInversion.hGen_eq_moebius_thetaR (RH Revision 7).">
+<title>hGen_eq_moebius_thetaR · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>DirectThetaMoebiusInversion.lean</code> / <strong>hGen_eq_moebius_thetaR</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Theta-Möbius-Inversion · Lean 4.35.0-rc4</span>
+  <h1><code>hGen_eq_moebius_thetaR</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.ThetaInversion.hGen_eq_moebius_thetaR</code></p>
+  <p class="lead">**Exact Möbius inversion of the full Riemann theta series:** `hGen t = ∑&#x27; d : ℕ, (μ(d+1) / √(d+1)) * thetaR (t + log (d+1))`. Formalisiert als `GreenV7.ThetaInversion.hGen_eq_moebius_thetaR` in `DirectThetaMoebiusInversion.lean` (Theta-Möbius-Inversion; 6 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Exakte Inversion im Ortsraum, nullstellenfreies ĥ(α) und linker Fernbereich unbedingt; zentrale Boundary-Layer-Auslöschung ∫_{-L_H}^{L_H} B_H e^{iαu} du = o(H^σ) bleibt OFFEN. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;theta_inversion&quot;, &quot;xMin&quot;: -1.8, &quot;xMax&quot;: 0.8, &quot;xLabel&quot;: &quot;t&quot;, &quot;paramLabel&quot;: &quot;Abschneideparameter H&quot;, &quot;min&quot;: 1, &quot;max&quot;: 18, &quot;step&quot;: 1, &quot;val&quot;: 6, &quot;seriesLabels&quot;: [&quot;h(t)&quot;, &quot;h_H(t)&quot;, &quot;r_H(t)&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu hGen_eq_moebius_thetaR"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Abschneideparameter H <span class="val">6</span><input type="range" data-p1 min="1" max="18" step="1" value="6"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `hGen_eq_moebius_thetaR` mit `GreenV7.ThetaInversion.hGen_eq_moebius_thetaR (t` und Zielaussage `ℝ) :
+  GreenV7.ThetaInversion.hGen t =
+    ∑&#x27; (d : ℕ), ↑(ArithmeticFunction.moebius (d + 1)) / √(↑d + 1) * GreenV5.Arithmetic.thetaR (t + Real.log (↑d + 1))`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: hGen, thetaR, moebius_theta_double_summable, thetaR_eq_tsum_hGen, match_1_1, _proof_1_3.</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (DirectThetaMoebiusInversion.lean): `hGen t = ∑&#x27; d : ℕ, | ((ArithmeticFunction.moebius (d + 1) : ℝ) / Real.sqrt (d + 1 : ℝ)) * | thetaR (t + Real.log (d + 1 : ℝ)) := by`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.ThetaInversion.hGen_eq_moebius_thetaR (t : ℝ) :
+  GreenV7.ThetaInversion.hGen t =
+    ∑&#x27; (d : ℕ), ↑(ArithmeticFunction.moebius (d + 1)) / √(↑d + 1) * GreenV5.Arithmetic.thetaR (t + Real.log (↑d + 1))</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/DirectThetaMoebiusInversion.lean:325</code>)</h2>
+  <pre class="gv6-code"><code>theorem hGen_eq_moebius_thetaR (t : ℝ) :
+    hGen t = ∑&#x27; d : ℕ,
+      ((ArithmeticFunction.moebius (d + 1) : ℝ) / Real.sqrt (d + 1 : ℝ)) *
+        thetaR (t + Real.log (d + 1 : ℝ)) := by
+  let F : ℕ × ℕ → ℝ := fun p =&gt;
+    ((ArithmeticFunction.moebius (p.1 + 1) : ℝ) / Real.sqrt (p.1 + 1 : ℝ)) *
+    ((p.2 + 1 : ℝ) ^ (-(1 / 2 : ℝ))) * hGen (t + Real.log (p.1 + 1 : ℝ) + Real.log (p.2 + 1 : ℝ))
+  have hF_abs : Summable (fun p =&gt; ‖F p‖) := by
+    refine (moebius_theta_double_summable t).congr fun p =&gt; ?_
+    dsimp only [F]; rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_div,
+      abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg (Real.rpow_nonneg (by linarith [Nat.cast_nonneg (α := ℝ) p.2]) _)]
+  have hF_sum : Summable F := hF_abs.of_norm
+  have hrhs : ∑&#x27; d : ℕ,
+      ((ArithmeticFunction.moebius (d + 1) : ℝ) / Real.sqrt (d + 1 : ℝ)) *
+        thetaR (t + Real.log (d + 1 : ℝ)) = ∑&#x27; p : ℕ × ℕ, F p := by
+    rw [hF_sum.tsum_prod]
+    refine tsum_congr fun d =&gt; ?_
+    rw [thetaR_eq_tsum_hGen, ← tsum_mul_left]
+    refine tsum_congr fun n =&gt; ?_
+    dsimp only [F]; ring
+  rw [hrhs]
+  let mOf : ℕ × ℕ → ℕ := fun p =&gt; (p.1 + 1) * (p.2 + 1)
+  have hfib : ∑&#x27; m : ℕ, ∑&#x27; p : {p : ℕ × ℕ // mOf p = m}, F p.val = ∑&#x27; p : ℕ × ℕ, F p := by
+    let eSig := Equiv.sigmaFiberEquiv mOf
+    have hsig : Summable (fun x : Σ m : ℕ, {p : ℕ × ℕ // mOf p = m} =&gt; F (eSig x)) :=
+      eSig.summable_iff.mpr hF_sum
+    have hsub : ∀ m : ℕ, Summable (fun p : {p : ℕ × ℕ // mOf p = m} =&gt; F p.val) :=
+      fun m =&gt; hF_sum.subtype {p : ℕ × ℕ | mOf p = m}
+    have hts : ∑&#x27; x : Σ m : ℕ, {p : ℕ × ℕ // mOf p = m}, F (eSig x) =
+        ∑&#x27; m : ℕ, ∑&#x27; p : {p : ℕ × ℕ // mOf p = m}, F p.val :=
+      hsig.tsum_sigma&#x27; hsub
+    rw [← hts, eSig.tsum_eq F]
+  rw [← hfib]
+  have hval : ∀ m : ℕ, ∑&#x27; p : {p : ℕ × ℕ // mOf p = m}, F p.val =
+      if m = 1 then hGen t else 0 := by
+    intro m
+    by_cases hm0 : m = 0
+    · subst hm0
+      have : IsEmpty {p : ℕ × ℕ // mOf p = 0} :=
+        ⟨fun ⟨p, hp⟩ =&gt; by
+          dsimp [mOf] at hp
+          exact Nat.mul_ne_zero (Nat.succ_ne_zero p.1) (Nat.succ_ne_zero p.2) hp⟩
+      simp
+    · -- Finite fiber matching m.divisors!
+      let e : m.divisors ≃ {p : ℕ × ℕ // mOf p = m} :=
+        { toFun := fun d =&gt; ⟨(d.val - 1, m / d.val - 1), by
+            have hd := Nat.mem_divisors.mp d.property
+            have hd_pos : 1 ≤ d.val := Nat.pos_of_dvd_of_pos hd.1 (Nat.pos_of_ne_zero hm0)
+            have hq_pos : 1 ≤ m / d.val := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm0) hd.1) hd_pos
+            dsimp [mOf]; rw [Nat.sub_add_cancel hd_pos, Nat.sub_add_cancel hq_pos, Nat.mul_div_cancel&#x27; hd.1]⟩
+          invFun := fun p =&gt; ⟨p.val.1 + 1, Nat.mem_divisors.mpr ⟨⟨p.val.2 + 1, p.property.symm⟩, hm0⟩⟩
+          left_inv := fun d =&gt; by
+            ext; have hd := Nat.mem_divisors.mp d.property
+            have hd_pos : 1 ≤ d.val := Nat.pos_of_dvd_of_pos hd.1 (Nat.pos_of_ne_zero hm0)
+            exact Nat.sub_add_cancel hd_pos
+          right_inv := fun p =&gt; by
+            apply Subtype.ext
+            apply Prod.ext
+            · rfl
+            · dsimp
+              have hp : (p.val.1 + 1) * (p.val.2 + 1) = m := p.property
+              have hq : m / (p.val.1 + 1) = p.val.2 + 1 :=
+                Nat.div_eq_of_eq_mul_right (Nat.succ_pos _) hp.symm
+              rw [hq, Nat.add_sub_cancel] }
+      have hfin := e.tsum_eq (fun p =&gt; F p.val)
+      rw [← hfin, tsum_fintype]
+      have hterm : ∑ d : m.divisors, F (e d).val =
+          ((m : ℝ) ^ (-(1 / 2 : ℝ)) * hGen (t + Real.log (m : ℝ))) *
+            (∑ d ∈ m.divisors, (ArithmeticFunction.moebius d : ℝ)) := by
+        rw [Finset.mul_sum, ← Finset.sum_coe_sort m.divisors (fun d =&gt;
+          ((m : ℝ) ^ (-(1 / 2 : ℝ)) * hGen (t + Real.log (m : ℝ))) * (ArithmeticFunction.moebius d : ℝ))]
+        refine Finset.sum_congr rfl fun d _ =&gt; ?_
+        have hd := Nat.mem_divisors.mp d.property
+        have hd_pos : 1 ≤ d.val := Nat.pos_of_dvd_of_pos hd.1 (Nat.pos_of_ne_zero hm0)
+        have hq_pos : 1 ≤ m / d.val := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm0) hd.1) hd_pos
+        dsimp only [F, e, Equiv.coe_fn_mk]
+        rw [show ((d.val - 1 : ℕ) : ℝ) + 1 = (d.val : ℝ) by exact_mod_cast Nat.sub_add_cancel hd_pos,
+          show ((m / d.val - 1 : ℕ) : ℝ) + 1 = ((m / d.val : ℕ) : ℝ) by exact_mod_cast Nat.sub_add_cancel hq_pos,
+          show d.val - 1 + 1 = d.val by omega]
+        have hmul : (d.val : ℝ) * ((m / d.val : ℕ) : ℝ) = (m : ℝ) := by
+          exact_mod_cast Nat.mul_div_cancel&#x27; hd.1
+        have hlog : t + Real.log (d.val : ℝ) + Real.log ((m / d.val : ℕ) : ℝ) = t + Real.log (m : ℝ) := by
+          rw [add_assoc, ← Real.log_mul (by positivity) (by positivity), hmul]
+        have hpow : (1 / Real.sqrt (d.val : ℝ)) * ((m / d.val : ℕ) : ℝ) ^ (-(1 / 2 : ℝ)) =
+            (m : ℝ) ^ (-(1 / 2 : ℝ)) := by
+          rw [← hmul, Real.mul_rpow (by positivity) (by positivity)]
+          simp only [Real.rpow_neg (Nat.cast_nonneg _), Real.sqrt_eq_rpow, one_div]
+        rw [hlog, div_eq_mul_one_div, mul_assoc (ArithmeticFunction.moebius d.val : ℝ), hpow]
+        ring
+      rw [hterm]
+      by_cases hm1 : m = 1
+      · subst hm1; simp
+      · rw [ite_eq_right hm1]
+        have hμ0 : ∑ d ∈ m.divisors, ArithmeticFunction.moebius d = 0 := by
+          have h := congrArg (fun f : ArithmeticFunction ℤ =&gt; f m)
+            (show (ArithmeticFunction.moebius : ArithmeticFunction ℤ) *
+              (ArithmeticFunction.zeta : ArithmeticFunction ℤ) = 1 from
+              ArithmeticFunction.moebius_mul_coe_zeta)
+          rw [ArithmeticFunction.mul_apply, ArithmeticFunction.one_apply, ite_eq_right hm1] at h
+          rw [Nat.sum_divisorsAntidiagonal (f := fun x y =&gt;
+            ArithmeticFunction.moebius x * (ArithmeticFunction.zeta : ArithmeticFunction ℤ) y)] at h
+          convert h using 2 with d hd
+          have hd_pos : 0 &lt; d := Nat.pos_of_dvd_of_pos (Nat.mem_divisors.mp hd).1 (Nat.pos_of_ne_zero hm0)
+          have hq_pos : 0 &lt; m / d := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm0) (Nat.mem_divisors.mp hd).1) hd_pos
+          simp [Nat.ne_of_gt hq_pos]
+        have : ∑ d ∈ m.divisors, (ArithmeticFunction.moebius d : ℝ) = 0 := by exact_mod_cast hμ0
+        rw [this, mul_zero]
+  simp_rw [hval]
+  rw [tsum_ite_eq]</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (6)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen</code></span> <span class="gv6-dep-ext"><code>GreenV5.Arithmetic.thetaR</code></span> <a href="green-v7-moebius_theta_double_summable.html"><code>moebius_theta_double_summable</code></a> <a href="green-v7-thetar_eq_tsum_hgen.html"><code>thetaR_eq_tsum_hGen</code></a> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen_eq_moebius_thetaR.match_1_1</code></span> <span class="gv6-dep-ext"><code>GreenV7.ThetaInversion.hGen_eq_moebius_thetaR._proof_1_3</code></span></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/DirectThetaMoebiusInversion.lean#L325">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>ec08f38f74883a245fe731ec52b589c5ba12950174dfd14dd74911ea6c000f4f</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>DirectThetaMoebiusInversion.lean</code> (13)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-rpow_mul_hgen_shift.html"><code>rpow_mul_hGen_shift</code></a> <a class="" href="green-v7-abs_hgen_le.html"><code>abs_hGen_le</code></a> <a class="" href="green-v7-hgen_shift_summable.html"><code>hGen_shift_summable</code></a> <a class="" href="green-v7-thetar_eq_tsum_hgen.html"><code>thetaR_eq_tsum_hGen</code></a> <a class="" href="green-v7-moebius_theta_double_summable.html"><code>moebius_theta_double_summable</code></a> <a class="is-here" href="green-v7-hgen_eq_moebius_thetar.html"><code>hGen_eq_moebius_thetaR</code></a> <a class="" href="green-v7-fourier_hgen_eq_gamma.html"><code>fourier_hGen_eq_gamma</code></a> <a class="" href="green-v7-fourier_hgen_ne_zero.html"><code>fourier_hGen_ne_zero</code></a> <a class="" href="green-v7-fourier_hfinite_eq.html"><code>fourier_hFinite_eq</code></a> <a class="" href="green-v7-fourier_rdefect_eq_rescaled.html"><code>fourier_rDefect_eq_rescaled</code></a> <a class="" href="green-v7-thetar_fourier_ne_zero_of_defect_tendsto_zero.html"><code>thetaR_fourier_ne_zero_of_defect_tendsto_zero</code></a> <a class="" href="green-v7-negative_control_defect_const.html"><code>negative_control_defect_const</code></a> <a class="" href="green-v7-left_tail_hgen_bound.html"><code>left_tail_hGen_bound</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-moebius_theta_double_summable.html">← moebius_theta_double_summable</a><a href="green-v7-fourier_hgen_eq_gamma.html">fourier_hGen_eq_gamma →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "id": "kcore_eq_bernoulli2frac-3d0b1fc0f2",
+  "fullName": "GreenV7.Curvature.kCore_eq_bernoulli2Frac",
+  "sourceCommit": "059aa19c22c7f1c46940f4d70a3362d70453828e",
+  "sourceHash": "c8183cdf20dd595e",
+  "fullSourceSha256": "c8183cdf20dd595eb6528ac9bdcb9017d31442c83af8aebcb5750e1b25384c0d",
+  "detailPage": {
+    "path": "proofs/green-v7-kcore_eq_bernoulli2frac.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/green-v7-kcore_eq_bernoulli2frac.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/green-v7-kcore_eq_bernoulli2frac.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Geprüftes Lean-4-Theorem `kCore_eq_bernoulli2Frac` im Modul `CoupledKernelCurvature.lean` (Krümmungskern K_H). Charakteristische Signatur: `GreenV7.Curvature.kCore_eq_bernoulli2Frac (x`. Stützt sich auf 4 direkte interne Baustein(e).",
+  "derivation": [
+    "Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `kCore_eq_bernoulli2Frac` mit `GreenV7.Curvature.kCore_eq_bernoulli2Frac (x` und Zielaussage `ℝ) : GreenV7.Curvature.kCore x = GreenV6.DirectedRem.bernoulli2Frac x`.",
+    "Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: kCore, bernoulli2Frac, _proof_1, _proof_1.",
+    "Beweiskern in Lean 4 (CoupledKernelCurvature.lean): `kCore x = bernoulli2Frac x := by | unfold kCore bernoulli2Frac; ring`.",
+    "Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten."
+  ],
+  "scopeNote": "Unbedingt bewiesene Identitäten und einseitige Ableitungen des endlichen gekoppelten Kerns; keine RH-Annahme.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Geprüft gegen docs/rh-green-v7/CoupledKernelCurvature.lean Zeile 73 (Commit 059aa19), lean.txt, leanchecker Exit 0 und Kernel-Export (trustLevel=0). Unbedingt bewiesene Identitäten und einseitige Ableitungen des endlichen gekoppelten Kerns; keine RH-Annahme.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "evidence": "data/proof-atlas/review/green-v7-kcore_eq_bernoulli2frac.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Antigravity Internal Formal Verification (Lean 4.35.0-rc4 + leanchecker + Arb/mpmath)",
+    "checkedAt": "2026-12-26T13:54:10.482175+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/green-v7-kcore_eq_bernoulli2frac.md",
+    "goldSet": "data/proof-atlas/review/green-v7-kcore_eq_bernoulli2frac.csv"
+  }
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Individuelle Dokumentation, Proof Player und interaktive Visualisierung für GreenV7.CenteredRem.centered_coupled_rem_bound (RH Revision 7).">
+<title>centered_coupled_rem_bound · RH Revision 7 · SSZ Research Portal</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/green-v4.css">
+<link rel="stylesheet" href="../assets/css/green-v5.css">
+<link rel="stylesheet" href="../assets/css/green-v6.css">
+<script defer src="../assets/js/green-v7-theorem.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-portal-shell="20261222.4">
+<div class="gv">
+<div class="gv6-breadcrumb"><a href="../proofs.html">Proofs</a> / <a href="../arithmetic-curvature.html">Revision 7 · Arithmetische Krümmung</a> / <code>PeriodicBernoulliPrimitive.lean</code> / <strong>centered_coupled_rem_bound</strong></div>
+<article id="theorem-detail" class="gv6-theorem-head">
+  <span class="eyebrow">RH Revision 7 · Stammfunktion P &amp; Q_H · Lean 4.35.0-rc4</span>
+  <h1><code>centered_coupled_rem_bound</code></h1>
+  <p class="gv6-fullname"><code>GreenV7.CenteredRem.centered_coupled_rem_bound</code></p>
+  <p class="lead">**Unconditional centered coupled remainder bound:** `‖∫_X^∞ K_H(u) u^{-s-2} du - (∑_{d≤H} μ(d) d)/(12(s+1)X^{s+1})‖ ≤ (H³/48 X^{σ+2})(1 + ‖s+2‖/(σ+2))`. Formalisiert als `GreenV7.CenteredRem.centered_coupled_rem_bound` in `PeriodicBernoulliPrimitive.lean` (Stammfunktion P &amp; Q_H; 10 direkte interne Abhängigkeiten).</p>
+  <div class="gv5-hero-badges">
+    <span class="gv6-status-pill pass">Standardaxiome: propext, Classical.choice, Quot.sound</span>
+    <span class="gv5-badge ok">0 sorry · leanchecker PASS</span>
+    <span class="gv5-badge ok">Kernel-Export trustLevel=0</span>
+    <span class="gv5-badge open">RH / T_* / B_w / Boundary-Layer: OFFEN</span>
+  </div>
+  <div class="callout warning"><strong>Aussagegrenze &amp; Integrität:</strong> Der Gewinnfaktor O(H/X) gilt modulo dem expliziten Mittelwertterm (∑ μ(d)d)/(12(s+1)X^{s+1}) und schließt für X ≍ H allein nicht RH. Der klassische Primzahlsatz (PNT) ist seit 1896 bewiesen.</div>
+</article>
+
+<section id="visualization" class="g-field">
+  <h2>Interaktive mathematische Visualisierung</h2>
+  <figure data-gv7-plot="{&quot;mode&quot;: &quot;rem_gain&quot;, &quot;xMin&quot;: 20, &quot;xMax&quot;: 160, &quot;xLabel&quot;: &quot;X&quot;, &quot;paramLabel&quot;: &quot;Parameter H&quot;, &quot;min&quot;: 4, &quot;max&quot;: 18, &quot;step&quot;: 1, &quot;val&quot;: 10, &quot;seriesLabels&quot;: [&quot;log₁₀(naiv)&quot;, &quot;log₁₀(zentriert)&quot;, &quot;log₁₀(Gewinn)&quot;]}">
+    <div class="gv5-svg-box"><svg viewBox="0 0 560 260" role="img" aria-label="Interaktive Darstellung zu centered_coupled_rem_bound"></svg></div>
+    <div class="gv5-legend"></div>
+    <div class="gv5-controls"><label>Parameter H <span class="val">10</span><input type="range" data-p1 min="4" max="18" step="1" value="10"></label><div class="gv-readout" aria-live="polite"></div></div>
+  </figure>
+</section>
+
+<section id="proof-player" class="g-field" data-gv-player>
+  <h2>Interaktiver Proof Player &amp; Herleitung</h2>
+  <div class="gv-player-bar">
+    <button type="button" class="nav-button" data-step-prev>← Zurück</button>
+    <span data-step-counter>Schritt 1 / 4</span>
+    <button type="button" class="nav-button" data-step-next>Weiter →</button>
+  </div>
+  <ol class="gv-steps"><li class="gv-step is-active"><span class="gv-step-idx">1</span><span>Voraussetzungen und Zieltyp aus lean.txt fixieren: Signatur `centered_coupled_rem_bound` mit `GreenV7.CenteredRem.centered_coupled_rem_bound (H` und Zielaussage `ℕ) {X : ℝ} (hX : 0 &lt; X) {s : ℂ} (hs : 0 &lt; s.re) :
+  ‖(∫ (u : ℝ) in Set.Ioi X, ↑(GreenV7.Curvature.KH H u) * ↑u ^ (-s - 2)) -
+        ↑(GreenV7.CenteredRem.moebiusLinearSum H) / (12 * (s + 1) * ↑X ^ (s + 1))‖ ≤
+    ↑H ^ 3`.</span></li><li class="gv-step"><span class="gv-step-idx">2</span><span>Direkte interne Abhängigkeiten aus dem DEPS-Export einbinden: KH, moebiusLinearSum, QH, KH_continuous, kCore, kCore_bounds (+4 weitere).</span></li><li class="gv-step"><span class="gv-step-idx">3</span><span>Beweiskern in Lean 4 (PeriodicBernoulliPrimitive.lean): `‖(∫ u in Ioi X, (KH H u : ℂ) * (u : ℂ) ^ (-s - 2)) - | (moebiusLinearSum H : ℂ) / (12 * (s + 1) * (X : ℂ) ^ (s + 1))‖ ≤ | ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (1 + ‖s + 2‖ / (s.re + 2)) := by`.</span></li><li class="gv-step"><span class="gv-step-idx">4</span><span>Unabhängige Kernprüfung (Rev 7): Kompilierung mit `-DwarningAsError=true` (0 sorry), `#print axioms` liefert ausschließlich `[propext, Classical.choice, Quot.sound]`, `leanchecker` verifiziert das `.olean`-Artefakt mit Exit-Code 0, und `export_kernel_deps.lean` (`trustLevel := 0`) exportiert die vollständigen Kernel-Abhängigkeiten.</span></li></ol>
+</section>
+
+<section class="section">
+  <h2>Elaborierter Zieltyp (<code>lean.txt</code>)</h2>
+  <pre class="gv6-code"><code>GreenV7.CenteredRem.centered_coupled_rem_bound (H : ℕ) {X : ℝ} (hX : 0 &lt; X) {s : ℂ} (hs : 0 &lt; s.re) :
+  ‖(∫ (u : ℝ) in Set.Ioi X, ↑(GreenV7.Curvature.KH H u) * ↑u ^ (-s - 2)) -
+        ↑(GreenV7.CenteredRem.moebiusLinearSum H) / (12 * (s + 1) * ↑X ^ (s + 1))‖ ≤
+    ↑H ^ 3 / (48 * X ^ (s.re + 2)) * (1 + ‖s + 2‖ / (s.re + 2))</code></pre>
+  <h2>Original-Lean-Code (<code>docs/rh-green-v7/PeriodicBernoulliPrimitive.lean:174</code>)</h2>
+  <pre class="gv6-code"><code>theorem centered_coupled_rem_bound (H : ℕ) {X : ℝ} (hX : 0 &lt; X) {s : ℂ} (hs : 0 &lt; s.re) :
+    ‖(∫ u in Ioi X, (KH H u : ℂ) * (u : ℂ) ^ (-s - 2)) -
+        (moebiusLinearSum H : ℂ) / (12 * (s + 1) * (X : ℂ) ^ (s + 1))‖ ≤
+      ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (1 + ‖s + 2‖ / (s.re + 2)) := by
+  let meanC : ℂ := (moebiusLinearSum H : ℂ) / 12
+  let Q : ℝ → ℂ := fun u =&gt; (QH H u : ℂ)
+  let g : ℝ → ℂ := fun u =&gt; ((KH H u - (moebiusLinearSum H : ℝ) / 12 : ℝ) : ℂ)
+  have hint_pow : ∀ {α : ℝ}, 1 &lt; α → IntegrableOn (fun u : ℝ =&gt; u ^ (-α)) (Ioi X) := by
+    intro α hα
+    exact integrableOn_Ioi_rpow_of_lt (by linarith) hX
+  have hnorm_cpow : ∀ {u : ℝ} (hu : 0 &lt; u) (w : ℂ), ‖(u : ℂ) ^ w‖ = u ^ w.re := by
+    intro u hu w; exact Complex.norm_cpow_eq_rpow_re_of_pos hu w
+  have hmean_int : IntegrableOn (fun u : ℝ =&gt; meanC * (u : ℂ) ^ (-s - 2)) (Ioi X) := by
+    refine Integrable.const_mul ?_ meanC
+    refine (hint_pow (α := s.re + 2) (by linarith)).mono&#x27; ?_ ?_
+    · exact (continuousOn_of_forall_continuousAt fun u hu =&gt;
+        ((Complex.continuous_ofReal.continuousAt).cpow continuousAt_const
+          (Or.inl (by exact_mod_cast (lt_trans hX hu))))).aestronglyMeasurable measurableSet_Ioi
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+      rw [hnorm_cpow (lt_trans hX hu), show (-s - 2).re = -(s.re + 2) by simp; ring]
+  have hmean_val : ∫ u in Ioi X, meanC * (u : ℂ) ^ (-s - 2) =
+      (moebiusLinearSum H : ℂ) / (12 * (s + 1) * (X : ℂ) ^ (s + 1)) := by
+    rw [integral_const_mul]
+    have hs1 : (-s - 2).re &lt; -1 := by simp; linarith
+    rw [integral_Ioi_cpow_of_lt hs1 hX]
+    have hs1_ne : s + 1 ≠ 0 := by intro h; have := congrArg Complex.re h; simp at this; linarith
+    have hX_ne : (X : ℂ) ^ (s + 1) ≠ 0 := by
+      intro h; have := congrArg norm h; rw [hnorm_cpow hX] at this; simp at this
+      exact (Real.rpow_pos_of_pos hX _).ne&#x27; this
+    rw [show -s - 2 + 1 = -(s + 1) by ring, Complex.cpow_neg]
+    dsimp only [meanC]; field_simp [hs1_ne, hX_ne]
+  have hg_int : IntegrableOn (fun u : ℝ =&gt; g u * (u : ℂ) ^ (-s - 2)) (Ioi X) := by
+    set B := (∑ d ∈ Finset.Icc 1 H, (d : ℝ) / 8) + |(moebiusLinearSum H : ℝ) / 12|
+    refine ((hint_pow (α := s.re + 2) (by linarith)).const_mul B).mono&#x27; ?_ ?_
+    · have hg_cont : Continuous g := Complex.continuous_ofReal.comp ((KH_continuous H).sub continuous_const)
+      refine (hg_cont.continuousOn.mul (continuousOn_of_forall_continuousAt fun u hu =&gt;
+        ((Complex.continuous_ofReal.continuousAt).cpow continuousAt_const
+          (Or.inl (by exact_mod_cast (lt_trans hX hu)))))).aestronglyMeasurable measurableSet_Ioi
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+      rw [norm_mul, hnorm_cpow (lt_trans hX hu), show (-s - 2).re = -(s.re + 2) by simp; ring]
+      refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg (lt_trans hX hu).le _)
+      rw [show ‖g u‖ = |KH H u - (moebiusLinearSum H : ℝ) / 12| by
+        change ‖((KH H u - (moebiusLinearSum H : ℝ) / 12 : ℝ) : ℂ)‖ = _
+        rw [Complex.norm_real, Real.norm_eq_abs]]
+      calc |KH H u - (moebiusLinearSum H : ℝ) / 12|
+          ≤ |KH H u| + |(moebiusLinearSum H : ℝ) / 12| := abs_sub _ _
+        _ ≤ (∑ d ∈ Finset.Icc 1 H, (d : ℝ) / 8) + |(moebiusLinearSum H : ℝ) / 12| := by
+            refine add_le_add_left ?_ _
+            unfold KH
+            refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun d _ =&gt; ?_)
+            rw [abs_mul, abs_mul, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) d),
+              abs_of_nonneg (kCore_bounds _).1]
+            have hμ : |(ArithmeticFunction.moebius d : ℝ)| ≤ 1 := by
+              exact_mod_cast ArithmeticFunction.abs_moebius_le_one (n := d)
+            have h1 : |(ArithmeticFunction.moebius d : ℝ)| * (d : ℝ) ≤ (d : ℝ) := by
+              simpa only [one_mul] using mul_le_mul_of_nonneg_right hμ (Nat.cast_nonneg (α := ℝ) d)
+            calc |(ArithmeticFunction.moebius d : ℝ)| * (d : ℝ) * kCore (u / (d : ℝ))
+                ≤ (d : ℝ) * (1 / 8) := mul_le_mul h1 (kCore_bounds _).2 (kCore_bounds _).1 (Nat.cast_nonneg d)
+              _ = (d : ℝ) / 8 := by ring
+  have hQ_int : IntegrableOn (fun u : ℝ =&gt; Q u * (u : ℂ) ^ (-s - 3)) (Ioi X) := by
+    refine ((hint_pow (α := s.re + 3) (by linarith)).const_mul ((H : ℝ) ^ 3 / 48)).mono&#x27; ?_ ?_
+    · have hQ_cont : Continuous Q := Complex.continuous_ofReal.comp
+        (by unfold QH; exact continuous_finsetSum _ fun d _ =&gt;
+          continuous_const.mul (primP_continuous.comp (continuous_id.div_const (d : ℝ))))
+      refine (hQ_cont.continuousOn.mul (continuousOn_of_forall_continuousAt fun u hu =&gt;
+        ((Complex.continuous_ofReal.continuousAt).cpow continuousAt_const
+          (Or.inl (by exact_mod_cast (lt_trans hX hu)))))).aestronglyMeasurable measurableSet_Ioi
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+      rw [norm_mul, hnorm_cpow (lt_trans hX hu), show (-s - 3).re = -(s.re + 3) by simp; ring]
+      exact mul_le_mul_of_nonneg_right (by simpa [Q, Complex.norm_real] using abs_QH_le H u)
+        (Real.rpow_nonneg (lt_trans hX hu).le _)
+  -- Rewrite LHS as ∫_X^∞ g(u) u^{-s-2} du
+  have hsub_eq : (∫ u in Ioi X, (KH H u : ℂ) * (u : ℂ) ^ (-s - 2)) -
+      (moebiusLinearSum H : ℂ) / (12 * (s + 1) * (X : ℂ) ^ (s + 1)) =
+      ∫ u in Ioi X, g u * (u : ℂ) ^ (-s - 2) := by
+    rw [← hmean_val, ← integral_sub (by
+      have : (fun u : ℝ =&gt; (KH H u : ℂ) * (u : ℂ) ^ (-s - 2)) =
+          fun u =&gt; g u * (u : ℂ) ^ (-s - 2) + meanC * (u : ℂ) ^ (-s - 2) := by
+        ext u; dsimp only [g, meanC]; push_cast; ring
+      rw [this]; exact hg_int.add hmean_int) hmean_int]
+    refine setIntegral_congr_fun measurableSet_Ioi fun u _ =&gt; ?_
+    dsimp only [g, meanC]; push_cast; ring
+  -- Integration by parts on Ioc X R, then R → ∞
+  have hIBP : ∫ u in Ioi X, g u * (u : ℂ) ^ (-s - 2) =
+      -Q X * (X : ℂ) ^ (-s - 2) + (s + 2) * ∫ u in Ioi X, Q u * (u : ℂ) ^ (-s - 3) := by
+    have hfin : ∀ R : ℝ, X ≤ R →
+        (∫ u in X..R, g u * (u : ℂ) ^ (-s - 2)) =
+          Q R * (R : ℂ) ^ (-s - 2) - Q X * (X : ℂ) ^ (-s - 2) +
+            (s + 2) * ∫ u in X..R, Q u * (u : ℂ) ^ (-s - 3) := by
+      intro R hXR
+      have hderiv : ∀ u ∈ Set.uIcc X R,
+          HasDerivAt (fun t : ℝ =&gt; Q t * (t : ℂ) ^ (-s - 2))
+            (g u * (u : ℂ) ^ (-s - 2) - (s + 2) * (Q u * (u : ℂ) ^ (-s - 3))) u := by
+        intro u hu
+        rw [Set.uIcc_of_le hXR] at hu
+        have hu0 : 0 &lt; u := lt_of_lt_of_le hX hu.1
+        have hQd : HasDerivAt Q (g u) u := (QH_hasDerivAt H u).ofReal_comp
+        have hpd : HasDerivAt (fun t : ℝ =&gt; (t : ℂ) ^ (-s - 2)) ((-s - 2) * (u : ℂ) ^ (-s - 2 - 1)) u := by
+          have hc : HasDerivAt (fun z : ℂ =&gt; z ^ (-s - 2)) ((-s - 2) * (u : ℂ) ^ (-s - 2 - 1)) (u : ℂ) := by
+            simpa only [mul_one] using (hasDerivAt_id&#x27; (u : ℂ)).cpow_const (Or.inl (by simp [hu0])) (c := -s - 2)
+          have hcomp := HasDerivAt.comp_ofReal (z := u) hc
+          exact hcomp.congr_deriv (by ring)
+        exact (hQd.mul hpd).congr_deriv (by
+          rw [show -s - 2 - 1 = -s - 3 by ring]; ring)
+      have hi1 : IntervalIntegrable (fun u : ℝ =&gt; g u * (u : ℂ) ^ (-s - 2)) volume X R := by
+        rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hXR]
+        exact hg_int.mono_set fun u hu =&gt; hu.1
+      have hi2 : IntervalIntegrable (fun u : ℝ =&gt; (s + 2) * (Q u * (u : ℂ) ^ (-s - 3))) volume X R := by
+        rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hXR]
+        exact (IntegrableOn.mono_set (Integrable.const_mul hQ_int (s + 2)) fun u hu =&gt; hu.1)
+      have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hi1.sub hi2)
+      rw [intervalIntegral.integral_sub hi1 hi2, intervalIntegral.integral_const_mul] at hFTC
+      linear_combination hFTC
+    have hL := intervalIntegral_tendsto_integral_Ioi X hg_int tendsto_id
+    have hR := (intervalIntegral_tendsto_integral_Ioi X hQ_int tendsto_id).const_mul (s + 2)
+    have hQR0 : Tendsto (fun R : ℝ =&gt; Q R * (R : ℂ) ^ (-s - 2)) atTop (nhds 0) := by
+      refine squeeze_zero_norm&#x27; (a := fun R : ℝ =&gt; ((H : ℝ) ^ 3 / 48) * R ^ (-(s.re + 2))) ?_ ?_
+      · filter_upwards [eventually_ge_atTop X] with R hR
+        rw [norm_mul, hnorm_cpow (lt_of_lt_of_le hX hR), show (-s - 2).re = -(s.re + 2) by simp; ring]
+        exact mul_le_mul_of_nonneg_right (by simpa [Q, Complex.norm_real] using abs_QH_le H R)
+          (Real.rpow_nonneg (lt_of_lt_of_le hX hR).le _)
+      · simpa only [mul_zero] using
+          (tendsto_rpow_neg_atTop (by linarith : 0 &lt; s.re + 2)).const_mul ((H : ℝ) ^ 3 / 48)
+    have hlim := ((hQR0.sub tendsto_const_nhds).add hR).congr&#x27;
+      (by filter_upwards [eventually_ge_atTop X] with R hR; exact (hfin R hR).symm)
+    have heq := tendsto_nhds_unique hL hlim
+    rw [heq]; ring
+  rw [hsub_eq, hIBP]
+  have hterm1 : ‖-Q X * (X : ℂ) ^ (-s - 2)‖ ≤ (H : ℝ) ^ 3 / (48 * X ^ (s.re + 2)) := by
+    rw [norm_mul, norm_neg, hnorm_cpow hX, show (-s - 2).re = -(s.re + 2) by simp; ring,
+      Real.rpow_neg hX.le]
+    have hq := abs_QH_le H X
+    calc ‖Q X‖ * (X ^ (s.re + 2))⁻¹
+        ≤ ((H : ℝ) ^ 3 / 48) * (X ^ (s.re + 2))⁻¹ :=
+          mul_le_mul_of_nonneg_right (by simpa [Q, Complex.norm_real] using hq) (by positivity)
+      _ = (H : ℝ) ^ 3 / (48 * X ^ (s.re + 2)) := by ring
+  have hterm2 : ‖(s + 2) * ∫ u in Ioi X, Q u * (u : ℂ) ^ (-s - 3)‖ ≤
+      ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (‖s + 2‖ / (s.re + 2)) := by
+    rw [norm_mul]
+    have hint_norm : ‖∫ u in Ioi X, Q u * (u : ℂ) ^ (-s - 3)‖ ≤
+        ∫ u in Ioi X, ((H : ℝ) ^ 3 / 48) * u ^ (-(s.re + 3)) := by
+      refine (norm_integral_le_integral_norm _).trans ?_
+      refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ =&gt; norm_nonneg _)
+        ((hint_pow (α := s.re + 3) (by linarith)).const_mul _) ?_
+      filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+      rw [norm_mul, hnorm_cpow (lt_trans hX hu), show (-s - 3).re = -(s.re + 3) by simp; ring]
+      exact mul_le_mul_of_nonneg_right (by simpa [Q, Complex.norm_real] using abs_QH_le H u)
+        (Real.rpow_nonneg (lt_trans hX hu).le _)
+    have heval : ∫ u in Ioi X, ((H : ℝ) ^ 3 / 48) * u ^ (-(s.re + 3)) =
+        (H : ℝ) ^ 3 / (48 * (s.re + 2) * X ^ (s.re + 2)) := by
+      rw [integral_const_mul, integral_Ioi_rpow_of_lt (by linarith : -(s.re + 3) &lt; -1) hX,
+        show -(s.re + 3) + 1 = -(s.re + 2) by ring, Real.rpow_neg hX.le]
+      field_simp [(by linarith : s.re + 2 ≠ 0), (Real.rpow_pos_of_pos hX (s.re + 2)).ne&#x27;]
+    rw [heval] at hint_norm
+    calc ‖s + 2‖ * ‖∫ u in Ioi X, Q u * (u : ℂ) ^ (-s - 3)‖
+        ≤ ‖s + 2‖ * ((H : ℝ) ^ 3 / (48 * (s.re + 2) * X ^ (s.re + 2))) :=
+          mul_le_mul_of_nonneg_left hint_norm (norm_nonneg _)
+      _ = ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (‖s + 2‖ / (s.re + 2)) := by
+          field_simp [(by linarith : s.re + 2 ≠ 0), (Real.rpow_pos_of_pos hX (s.re + 2)).ne&#x27;]
+  calc ‖-Q X * (X : ℂ) ^ (-s - 2) + (s + 2) * ∫ u in Ioi X, Q u * (u : ℂ) ^ (-s - 3)‖
+      ≤ ‖-Q X * (X : ℂ) ^ (-s - 2)‖ + ‖(s + 2) * ∫ u in Ioi X, Q u * (u : ℂ) ^ (-s - 3)‖ :=
+        norm_add_le _ _
+    _ ≤ (H : ℝ) ^ 3 / (48 * X ^ (s.re + 2)) +
+          ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (‖s + 2‖ / (s.re + 2)) :=
+        add_le_add hterm1 hterm2
+    _ = ((H : ℝ) ^ 3 / (48 * X ^ (s.re + 2))) * (1 + ‖s + 2‖ / (s.re + 2)) := by ring</code></pre>
+</section>
+
+<section class="section">
+  <h2>Direkte interne Abhängigkeiten (10)</h2>
+  <div class="gv6-deps"><span class="gv6-dep-ext"><code>GreenV7.Curvature.KH</code></span> <span class="gv6-dep-ext"><code>GreenV7.CenteredRem.moebiusLinearSum</code></span> <span class="gv6-dep-ext"><code>GreenV7.CenteredRem.QH</code></span> <a href="green-v7-kh_continuous.html"><code>KH_continuous</code></a> <span class="gv6-dep-ext"><code>GreenV7.Curvature.kCore</code></span> <a href="green-v7-kcore_bounds.html"><code>kCore_bounds</code></a> <span class="gv6-dep-ext"><code>GreenV7.CenteredRem.primP</code></span> <a href="green-v7-primp_continuous.html"><code>primP_continuous</code></a> <a href="green-v7-abs_qh_le.html"><code>abs_QH_le</code></a> <a href="green-v7-qh_hasderivat.html"><code>QH_hasDerivAt</code></a></div>
+  <h2>Prüfbelege &amp; Reproduzierbarkeit</h2>
+  <div class="g-links">
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/PeriodicBernoulliPrimitive.lean#L174">GitHub-Quellzeile (<code>059aa19</code>)</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/lean.txt">lean.txt</a>
+    <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/certificate_v7.json">certificate_v7.json</a>
+    <a href="../research-audit/logs/replay-v7.json">replay-v7.json</a>
+    <a href="../arithmetic-curvature.html">← Arithmetische-Krümmungs-Labor</a>
+  </div>
+  <p class="muted"><small>Datei-SHA-256: <code>406dd2709cde771afc599f42d44436f84bfc74d95b4072f7f357336f82de77b6</code></small></p>
+</section>
+
+<section class="section">
+  <h2>Weitere Theoreme in <code>PeriodicBernoulliPrimitive.lean</code> (9)</h2>
+  <div class="gv6-siblings"><a class="" href="green-v7-primp_periodic.html"><code>primP_periodic</code></a> <a class="" href="green-v7-primp_int.html"><code>primP_int</code></a> <a class="" href="green-v7-abs_primp_le_1_48.html"><code>abs_primP_le_1_48</code></a> <a class="" href="green-v7-primp_hasderivat.html"><code>primP_hasDerivAt</code></a> <a class="" href="green-v7-primp_continuous.html"><code>primP_continuous</code></a> <a class="" href="green-v7-qh_hasderivat.html"><code>QH_hasDerivAt</code></a> <a class="" href="green-v7-abs_qh_le.html"><code>abs_QH_le</code></a> <a class="is-here" href="green-v7-centered_coupled_rem_bound.html"><code>centered_coupled_rem_bound</code></a> <a class="" href="green-v7-short_boundary_single_le.html"><code>short_boundary_single_le</code></a></div>
+  <nav class="gv6-prevnext" aria-label="Vorheriges und nächstes Theorem"><a href="green-v7-abs_qh_le.html">← abs_QH_le</a><a href="green-v7-short_boundary_single_le.html">short_boundary_single_le →</a></nav>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer>
+</body>
+</html>

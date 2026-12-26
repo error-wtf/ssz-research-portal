@@ -150,9 +150,10 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         self.wait_for_player_count(len(entries))
         for index in verified:
             self.page.locator("#pl-select").select_option(str(index))
-            self.assertIn(
-                "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()
-            )
+            record = json.loads((ROOT / entries[index]["record"]).read_text())
+            internal = record["review"].get("reviewType") == "internal-agent"
+            expected = "INTERNE ZWEITPRÜFUNG" if internal else "HERLEITUNG UNABHÄNGIG GEPRÜFT"
+            self.assertIn(expected, self.page.locator("#pl-status").inner_text())
 
     def test_missing_review_evidence_removes_badge_but_not_player(self):
         entries = self.current_player_entries()

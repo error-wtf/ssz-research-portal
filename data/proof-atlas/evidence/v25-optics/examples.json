@@ -1,0 +1,1334 @@
+{
+  "reviewer": "Codex browser agent",
+  "scope": "Mathematische Argumentkontrolle und numerische Beispiele. Keine zusätzliche Kernelprüfung.",
+  "precision_digits": 65,
+  "scaled_tolerance": "1e-45",
+  "error_definition": "max |observed-expected| / max(1, |expected|)",
+  "status": "PASS",
+  "items": [
+    {
+      "name": "CarmenCore.V25.Timing.ring_speed",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "L": 3,
+            "c": 7,
+            "v": -6
+          },
+          "observed": [
+            "-0.8571428571428571428571"
+          ],
+          "expected": [
+            "-0.8571428571428571428571"
+          ],
+          "max_scaled_error": "1.1869e-66"
+        },
+        {
+          "inputs": {
+            "L": 5,
+            "c": 5,
+            "v": 0
+          },
+          "observed": [
+            "0.0"
+          ],
+          "expected": [
+            "0.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "L": 2,
+            "c": 5,
+            "v": 3
+          },
+          "observed": [
+            "0.6"
+          ],
+          "expected": [
+            "0.6"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "L": 10,
+            "c": 100,
+            "v": 99
+          },
+          "observed": [
+            "0.99"
+          ],
+          "expected": [
+            "0.99"
+          ],
+          "max_scaled_error": "1.1869e-66"
+        }
+      ],
+      "argument": "Die beiden Kehrwerte haben den gemeinsamen Nenner c²−v². Die Summe ist proportional zu c, die Differenz zu v. Stationärer Ring erforderlich."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.physical_range",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4
+          },
+          "observed": [
+            "0.4"
+          ],
+          "expected": [
+            "0.4"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1
+          },
+          "observed": [
+            "0.4"
+          ],
+          "expected": [
+            "0.4"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3
+          },
+          "observed": [
+            "0.005982053838484546360917"
+          ],
+          "expected": [
+            "0.005982053838484546360917"
+          ],
+          "max_scaled_error": "4.6365e-67"
+        }
+      ],
+      "argument": "Der Abstand 1−|β| ist zweimal die kleinere Zeit geteilt durch die Summe. Bei verschwindender kleinerer Zeit entfällt die strikte Schranke."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.measured_circle",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        }
+      ],
+      "argument": "Die Differenz der Quadrate von Summe und Differenz ist 4pm. Normkontrolle durch die komplexe Länge."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.isotropic_ratio",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4
+          },
+          "observed": [
+            "0.5"
+          ],
+          "expected": [
+            "0.5"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1
+          },
+          "observed": [
+            "2.0"
+          ],
+          "expected": [
+            "2.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3
+          },
+          "observed": [
+            "18.25741858350553711523"
+          ],
+          "expected": [
+            "18.25741858350553711523"
+          ],
+          "max_scaled_error": "3.9527e-65"
+        }
+      ],
+      "argument": "Numerische Quadratur von I = ∫₀¹ 1/(1−β²u²) du. Für β=0 gilt I=1. Das Integral ergibt sonst atanh(β)/β."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.ratio_circle",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4
+          },
+          "observed": [
+            "-0.6",
+            "0.8"
+          ],
+          "expected": [
+            "-0.6",
+            "0.8"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1
+          },
+          "observed": [
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-4.62224053380208193926e-67",
+            "1.0"
+          ],
+          "max_scaled_error": "4.6222e-67"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1
+          },
+          "observed": [
+            "0.6",
+            "0.8"
+          ],
+          "expected": [
+            "0.6",
+            "0.8"
+          ],
+          "max_scaled_error": "1.1869e-66"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3
+          },
+          "observed": [
+            "0.9940179461615154536391",
+            "0.1092168609182783875288"
+          ],
+          "expected": [
+            "0.9940179461615154536391",
+            "0.1092168609182783875288"
+          ],
+          "max_scaled_error": "8.9021e-67"
+        }
+      ],
+      "argument": "Einsetzen von q²=p/m und positive Wurzel. Gegenprobe über den doppelten Winkel 2 arctan(q)."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.passive_cone",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "t": 3,
+            "x": -2
+          },
+          "observed": [
+            "2.0",
+            "2.5",
+            "5.0"
+          ],
+          "expected": [
+            "2.0",
+            "2.5",
+            "5"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "t": 3,
+            "x": -2
+          },
+          "observed": [
+            "1.0",
+            "5.0",
+            "5.0"
+          ],
+          "expected": [
+            "1.0",
+            "5.0",
+            "5"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "t": 3,
+            "x": -2
+          },
+          "observed": [
+            "0.5",
+            "10.0",
+            "5.0"
+          ],
+          "expected": [
+            "0.5",
+            "10.0",
+            "5"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "t": 3,
+            "x": -2
+          },
+          "observed": [
+            "0.0547722557505166113457",
+            "91.28709291752768557616",
+            "5.0"
+          ],
+          "expected": [
+            "0.0547722557505166113457",
+            "91.28709291752768557616",
+            "5"
+          ],
+          "max_scaled_error": "3.8279e-65"
+        }
+      ],
+      "argument": "Die Matrix des passiven Boosts hat negative sinh-Terme. Addition und Subtraktion ergeben Faktoren 1/q und q. Ihr Produkt erhält die Minkowski-Norm."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.aberration",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "direction_before_normalization": [
+              1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "direction_before_normalization": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "direction_before_normalization": [
+              0,
+              1,
+              0
+            ]
+          },
+          "observed": [
+            "0.6",
+            "0.8",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "0.6",
+            "0.8",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "direction_before_normalization": [
+              2,
+              -3,
+              6
+            ]
+          },
+          "observed": [
+            "0.7560975609756097560976",
+            "-0.2926829268292682926829",
+            "0.5853658536585365853659",
+            "1.0"
+          ],
+          "expected": [
+            "0.7560975609756097560976",
+            "-0.2926829268292682926829",
+            "0.5853658536585365853659",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "direction_before_normalization": [
+              1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "direction_before_normalization": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "direction_before_normalization": [
+              0,
+              1,
+              0
+            ]
+          },
+          "observed": [
+            "0.0",
+            "1.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "0.0",
+            "1.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "direction_before_normalization": [
+              2,
+              -3,
+              6
+            ]
+          },
+          "observed": [
+            "0.2857142857142857142857",
+            "-0.4285714285714285714286",
+            "0.8571428571428571428571",
+            "1.0"
+          ],
+          "expected": [
+            "0.2857142857142857142857",
+            "-0.4285714285714285714286",
+            "0.8571428571428571428571",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "direction_before_normalization": [
+              1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "direction_before_normalization": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "direction_before_normalization": [
+              0,
+              1,
+              0
+            ]
+          },
+          "observed": [
+            "-0.6",
+            "0.8",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-0.6",
+            "0.8",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "direction_before_normalization": [
+              2,
+              -3,
+              6
+            ]
+          },
+          "observed": [
+            "-0.3793103448275862068966",
+            "-0.413793103448275862069",
+            "0.8275862068965517241379",
+            "1.0"
+          ],
+          "expected": [
+            "-0.3793103448275862068966",
+            "-0.413793103448275862069",
+            "0.8275862068965517241379",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "direction_before_normalization": [
+              1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "direction_before_normalization": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "observed": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-1.0",
+            "0.0",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "direction_before_normalization": [
+              0,
+              1,
+              0
+            ]
+          },
+          "observed": [
+            "-0.9940179461615154536391",
+            "0.1092168609182783875288",
+            "0.0",
+            "1.0"
+          ],
+          "expected": [
+            "-0.9940179461615154536391",
+            "0.1092168609182783875288",
+            "0.0",
+            "1"
+          ],
+          "max_scaled_error": "4.1543e-66"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "direction_before_normalization": [
+              2,
+              -3,
+              6
+            ]
+          },
+          "observed": [
+            "-0.9892580067634772229958",
+            "-0.06537368898012724648382",
+            "0.1307473779602544929676",
+            "1.0"
+          ],
+          "expected": [
+            "-0.9892580067634772229958",
+            "-0.06537368898012724648382",
+            "0.1307473779602544929676",
+            "1"
+          ],
+          "max_scaled_error": "5.0445e-66"
+        }
+      ],
+      "argument": "d=p(1−x)+m(1+x)>0. Direkter Boost des Nullvektors (1,x,y,z) und Division durch seine Zeitkomponente prüfen alle drei Komponenten und die Norm."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.flat_clock",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "c": -3
+          },
+          "observed": [
+            "0.64"
+          ],
+          "expected": [
+            "0.64"
+          ],
+          "max_scaled_error": "1.1869e-66"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4,
+            "c": 8
+          },
+          "observed": [
+            "0.64"
+          ],
+          "expected": [
+            "0.64"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "c": -3
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1,
+            "c": 8
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "c": -3
+          },
+          "observed": [
+            "0.64"
+          ],
+          "expected": [
+            "0.64"
+          ],
+          "max_scaled_error": "1.1869e-66"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1,
+            "c": 8
+          },
+          "observed": [
+            "0.64"
+          ],
+          "expected": [
+            "0.64"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "c": -3
+          },
+          "observed": [
+            "0.01192832270884256502675"
+          ],
+          "expected": [
+            "0.01192832270884256502675"
+          ],
+          "max_scaled_error": "1.0386e-66"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3,
+            "c": 8
+          },
+          "observed": [
+            "0.01192832270884256502675"
+          ],
+          "expected": [
+            "0.01192832270884256502675"
+          ],
+          "max_scaled_error": "1.2055e-66"
+        }
+      ],
+      "argument": "Auswertung der flachen Diagonalform auf (c,cβ,0,0), mit umgekehrtem Vorzeichen und Division durch c². Der Satz verlangt c≠0, physikalisch c>0."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.clock_factor",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "p": 1,
+            "m": 4
+          },
+          "observed": [
+            "0.8"
+          ],
+          "expected": [
+            "0.8"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1,
+            "m": 1
+          },
+          "observed": [
+            "1.0"
+          ],
+          "expected": [
+            "1.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 4,
+            "m": 1
+          },
+          "observed": [
+            "0.8"
+          ],
+          "expected": [
+            "0.8"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "p": 1000,
+            "m": 3
+          },
+          "observed": [
+            "0.1092168609182783875288"
+          ],
+          "expected": [
+            "0.1092168609182783875288"
+          ],
+          "max_scaled_error": "4.1543e-66"
+        }
+      ],
+      "argument": "Die positive Wurzel der Kreisgleichung ist der Kehrwert des Lorentzfaktors. Unabhängige Kontrolle mit cosh(atanh β)."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.golden_times",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {
+            "m": 1,
+            "p": "m*φ²"
+          },
+          "observed": [
+            "0.4472135954999579392818"
+          ],
+          "expected": [
+            "0.4472135954999579392818"
+          ],
+          "max_scaled_error": "5.9347e-67"
+        },
+        {
+          "inputs": {
+            "m": 9,
+            "p": "m*φ²"
+          },
+          "observed": [
+            "0.4472135954999579392818"
+          ],
+          "expected": [
+            "0.4472135954999579392818"
+          ],
+          "max_scaled_error": "5.9347e-67"
+        }
+      ],
+      "argument": "Aus φ²=φ+1 folgt (φ²−1)/(φ²+1)=φ/(φ+2)=1/√5. Nur bei vorgegebenem Verhältnis."
+    },
+    {
+      "name": "CarmenCore.V25.Timing.golden_step",
+      "kind": "theorem",
+      "module": "SagnacAberration",
+      "source_sha256": "f8fbe986e6c5db54e3c9edf6c506921560c9cfde75568f351e8ebf16376445c0",
+      "examples": [
+        {
+          "inputs": {},
+          "observed": [
+            "7.478942287869225806344e-67",
+            "1.618033988749894848205"
+          ],
+          "expected": [
+            "0",
+            "1.618033988749894848205"
+          ],
+          "max_scaled_error": "7.4789e-67"
+        }
+      ],
+      "argument": "Die Vierteldrehung hat Phase i und Radius exp(log φ). Der Vergleich prüft Real- und Imaginärteil. Es gibt keine freien Parameter."
+    },
+    {
+      "name": "CarmenCore.V25.Scattering.impact",
+      "kind": "noncomputable def",
+      "module": "InverseScattering",
+      "source_sha256": "8436febf8ab2ca573f12e4b110624c2a8635417f7f66a031ebf1cef6da34d435",
+      "examples": [
+        {
+          "inputs": {
+            "kappa": 3,
+            "E": 1,
+            "theta": ".01"
+          },
+          "observed": [
+            "0.01"
+          ],
+          "expected": [
+            "0.01"
+          ],
+          "max_scaled_error": "1.8546e-68"
+        },
+        {
+          "inputs": {
+            "kappa": 5,
+            "E": 2,
+            "theta": "1.2"
+          },
+          "observed": [
+            "1.2"
+          ],
+          "expected": [
+            "1.2"
+          ],
+          "max_scaled_error": "1.9782e-66"
+        },
+        {
+          "inputs": {
+            "kappa": 1,
+            "E": 9,
+            "theta": "3.14"
+          },
+          "observed": [
+            "3.14"
+          ],
+          "expected": [
+            "3.14"
+          ],
+          "max_scaled_error": "0.0"
+        }
+      ],
+      "argument": "Die Definition ist eine skalierte Kotangente. Rückrechnung mit atan2 auf dem physikalischen Ast (0,π) prüft den Halbwinkel und die Normierung."
+    },
+    {
+      "name": "CarmenCore.V25.Scattering.impact_derivative",
+      "kind": "theorem",
+      "module": "InverseScattering",
+      "source_sha256": "8436febf8ab2ca573f12e4b110624c2a8635417f7f66a031ebf1cef6da34d435",
+      "examples": [
+        {
+          "inputs": {
+            "kappa": 3,
+            "E": 1,
+            "theta": ".01"
+          },
+          "observed": [
+            "-30000.25000125000496033"
+          ],
+          "expected": [
+            "-30000.25000125000496033"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "kappa": 5,
+            "E": 2,
+            "theta": "1.2"
+          },
+          "observed": [
+            "-1.960346901065343733111"
+          ],
+          "expected": [
+            "-1.960346901065343733111"
+          ],
+          "max_scaled_error": "3.6329e-66"
+        },
+        {
+          "inputs": {
+            "kappa": 1,
+            "E": 9,
+            "theta": "3.14"
+          },
+          "observed": [
+            "-0.02777779539268423212141"
+          ],
+          "expected": [
+            "-0.02777779539268423212141"
+          ],
+          "max_scaled_error": "3.7092e-68"
+        }
+      ],
+      "argument": "Ableitung der Kotangente liefert −csc², die innere Ableitung 1/2. Numerische Differentiation mit erhöhter Präzision. In Lean ist die Division durch null totalisiert, E=0 bleibt physikalisch ausgeschlossen."
+    },
+    {
+      "name": "CarmenCore.V25.Scattering.rutherford",
+      "kind": "theorem",
+      "module": "InverseScattering",
+      "source_sha256": "8436febf8ab2ca573f12e4b110624c2a8635417f7f66a031ebf1cef6da34d435",
+      "examples": [
+        {
+          "inputs": {
+            "kappa": 3,
+            "E": 1,
+            "theta": ".01"
+          },
+          "observed": [
+            "900015000.1375009226241"
+          ],
+          "expected": [
+            "900015000.1375009226241"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "kappa": 5,
+            "E": 2,
+            "theta": "1.2"
+          },
+          "observed": [
+            "3.842959972516496570413"
+          ],
+          "expected": [
+            "3.842959972516496570413"
+          ],
+          "max_scaled_error": "2.4709e-66"
+        },
+        {
+          "inputs": {
+            "kappa": 1,
+            "E": 9,
+            "theta": "3.14"
+          },
+          "observed": [
+            "0.0007716059168778293534031"
+          ],
+          "expected": [
+            "0.0007716059168778293534031"
+          ],
+          "max_scaled_error": "2.3183e-69"
+        }
+      ],
+      "argument": "Das Verhältnis der Ableitungen von Streufläche πb² und Raumwinkel 2π(1−cos θ) liefert den Querschnitt. Betrag wegen fallendem Ast."
+    },
+    {
+      "name": "CarmenCore.V25.Scattering.inverse_slope",
+      "kind": "theorem",
+      "module": "InverseScattering",
+      "source_sha256": "8436febf8ab2ca573f12e4b110624c2a8635417f7f66a031ebf1cef6da34d435",
+      "examples": [
+        {
+          "inputs": {
+            "theta": ".01",
+            "a": 0
+          },
+          "observed": [
+            "0.0"
+          ],
+          "expected": [
+            "0.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "theta": ".01",
+            "a": 2
+          },
+          "observed": [
+            "-19.72218739144405906065"
+          ],
+          "expected": [
+            "-19.72218739144405906065"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "theta": "1.2",
+            "a": 0
+          },
+          "observed": [
+            "0.0"
+          ],
+          "expected": [
+            "0.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "theta": "1.2",
+            "a": 2
+          },
+          "observed": [
+            "-4.340074169261725186741"
+          ],
+          "expected": [
+            "-4.340074169261725186741"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "theta": "3.14",
+            "a": 0
+          },
+          "observed": [
+            "0.0"
+          ],
+          "expected": [
+            "0.0"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "theta": "3.14",
+            "a": 2
+          },
+          "observed": [
+            "-0.5343807795773701998435"
+          ],
+          "expected": [
+            "-0.5343807795773701998435"
+          ],
+          "max_scaled_error": "0.0"
+        }
+      ],
+      "argument": "Auf fallendem Ast ersetzt −u den Betrag. Produktregel für b². Test mit b=3+a exp(−θ), einschließlich der Nullsteigung. Der Integrationsanker bleibt unbestimmt."
+    },
+    {
+      "name": "CarmenCore.V25.Scattering.conformal_ambiguity",
+      "kind": "theorem",
+      "module": "InverseScattering",
+      "source_sha256": "8436febf8ab2ca573f12e4b110624c2a8635417f7f66a031ebf1cef6da34d435",
+      "examples": [
+        {
+          "inputs": {
+            "A": 2,
+            "B": 5,
+            "w": 3
+          },
+          "observed": [
+            "2.5"
+          ],
+          "expected": [
+            "2.5"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "A": -7,
+            "B": 1,
+            "w": 9
+          },
+          "observed": [
+            "-0.1428571428571428571429"
+          ],
+          "expected": [
+            "-0.1428571428571428571429"
+          ],
+          "max_scaled_error": "0.0"
+        },
+        {
+          "inputs": {
+            "A": 9,
+            "B": 0,
+            "w": 4
+          },
+          "observed": [
+            "0.0"
+          ],
+          "expected": [
+            "0.0"
+          ],
+          "max_scaled_error": "0.0"
+        }
+      ],
+      "argument": "Kürzen des gemeinsamen positiven Faktors erhält den Quotienten. Für A=0 gilt die Gleichheit nur kraft totalisierter Division. Das ist keine physikalische Rekonstruktion."
+    }
+  ]
+}

@@ -496,7 +496,9 @@
           id: entry.id,
           title: declaration.fullName || record.fullName || entry.fullName || entry.id,
           status: independentlyVerified
-            ? 'KURIERT · HERLEITUNG UNABHÄNGIG GEPRÜFT'
+            ? (review.reviewType === 'internal-agent'
+              ? 'KURIERT · INTERNE ZWEITPRÜFUNG'
+              : 'KURIERT · HERLEITUNG UNABHÄNGIG GEPRÜFT')
             : 'KURIERT · REVIEW OFFEN',
           summary: typeof record.explanation === 'string' ? record.explanation : '',
           note: typeof record.scopeNote === 'string' ? record.scopeNote : '',

@@ -6,7 +6,7 @@ with sync_playwright() as pw:
   p=b.new_page(viewport=dict(width=width,height=950))
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
-  p.goto(Path('reports/Labor.html').resolve().as_uri())
+  p.goto(Path('../assets/media/ssz-audit.html').resolve().as_uri())
   p.locator("#theme").click()
   for i in range(5):
    p.locator('nav button').nth(i).click()

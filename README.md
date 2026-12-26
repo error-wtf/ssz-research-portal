@@ -6,6 +6,16 @@ A static, provenance-first GitHub Pages portal for Segmented Spacetime (SSZ). It
 
 The self-hosted portal includes interactive Canvas and WebGL modules for metric geometry, observables, repository evidence and JIF counted phase. The dedicated JIF tab adds animated massive-system phasors, a detector-centred phase ledger, the public paper/timestamp notice and direct links to all four public JIF repositories. A separate QM wink tab presents the archived one-dimensional Schrödinger-style Easter egg as humour and explicitly not as scientifically validated evidence. The research archive also includes selected, clearly scoped figures from `ssz-paper-plots`.
 
+## Green identity review · 26 December 2026
+
+[Revision 4 lab](https://error-wtf.github.io/ssz-research-portal/green-v4.html) · [Proof and interval certificates](https://github.com/error-wtf/beweise/tree/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4)
+
+A doubly exponentially decaying comparison profile still has a nonreal Fourier zero. The actual zeta function is separated from zero on a specific rectangle at height 20π. The 12 Lean theorems check individual steps. The full analytic argument is documented separately.
+
+The corrected orientation gives **equal energies at matching**. The claimed contradiction fails. The [mathematical report](research-audit/RH_ABSCHLUSS.md) derives the revised bounds and gives an explicit counterexample to the general inference. The Riemann hypothesis remains open.
+
+[Interactive audit lab](https://error-wtf.github.io/ssz-research-portal/assets/media/ssz-audit.html) · [PDF in German](assets/docs/RH_AUDIT_V3.pdf) · [Reproduction and scope](research-audit/INTEGRITY_V3.md)
+
 ## Creators and licensing
 
 Created by Carmen Wrede, Lino Casu, and Bingsi AI (AI research collaborator;

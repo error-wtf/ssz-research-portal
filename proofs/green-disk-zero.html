@@ -1,0 +1,26 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wäre g auf der ganzen abgeschlossenen Scheibe nullstellenfrei, so wäre 1/g dort stetig und innen holomorph. Sein Betrag am Zentrum wäre größer als überall am Rand. Das widerspricht dem Maximumprinzip."><title>Das Maximumprinzip für 1/g · Green V4 · SSZ</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/css/site.css?v=20261226.4"><link rel="stylesheet" href="../assets/css/green-v4.css"><script defer src="../assets/js/site.js?v=20261226.4"></script><script defer src="../assets/js/green-data.js"></script><script defer src="../assets/js/green-v4.js"></script></head><body><a class="skip-link" href="#main">Zum Inhalt</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 4</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="../index.html">Overview</a><a href="../proofs.html">Proofs</a><a href="../theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="../evidence.html">Evidence</a><a href="../reproducibility.html">Reproduce</a><a href="../rh-proof-candidate.html">Riemann-Zeta candidate</a></div></details><a href="../strong-field.html">Strong field</a><a href="../tests.html">Tests</a><a href="../repositories.html">Repositories</a><a href="../glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav><main id="main" class="page"><div class="gv"><div class="g-links"><a href="../green-v4.html">← Green-Labor</a><span>14 / 18 · Lean · Teilsatz</span></div><h1>Das Maximumprinzip für 1/g</h1><p>Wäre g auf der ganzen abgeschlossenen Scheibe nullstellenfrei, so wäre 1/g dort stetig und innen holomorph. Sein Betrag am Zentrum wäre größer als überall am Rand. Das widerspricht dem Maximumprinzip.</p><pre>‖g(a)‖ &lt; m ≤ ‖g(z)‖ auf dem Kreisrand</pre><div class="g-field"><div class="g-plot" data-key="disk_zero"><div><svg viewBox="0 0 540 286" role="img" aria-label="Interaktive Grafik"></svg><p class="g-note" data-caption></p></div><div><div data-controls></div><output aria-live="polite"></output></div></div></div><h2>Geltungsbereich</h2><p>Das Diagramm zeigt die Voraussetzungen mit normierter Randuntergrenze. Lean beweist die Existenz einer Nullstelle im Inneren.</p><section class="section"><h2>Geprüfter Typ</h2><pre>GreenV4.disk_zero (g : ℂ → ℂ) (a : ℂ) (r m : ℝ) (hr : 0 &lt; r) (hg : Differentiable ℂ g) (hc : ‖g a‖ &lt; m)
+  (hf : ∀ z ∈ Metric.sphere a r, m ≤ ‖g z‖) : ∃ z ∈ Metric.ball a r, g z = 0</pre><p>Direkte Verweise in GreenV4 · []</p><p>Transitive Axiome · propext, Classical.choice, Quot.sound</p><details><summary>Lean-Nachweis anzeigen</summary><pre>theorem disk_zero (g : ℂ → ℂ) (a : ℂ) (r m : ℝ) (hr : 0 &lt; r)
+    (hg : Differentiable ℂ g) (hc : ‖g a‖ &lt; m)
+    (hf : ∀ z ∈ Metric.sphere a r, m ≤ ‖g z‖) :
+    ∃ z ∈ Metric.ball a r, g z = 0 := by
+  by_contra! h
+  have hm : 0 &lt; m := lt_of_le_of_lt (norm_nonneg _) hc
+  have ha := Metric.mem_ball_self (x := a) hr
+  have key : ∀ z ∈ closure (Metric.ball a r), g z ≠ 0 := by
+    intro z hz
+    rw [closure_ball a hr.ne&#x27;] at hz
+    rcases (Metric.mem_closedBall.mp hz).eq_or_lt with he|hl
+    · exact norm_pos_iff.mp (hm.trans_le (hf z (Metric.mem_sphere.mpr he)))
+    · exact h z (Metric.mem_ball.mpr hl)
+  have hd : DiffContOnCl ℂ (fun z =&gt; (g z)⁻¹) (Metric.ball a r) :=
+    (hg.differentiableOn.inv key).diffContOnCl
+  have bound : ∀ z ∈ frontier (Metric.ball a r), ‖(g z)⁻¹‖ ≤ m⁻¹ := by
+    rw [frontier_ball a hr.ne&#x27;]
+    intro z hz
+    rw [norm_inv]
+    simpa only [one_div] using one_div_le_one_div_of_le hm (hf z hz)
+  have hle := Complex.norm_le_of_forall_mem_frontier_norm_le
+    Metric.isBounded_ball hd bound (subset_closure ha)
+  change ‖(g a)⁻¹‖ ≤ m⁻¹ at hle
+  rw [norm_inv] at hle
+  exact (inv_lt_inv₀ hm (norm_pos_iff.mpr (h a ha))).mpr hc |&gt;.not_ge hle</pre></details><div class="g-links"><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/GreenV4.lean#L47">Quelltext ab Zeile 47</a><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/lean.txt">Prüfprotokoll</a></div></section><div class="g-links"><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/README.md">Herleitung</a><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/certificate.json">Zertifikate</a><a href="green-nonreal-of-perturbation.html">Weiter · Eine Nullstelle bleibt im Streifen →</a></div></div></main><footer class="footer"><div class="footer-inner"><div><strong>SSZ Research Portal</strong><p>Green · Revision 4 · 26.12.2026</p></div><a href="../proofs.html">Proofs</a><a href="../proof-atlas.html">Proof Atlas</a><a href="../evidence.html">Evidence</a><a href="../reproducibility.html">Reproducibility</a></div></footer></body></html>

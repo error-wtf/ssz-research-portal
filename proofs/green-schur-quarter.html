@@ -1,0 +1,72 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Für Achtel j gilt y = 8x−j. Der Bernstein-Basisterm ist binom(6,k)yᵏ(1−y)⁶⁻ᵏ. Die sieben Gewichte summieren sich zu eins. Lean prüft jedes der acht Polynomstücke exakt."><title>56 positive Bernstein-Koeffizienten · Green V4 · SSZ</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/css/site.css?v=20261226.4"><link rel="stylesheet" href="../assets/css/green-v4.css"><script defer src="../assets/js/site.js?v=20261226.4"></script><script defer src="../assets/js/green-data.js"></script><script defer src="../assets/js/green-v4.js"></script></head><body><a class="skip-link" href="#main">Zum Inhalt</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 4</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="../index.html">Overview</a><a href="../proofs.html">Proofs</a><a href="../theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="../evidence.html">Evidence</a><a href="../reproducibility.html">Reproduce</a><a href="../rh-proof-candidate.html">Riemann-Zeta candidate</a></div></details><a href="../strong-field.html">Strong field</a><a href="../tests.html">Tests</a><a href="../repositories.html">Repositories</a><a href="../glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav><main id="main" class="page"><div class="gv"><div class="g-links"><a href="../green-v4.html">← Green-Labor</a><span>08 / 18 · Lean · Teilsatz</span></div><h1>56 positive Bernstein-Koeffizienten</h1><p>Für Achtel j gilt y = 8x−j. Der Bernstein-Basisterm ist binom(6,k)yᵏ(1−y)⁶⁻ᵏ. Die sieben Gewichte summieren sich zu eins. Lean prüft jedes der acht Polynomstücke exakt.</p><pre>H(x,1/4) = −275x⁶ + 1100x⁵ − 3165x⁴/2 + 955x³ − 315x²/2 − 23x + 6</pre><div class="g-field"><div class="g-plot" data-key="schur_quarter"><div><svg viewBox="0 0 540 286" role="img" aria-label="Interaktive Grafik"></svg><p class="g-note" data-caption></p></div><div><div data-controls></div><output aria-live="polite"></output></div></div></div><h2>Geltungsbereich</h2><p>Das Minimum der sieben rationalen Koeffizienten ist eine garantierte untere Schranke auf dem gewählten Achtel.</p><section class="section"><h2>Geprüfter Typ</h2><pre>GreenV4.schur_quarter (x : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) : 0 &lt; GreenV4.schur x (1 / 4)</pre><p>Direkte Verweise in GreenV4 · [GreenV4.schur]</p><p>Transitive Axiome · propext, Classical.choice, Quot.sound</p><details><summary>Lean-Nachweis anzeigen</summary><pre>theorem schur_quarter (x : ℝ) (hx : 0≤x) (hy : x≤1) : 0 &lt; schur x (1/4) := by
+  by_cases upper0 : 8*x ≤ 1
+  · have ha : 0 ≤ (8*x-0) := by linarith
+    have hc : 0 ≤ (1-8*x) := by linarith
+    have eq : schur x (1/4) = (6)*1*(8*x-0)^0*(1-8*x)^6 + (265/48)*6*(8*x-0)^1*(1-8*x)^5 + (1873/384)*15*(8*x-0)^2*(1-8*x)^4 + (8527/2048)*20*(8*x-0)^3*(1-8*x)^3 + (84695/24576)*15*(8*x-0)^4*(1-8*x)^2 + (136297/49152)*6*(8*x-0)^5*(1-8*x)^1 + (570285/262144)*1*(8*x-0)^6*(1-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-0)
+    · positivity
+    · have h&#x27; : 0 &lt; (1-8*x) := by linarith
+      positivity
+  by_cases upper1 : 8*x ≤ 2
+  · have ha : 0 ≤ (8*x-1) := by linarith
+    have hc : 0 ≤ (2-8*x) := by linarith
+    have eq : schur x (1/4) = (570285/262144)*1*(8*x-1)^0*(2-8*x)^6 + (620479/393216)*6*(8*x-1)^1*(2-8*x)^5 + (69221/65536)*15*(8*x-1)^2*(2-8*x)^4 + (21037/32768)*20*(8*x-1)^3*(2-8*x)^3 + (5757/16384)*15*(8*x-1)^4*(2-8*x)^2 + (4655/24576)*6*(8*x-1)^5*(2-8*x)^1 + (629/4096)*1*(8*x-1)^6*(2-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-1)
+    · positivity
+    · have h&#x27; : 0 &lt; (2-8*x) := by linarith
+      positivity
+  by_cases upper2 : 8*x ≤ 3
+  · have ha : 0 ≤ (8*x-2) := by linarith
+    have hc : 0 ≤ (3-8*x) := by linarith
+    have eq : schur x (1/4) = (629/4096)*1*(8*x-2)^0*(3-8*x)^6 + (2893/24576)*6*(8*x-2)^1*(3-8*x)^5 + (10223/49152)*15*(8*x-2)^2*(3-8*x)^4 + (13823/32768)*20*(8*x-2)^3*(3-8*x)^3 + (147295/196608)*15*(8*x-2)^4*(3-8*x)^2 + (462349/393216)*6*(8*x-2)^5*(3-8*x)^1 + (441957/262144)*1*(8*x-2)^6*(3-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-2)
+    · positivity
+    · have h&#x27; : 0 &lt; (3-8*x) := by linarith
+      positivity
+  by_cases upper3 : 8*x ≤ 4
+  · have ha : 0 ≤ (8*x-3) := by linarith
+    have hc : 0 ≤ (4-8*x) := by linarith
+    have eq : schur x (1/4) = (441957/262144)*1*(8*x-3)^0*(4-8*x)^6 + (431761/196608)*6*(8*x-3)^1*(4-8*x)^5 + (137117/49152)*15*(8*x-3)^2*(4-8*x)^4 + (14135/4096)*20*(8*x-3)^3*(4-8*x)^3 + (12787/3072)*15*(8*x-3)^4*(4-8*x)^2 + (3769/768)*6*(8*x-3)^5*(4-8*x)^1 + (363/64)*1*(8*x-3)^6*(4-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-3)
+    · positivity
+    · have h&#x27; : 0 &lt; (4-8*x) := by linarith
+      positivity
+  by_cases upper4 : 8*x ≤ 5
+  · have ha : 0 ≤ (8*x-4) := by linarith
+    have hc : 0 ≤ (5-8*x) := by linarith
+    have eq : schur x (1/4) = (363/64)*1*(8*x-4)^0*(5-8*x)^6 + (4943/768)*6*(8*x-4)^1*(5-8*x)^5 + (7393/1024)*15*(8*x-4)^2*(5-8*x)^4 + (32801/4096)*20*(8*x-4)^3*(5-8*x)^3 + (143999/16384)*15*(8*x-4)^4*(5-8*x)^2 + (1878391/196608)*6*(8*x-4)^5*(5-8*x)^1 + (2699669/262144)*1*(8*x-4)^6*(5-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-4)
+    · positivity
+    · have h&#x27; : 0 &lt; (5-8*x) := by linarith
+      positivity
+  by_cases upper5 : 8*x ≤ 6
+  · have ha : 0 ≤ (8*x-5) := by linarith
+    have hc : 0 ≤ (6-8*x) := by linarith
+    have eq : schur x (1/4) = (2699669/262144)*1*(8*x-5)^0*(6-8*x)^6 + (4342225/393216)*6*(8*x-5)^1*(6-8*x)^5 + (2313431/196608)*15*(8*x-5)^2*(6-8*x)^4 + (408467/32768)*20*(8*x-5)^3*(6-8*x)^3 + (645775/49152)*15*(8*x-5)^4*(6-8*x)^2 + (338881/24576)*6*(8*x-5)^5*(6-8*x)^1 + (59085/4096)*1*(8*x-5)^6*(6-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-5)
+    · positivity
+    · have h&#x27; : 0 &lt; (6-8*x) := by linarith
+      positivity
+  by_cases upper6 : 8*x ≤ 7
+  · have ha : 0 ≤ (8*x-6) := by linarith
+    have hc : 0 ≤ (7-8*x) := by linarith
+    have eq : schur x (1/4) = (59085/4096)*1*(8*x-6)^0*(7-8*x)^6 + (370139/24576)*6*(8*x-6)^1*(7-8*x)^5 + (770807/49152)*15*(8*x-6)^2*(7-8*x)^4 + (533977/32768)*20*(8*x-6)^3*(7-8*x)^3 + (3325159/196608)*15*(8*x-6)^4*(7-8*x)^2 + (6899675/393216)*6*(8*x-6)^5*(7-8*x)^1 + (4774461/262144)*1*(8*x-6)^6*(7-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-6)
+    · positivity
+    · have h&#x27; : 0 &lt; (7-8*x) := by linarith
+      positivity
+  · have ha : 0 ≤ (8*x-7) := by linarith
+    have hc : 0 ≤ (8-8*x) := by linarith
+    have eq : schur x (1/4) = (4774461/262144)*1*(8*x-7)^0*(8-8*x)^6 + (1855927/98304)*6*(8*x-7)^1*(8-8*x)^5 + (160383/8192)*15*(8*x-7)^2*(8-8*x)^4 + (41623/2048)*20*(8*x-7)^3*(8-8*x)^3 + (2705/128)*15*(8*x-7)^4*(8-8*x)^2 + (1057/48)*6*(8*x-7)^5*(8-8*x)^1 + (23)*1*(8*x-7)^6*(8-8*x)^0 := by unfold schur; ring
+    rw [eq]
+    by_cases h : 0 &lt; (8*x-7)
+    · positivity
+    · have h&#x27; : 0 &lt; (8-8*x) := by linarith
+      positivity</pre></details><div class="g-links"><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/GreenV4.lean#L99">Quelltext ab Zeile 99</a><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/lean.txt">Prüfprotokoll</a></div></section><div class="g-links"><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/README.md">Herleitung</a><a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/certificate.json">Zertifikate</a><a href="green-schur-positive.html">Weiter · Alle Werte von β →</a></div></div></main><footer class="footer"><div class="footer-inner"><div><strong>SSZ Research Portal</strong><p>Green · Revision 4 · 26.12.2026</p></div><a href="../proofs.html">Proofs</a><a href="../proof-atlas.html">Proof Atlas</a><a href="../evidence.html">Evidence</a><a href="../reproducibility.html">Reproducibility</a></div></footer></body></html>

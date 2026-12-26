@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleiche Laufzeitstruktur bei einer Uhr ohne Dilatation · Sagnac</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/sagnac-proof.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">Satz unter Voraussetzungen · Lean und Nanoda</p><p>InnerSegmentation.galilean_acoustic_counterexample</p>
+<h1>Gleiche Laufzeitstruktur bei einer Uhr ohne Dilatation</h1><p class="formula">D_Gal = 1,   τ₊τ₋ = T₀²γ²</p><p>Gedankenexperiment mit einer Welle im ruhenden Medium. Nenne ihre Geschwindigkeit cₛ. Der Empfänger verwendet die galileische Zeit. Dieselbe Algebra der Laufzeiten ist mit dieser Uhrenwahl vereinbar.</p></header>
+<h2>Exakte Aussage und Geltung</h2><p>L > 0, cₛ > 0 und |v| < cₛ. In allen folgenden Formeln steht c für cₛ. Die Uhr ist ausdrücklich auf D_Gal = 1 festgelegt.</p><pre>theorem galilean_acoustic_counterexample {L c_s v : ℝ} (hL : 0 &lt; L) (hcs : 0 &lt; c_s)
+    (hv : |v| &lt; c_s) :
+    let D_gal : ℝ := 1
+    let τp := D_gal * Tplus L c_s v
+    let τm := D_gal * Tminus L c_s v
+    √(Tplus L c_s v * Tminus L c_s v) / T0 L c_s = gamma (v / c_s) ∧
+    τp = T0 L c_s * Real.cosh (rapidity (v / c_s)) * Real.exp (rapidity (v / c_s)) ∧
+    τm = T0 L c_s * Real.cosh (rapidity (v / c_s)) * Real.exp (-rapidity (v / c_s)) ∧
+    τp * τm = (T0 L c_s) ^ 2 * (gamma (v / c_s)) ^ 2</pre>
+<details open><summary>Größen und Konventionen</summary><p>L ist der Laborumfang, c die Signalgeschwindigkeit und v die signierte Detektorgeschwindigkeit. Es gelten β = v/c, T₀ = L/c und T₊,₋ = L/(c∓v). Ferner sind γ = 1/√(1−β²), R = (1+β)/(1−β), q = √R und η = ½ ln R. Aus cosh η = (exp η + exp(−η))/2 und sinh η = (exp η − exp(−η))/2 folgt tanh η = sinh η/cosh η.</p></details>
+<section class="panel" id="visualization"><h2>Zeitprodukt mit zwei Uhrenregeln</h2><p>Der Unterschied bleibt für beide Bewegungsrichtungen gleich. Der Ruhepunkt allein kann die beiden Uhrenmodelle nicht trennen.</p>
+<div class="controls"><label >β <output id="betaNow"></output><br><input type="range" min="-90" max="90" value="60" id="beta"></label><label >L <output id="lengthNow"></output><br><input type="range" min="1" max="30" value="12" id="length"></label><label >c <output id="speedNow"></output><br><input type="range" min="1" max="12" value="3" id="speed"></label><button id="reset">Beispiel laden</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Zeitprodukt mit zwei Uhrenregeln" data-series="prod,properprod" viewBox="0 0 510 228"></svg><p style="color:#78dce8">T₊T₋ ≈ <output id="prod-val"></output></p><p style="color:#ffca68">τ₊τ₋ ≈ <output id="properprod-val"></output></p></div>
+<section id="proof-player"><h3>Beweis in Schritten</h3><div class="controls"><button id="prev">Zurück</button><span id="count"></span><button id="next">Weiter</button></div><div aria-live="polite"><article data-step="geomN"><h3>1. Uhrenwahl festhalten</h3><p>Mit τ₊ = D_Gal T₊ und τ₋ = D_Gal T₋ gelten τ₊ = T₊ und τ₋ = T₋. Die Normierung des geometrischen Mittels liefert trotzdem √(T₊T₋)/T₀ = γ.</p><p class="formula">√(T₊T₋)/T₀ ≈ <output></output></p></article><article data-step="facP"><h3>2. Erste Richtung faktorisieren</h3><p>Setze β = v/cₛ. Der rein algebraische Mitlaufsatz gibt τ₊ = T₀ cosh η exp η.</p><p class="formula">T₀coshη·q ≈ <output></output></p></article><article data-step="facM"><h3>3. Zweite Richtung faktorisieren</h3><p>Der Gegenlaufsatz gibt τ₋ = T₀ cosh η exp(−η). Auch hier war keine Änderung der Uhr nötig.</p><p class="formula">T₀coshη/q ≈ <output></output></p></article><article data-step="prod"><h3>4. Exponentialanteile eliminieren</h3><p>Im Produkt wird exp η · exp(−η) = exp 0 = 1. Mit cosh η = γ bleibt T₀²γ² als Produkt der Empfangszeiten.</p><p class="formula">T₊T₋ ≈ <output></output></p></article><article data-step="gap"><h3>5. Bedingte Vorhersagen auseinanderhalten</h3><p>Wählte man dagegen D = 1/γ, läge dieses Produkt bei T₀². Die Differenz T₀²(γ²−1) ist für v ≠ 0 positiv.</p><p class="formula">T₊T₋−T₀² ≈ <output></output></p></article></div></section></div>
+<p class="muted">Die Regler verändern nur das Rechenbeispiel. Die Kurven verwenden gerundete Zahlen. Der exakte Formaltext steht unten.</p></section>
+<h2>Grenzfall und Aussagegrenze</h2><p>Bei v = 0 stimmen die Uhrenmodelle überein. Das Gegenbeispiel betrifft die logische Folgerung aus einer Faktorisierung. Es besagt nicht, dass die tatsächliche Gangrate einer physikalischen Uhr durch die Schallgeschwindigkeit festgelegt werde.</p>
+<h2>Lean und Prüfbelege</h2>
+<p><a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/ssz/traversal-uhr/SagnacFactorization.lean#L196">Original · Zeile 196</a> · <a href="https://github.com/error-wtf/beweise/commits/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/ssz/traversal-uhr/SagnacFactorization.lean">Versionsgeschichte</a></p>
+<p>Revision <code>0bf3722a4e9bb07344f3b615fa00cf148182b36c</code><br>SHA-256 der Datei <code>94a46ae320a4749f86134c8e1cf12c6a872f3cd9f473e98a5a572c0adf1f6931</code></p>
+<pre>theorem galilean_acoustic_counterexample {L c_s v : ℝ} (hL : 0 &lt; L) (hcs : 0 &lt; c_s)
+    (hv : |v| &lt; c_s) :
+    let D_gal : ℝ := 1
+    let τp := D_gal * Tplus L c_s v
+    let τm := D_gal * Tminus L c_s v
+    √(Tplus L c_s v * Tminus L c_s v) / T0 L c_s = gamma (v / c_s) ∧
+    τp = T0 L c_s * Real.cosh (rapidity (v / c_s)) * Real.exp (rapidity (v / c_s)) ∧
+    τm = T0 L c_s * Real.cosh (rapidity (v / c_s)) * Real.exp (-rapidity (v / c_s)) ∧
+    τp * τm = (T0 L c_s) ^ 2 * (gamma (v / c_s)) ^ 2 := by
+  dsimp only
+  have hβ : |v / c_s| &lt; 1 := by
+    rw [abs_div, abs_of_pos hcs, div_lt_one hcs]
+    exact hv
+  have hfac := sagnac_rapidity_factorization (L := L) hcs hv
+  refine ⟨sagnac_geom_mean hL hcs hv, by simpa using hfac.1, by simpa using hfac.2, ?_⟩
+  rw [one_mul, one_mul, hfac.1, hfac.2, cosh_rapidity hβ]
+  have hexp : Real.exp (rapidity (v / c_s)) * Real.exp (-rapidity (v / c_s)) = 1 := by
+    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  calc
+    T0 L c_s * gamma (v / c_s) * Real.exp (rapidity (v / c_s)) *
+        (T0 L c_s * gamma (v / c_s) * Real.exp (-rapidity (v / c_s)))
+      = (T0 L c_s) ^ 2 * (gamma (v / c_s)) ^ 2 *
+          (Real.exp (rapidity (v / c_s)) * Real.exp (-rapidity (v / c_s))) := by ring
+    _ = (T0 L c_s) ^ 2 * (gamma (v / c_s)) ^ 2 := by rw [hexp, mul_one]</pre><p>Elaborierter Typ von <code>InnerSegmentation.galilean_acoustic_counterexample</code></p><pre>∀ {L c_s v : Real},
+  Real.instLT.lt 0 L →
+    Real.instLT.lt 0 c_s →
+      Real.instLT.lt (abs v) c_s →
+        have D_gal := 1;
+        have τp := instHMul.hMul D_gal (InnerSegmentation.Tplus L c_s v);
+        have τm := instHMul.hMul D_gal (InnerSegmentation.Tminus L c_s v);
+        And
+          (Eq
+            (instHDiv.hDiv (instHMul.hMul (InnerSegmentation.Tplus L c_s v) (InnerSegmentation.Tminus L c_s v)).sqrt
+              (InnerSegmentation.T0 L c_s))
+            (InnerSegmentation.gamma (instHDiv.hDiv v c_s)))
+          (And
+            (Eq τp
+              (instHMul.hMul
+                (instHMul.hMul (InnerSegmentation.T0 L c_s)
+                  (Real.cosh (InnerSegmentation.rapidity (instHDiv.hDiv v c_s))))
+                (Real.exp (InnerSegmentation.rapidity (instHDiv.hDiv v c_s)))))
+            (And
+              (Eq τm
+                (instHMul.hMul
+                  (instHMul.hMul (InnerSegmentation.T0 L c_s)
+                    (Real.cosh (InnerSegmentation.rapidity (instHDiv.hDiv v c_s))))
+                  (Real.exp (Real.instNeg.neg (InnerSegmentation.rapidity (instHDiv.hDiv v c_s))))))
+              (Eq (instHMul.hMul τp τm)
+                (instHMul.hMul (instHPow.hPow (InnerSegmentation.T0 L c_s) 2)
+                  (instHPow.hPow (InnerSegmentation.gamma (instHDiv.hDiv v c_s)) 2)))))</pre>
+<p>Lean 4.35.0-rc4 · <a href="../data/proof-atlas/kernel-exports/sagnac_factorization.jsonl">Kernel-Export</a> · <a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/belege/quittung.json">Quittung SSZ-Uhr/SagnacFactorization</a> · <a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/belege/replay-20261221/logs/SSZ-Uhr__SagnacFactorization.nano.log">Nanoda-Protokoll des Moduls</a></p>
+<p>Erlaubte und im Export beobachtete Axiome: Classical.choice, Quot.sound, propext. Die Nanoda-Zählung umfasst Theoreme, keine gesonderte Zählung der Definitionen.</p>
+<details><summary>Direkte Konstanten des Typs und des Terms</summary><h3>Typ</h3><pre>Real, LT.lt, Real.instLT, OfNat.ofNat, Zero.toOfNat0, Real.instZero, abs, Real.lattice, Real.instAddGroup, One.toOfNat1, Real.instOne, HMul.hMul, instHMul, Real.instMul, InnerSegmentation.Tplus, InnerSegmentation.Tminus, And, Eq, HDiv.hDiv, instHDiv, DivInvMonoid.toDiv, Real.instDivInvMonoid, Real.sqrt, InnerSegmentation.T0, InnerSegmentation.gamma, Real.cosh, InnerSegmentation.rapidity, Real.exp, Neg.neg, Real.instNeg, HPow.hPow, Nat, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, instOfNatNat</pre><h3>Term</h3><pre>Real, LT.lt, Real.instLT, OfNat.ofNat, Zero.toOfNat0, Real.instZero, abs, Real.lattice, Real.instAddGroup, id, One.toOfNat1, Real.instOne, HMul.hMul, instHMul, Real.instMul, InnerSegmentation.Tplus, InnerSegmentation.Tminus, And, Eq, HDiv.hDiv, instHDiv, DivInvMonoid.toDiv, Real.instDivInvMonoid, Real.sqrt, InnerSegmentation.T0, InnerSegmentation.gamma, Real.cosh, InnerSegmentation.rapidity, Real.exp, Neg.neg, Real.instNeg, HPow.hPow, Nat, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, instOfNatNat, Eq.mpr, DivisionRing.toDivInvMonoid, Field.toDivisionRing, Real.instField, DistribLattice.toLattice, instDistribLatticeOfLinearOrder, Real.linearOrder, AddGroupWithOne.toAddGroup, Ring.toAddGroupWithOne, DivisionRing.toRing, congrArg, abs_div, Real.instIsStrictOrderedRing, abs_of_pos, IsOrderedAddMonoid.toAddLeftMono, Real.instAddCommMonoid, Real.instPreorder, Real.instIsOrderedAddMonoid, Preorder.toLT, PartialOrder.toPreorder, Real.partialOrder, GroupWithZero.toDivInvMonoid, DivisionSemiring.toGroupWithZero, Semifield.toDivisionSemiring, Field.toSemifield, AddMonoidWithOne.toOne, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, CommSemiring.toSemiring, Semifield.toCommSemiring, propext, div_lt_one, PosMulReflectLE.toPosMulReflectLT, instMulZeroClassOfSemiring, Real.semiring, PosMulStrictMono.toPosMulReflectLE, MulZeroClass.toMul, MulZeroClass.toZero, IsStrictOrderedRing.toPosMulStrictMono, InnerSegmentation.sagnac_rapidity_factorization, And.intro, InnerSegmentation.sagnac_geom_mean, congrFun&#x27;, one_mul, MulZeroOneClass.toMulOneClass, instMulZeroOneClassOfSemiring, And.left, And.right, MulOne.toMul, MulOneClass.toMulOne, MulOne.toOne, InnerSegmentation.cosh_rapidity, HAdd.hAdd, instHAdd, Real.instAdd, Eq.symm, Real.exp_add, AddZero.toZero, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, SubNegMonoid.toAddMonoid, AddGroup.toSubNegMonoid, AddZero.toAdd, SubNegMonoid.toNeg, add_neg_cancel, Real.exp_zero, Eq.refl, Trans.trans, instTransEq, Mathlib.Tactic.Ring.of_eq, Distrib.toAdd, instDistribOfSemiring, Real.instCommSemiring, Distrib.toMul, Semiring.toMonoid, Nat.rawCast, Nat.instCommSemiring, Mathlib.Tactic.Ring.Common.mul_congr, Mathlib.Tactic.Ring.Common.atom_pf, rfl, Mathlib.Tactic.Ring.Common.add_mul, Mathlib.Tactic.Ring.Common.mul_add, Mathlib.Tactic.Ring.Common.mul_pf_left, Mathlib.Tactic.Ring.Common.mul_pf_right, Mathlib.Meta.NormNum.IsNat.to_raw_eq, Mathlib.Meta.NormNum.isNat_mul, Mathlib.Meta.NormNum.IsNat.of_raw, Mathlib.Tactic.Ring.Common.mul_zero, Mathlib.Tactic.Ring.Common.add_pf_add_zero, Mathlib.Tactic.Ring.Common.zero_mul, Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap, Mathlib.Meta.NormNum.isNat_add, Mathlib.Tactic.Ring.Common.pow_congr, Mathlib.Tactic.Ring.cast_pos, Mathlib.Meta.NormNum.isNat_ofNat, Nat.instAddMonoidWithOne, Mathlib.Tactic.Ring.Common.pow_add, Mathlib.Tactic.Ring.Common.single_pow, Mathlib.Tactic.Ring.Common.mul_pow_mul, Mathlib.Tactic.Ring.Common.one_pow, Mathlib.Meta.NormNum.IsNat.mk, Mathlib.Tactic.Ring.Common.pow_zero, mul_one</pre></details>
+<h2>Das Modul in 18 Einheiten</h2><nav><a href="sagnac-tplus-72ab7c9e5f.html">Tplus</a> · <a href="sagnac-tminus-eeada6948d.html">Tminus</a> · <a href="sagnac-t0-81d5446f97.html">T0</a> · <a href="sagnac-gamma-e08bf7690b.html">gamma</a> · <a href="sagnac-rapidity-ca6f3a4399.html">rapidity</a> · <a href="sagnac-one_sub_sq_pos-1f38b6ecb4.html">one_sub_sq_pos</a> · <a href="sagnac-tplus_eq_t0_div-95d3d66dbd.html">Tplus_eq_T0_div</a> · <a href="sagnac-tminus_eq_t0_div-e8d2b271d5.html">Tminus_eq_T0_div</a> · <a href="sagnac-sagnac_geom_mean-9f854c99ba.html">sagnac_geom_mean</a> · <a href="sagnac-sagnac_arith_mean-9535ae3e31.html">sagnac_arith_mean</a> · <a href="sagnac-exp_rapidity-7ee2d8e0c5.html">exp_rapidity</a> · <a href="sagnac-exp_neg_rapidity-c0b8639a5f.html">exp_neg_rapidity</a> · <a href="sagnac-cosh_rapidity-e340efdd6a.html">cosh_rapidity</a> · <a href="sagnac-sinh_rapidity-2c0f321977.html">sinh_rapidity</a> · <a href="sagnac-tanh_rapidity-a0ee0cb9ec.html">tanh_rapidity</a> · <a href="sagnac-sagnac_rapidity_factorization-ca8b3bf596.html">sagnac_rapidity_factorization</a> · <strong>galilean_acoustic_counterexample</strong> · <a href="sagnac-proper_time_identities-9bb48dcf95.html">proper_time_identities</a></nav></main></body></html>

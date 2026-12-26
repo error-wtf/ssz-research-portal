@@ -278,7 +278,7 @@ def select_kernel_record(declaration: dict, curation: dict | None, current: bool
     if (record is None or record.get("name") != name
             or record.get("isInternal") is not True or record.get("isPrivate") is not True
             or record.get("module") != expected_module
-            or record.get("kind") != declaration.get("kind")):
+            or record.get("kind") != ("theorem" if declaration.get("kind") == "lemma" else declaration.get("kind"))):
         return None, name, "private-override-rejected"
     return record, name, "curation-private-name-v1"
 

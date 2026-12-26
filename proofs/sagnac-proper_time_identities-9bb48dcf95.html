@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sechs Folgerungen einer ausdrücklich vorgegebenen Uhrenrate · Sagnac</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/sagnac-proof.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">Satz unter Voraussetzungen · Lean und Nanoda</p><p>InnerSegmentation.proper_time_identities</p>
+<h1>Sechs Folgerungen einer ausdrücklich vorgegebenen Uhrenrate</h1><p class="formula">D = 1/cosh η,   τ₊ = D T₊,   τ₋ = D T₋</p><p>Nach der Zeitumrechnung ist das Produkt der beiden Eigenzeiten unabhängig von der Drehrate. Die Summe misst den geraden Anteil, die Differenz den gerichteten. Das Radarmaß benutzt nur die Summe.</p></header>
+<h2>Exakte Aussage und Geltung</h2><p>Formal genügen c > 0 und |v| < c. L darf in der Gleichung jede reelle Zahl sein. Die Interpretation als Ring setzt L > 0 voraus. Zusätzlich definiert der Satz die Rate D = 1/cosh η, statt sie aus Umlaufzeiten zu folgern.</p><pre>theorem proper_time_identities {L c v : ℝ} (hc : 0 &lt; c) (hv : |v| &lt; c) :
+    let β := v / c
+    let η := rapidity β
+    let D_in := 1 / Real.cosh η
+    let τp := D_in * Tplus L c v
+    let τm := D_in * Tminus L c v
+    τp = T0 L c * Real.exp η ∧
+    τm = T0 L c * Real.exp (-η) ∧
+    τp * τm = (T0 L c) ^ 2 ∧
+    τp + τm = 2 * T0 L c * gamma β ∧
+    τp - τm = 2 * T0 L c * gamma β * β ∧
+    c * (τp + τm) / 2 = gamma β * L</pre>
+<details open><summary>Größen und Konventionen</summary><p>L ist der Laborumfang, c die Signalgeschwindigkeit und v die signierte Detektorgeschwindigkeit. Es gelten β = v/c, T₀ = L/c und T₊,₋ = L/(c∓v). Ferner sind γ = 1/√(1−β²), R = (1+β)/(1−β), q = √R und η = ½ ln R. Aus cosh η = (exp η + exp(−η))/2 und sinh η = (exp η − exp(−η))/2 folgt tanh η = sinh η/cosh η.</p></details>
+<section class="panel" id="visualization"><h2>Eigenzeiten nach der Uhrenumrechnung</h2><p>Beide Kurven kreuzen die Ruherunde bei β = 0. Das Rechteck mit Seiten τ₊ und τ₋ hat für alle gezeigten Geschwindigkeiten dieselbe Fläche.</p>
+<div class="controls"><label >β <output id="betaNow"></output><br><input type="range" min="-90" max="90" value="60" id="beta"></label><label >L <output id="lengthNow"></output><br><input type="range" min="1" max="30" value="12" id="length"></label><label >c <output id="speedNow"></output><br><input type="range" min="1" max="12" value="3" id="speed"></label><button id="reset">Beispiel laden</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Eigenzeiten nach der Uhrenumrechnung" data-series="tp,tm,T" viewBox="0 0 510 228"></svg><p style="color:#78dce8">τ₊ ≈ <output id="tp-val"></output></p><p style="color:#ffca68">τ₋ ≈ <output id="tm-val"></output></p><p style="color:#fa94ca">T₀ ≈ <output id="T-val"></output></p></div>
+<section id="proof-player"><h3>Beweis in Schritten</h3><div class="controls"><button id="prev">Zurück</button><span id="count"></span><button id="next">Weiter</button></div><div aria-live="polite"><article data-step="tp"><h3>1. Die erste Zeit umrechnen</h3><p>cosh η > 0. Die Multiplikation von T₀ cosh η exp η mit 1/cosh η liefert τ₊ = T₀ exp η.</p><p class="formula">τ₊ ≈ <output></output></p></article><article data-step="tm"><h3>2. Die zweite Zeit umrechnen</h3><p>Ebenso ergibt sich für die andere Richtung τ₋ = T₀ exp(−η). Der symmetrische Faktor verschwindet in beiden Zweigen.</p><p class="formula">τ₋ ≈ <output></output></p></article><article data-step="properprod"><h3>3. Produkt bilden</h3><p>exp η · exp(−η) = exp 0 = 1. Daher gilt τ₊τ₋ = T₀².</p><p class="formula">τ₊τ₋ ≈ <output></output></p></article><article data-step="properSum"><h3>4. Summe auswerten</h3><p>Expansions- und Gegenfaktor addieren sich zu 2 cosh η = 2γ. Es folgt τ₊ + τ₋ = 2T₀γ.</p><p class="formula">τ₊+τ₋ ≈ <output></output></p></article><article data-step="properDiff"><h3>5. Differenz auswerten</h3><p>Die Differenz der Exponentialfaktoren ist 2 sinh η = 2βγ. Also ist τ₊ − τ₋ = 2T₀γβ.</p><p class="formula">τ₊−τ₋ ≈ <output></output></p></article><article data-step="radar"><h3>6. Radarumfang auslesen</h3><p>Multiplikation der Summe mit c/2 ergibt cT₀γ = Lγ, da T₀ = L/c und c ≠ 0.</p><p class="formula">c(τ₊+τ₋)/2 ≈ <output></output></p></article></div></section></div>
+<p class="muted">Die Regler verändern nur das Rechenbeispiel. Die Kurven verwenden gerundete Zahlen. Der exakte Formaltext steht unten.</p></section>
+<h2>Grenzfall und Aussagegrenze</h2><p>Bei β = 0 wird das Radarmaß zum Laborumfang. Die Uhr D = 1 liefert bei β ≠ 0 ein anderes Produkt. Aus der Identität für das Produkt allein folgt keine allgemeine Uhrenregel ohne Voraussetzungen an die beiden Gangraten.</p>
+<h2>Lean und Prüfbelege</h2>
+<p><a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/ssz/traversal-uhr/SagnacFactorization.lean#L223">Original · Zeile 223</a> · <a href="https://github.com/error-wtf/beweise/commits/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/ssz/traversal-uhr/SagnacFactorization.lean">Versionsgeschichte</a></p>
+<p>Revision <code>0bf3722a4e9bb07344f3b615fa00cf148182b36c</code><br>SHA-256 der Datei <code>94a46ae320a4749f86134c8e1cf12c6a872f3cd9f473e98a5a572c0adf1f6931</code></p>
+<pre>theorem proper_time_identities {L c v : ℝ} (hc : 0 &lt; c) (hv : |v| &lt; c) :
+    let β := v / c
+    let η := rapidity β
+    let D_in := 1 / Real.cosh η
+    let τp := D_in * Tplus L c v
+    let τm := D_in * Tminus L c v
+    τp = T0 L c * Real.exp η ∧
+    τm = T0 L c * Real.exp (-η) ∧
+    τp * τm = (T0 L c) ^ 2 ∧
+    τp + τm = 2 * T0 L c * gamma β ∧
+    τp - τm = 2 * T0 L c * gamma β * β ∧
+    c * (τp + τm) / 2 = gamma β * L := by
+  dsimp only
+  have hβ : |v / c| &lt; 1 := by
+    rw [abs_div, abs_of_pos hc, div_lt_one hc]
+    exact hv
+  have hfac := sagnac_rapidity_factorization (L := L) hc hv
+  have hcosh_ne : Real.cosh (rapidity (v / c)) ≠ 0 := (Real.cosh_pos _).ne&#x27;
+  have htp : 1 / Real.cosh (rapidity (v / c)) * Tplus L c v =
+      T0 L c * Real.exp (rapidity (v / c)) := by
+    rw [hfac.1]
+    field_simp [hcosh_ne]
+  have htm : 1 / Real.cosh (rapidity (v / c)) * Tminus L c v =
+      T0 L c * Real.exp (-rapidity (v / c)) := by
+    rw [hfac.2]
+    field_simp [hcosh_ne]
+  have hsum : T0 L c * Real.exp (rapidity (v / c)) + T0 L c * Real.exp (-rapidity (v / c)) =
+      2 * T0 L c * gamma (v / c) := by
+    rw [← cosh_rapidity hβ, Real.cosh_eq]
+    ring
+  refine ⟨htp, htm, ?_, ?_, ?_, ?_⟩
+  · rw [htp, htm]
+    have hexp : Real.exp (rapidity (v / c)) * Real.exp (-rapidity (v / c)) = 1 := by
+      rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+    calc
+      T0 L c * Real.exp (rapidity (v / c)) * (T0 L c * Real.exp (-rapidity (v / c)))
+        = (T0 L c) ^ 2 * (Real.exp (rapidity (v / c)) * Real.exp (-rapidity (v / c))) := by ring
+      _ = (T0 L c) ^ 2 := by rw [hexp, mul_one]
+  · rw [htp, htm, hsum]
+  · rw [htp, htm]
+    have hsh := sinh_rapidity hβ
+    rw [Real.sinh_eq] at hsh
+    linear_combination 2 * T0 L c * hsh
+  · rw [htp, htm, hsum]
+    unfold T0
+    field_simp [hc.ne&#x27;]</pre><p>Elaborierter Typ von <code>InnerSegmentation.proper_time_identities</code></p><pre>∀ {L c v : Real},
+  Real.instLT.lt 0 c →
+    Real.instLT.lt (abs v) c →
+      have β := instHDiv.hDiv v c;
+      have η := InnerSegmentation.rapidity β;
+      have D_in := instHDiv.hDiv 1 (Real.cosh η);
+      have τp := instHMul.hMul D_in (InnerSegmentation.Tplus L c v);
+      have τm := instHMul.hMul D_in (InnerSegmentation.Tminus L c v);
+      And (Eq τp (instHMul.hMul (InnerSegmentation.T0 L c) (Real.exp η)))
+        (And (Eq τm (instHMul.hMul (InnerSegmentation.T0 L c) (Real.exp (Real.instNeg.neg η))))
+          (And (Eq (instHMul.hMul τp τm) (instHPow.hPow (InnerSegmentation.T0 L c) 2))
+            (And
+              (Eq (instHAdd.hAdd τp τm)
+                (instHMul.hMul (instHMul.hMul 2 (InnerSegmentation.T0 L c)) (InnerSegmentation.gamma β)))
+              (And
+                (Eq (instHSub.hSub τp τm)
+                  (instHMul.hMul
+                    (instHMul.hMul (instHMul.hMul 2 (InnerSegmentation.T0 L c)) (InnerSegmentation.gamma β)) β))
+                (Eq (instHDiv.hDiv (instHMul.hMul c (instHAdd.hAdd τp τm)) 2)
+                  (instHMul.hMul (InnerSegmentation.gamma β) L))))))</pre>
+<p>Lean 4.35.0-rc4 · <a href="../data/proof-atlas/kernel-exports/sagnac_factorization.jsonl">Kernel-Export</a> · <a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/belege/quittung.json">Quittung SSZ-Uhr/SagnacFactorization</a> · <a href="https://github.com/error-wtf/beweise/blob/0bf3722a4e9bb07344f3b615fa00cf148182b36c/forschung/belege/replay-20261221/logs/SSZ-Uhr__SagnacFactorization.nano.log">Nanoda-Protokoll des Moduls</a></p>
+<p>Erlaubte und im Export beobachtete Axiome: Classical.choice, Quot.sound, propext. Die Nanoda-Zählung umfasst Theoreme, keine gesonderte Zählung der Definitionen.</p>
+<details><summary>Direkte Konstanten des Typs und des Terms</summary><h3>Typ</h3><pre>Real, LT.lt, Real.instLT, OfNat.ofNat, Zero.toOfNat0, Real.instZero, abs, Real.lattice, Real.instAddGroup, HDiv.hDiv, instHDiv, DivInvMonoid.toDiv, Real.instDivInvMonoid, InnerSegmentation.rapidity, One.toOfNat1, Real.instOne, Real.cosh, HMul.hMul, instHMul, Real.instMul, InnerSegmentation.Tplus, InnerSegmentation.Tminus, And, Eq, InnerSegmentation.T0, Real.exp, Neg.neg, Real.instNeg, HPow.hPow, Nat, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, instOfNatNat, HAdd.hAdd, instHAdd, Real.instAdd, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc, InnerSegmentation.gamma, HSub.hSub, instHSub, Real.instSub</pre><h3>Term</h3><pre>Real, LT.lt, Real.instLT, OfNat.ofNat, Zero.toOfNat0, Real.instZero, abs, Real.lattice, Real.instAddGroup, id, HDiv.hDiv, instHDiv, DivInvMonoid.toDiv, Real.instDivInvMonoid, InnerSegmentation.rapidity, One.toOfNat1, Real.instOne, Real.cosh, HMul.hMul, instHMul, Real.instMul, InnerSegmentation.Tplus, InnerSegmentation.Tminus, And, Eq, InnerSegmentation.T0, Real.exp, Neg.neg, Real.instNeg, HPow.hPow, Nat, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, instOfNatNat, HAdd.hAdd, instHAdd, Real.instAdd, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc, InnerSegmentation.gamma, HSub.hSub, instHSub, Real.instSub, Eq.mpr, DivisionRing.toDivInvMonoid, Field.toDivisionRing, Real.instField, DistribLattice.toLattice, instDistribLatticeOfLinearOrder, Real.linearOrder, AddGroupWithOne.toAddGroup, Ring.toAddGroupWithOne, DivisionRing.toRing, congrArg, abs_div, Real.instIsStrictOrderedRing, abs_of_pos, IsOrderedAddMonoid.toAddLeftMono, Real.instAddCommMonoid, Real.instPreorder, Real.instIsOrderedAddMonoid, Preorder.toLT, PartialOrder.toPreorder, Real.partialOrder, GroupWithZero.toDivInvMonoid, DivisionSemiring.toGroupWithZero, Semifield.toDivisionSemiring, Field.toSemifield, AddMonoidWithOne.toOne, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, CommSemiring.toSemiring, Semifield.toCommSemiring, propext, div_lt_one, PosMulReflectLE.toPosMulReflectLT, instMulZeroClassOfSemiring, Real.semiring, PosMulStrictMono.toPosMulReflectLE, MulZeroClass.toMul, MulZeroClass.toZero, IsStrictOrderedRing.toPosMulStrictMono, InnerSegmentation.sagnac_rapidity_factorization, Ne, LT.lt.ne&#x27;, Real.cosh_pos, And.left, of_eq_true, Eq.trans, True, Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq, GroupWithZero.toMonoidWithZero, CommGroupWithZero.toGroupWithZero, Semifield.toCommGroupWithZero, IsCancelMulZero.toIsLeftCancelMulZero, MulZeroOneClass.toMulZeroClass, MonoidWithZero.toMulZeroOneClass, instIsCancelMulZero, Mathlib.Tactic.FieldSimp.NF.eval, Mathlib.Tactic.FieldSimp.NF.cons, Prod.mk, Int, instOfNat, List.nil, Prod, Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul, InvOneClass.toOne, DivInvOneMonoid.toInvOneClass, DivisionMonoid.toDivInvOneMonoid, DivisionCommMonoid.toDivisionMonoid, CommGroupWithZero.toDivisionCommMonoid, congr_arg₂, rfl, Mathlib.Tactic.FieldSimp.NF.mul_eq_eval, Int.instNegInt, Mathlib.Tactic.FieldSimp.NF.div_eq_eval, Mathlib.Tactic.FieldSimp.NF.one_eq_eval, Eq.refl, Mathlib.Tactic.FieldSimp.NF.atom_eq_eval, Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval, Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁, one_mul, MulZeroOneClass.toMulOneClass, Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃, mul_one, Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂, Eq.symm, Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval, Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons, Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero, Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero, of_decide_eq_true, Int.instDecidableEq, Bool, Decidable.decide, Bool.true, Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst, Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div, div_one, inferInstance, CommGroupWithZero, Mathlib.Tactic.FieldSimp.zpow&#x27;, Prod.snd, Prod.fst, Mathlib.Tactic.FieldSimp.NF.eval_cons, Mathlib.Tactic.FieldSimp.zpow&#x27;_one, GroupWithZero, Mathlib.Tactic.FieldSimp.NF.cons_ne_zero, ne_of_gt, Real.exp_pos, one_ne_zero, NeZero.one, GroupWithZero.toNontrivial, eq_self, And.right, NegZeroClass.toNeg, SubNegZeroMonoid.toNegZeroClass, SubtractionMonoid.toSubNegZeroMonoid, SubtractionCommMonoid.toSubtractionMonoid, AddCommGroup.toDivisionAddCommMonoid, Ring.toAddCommGroup, InnerSegmentation.cosh_rapidity, Real.cosh_eq, Mathlib.Tactic.Ring.of_eq, Distrib.toAdd, instDistribOfSemiring, Real.instCommSemiring, Distrib.toMul, Semiring.toMonoid, Nat.rawCast, Nat.instCommSemiring, Mathlib.Tactic.Ring.Common.add_congr, Mathlib.Tactic.Ring.Common.mul_congr, Mathlib.Tactic.Ring.Common.atom_pf, Mathlib.Tactic.Ring.Common.add_mul, Mathlib.Tactic.Ring.Common.mul_add, Mathlib.Tactic.Ring.Common.mul_pf_left, Mathlib.Tactic.Ring.Common.mul_pf_right, Mathlib.Meta.NormNum.IsNat.to_raw_eq, Mathlib.Meta.NormNum.isNat_mul, Mathlib.Meta.NormNum.IsNat.of_raw, Mathlib.Tactic.Ring.Common.mul_zero, Mathlib.Tactic.Ring.Common.add_pf_add_zero, Mathlib.Tactic.Ring.Common.zero_mul, Mathlib.Tactic.Ring.Common.add_pf_add_lt, Mathlib.Tactic.Ring.Common.add_pf_zero_add, NNRat.rawCast, Mathlib.Meta.NormNum.instAddMonoidWithOne&#x27;, DivisionSemiring.toSemiring, Mathlib.Tactic.Ring.cast_pos, Mathlib.Meta.NormNum.isNat_ofNat, AddGroupWithOne.toAddMonoidWithOne, Real.instRing, AddMonoidWithOne.toNatCast, Mathlib.Meta.NormNum.instAtLeastTwo, Mathlib.Tactic.Ring.Common.div_congr, Mathlib.Tactic.Ring.Common.div_pf, Mathlib.Tactic.Ring.Common.inv_single, Mathlib.Meta.NormNum.IsNNRat.to_raw_eq, Inv.inv, InvOneClass.toInv, GroupWithZero.toDivisionMonoid, Mathlib.Meta.NormNum.isNNRat_inv_pos, FloorSemiring.instCharZero, FloorRing.toFloorSemiring, Real.instFloorRing, Mathlib.Meta.NormNum.IsNat.to_isNNRat, Mathlib.Meta.NormNum.isNNRat_mul, Mathlib.Meta.NormNum.IsNNRat.of_raw, Mathlib.Meta.NormNum.IsNNRat.den_nz, Nat.mul, Mathlib.Meta.NormNum.IsNNRat.to_isNat, And.intro, Real.exp_add, AddZero.toZero, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, SubNegMonoid.toAddMonoid, AddGroup.toSubNegMonoid, AddZero.toAdd, SubNegMonoid.toNeg, add_neg_cancel, Real.exp_zero, Trans.trans, instTransEq, Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap, Mathlib.Meta.NormNum.isNat_add, Mathlib.Tactic.Ring.Common.pow_congr, Nat.instAddMonoidWithOne, Mathlib.Tactic.Ring.Common.pow_add, Mathlib.Tactic.Ring.Common.single_pow, Mathlib.Tactic.Ring.Common.mul_pow_mul, Mathlib.Tactic.Ring.Common.one_pow, Mathlib.Meta.NormNum.IsNat.mk, Mathlib.Tactic.Ring.Common.pow_zero, MulOne.toMul, MulOneClass.toMulOne, instMulZeroOneClassOfSemiring, MulOne.toOne, Real.sinh, InnerSegmentation.sinh_rapidity, Mathlib.Tactic.LinearCombination.eq_of_eq, instIsRightCancelAddOfAddRightReflectLE, addRightReflectLE_of_addLeftReflectLE, Real.instAddCommSemigroup, Preorder.toLE, IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT, AddCommMagma.toAdd, AddCommSemigroup.toAddCommMagma, AddLeftCancelSemigroup.toIsLeftCancelAdd, Real.instAddLeftCancelSemigroup, contravariant_lt_of_covariant_le, Mathlib.Tactic.LinearCombination.mul_const_eq, Eq.mp, Real.sinh_eq, Mathlib.Tactic.LinearCombination.eq_rearrange, SubNegMonoid.toSub, NegZeroClass.toZero, AddGroup.toSubtractionMonoid, Mathlib.Tactic.Ring.Common.sub_congr, Real.commRing, Int.rawCast, Ring, CommRing.toRing, Int.negOfNat, Real.instDivisionRing, Mathlib.Tactic.Ring.Common.sub_pf, Mathlib.Tactic.Ring.Common.neg_add, Mathlib.Tactic.Ring.Common.neg_mul, Mathlib.Meta.NormNum.IsInt.to_raw_eq, Mathlib.Meta.NormNum.isInt_neg, Int.ofNat, Mathlib.Meta.NormNum.IsNat.to_isInt, Mathlib.Tactic.Ring.Common.neg_zero, Mathlib.Tactic.Ring.Common.inv_mul, Eq.rec, Rat.rawCast, Mathlib.Meta.NormNum.IsRat.to_raw_eq, Mathlib.Meta.NormNum.isRat_mul, Mathlib.Meta.NormNum.IsInt.to_isRat, Mathlib.Meta.NormNum.IsInt.of_raw, Mathlib.Meta.NormNum.IsNNRat.to_isRat, Int.mul, Mathlib.Meta.NormNum.IsRat.to_isInt, Ring.toSemiring, Mathlib.Meta.NormNum.IsRat.of_raw, Mathlib.Meta.NormNum.IsRat.den_nz, Mathlib.Tactic.Ring.Common.add_pf_add_gt, Mathlib.Meta.NormNum.instAddMonoidWithOne, Mathlib.Meta.NormNum.IsInt.to_isNat, Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero, Mathlib.Tactic.Ring.Common.add_overlap_pf_zero, Mathlib.Meta.NormNum.isInt_add, Mathlib.Tactic.Ring.cast_zero, Nat.cast_zero, Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁, Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂, Mathlib.Meta.NormNum.isNat_eq_false, Bool.false</pre></details>
+<h2>Das Modul in 18 Einheiten</h2><nav><a href="sagnac-tplus-72ab7c9e5f.html">Tplus</a> · <a href="sagnac-tminus-eeada6948d.html">Tminus</a> · <a href="sagnac-t0-81d5446f97.html">T0</a> · <a href="sagnac-gamma-e08bf7690b.html">gamma</a> · <a href="sagnac-rapidity-ca6f3a4399.html">rapidity</a> · <a href="sagnac-one_sub_sq_pos-1f38b6ecb4.html">one_sub_sq_pos</a> · <a href="sagnac-tplus_eq_t0_div-95d3d66dbd.html">Tplus_eq_T0_div</a> · <a href="sagnac-tminus_eq_t0_div-e8d2b271d5.html">Tminus_eq_T0_div</a> · <a href="sagnac-sagnac_geom_mean-9f854c99ba.html">sagnac_geom_mean</a> · <a href="sagnac-sagnac_arith_mean-9535ae3e31.html">sagnac_arith_mean</a> · <a href="sagnac-exp_rapidity-7ee2d8e0c5.html">exp_rapidity</a> · <a href="sagnac-exp_neg_rapidity-c0b8639a5f.html">exp_neg_rapidity</a> · <a href="sagnac-cosh_rapidity-e340efdd6a.html">cosh_rapidity</a> · <a href="sagnac-sinh_rapidity-2c0f321977.html">sinh_rapidity</a> · <a href="sagnac-tanh_rapidity-a0ee0cb9ec.html">tanh_rapidity</a> · <a href="sagnac-sagnac_rapidity_factorization-ca8b3bf596.html">sagnac_rapidity_factorization</a> · <a href="sagnac-galilean_acoustic_counterexample-aee2a3d7f3.html">galilean_acoustic_counterexample</a> · <strong>proper_time_identities</strong></nav></main></body></html>

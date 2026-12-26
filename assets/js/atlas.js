@@ -3,7 +3,7 @@
   const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const safeSummary=value=>{const raw=String(value??"").replace(/\[\]\(\.\)\s*/g,"").replace(/\[([^\]]*)\]\((https?:\/\/[^)]+)\)/g,"$1 — $2");return escapeHtml(raw).replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1 ↗</a>');};
   const formatBytes=bytes=>bytes<1e6?`${(bytes/1e3).toFixed(1)} kB`:`${(bytes/1e6).toFixed(1)} MB`;
-  const colours={"theory-and-geometry":"#b8860b","data-and-validation":"#2563eb","simulation-and-visualisation":"#7c3aed","mathematics":"#087f5b","research-archive":"#b42318"};
+  const colours={"theory-and-verification":"#086d79","forward-models-and-data":"#854d0e","documentation":"#6348a3","physics":"#aa3955","theory-and-geometry":"#b8860b","data-and-validation":"#2563eb","simulation-and-visualisation":"#7c3aed","mathematics":"#087f5b","research-archive":"#b42318"};
   let data=[],nodes=[],selected="";
   const textColour=()=>getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
   const lineColour=()=>getComputedStyle(document.documentElement).getPropertyValue("--line").trim();
@@ -47,7 +47,17 @@
     selected=selected===hit.repo.name?"":hit.repo.name;render();document.getElementById("atlas-list").scrollIntoView({behavior:"smooth",block:"start"});
   }
   document.addEventListener("DOMContentLoaded",async()=>{
-    const response=await fetch("data/physics-atlas.json");if(!response.ok)throw new Error(`physics-atlas.json: ${response.status}`);const payload=await response.json();data=payload.repositories;
+    const response=await fetch("data/physics-atlas.json");if(!response.ok)throw new Error(`physics-atlas.json: ${response.status}`);const payload=await response.json();data=payload.repositories.map(repo=>({
+      ...repo,
+      result_files:repo.result_files ?? repo.result_artefacts ?? [],
+      scope_note:repo.scope_note ?? repo.scope_boundary ?? "",
+      key_documents:repo.key_documents ?? []
+    }));
+    const filter=document.getElementById("atlas-domain");
+    const existing=new Set(Array.from(filter.options, option=>option.value));
+    for(const domain of new Set(data.map(repo=>repo.domain))){
+      if(!existing.has(domain))filter.add(new Option(domain.replaceAll("-"," "),domain));
+    }
     ["atlas-search","atlas-domain","atlas-sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{selected="";render();}));
     document.getElementById("atlas-map").addEventListener("click",pick);addEventListener("resize",drawMap);addEventListener("ssz-theme-change",drawMap);render();
   });

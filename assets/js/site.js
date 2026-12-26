@@ -62,13 +62,13 @@
       next: ["metric.html", "Inspect the metric components interactively"]
     },
     "rh-proof-candidate.html": {
-      title: "How to audit the Weyl–Volterra RH proof candidate as one dependency-closed argument",
+      title: "Where the Weyl–Volterra argument stops",
       lede: "The candidate combines a classical Xi transform, actual Volterra states, exact Hermitian matrix identities, computer-certified profile inequalities, endpoint estimates, an oriented Green balance and the completed-zeta symmetry bridge. Each layer must be checked with its own method and none may be replaced by a status label or a visual sample.",
       blocks: [
         ["Fix definitions and quantifiers first", "Write α=η+iβ with 0<β<1/2 and keep η separate from the completed function ξ(s). Verify the exact theta profile, Fourier normalization and parameter map s=1/2+iα before inspecting positivity. Constants may depend on each fixed finite α; the endpoint argument does not assert a uniform estimate in η and deliberately does not use β=0."],
         ["Connect certified scalars to the actual system", "Recompute A₊, the reflected A₋, both flux matrices and J′+A*J+JA entry by entry. On the left, confirm that the directly calculated Schur complement is exactly the certified Gβ expression, including k′, the factor 2β and division by Φ′′. A positive surrogate formula would not prove positivity for the Volterra state used later."],
         ["Audit limits, orientation and strictness", "Check local absolute continuity before applying the product rule, then derive both finite Green identities with the declared outward-normal convention. The endpoint theorem must apply to the actual states for every fixed admissible α. Finally verify that θ>0 makes u₊ nontrivial on an open interval, so positive definiteness produces a strictly positive integral rather than only nonnegativity."],
-        ["Keep the candidate status and evidence classes distinct", "The repository-internal contradiction and the classical symmetry translation form a candidate proof chain, while Arb and Sturm files certify specific inequalities and browser animations only explain formulas. The public status remains pending independent review. A reviewer should reproduce hashes and tests, then independently challenge normalization, reflection, conjugation, domains and the treatment of trivial zeros."]
+        ["Keep the candidate status and evidence classes distinct", "The reflected integral gives E₋=E₊ at matching. The proposed contradiction fails. The revised local positivity bounds cannot close this gap. A reviewer should reproduce hashes and tests, then independently challenge normalization, reflection, conjugation, domains and the treatment of trivial zeros."]
       ],
       next: ["reproducibility.html", "Reproduce the certificates and audit the frozen candidate"]
     },

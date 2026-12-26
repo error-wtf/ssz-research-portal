@@ -429,41 +429,43 @@
     }
     const entries = (index && Array.isArray(index.items) ? index.items : [])
       .filter((entry) => entry && entry.current === true);
-    const players = [];
+    const players = new Array(entries.length);
+    const domains = new Map();
     const evidenceCache = new Map();
-    for (const entry of entries) {
+    async function loadPlayer(entry, position) {
       const recordPath = safeCurationRecordPath(entry.record);
       const pagePath = entry.detailPage ? safeCuratedPagePath(entry.detailPage.path) : '';
       const anchor = entry.detailPage ? safeAnchor(entry.detailPage.anchor) : '';
-      if (!recordPath || !pagePath || !Object.hasOwn(DOMAIN_LABELS, entry.domain)) continue;
+      if (!recordPath || !pagePath || !Object.hasOwn(DOMAIN_LABELS, entry.domain)) return;
       try {
         // Bind the index and record to the live declaration, not merely to
         // hashes copied into curation-index.json. ensureDomain populates the
         // same Map used by the table, so each domain is fetched at most once.
-        const items = await ensureDomain(entry.domain);
+        if (!domains.has(entry.domain)) domains.set(entry.domain, ensureDomain(entry.domain));
+        const items = await domains.get(entry.domain);
         const declaration = items.find((item) => item && item.id === entry.id);
-        if (!declaration) continue;
+        if (!declaration) return;
         const liveHash = declaration.sha256;
         const liveFull = declaration.fullSourceSha256 || '';
         if (!isHexHash(liveHash) || entry.sourceHash !== liveHash ||
-            entry.declarationSha256 !== liveHash) continue;
+            entry.declarationSha256 !== liveHash) return;
         if (liveFull && (!isFullSha256(liveFull) || !liveFull.startsWith(liveHash) ||
-            entry.declarationFullSha256 !== liveFull)) continue;
-        if (!liveFull && entry.declarationFullSha256) continue;
+            entry.declarationFullSha256 !== liveFull)) return;
+        if (!liveFull && entry.declarationFullSha256) return;
 
         const record = await loadJSON(recordPath);
-        if (!record || record.id !== entry.id || record.sourceHash !== liveHash) continue;
+        if (!record || record.id !== entry.id || record.sourceHash !== liveHash) return;
         const recordFull = record.fullSourceSha256 || '';
-        if ((entry.fullSourceSha256 || '') !== recordFull) continue;
+        if ((entry.fullSourceSha256 || '') !== recordFull) return;
         if (liveFull) {
-          if (recordFull !== liveFull) continue;
+          if (recordFull !== liveFull) return;
         } else if (recordFull && (!isFullSha256(recordFull) || !recordFull.startsWith(liveHash))) {
-          continue;
+          return;
         }
         const steps = Array.isArray(record.derivation)
           ? record.derivation.filter((step) => typeof step === 'string' && step.trim())
           : [];
-        if (!steps.length) continue;
+        if (!steps.length) return;
 
         // The badge requires both the worker-evaluated 14-field result and a
         // currently loadable independent review. Raw record.derivationVerified
@@ -492,7 +494,7 @@
             independentlyVerified = false;
           }
         }
-        players.push({
+        players[position] = {
           id: entry.id,
           title: declaration.fullName || record.fullName || entry.fullName || entry.id,
           status: independentlyVerified
@@ -504,12 +506,21 @@
           note: typeof record.scopeNote === 'string' ? record.scopeNote : '',
           steps,
           pageHref: pagePath + (anchor ? `#${anchor}` : ''),
-        });
+        };
       } catch (error) {
         // Unreadable or invalid record: skip it rather than showing unverified content.
       }
     }
-    return players;
+    // Keep requests bounded and preserve the index order across concurrent loads.
+    let cursor = 0;
+    async function consume() {
+      while (cursor < entries.length) {
+        const position = cursor++;
+        await loadPlayer(entries[position], position);
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(12, entries.length) }, consume));
+    return players.filter(Boolean);
   }
 
   function stopPlayerTimer() {

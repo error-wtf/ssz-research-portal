@@ -1,11 +1,35 @@
 #!/usr/bin/env python3
 import json
+import subprocess
+import tempfile
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_source_coverage import compare_declarations, compare_modules
+
+
+class RevisionDiscoveryTest(unittest.TestCase):
+    def test_numbered_revisions_including_local_deletions(self):
+        from build_proof_atlas import own_source_roots
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            subprocess.run(["git", "init", "-q", tmp], check=True)
+            tracked = repo / "docs/rh-green-v8/Proof.lean"
+            tracked.parent.mkdir(parents=True)
+            tracked.touch()
+            subprocess.run(["git", "add", "docs"], cwd=repo, check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                            "commit", "-qm", "test"], cwd=repo, check=True)
+            tracked.unlink()
+            tracked.parent.rmdir()
+            (repo / "docs/rh-green-v12").mkdir()
+            (repo / "docs/rh-green-v12-backup").mkdir()
+            roots = own_source_roots(repo)
+            self.assertIn("docs/rh-green-v8", roots)
+            self.assertIn("docs/rh-green-v12", roots)
+            self.assertNotIn("docs/rh-green-v12-backup", roots)
 
 
 def declaration(did, **overrides):

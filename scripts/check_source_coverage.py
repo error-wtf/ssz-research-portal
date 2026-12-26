@@ -133,7 +133,7 @@ def git(repo: Path, *args: str) -> str:
 
 
 def source_worktree_clean(repo: Path) -> bool:
-    roots = ["eigen", "forschung", "projekte", "docs/rh-green-v4", "docs/rh-green-v5", "docs/rh-green-v6", "docs/rh-green-v7"]
+    roots = atlas.own_source_roots(repo)
     tracked = subprocess.run(
         ["git", "-C", str(repo), "diff", "--quiet", "HEAD", "--", *roots],
         check=False,
@@ -188,7 +188,7 @@ def main() -> int:
         "declarations": declarations,
         "scopeNote": (
             "Der Vergleich regeneriert den eigenen Lean-Bestand aus eigen/, forschung/, projekte/ "
-            "sowie docs/rh-green-v4/, docs/rh-green-v5/, docs/rh-green-v6/ und docs/rh-green-v7/ "
+            "und allen nummerierten Revisionen unter docs/rh-green-vN/ "
             "in einem frischen Ausgabeverzeichnis. Commit- und URL-Felder werden bei bestehenden "
             "Deklarationen nicht als inhaltliche Änderung gewertet; Hashes, Zeilen, Typen, Status, "
             "Signaturen und Abhängigkeiten schon. Indexabdeckung ist keine individuelle mathematische "

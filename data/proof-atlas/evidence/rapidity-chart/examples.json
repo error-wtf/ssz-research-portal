@@ -1,0 +1,327 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-26T11:34:33.724154+00:00",
+  "python": "3.14.11",
+  "pins": {
+    "inputs.json": "843ad7cddb129143f950f66988b5b35a0fbec51af06d3b0c6980b9a872cbc6ea",
+    "RapidityChart.lean": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+    "RelativePhase.lean": "349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c",
+    "check_rapidity_examples.py": "41748f3e61da251651bef1dd8ee19d59661e02a9bcec457e598e824053f9125d"
+  },
+  "inputs": {
+    "interior": [
+      "-999/1000",
+      "-4/5",
+      "-3/5",
+      "-1/4",
+      "-1/10000",
+      "0",
+      "1/10000",
+      "1/4",
+      "3/5",
+      "4/5",
+      "999/1000"
+    ],
+    "extended": [
+      "-999/1000",
+      "-4/5",
+      "-3/5",
+      "-1/4",
+      "-1/10000",
+      "0",
+      "1/10000",
+      "1/4",
+      "3/5",
+      "4/5",
+      "999/1000",
+      "-3",
+      "-1",
+      "1",
+      "3"
+    ],
+    "positive": [
+      "1/1000",
+      "1/4",
+      "1",
+      "4",
+      "1000"
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      16
+    ],
+    "vectors": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "-1"
+      ],
+      [
+        "3",
+        "-2"
+      ],
+      [
+        "-2",
+        "5"
+      ]
+    ],
+    "derivative": "five-point stencil, h=(1-|b|)/1000",
+    "scaled_error": "abs(lhs-rhs)/max(1,abs(lhs),abs(rhs))",
+    "limits": {
+      "fraction": 0,
+      "float": 1e-10,
+      "derivative": 1e-08
+    },
+    "negativeControls": [
+      "ratio at +1",
+      "inverse at -1",
+      "empty series",
+      "zero denominator transfer",
+      "wrong transfer scale",
+      "negative ratio"
+    ]
+  },
+  "negative": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "scope": "Numerical and rational spot checks, not a universal proof or empirical validation.",
+  "results": {
+    "chartEta": {
+      "checks": 15,
+      "maxScaledError": 2.0211370946362213e-16,
+      "failures": [],
+      "worst": "-4/5"
+    },
+    "chartEven": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartGeom": {
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartInverse": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartIsotropic": {
+      "checks": 15,
+      "maxScaledError": 1.1013412367570178e-13,
+      "failures": [],
+      "worst": "-1/10000"
+    },
+    "chartMinkowski": {
+      "checks": 25,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartMinus": {
+      "checks": 225,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartOdd": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartPlus": {
+      "checks": 225,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartRatio": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chartSeries": {
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_beta_isotropic": {
+      "checks": 15,
+      "maxScaledError": 1.3552527156068805e-20,
+      "failures": [],
+      "worst": "-1/10000"
+    },
+    "chart_beta_isotropic_derivative": {
+      "checks": 11,
+      "maxScaledError": 9.586962619323459e-13,
+      "failures": [],
+      "worst": "-999/1000"
+    },
+    "chart_coeff_inverse": {
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_coeff_roundtrip": {
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_directed_minus": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_directed_plus": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_eta_derivative": {
+      "checks": 11,
+      "maxScaledError": 9.586962619323459e-13,
+      "failures": [],
+      "worst": "-999/1000"
+    },
+    "chart_eta_exp_ratio": {
+      "checks": 11,
+      "maxScaledError": 3.412311287292127e-16,
+      "failures": [],
+      "worst": "999/1000"
+    },
+    "chart_eta_reverse": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_eta_zero": {
+      "checks": 1,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_even_noninjective": {
+      "checks": 10,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_even_reverse": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_geom_finite_remainder": {
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_inverse_ratio": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_inverse_sublight": {
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_isotropic_noninjective": {
+      "checks": 10,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_isotropic_reverse": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_isotropic_zero": {
+      "checks": 1,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_measured_inverse": {
+      "checks": 25,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_norm_hyperbola": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_odd_reverse": {
+      "checks": 15,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_pair_invariant": {
+      "checks": 250,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_pair_inverse": {
+      "checks": 450,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_pair_product": {
+      "checks": 225,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_ratio_composition": {
+      "checks": 121,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_ratio_inverse": {
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_ratio_positive": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_ratio_reverse": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_reconstruct_beta": {
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_reconstruct_common_scale": {
+      "checks": 50,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_series_reverse": {
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chart_series_zero": {
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  }
+}

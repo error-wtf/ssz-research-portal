@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- pages-build: 2026-08-07-jif-cache-refresh -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -11,10 +10,11 @@
   <link rel="stylesheet" href="assets/css/home-atlas.css?v=20261221.1">
   <script defer src="assets/js/site.js?v=20261222.3"></script>
   <script defer src="assets/js/proof-atlas-utils.js?v=20261221.1"></script>
-  <script defer src="assets/js/home-atlas.js?v=20261221.1"></script>
+  <script defer src="assets/js/home-atlas.js?v=20261227.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
   <script defer src="assets/js/physics.js"></script>
+  <link rel="stylesheet" href="assets/css/home-research.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,27 +40,45 @@
 </nav>
 
 <main id="main" class="page">
-  <header class="hero">
+  <header lang="de" class="hero research-lead" data-no-generated-explanation>
     <div>
-      <span class="eyebrow">✓ P0-corrected scientific scope · August 2026</span>
+      <span class="eyebrow">Forschungsstand · SSZ V32–V35</span>
       <h1>Segmented<br><span class="gradient-text">Spacetime</span></h1>
-      <p class="lead">An inspectable public research portal for SSZ: geometry, observables, source code, test evidence, falsification criteria, conflicts, papers, and the unresolved interior problem.</p>
+      <p class="lead">Zwei Metriken ergeben dieselbe führende Lichtablenkung. Bei der Periheldrehung sagt die historische Metrik jedoch nur die Hälfte des ART-Werts voraus.</p>
       <div class="actions">
-        <a class="button primary" href="proofs.html">Open the Proof Library</a>
-        <a class="button" href="forschungsarchiv.html">Browse 82 research PDFs</a>
-        <a class="button" href="#proof-library">Search the interactive Proof Atlas</a>
-        <a class="button" href="#dashboard">Explore the metric</a>
-        <a class="button" href="jif.html">Explore JIF counted phase</a>
-        <a class="button" href="visual-lab.html">Open the interactive visual lab</a>
-        <a class="button" href="theory.html">Read the theory from first principles</a>
-        <a class="button" href="reproducibility.html">Reproduce the work</a>
-        <a class="button" href="provenance.html">Provenance &amp; Authorship</a>
+        <a class="button primary" href="ssz-v32.html">Metriken vergleichen →</a>
+        <a class="button" href="#proof-library">Proof Atlas durchsuchen</a>
       </div>
     </div>
-    <div class="hero-orbit" aria-label="Abstract, non-physical diagram of nested radial domains">
-      <span class="orbit-core">Ξ</span>
+    <div class="metric-sheet">
+      <h2>Schwachfeld im Vergleich</h2>
+      <table aria-describedby="coupling-note">
+        <thead><tr><th scope="col">Größe</th><th scope="col">Historisch<br>areal</th><th scope="col">M1<br>isotrop</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PPN β</th><td>5/2</td><td>1</td></tr>
+          <tr><th scope="row">PPN γ</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Perihel&shy;drehung relativ zur ART</th><td><strong>50 %</strong><span class="advance half"></span></td><td><strong>100 %</strong><span class="advance"></span></td></tr>
+          <tr><th scope="row">Dynamische Her&shy;leitung</th><td>Offen</td><td>Teilweise aus&shy;gearbeitet</td></tr>
+        </tbody>
+      </table>
+      <p id="coupling-note">Die M1-Werte gelten im statischen, kugelsymmetrischen Fall bei minimaler Materiekopplung und unter den Fernfeldvoraussetzungen aus V31. Die vollständige Dynamik bleibt offen. <a href="weak-field.html#v32">Rechnung prüfen</a></p>
     </div>
   </header>
+
+  <nav class="research-path" lang="de" aria-label="Forschungsrevisionen V32 bis V35">
+    <a href="ssz-v32.html"><span>V32</span><strong>Metrikrekonstruktion</strong><small>Wie legen die Materiegewichte die Metrik fest?</small></a>
+    <a href="ssz-v33.html"><span>V33</span><strong>Vakuumfluss</strong><small>Warum schließt die Schranke q &lt; 2/3 unter den Feldannahmen eine Kehle aus?</small></a>
+    <a href="ssz-v34.html"><span>V34</span><strong>Instabile Lichtbahn</strong><small>Wo erreicht das Lichtpotential sein Maximum?</small></a>
+    <a href="ssz-v35.html"><span>V35</span><strong>Stabilitätsgrenze · ISCO</strong><small>Warum gibt es auf dem kritischen Zweig genau eine marginal stabile Kreisbahn?</small></a>
+  </nav>
+
+  <div class="research-tools" lang="de">
+    <a href="forschungsarchiv.html">82 Forschungs-PDFs</a>
+    <a href="proofs.html">Beweisbibliothek</a>
+    <a href="reproducibility.html">Reproduktion</a>
+    <a href="provenance.html">Autorenschaft</a>
+    <a href="#dashboard">Historisches P0-Modell · August 2026</a>
+  </div>
 
   <section id="proof-library" class="section home-atlas" aria-labelledby="home-atlas-title" data-no-generated-explanation>
     <div class="section-head">
@@ -78,12 +96,13 @@
       <div class="home-atlas-metric"><strong id="home-atlas-decls">—</strong><span>Deklarationen</span></div>
       <div class="home-atlas-metric"><strong id="home-atlas-thms">—</strong><span>Theoreme &amp; Lemmata</span></div>
       <div class="home-atlas-metric"><strong id="home-atlas-types">—</strong><span>Kernel-Typen</span></div>
-      <div class="home-atlas-metric"><strong id="home-atlas-deps">—</strong><span>Kernel-Abhängigkeiten</span></div>
+      <div class="home-atlas-metric"><strong id="home-atlas-deps">—</strong><span>Direkte Kernelkanten</span></div>
       <div class="home-atlas-metric"><strong id="home-atlas-curated">—</strong><span>Kurationsseiten</span></div>
       <div class="home-atlas-metric"><strong id="home-atlas-reviewed">—</strong><span>Geprüfte Herleitungen</span></div>
       <div class="home-atlas-metric"><strong id="home-atlas-full">—</strong><span>Vollständig 14/14</span></div>
       <div class="home-atlas-metric"><strong id="home-atlas-open">—</strong><span>Offene Forschungsfelder</span></div>
     </div>
+    <p lang="de">Der Graph zeigt direkte Referenzen aus Lean-Typen und Beweistermen mit eindeutiger Quellzuordnung. Fehlende Kanten belegen keine Unabhängigkeit.</p>
     <p id="home-atlas-honesty" class="home-atlas-note"></p>
     <div class="home-atlas-controls">
       <input id="home-atlas-search" type="search" placeholder="Jeden Beweis suchen: Name, Lemma, Datei, Signatur …  (Taste /)" aria-label="Alle mathematischen Deklarationen durchsuchen">
@@ -112,7 +131,7 @@
           <p id="home-atlas-detail-curated"></p>
           <button id="home-atlas-preview" type="button" style="display:none">Interaktive Einzelseite als Vorschau laden</button>
           <iframe id="home-atlas-frame" class="home-atlas-frame" title="Vorschau der individuellen interaktiven Beweisseite" style="display:none"></iframe>
-          <h4>Direkte syntaktische Referenzen</h4>
+          <h4>Direkte Kernel-Referenzen</h4>
           <ul id="home-atlas-detail-deps" class="small"></ul>
           <p id="home-atlas-viz-note" class="home-atlas-note"></p>
           <div id="home-atlas-player-box" style="display:none">
@@ -169,7 +188,7 @@
 
   <section id="dashboard" class="section" aria-labelledby="metric-explorer">
     <div class="section-head">
-      <span class="section-kicker">Interactive metric explorer</span>
+      <span class="section-kicker">Historical P0 metric · August 2026</span>
       <h2 id="metric-explorer">Ξ and D across radial regimes</h2>
       <p>The plot uses the P0 decay branch below 1.8 r<sub>s</sub>, a derivative-matched quintic Hermite C² bridge from 1.8 to 2.2 r<sub>s</sub>, and Ξ=r<sub>s</sub>/(2r) outside. The blue Schwarzschild curve is a reference, not an interpolation target.</p>
     </div>

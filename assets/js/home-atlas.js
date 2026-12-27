@@ -62,9 +62,9 @@
       ['home-atlas-decls', q?.totalDeclarations ?? m.indexed.declarations, 'indexierte Deklarationen'],
       ['home-atlas-thms', m.indexed.theoremsAndLemmas, 'Theoreme & Lemmata'],
       ['home-atlas-types', q?.fieldTotals?.type_verified ?? 0, 'exakte Kernel-Typen'],
-      ['home-atlas-deps', q?.fieldTotals?.deps_checked ?? 0, 'Kernel-Abhängigkeiten'],
+      ['home-atlas-deps', m.indexed.dependencyEdges, 'direkte Kernelkanten'],
       ['home-atlas-curated', q?.fieldTotals?.detail_page ?? 0, 'individuelle Kurationsseiten'],
-      ['home-atlas-reviewed', q?.fieldTotals?.derivation_verified ?? 0, 'unabhängig geprüfte Herleitungen'],
+      ['home-atlas-reviewed', q?.fieldTotals?.derivation_verified ?? 0, 'geprüfte Herleitungen'],
       ['home-atlas-full', q?.fullyComplete14of14 ?? 0, 'vollständig 14/14'],
       ['home-atlas-open', m.openObligationsCount ?? 0, 'offene Forschungsfelder'],
     ];
@@ -209,9 +209,15 @@
     }
     const deps = $('home-atlas-detail-deps'); deps.innerHTML = '';
     (item.deps || []).slice(0, 12).forEach(id => {
-      const li = document.createElement('li'); li.textContent = id; deps.appendChild(li);
+      const li = document.createElement('li');
+      const target = state.items.find(d => d.id === id);
+      const link = document.createElement('a');
+      link.textContent = target?.fullName || id;
+      link.href = 'proof-atlas.html' + deepLinkHash(id);
+      li.appendChild(link);
+      deps.appendChild(li);
     });
-    if (!(item.deps || []).length) deps.innerHTML = '<li>Keine eindeutigen syntaktischen Referenzen im Index; Kernel-Abhängigkeiten werden separat ausgewiesen.</li>';
+    if (!(item.deps || []).length) deps.innerHTML = '<li>Keine eindeutig zugeordneten direkten Kernelkanten im aktuellen Graphen.</li>';
     try {
       const bundle = await playerBundle(item.domain);
       if (!state.selected || state.selected.id !== item.id) return;

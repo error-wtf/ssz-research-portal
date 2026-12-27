@@ -94,3 +94,47 @@ if(line){
  }
  el.onchange=show;show();
 })();
+(()=>{
+ const X=document.getElementById('b13x');
+ if(!X)return;
+ const Q=document.getElementById('b13q'),canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+ function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+ const a=Math.log(1.25)/4;
+ function W(v){
+  if(v<=1||v>=1.25)return 0;
+  let t=Math.log(v);
+  if(t>2*a)t=4*a-t;
+  return (v>Math.sqrt(1.25)?-1:1)*(t*t-4*Math.max(t-a,0)**2)/2;
+ }
+ function draw(){
+  let x=+X.value,q=+Q.value,N=Math.floor(1.25*x),H=Math.floor(Math.sqrt(N)),D=Math.round(Math.cbrt(x));
+  if(D**3>x)D--;
+  const mu=new Int8Array(N+1).fill(1),div=new Uint8Array(N+1);
+  for(let p=2;p<=N;p++)if(!div[p]){
+   for(let i=p;i<=N;i+=p){div[i]=1;mu[i]*=-1}
+   for(let i=p*p;i<=N;i+=p*p)mu[i]=0;
+  }
+  let T=0,B=0,total=0,n=0,ray=0,strip=0;
+  for(let i=x;i<=N;i++)T+=mu[i]*W(i/x)/i;
+  const K=new Map(),l=canvas.width/H;
+  for(let d=1;d<=H;d++)for(let e=1;e<=H;e++){
+   const j=d*e;
+   if(!K.has(j)){
+    let k=0;
+    for(let m=Math.ceil(x/j);m*j<=N;m++)k+=W(m*j/x)/m;
+    K.set(j,k);
+   }
+   const v=mu[d]*mu[e]*K.get(j)/j;
+   total+=v;
+   const small=Math.min(d,e)<=D,rat=Math.max(d,e)<=q*gcd(d,e);
+   if(small)strip++;else if(rat)ray++;else{n++;B+=v}
+   ctx.fillStyle=small?'#929eb0':rat?'#9d70cb':v>0?'#168c89':v<0?'#d78526':'#e5e9ef';
+   ctx.fillRect(Math.floor((d-1)*l),Math.floor((H-e)*l),Math.ceil(l),Math.ceil(l));
+  }
+  const stat=document.getElementById('b13stat');
+  stat.textContent='H = '+H+' · D = '+D+' · Q = '+q+'\nKurze Faktoren '+strip+' · Strahlen danach '+ray+' · Kern '+n+' von '+H*H+'\nT = '+T.toExponential(6)+'\nB = '+B.toExponential(6)+'\n|T+B| = '+Math.abs(T+B).toExponential(5)+'\nSchranke = '+((2*1.25**1.5+2*q*1.25**2.5)/Math.sqrt(x)).toPrecision(6)+'\nKontrollfehler der vollen Summe = '+Math.abs(total+T).toExponential(2);
+  stat.dataset.diff=Math.abs(total+T);
+  stat.dataset.n=n;
+ }
+ Q.oninput=draw;X.onchange=draw;draw();
+})();

@@ -7,7 +7,7 @@ import markdown
 import portal_shell as shell
 root=Path(__file__).resolve().parents[1]
 src=Path(sys.argv[1]).resolve()
-sha='c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd'
+sha='6c9ab1d5e8a7c7f94c1fcb560e32d7ce932b2fcc'
 base='https://github.com/error-wtf/beweise/blob/'+sha+'/'
 b='docs/rh-green-v11-b12/'
 def git(*args):
@@ -102,9 +102,43 @@ notes.update(dict(profile='Das gerade Profil kombiniert eine Gaußglocke mit ein
 jump='''<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
 <label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
 <p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section>'''
+b13='docs/rh-green-v11-b13/'
+matrix='''<section><span class="eyebrow">B13 · Gerichtete Vaughan-Summe</span><h2>Welche Paare bleiben übrig?</h2>
+<p>Jede Zelle steht für ein Faktorenpaar (d,e). Beide Achsen laufen von 1 bis H, der Ursprung liegt links unten. Graue Streifen entfernen Faktoren bis D = ⌊X¹ᐟ³⌋. Violett markiert danach die Paare mit max(d,e)/ggT(d,e) ≤ Q.</p>
+<div class="pair"><canvas width="666" height="666" style="width:100%;height:auto" id="matrix" role="img" aria-label="Rationale Strahlen und Vorzeichen im verbleibenden Quadrat"></canvas>
+<div><label>Skala X<select id="b13x"><option>100</option><option>400</option><option selected>1024</option><option>10000</option></select></label>
+<label>Maximale Richtungshöhe Q<input id="b13q" type="range" min="0" max="16" value="3"></label>
+<pre id="b13stat" aria-live="polite"></pre>
+<p>Türkis steht für positive und Orange für negative Beiträge. Hellgrau bedeutet null. B summiert die verbliebenen Zellen. T wird direkt mit der Möbius-Funktion berechnet.</p></div></div>
+<p class="limit">Im Browser siehst du Gleitkommawerte. Die Abschätzung gilt für den entfernten Teil. Für den verbleibenden Teil fehlt die obere Schranke für Re B. Die kubische Kernschranke ist analytisch hergeleitet und steht in Lean als Voraussetzung.</p></section>'''
+notes.update(dict(line.split('|',1) for line in '''entry|Möbius-Vorzeichen multiplizieren den harmonischen Fensterkern. Das äußere Minus erscheint erst in der Reduktion.
+box|Das Rechteck enthält positive ganzzahlige Paare mit getrennten Obergrenzen.
+box_card|Multipliziere die Anzahlen der zulässigen Zeilen und Spalten.
+mu_bound|Die ganzzahlige Möbius-Funktion liegt betragsmäßig höchstens bei eins. Die komplexe Einbettung erhält den Betrag.
+reduction|Die bekannte exakte Dirichlet-Faltung wird als Summe über das kartesische Produkt geschrieben.
+entry_bound|Kürze die dritte Potenz von de/X mit dem Nenner de. Zwei Potenzen jedes Faktors bleiben stehen.
+sparse_bound|Die Anzahl der ausgewählten Paare multipliziert die einheitliche Einzelabschätzung.
+rectangle_bound|Höchstens AB Summanden im Rechteck liefern zusammen die dritte Potenz von AB/X.
+box_mono|Eine größere Schranke in beiden Koordinaten erhält jedes vorher zulässige Paar.
+core|Entferne zwei kurze Randstreifen und danach die ausgewählten Richtungen. Die Reihenfolge verhindert Doppelerfassung.
+discard|Teleskopiere die Summen über die Restmengen. Schätze beide Randstreifen und die letzte Schnittmenge getrennt ab.
+localization|Setze die gerichtete Doppelsumme in die exakte Reduktion ein. Durch das äußere Minus entsteht die Summe T+B.
+bern|Das dritte Bernoulli-Polynom verschwindet an beiden Zellrändern sowie in der Mitte.
+bern_bound|Der Betrag des Produkts der Randabstände ist höchstens 1/4. Der mittlere Faktor kostet höchstens 1/2.
+variation_budget|Die drei Ableitungsterme kosten 18, 44 und 3. Der Nenner v⁴ ist mindestens eins.
+quadrature_budget|Die Sprungmasse 16 und der glatte Beitrag 65/4 ergeben nach Division durch 48 einen Vorfaktor unter eins.
+scale_budget|Die Ungleichungen D³≤X und H²≤RX führen beide Kosten auf den Nenner √X zurück.
+localized_bound|Die Schranke für eine beliebige Menge mit höchstens kH Punkten benötigt keine Unabhängigkeit der Vorzeichen.
+one_sided|Der Realteil liegt zwischen den beiden Normschranken. Das Minus vor B kehrt die gesuchte Richtung um.
+rays|Für jeden Nenner v werden die Zähler bis v mit allen möglichen gemeinsamen Faktoren skaliert.
+rays_card|Jeder Nenner erzeugt höchstens v⌊H/v⌋ Punkte, also höchstens H.
+bothRays|Spiegle die Strahlen an der Diagonalen und bilde die Vereinigung.
+both_card|Die Spiegelung kann die Zahl der Punkte höchstens verdoppeln.
+ray_mem|Ein gemeinsamer ganzzahliger Faktor erzeugt einen Punkt des Strahls, solange seine größere Koordinate höchstens H ist.
+slope_localization|Setze k=2Q in die Schranke für dünne Mengen ein. Die verbleibende Doppelsumme behält beide Möbius-Vorzeichen.'''.splitlines()))
 records={}
 b11='docs/rh-green-v11-b11/'
-for tag,d,log in [('B11',b11,b11+'lean.txt'),('B12',b,b+'lean.txt'),('V5','docs/rh-green-v5/',b+'v5-types.txt'),('V4','docs/rh-green-v4/','docs/rh-green-v4/lean.txt')]:
+for tag,d,log in [('B13',b13,b13+'lean.txt'),('B11',b11,b11+'lean.txt'),('B12',b,b+'lean.txt'),('V5','docs/rh-green-v5/',b+'v5-types.txt'),('V4','docs/rh-green-v4/','docs/rh-green-v4/lean.txt')]:
     types=(src/log).read_text()
     deps=dict(re.findall(r'^DEPS (\S+) \[([^\]]*)\]',(src/d/'lean.txt').read_text(),re.M))
     for f in sorted((src/d).glob('*.lean')):
@@ -119,7 +153,7 @@ for tag,d,log in [('B11',b11,b11+'lean.txt'),('B12',b,b+'lean.txt'),('V5','docs/
             if not t: raise ValueError(fullname)
             doc=s[:m.start()].rstrip()
             note=doc.rsplit('/--',1)[-1][:-2].strip() if doc.endswith('-/') and '/--' in doc and '-/' not in doc.rsplit('/--',1)[-1][:-2] else ''
-            if tag=='B12' or not note: note=notes.get(name, note)
+            if tag in ('B12','B13') or not note: note=notes.get(name, note)
             records[fullname]=(tag,name,k,source,t[1],t[2],note,base+d+f.name+'#L'+str(1+s[:m.start()].count('\n')),base+log,deps.get(fullname,'').split(','))
 def slug(full):
     return 'proofs/sektor-'+full.replace("'",'-prime')+'.html'
@@ -129,13 +163,13 @@ for full,(tag,name,k,code,typ,ax,note,url,log,ds) in records.items():
     related=' · '.join(f'<a href="../{slug(d)}">{esc(d)}</a>' for d in dep) or 'Keine direkt referenzierte Deklaration aus diesem Teilregister.'
     evidence=''
     if tag!='V4' and k=='theorem':
-        nano=(b11 if tag=='B11' else b)+('nanoda.txt' if tag in ('B12','B11') else 'nanoda-v5-all.txt')
+        nano=(b13 if tag=='B13' else b11 if tag=='B11' else b)+('nanoda.txt' if tag in ('B12','B11','B13') else 'nanoda-v5-all.txt')
         evidence=f' · <a href="{base+nano}">Nanoda</a>'
     old='proofs/green-'+('v5-'+name if tag=='V5' else name.replace('_','-'))+'.html'
     earlier=f' <a href="../{old}">Bestehende Detailseite →</a>' if (root/old).exists() else ''
     page(slug(full),full,f'''<a href="../sektoren.html#register">← Register</a>{earlier}
 <p class="eyebrow">{tag} · Lean 4 · {k}</p><h1>{esc(name)}</h1><p>{esc(note)}</p>
-{jump+lab if tag=='B11' else lab if tag=='B12' else ''}<section><h2>Geprüfter Typ</h2><pre>{esc(typ)}</pre>
+{matrix if tag=='B13' else jump+lab if tag=='B11' else lab if tag=='B12' else ''}<section><h2>Geprüfter Typ</h2><pre>{esc(typ)}</pre>
 <p>{related}</p><p>Axiome · {esc(ax)}</p><a href="{url}">Quelle</a> · <a href="{log}">Typenprotokoll</a>{evidence}</section>
 <section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
 <svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
@@ -144,7 +178,7 @@ for full,(tag,name,k,code,typ,ax,note,url,log,ds) in records.items():
 <pre><span id="fragment"></span><span class="now" id="now"></span></pre>
 <details><summary>Vollständige Deklaration</summary><pre id="src">{esc(code)}</pre></details></section>''')
     links.append(f'<a data-group="{tag}" href="{slug(full)}">{tag} · {esc(full)}</a>')
-if len(records)!=210 or any('depends on axioms:' in x[4] or not x[6] for x in records.values()):
+if len(records)!=235 or any('depends on axioms:' in x[4] or not x[6] for x in records.values()):
     raise ValueError('incomplete or merged declaration')
 print('Declarations',len(records))
 files=git('ls-files','-z','*.lean').strip('\0').split('\0')
@@ -153,20 +187,20 @@ for path in sorted(files,key=lambda s:(not s.startswith('docs/rh-green'),s)):
 report=markdown.markdown((src/b/'README.md').read_text().split('## 6 ·')[0].split('\n',1)[1]+'\n\n## 7 ·'+(src/b/'README.md').read_text().split('## 7 ·')[1])
 report=report.replace('steht in Prüfbericht','steht im Prüfbericht').replace('href="../../','href="'+base).replace('href="../','href="'+base+'docs/').replace('## 7 ·','## 6 ·').replace('§6','Prüfbericht').replace('1–5 und 7','1–6').replace('>7 ·','>6 ·')
 page('sektoren.html','Primfaktorsektoren und signierte Momente',f'''
-<span class="eyebrow">Carmen Casu · Lino Casu · B11–B12</span>
+<span class="eyebrow">Carmen Casu · Lino Casu · B11–B13</span>
 <h1>Wo sich die Vorzeichen<br><span class="gradient-text">aufheben</span></h1>
 <p>Die größten Primfaktoren teilen die Möbius-Summe in zwei Teile. Deren führende Beiträge haben denselben Betrag und entgegengesetzte Vorzeichen. Wie groß ist die Summe danach?</p>
-<p class="limit"><strong>RH bleibt offen.</strong> 39 Lean-Theoreme und acht Definitionen stützen einzelne Schritte. Der Vergleich mit einem Laplace-Integral ist analytisch hergeleitet. Die nötige Abschätzung für die Primzahlsumme fehlt.</p>
+<p class="limit"><strong>RH bleibt offen.</strong> 58 Lean-Theoreme und 14 Definitionen stützen einzelne Schritte. Der Vergleich mit einem Laplace-Integral ist analytisch hergeleitet. Die nötige Abschätzung für die Primzahlsumme fehlt.</p>
 <a class="button primary" href="#register">Zum Register</a> <a class="button" href="{base+b}README.md">Herleitung</a>
-{lab}{jump}<section><h2>Zwei Fakultäten im Vergleich</h2><div class="pair"><div>
+{matrix}<p><a href="{base+b13}README.md">B13 · Herleitung und Prüfumfang</a> · <a href="{base+b13}lean.txt">19 Theoreme und sechs Definitionen</a> · <a href="{base+b13}nanoda.txt">Nanoda</a></p>{lab}{jump}<section><h2>Zwei Fakultäten im Vergleich</h2><div class="pair"><div>
 <label>ℓ = log X<input id="ell" type="range" min="20" max="400" value="100" step="2"></label>
 <label>Ordnung n<input id="order" type="range" min="0" max="50" value="25"></label>
 <output id="stats"></output><p>Die Höhe zeigt log(Majorante)/ℓ. Die Linie bei −0,5 entspricht X⁻¹ᐟ². Werte oberhalb des Ausschnitts werden abgeschnitten.</p></div>
 <div><svg id="curves" role="img" aria-label="Normierte absolute und signierte Majoranten" viewBox="0 0 690 280"></svg>
 <p><strong style="color:#b66d10">Orange</strong> (2n+1)!/ℓⁿ⁺¹ · <strong style="color:#188686">Türkis</strong> n!/(0,8ⁿℓⁿ⁺¹)</p></div></div>
 <p>Normierte Beispiele mit B=C₀=K=1. Die Kurven vergleichen Schranken für Koeffizienten. Sie messen keinen arithmetischen Rest.</p></section>
-<article><details><summary>Herleitung und Gegenprobe mit wachsenden Primzahlmengen</summary>{report}</details></article>
-<section id="register"><h2>Beweise und Quellbestand</h2><p>{len(records)} Einzelansichten aus B11–B12, V5 und V4. Zusätzlich alle {len(files)} versionierten Lean-Dateien im Beweisrepo einschließlich Archiv, Fremdquellen und Prüfskripten. Dateitreffer sind keine geprüften Theoreme.</p>
+<article><details><summary>B11–B12 · Herleitung und Gegenprobe mit wachsenden Primzahlmengen</summary>{report}</details></article>
+<section id="register"><h2>Beweise und Quellbestand</h2><p>{len(records)} Einzelansichten aus B11–B13, V5 und V4. Zusätzlich alle {len(files)} versionierten Lean-Dateien im Beweisrepo einschließlich Archiv, Fremdquellen und Prüfskripten. Dateitreffer sind keine geprüften Theoreme.</p>
 <p><a href="{base+b}REVIEW.md">B12-Prüfbericht</a> · <a href="{base+b11}README.md">B11-Prüfbericht</a> · <a href="green-v5.html">Green-Labor</a> · <a href="provenance.html">Provenienz</a> · <a href="proof-atlas.html">Atlas</a></p>
-<div class="pair"><label>Suche<input type="search" id="find" placeholder="z. B. expansion oder theta"></label><label>Bereich<select id="group"><option value="">Gesamter Bestand</option><option>B11</option><option>B12</option><option>V5</option><option>V4</option><option>Datei</option></select></label></div>
+<div class="pair"><label>Suche<input type="search" id="find" placeholder="z. B. expansion oder theta"></label><label>Bereich<select id="group"><option value="">Gesamter Bestand</option><option>B13</option><option>B11</option><option>B12</option><option>V5</option><option>V4</option><option>Datei</option></select></label></div>
 <output id="count"></output><div class="slist" id="entries">{''.join(links)}</div></section>''')

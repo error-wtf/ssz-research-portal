@@ -1,0 +1,45 @@
+{
+  "id": "seg_defectv_eq_normalized_variance-ea090fc5b7",
+  "fullName": "SSZ.V26.Dual.seg_defectV_eq_normalized_variance",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "cdf761f65a908806",
+  "fullSourceSha256": "cdf761f65a9088064d1fa4975b4ee54b51f935fbe39179f44d55de6fa90add3b",
+  "detailPage": {
+    "path": "proofs/clocks-seg_defectv_eq_normalized_variance-ea090fc5b7.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/clocks-seg_defectv_eq_normalized_variance-ea090fc5b7.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/clocks-seg_defectv_eq_normalized_variance-ea090fc5b7.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Ein endliches, nichtleeres stationäres Profil verbindet die beiden Rekonstruktionen. Die Grafik verwendet zwei Segmente der Länge eins mit c=1, β₁=u und β₂=w. Dann sind a=Σ1/(1−βᵢ), b=Σ1/(1+βᵢ) und T₀=2.",
+  "derivation": [
+    "Für positive Längen ℓᵢ, c>0 und −1<βᵢ<1 setze Wᵢ=ℓᵢ/(1−βᵢ²) und W=ΣWᵢ. Addition der gerichteten Zeiten liefert S=2W/c. Ihre normierte Differenz ist βeff=ΣWᵢβᵢ/W.",
+    "Mit T₀=Σℓᵢ/c gilt Tₕ−T₀=ΣWᵢ(βᵢ−βeff)²/c. Das folgt durch Ausmultiplizieren der Quadrate und Einsetzen des gewichteten Mittels.",
+    "Ersetze in V=2(Tₕ−T₀)/S beide Zeitgrößen. Die Faktoren 2 und 1/c kürzen sich. Der gewichtete Quadratsummenrest wird durch W geteilt."
+  ],
+  "scopeNote": "Erst die gemeinsame Erzeugung der Zeiten und der Referenz durch das stationäre Profil begründet die Varianzformel. Für unabhängig gewählte Zeiten kann der Defekt negativ sein.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "a und b sind die gerichteten Laufzeiten. T₀ ist die Referenzzeit. S=a+b und β=(a−b)/S. Für die Grafik gelten zwei Segmente der Länge eins mit c=1 und T₀=2. Die Gewichte sind proportional zu 1/(1−βᵢ²). Erst die gemeinsame Erzeugung der Zeiten und der Referenz durch das stationäre Profil begründet die Varianzformel. Für unabhängig gewählte Zeiten kann der Defekt negativ sein.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/clocks-seg_defectv_eq_normalized_variance-ea090fc5b7.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T01:33:34.435000+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/clocks-seg_defectv_eq_normalized_variance-ea090fc5b7.md",
+    "goldSet": "data/proof-atlas/review/clocks-seg_defectv_eq_normalized_variance-ea090fc5b7.csv"
+  }
+}

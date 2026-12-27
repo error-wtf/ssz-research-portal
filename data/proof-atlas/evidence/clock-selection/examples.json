@@ -1,0 +1,347 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-26T23:31:20.440166+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "ClockSelectionNoGo.lean": "f2ba6df949958d2196a15a6a3463b3e8fa021642d818224d50fa972668b068c5",
+    "DualEulerReconstruction.lean": "cdf761f65a9088064d1fa4975b4ee54b51f935fbe39179f44d55de6fa90add3b",
+    "SagnacTraversalVariance.lean": "4305150ed382c3f4b9c51564b6c8ab9ed5d4b60451e986a7e0f165c7f58608a0"
+  },
+  "scriptSha256": "78a8a1c149ab7bd494029807cfcd0b8dfa5db9ea12c0ee119ce3911736d12ffd",
+  "inputs": {
+    "lambdaGrid": [
+      "-8",
+      "-0.1",
+      "0",
+      "0.001",
+      "1",
+      "20"
+    ],
+    "etaGrid": [
+      "-20",
+      "-2",
+      "-1",
+      "-0.001",
+      "0",
+      "0.001",
+      "0.5",
+      "1",
+      "4",
+      "20"
+    ],
+    "tail": [
+      "8",
+      "20",
+      "50",
+      "100"
+    ],
+    "timeGrid": [
+      "1/10000",
+      "1/4",
+      "1",
+      "2",
+      "4",
+      "97",
+      "10000"
+    ],
+    "segments": [
+      [
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          "-1/4"
+        ],
+        [
+          7,
+          "-1/4"
+        ]
+      ],
+      [
+        [
+          1,
+          "-3/5"
+        ],
+        [
+          1,
+          "3/5"
+        ]
+      ],
+      [
+        [
+          1,
+          "-9999/10000"
+        ],
+        [
+          1,
+          "9999/10000"
+        ]
+      ],
+      [
+        [
+          3,
+          "1/3"
+        ],
+        [
+          5,
+          "-1/2"
+        ],
+        [
+          1,
+          "2/3"
+        ]
+      ],
+      [
+        [
+          1,
+          "9/10"
+        ],
+        [
+          1000,
+          0
+        ],
+        [
+          2,
+          "-4/5"
+        ],
+        [
+          11,
+          "1/3"
+        ]
+      ]
+    ],
+    "speeds": [
+      "1/100",
+      "1",
+      "3",
+      "299792458"
+    ],
+    "decimalDigits": 80,
+    "tolerance": "1E-60"
+  },
+  "scope": "Rational and decimal sample checks. Finite tail bounds do not establish convergence. No empirical claim.",
+  "results": {
+    "Dlam": {
+      "kind": "def",
+      "module": "ClockSelectionNoGo",
+      "checks": 60,
+      "failures": [],
+      "maxScaledError": "8.6378009824942683951262573288474917492743470316299287092963343649402001814046141E-79"
+    },
+    "Dlam_zero_param": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 10,
+      "failures": [],
+      "maxScaledError": "0E-88"
+    },
+    "Dlam_at_zero": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 6,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "Dlam_pos": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 60,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "Dlam_even": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 60,
+      "failures": [],
+      "maxScaledError": "0E-97"
+    },
+    "Dlam_le_sech": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 40,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "Dlam_strictly_lt_sech": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 27,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "Dlam_tendsto_zero": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 16,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "Dlam_ne_sech": {
+      "kind": "theorem",
+      "module": "ClockSelectionNoGo",
+      "checks": 3,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "sumS": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "betaD": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "dRel": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "3E-80"
+    },
+    "dSum": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 294,
+      "failures": [],
+      "maxScaledError": "0.00"
+    },
+    "tHarm": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "defectV": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 294,
+      "failures": [],
+      "maxScaledError": "1E-79"
+    },
+    "zRel": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "4E-80"
+    },
+    "zSum": {
+      "kind": "def",
+      "module": "DualEulerReconstruction",
+      "checks": 294,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "betaD_sq_add_dRel_sq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "5E-80"
+    },
+    "dSum_sq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 196,
+      "failures": [],
+      "maxScaledError": "7.8125E-80"
+    },
+    "defectV_eq_harmonic_diff": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 196,
+      "failures": [],
+      "maxScaledError": "1E-79"
+    },
+    "betaD_sq_add_dSum_sq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 294,
+      "failures": [],
+      "maxScaledError": "9.9999999999999999999999999999999999999999999999999999999999999999999999999999990E-80"
+    },
+    "dRel_eq_dSum_iff_tHarm_eq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 196,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "zRel_normSq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 49,
+      "failures": [],
+      "maxScaledError": "5E-80"
+    },
+    "zSum_normSq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 294,
+      "failures": [],
+      "maxScaledError": "9.9999999999999999999999999999999999999999999999999999999999999999999999999999990E-80"
+    },
+    "zRel_eq_zSum_iff_tHarm_eq": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 196,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "defectV_neg_counterexample": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 2,
+      "failures": [],
+      "maxScaledError": "1E-79"
+    },
+    "seg_defectV_eq_normalized_variance": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 48,
+      "failures": [],
+      "maxScaledError": "1.0E-79"
+    },
+    "seg_defectV_nonneg": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 24,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "seg_defectV_lt_one": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 24,
+      "failures": [],
+      "maxScaledError": "0"
+    },
+    "seg_dSum_le_dRel": {
+      "kind": "theorem",
+      "module": "DualEulerReconstruction",
+      "checks": 24,
+      "failures": [],
+      "maxScaledError": "0"
+    }
+  },
+  "negative": {
+    "negative lambda exceeds sech": true,
+    "zero eta prevents strict inequality": true,
+    "zero lambda prevents strict inequality": true,
+    "bare times need not have nonnegative defect": true,
+    "negative reference time violates raw square rule": true,
+    "zero reference time permits unit defect": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "seg_dsum_le_drel-58cb8916f0",
+  "fullName": "SSZ.V26.Dual.seg_dSum_le_dRel",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "cdf761f65a908806",
+  "fullSourceSha256": "cdf761f65a9088064d1fa4975b4ee54b51f935fbe39179f44d55de6fa90add3b",
+  "detailPage": {
+    "path": "proofs/clocks-seg_dsum_le_drel-58cb8916f0.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/clocks-seg_dsum_le_drel-58cb8916f0.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/clocks-seg_dsum_le_drel-58cb8916f0.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Bei stationärer Segmentierung liegt die Summenhöhe höchstens auf der Höhe der Verhältnisrekonstruktion. Die Regler u und w beschreiben zwei Einheitssegmente mit c=1 und T₀=2. Ihre Zeiten addieren sich je Richtung zu a=Σ1/(1−βᵢ) und b=Σ1/(1+βᵢ).",
+  "derivation": [
+    "Für ein nichtleeres endliches Profil mit positiven Längen, c>0 und −1<βᵢ<1 ist V bei T₀=Σℓᵢ/c eine nichtnegative gewichtete Varianz.",
+    "Setze V=Drel²−Dsum² ein. Dann ergibt sich Dsum²≤Drel².",
+    "Da a,b>0 ist Drel=2√(ab)/(a+b) nichtnegativ. Daher folgt aus dem Vergleich der Quadrate die gewünschte Ordnung der Höhen."
+  ],
+  "scopeNote": "Die Höhendifferenz Drel−Dsum ist im Allgemeinen von V verschieden, weil V zusätzlich den Faktor Drel+Dsum enthält. Ohne die Profilannahmen ist auch die Reihenfolge der Höhen offen.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "a und b sind die gerichteten Laufzeiten. T₀ ist die Referenzzeit. S=a+b und β=(a−b)/S. Für die Grafik gelten zwei Segmente der Länge eins mit c=1 und T₀=2. Die Gewichte sind proportional zu 1/(1−βᵢ²). Die Höhendifferenz Drel−Dsum ist im Allgemeinen von V verschieden, weil V zusätzlich den Faktor Drel+Dsum enthält. Ohne die Profilannahmen ist auch die Reihenfolge der Höhen offen.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/clocks-seg_dsum_le_drel-58cb8916f0.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T01:33:34.435889+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/clocks-seg_dsum_le_drel-58cb8916f0.md",
+    "goldSet": "data/proof-atlas/review/clocks-seg_dsum_le_drel-58cb8916f0.csv"
+  }
+}

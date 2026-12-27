@@ -1,0 +1,45 @@
+{
+  "id": "dlam_zero_param-7f5b62397c",
+  "fullName": "SSZ.V26.Selection.Dlam_zero_param",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "f2ba6df949958d21",
+  "fullSourceSha256": "f2ba6df949958d2196a15a6a3463b3e8fa021642d818224d50fa972668b068c5",
+  "detailPage": {
+    "path": "proofs/clocks-dlam_zero_param-7f5b62397c.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/clocks-dlam_zero_param-7f5b62397c.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/clocks-dlam_zero_param-7f5b62397c.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der Parameter null schaltet die Dämpfung für jede Rapidität aus. Der Regler eta verändert η, während λ fest auf null steht.",
+  "derivation": [
+    "Ersetze λ durch null. Der Faktor tanh⁴η darf beliebig variieren, sein Produkt mit null bleibt null.",
+    "Die Exponentialfunktion liefert exp(0)=1. Somit multipliziert der Zusatzfaktor die ursprüngliche Rate mit eins.",
+    "Das Ergebnis ist der Kehrwert des hyperbolischen Kosinus. Die Differenz zur Referenz verschwindet überall."
+  ],
+  "scopeNote": "Aus dieser Gleichheit für λ=0 folgt keine Eindeutigkeit unter anderen Bedingungen. Insbesondere stimmen alle Parameter am Ruhepunkt überein.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "η ist die Rapidität, λ der reelle Parameter der Uhrenfamilie. Die Referenzrate ist sech η = 1/cosh η. Aus dieser Gleichheit für λ=0 folgt keine Eindeutigkeit unter anderen Bedingungen. Insbesondere stimmen alle Parameter am Ruhepunkt überein.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/clocks-dlam_zero_param-7f5b62397c.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T01:33:34.426743+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/clocks-dlam_zero_param-7f5b62397c.md",
+    "goldSet": "data/proof-atlas/review/clocks-dlam_zero_param-7f5b62397c.csv"
+  }
+}

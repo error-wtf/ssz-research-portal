@@ -1,0 +1,45 @@
+{
+  "id": "dsum_sq-3c94c120be",
+  "fullName": "SSZ.V26.Dual.dSum_sq",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "cdf761f65a908806",
+  "fullSourceSha256": "cdf761f65a9088064d1fa4975b4ee54b51f935fbe39179f44d55de6fa90add3b",
+  "detailPage": {
+    "path": "proofs/clocks-dsum_sq-3c94c120be.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/clocks-dsum_sq-3c94c120be.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/clocks-dsum_sq-3c94c120be.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Das Quadrat des Summenfaktors reagiert linear auf die unabhängige Referenzzeit. Der Regler T steht für T₀ bei a=4, b=1.",
+  "derivation": [
+    "Aus a,b>0 folgt S=a+b>0. Wegen T₀>0 ist auch der Zähler 2T₀ positiv.",
+    "Damit ist der Radikand 2T₀/S nichtnegativ. Die Voraussetzung für die reelle Identität (√r)²=r ist erfüllt.",
+    "Setze die Definition von Dsum ein und wende die Wurzelidentität an. Es bleibt der Quotient 2T₀/S."
+  ],
+  "scopeNote": "Bei negativem Radikanden gibt Real.sqrt in Lean null zurück. Die Gleichheit mit einem negativen Quotienten wäre dann falsch.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "a und b sind die gerichteten Laufzeiten. T₀ ist die Referenzzeit. S=a+b und β=(a−b)/S. Bei negativem Radikanden gibt Real.sqrt in Lean null zurück. Die Gleichheit mit einem negativen Quotienten wäre dann falsch.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/clocks-dsum_sq-3c94c120be.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T01:33:34.432724+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/clocks-dsum_sq-3c94c120be.md",
+    "goldSet": "data/proof-atlas/review/clocks-dsum_sq-3c94c120be.csv"
+  }
+}

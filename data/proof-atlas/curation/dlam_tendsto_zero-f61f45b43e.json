@@ -1,0 +1,45 @@
+{
+  "id": "dlam_tendsto_zero-f61f45b43e",
+  "fullName": "SSZ.V26.Selection.Dlam_tendsto_zero",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "f2ba6df949958d21",
+  "fullSourceSha256": "f2ba6df949958d2196a15a6a3463b3e8fa021642d818224d50fa972668b068c5",
+  "detailPage": {
+    "path": "proofs/clocks-dlam_tendsto_zero-f61f45b43e.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/clocks-dlam_tendsto_zero-f61f45b43e.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/clocks-dlam_tendsto_zero-f61f45b43e.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die Korrektur braucht keinen eigenen Grenzwertbeweis. Die Rate liegt zwischen null und einer schrumpfenden Hülle. Im Diagramm sind h=η und lam=λ.",
+  "derivation": [
+    "Aus cosh η=(e^η+e^(−η))/2 folgt cosh η≥e^η/2. Die rechte Seite wächst für η→+∞ unbegrenzt.",
+    "Kehrwertbildung kehrt die Ordnung um. Es gilt 0<sech η≤2e^(−η), und die obere Schranke geht gegen null.",
+    "Verwende 0<Dλ(η)≤sech η für nichtnegative λ. Der Einschließungssatz liefert den Grenzwert null."
+  ],
+  "scopeNote": "Der Grenzwert bedeutet keine Nullstelle bei endlicher Rapidität. Die Grafik zeigt einen endlichen Ausschnitt, der Beweis benutzt die Schranke auf der ganzen positiven Halbachse.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "η ist die Rapidität, λ der reelle Parameter der Uhrenfamilie. Die Referenzrate ist sech η = 1/cosh η. Der Grenzwert bedeutet keine Nullstelle bei endlicher Rapidität. Die Grafik zeigt einen endlichen Ausschnitt, der Beweis benutzt die Schranke auf der ganzen positiven Halbachse.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/clocks-dlam_tendsto_zero-f61f45b43e.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T01:33:34.428702+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/clocks-dlam_tendsto_zero-f61f45b43e.md",
+    "goldSet": "data/proof-atlas/review/clocks-dlam_tendsto_zero-f61f45b43e.csv"
+  }
+}

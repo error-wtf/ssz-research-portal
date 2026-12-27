@@ -537,7 +537,7 @@ def legacy_main() -> None:
             "title": "M1 / T09: CAP-DEFICIT, obere Feldschranke, Straffheit & FinitePlateauTarget",
             "statement": "E* - (W₂(p, y) + W₄(p, y)) ≤ C · c (0 < c ≤ exp(y))",
             "status": "OPEN",
-            "notes": "8/9 analytische M1-Zieltypen bewiesen; M1PlateauGravityReduction.lean reduziert T09 auf die reine Gravitationsfeldschranke.",
+            "notes": "8/9 analytische M1-Zieltypen bewiesen. Stand V31 (docs/ssz-v31): saturation_iff_barrier beweist, dass eine Sättigung bei endlicher Ladung genau dann vorliegt, wenn ein B>0 mit E* − (W₂ + W₄) ≤ B·√δ für alle Profile existiert (δ = Quotient der linear majorisierten Materieenergie durch J); finitePlateauTarget_iff zerlegt FinitePlateauTarget zusätzlich in die Existenz von Minimierern unterhalb E*. Sättigungsschranke und Minimiererexistenz bleiben offen; die Identifikation mit der radialen Kapazität ist analytischer Entwurf. Die ältere Reduktion über M1PlateauGravityReduction.lean bleibt unverändert bestehen.",
         },
         {
             "id": "v26-clock-selection",

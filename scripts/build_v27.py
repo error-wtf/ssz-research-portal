@@ -22,6 +22,7 @@ body = section('modell','README') + section('plateau','PLATEAU') + section('metr
 (root/'ssz-v27.html').write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SSZ V27 · Gerichtete Geometrie, Bindung und Plateau</title>
+{shell.head_meta('', 'SSZ V27 trennt die Modellversionen, legt einen analytischen Plateau-Beweisentwurf vor und prüft die Konsequenzen der festgelegten Metrik: Prüfbericht und 34 geprüfte Lean-Typen mit Axiomen, ohne empirische Bestätigung.')}
 {shell.head_assets('')}
 <link rel="stylesheet" href="assets/css/sektoren.css">
 <style>.sektor table{{display:block;min-width:0;max-width:100%;overflow:auto}}.sektor td,.sektor th{{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}}.sektor section{{scroll-margin-top:7rem}}.sektor summary{{cursor:pointer}}.sektor input{{width:100%}}.sektor output{{font-variant-numeric:tabular-nums}}</style>

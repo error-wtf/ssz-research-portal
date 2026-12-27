@@ -37,6 +37,17 @@ def head_assets(prefix: str = "../") -> str:
 <script defer src="{prefix}assets/js/proof-page.js?v={SHELL_VERSION}"></script>'''
 
 
+def head_meta(prefix: str, description: str) -> str:
+    """Return the page description and the favicon link that every top-level page declares.
+
+    Without the favicon link desktop browsers request /favicon.ico at the host root, which is a
+    404 on a project pages site; without the description, link previews and search engines get
+    no summary. The description text is escaped, so no generator has to pre-escape it.
+    """
+    return f'''<meta name="description" content="{html.escape(description, quote=True)}">
+<link rel="icon" href="{prefix}favicon.ico">'''
+
+
 def navigation(prefix: str = "../") -> str:
     """Return the shell placeholder; site.js supplies the canonical full menu."""
     return f'''<a class="skip-link" href="#main">Skip to content</a>

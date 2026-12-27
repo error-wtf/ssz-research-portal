@@ -23,6 +23,7 @@ def group(cond):
 (root/'ssz-v29.html').write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SSZ V29 · Potenzprofil und Hardy-Schranke</title>
+{shell.head_meta('', 'SSZ V29 bestimmt die optimale Potenz des quartischen Kostenfaktors zu 2/3, verschärft die Hardy-Schranke des Vergleichsfelds und leitet eine bedingte Ladungsschranke ab. Der Beweis von T09 bleibt offen.')}
 {shell.head_assets('')}
 <link rel="stylesheet" href="assets/css/sektoren.css">
 <style>.sektor table{{display:block;min-width:0;max-width:100%;overflow:auto}}.sektor td,.sektor th{{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}}.sektor summary{{cursor:pointer;padding:.6rem}}.sektor details{{border-bottom:1px solid var(--line)}}.sektor article{{max-width:90ch;margin:1rem auto}}</style>

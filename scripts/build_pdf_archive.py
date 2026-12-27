@@ -28,7 +28,7 @@ for key,label in groups.items():
 options = ''.join(f'<option value="{key}">{label}</option>' for key,label in groups.items())
 (root/'forschungsarchiv.html').write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forschungsarchiv · SSZ und RH</title>{shell.head_assets('')}
+<title>Forschungsarchiv · SSZ und RH</title>{shell.head_meta('', 'Durchsuchbares Verzeichnis der öffentlichen SSZ- und RH-Prüfberichte als PDF mit Prüfsummen und Quelltext-Links auf einen festen beweise-Commit; ältere Manuskripte enthalten auch später korrigierte oder widerlegte Aussagen.')}{shell.head_assets('')}
 <link rel="stylesheet" href="assets/css/sektoren.css">
 <style>
 #archiv [hidden]{{display:none}}#archiv ul{{list-style:none;padding:0}}#archiv li{{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:1rem 0;border-top:1px solid var(--line)}}#archiv small{{display:block;margin-top:.3rem}}#archiv summary{{cursor:pointer}}#archiv code{{display:block;max-width:34ch;white-space:normal;overflow-wrap:anywhere}}

@@ -15,6 +15,13 @@ def read(name):
 chapters = {'README':'Plateauenergie und gravitativer Grenzzustand',
             'KAPAZITAET':'Kapazität', 'INTERVALL':'Energieintervall',
             'VIRIAL':'Virial und Fluss', 'FERNFELD':'Fernfeld'}
+descriptions = {
+    'README': 'SSZ V31: In Lean bewiesen ist die universelle Skalierung E⋆=(ℓ/G)𝒦 für alle Parametersätze des korrigierten M1-Modells, dazu exakte Plateau-Charakterisierung, radiale Energieschranke und konditionales Fernfeld; 52 Sätze mit Typen und Axiomen.',
+    'KAPAZITAET': 'SSZ V31, Kapitel Kapazität: Recovery-Werte, kleinster Recovery-Wert als Plateauenergie und Übertragung zwischen Parametersätzen sind in Lean bewiesen; der Übergang zum radialen Minimum ist analytischer Entwurf.',
+    'INTERVALL': 'SSZ V31, Kapitel Energieintervall: Für jedes zulässige Radialfeld gilt die untere Schranke (ℓ/G)·4/(3√3·e); eine obere Vergleichsrechnung nutzt das exakte Außenintegral 24−65/e.',
+    'VIRIAL': 'SSZ V31, Kapitel Virial und Fluss: Dilatation schwacher M1-Felder, Virialsatz W₂=W₄ am Skalenminimum, Flussidentität und Ursprungsspur; die klassische Feldgleichung bleibt Voraussetzung.',
+    'FERNFELD': 'SSZ V31, Kapitel Fernfeld: Explizite Restabschätzungen und die konditionale Entwicklung y(r)=−GE/r+O(r⁻⁵) aus angegebenen Feldhypothesen; ohne kovariante Dynamik oder empirische Bestätigung.',
+}
 def page(name):
     return 'ssz-v31' + ('' if name == 'README' else '-'+name.lower()) + '.html'
 
@@ -40,7 +47,7 @@ for key,title in chapters.items():
         body += f'<p><a class="button" href="{pdf}">Kapitel als PDF</a></p>'
     (root/page(key)).write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V31 · {title}</title>{shell.head_assets('')}
+<title>SSZ V31 · {title}</title>{shell.head_meta('', descriptions[key])}{shell.head_assets('')}
 <link rel="stylesheet" href="assets/css/sektoren.css">
 <style>.sektor table{{display:block;min-width:0;max-width:100%;overflow:auto}}.sektor td,.sektor th{{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}}.sektor summary{{cursor:pointer;padding:.6rem}}.sektor details{{border-bottom:1px solid var(--line)}}.sektor article{{max-width:90ch;margin:1rem auto}}.sektor nav{{line-height:2;margin:1rem 0}}</style></head>
 <body>{shell.navigation('')}

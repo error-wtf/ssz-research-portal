@@ -23,6 +23,7 @@ def group(cond):
 (root/'ssz-v28.html').write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SSZ V28 · Kritische Ladung und minimierende Folgen</title>
+{shell.head_meta('', 'SSZ V28 beweist für die korrigierten M1-Profile ohne zusätzliche Annahmen: Unterhalb jeder festen Energiegrenze unter E⋆ bleibt die gewichtete Normgröße J für alle Ladungen gleichmäßig beschränkt; dazu Schwellenformel und Endpunktkriterium.')}
 {shell.head_assets('')}
 <link rel="stylesheet" href="assets/css/sektoren.css">
 <style>.sektor table{{display:block;min-width:0;max-width:100%;overflow:auto}}.sektor td,.sektor th{{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}}.sektor summary{{cursor:pointer;padding:.6rem}}.sektor details{{border-bottom:1px solid var(--line)}}.sektor article{{max-width:90ch;margin:1rem auto}}</style></head>

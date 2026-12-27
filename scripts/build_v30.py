@@ -23,6 +23,7 @@ def group():
 (root/'ssz-v30.html').write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SSZ V30 · Lokale Masse und gewichtete Konzentration</title>
+{shell.head_meta('', 'SSZ V30 beweist für das korrigierte M1-Modell eine räumliche Aussage über alle zulässigen Profile unter einer festen Energiegrenze: gewichtete Konzentration und lokale Masse. Die Beweise verwenden die Schwelle aus V28 und die Definitionen des M1-Funktionals.')}
 {shell.head_assets('')}
 <link rel="stylesheet" href="assets/css/sektoren.css">
 <style>.sektor table{{display:block;min-width:0;max-width:100%;overflow:auto}}.sektor td,.sektor th{{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}}.sektor summary{{cursor:pointer;padding:.6rem}}.sektor details{{border-bottom:1px solid var(--line)}}.sektor article{{max-width:90ch;margin:1rem auto}}</style>

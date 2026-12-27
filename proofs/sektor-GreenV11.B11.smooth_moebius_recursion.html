@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.smooth_moebius_recursion · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>smooth_moebius_recursion</h1><p>Telescoping exact recursion `(B11.5)`:
+for `1 ≤ B` and any `y : ℕ`, `S(X, y) = W(1 / X) - ∑_{p ∈ Icc 1 y, p.Prime} p⁻¹ S(X / p, p - 1)`.</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.smooth_moebius_recursion (W : ℝ → ℂ) {B : ℕ} (hB : 1 ≤ B) (X : ℝ) (y : ℕ) :
+  GreenV11.B11.smoothSum W B X y =
+    W (1 / X) - ∑ p ∈ Finset.Icc 1 y with Nat.Prime p, (↑p)⁻¹ * GreenV11.B11.smoothSum W (B / p) (X / ↑p) (p - 1)</pre>
+<p><a href="../proofs/sektor-GreenV11.B11.smoothSum.html">GreenV11.B11.smoothSum</a> · <a href="../proofs/sektor-GreenV11.B11.smooth_moebius_prime_jump.html">GreenV11.B11.smooth_moebius_prime_jump</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L474">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem smooth_moebius_recursion (W : ℝ → ℂ) {B : ℕ} (hB : 1 ≤ B) (X : ℝ) (y : ℕ) :
+    smoothSum W B X y =
+      W (1 / X) - ∑ p ∈ (Finset.Icc 1 y).filter Nat.Prime,
+        ((p : ℂ)⁻¹) * smoothSum W (B / p) (X / (p : ℝ)) (p - 1) := by
+  induction y with
+  | zero =&gt;
+      have hfilt : (Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ 0) = {1} := by
+        ext n
+        simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_singleton]
+        constructor
+        · rintro ⟨⟨hn1, _⟩, h0⟩
+          by_contra hne
+          obtain ⟨q, hqp, hqd⟩ := Nat.exists_prime_and_dvd hne
+          have := h0 q (Nat.mem_primeFactors.mpr ⟨hqp, hqd, by omega⟩)
+          have := hqp.two_le; omega
+        · rintro rfl; exact ⟨⟨le_rfl, hB⟩, by simp⟩
+      simp [smoothSum, hfilt]
+  | succ k ih =&gt;
+      by_cases hk : (k + 1).Prime
+      · have hjump := smooth_moebius_prime_jump W B X hk
+        have hIcc : (Finset.Icc 1 (k + 1)).filter Nat.Prime =
+            insert (k + 1) ((Finset.Icc 1 k).filter Nat.Prime) := by
+          ext q; simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_insert]
+          constructor
+          · rintro ⟨⟨hq1, hq2⟩, hqp⟩
+            by_cases heq : q = k + 1
+            · left; exact heq
+            · right; exact ⟨⟨hq1, by omega⟩, hqp⟩
+          · rintro (rfl | ⟨⟨hq1, hq2⟩, hqp⟩)
+            · exact ⟨⟨by omega, le_rfl⟩, hk⟩
+            · exact ⟨⟨hq1, by omega⟩, hqp⟩
+        rw [hIcc, Finset.sum_insert (by simp)]
+        have hksub : k + 1 - 1 = k := by omega
+        rw [hksub] at hjump ⊢
+        linear_combination hjump + ih
+      · have hsame : smoothSum W B X (k + 1) = smoothSum W B X k := by
+          unfold smoothSum
+          congr 1; ext n
+          simp only [Finset.mem_filter]
+          refine and_congr_right fun _ =&gt; ?_
+          constructor
+          · intro h q hq
+            have hle := h q hq
+            have hne : q ≠ k + 1 := fun heq =&gt; hk (heq ▸ Nat.prime_of_mem_primeFactors hq)
+            omega
+          · intro h q hq; exact le_trans (h q hq) (Nat.le_succ k)
+        have hIcc : (Finset.Icc 1 (k + 1)).filter Nat.Prime = (Finset.Icc 1 k).filter Nat.Prime := by
+          ext q; simp only [Finset.mem_filter, Finset.mem_Icc]
+          constructor
+          · rintro ⟨⟨hq1, hq2⟩, hqp⟩
+            have hne : q ≠ k + 1 := fun heq =&gt; hk (heq ▸ hqp)
+            exact ⟨⟨hq1, by omega⟩, hqp⟩
+          · rintro ⟨⟨hq1, hq2⟩, hqp⟩; exact ⟨⟨hq1, by omega⟩, hqp⟩
+        rw [hsame, hIcc, ih]</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

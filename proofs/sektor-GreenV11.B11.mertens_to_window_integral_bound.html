@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.mertens_to_window_integral_bound · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>mertens_to_window_integral_bound</h1><p>Exact integral step in `RH ⇒ (PT)` (§17.1):
+if `|M(u)| ≤ C u^{1/2+ε}` and `|d(u)| ≤ K / X²` on `[X, R X]`, then
+`∫_X^{RX} |M(u)| |d(u)| du ≤ C K R^{1/2+ε} (R - 1) X^{-1/2+ε}`.</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.mertens_to_window_integral_bound {M d : ℝ → ℝ} {X R C K ε : ℝ} (hX : 0 &lt; X) (hR : 1 ≤ R) (hC : 0 ≤ C)
+  (hK : 0 ≤ K) (hε : -1 / 2 ≤ ε) (hM_int : IntervalIntegrable (fun u =&gt; |M u| * |d u|) MeasureTheory.volume X (R * X))
+  (hM : ∀ u ∈ Set.Icc X (R * X), |M u| ≤ C * u ^ (1 / 2 + ε)) (hd : ∀ u ∈ Set.Icc X (R * X), |d u| ≤ K / X ^ 2) :
+  ∫ (u : ℝ) in X..R * X, |M u| * |d u| ≤ C * K * R ^ (1 / 2 + ε) * (R - 1) * X ^ (-(1 / 2) + ε)</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L738">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem mertens_to_window_integral_bound {M d : ℝ → ℝ} {X R C K ε : ℝ}
+    (hX : 0 &lt; X) (hR : 1 ≤ R) (hC : 0 ≤ C) (hK : 0 ≤ K) (hε : -1 / 2 ≤ ε)
+    (hM_int : IntervalIntegrable (fun u =&gt; |M u| * |d u|) MeasureTheory.volume X (R * X))
+    (hM : ∀ u ∈ Set.Icc X (R * X), |M u| ≤ C * u ^ ((1 / 2 : ℝ) + ε))
+    (hd : ∀ u ∈ Set.Icc X (R * X), |d u| ≤ K / X ^ 2) :
+    ∫ u in X..(R * X), |M u| * |d u| ≤
+      C * K * R ^ ((1 / 2 : ℝ) + ε) * (R - 1) * X ^ (-(1 / 2 : ℝ) + ε) := by
+  have _hscale := div_nonneg hK (sq_nonneg X)
+  have hle_RX : X ≤ R * X := by nlinarith
+  have hbound : ∀ u ∈ Set.Icc X (R * X),
+      |M u| * |d u| ≤ (C * (R * X) ^ ((1 / 2 : ℝ) + ε)) * (K / X ^ 2) := by
+    intro u hu
+    have hu_pos : 0 &lt; u := lt_of_lt_of_le hX hu.1
+    have hpow : u ^ ((1 / 2 : ℝ) + ε) ≤ (R * X) ^ ((1 / 2 : ℝ) + ε) :=
+      Real.rpow_le_rpow hu_pos.le hu.2 (by linarith)
+    have h1 : |M u| ≤ C * (R * X) ^ ((1 / 2 : ℝ) + ε) :=
+      (hM u hu).trans (mul_le_mul_of_nonneg_left hpow hC)
+    exact mul_le_mul h1 (hd u hu) (abs_nonneg _) (mul_nonneg hC (Real.rpow_nonneg (mul_pos (by linarith) hX).le _))
+  have hint_le : ∫ u in X..(R * X), |M u| * |d u| ≤
+      ∫ _u in X..(R * X), (C * (R * X) ^ ((1 / 2 : ℝ) + ε)) * (K / X ^ 2) :=
+    intervalIntegral.integral_mono_on hle_RX hM_int intervalIntegrable_const hbound
+  rw [intervalIntegral.integral_const, smul_eq_mul] at hint_le
+  have hRX_pow : (R * X) ^ ((1 / 2 : ℝ) + ε) = R ^ ((1 / 2 : ℝ) + ε) * X ^ ((1 / 2 : ℝ) + ε) :=
+    Real.mul_rpow (by linarith) hX.le
+  have hX_pow : X * (X ^ ((1 / 2 : ℝ) + ε) / X ^ 2) = X ^ (-(1 / 2 : ℝ) + ε) := by
+    have h1 : X ^ (-(1 / 2 : ℝ) + ε) = X ^ ((1 / 2 : ℝ) + ε) * X ^ (-1 : ℝ) := by
+      rw [← Real.rpow_add hX]; congr 1; ring
+    rw [h1, Real.rpow_neg_one]; field_simp [hX.ne&#x27;]
+  calc ∫ u in X..(R * X), |M u| * |d u|
+      ≤ (R * X - X) * ((C * (R * X) ^ ((1 / 2 : ℝ) + ε)) * (K / X ^ 2)) := hint_le
+    _ = C * K * R ^ ((1 / 2 : ℝ) + ε) * (R - 1) * (X * (X ^ ((1 / 2 : ℝ) + ε) / X ^ 2)) := by
+          rw [hRX_pow]; ring
+    _ = C * K * R ^ ((1 / 2 : ℝ) + ε) * (R - 1) * X ^ (-(1 / 2 : ℝ) + ε) := by
+          rw [hX_pow]</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

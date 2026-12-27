@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.smooth_moebius_prime_jump · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>smooth_moebius_prime_jump</h1><p>Exact prime-jump recursion `(B11.4)`:
+for every prime `p`, `S(X, p) - S(X, p - 1) = -p⁻¹ S(X / p, p - 1)` (with cutoff `B / p`).</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.smooth_moebius_prime_jump (W : ℝ → ℂ) (B : ℕ) (X : ℝ) {p : ℕ} (hp : Nat.Prime p) :
+  GreenV11.B11.smoothSum W B X p - GreenV11.B11.smoothSum W B X (p - 1) =
+    -(↑p)⁻¹ * GreenV11.B11.smoothSum W (B / p) (X / ↑p) (p - 1)</pre>
+<p><a href="../proofs/sektor-GreenV11.B11.smoothSum.html">GreenV11.B11.smoothSum</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L375">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem smooth_moebius_prime_jump (W : ℝ → ℂ) (B : ℕ) (X : ℝ) {p : ℕ} (hp : p.Prime) :
+    smoothSum W B X p - smoothSum W B X (p - 1) =
+      -((p : ℂ)⁻¹) * smoothSum W (B / p) (X / (p : ℝ)) (p - 1) := by
+  have hsub : (Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ p - 1) ⊆
+      (Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ p) := by
+    intro n hn
+    refine Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hn).1, fun q hq =&gt; ?_⟩
+    exact le_trans ((Finset.mem_filter.mp hn).2 q hq) (Nat.sub_le p 1)
+  have hdiff : smoothSum W B X p - smoothSum W B X (p - 1) =
+      ∑ n ∈ ((Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ p)) \
+          ((Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ p - 1)),
+        ((ArithmeticFunction.moebius n : ℂ) / (n : ℂ)) * W ((n : ℝ) / X) := by
+    unfold smoothSum
+    exact (Finset.sum_sdiff_eq_sub hsub).symm
+  rw [hdiff]
+  -- Drop terms divisible by p² since μ(n) = 0 there.
+  set D := ((Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ p)) \
+      ((Finset.Icc 1 B).filter (fun n =&gt; ∀ q ∈ n.primeFactors, q ≤ p - 1))
+  have hdrop : ∑ n ∈ D, ((ArithmeticFunction.moebius n : ℂ) / (n : ℂ)) * W ((n : ℝ) / X) =
+      ∑ n ∈ D.filter (fun n =&gt; ¬ p ^ 2 ∣ n),
+        ((ArithmeticFunction.moebius n : ℂ) / (n : ℂ)) * W ((n : ℝ) / X) := by
+    symm
+    refine Finset.sum_subset (Finset.filter_subset _ _) fun n hn hnd =&gt; ?_
+    have hsq : p ^ 2 ∣ n := by
+      by_contra hnot; exact hnd (Finset.mem_filter.mpr ⟨hn, hnot⟩)
+    have hnsqf : ¬ Squarefree n := fun h =&gt; by
+      have := h p (by simpa [sq] using hsq)
+      exact hp.not_isUnit this
+    simp [ArithmeticFunction.moebius_eq_zero_of_not_squarefree hnsqf]
+  rw [hdrop, smoothSum, Finset.mul_sum]
+  refine Finset.sum_bij (fun m _ =&gt; p * m) ?_ ?_ ?_ ?_ |&gt;.symm
+  · intro m hm
+    have hm1 : 1 ≤ m := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).1
+    have hmb : m ≤ B / p := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).2
+    have hms : ∀ q ∈ m.primeFactors, q ≤ p - 1 := (Finset.mem_filter.mp hm).2
+    have hpm_le : p * m ≤ B := by
+      rw [mul_comm]; exact (Nat.le_div_iff_mul_le hp.pos).mp hmb
+    have hndvd : ¬ p ∣ m := fun hd =&gt; by
+      have hp_mem : p ∈ m.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hd, by omega⟩
+      have := hms p hp_mem
+      have := hp.two_le; omega
+    refine Finset.mem_filter.mpr ⟨Finset.mem_sdiff.mpr ⟨?_, ?_⟩, ?_⟩
+    · refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨Nat.mul_pos hp.pos hm1, hpm_le⟩, fun q hq =&gt; ?_⟩
+      have hq_prime := Nat.prime_of_mem_primeFactors hq
+      have hq_dvd := Nat.dvd_of_mem_primeFactors hq
+      rcases hq_prime.dvd_mul.mp hq_dvd with hqp | hqm
+      · have := (Nat.prime_dvd_prime_iff_eq hq_prime hp).mp hqp; omega
+      · exact le_trans (hms q (Nat.mem_primeFactors.mpr ⟨hq_prime, hqm, by omega⟩)) (Nat.sub_le p 1)
+    · intro hmem
+      have hle := (Finset.mem_filter.mp hmem).2 p
+        (Nat.mem_primeFactors.mpr ⟨hp, dvd_mul_right p m, by exact mul_ne_zero hp.ne_zero (by omega)⟩)
+      have := hp.two_le; omega
+    · intro h2
+      rw [sq] at h2
+      exact hndvd ((mul_dvd_mul_iff_left hp.ne_zero).mp h2)
+  · intro m₁ _ m₂ _ h; exact Nat.eq_of_mul_eq_mul_left hp.pos h
+  · intro n hn
+    have hnsdiff := (Finset.mem_filter.mp hn).1
+    have hnp2 := (Finset.mem_filter.mp hn).2
+    have hnin := (Finset.mem_sdiff.mp hnsdiff).1
+    have hnnot := (Finset.mem_sdiff.mp hnsdiff).2
+    have hn1 := (Finset.mem_Icc.mp (Finset.mem_filter.mp hnin).1).1
+    have hnb := (Finset.mem_Icc.mp (Finset.mem_filter.mp hnin).1).2
+    have hns := (Finset.mem_filter.mp hnin).2
+    have hp_dvd : p ∣ n := by
+      by_contra hnd
+      apply hnnot
+      refine Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hnin).1, fun q hq =&gt; ?_⟩
+      have hle := hns q hq
+      have hne : q ≠ p := fun heq =&gt; hnd (heq ▸ Nat.dvd_of_mem_primeFactors hq)
+      omega
+    have hmul : p * (n / p) = n := Nat.mul_div_cancel&#x27; hp_dvd
+    have hm1 : 1 ≤ n / p := Nat.div_pos (Nat.le_of_dvd hn1 hp_dvd) hp.pos
+    have hmb : n / p ≤ B / p := Nat.div_le_div_right hnb
+    have hndvd_q : ¬ p ∣ (n / p) := fun hd =&gt; hnp2 (by rw [sq, ← hmul]; exact mul_dvd_mul_left p hd)
+    refine ⟨n / p, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hm1, hmb⟩, fun q hq =&gt; ?_⟩, hmul⟩
+    have hq_prime := Nat.prime_of_mem_primeFactors hq
+    have hq_dvd_n : q ∣ n := dvd_trans (Nat.dvd_of_mem_primeFactors hq) (Nat.div_dvd_of_dvd hp_dvd)
+    have hle := hns q (Nat.mem_primeFactors.mpr ⟨hq_prime, hq_dvd_n, by omega⟩)
+    have hne : q ≠ p := by intro heq; subst q; exact hndvd_q (Nat.dvd_of_mem_primeFactors hq)
+    omega
+  · intro m hm
+    have hm1 : 1 ≤ m := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).1
+    have hms := (Finset.mem_filter.mp hm).2
+    have hndvd : ¬ p ∣ m := fun hd =&gt; by
+      have := hms p (Nat.mem_primeFactors.mpr ⟨hp, hd, by omega⟩)
+      have := hp.two_le; omega
+    have hcop : Nat.Coprime p m := hp.coprime_iff_not_dvd.mpr hndvd
+    have hμ : (ArithmeticFunction.moebius (p * m) : ℂ) = -(ArithmeticFunction.moebius m : ℂ) := by
+      rw [ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hcop,
+          ArithmeticFunction.moebius_apply_prime hp]
+      push_cast; ring
+    have harg : (m : ℝ) / (X / (p : ℝ)) = ((p * m : ℕ) : ℝ) / X := by
+      have hpR : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
+      push_cast; field_simp [hpR]
+    rw [hμ, harg]; push_cast; ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

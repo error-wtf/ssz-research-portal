@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.unique_large_prime_factor · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>unique_large_prime_factor</h1><p>If `n ≤ y²`, then any two prime factors `p, q &gt; y` of `n` are equal, `p² ∤ n`,
+and `n / p &lt; y` (so `p ∤ n / p` and `μ(n) = -μ(n / p)`).</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.unique_large_prime_factor {n p q : ℕ} {y : ℝ} (hy : 0 ≤ y) (hn_pos : 0 &lt; n) (hn : ↑n ≤ y ^ 2)
+  (hp : Nat.Prime p) (hq : Nat.Prime q) (hpy : y &lt; ↑p) (hqy : y &lt; ↑q) (hpd : p ∣ n) (hqd : q ∣ n) :
+  p = q ∧ ¬p ^ 2 ∣ n ∧ ↑(n / p) &lt; y ∧ ¬p ∣ n / p ∧ ArithmeticFunction.moebius n = -ArithmeticFunction.moebius (n / p)</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L209">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem unique_large_prime_factor {n p q : ℕ} {y : ℝ} (hy : 0 ≤ y) (hn_pos : 0 &lt; n)
+    (hn : (n : ℝ) ≤ y ^ 2) (hp : p.Prime) (hq : q.Prime)
+    (hpy : y &lt; (p : ℝ)) (hqy : y &lt; (q : ℝ)) (hpd : p ∣ n) (hqd : q ∣ n) :
+    p = q ∧ ¬ p ^ 2 ∣ n ∧ ((n / p : ℕ) : ℝ) &lt; y ∧ ¬ p ∣ (n / p) ∧
+    ArithmeticFunction.moebius n = -ArithmeticFunction.moebius (n / p) := by
+  have hpq : p = q := by
+    by_contra hne
+    have hmul_dvd : p * q ∣ n := (Nat.coprime_primes hp hq |&gt;.mpr hne).mul_dvd_of_dvd_of_dvd hpd hqd
+    have hle : p * q ≤ n := Nat.le_of_dvd hn_pos hmul_dvd
+    have hgt : y ^ 2 &lt; (p : ℝ) * (q : ℝ) := by nlinarith
+    have hleR : (p : ℝ) * (q : ℝ) ≤ (n : ℝ) := by exact_mod_cast hle
+    linarith
+  have hnp2 : ¬ p ^ 2 ∣ n := by
+    intro h2
+    have hle : p * p ≤ n := by simpa [sq] using Nat.le_of_dvd hn_pos h2
+    have hgt : y ^ 2 &lt; (p : ℝ) * (p : ℝ) := by nlinarith
+    have hleR : (p : ℝ) * (p : ℝ) ≤ (n : ℝ) := by exact_mod_cast hle
+    linarith
+  have hmul : p * (n / p) = n := Nat.mul_div_cancel&#x27; hpd
+  have hquot_lt : ((n / p : ℕ) : ℝ) &lt; y := by
+    have hp_pos : (0 : ℝ) &lt; (p : ℝ) := by exact_mod_cast hp.pos
+    have hmulR : (p : ℝ) * ((n / p : ℕ) : ℝ) = (n : ℝ) := by exact_mod_cast hmul
+    have hq_pos : (0 : ℝ) &lt; ((n / p : ℕ) : ℝ) := by
+      exact_mod_cast Nat.div_pos (Nat.le_of_dvd hn_pos hpd) hp.pos
+    by_contra hge
+    have hge&#x27; : y ≤ ((n / p : ℕ) : ℝ) := le_of_not_gt hge
+    have hlt : y ^ 2 &lt; (p : ℝ) * ((n / p : ℕ) : ℝ) := by
+      calc y ^ 2 = y * y := sq y
+        _ ≤ y * ((n / p : ℕ) : ℝ) := mul_le_mul_of_nonneg_left hge&#x27; hy
+        _ &lt; (p : ℝ) * ((n / p : ℕ) : ℝ) := mul_lt_mul_of_pos_right hpy hq_pos
+    linarith
+  have hndvd_q : ¬ p ∣ (n / p) := by
+    intro hd
+    apply hnp2
+    rw [sq, ← hmul]
+    exact mul_dvd_mul_left p hd
+  have hcop : Nat.Coprime p (n / p) := hp.coprime_iff_not_dvd.mpr hndvd_q
+  have hμ : ArithmeticFunction.moebius n = -ArithmeticFunction.moebius (n / p) := by
+    have h := ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hcop
+    rw [hmul, ArithmeticFunction.moebius_apply_prime hp] at h
+    rw [h]; ring
+  exact ⟨hpq, hnp2, hquot_lt, hndvd_q, hμ⟩</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

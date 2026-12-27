@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.finite_prefix_mu_char_eq · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>finite_prefix_mu_char_eq</h1><p>Exact modified-phase identity (§14): setting `z_p* = 1` on a finite prime set `P_0`
+and `z_p* = -p^{iτ}` outside `P_0` gives
+`μ(n) χ_{z*}(n) = n^{iτ} μ(n)² ∏_{p ∈ primeFactors n ∩ P_0} (-p^{-iτ})`.</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.finite_prefix_mu_char_eq (P₀ : Finset ℕ) {n : ℕ} (hn : 1 ≤ n) (τ : ℝ) :
+  have zstar := fun p =&gt; if p ∈ P₀ then 1 else -↑p ^ (Complex.I * ↑τ);
+  ↑(ArithmeticFunction.moebius n) * ∏ p ∈ n.primeFactors, zstar p =
+    ↑n ^ (Complex.I * ↑τ) * ↑(ArithmeticFunction.moebius n) ^ 2 * ∏ p ∈ n.primeFactors ∩ P₀, -↑p ^ (-(Complex.I * ↑τ))</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L630">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem finite_prefix_mu_char_eq (P₀ : Finset ℕ) {n : ℕ} (hn : 1 ≤ n) (τ : ℝ) :
+    let zstar : ℕ → ℂ := fun p =&gt; if p ∈ P₀ then 1 else -((p : ℂ) ^ (Complex.I * (τ : ℂ)))
+    (ArithmeticFunction.moebius n : ℂ) * ∏ p ∈ n.primeFactors, zstar p =
+      (n : ℂ) ^ (Complex.I * (τ : ℂ)) * (ArithmeticFunction.moebius n : ℂ) ^ 2 *
+        ∏ p ∈ n.primeFactors ∩ P₀, (-((p : ℂ) ^ (-(Complex.I * (τ : ℂ))))) := by
+  intro zstar
+  by_cases hsq : Squarefree n
+  · have hμ : (ArithmeticFunction.moebius n : ℂ) = (-1 : ℂ) ^ n.primeFactors.card := by
+      rw [ArithmeticFunction.moebius_apply_of_squarefree hsq, ArithmeticFunction.cardFactors_apply]
+      have hnd : n.primeFactorsList.Nodup :=
+        (Nat.squarefree_iff_nodup_primeFactorsList (by omega : n ≠ 0)).mp hsq
+      have hto : n.primeFactorsList.toFinset = n.primeFactors := by
+        ext q; simp [Nat.mem_primeFactors]
+      rw [← List.toFinset_card_of_nodup hnd, hto]; push_cast; rfl
+    have hprod_cpow : ∀ (s : Finset ℕ), (∀ p ∈ s, (0 : ℝ) &lt; (p : ℝ)) →
+        ∏ p ∈ s, (p : ℂ) ^ (Complex.I * (τ : ℂ)) = (∏ p ∈ s, (p : ℂ)) ^ (Complex.I * (τ : ℂ)) := by
+      intro s hs
+      induction s using Finset.cons_induction with
+      | empty =&gt; simp
+      | cons p t hp ih =&gt;
+          rw [Finset.prod_cons, Finset.prod_cons, ih fun q hq =&gt; hs q (Finset.mem_cons_of_mem hq)]
+          have hp_pos : (0 : ℝ) &lt; p := hs p (Finset.mem_cons_self _ _)
+          have ht_pos : (0 : ℝ) &lt; ∏ q ∈ t, (q : ℝ) :=
+            Finset.prod_pos fun q hq =&gt; hs q (Finset.mem_cons_of_mem hq)
+          rw [show (∏ q ∈ t, (q : ℂ)) = ((∏ q ∈ t, (q : ℝ) : ℝ) : ℂ) by push_cast; rfl,
+              show (p : ℂ) = ((p : ℝ) : ℂ) by push_cast; rfl,
+              ← Complex.ofReal_mul,
+              Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr (mul_pos hp_pos ht_pos).ne&#x27;),
+              Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hp_pos.ne&#x27;),
+              Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr ht_pos.ne&#x27;),
+              ← Complex.exp_add, ← Complex.ofReal_log (mul_pos hp_pos ht_pos).le,
+              ← Complex.ofReal_log hp_pos.le, ← Complex.ofReal_log ht_pos.le,
+              Real.log_mul hp_pos.ne&#x27; ht_pos.ne&#x27;]
+          congr 1; push_cast; ring
+    have hterm : ∀ p ∈ n.primeFactors,
+        (-1 : ℂ) * zstar p =
+          (p : ℂ) ^ (Complex.I * (τ : ℂ)) *
+            (if p ∈ P₀ then -((p : ℂ) ^ (-(Complex.I * (τ : ℂ)))) else 1) := by
+      intro p hp
+      have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.prime_of_mem_primeFactors hp).ne_zero
+      dsimp only [zstar]
+      split_ifs
+      · rw [mul_one, mul_neg, ← Complex.cpow_add _ _ hp0, add_neg_cancel, Complex.cpow_zero]
+      · ring
+    have hlhs : (ArithmeticFunction.moebius n : ℂ) * ∏ p ∈ n.primeFactors, zstar p =
+        ∏ p ∈ n.primeFactors, ((-1 : ℂ) * zstar p) := by
+      rw [hμ, Finset.prod_mul_distrib, Finset.prod_const]
+    rw [hlhs, Finset.prod_congr rfl hterm, Finset.prod_mul_distrib]
+    have hcp : ∏ p ∈ n.primeFactors, (p : ℂ) ^ (Complex.I * (τ : ℂ)) =
+        (n : ℂ) ^ (Complex.I * (τ : ℂ)) := by
+      rw [hprod_cpow n.primeFactors fun p hp =&gt; by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).pos]
+      congr 1
+      calc ∏ p ∈ n.primeFactors, (p : ℂ)
+          = ((∏ p ∈ n.primeFactors, p : ℕ) : ℂ) := by push_cast; rfl
+        _ = (n : ℂ) := congrArg (fun k : ℕ =&gt; (k : ℂ)) (Nat.prod_primeFactors_of_squarefree hsq)
+    have hfil : ∏ p ∈ n.primeFactors,
+        (if p ∈ P₀ then -((p : ℂ) ^ (-(Complex.I * (τ : ℂ)))) else (1 : ℂ)) =
+        ∏ p ∈ n.primeFactors ∩ P₀, (-((p : ℂ) ^ (-(Complex.I * (τ : ℂ))))) := by
+      rw [← Finset.prod_filter]
+      congr 1
+    have hμsq : (ArithmeticFunction.moebius n : ℂ) ^ 2 = 1 := by
+      rw [hμ, ← pow_mul, mul_comm, pow_mul]; norm_num
+    rw [hcp, hfil, hμsq, mul_one]
+  · simp [ArithmeticFunction.moebius_eq_zero_of_not_squarefree hsq]</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

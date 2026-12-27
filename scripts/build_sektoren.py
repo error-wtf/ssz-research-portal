@@ -7,7 +7,7 @@ import markdown
 import portal_shell as shell
 root=Path(__file__).resolve().parents[1]
 src=Path(sys.argv[1]).resolve()
-sha='e224539e83515ba5af425403893e417bd8d3f03e'
+sha='c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd'
 base='https://github.com/error-wtf/beweise/blob/'+sha+'/'
 b='docs/rh-green-v11-b12/'
 def git(*args):
@@ -99,8 +99,12 @@ lab='''<section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung
 <svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
 <output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section>'''
 notes.update(dict(profile='Das gerade Profil kombiniert eine Gaußglocke mit einer hyperbolischen Korrektur.',arithmetic_margin='Die Differenz zwischen 25/12 und der Fehlergrenze 1/12 beträgt zwei.',boundary_gap='Ein Fehler unter der Randreserve lässt den Abstand zu null positiv.',disk_zero='Das Maximumprinzip überträgt die Randkontrolle ins Innere der Kreisscheibe.',flux_balance='Gleiche Flüsse erlauben positive Summen. Der Vorzeichenwechsel liefert keinen Widerspruch.',nonreal_of_perturbation='Die Kreisscheibe bleibt im offenen Streifen. Ein darin gefundener Nullpunkt ist nicht reell.',schur='Die Schur-Reduktion bündelt die Terme einer quadratischen Form in einem Polynom.',schur_positive='Die untere Schranke am Randparameter überträgt sich auf das ganze Parameterintervall.',schur_quarter='Die Positivität bei u=1/4 wird auf Teilintervallen durch exakte Polynomrechnung geprüft.',simple_factor='Der entsprechende Faktor verschwindet einfach. Die Ableitung wird am Kandidaten ausgewertet.',slope_bound='Die unteren Schranken für Krümmung und Steigung kontrollieren den Quotienten.'))
+jump='''<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section>'''
 records={}
-for tag,d,log in [('B12',b,b+'lean.txt'),('V5','docs/rh-green-v5/',b+'v5-types.txt'),('V4','docs/rh-green-v4/','docs/rh-green-v4/lean.txt')]:
+b11='docs/rh-green-v11-b11/'
+for tag,d,log in [('B11',b11,b11+'lean.txt'),('B12',b,b+'lean.txt'),('V5','docs/rh-green-v5/',b+'v5-types.txt'),('V4','docs/rh-green-v4/','docs/rh-green-v4/lean.txt')]:
     types=(src/log).read_text()
     deps=dict(re.findall(r'^DEPS (\S+) \[([^\]]*)\]',(src/d/'lean.txt').read_text(),re.M))
     for f in sorted((src/d).glob('*.lean')):
@@ -125,13 +129,13 @@ for full,(tag,name,k,code,typ,ax,note,url,log,ds) in records.items():
     related=' · '.join(f'<a href="../{slug(d)}">{esc(d)}</a>' for d in dep) or 'Keine direkt referenzierte Deklaration aus diesem Teilregister.'
     evidence=''
     if tag!='V4' and k=='theorem':
-        nano='nanoda.txt' if tag=='B12' else 'nanoda-v5-all.txt'
-        evidence=f' · <a href="{base+b+nano}">Nanoda</a>'
+        nano=(b11 if tag=='B11' else b)+('nanoda.txt' if tag in ('B12','B11') else 'nanoda-v5-all.txt')
+        evidence=f' · <a href="{base+nano}">Nanoda</a>'
     old='proofs/green-'+('v5-'+name if tag=='V5' else name.replace('_','-'))+'.html'
-    earlier=f'<a href="../{old}">Bestehende Detailseite →</a>' if (root/old).exists() else ''
-    page(slug(full),full,f'''<a href="../sektoren.html#register">← Register</a> {earlier}
+    earlier=f' <a href="../{old}">Bestehende Detailseite →</a>' if (root/old).exists() else ''
+    page(slug(full),full,f'''<a href="../sektoren.html#register">← Register</a>{earlier}
 <p class="eyebrow">{tag} · Lean 4 · {k}</p><h1>{esc(name)}</h1><p>{esc(note)}</p>
-{lab if tag=='B12' else ''}<section><h2>Geprüfter Typ</h2><pre>{esc(typ)}</pre>
+{jump+lab if tag=='B11' else lab if tag=='B12' else ''}<section><h2>Geprüfter Typ</h2><pre>{esc(typ)}</pre>
 <p>{related}</p><p>Axiome · {esc(ax)}</p><a href="{url}">Quelle</a> · <a href="{log}">Typenprotokoll</a>{evidence}</section>
 <section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
 <svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
@@ -140,7 +144,7 @@ for full,(tag,name,k,code,typ,ax,note,url,log,ds) in records.items():
 <pre><span id="fragment"></span><span class="now" id="now"></span></pre>
 <details><summary>Vollständige Deklaration</summary><pre id="src">{esc(code)}</pre></details></section>''')
     links.append(f'<a data-group="{tag}" href="{slug(full)}">{tag} · {esc(full)}</a>')
-if len(records)!=189 or any('depends on axioms:' in x[4] or not x[6] for x in records.values()):
+if len(records)!=210 or any('depends on axioms:' in x[4] or not x[6] for x in records.values()):
     raise ValueError('incomplete or merged declaration')
 print('Declarations',len(records))
 files=git('ls-files','-z','*.lean').strip('\0').split('\0')
@@ -152,9 +156,9 @@ page('sektoren.html','Primfaktorsektoren und signierte Momente',f'''
 <span class="eyebrow">Carmen Casu · Lino Casu · B11–B12</span>
 <h1>Wo sich die Vorzeichen<br><span class="gradient-text">aufheben</span></h1>
 <p>Die größten Primfaktoren teilen die Möbius-Summe in zwei Teile. Deren führende Beiträge haben denselben Betrag und entgegengesetzte Vorzeichen. Wie groß ist die Summe danach?</p>
-<p class="limit"><strong>RH bleibt offen.</strong> 22 Lean-Theoreme und vier Definitionen stützen einzelne Schritte. Der Vergleich mit einem Laplace-Integral ist analytisch hergeleitet. Die nötige Abschätzung für die Primzahlsumme fehlt.</p>
+<p class="limit"><strong>RH bleibt offen.</strong> 39 Lean-Theoreme und acht Definitionen stützen einzelne Schritte. Der Vergleich mit einem Laplace-Integral ist analytisch hergeleitet. Die nötige Abschätzung für die Primzahlsumme fehlt.</p>
 <a class="button primary" href="#register">Zum Register</a> <a class="button" href="{base+b}README.md">Herleitung</a>
-{lab}<section><h2>Zwei Fakultäten im Vergleich</h2><div class="pair"><div>
+{lab}{jump}<section><h2>Zwei Fakultäten im Vergleich</h2><div class="pair"><div>
 <label>ℓ = log X<input id="ell" type="range" min="20" max="400" value="100" step="2"></label>
 <label>Ordnung n<input id="order" type="range" min="0" max="50" value="25"></label>
 <output id="stats"></output><p>Die Höhe zeigt log(Majorante)/ℓ. Die Linie bei −0,5 entspricht X⁻¹ᐟ². Werte oberhalb des Ausschnitts werden abgeschnitten.</p></div>
@@ -163,6 +167,6 @@ page('sektoren.html','Primfaktorsektoren und signierte Momente',f'''
 <p>Normierte Beispiele mit B=C₀=K=1. Die Kurven vergleichen Schranken für Koeffizienten. Sie messen keinen arithmetischen Rest.</p></section>
 <article><details><summary>Herleitung und Gegenprobe mit wachsenden Primzahlmengen</summary>{report}</details></article>
 <section id="register"><h2>Beweise und Quellbestand</h2><p>{len(records)} Einzelansichten aus B11–B12, V5 und V4. Zusätzlich alle {len(files)} versionierten Lean-Dateien im Beweisrepo einschließlich Archiv, Fremdquellen und Prüfskripten. Dateitreffer sind keine geprüften Theoreme.</p>
-<p><a href="{base+b}REVIEW.md">Prüfbericht</a> · <a href="green-v5.html">Green-Labor</a> · <a href="provenance.html">Provenienz</a> · <a href="proof-atlas.html">Atlas</a></p>
-<div class="pair"><label>Suche<input type="search" id="find" placeholder="z. B. expansion oder theta"></label><label>Bereich<select id="group"><option value="">Gesamter Bestand</option><option>B12</option><option>V5</option><option>V4</option><option>Datei</option></select></label></div>
+<p><a href="{base+b}REVIEW.md">B12-Prüfbericht</a> · <a href="{base+b11}README.md">B11-Prüfbericht</a> · <a href="green-v5.html">Green-Labor</a> · <a href="provenance.html">Provenienz</a> · <a href="proof-atlas.html">Atlas</a></p>
+<div class="pair"><label>Suche<input type="search" id="find" placeholder="z. B. expansion oder theta"></label><label>Bereich<select id="group"><option value="">Gesamter Bestand</option><option>B11</option><option>B12</option><option>V5</option><option>V4</option><option>Datei</option></select></label></div>
 <output id="count"></output><div class="slist" id="entries">{''.join(links)}</div></section>''')

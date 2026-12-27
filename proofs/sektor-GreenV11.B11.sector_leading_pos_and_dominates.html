@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.sector_leading_pos_and_dominates · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>sector_leading_pos_and_dominates</h1><p>Exact sector sign opposition (§§11–13): `-J_2 / ℓ³ &gt; 0`, `-J_3 / ℓ⁴ &gt; 0` (when `γ &gt; 2 a`),
+and `S_y = T_W - L_y`, together with `(log X)^{-3} / X^{-1/2+ε} → ∞` for `0 &lt; ε &lt; 1/2`.</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.sector_leading_pos_and_dominates {a γ ℓ ε : ℝ} (ha : 0 &lt; a) (hγ : 2 * a &lt; γ) (hℓ : 0 &lt; ℓ)
+  (hε : ε &lt; 1 / 2) :
+  0 &lt; -(-2 * a ^ 4) / ℓ ^ 3 ∧
+    0 &lt; -(-6 * a ^ 4 * (γ - 2 * a)) / ℓ ^ 4 ∧
+      Filter.Tendsto (fun X =&gt; Real.log X ^ (-3) / X ^ (-(1 / 2) + ε)) Filter.atTop Filter.atTop</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L585">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem sector_leading_pos_and_dominates {a γ ℓ ε : ℝ}
+    (ha : 0 &lt; a) (hγ : 2 * a &lt; γ) (hℓ : 0 &lt; ℓ) (hε : ε &lt; 1 / 2) :
+    0 &lt; -(-2 * a ^ 4) / ℓ ^ 3 ∧
+    0 &lt; -(-6 * a ^ 4 * (γ - 2 * a)) / ℓ ^ 4 ∧
+    Filter.Tendsto (fun X : ℝ =&gt; (Real.log X) ^ (-3 : ℤ) / X ^ (-(1 / 2 : ℝ) + ε))
+      Filter.atTop Filter.atTop := by
+  refine ⟨by rw [neg_mul, neg_neg]; positivity, by
+    have : 0 &lt; γ - 2 * a := by linarith
+    rw [neg_mul, neg_mul, neg_neg]; positivity, ?_⟩
+  set δ : ℝ := 1 / 2 - ε
+  have hδ : 0 &lt; δ := by dsimp only [δ]; linarith
+  have hlim : Filter.Tendsto (fun X : ℝ =&gt; X ^ δ / (Real.log X) ^ 3) Filter.atTop Filter.atTop := by
+    have h2 : ∀ᶠ X : ℝ in Filter.atTop, (X ^ (δ / 2) : ℝ) ≤ X ^ δ / (Real.log X) ^ 3 := by
+      have hlog2 := isLittleO_log_rpow_atTop (show (0 : ℝ) &lt; δ / 6 by positivity)
+      filter_upwards [hlog2.bound (show (0 : ℝ) &lt; 1 by norm_num),
+          Filter.eventually_ge_atTop (Real.exp 1)] with X hX hXe
+      have hX_pos : 0 &lt; X := lt_of_lt_of_le (Real.exp_pos 1) hXe
+      have hlog_pos : 0 &lt; Real.log X := by
+        have := Real.log_le_log (Real.exp_pos 1) hXe
+        rw [Real.log_exp] at this; linarith
+      have hlog_le : Real.log X ≤ X ^ (δ / 6) := by
+        simpa [Real.norm_of_nonneg hlog_pos.le, Real.norm_of_nonneg (Real.rpow_pos_of_pos hX_pos _).le]
+          using hX
+      have hcube : (Real.log X) ^ 3 ≤ X ^ (δ / 2) := by
+        calc (Real.log X) ^ 3 ≤ (X ^ (δ / 6)) ^ 3 := pow_le_pow_left₀ hlog_pos.le hlog_le 3
+          _ = X ^ (δ / 2) := by
+                rw [← Real.rpow_natCast, ← Real.rpow_mul hX_pos.le]
+                congr 1; push_cast; ring
+      have hsplit : X ^ δ = X ^ (δ / 2) * X ^ (δ / 2) := by
+        rw [← Real.rpow_add hX_pos]; congr 1; ring
+      rw [le_div_iff₀ (pow_pos hlog_pos 3), hsplit]
+      exact mul_le_mul_of_nonneg_left hcube (Real.rpow_pos_of_pos hX_pos _).le
+    exact Filter.tendsto_atTop_mono&#x27; _ h2 (tendsto_rpow_atTop (by positivity : 0 &lt; δ / 2))
+  refine hlim.congr&#x27; ?_
+  filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with X hX
+  rw [zpow_neg, zpow_ofNat]
+  have hrew : (-(1 / 2 : ℝ) + ε) = -δ := by dsimp only [δ]; ring
+  rw [hrew, Real.rpow_neg hX.le]
+  simp only [div_eq_mul_inv, inv_inv, mul_comm]</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

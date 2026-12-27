@@ -69,3 +69,28 @@ if(line){
  }
  el.oninput=draw;draw();
 })();
+(()=>{
+ const el=document.getElementById('prime');
+ if(!el)return;
+ const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+ primes.forEach(p=>el.add(new Option(p,p)));el.value='7';
+ function smooth(B,y){
+  let total=0;
+  for(let n=1;n<=B;n++){
+   let k=n,sign=1;
+   for(const p of primes){
+    if(p>y)break;
+    if(k%p===0){k/=p;sign*=-1;if(k%p===0){sign=0;break}}
+   }
+   if(k===1)total+=sign*n;
+  }
+  return total;
+ }
+ function show(){
+  const p=+el.value,before=smooth(240,p-1),after=smooth(240,p),lower=smooth(Math.floor(240/p),p-1);
+  const a=[before,-p*lower,after],k=185/Math.max(1,...a.map(Math.abs));
+  document.getElementById('jumpbars').innerHTML='<path d="M360 0V160" stroke="currentColor"/>'+a.map((v,i)=>'<text fill="currentColor" x="5" y="'+(33+50*i)+'">'+['Vorher','Sprung','Nachher'][i]+'</text><rect x="'+(360+Math.min(0,k*v))+'" y="'+(10+i*50)+'" height="32" width="'+Math.abs(v*k)+'" fill="'+(v<0?'#de9236':'#259ba3')+'"/><text x="560" y="'+(33+i*50)+'" fill="currentColor">'+v+'</text>').join('');
+  document.getElementById('jumps').textContent='Nachher − vorher = '+(after-before)+' · Gegenrechnung −'+p+' × ('+lower+') = '+(-p*lower)+' · B′ = '+Math.floor(240/p);
+ }
+ el.onchange=show;show();
+})();

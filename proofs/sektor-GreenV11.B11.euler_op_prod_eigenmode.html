@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV11.B11.euler_op_prod_eigenmode · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a>
+<p class="eyebrow">B11 · Lean 4 · theorem</p><h1>euler_op_prod_eigenmode</h1><p>Eigenmode formula `(B11.2)`:
+`(∏_{p ∈ P} E_p)(X^λ) = (∏_{p ∈ P} (1 - p^{-1-λ})) X^λ` for `X &gt; 0` and positive `P`.</p>
+<section><h2>Ein Primfaktor kommt hinzu</h2><p>Für B = 240 und X = 192 prüfen wir den Sprung im endlichen Modell W(v) = v². Die Skala rechts ist X/p und die Summengrenze ist ⌊B/p⌋. Durch Multiplikation mit X² wird jeder Beitrag ganzzahlig.</p>
+<label>Neue Primzahl p<select id="prime"></select></label><svg viewBox="0 0 640 160" id="jumpbars" role="img" aria-label="Vorher, Sprung und nachher in Einheiten von X hoch minus zwei"></svg><output id="jumps"></output>
+<p>Diese unabhängige Rechenprobe verwendet ein Polynom als Testfunktion. Für das Forschungsfenster darunter bleibt der Schnitt y = √(RX) fest vorgegeben.</p></section><section><h2>Die Sektoren ausrechnen</h2><p>Das Fenster ist die Ableitung der vierfachen Faltung auf der logarithmischen Skala. Jeder Balken zeigt μ(n)W(n/X)/n. Türkis steht für kleine, Orange für große Primfaktoren. Die Nulllinie trennt die Vorzeichen.</p>
+<label>Skala X<input id="scaleX" type="range" min="16" max="800" value="256"></label>
+<svg id="terms" role="img" aria-label="Vorzeichen der einzelnen Möbius-Summanden" viewBox="0 0 640 195"></svg>
+<output id="sums"></output><p>Endliche Gleitkommarechnung. Die vertikale Skala passt sich dem größten Beitrag an. Die Rechnung prüft keine asymptotische Schranke.</p></section><section><h2>Geprüfter Typ</h2><pre>GreenV11.B11.euler_op_prod_eigenmode (P : Finset ℕ) (hP : ∀ p ∈ P, 1 ≤ p) (lam : ℂ) {X : ℝ} (hX : 0 &lt; X) :
+  GreenV11.B11.eulerOpProd P (fun t =&gt; ↑t ^ lam) X = (∏ p ∈ P, (1 - ↑p ^ (-1 - lam))) * ↑X ^ lam</pre>
+<p><a href="../proofs/sektor-GreenV11.B11.eulerOpProd.html">GreenV11.B11.eulerOpProd</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/DeterministicPrimeSplit.lean#L72">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/lean.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/c0cec40b2a1c90113ca4d3fd8ff8a1a69cb68dbd/docs/rh-green-v11-b11/nanoda.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem euler_op_prod_eigenmode (P : Finset ℕ) (hP : ∀ p ∈ P, 1 ≤ p) (lam : ℂ)
+    {X : ℝ} (hX : 0 &lt; X) :
+    eulerOpProd P (fun t =&gt; (t : ℂ) ^ lam) X =
+      (∏ p ∈ P, (1 - (p : ℂ) ^ (-1 - lam))) * (X : ℂ) ^ lam := by
+  have hterm : ∀ S ∈ P.powerset,
+      ((-1 : ℂ) ^ S.card / ((∏ p ∈ S, p : ℕ) : ℂ)) * ((X / ((∏ p ∈ S, p : ℕ) : ℝ) : ℝ) : ℂ) ^ lam =
+        (∏ p ∈ S, (-(p : ℂ) ^ (-1 - lam))) * (X : ℂ) ^ lam := by
+    intro S hS
+    have hSpos : ∀ p ∈ S, 1 ≤ p := fun p hp =&gt; hP p (Finset.mem_powerset.mp hS hp)
+    have hprod_pos : (0 : ℝ) &lt; ((∏ p ∈ S, p : ℕ) : ℝ) := by
+      exact_mod_cast Finset.prod_pos fun p hp =&gt; hSpos p hp
+    have hprod_ne : ((∏ p ∈ S, p : ℕ) : ℂ) ≠ 0 := by exact_mod_cast hprod_pos.ne&#x27;
+    have hdiv : ((X / ((∏ p ∈ S, p : ℕ) : ℝ) : ℝ) : ℂ) ^ lam =
+        ((∏ p ∈ S, p : ℕ) : ℂ) ^ (-lam) * (X : ℂ) ^ lam := by
+      rw [show ((∏ p ∈ S, p : ℕ) : ℂ) = (((∏ p ∈ S, p : ℕ) : ℝ) : ℂ) by push_cast; rfl,
+          Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr (div_pos hX hprod_pos).ne&#x27;),
+          Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hprod_pos.ne&#x27;),
+          Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hX.ne&#x27;),
+          ← Complex.exp_add, ← Complex.ofReal_log (div_pos hX hprod_pos).le,
+          ← Complex.ofReal_log hprod_pos.le, ← Complex.ofReal_log hX.le,
+          Real.log_div hX.ne&#x27; hprod_pos.ne&#x27;]
+      congr 1; push_cast; ring
+    have hcpow_prod : ∀ T : Finset ℕ, (∀ p ∈ T, 1 ≤ p) →
+        ∏ p ∈ T, (-(p : ℂ) ^ (-1 - lam)) =
+          (-1 : ℂ) ^ T.card * ((∏ p ∈ T, p : ℕ) : ℂ) ^ (-1 - lam) := by
+      intro T hT
+      induction T using Finset.cons_induction with
+      | empty =&gt; simp
+      | cons p t hp ih =&gt;
+          have hp1 : 1 ≤ p := hT p (Finset.mem_cons_self _ _)
+          have ht1 : ∀ q ∈ t, 1 ≤ q := fun q hq =&gt; hT q (Finset.mem_cons_of_mem hq)
+          have hp_pos : (0 : ℝ) &lt; (p : ℝ) := by exact_mod_cast hp1
+          have ht_pos : (0 : ℝ) &lt; ((∏ q ∈ t, q : ℕ) : ℝ) := by
+            exact_mod_cast Finset.prod_pos fun q hq =&gt; ht1 q hq
+          rw [Finset.prod_cons, ih ht1, Finset.card_cons, pow_succ&#x27;, Finset.prod_cons]
+          have hmul : (p : ℂ) ^ (-1 - lam) * ((∏ q ∈ t, q : ℕ) : ℂ) ^ (-1 - lam) =
+              ((p * ∏ q ∈ t, q : ℕ) : ℂ) ^ (-1 - lam) := by
+            rw [show (p : ℂ) = ((p : ℝ) : ℂ) by push_cast; rfl,
+                show ((∏ q ∈ t, q : ℕ) : ℂ) = (((∏ q ∈ t, q : ℕ) : ℝ) : ℂ) by push_cast; rfl,
+                show ((p * ∏ q ∈ t, q : ℕ) : ℂ) = (((p : ℝ) * ((∏ q ∈ t, q : ℕ) : ℝ) : ℝ) : ℂ) by push_cast; rfl,
+                Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hp_pos.ne&#x27;),
+                Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr ht_pos.ne&#x27;),
+                Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr (mul_pos hp_pos ht_pos).ne&#x27;),
+                ← Complex.exp_add, ← Complex.ofReal_log hp_pos.le,
+                ← Complex.ofReal_log ht_pos.le, ← Complex.ofReal_log (mul_pos hp_pos ht_pos).le,
+                Real.log_mul hp_pos.ne&#x27; ht_pos.ne&#x27;]
+            congr 1; push_cast; ring
+          calc (-(p : ℂ) ^ (-1 - lam)) * ((-1 : ℂ) ^ t.card * ((∏ q ∈ t, q : ℕ) : ℂ) ^ (-1 - lam))
+              = (-1 : ℂ) * (-1 : ℂ) ^ t.card *
+                  ((p : ℂ) ^ (-1 - lam) * ((∏ q ∈ t, q : ℕ) : ℂ) ^ (-1 - lam)) := by ring
+            _ = (-1 : ℂ) * (-1 : ℂ) ^ t.card * ((p * ∏ q ∈ t, q : ℕ) : ℂ) ^ (-1 - lam) := by
+                  rw [hmul]
+    have hcomb : ((∏ p ∈ S, p : ℕ) : ℂ)⁻¹ * ((∏ p ∈ S, p : ℕ) : ℂ) ^ (-lam) =
+        ((∏ p ∈ S, p : ℕ) : ℂ) ^ (-1 - lam) := by
+      rw [← Complex.cpow_neg_one _, ← Complex.cpow_add _ _ hprod_ne]
+      congr 1
+    rw [hdiv, div_eq_mul_inv, mul_assoc, ← mul_assoc _ _ ((X : ℂ) ^ lam), hcomb,
+        hcpow_prod S hSpos, mul_assoc]
+  rw [eulerOpProd, Finset.sum_congr rfl hterm, ← Finset.sum_mul]
+  congr 1
+  have hprod_expand : ∏ p ∈ P, (1 + (-(p : ℂ) ^ (-1 - lam))) =
+      ∑ S ∈ P.powerset, ∏ p ∈ S, (-(p : ℂ) ^ (-1 - lam)) :=
+    Finset.prod_one_add P
+  simpa [sub_eq_add_neg] using hprod_expand.symm</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

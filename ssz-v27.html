@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V27 · Gerichtete Geometrie, Bindung und Plateau</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
+<script defer src="assets/js/site.js?v=20261222.3"></script>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="assets/css/sektoren.css">
+<style>.sektor table{display:block;min-width:0;max-width:100%;overflow:auto}.sektor td,.sektor th{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}.sektor section{scroll-margin-top:7rem}.sektor summary{cursor:pointer}.sektor input{width:100%}.sektor output{font-variant-numeric:tabular-nums}</style>
+<script defer src="assets/js/v27.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tests.html">Tests</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><p class="eyebrow">Forschungsbericht · SSZ V27</p>
+<nav aria-label="Kapitel"><a href="#modell">Modellvergleich</a> · <a href="#plateau">Plateau</a> · <a href="#metrik">Metrik und Bahnen</a> · <a href="#pruefung">Nachweise</a></nav>
+<section id="modell"><h1>SSZ V27 · Gerichtete Geometrie, Bindung und Plateau</h1>
+<p><strong>Carmen Casu und Lino Casu</strong> sind die menschlichen Ideengeber der dokumentierten Forschungsansätze. KI-Systeme dienten der Forschungs- und Formalisierungsassistenz. V27 trennt die Modellversionen, eine analytische Beweisvorlage und die Konsequenzen der im Portal festgelegten Metrik. Keine empirische Bestätigung, kein Fit, keine Prioritätsbehauptung.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/PLATEAU.md">Analytischer Plateau-Beweisentwurf</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/METRIK.md">Metrik und Bahnstruktur</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/REVIEW.md">Prüfbericht</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/lean.txt">Lean-Typen</a></p>
+<h2>1 · Warum die ursprünglichen Ziele nicht gemeinsam erfüllbar sind</h2>
+<p>Im <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean">historischen Typ M0</a> bedeutet die Testklasse ContDiff ℝ ⊤ in dieser Mathlib-Version analytisch. Eine analytische Funktion mit kompaktem Träger auf dem zusammenhängenden Raum ℝ³ verschwindet identisch. Folglich prüft die schwache Gleichung nur 0=0. Sie erzwingt keine Beziehung zwischen Profil und eingetragenem Gradienten.</p>
+<p>Wähle deshalb ein nichttriviales glattes kompaktes f, skaliere seine Amplitude mit exp(−3t/2) und setze y=−t auf seinem Träger, außerhalb mit kompaktem Auslauf. In M0 sind die eingetragenen Gradienten null zulässig. Die gewichtete Norm wächst wie exp(t), das gewichtete Potential fällt höchstens wie exp(−t), die beiden Feldenergien sind null. Damit ist das quartische Infimum ebenfalls null. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27History.lean">V27History.lean</a> bindet den unbeschränkten Kollaps und die <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/abdeckung/dossiers/beweisversuche/M0/B02_widerlegung.lean">formale Widerlegung von T06</a> ein. Das historische Tor und sämtliche archivierten Erklärungen bleiben erhalten.</p>
+<p>Die <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean">produktive Fassung M1</a> prüft gegen glatte kompakt getragene Funktionen mit ContDiff ℝ ∞. Die Namenräume sind getrennt. Die acht Anschlüsse in <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Targets.lean">V27Targets.lean</a> haben die vollständigen M1-Typen ohne Zusatzprämissen. Sie verwenden existierende Beweise. Sie sind keine acht neuen Grundlagenbeweise und kein erfolgreicher Durchlauf des historischen M0-Tors.</p>
+<table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>M1-Beleg</th>
+<th>Geltungsbereich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01 flache Schwelle</td>
+<td>M1FlatThreshold</td>
+<td>Minimum auch am kritischen Wert, keines darunter</td>
+</tr>
+<tr>
+<td>T02 Kollaps</td>
+<td>M1T02</td>
+<td>jedes Q&gt;0, Infimum null ohne Minimum</td>
+</tr>
+<tr>
+<td>T03 und T05</td>
+<td>M1CapClosure</td>
+<td>Existenz und Kompaktheit für positive Kappe und Ladung</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>M1FlatClosure</td>
+<td>flache Kompaktheit gemäß Originaltyp der Korrektur</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>M1MorreyMixed und M1T06Schranke</td>
+<td>strikt positive explizite Untergrenze</td>
+</tr>
+<tr>
+<td>T07 und T08</td>
+<td>M1T08Closure</td>
+<td>Existenz und Kompaktheit für hinreichend kleine positive Ladung</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>M1PlateauDeficit und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Plateau.lean">V27Plateau</a></td>
+<td>neues analytisches Argument, formaler Abschluss offen</td>
+</tr>
+</tbody>
+</table>
+<p>Die Nummern richten sich nach den Dossiers. Maßgeblich sind stets die Zielnamen. T09 steht separat vom achtteiligen historischen Gate.</p>
+<h2>2 · Echte Profile und Energien in M1</h2>
+<p>Schreibe ρ=|f|², m⋆²=m²−λ&gt;0 und V(s)=m⋆²s+(λ/b)log(1+bs), mit m,λ,b,G,ℓ&gt;0. Dann m⋆²s≤V(s)≤m²s für s≥0. Für die zwei reellen Komponenten von f gilt f∈H¹. Das reelle Feld y liegt in L⁶ mit schwachem Gradienten in L². Alle geforderten Energieintegrale müssen endlich sein, J muss positiv sein.</p>
+<pre><code>J = ∫ exp(−4y)ρ,   T = ∫ |∇f|²,   U = ∫ exp(−2y)V(ρ)
+W₂ = ∫ |∇y|²/(8πG),   W₄ = ℓ²∫ exp(2y)|∇y|⁴/(8πG)
+E₂ = Q²/(4J)+T+U+W₂,   E₄ = E₂+W₄.
+</code></pre>
+<p><strong>Kollaps.</strong> Wähle ψ glatt, kompakt getragen und nicht null, χ glatt, kompakt, 0≤χ≤1 und gleich eins auf dem Träger von ψ. Für r=exp(−L), f=ψ(x/r), y=−Lχ(x/r) sind alle Zulässigkeitsbedingungen direkt erfüllt. Die Substitution x=rξ gibt</p>
+<pre><code>J = exp(L) ∫ |ψ|²,    T = exp(−L) ∫ |∇ψ|²,
+U = exp(−L) ∫ V(|ψ|²),   W₂ = L² exp(−L) ∫ |∇χ|²/(8πG).
+</code></pre>
+<p>Damit fällt E₂ gegen null, während der Ladungsterm für jedes einzelne zulässige Paar positiv ist. Die Skalen- und Zulässigkeitssätze stehen in M1T02.</p>
+<p><strong>Quartische Untergrenze.</strong> Mit z=exp(y/2) gilt exp(2y)|∇y|⁴=16|∇z|⁴. Für h=(1−z)₊ gilt |∇h|≤|∇y|/2 und |∇h|⁴≤exp(2y)|∇y|⁴/16. Die schwache Kettenregel folgt hier aus der global Lipschitz-stetigen abgeschnittenen Funktion. Zudem h≤|y|/2. Durch Mittelung auf einer Kugel vom Radius r sind der Mittelwert durch C r^(−1/2)‖h‖₆ und die Abweichung durch C r^(1/4)‖∇h‖₄ beschränkt. Optimierung und Sobolev ergeben ‖h‖∞³≤C‖∇h‖₂‖∇h‖₄². Dies erklärt die Skala. Die konkrete Konstante folgt aus der strengeren vorhandenen M1-Beweiskette mit ihrer glatten Majorante. Unterhalb E₀ ist z≥1/2 fast überall, also U≥m⋆²J/16. Minimierung von Q²/(4J)+m⋆²J/16 ergibt</p>
+<pre><code>inf E₄ ≥ min{ℓ/(288√3 G), m⋆ Q/4} &gt; 0.
+</code></pre>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Bounds.lean">V27Bounds.lean</a> prüft den vollständigen Infimumstyp einschließlich der expliziten Konstante.</p>
+<p><strong>Strikte Bindung.</strong> Wähle ∫|ψ|²=Q/(2m) und setze f=R^(−3/2)ψ(x/R), y=−αχ(x/R)/R. Dann J=exp(4α/R)Q/(2m), T=R⁻²∫|∇ψ|² und U≤exp(2α/R)mQ/2. Mit C_G=∫|∇χ|²/(8πG)&gt;0 erhält man W₂=C_G α²/R und W₄≤ℓ²α⁴∫|∇χ|⁴/(8πG R⁵). Für festes α liefert Taylor</p>
+<pre><code>E₄ ≤ mQ + (C_G α²−mQα)/R + O(R⁻²).
+C_G α²−mQα = C_G(α−mQ/(2C_G))²−m²Q²/(4C_G).
+</code></pre>
+<p>Die Wahl α=mQ/(2C_G) minimiert den führenden Koeffizienten. Für großes R gilt auch α/R&lt;cap. Damit sind beide strikten Tests erfüllt. Im Kappenmodell folgt aus y≥−cap zusätzlich U≥m⋆² exp(−2cap)J und somit E₂≥m⋆ exp(−cap)Q. Die quadratische Optimierung und die Bindungsaussagen sind formal geprüft. Die konkreten früheren Testfamilien werden unverändert importiert. Bindung allein beweist keine Existenz.</p></section><section id="plateau"><h2>T09 · Ein innerer Vergleich und ein äußerer Massenterm</h2>
+<p><strong>Analytischer Beweisentwurf für M1.</strong> Dieser Text liefert ein Argument für beide Restprämissen des vorhandenen Satzes <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauDeficit.lean">finitePlateauTarget_iff</a>. Es ist kein Lean-Zertifikat von FinitePlateauTarget und wurde nicht extern begutachtet. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Plateau.lean">V27Plateau.lean</a> prüft die skalaren Schritte und den Anschluss unter offengelegten Voraussetzungen.</p>
+<p>Verwendet werden die <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/README.md">Definitionen aus V27</a>, die üblichen Sobolev-, Morrey- und lokalen Rellich-Sätze in drei Dimensionen sowie Hardy–Littlewood und Pólya–Szegő in der <a href="https://www.math.utoronto.ca/almut/rearrange.pdf">Darstellung von Burchard</a>. Für homogene Räume werden positive Abschneidungen oberhalb eines Niveaus ε benutzt. Diese haben endliches Trägermaß nach L⁶-Kontrolle. Zusätzliche obere Abschneidung und Grenzübergang liefern die homogenen Versionen. Alle punktweisen Aussagen zu schwachen Feldern gelten für geeignete Vertreter oder fast überall.</p>
+<h3>1 · Vergleich mit einem singulären inneren Profil</h3>
+<p>Schreibe W=W₂+W₄, H=T+U+W, e(Q)=inf E₄ und E⋆=sup_{Q&gt;0} e(Q). Die vorhandenen M1-Sätze liefern 0&lt;E⋆&lt;∞, Monotonie und Stetigkeit von e sowie e(Q)&lt;mQ. Die beiden verbleibenden Aufgaben sind ein uniformes oberes Limit für 4J(E⋆−H) und die Existenz eines Minimums für e(Q)&lt;E⋆.</p>
+<p>Eine rein globale Forderung κr(E⋆−W)≤exp(2y) für alle Radien kann nicht stimmen. Schon y=0 mit E⋆&gt;0 widerlegt sie im Unendlichen. Außerdem dürfen Punktwerte nicht beliebig für Äquivalenzklassen vorgeschrieben werden. Wir verwenden die radiale Abschätzung nur im Inneren.</p>
+<p>Für beliebiges zulässiges y mit d=E⋆−W(y)&gt;0 setze t=(−y)₊, bilde die symmetrisch fallende Umordnung t* und schreibe Y=−t*, Z=exp(Y/2). Die Abschneidung erhöht W nicht. Pólya–Szegő wird getrennt auf t für den quadratischen und auf 1−exp(−t/2) für den quartischen Term angewandt. Die letztere Funktion ist monoton in t, ihre Umordnung ist 1−Z. Damit ist W(Y)≤W(y), und Z wächst radial. Die Materie wird in diesem Schritt überhaupt nicht verändert.</p>
+<p>Für r&gt;0 ersetze Y im Ball durch Y(r)+log(s/r), s=|x|. Die Spuren stimmen an der Kugel überein. Das neue Feld ist in L⁶, sein Gradient im Inneren hat Betrag 1/s und ist in L². Der isolierte Punkt erzeugt keinen schwachen Randterm, da s²|log s|→0. Die exakten inneren Kosten sind</p>
+<pre><code>W₂ innen = r/(2G),      W₄ innen = ℓ² Z(r)⁴/(2Gr).
+</code></pre>
+<p>Tatsächlich ist exp(2Y_neu)=Z(r)⁴(s/r)². Dieses neue Feld allein liefert eine obere Schranke für E⋆. Wähle für jedes feste Q einen nichttrivialen glatten Materiebuckel ψ(x/ε) mit Träger im Ring ε&lt;|x|&lt;2ε&lt;r. Dann J ist eine positive Konstante mal ε⁻¹, T und U sind O(ε). Die Profile erfüllen alle Integrabilitätsforderungen einzeln. Nach ε→0 ist e(Q)≤W(Y_neu) für jedes Q. Erst jetzt wird das Supremum gebildet. Da die entfernte innere Energie nichtnegativ war, gilt</p>
+<pre><code>2Gd ≤ r + ℓ² Z(r)⁴/r.
+</code></pre>
+<h3>2 · Defizit ohne globale Hardy-Hülle</h3>
+<p>Für r≤Gd folgt Z(r)⁴≥Gdr/ℓ². Für r≥Gd liefert die Monotonie Z(r)⁴≥G²d²/ℓ². Damit gelten zwei verschiedene Schranken</p>
+<pre><code>innen    d² Z⁻⁸ ≤ ℓ⁴/(G²r²),
+außen    d² Z⁻⁸ ≤ (ℓ²/G²) Z⁻⁴.
+</code></pre>
+<p>Setze B=ℓ²/G², A=ℓ⁴/G² und R_y=(d² exp(−4y)−B exp(−2y))₊. Aus dem Außenvergleich und Z≤1 folgt d²≤B. Deshalb verschwindet R_y für y≥0. Als Funktion von t ist der positive Teil monoton wachsend, weil (d²v²−Bv)₊ für v≥1 ab seinem positiven Ast wächst. Seine Umordnung ist daher (d²Z⁻⁸−BZ⁻⁴)₊≤A/r². Bei d²=B ist das Nullniveau weiterhin unschädlich. Man kann alle Vergleiche zunächst mit beschränkten Abschneidungen durchführen.</p>
+<p>Nur dieser positive Überschuss wird umgeordnet. Insbesondere wäre es falsch, eine Abnahme des gewichteten Potentials bei gemeinsamer Umordnung vorauszusetzen. Hardy–Littlewood, die dreidimensionale Hardy-Ungleichung und Pólya–Szegő für |f| ergeben</p>
+<pre><code>d²J ≤ B∫ exp(−2y)ρ + ∫ R_y ρ
+    ≤ (B/m⋆²) U + A∫ (|f|*)²/r²
+    ≤ (B/m⋆²) U + 4A T ≤ C(T+U),
+C = max{ℓ²/(G²m⋆²), 4ℓ⁴/G²}.
+</code></pre>
+<p>Hier gilt |∇|f||²≤|∇Re f|²+|∇Im f|². Die Hardy-Konstante 4 folgt auf glatten Testfunktionen durch Integration von div(x/r²)=1/r² und Cauchy–Schwarz, dann durch Dichte. Aus 4a(d−a)≤d² für a=T+U&gt;0 folgt 4J(E⋆−H)≤C. Bei d≤0 ist die Aussage direkt klar. Somit e(Q)=E⋆ für Q≥√C. Dies gibt eine obere Schranke für die kritische Ladung, keinen exakten Wert.</p>
+<h3>3 · Gleichmäßige Feldgrenzen unterhalb des Plateaus</h3>
+<p>Fixiere e(Q)<E⋆ und eine minimierende Folge, nach Weglassen endlich vieler Terme mit E₄≤E⋆−δ für ein festes δ>0. Dann d≥δ, die L⁶-Norm von y ist nach Sobolev beschränkt. Mit z=exp(y/2) ist ∫|∇z|⁴ gleichmäßig beschränkt. Für die obere Schranke verwende zunächst min(z,N) mit N≥1. Der schwache Kettensatz gilt für diese Lipschitz-Abschneidung. Die Morrey-Oszillation auf Einheitsbällen ist unabhängig von N beschränkt. In jedem solchen Ball gibt es wegen der L⁶-Schranke einen Punkt mit |y| beschränkt. Daraus folgt eine gleichmäßige obere Schranke für z und für y.</p>
+<p>Für die untere Schranke verwende erneut Z. Auf 0&lt;r≤Gδ gilt Z(r)≥c r^(1/4) mit c=(Gδ/ℓ²)^(1/4). Andererseits ist ∫₀^∞ |Z′|⁴ r² dr gleichmäßig beschränkt. Für Z₀=Z(0+) und F=Z−Z₀ folgt</p>
+<pre><code>∫₀ᴸ F⁴/r² dr ≤ 4⁴ ∫₀ᴸ |Z′|⁴ r² dr.
+</code></pre>
+<p>Denn Hölder liefert F(r)⁴/r≤27∫₀ʳ |Z′|⁴s²ds→0. Partielle Integration mit −1/r, Weglassen des nichtpositiven oberen Randterms und Hölder liefern die Behauptung, zunächst auf [ε,L] mit verschwindendem unterem Randterm. Wäre Z₀ beliebig klein, so wäre F(r)≥c r^(1/4)/2 auf [(2Z₀/c)⁴,Gδ]. Dann divergierte die linke Seite mindestens logarithmisch. Somit ist Z₀ gleichmäßig positiv. Gleichverteilung überträgt dies auf die wesentliche untere Schranke des ursprünglichen z.</p>
+<p>Jetzt sind y in L∞ und ∇y in L⁴ gleichmäßig beschränkt. Die Gewichte sind beidseitig beschränkt. Die Energiekontrolle und V≥m⋆²ρ liefern eine H¹-Schranke für f. J ist nach oben und wegen Q&gt;0 auch weg von null beschränkt.</p>
+<h3>4 · Kompaktheit und strikte Ladungsteilung</h3>
+<p>Würde jede Einheitskugel verschwindende L²-Masse tragen, dann ginge f in Lᵖ für 2&lt;p&lt;6 gegen null. Konkret summiert man die lokale Schranke ∫|f|^(10/3)≤‖f‖₂^(4/3)‖f‖₆² über Einheitswürfel mit lokaler Sobolev-Abschätzung und interpoliert. Die Gewichtskorrekturen sind O(‖y‖₆‖f‖_(12/5)²), weil die Exponentialfunktionen auf dem beschränkten Wertebereich Lipschitz sind. Der Potentialfehler gegenüber m²ρ ist O(ρ²) nach der logarithmischen Formel. Damit wäre E₄≥mQ−o(1), im Widerspruch zur strikten Bindung.</p>
+<p>Nach Translation und Teilfolgenwahl erhalten wir f≠0 schwach in H¹ und stark lokal in L², y lokal gleichmäßig durch Morrey und die Gradienten schwach in L² und L⁴. Der Grenzwert u ist zulässig durch schwache Unterhalbstetigkeit und die Feldschranken. Schreibe J_n→j, J(u)=j₀∈(0,j], q=Qj₀/j.</p>
+<p>Zum Ausschluss von Restmasse wähle Radien R_n→∞ so langsam, dass die J-Masse in B_(2R_n) und B_(R_n) je gegen j₀ geht. Dies gelingt diagonal aus lokaler Konvergenz. Für den Außenanteil multipliziere beide Felder mit einer Abschneidung zwischen 0 und 1, null bis R_n, eins ab 2R_n, Ableitung O(1/R_n). Die Radien können so gewählt werden, dass zusätzlich die Ringintegrale von</p>
+<pre><code>|f_n|² + |∇f_n|² + |y_n|⁶ + |∇y_n|² + |∇y_n|⁴
+</code></pre>
+<p>gegen null gehen. Wähle dazu im k-ten Schritt k disjunkte dyadische Ringe ab Radius k, verlange die lokale Konvergenz an allen endlich vielen Rändern bis auf 1/k und nimm den Ring mit kleinstem Integral. Der Abschneidefehler für ∇y in L² wird durch eine Konstante mal (∫_Ring |y|⁶)^(1/3) kontrolliert, in der vierten Potenz durch O(1/R_n) dank L∞. Die übrigen Ringkosten verschwinden direkt. Lokale Unterhalbstetigkeit auf jedem festen Ball, dann Ausschöpfung, liefert für den Außenanteil v_n</p>
+<pre><code>J(v_n)→j−j₀,      liminf H(u_n) ≥ H(u)+liminf H(v_n).
+</code></pre>
+<p>Für j₀<j ist der Außenanteil schließlich zulässig. Da q²/(4j₀)+(Q−q)²/(4(j−j₀))=Q²/(4j), folgt e(Q)≥E_q(u)+e(Q−q). Für λ>1 ersetze f durch √λ f und die Ladung durch λq. Der Ladungsterm und T skalieren linear, W bleibt fest, und V(λρ)&lt;λV(ρ) auf ρ&gt;0 wegen des strikt konkaven Logarithmus. Also e(Q)&lt;(Q/q)E_q(u) für das feste, nichttriviale u. Andererseits folgt durch Infimumbildung e(Q)≤Q e(Q−q)/(Q−q). Addition widerspricht der Zerlegung. Hier wird keine strikte Ungleichung unzulässig durch ein Infimum gezogen.</p>
+<p>Somit j=j₀. Unterhalbstetigkeit liefert ein Minimum. Die verschwindende J-Restmasse und die untere Gewichtsschranke geben starke L²-Konvergenz von f. Die nichtnegativen, einzeln unterhalbstetigen Energieteile erreichen nun jeweils ihren Grenzwert. Normkonvergenz und schwache Konvergenz geben starke L²-Konvergenz beider Gradienten. Für den quartischen Anteil konvergiert exp(y_n/2)∇y_n schwach in L⁴ durch lokale Gleichmäßigkeit und Dichte, dann stark durch Normkonvergenz. Mit den uniformen inversen Gewichten folgt auch starke L⁴-Konvergenz der Feldgradienten. Für jede Zerlegung in zwei positive Ladungen unterhalb des Plateaus sind beide Teilminima erreicht. Die strikte Skalierung auf diesen Minimierern liefert strikte Subadditivität.</p>
+<h3>5 · Konsequenz und Grenze</h3>
+<p>Definiere Q⋆ als Infimum der positiven Ladungen mit e(Q)=E⋆. Stetigkeit, Monotonie, strikte Bindung und §2 ergeben E⋆/m&lt;Q⋆≤√C. Oberhalb Q⋆ kann kein globales Minimum existieren, weil dasselbe Profil bei Q⋆ einen strikt kleineren Ladungsterm hätte. Am Endpunkt selbst stellt der Zieltyp keine Existenzforderung. Diese Argumentation betrifft ausschließlich M1. Offen bleiben die unabhängige Prüfung und die vollständige Lean-Übertragung insbesondere von Umordnung, innerem Ersatz, logarithmischer Schranke und Ringauswahl.</p></section><section id="metrik"><h2>Vom gerichteten Zeitvergleich zur Bahnstruktur</h2>
+<h3>1 · Richtung und Normierung</h3>
+<p>Für positive Faktoren Fᵢ=1+Ξᵢ und Fₐ=1+Ξₐ setze q=log F und D=exp(−q). Bei gleicher Referenzzeit ist das Verhältnis der inneren zur äußeren Uhrenrate Dᵢ/Dₐ=exp(qₐ−qᵢ). Allgemein bestimmen zwei positive gerichtete Zeiten a,b die Rapidität η=log(a/b)/2 und β=tanh η=(a−b)/(a+b). Die Euler-Darstellung exp(iθ)=sech η+i tanh η wählt cos θ&gt;0. Multiplikation der Verhältnisse addiert die Rapiditäten und liefert (β₁+β₂)/(1+β₁β₂). Die Winkel θ addieren sich dabei im Allgemeinen nicht. Eine gemeinsame Skalierung bleibt unsichtbar. Erst T=2ab/(a+b) liefert a=T/(1−β), b=T/(1+β). <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Geometry.lean">Geometrie in Lean</a></p>
+<h3>2 · Vier Phasen und drei Messwege</h3>
+<p>Staple die Zeilen (1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1) als Matrix U. Für J=UL sind die Zeilensumme null und JᵀJ=4LᵀL. Ausmultiplizieren über die sechs ungeordneten Paare gibt Σ(Jᵢ−Jⱼ)ᵀ(Jᵢ−Jⱼ)/16=LᵀL. Jede positiv definite Matrix H besitzt einen solchen Faktor L. Dies beweist punktweise Realisierbarkeit. Für echte Phasen müssen die Zeilenformen lokal geschlossen sein und global für reellwertige Phasen verschwindende Perioden haben. Bei Rang drei ist die relative Phasenabbildung lokal invertierbar in den euklidischen Unterraum orthogonal zu (1,1,1,1). Ihre induzierte Metrik ist flach. Krümmung erfordert etwa zusätzliche Dimensionen oder ein unabhängiges bewegliches Bezugssystem.</p>
+<p>Mit u=v/c, x⁰=ct und Signatur (−+++) gilt für eine metrische Uhr</p>
+<pre><code>Q(u)=(dτ/dt)²=A−2bᵀu−uᵀHu,   A=−g₀₀, bᵢ=g₀ᵢ, Hᵢⱼ=gᵢⱼ.
+</code></pre>
+<p>Auf einem zusammenhängenden offenen Geschwindigkeitsgebiet mit Ruhepunkt ist konstante Hesse-Matrix genau die Bedingung für diese quadratische Form einschließlich affiner Anteile. Zweimaliges Ableiten liefert −2H, der Gradient bei null liefert −2b. A&gt;0 und H positiv definit sichern die Signatur durch das Schur-Komplement. Für die Teilchenwirkung mit Lagrangefunktion −mc²√Q ergibt zweimalige Ableitung nach v bei Ruhe, dividiert durch m,</p>
+<pre><code>I=H/√A+bbᵀ/A^(3/2).
+</code></pre>
+<p>Im statischen arealen System mit radialem H-Eintrag B gilt für radiales Licht s=|dr/dt|/c=√(A/B). Bei AB=1 folgt s=A und B=A/s²=√A Iᵣᵣ. Also muss die radiale Phasenkomponente h denselben Wert ergeben. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Metric.lean">three_routes</a> prüft die Implikation unter diesen Gleichungen. Eine ruhende Uhr allein bestimmt B nicht. Die unabhängige Ableitung von h und I aus einer Feldwirkung fehlt. Schon der räumliche tangentiale Schnittkrümmungswert (1−1/B)/r² verhindert bei B≠1 die reine dreidimensionale Phasenrealisierung auf einer Umgebung.</p>
+<h3>3 · Stationäre Lichtlaufzeiten</h3>
+<p>Auf einem fest geführten Kreis mit konstanten Koeffizienten und A,G&gt;0 gilt ds²=−Ac²dt²+2Cc dt dϕ+G dϕ². Die beiden zukunftsgerichteten Nullwege über einen Umlauf liefern</p>
+<pre><code>T±=2π(√(C²+AG)±C)/(Ac)
+T+−T−=4πC/(Ac),   T+T−=4π²G/(Ac²).
+</code></pre>
+<p>Mit ϕ₀=ϕ+Ωt auf einem statischen Kreis ist G=r², C=Ωr²/c und A=A₀−Ω²r²/c². Der mitrotierende Empfänger misst √A mal die Zeitdifferenz, also 4πΩr²/(c²√A). Die Führung ersetzt die radiale Geodätengleichung. Ein freier Photonenring braucht zusätzlich deren Erfüllung.</p>
+<h3>4 · Schwachfeldtest</h3>
+<p>Der <a href="https://github.com/error-wtf/ssz-research-portal/blob/84b6a518d139e559b215f9a4559e306e86d0ceee/assets/js/physics.js">Portalansatz</a> setzt x=r/rₛ, rₛ=2GM/c², F=1+Ξ, A=F⁻² und hier B=1/A voraus. Schreibe u=1/(2x) und Ξ=u+κu²+O(u³). Dann ist A=1−2u+(3−2κ)u²+O(u³). Die isotrope Radialkoordinate ρ erfüllt d log ρ=dr/(r√A). Bei Normierung im Unendlichen gilt r=ρ(1+w+O(w²)), w=GM/(ρc²), folglich u=w−w²+O(w³).</p>
+<pre><code>A_iso=1−2w+(5−2κ)w²+O(w³),   r²/ρ²=1+2w+O(w²).
+</code></pre>
+<p>In der <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5256066/">PPN-Konvention von Will</a> ergeben sich γ=1 und β=5/2−κ für diesen statischen Test. Der tatsächliche Außenast Ξ=u ergibt β=5/2. Der GR-Wert β=1 würde κ=3/2 und log F=u+u²+O(u³) verlangen. Dieser Koeffizient folgt bisher aus keiner hier bewiesenen SSZ-Dynamik. Der Außenast bleibt unverändert. Es wurden keine Messwerte angepasst.</p>
+<h3>5 · Effektive Quelle und Krümmung</h3>
+<p>Setze G=c=1 und ds²=−A dt²+dr²/A+r²dΩ². Mit Ableitungen nach r und M(r)=r(1−A)/2 ergibt die direkte Kontraktion in <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/curvature.py">curvature.py</a></p>
+<pre><code>Gᵃ_b=8π diag(−ρ,pᵣ,pₜ,pₜ)
+8πρ=2M′/r²=(1−A−rA′)/r²,   pᵣ=−ρ
+8πpₜ=A″/2+A′/r
+pᵣ′=−(ρ+pᵣ)A′/(2A)+2(pₜ−pᵣ)/r
+K=A″²+4(A′/r)²+4(1−A)²/r⁴.
+</code></pre>
+<p>Die Erhaltung folgt auch durch Differenzieren von pᵣ. Diese effektive Quelle ist durch die Einstein-Gleichung definiert. Für eine eigenständige dynamische Erklärung fehlen eine kovariante Wirkung mit Kopplungen und der Nachweis, dass ihre Lösungen diese Metrik erzeugen.</p>
+<h3>6 · Freie Bahnen</h3>
+<p>In der Äquatorebene sind E=A dt/dλ und L=r²dϕ/dλ konstant. Mit ε=1 für Eigenzeit bzw. 0 für affine Nullbahnen gilt</p>
+<pre><code>ṙ²=E²−V,   V=A(ε+L²/r²),   r̈=−V′/2.
+</code></pre>
+<p>Radial gilt L=0. Für die Kreisbahnen bezeichnen ab jetzt p und q die erste und zweite x-Ableitung von F. Setze D=F+xp und S=(3p+xq)F+xp². Die Ableitung von A/x² ist −2D/(x³F³). Zeitartige Kreisbahnen erfordern bei p&lt;0 die Bedingung D&gt;0. Aus V′=0 folgt</p>
+<pre><code>L²/rₛ²=−x³p/D,   E²=1/(FD),   d(L²/rₛ²)/dx=−x²S/D².
+</code></pre>
+<p>Differenzieren der Kreisbedingung entlang des Astes zeigt, dass V″ bei festem L für S&lt;0 positiv ist. Außen ab x=2,2 gilt F=1+1/(2x), D=1 und L²/rₛ²=x/2. Innen bis x=1,8 gilt z=(1+√5)/(2x), F=2−exp(−z), D=exp(−z)(2exp z−1−z)&gt;0. Dort steigt x²z/(2exp z−1−z) streng mit x. Beide Äste sind stabil.</p>
+<p>Das verbindende Polynom fünften Grades gleicht Wert, erste und zweite Ableitung an beiden Enden an. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/bridge.py">Intervallrechnung</a> und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/controls.txt">Kontrollen</a> isolieren alle Nullstellen im Übergang bei F&gt;0 und p&lt;0.</p>
+<table>
+<thead>
+<tr>
+<th>x ungefähr</th>
+<th>Vorzeichenwechsel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,88488501261</td>
+<td>D von + nach −</td>
+<td>stabiler Photonenring</td>
+</tr>
+<tr>
+<td>2,00186648706</td>
+<td>S von − nach +</td>
+<td>D&lt;0, keine zeitartige Kreisbahn</td>
+</tr>
+<tr>
+<td>2,13053951683</td>
+<td>D von − nach +</td>
+<td>instabiler Photonenring</td>
+</tr>
+<tr>
+<td>2,19986689698</td>
+<td>S von + nach −</td>
+<td>innere Stabilitätsgrenze des äußeren Astes</td>
+</tr>
+</tbody>
+</table>
+<p>Der äußere ISCO ist keine globale Untergrenze aller stabilen Bahnen. Die innere Familie reicht beliebig nahe an null. Die Ringe hängen vom gewählten Übergang ab.</p>
+<h3>7 · Kausalstruktur im Gebiet r&gt;0</h3>
+<p>A bleibt positiv und strebt innen gegen 1/4. Die übrigen Ableitungsterme fallen dort exponentiell ab, also K ∼ 9/(4r⁴). Einlaufende radiale Lichtstrahlen erreichen r=0 wegen |ṙ|=E in endlicher affiner Zeit. Die zeitartige singuläre Grenze macht die Raumzeit unvollständig. Aus jedem regulären Punkt erreicht auslaufendes radiales Licht das asymptotische Ende. In diesem Modell gibt es weder einen statischen Killing-Horizont noch einen Ereignishorizont relativ zu diesem Ende. Der zeitartige Gradient von t sichert stabile Kausalität. Ein kausaler Diamant zwischen zwei Ereignissen bei gleichem Radius R mit Zeitabstand größer als 2∫₀ᴿ dr/A enthält eine Folge mit r gegen null ohne konvergente Teilfolge im Gebiet. Globale Hyperbolizität scheitert.</p></section><section id="pruefung"><h2>Prüfbericht V27</h2>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/CheckV27.lean">34 Deklarationen</a> umfassen importierte Ergebnisse, neue Anschlüsse und lokale Rechnungen. Der zusätzliche 35. Typ dokumentiert die bedingte Äquivalenz für T09. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/lean.txt">Lean-Protokoll</a> und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/nanoda.txt">Nanoda-Ausgabe</a> unterscheiden diese Umfänge. Die einzige zugelassene Axiombasis besteht aus propext, Classical.choice und Quot.sound.</p>
+<h3>Reproduktion</h3>
+<p>Im vollständigen Checkout mit Lean 4.35.0-rc4, Mathlib 2da3ab0a20dc0c66f56a557e37df39f7d36cb953 samt kompilierten Abhängigkeiten im LEAN_PATH, leanchecker, leanexport und nanoda_bin im PATH sowie Python mit python-flint 0.9.0 und SymPy ausführen.</p>
+<pre><code>cd docs/ssz-v27
+sha256sum -c CURVATURE.sha256
+python -IB curvature.py
+env -u SSZ_BUILD python -Bu verify.py
+</code></pre>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/verify.py">verify.py</a> prüft <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/INPUTS.sha256">Eingaben</a>, <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/SOURCES.txt">145 Quelldateien</a>, Typen, Axiome, <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/checks.py">Intervalltests</a>, Kernel und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/independent.py">unabhängigen Export</a>. Der obige Befehl baut die lokalen Quellen frisch. Im dokumentierten Lauf verwies SSZ_BUILD auf einen kompatiblen Bestand von 133 kompilierten Modulen. 12 Quellen wurden neu gebaut. Der Kernel-Replay erfasste die sechs V27-Fachmodule. Nanoda prüfte die exportierten Abhängigkeiten der 34 Sätze. Beide negativen Lean-Proben und vier numerische Mutanten wurden verworfen. Die separate SymPy-Rechnung prüft Tensor, Invarianten und Ableitungen. Kein Test zertifiziert den gesamten analytischen Text.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Status</th>
+<th>Priorität</th>
+<th>Evidenz</th>
+<th>Befund und Maßnahme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>P1</td>
+<td>L1</td>
+<td>Übergang aus sechs Randdaten ohne Fit</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>P0</td>
+<td>L1</td>
+<td>M0 und M1 getrennt, falschen Typ zurückgewiesen</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>PASS</td>
+<td>P1</td>
+<td>L1</td>
+<td>Vorzeichen und Normierung geprüft</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>PASS</td>
+<td>P1</td>
+<td>L1</td>
+<td>Eingaben vor Wiederholung fixiert</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>JUDGMENT</td>
+<td>P2</td>
+<td>L0</td>
+<td>Empirische Prüfung fehlt</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>PARTIAL</td>
+<td>P1</td>
+<td>L0</td>
+<td>T09 braucht unabhängige Prüfung und Formalisierung</td>
+</tr>
+<tr>
+<td>P07</td>
+<td>PASS</td>
+<td>P1</td>
+<td>L1</td>
+<td>Axiome und transitive Exportprüfung für 34 Sätze</td>
+</tr>
+<tr>
+<td>P08</td>
+<td>PARTIAL</td>
+<td>P0</td>
+<td>L1</td>
+<td>Außenast verfehlt GR-Test, Feldwirkung offen</td>
+</tr>
+</tbody>
+</table></section>
+<section><h2>Welche Kreisbahnen sind möglich?</h2>
+<p>Der farbige Streifen zeigt die beiden stabilen Bereiche, die Lücke zwischen den Photonenringen und den schmalen instabilen Bereich am äußeren Rand.</p>
+<svg viewBox="0 0 600 65" role="img" aria-label="Radien von 1,8 bis 2,2. Grün stabil, Grau keine zeitartige Kreisbahn, Orange instabil.">
+<rect y="8" width="600" height="22" fill="#33ad91"/><rect x="127.3275" y="8" width="368.482" height="22" fill="#8593a6"/><rect x="495.8095" y="8" width="103.991" height="22" fill="#ed9349"/>
+<g fill="currentColor" font-size="16"><text y="54">1,8</text><text x="127" y="54" text-anchor="middle">1,8849</text><text x="496" y="54" text-anchor="middle">2,1305</text><text x="600" y="54" text-anchor="end">2,2</text></g>
+<path id="cursor27" stroke="currentColor" stroke-width="3" d="M300 0v36"/></svg>
+<label for="radius27">Radius x in Schwarzschildradien</label>
+<input id="radius27" type="range" min="1.8" max="2.2" step="0.00001" value="2">
+<output for="radius27" id="orbit27">2,00000 · Keine zeitartige Kreisbahn</output>
+<p>Die Einteilung nutzt die gerundeten Intervallgrenzen der Tabelle. Der äußerste stabile Abschnitt ist hier schmaler als ein Pixel bei 600 Pixel Bildbreite.</p></section>
+<section><h2>Formale Nachweise</h2><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/README.md">Beweisstand fb54f429f57e</a>
+<details><summary>34 Sätze und die bedingte Äquivalenz für T09</summary><pre>SSZPaper.Korrektur.Analytic.explicit_gap (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (h : 0 &lt; Q) :
+  0 &lt; min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ∧
+    ∃ e,
+      min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ≤ e ∧
+        SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e
+&#x27;SSZPaper.Korrektur.Analytic.explicit_gap&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.binding (p : SSZPaper.Korrektur.Analytic.Parameters) (Q cap : ℝ) (hq : 0 &lt; Q)
+  (hc : 0 &lt; cap) :
+  (∃ e, SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e ∧ 0 &lt; e ∧ e &lt; p.m * Q) ∧
+    ∃ u, SSZPaper.Korrektur.Analytic.capFunctional p cap Q u &lt; p.m * Q
+&#x27;SSZPaper.Korrektur.Analytic.binding&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.tetra_pullback (L : Matrix (Fin 3) (Fin 3) ℝ) :
+  CarmenCore.V25.phaseMetricTensor (SSZ.V27.tetra L) = L.transpose * L
+&#x27;SSZ.V27.tetra_pullback&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.realize {G : Matrix (Fin 3) (Fin 3) ℝ} (h : G.PosDef) :
+  ∃ L, CarmenCore.V25.phaseMetricTensor (SSZ.V27.tetra L) = G
+&#x27;SSZ.V27.realize&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.segment_log {a b : ℝ} (ha : 0 &lt; 1 + a) (hb : 0 &lt; 1 + b) :
+  Real.log (1 + (a + b + a * b)) = Real.log (1 + a) + Real.log (1 + b)
+&#x27;SSZ.V27.segment_log&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.directed {a b T : ℝ} (ha : 0 &lt; a) (hb : 0 &lt; b) (ht : 0 &lt; T) :
+  CarmenCore.chartInverse (a / b) = (a - b) / (a + b) ∧
+    (SSZ.V26.Dual.dRel a b = SSZ.V26.Dual.dSum a b T ↔ SSZ.V26.Dual.tHarm a b = T)
+&#x27;SSZ.V27.directed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.rapidity {b T : ℝ} (hb : |b| &lt; 1) (ht : 0 &lt; T) :
+  CarmenCore.chartInverse (CarmenCore.plusTime T b / CarmenCore.minusTime T b) = b
+&#x27;SSZ.V27.rapidity&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.binding_square (m Q C t : ℝ) (hc : 0 &lt; C) :
+  C * t ^ 2 - m * Q * t = C * (t - m * Q / (2 * C)) ^ 2 - m ^ 2 * Q ^ 2 / (4 * C)
+&#x27;SSZ.V27.binding_square&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.binding_optimal (m Q C t : ℝ) (hc : 0 &lt; C) :
+  C * (m * Q / (2 * C)) ^ 2 - m * Q * (m * Q / (2 * C)) ≤ C * t ^ 2 - m * Q * t
+&#x27;SSZ.V27.binding_optimal&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.quartic_chain (y g : ℝ) : Real.exp (2 * y) * g ^ 4 = 16 * (Real.exp (y / 2) * g / 2) ^ 4
+&#x27;SSZ.V27.quartic_chain&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Analytic.unbounded_gravity_collapse_closed (p : SSZPaper.Analytic.Parameters) :
+  SSZPaper.Analytic.UnboundedGravityCollapseTarget p
+&#x27;SSZPaper.Analytic.unbounded_gravity_collapse_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Analytic.quartic_positive_infimum_refuted (p : SSZPaper.Analytic.Parameters) :
+  ¬SSZPaper.Analytic.QuarticPositiveInfimumTarget p
+&#x27;SSZPaper.Analytic.quartic_positive_infimum_refuted&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.log_ratio {a b : ℝ} (ha : 0 &lt; a) (hb : 0 &lt; b) :
+  Real.exp (2 * (Real.log (a / b) / 2)) = CarmenCore.chartRatio (CarmenCore.chartInverse (a / b))
+&#x27;SSZ.V27.log_ratio&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.three_routes {A B s I h : ℝ} (ha : 0 &lt; A) (hs : s = A) (hc : B * s ^ 2 = √A ^ 2) (hi : I = B / √A)
+  (hp : h = B) : h = 1 / A ∧ I * √A = h
+&#x27;SSZ.V27.three_routes&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.clock_parts (A b H v : ℝ) :
+  have q := fun u =&gt; A - 2 * b * u - H * u ^ 2;
+  (q v + q (-v)) / 2 = A - H * v ^ 2 ∧ (q v - q (-v)) / 2 = -2 * b * v
+&#x27;SSZ.V27.clock_parts&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.stationary_split {A b l : ℝ} (ha : 0 &lt; A) :
+  have t := fun z =&gt; (z + √(z ^ 2 + A * l ^ 2)) / A;
+  t b - t (-b) = 2 * b / A ∧ t b + t (-b) = 2 * √(b ^ 2 + A * l ^ 2) / A ∧ A * t b ^ 2 - 2 * b * t b = l ^ 2
+&#x27;SSZ.V27.stationary_split&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.ppn_match (k : ℝ) : 3 - 2 * k + 2 = 2 ↔ k = 3 / 2
+&#x27;SSZ.V27.ppn_match&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.strong_no_light_ring (z : ℝ) (hz : 0 &lt; z) : z &lt; 2 * Real.exp z - 1
+&#x27;SSZ.V27.strong_no_light_ring&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.curvature_floor (x y A r : ℝ) : 4 * (1 - A) ^ 2 / r ^ 4 ≤ x ^ 2 + 4 * y ^ 2 + 4 * (1 - A) ^ 2 / r ^ 4
+&#x27;SSZ.V27.curvature_floor&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.conservation (A d dd r : ℝ) (hr : 0 &lt; r) :
+  have rho := (1 - A - r * d) / r ^ 2;
+  have pt := dd / 2 + d / r;
+  (2 * d + r * dd) / r ^ 2 + 2 * (1 - A - r * d) / r ^ 3 = 2 * (pt + rho) / r
+&#x27;SSZ.V27.conservation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.flat_threshold_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.FlatThresholdTarget p
+&#x27;SSZPaper.Korrektur.Analytic.flat_threshold_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.flat_compactness_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.FlatCompactnessTarget p
+&#x27;SSZPaper.Korrektur.Analytic.flat_compactness_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.unbounded_gravity_collapse_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p
+&#x27;SSZPaper.Korrektur.Analytic.unbounded_gravity_collapse_closed&#x27; depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SSZPaper.Korrektur.Analytic.capped_gravity_existence_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.CappedGravityExistenceTarget p
+&#x27;SSZPaper.Korrektur.Analytic.capped_gravity_existence_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.cap_compactness_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.CapCompactnessTarget p
+&#x27;SSZPaper.Korrektur.Analytic.cap_compactness_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.quartic_positive_infimum_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p
+&#x27;SSZPaper.Korrektur.Analytic.quartic_positive_infimum_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.quartic_small_charge_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p
+&#x27;SSZPaper.Korrektur.Analytic.quartic_small_charge_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.quartic_compactness_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p
+&#x27;SSZPaper.Korrektur.Analytic.quartic_compactness_closed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.old_envelope_impossible {k d : ℝ} (hk : 0 &lt; k) (hd : 0 &lt; d) : ¬∀ (r : ℝ), 0 &lt; r → k * r * d ≤ 1
+&#x27;SSZ.V27.old_envelope_impossible&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.inner_patch {G L r d z : ℝ} (hg : 0 &lt; G) (hr : 0 &lt; r) (hs : r ≤ G * d)
+  (h : d ≤ (r + L ^ 2 * z ^ 4 / r) / (2 * G)) : G * r * d ≤ L ^ 2 * z ^ 4
+&#x27;SSZ.V27.inner_patch&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.inner_hardy {G L r d z : ℝ} (hg : 0 &lt; G) (hr : 0 &lt; r) (hd : 0 &lt; d) (hz : 0 &lt; z)
+  (h : G * r * d ≤ L ^ 2 * z ^ 4) : d ^ 2 / z ^ 8 ≤ L ^ 4 / G ^ 2 / r ^ 2
+&#x27;SSZ.V27.inner_hardy&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.outer_mass {G L d z : ℝ} (hg : 0 &lt; G) (hz : 0 &lt; z) (h : G * (G * d) * d ≤ L ^ 2 * z ^ 4) :
+  d ^ 2 / z ^ 8 ≤ L ^ 2 / G ^ 2 / z ^ 4
+&#x27;SSZ.V27.outer_mass&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.no_split {a b e t : ℝ} (ha : t * e &lt; a) (hb : (1 - t) * e ≤ b) : ¬a + b ≤ e
+&#x27;SSZ.V27.no_split&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.plateau_of_mixed_estimate (p : SSZPaper.Korrektur.Analytic.Parameters) {C : ℝ} (hc : 0 ≤ C)
+  (hm :
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      have d :=
+        SSZ.M1.asymptoticPlateau p -
+          (SSZPaper.Korrektur.Analytic.W2 p (↑u).2 + SSZPaper.Korrektur.Analytic.W4 p (↑u).2);
+      0 &lt; d →
+        SSZPaper.Korrektur.Plateau.J4 p u * d ^ 2 ≤
+          C * (SSZPaper.Korrektur.Analytic.matterT (↑u).1 + SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2))
+  (hsub :
+    ∀ Q &gt; 0,
+      SSZ.M1.quarticInfimum p Q &lt; SSZ.M1.asymptoticPlateau p →
+        ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u) :
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p
+&#x27;SSZ.V27.plateau_of_mixed_estimate&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.M1.finitePlateauTarget_iff (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p ↔
+    (∃ B,
+        ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          4 * SSZPaper.Korrektur.Plateau.J4 p u * (SSZ.M1.asymptoticPlateau p - SSZPaper.Korrektur.Plateau.H4 p u) ≤
+            B) ∧
+      ∀ Q &gt; 0,
+        SSZ.M1.quarticInfimum p Q &lt; SSZ.M1.asymptoticPlateau p →
+          ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u
+&#x27;SSZ.M1.finitePlateauTarget_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+</pre></details>
+<details><summary>Transitive Quellen im Projekt</summary><pre>61dc9de941e718db3a4243360e68af6fe804cf82310fe347d1f99ff430072a4a SSZPotential forschung/ssz/gesamtmanuskript/SSZPotential.lean
+fdc116093f46a897437704a5a9622cef2c39a631e673591de76730c3ffd9a160 SSZVariationalLogic forschung/ssz/gesamtmanuskript/SSZVariationalLogic.lean
+93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05 korrektur.SSZAnalyticTargets forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean
+80468d108d4a93fe6124718d1b7310b091044d860d192ad9dd05f157d40b85d1 SSZMatterEnergy forschung/ssz/gesamtmanuskript/SSZMatterEnergy.lean
+96dd61140fc7a03f534cdb5e88c133cf0109a0b140eb62aa872cdb9bfe9f8a29 SSZRegularization forschung/ssz/gesamtmanuskript/SSZRegularization.lean
+f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa korrektur.SSZEnergyBridges forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZEnergyBridges.lean
+fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f korrektur.M1Grund forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grund.lean
+7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b korrektur.M1T06 forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T06.lean
+ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716 korrektur.M1Morrey forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Morrey.lean
+c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700 korrektur.M1Faltung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Faltung.lean
+aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00 korrektur.M1Moll forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Moll.lean
+0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c korrektur.M1Kette forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kette.lean
+5d0625caa92d3711a062c95159383825f2948384d9073b8bcbbc19868a5b5254 korrektur.M1Kern forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kern.lean
+28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5 korrektur.M1Potential forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Potential.lean
+867d21d6040d7d1736c784c168cd4829e2024cee5d1c53cc8058bf7b3a1716a2 korrektur.M1MorreyMixed forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1MorreyMixed.lean
+63ad9bc926668b35d1d75ade324bb5a376ecf4ae04128d3e00d3ace7d8603222 korrektur.M1T06Schranke forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T06Schranke.lean
+1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e korrektur.SSZClosureLogic forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZClosureLogic.lean
+30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29 korrektur.SSZQuarticGlobal forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZQuarticGlobal.lean
+75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0 korrektur.SSZQuarticPlateau forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZQuarticPlateau.lean
+fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158 korrektur.SSZCriticalEndpoint forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZCriticalEndpoint.lean
+5b769a22e119e745ba5ad04668caa732176e38902580ea7d120d8bf56cded08b korrektur.M1RadialHardy forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1RadialHardy.lean
+21c0f9ee9ae0b439045d3698b133bf67d504eb1cf30125d18cc14cee48ea1e01 korrektur.M1LapseKette forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1LapseKette.lean
+9e5b8be89aa5ed2703c1fed15eba8ba7ba3ad948616d949ea15212375635f12d korrektur.M1Abschneiden forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Abschneiden.lean
+4ffae86828051c2f1de57c4c3e8826c144e85a5e10f404d081efab8cfab6651a korrektur.M1LapseClip forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1LapseClip.lean
+8761881edcc1631aa2d1f67d1b974531f4f7ee92f472c8654c67d916b5e76900 korrektur.M1DirekteSchranke forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1DirekteSchranke.lean
+4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80 korrektur.M1Skalierung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Skalierung.lean
+2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a korrektur.M1T02 forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T02.lean
+842a3a1ee978e08cc57ec4c57a2214dfbc860a5a0e513ddb1c539d9169b1f6d0 korrektur.M1Kompaktheit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kompaktheit.lean
+9596441fd8dc2f8e5fb851a3f233496e3713aa241944d2aa45d16854d67c1e99 korrektur.M1Bindung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Bindung.lean
+27e58dc9b2dc33f26174c2fbd748214a7fbcb46ce78f9b8cc5b0cc2f9d2012b1 korrektur.M1PlateauCore forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauCore.lean
+4887d48d34497326973901478626ddd356d5d2ef549c5621d660d644349a207a korrektur.M1PlateauRecovery forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauRecovery.lean
+ceffada7b88d2869f1ccb868bbdeff25c9d5b92125735d3af0bdde9a8ff35887 korrektur.M1PlateauAsymptotic forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauAsymptotic.lean
+02904e188fbda5c96758ce660845f7e5bd62d5035acf0b0a63b2bd13681c17aa korrektur.M1PlateauDeficit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauDeficit.lean
+909854b7a80ebe5acbed1c7e51d84419a7a3f0315d530e5be767c9de3481a02d korrektur.M1CapBinding forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapBinding.lean
+9e6ce0321c79a0b8529dab5c1e81cc465f6ccbb6fb260e77b8cba7a5c07429c5 korrektur.M1Defekt forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Defekt.lean
+7916eb076ad06ab472bf8fbb0acecdcb1772e38ff8400cfc9674a196de87d496 korrektur.M1Materieskalierung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Materieskalierung.lean
+1e4e33642d4f440736a758be61ba467d55af1b5b5d9205f04d8e4ce98b6a2b7a korrektur.M1H1 forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1H1.lean
+95ce6ce876712c521a8d6d158e984926b17cab41277f1436d0541b8d484e2010 korrektur.M1Dichte forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Dichte.lean
+fc370a4ff4f096e09d0bcf850274a5f520d7179c0c1d755b053ae308d8d3e36f korrektur.M1Kleinfeld forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kleinfeld.lean
+93935038b5841c7baccbae341602b5609fcd17e1dd237164fce2af8c697edb18 korrektur.M1Gewinn forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Gewinn.lean
+6e9d23abe2cdd5a9119b359dc8fd058ff5956fbb2157b8cfda642793f9b6ad58 korrektur.M1Grenze forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grenze.lean
+02e884e330b33ae62a01ecd453adc8d8a4e970dacadc90db4ecffe2607608ebb korrektur.M1Subadditivitaet forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Subadditivitaet.lean
+522f341b05a20453c674381a7cce04b502b789bc60da0bc5ff15df19f2160bff korrektur.M1Ladungsteilung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ladungsteilung.lean
+5a2af9f918f2e7b654bfa60d83b0cc3e8b67a438a63bd160bfa1bd7fcacf3e39 korrektur.M1Schnittkosten forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Schnittkosten.lean
+e707b403281b581c0a0d18ca5ec2759d66fffa2049cc2693086952ea2823e15c korrektur.M1Trennung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Trennung.lean
+848fc4db1fdaa001c4f48c2f86e6f186199dce0002b70bfaf31d556b9f866376 korrektur.M1Ring forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ring.lean
+fdfddc46fa28c21eaeaefacba691213aa8219dea9da3214ca50ff94ffdedb8f6 korrektur.M1Ringschluss forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringschluss.lean
+03c8173ffd4cc718e4b37bc25365a2f486c1a7a48d72debc0f6c16c2ad26161e korrektur.M1Maske forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Maske.lean
+6ede13c114443670090da8c0e74e2c7c02320dbbf710b1f3837414b973688bb9 korrektur.M1Zulaessigkeit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Zulaessigkeit.lean
+7eacacbc4035d6e5ef55d23a46d44f9d0011ffe9ad6d8179a9aeb7c353ed7e8d korrektur.M1Maskenpaar forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Maskenpaar.lean
+16778677158e956d424d55eb176b6d8993f998e788e8af73d7ebc1d7073303ba korrektur.M1Restenergie forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restenergie.lean
+b1d93593431bfa029f138db6e0775c535bee99670d7168792884d2772a73501b korrektur.M1Entfernung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Entfernung.lean
+0cd1dea1c2aca45072a97035bfdd22a7dfd414ae1fe22b3a44a99a196bea12e8 korrektur.M1Verschiebung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Verschiebung.lean
+2c62da2ceff0680c9dd66351008dacceb435836d08f0f3910fed0e24be629137 korrektur.M1SchwachVerschiebung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SchwachVerschiebung.lean
+38ab3175076bf5c9514cf8a9a4e4b4c0119f04183e6d5681c6e473c699ecf7d1 korrektur.M1Ringbreite forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringbreite.lean
+419c3dc9007d9aee2f338a929336d4f551ad92f00f0388b29c25988292a8ccbd korrektur.M1Feldring forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Feldring.lean
+2e1b9f57c32992482b0172f13831203555502b7fd311acebb3c33a800df3bbca korrektur.M1FeldSobolev forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FeldSobolev.lean
+ec4670e3a1b1bb4eed7b04f32c4172bd954468f6d79e85bec3b2209f8b2bf41b korrektur.M1Homogen forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Homogen.lean
+f56c4382bc2928ebba0afbec2f9fc71fa7a627211eddc73774fad240135d6435 korrektur.M1Feldnorm forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Feldnorm.lean
+ad1a839164606c76f771cfb533407c023862bc3b3567071401c062f0accd3fa3 korrektur.M1Restmasse forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restmasse.lean
+ec46c9a5b0e832ea3afe5a1823c8127394c12c2ccee135906ffed865daa746c7 korrektur.M1Restschluss forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restschluss.lean
+d84522b64a5e22a3972357cb264d53205d3fc80fd56d71cc567b641ca8e5dd82 korrektur.M1FreieGrenze forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FreieGrenze.lean
+58612108d559b949775f2c5958a40c74f588a908f53decfc0eb5b144a99118d9 korrektur.M1Mischterm forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Mischterm.lean
+9e5cf49b843702e99e8f19180468c7109b6dceaa23da389adcf5a3aa541d9035 korrektur.M1Nichtdiffusion forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtdiffusion.lean
+3a008e1c12a8ec4a3bc86186f9d8bf2dac63d6f787c4da864f8fda6201c5edc6 korrektur.M1Ringlokal forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringlokal.lean
+ebfc840505ef000cae2067f132361e133866347590edf169f9242269e3376974 korrektur.M1Ringwahl forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringwahl.lean
+f8bc20f4b339cf7e083678e7d483a169dce0c15d0fe5228d82bb09dfcab36803 korrektur.M1Ringfolge forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringfolge.lean
+4d51b00193e8d2e8a65de4ea30ab1ae3cc7188b01467935174cae8ed42ab88e3 korrektur.M1Radialmaske forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Radialmaske.lean
+6f1800f3438756b154993a0993d0a11f88e7cf70ca8f8026c028a24c95231310 korrektur.M1Viertelokal forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Viertelokal.lean
+60cebece6e5630517a019408bae9bb4e2eb90f29dd0ebea8227d9d8f0bd37f16 korrektur.M1Fensterabschaetzung forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Fensterabschaetzung.lean
+3d98fe73d8ae69b2e8ae514240f09194b2531701bb4a3ff6df5426e1da49b2a5 korrektur.M1Kugelmittel forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kugelmittel.lean
+a393534178325dd5cb7e803b40bdb3e052d6c87e007bb31798bb147b6ebf13d8 korrektur.M1Nichtverschwinden forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtverschwinden.lean
+28e83c3bad65da14c082866e271998076194513719630f872756281ddb8dabad korrektur.M1Maskenvergleich forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Maskenvergleich.lean
+c8ebbe20c5b255cf32d5d569e71e7c2e1fdeed5a349a5cfa92084114c7c638b2 korrektur.M1Ringgeometrie forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringgeometrie.lean
+3907d0e154e00472a67f9f5e2ae114f1b624a13b77b8a73b80f878a5a8cf5c9e korrektur.M1Ringdichotomie forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringdichotomie.lean
+fae9a63b18a15084c43296208605c4257c85e9b9d81807422bf50e09c654f915 korrektur.M1Aussenmasse forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Aussenmasse.lean
+077f13bfbe2ace30f1be287ac3e127bf425129bbd801ef56ad40b28cbc536520 korrektur.M1GemeinsameTightness forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1GemeinsameTightness.lean
+75321dad3b134ba7bb58a06bba688aae43929ee870d0fcdbf2398cfc2b18dd23 korrektur.M1StrafferSchwanz forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1StrafferSchwanz.lean
+972e6c3f16af5a831998be99bd8475f9a4348afc1f274421873ed8e4777158a8 korrektur.M1Felddifferenz forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Felddifferenz.lean
+10760ff534ac961edd77e83ac577e88fde9775dd40870f7234382601fb84a9c7 korrektur.M1TranslierteSchranken forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1TranslierteSchranken.lean
+7e4d2bc20a26c7ba78279a108c62995112e8e7c93b53b3fae8121dcd5fb75211 korrektur.M1FlatTightness forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatTightness.lean
+e3c86c3f9b5533e61e7e55c80f096bd42387ca6c3478eb6735b1b49af91a3227 korrektur.M1Feldschluss forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Feldschluss.lean
+42a67957951bb0649ec4de307e1f79daa4df68e5cfd92fa29c380c637ec09212 korrektur.M1Kompaktheitsreduktion forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kompaktheitsreduktion.lean
+91fb30025c4214af1dc571e451713088eab6ba575171134bb82757ae8924baaa korrektur.M1ClarksonL4 forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1ClarksonL4.lean
+99c50eff6966486cfb8198e067f5cb5ccdf3764bc6de0a90fbf4a76462db83dd korrektur.M1SchwacheKompaktheit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SchwacheKompaktheit.lean
+308cc2a83e3b4d4873d2a7fa9f75ef170730ee65f5647ec8558f9cdac92cddd3 korrektur.M1L2Kompaktheit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1L2Kompaktheit.lean
+d96e1290377ecafed5dc81d4549762681a1a007ae429c9217f7a5fcbe3aa8d92 korrektur.M1QuarticLSC forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1QuarticLSC.lean
+050ccfb15a9b279cfca626cc0fee0f8ba6d5fd32ddf91b1181e047aa6afece4d korrektur.M1SafeFieldL6 forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SafeFieldL6.lean
+550ed09530e5b929ed32e801e850e4c1d9d2645207d09c1fb9de47e8285695b8 korrektur.M1CubicFieldCompactness forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CubicFieldCompactness.lean
+579ac7b1aac94c4d8982174232700eff482ee773296c3380fbdda1e0a3fe73f7 korrektur.M1CapCore forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapCore.lean
+906949d4826359314de37f5b0b5551767e71974deed5ef84ae900e3d7434523c korrektur.M1CapTightness forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapTightness.lean
+52ad2c0f6581b4277137e437686b507de3bd6d40b63e67ad60259b040dc2ac97 korrektur.M1CapSplit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapSplit.lean
+be84cbd49764087e31052626a624aeadf008b973a45245bfe090792a7c087d0e korrektur.M1CapDichotomy forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapDichotomy.lean
+2967afb083498663590363d1df7678e5967f4bbd947859e9e210cc9b01e7fe47 korrektur.M1CapNoSplit forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapNoSplit.lean
+7c394da7c1cdd3a67d550f5c198093ce781257b6400752cd82dabf738aecd6ec korrektur.M1H1Compactness forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1H1Compactness.lean
+3bd4207f8df7788cf4171cfa62b8d5c2b5924fa392d99b52333fd6e8738947ed korrektur.M1FlatClosure forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatClosure.lean
+b4104a7b8a7b96c2e131cf1c55f9dc5eb501ea0cc6b912ef63edc1c169e661e7 korrektur.M1CapClosure forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapClosure.lean
+3a6e5818114de3585c43ebff59b1bed13739052d48234c7c975fb8c98ea4f5b3 korrektur.M1FlatThreshold forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatThreshold.lean
+27baf7c747dda530b379c2670e1ad077bdbef9c808b612b8dc74d20cba3705ad korrektur.M1CubicWeakChainRule forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CubicWeakChainRule.lean
+e1c684ccdc398b589a32d9b907847ec7e8d705000e6c61103674f4c9ab0ba8dc korrektur.M1WeightedGradientClosure forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1WeightedGradientClosure.lean
+5183b8cead1b619e5cc973fa2203bb816fe0c9c0ad572a4c87853a20322555fe korrektur.M1T08Closure forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T08Closure.lean
+afc83beb7ea2d0f1f746583a86f2b4f27b69bcda6b3b610ab4663fff73ed1976 V27Targets docs/ssz-v27/V27Targets.lean
+44ef631c35d56e9184eb3ea35bfa444abebedd8980ba7941ea2f903765582270 V27Bounds docs/ssz-v27/V27Bounds.lean
+fcf9bacdc484b0d95079f1dd11bb0a137d269724ffe28620bf78a613f1079cd6 V27Plateau docs/ssz-v27/V27Plateau.lean
+9ef4741ed14dbed84e0a47bfae582708a46fd8b96ed32cd4a85d3310a9269dfb CarmenCore.Phase forschung/ssz/carmen-core/CarmenCore/Phase.lean
+e575fda41eb7fb33bb215e016c9c5f4e349f07b9452a9ab73dc1ed970d6e20d9 CarmenCore.Clock forschung/ssz/carmen-core/CarmenCore/Clock.lean
+bac9caf33104ee8bab0d69870a505f0020367ef72895fc3aa520708242d8bea3 CarmenCore.Frequency forschung/ssz/carmen-core/CarmenCore/Frequency.lean
+fe62dc81590f7e213a315f57281a81f4e0a5689d4f54b2b696bcdc03aa140b19 CarmenCore.Factorization forschung/ssz/carmen-core/CarmenCore/Factorization.lean
+614d69bfd4465ea2ed22d7c659eabbdb40478d777d6897e114ca1e00ed265a16 CarmenCore.Traversal forschung/ssz/carmen-core/CarmenCore/Traversal.lean
+9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8 CarmenCore.Sagnac forschung/ssz/carmen-core/CarmenCore/Sagnac.lean
+83eed8a0d67150d822d4b3db595ff949dc506d04b9e1f7d82c6976d3dc6bfe15 CarmenCore.PhaseGeometry forschung/ssz/carmen-core/CarmenCore/PhaseGeometry.lean
+4dc70d75ec203715726a3280d180b92691550cbfb2e92b1e597e098a799fc592 CarmenCore.PhysicalLimits forschung/ssz/carmen-core/CarmenCore/PhysicalLimits.lean
+e36f92bcb289f2017d38d66bdf57f8759dc5c8ec9cac69801277f451fe90c271 CarmenCore.SpiralRelativity forschung/ssz/carmen-core/CarmenCore/SpiralRelativity.lean
+349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c CarmenCore.RelativePhase forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean
+9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a CarmenCore.RapidityChart forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean
+8c6fb56a966338f6ae815dcac505a4b1c34e551139e32e528b98f6cd4247fec5 RelativePhaseMetric forschung/ssz/phasemodelle/v25/RelativePhaseMetric.lean
+4305150ed382c3f4b9c51564b6c8ab9ed5d4b60451e986a7e0f165c7f58608a0 SagnacTraversalVariance forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/SagnacTraversalVariance.lean
+cdf761f65a9088064d1fa4975b4ee54b51f935fbe39179f44d55de6fa90add3b DualEulerReconstruction forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DualEulerReconstruction.lean
+051d3090668b998979f22228455ea2f582b68413781d684288bf4183ea1b4cb9 SSZMetricReconstruction forschung/ssz/gesamtmanuskript/SSZMetricReconstruction.lean
+0c1267c2419375089fe67e3c8579bb9e96959b86348561177953025e3cf6f5db V27Geometry docs/ssz-v27/V27Geometry.lean
+e0c22e85e8f136525c9331e00952f5d3292ef353079e9a80425f1bed27a2d303 V27Metric docs/ssz-v27/V27Metric.lean
+07eb12956b540ef70256eea7563b9caa3026d622c669b57a3cd83526f6cc9d89 SSZSegmentationCore forschung/ssz/gesamtmanuskript/SSZSegmentationCore.lean
+7ff2f2787f6a9a195f36f2b56390a48c71c03be7e60d582331fd292ffccbb02e SSZInverseSagnac forschung/ssz/gesamtmanuskript/SSZInverseSagnac.lean
+05b15d9a3147e90eb94bf086da01b0993144235909d67a6174034b5d8d1d3693 SSZWalkDynamics forschung/ssz/gesamtmanuskript/SSZWalkDynamics.lean
+32a1ac536557c7dd75c788e2914939c5b4b0b66494d271f20999c9780386d444 SSZGravityIdentities forschung/ssz/gesamtmanuskript/SSZGravityIdentities.lean
+e0bc00bc7e6cf0ce21a4d2d73845e52bdf425820c6116ce369972ff4560ddbd4 SSZDirectedGeometry forschung/ssz/gesamtmanuskript/SSZDirectedGeometry.lean
+55ae32d21dc92fc56c37d5c5269118814736ce322dfdbdfd847f8c2fdc256ad6 SSZDiscreteNoGo forschung/ssz/gesamtmanuskript/SSZDiscreteNoGo.lean
+be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5 SSZAnalyticTargets forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean
+567d82ddca3e24cca86575f071c50744773f270a05f33842038711dcedc90da9 SSZEnergyBridges forschung/ssz/gesamtmanuskript/SSZEnergyBridges.lean
+ba9528f6421186b20a9cbe25ca4351fe03a38470bb89c42fc038e5f6414440e9 SSZClosureLogic forschung/ssz/gesamtmanuskript/SSZClosureLogic.lean
+b4bc2832a0f2f7db7d804ffa528a09ee0f00da9ea175815289ca4f4e95ae966f SSZQuarticGlobal forschung/ssz/gesamtmanuskript/SSZQuarticGlobal.lean
+88baa4ab740f6c721b1fcc434c34a569bed2703e7dce7a059210665e7df61e8d SSZQuarticPlateau forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean
+425660c323b8bd96fd048b1785fcbb6a22a42f2639aa9ae8a313d2a27d5c6d37 SSZAngularMoments forschung/ssz/gesamtmanuskript/SSZAngularMoments.lean
+fc0745c4c2f5e56bec5da961c9e11408f3eb25cf1df08c90062034570bdcfc81 SSZCriticalEndpoint forschung/ssz/gesamtmanuskript/SSZCriticalEndpoint.lean
+a95e535fde0178e370d5f678f9ca7d4d77e0085cb8f00e4207a31e36730f6f21 SSZOrientationAverage forschung/ssz/gesamtmanuskript/SSZOrientationAverage.lean
+646c5075ce082f866d43dd56c4d4901c33773a650d5d7987ba842cc551c3e5a9 SSZRotationDynamics forschung/ssz/gesamtmanuskript/SSZRotationDynamics.lean
+0ea3f83f9a587026cdfeb2334ee973fcadce351a51052f335a1cbb5b4aa8ad5b SSZTraversalDensity forschung/ssz/gesamtmanuskript/SSZTraversalDensity.lean
+e450ba07f1c076f613dceb3c47e25a1e55a9cd4d56afb5017cb6a824c0b93f50 SSZDiamondFeedback forschung/ssz/gesamtmanuskript/SSZDiamondFeedback.lean
+855e1e2e811142acb8eebb37770d9f8df5ec7991d401725dade9bbe989b99f03 SSZTensorNewtonV12 forschung/ssz/gesamtmanuskript/SSZTensorNewtonV12.lean
+7fe663be64e631c6e9134fc897deea29a69b7ddf81a84249b5463e5de89e4bd3 SSZPaperAll forschung/ssz/gesamtmanuskript/SSZPaperAll.lean
+7fb6fc9bef987290da3fa4090ce121e7f3c3a62a4655b329c21e3c49e83c4c6d B01_profil_kollaps forschung/abdeckung/dossiers/beweisversuche/M0/B01_profil_kollaps.lean
+f1b4ee650e249609aa623b6f2c9a2fed1bdaece3c394b42aa7d98009fa229b55 M0Collapse forschung/abdeckung/dossiers/beweisversuche/M0/M0Collapse.lean
+29358d72bdc5403bc622ef21674cac5b9f88d3175ffc63836409988880b4cd7d B02_widerlegung forschung/abdeckung/dossiers/beweisversuche/M0/B02_widerlegung.lean
+5d67003afa8c87c2b7e56e765659ea3878014d2afce41f405c20eff324d512a8 V27History docs/ssz-v27/V27History.lean
+47dc5878e6199c8611f7a9a6242f82bc1e619b043e8b3eebbd3e9246843e82c8 CheckV27 docs/ssz-v27/CheckV27.lean
+</pre></details></section>
+</div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

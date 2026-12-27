@@ -1,5 +1,7 @@
 # Segmented Spacetime Research Portal
 
+[SSZ V27 · Gerichtete Geometrie, Plateau und Bahnstruktur](ssz-v27.html)
+
 > **Scientific Provenance & Human Authorship:** [Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu](provenance.html) (live: https://error-wtf.github.io/ssz-research-portal/provenance.html · `error-wtf/beweise@53fd8b2`).
 
 A static, provenance-first GitHub Pages portal for Segmented Spacetime (SSZ). It expands the supplied `ssz_forschungs_dashboard_v2.html` design into an English research site without a framework, database or backend. LaTeX source material may be analysed, while published equations are accessible HTML rather than a required TeX build.

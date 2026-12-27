@@ -1,5 +1,7 @@
 # Segmented Spacetime Research Portal
 
+[Forschungsarchiv · 76 PDF-Dateien mit Suche und Prüfsummen](forschungsarchiv.html)
+
 [SSZ V28 · Kritische Ladung und minimierende Folgen](ssz-v28.html)
 
 [SSZ V27 · Gerichtete Geometrie, Plateau und Bahnstruktur](ssz-v27.html)

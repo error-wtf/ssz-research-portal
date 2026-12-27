@@ -286,7 +286,7 @@
       }
       return;
     }
-    host.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">Keine intra-Repository-Abhängigkeiten in diesem Export.</span>';
+    host.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">Keine eindeutig zugeordneten Ziele im aktuellen Graphen.</span>';
   }
 
   /* A curated page link is shown only when the player bundle carries a source
@@ -332,7 +332,7 @@
     const allLoaded = Array.from(state.domainCache.values()).flat();
     const byId = new Map(allLoaded.map((x) => [x.id, x]));
     renderDepButtons('det-tdeps', null, [], byId);
-    renderDepButtons('det-deps', null, it.deps, byId);
+    renderDepButtons('det-deps', null, [], byId);
     drawDepGraph(it);
 
     ensurePlayerBundle(it.domain).then((bundle) => {
@@ -354,7 +354,7 @@
         host.appendChild(link);
       }
       if (p.kernelExported) {
-        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = 'Kernel-Export (trustLevel 0)'; }
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = it.depEvidence === 'kernel-direct' ? 'Kernel-Export · Quellhash zugeordnet' : 'Historischer Export · aktuelle Zuordnung offen'; }
         if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} Typ-Konstanten · ${p.proofDepsCount} Beweis-Konstanten · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;
         if (p.axioms && p.axioms.length) $('det-axioms').textContent = `[${p.axioms.join(', ')}] (Kernel-DFS)`;
         if (p.elaboratedType && $('det-elab-wrap')) {
@@ -362,7 +362,7 @@
           $('det-elab').textContent = p.elaboratedType;
         }
         renderDepButtons('det-tdeps', p.ownedTypeDeps, [], byId);
-        renderDepButtons('det-deps', p.ownedProofDeps, it.deps, byId);
+        renderDepButtons('det-deps', p.ownedProofDeps, [], byId);
       } else {
         if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Quell-Index (Kernel-Export ausstehend)'; }
         if ($('det-kcounts')) $('det-kcounts').textContent = ` · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;

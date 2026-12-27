@@ -481,7 +481,7 @@ def _ingest_locked() -> None:
     PLAYERS_DIR.mkdir(parents=True, exist_ok=True)
     kernel_map, internal_kernel_map, kstats = load_kernel_exports(include_internal=True)
 
-    # Build quick lookup from Lean fullName / shortName -> atlas id
+    # Never resolve a dependency by its last component.
     id_by_name: dict[str, str] = {}
     all_domains: dict[str, list[dict]] = {}
     for dom_file in sorted(DOMAINS_DIR.glob("*.json")):
@@ -489,10 +489,14 @@ def _ingest_locked() -> None:
         items = domain_declarations(payload)
         all_domains[dom_file.stem] = items
         for d in items:
-            id_by_name[d.get("fullName", "")] = d["id"]
-            id_by_name.setdefault(d.get("name", ""), d["id"])
+            if d.get("depEvidence") == "kernel-direct":
+                id_by_name[d["fullName"]] = d["id"]
 
     curation = load_curation(ROOT)
+
+    for key, record in curation.items():
+        if record.get("kernelName") and id_by_name.get(record.get("fullName")) == key:
+            id_by_name[record["kernelName"]] = key
 
     # Map declaration id -> (domain, declaration) so curation currency can be
     # computed against the actual indexed hashes (fail closed on empty hashes).
@@ -577,6 +581,8 @@ def _ingest_locked() -> None:
             krec, kernel_name, kernel_match_basis = select_kernel_record(
                 d, curated_record, curated_current, kernel_map, internal_kernel_map,
             )
+            if krec and krec.get("sourceSha256", ffull) != ffull:
+                krec = None
             has_kernel = krec is not None
             if has_kernel:
                 kernel_matched += 1
@@ -595,14 +601,14 @@ def _ingest_locked() -> None:
             if steps:
                 players_built += 1
                 owned_type_deps = [
-                    {"name": dep, "id": id_by_name.get(dep) or id_by_name.get(dep.split(".")[-1])}
-                    for dep in type_deps[:40]
-                    if dep in id_by_name or dep.split(".")[-1] in id_by_name
+                    {"name": dep, "id": id_by_name[dep]}
+                    for dep in type_deps
+                    if dep in id_by_name and id_by_name[dep] in d.get("deps", [])
                 ]
                 owned_proof_deps = [
-                    {"name": dep, "id": id_by_name.get(dep) or id_by_name.get(dep.split(".")[-1])}
-                    for dep in proof_deps[:60]
-                    if dep in id_by_name or dep.split(".")[-1] in id_by_name
+                    {"name": dep, "id": id_by_name[dep]}
+                    for dep in proof_deps
+                    if dep in id_by_name and id_by_name[dep] in d.get("deps", [])
                 ]
                 player_bundle[did] = {
                     "mode": mode,

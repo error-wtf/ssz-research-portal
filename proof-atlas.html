@@ -72,7 +72,7 @@
       <article class="card metric-card"><strong id="kpi-nanoda">—</strong><span>Nanoda-geprüfte Theoreme</span><small id="kpi-replay-mods">—</small></article>
       <article class="card metric-card"><strong id="kpi-indexed">—</strong><span>Indexierte Deklarationen</span><small id="kpi-files">—</small></article>
       <article class="card metric-card"><strong id="kpi-bv">—</strong><span>Audited <code>beweisversuche/</code></span><small id="kpi-bv-sub">—</small></article>
-      <article class="card metric-card"><strong id="kpi-gates">—</strong><span>Bewusst rote Prüftore</span><small>Referenzkanten: <span id="kpi-edges">—</span></small></article>
+      <article class="card metric-card"><strong id="kpi-gates">—</strong><span>Bewusst rote Prüftore</span><small>Direkte Kernelkanten: <span id="kpi-edges">—</span></small></article>
     </div>
   </section>
 
@@ -212,9 +212,9 @@
           <div class="pa-code" id="dp-code" style="font-size:0.76rem;margin-bottom:6px;">—</div>
           <input id="dp-slider" type="range" min="0" max="0" value="0" style="width:100%;">
         </div>
-        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Typ-Abhängigkeiten (Kernel) / Referenzen:</strong><div id="det-tdeps" style="margin-top:4px;"></div></div>
-        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Beweis-Abhängigkeiten (Kernel) / Direkte Referenzen:</strong><div id="det-deps" style="margin-top:4px;"></div></div>
-        <canvas id="dep-canvas" class="pa-canvas" width="520" height="270"></canvas>
+        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Typabhängigkeiten im Kernelgraphen</strong><div id="det-tdeps" style="margin-top:4px;"></div></div>
+        <div style="margin-bottom:8px;"><strong style="font-size:0.84rem;">Beweis- und Definitionsabhängigkeiten im Kernelgraphen</strong><div id="det-deps" style="margin-top:4px;"></div></div>
+        <p>Der Graph zeigt bis zu zehn direkte Ziele aus geladenen Bereichen. Nur eindeutige qualifizierte Namen mit Modul- und Quellzuordnung zählen. Fehlende Kanten lassen keine Aussage über Unabhängigkeit zu. Modulquittungen allein ergeben keinen Prüfstatus für Einzelsätze.</p><canvas id="dep-canvas" class="pa-canvas" width="520" height="270"></canvas>
       </article>
     </div>
   </section>

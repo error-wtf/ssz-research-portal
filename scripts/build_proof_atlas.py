@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from kernel_graph import build_edges
 from repository_inventory import classify as classify_research
 from repository_inventory import lexical_declarations, mask
 
@@ -318,30 +319,19 @@ def legacy_main() -> None:
     quittung = json.loads((BEWEISE / "forschung/belege/quittung.json").read_text(encoding="utf-8"))
     mod_reg = json.loads((BEWEISE / "forschung/module.json").read_text(encoding="utf-8"))
 
-    replay_modules_map: dict[str, str] = {}
     open_gates: set[str] = set()
     for g in mod_reg.get("gruppen", []):
-        gid = g.get("id", "")
-        for m_entry in g.get("module", []):
-            stem = m_entry if isinstance(m_entry, str) else (m_entry.get("modul") or m_entry.get("name") or "")
-            if stem:
-                replay_modules_map[stem] = gid
         for t in g.get("tore", []):
             if isinstance(t, str):
                 open_gates.add(t)
             elif isinstance(t, dict):
                 open_gates.add(t.get("modul") or t.get("name") or "")
 
-    quittung_mods: dict[str, dict] = {}
-    q_mods_raw = quittung.get("module", {})
-    if isinstance(q_mods_raw, dict):
-        quittung_mods = q_mods_raw
-    elif isinstance(q_mods_raw, list):
-        for entry in q_mods_raw:
-            if isinstance(entry, dict):
-                k = entry.get("modul") or entry.get("name") or entry.get("id") or ""
-                if k:
-                    quittung_mods[k] = entry
+    receipts = defaultdict(list)
+    entries = quittung.get("module", [])
+    for entry in entries.values() if isinstance(entries, dict) else entries:
+        if isinstance(entry, dict) and entry.get("pfad") and entry.get("source_sha256"):
+            receipts[(entry["pfad"],entry["source_sha256"])].append(entry)
 
     # Collect ALL own Lean files across eigen/, forschung/, projekte/, and numbered Green and SSZ revisions (excluding third-party/ & quellen/)
     lean_paths: list[Path] = []
@@ -358,7 +348,6 @@ def legacy_main() -> None:
 
     modules_out: list[dict] = []
     domain_buckets: dict[str, list[dict]] = defaultdict(list)
-    name_to_ids: dict[str, list[str]] = defaultdict(list)
 
     # First pass: index all declarations
     all_decls_raw: list[tuple[dict, str]] = []
@@ -380,7 +369,8 @@ def legacy_main() -> None:
         log_path = path.with_suffix(".compile.log")
         log_ok, log_axioms = parse_compile_log(log_path)
 
-        in_replay = stem in replay_modules_map or stem in quittung_mods
+        matching = receipts.get((rel, fhash), [])
+        in_replay = {entry.get("status") for entry in matching} == {"STRENG_NANODA"}
         is_open_gate = stem in open_gates or rel in open_gates
         if is_open_gate:
             mod_status = "OPEN_GATE"
@@ -414,8 +404,6 @@ def legacy_main() -> None:
             did = stable_id(rel, name, line_no)
             sig = extract_sig(lines, line_no - 1)
             log_ax = log_axioms.get(full_name)
-            if log_ax is None:
-                log_ax = log_axioms.get(name)
             ax = log_ax
             axioms_evidence = "compile-log" if log_ax is not None else None
 
@@ -441,9 +429,7 @@ def legacy_main() -> None:
                 "deps": [],
             }
             all_decls_raw.append((decl_obj, src[m.start():min(len(src), m.start() + 2500)]))
-            name_to_ids[name].append(did)
             kind_counts[kind] += 1
-            status_counts[mod_status] += 1
             decl_count += 1
 
         modules_out.append({
@@ -461,25 +447,15 @@ def legacy_main() -> None:
             "axiomsAudited": len(log_axioms) // 2 if log_axioms else 0,
         })
 
-    # Second pass: real declaration-level reference edges (bounded & fast)
-    # Build lookup of unique theorem/lemma names >= 8 chars to avoid false positives on short names
-    lookup_names = [n for n, ids in name_to_ids.items() if len(ids) == 1 and len(n) >= 8]
-    lookup_set = set(lookup_names)
-    token_re = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*\b")
-    edge_count = 0
-    for decl_obj, body in all_decls_raw:
-        refs = []
-        seen = {decl_obj["id"]}
-        for tok in token_re.findall(body):
-            if tok in lookup_set and tok != decl_obj["name"]:
-                tid = name_to_ids[tok][0]
-                if tid not in seen:
-                    seen.add(tid)
-                    refs.append(tid)
-                    if len(refs) >= 12:
-                        break
-        decl_obj["deps"] = refs
-        edge_count += len(refs)
+    edge_count = build_edges(all_decls_raw, PORTAL / "data/proof-atlas")
+    for decl_obj, _ in all_decls_raw:
+        decl_obj["moduleStatus"] = decl_obj["status"]
+        if decl_obj["status"] != "OPEN_GATE":
+            decl_obj["status"] = "KERNEL_AUDITED" if decl_obj["depEvidence"] == "kernel-direct" else "INDEXED"
+        if decl_obj.get("kernelSourceSha256"):
+            decl_obj["axioms"] = decl_obj.pop("kernelAxioms")
+            decl_obj["axiomsEvidence"] = "kernel-export"
+        status_counts[decl_obj["status"]] += 1
         domain_buckets[decl_obj["domain"]].append(decl_obj)
 
     # Write domain bundles
@@ -576,7 +552,7 @@ def legacy_main() -> None:
         "documentedRatio": 0.0,
         "declarationsInDocumentedModules": module_doc_decls,
         "byDomain": domain_summary,
-        "note": "Modul-Doku wird nicht als deklarationsbezogene Erklärung gezählt. Importbeziehungen werden nicht als Theoremabhängigkeiten gezählt; deps enthält ausschließlich eindeutige syntaktische Deklarationsreferenzen.",
+        "note": "Modul-Doku wird nicht als deklarationsbezogene Erklärung gezählt. Importbeziehungen werden nicht als Theoremabhängigkeiten gezählt; deps enthält ausschließlich direkte Kernelreferenzen zwischen eindeutig zugeordneten Deklarationen mit Quellhash. Fehlende Kanten bedeuten keine Unabhängigkeit.",
     }
     (OUT / "coverage-audit.json").write_text(
         json.dumps(coverage, ensure_ascii=False, indent=2),
@@ -603,7 +579,7 @@ def legacy_main() -> None:
             for decl, _ in all_decls_raw
             if decl["file"].startswith(prefix)
             and decl["kind"] in ("theorem", "lemma")
-            and decl["status"] == "KERNEL_AUDITED"
+            and decl["moduleStatus"] == "KERNEL_AUDITED"
         )
         beweisversuche_audited[key] = {
             "modules": len(module_files),
@@ -700,7 +676,6 @@ def candidate_main(output: Path) -> None:
     lean_paths = tracked_lean_paths(BEWEISE)
     modules_out: list[dict] = []
     domain_buckets: dict[str, list[dict]] = defaultdict(list)
-    name_to_ids: dict[str, list[str]] = defaultdict(list)
     all_decls_raw: list[tuple[dict, str]] = []
     legacy_exclusions: list[dict] = []
     kind_counts: dict[str, int] = defaultdict(int)
@@ -799,7 +774,6 @@ def candidate_main(output: Path) -> None:
             }
             body = src[row["offset"]:min(len(src), row["offset"] + 2500)]
             all_decls_raw.append((decl_obj, body))
-            name_to_ids[name].append(did)
             kind_counts[kind] += 1
             status_counts[mod_status] += 1
 
@@ -841,24 +815,8 @@ def candidate_main(output: Path) -> None:
             "evidence": classification["evidence"],
         })
 
-    lookup_names = [name for name, ids in name_to_ids.items() if len(ids) == 1 and len(name) >= 8]
-    lookup_set = set(lookup_names)
-    token_re = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*\b")
-    edge_count = 0
-    for decl_obj, body in all_decls_raw:
-        refs = []
-        seen = {decl_obj["id"]}
-        for token in token_re.findall(body):
-            if token in lookup_set and token != decl_obj["name"]:
-                target = name_to_ids[token][0]
-                if target not in seen:
-                    seen.add(target)
-                    refs.append(target)
-                    if len(refs) >= 12:
-                        break
-        decl_obj["deps"] = refs
-        decl_obj["depEvidence"] = "unique-syntactic-lexical-reference-not-kernel-dependency"
-        edge_count += len(refs)
+    edge_count = build_edges(all_decls_raw, PORTAL / "data/proof-atlas")
+    for decl_obj, _ in all_decls_raw:
         domain_buckets[decl_obj["domain"]].append(decl_obj)
 
     domain_summary = {}

@@ -29,7 +29,7 @@ body = section('modell','README') + section('plateau','PLATEAU') + section('metr
 {shell.navigation('')}
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="{shell.SHELL_VERSION}">
 <div class="sektor"><p class="eyebrow">Forschungsbericht · SSZ V27</p>
-<nav aria-label="Kapitel"><a href="#modell">Modellvergleich</a> · <a href="#plateau">Plateau</a> · <a href="#metrik">Metrik und Bahnen</a> · <a href="#pruefung">Nachweise</a></nav>
+<nav aria-label="Kapitel"><a href="ssz-v28.html">Neu · V28 zur kritischen Ladung</a> · <a href="#modell">Modellvergleich</a> · <a href="#plateau">Plateau</a> · <a href="#metrik">Metrik und Bahnen</a> · <a href="#pruefung">Nachweise</a></nav>
 {body}
 <section><h2>Welche Kreisbahnen sind möglich?</h2>
 <p>Der farbige Streifen zeigt die beiden stabilen Bereiche, die Lücke zwischen den Photonenringen und den schmalen instabilen Bereich am äußeren Rand.</p>

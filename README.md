@@ -1,5 +1,7 @@
 # Segmented Spacetime Research Portal
 
+[SSZ V28 · Kritische Ladung und minimierende Folgen](ssz-v28.html)
+
 [SSZ V27 · Gerichtete Geometrie, Plateau und Bahnstruktur](ssz-v27.html)
 
 > **Scientific Provenance & Human Authorship:** [Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu](provenance.html) (live: https://error-wtf.github.io/ssz-research-portal/provenance.html · `error-wtf/beweise@53fd8b2`).

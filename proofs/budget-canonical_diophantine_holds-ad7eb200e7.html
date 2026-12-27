@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine ganzzahlige Lösung konstruieren · V27</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/budget.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">V27 · Satz unter Voraussetzungen · SSZ.V27.CanonicalBudget.canonical_diophantine_holds</p>
+<h1>Eine ganzzahlige Lösung konstruieren</h1><p class="formula">2(ka)(kb)=m(ka+kb)</p><p>Die Formeln liefern gleichzeitig eine Skala k, das Mittel m und die Gesamtzahl N für positive Eingangswerte.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Die waagerechte Achse zeigt den ersten Regler. Die Punktreihen zeigen ganzzahlige Eingaben. Zusammenfallende Werte sind durch konzentrische Kreise markiert.</p><pre>theorem canonical_diophantine_holds {a b : ℕ} (ha : 0 &lt; a) (hb : 0 &lt; b) :
+    0 &lt; kMin a b ∧ 0 &lt; mMin a b ∧
+      2 * (kMin a b * a) * (kMin a b * b) =
+        mMin a b * (kMin a b * a + kMin a b * b) ∧
+      kMin a b * a + kMin a b * b = nMin a b </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von a</h2>
+<p>Für (3,2) ergibt sich (15,10). Das doppelte Produkt 300 ist gleich 12·25.</p><div class="controls"><label>a <input type="range" min="1" max="16" step="1" value="3"><output></output></label><label>b <input type="range" min="1" max="10" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="doppeltes Produkt;m mal Summe;Differenz über Abhängigkeit von a" data-name="canonical_diophantine_holds" data-labels="[&quot;doppeltes Produkt&quot;, &quot;m mal Summe&quot;, &quot;Differenz&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Setze S=a+b und g=ggT(S,2). Die exakten Quotienten k=S/g und m=2ab/g sind positiv.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Ersetze beide Größen in der Gleichung. Beide Seiten vereinfachen sich zu 2abS²/g².</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Die Summe ka+kb=kS ist S²/g und stimmt mit N überein.</p></article></section></div>
+<p class="muted">Der senkrechte Strich markiert die Eingabe. Die drei Punktreihen verwenden eine gemeinsame Zahlenskala. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Die Rechnung gibt eine Lösung auch für ungekürzte Paare. Sie beweist hier keine Minimalität.</p>
+<h2>Gegenrechnung</h2><p>Mit g=ggT(a+b,2), k=(a+b)/g und m=2ab/g gilt k·2ab=m(a+b). Multiplikation mit k gibt die geforderte Gleichung. Für (5,3) entstehen (20,12), beide Seiten sind 480 und das Budget ist 32. Der Satz fordert positive a und b, aber keine Teilerfremdheit. Er zeigt die Lösung und deren Budget. Eine Minimalitätsaussage erfordert einen weiteren Schritt.</p><p><a href="../data/proof-atlas/review/budget-canonical_diophantine_holds-ad7eb200e7.md">Interne Zweitprüfung</a> · <a href="../data/proof-atlas/evidence/budget/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/92aa70f5974c283ca20c23e691fc04dbc6567740/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/CanonicalDiophantineBudget.lean#L66">Quelle · Zeile 66</a> · Revision <code>92aa70f5974c283ca20c23e691fc04dbc6567740</code><br>SHA-256 der Datei <code>52a44d4f804f9a51934f3cd58ae7f12c23f8aed4f71c6733d77e82d1e6a77785</code></p>
+<pre>theorem canonical_diophantine_holds {a b : ℕ} (ha : 0 &lt; a) (hb : 0 &lt; b) :
+    0 &lt; kMin a b ∧ 0 &lt; mMin a b ∧
+      2 * (kMin a b * a) * (kMin a b * b) =
+        mMin a b * (kMin a b * a + kMin a b * b) ∧
+      kMin a b * a + kMin a b * b = nMin a b := by
+  set g := Nat.gcd (a + b) 2
+  have hg_pos : 0 &lt; g := gcd_two_pos a b
+  have hg_sum : g ∣ a + b := Nat.gcd_dvd_left (a + b) 2
+  have hg_2ab : g ∣ 2 * a * b := gcd_two_dvd_two_mul a b
+  have hk_mul : g * kMin a b = a + b := Nat.mul_div_cancel&#x27; hg_sum
+  have hm_mul : g * mMin a b = 2 * a * b := Nat.mul_div_cancel&#x27; hg_2ab
+  have hsum_pos : 0 &lt; a + b := Nat.add_pos_left ha b
+  have hk_pos : 0 &lt; kMin a b := by
+    exact Nat.div_pos (Nat.le_of_dvd hsum_pos hg_sum) hg_pos
+  have hm_pos : 0 &lt; mMin a b := by
+    exact Nat.div_pos (Nat.le_of_dvd (by positivity) hg_2ab) hg_pos
+  refine ⟨hk_pos, hm_pos, ?_, ?_⟩
+  · have hmul : g * (2 * (kMin a b * a) * (kMin a b * b)) =
+        g * (mMin a b * (kMin a b * a + kMin a b * b)) := by
+      calc g * (2 * (kMin a b * a) * (kMin a b * b))
+          = (g * kMin a b) * (kMin a b * (2 * a * b)) := by ring
+        _ = (a + b) * (kMin a b * (2 * a * b)) := by rw [hk_mul]
+        _ = (2 * a * b) * (kMin a b * (a + b)) := by ring
+        _ = (g * mMin a b) * (kMin a b * (a + b)) := by rw [hm_mul]
+        _ = g * (mMin a b * (kMin a b * a + kMin a b * b)) := by ring
+    exact Nat.eq_of_mul_eq_mul_left hg_pos hmul
+  · have hmul : g * (kMin a b * a + kMin a b * b) = g * nMin a b := by
+      calc g * (kMin a b * a + kMin a b * b)
+          = (g * kMin a b) * (a + b) := by ring
+        _ = (a + b) ^ 2 := by rw [hk_mul]; ring
+        _ = g * nMin a b := (Nat.mul_div_cancel&#x27; (dvd_trans hg_sum (dvd_pow_self (a + b) (by norm_num)))).symm
+    exact Nat.eq_of_mul_eq_mul_left hg_pos hmul</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {a b : Nat},
+  instLTNat.lt 0 a →
+    instLTNat.lt 0 b →
+      And (instLTNat.lt 0 (SSZ.V27.CanonicalBudget.kMin a b))
+        (And (instLTNat.lt 0 (SSZ.V27.CanonicalBudget.mMin a b))
+          (And
+            (Eq
+              (instHMul.hMul (instHMul.hMul 2 (instHMul.hMul (SSZ.V27.CanonicalBudget.kMin a b) a))
+                (instHMul.hMul (SSZ.V27.CanonicalBudget.kMin a b) b))
+              (instHMul.hMul (SSZ.V27.CanonicalBudget.mMin a b)
+                (instHAdd.hAdd (instHMul.hMul (SSZ.V27.CanonicalBudget.kMin a b) a)
+                  (instHMul.hMul (SSZ.V27.CanonicalBudget.kMin a b) b))))
+            (Eq
+              (instHAdd.hAdd (instHMul.hMul (SSZ.V27.CanonicalBudget.kMin a b) a)
+                (instHMul.hMul (SSZ.V27.CanonicalBudget.kMin a b) b))
+              (SSZ.V27.CanonicalBudget.nMin a b))))</pre><h3>Typ</h3><pre>Nat, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, And, SSZ.V27.CanonicalBudget.kMin, SSZ.V27.CanonicalBudget.mMin, Eq, HMul.hMul, instHMul, instMulNat, HAdd.hAdd, instHAdd, instAddNat, SSZ.V27.CanonicalBudget.nMin</pre><h3>Term</h3><pre>Nat, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Nat.gcd, HAdd.hAdd, instHAdd, instAddNat, _private.forschung.abdeckung.dossiers.beweisversuche.V26_SagnacClosure.CanonicalDiophantineBudget.0.SSZ.V27.CanonicalBudget.gcd_two_pos, Dvd.dvd, Nat.instDvd, Nat.gcd_dvd_left, HMul.hMul, instHMul, instMulNat, _private.forschung.abdeckung.dossiers.beweisversuche.V26_SagnacClosure.CanonicalDiophantineBudget.0.SSZ.V27.CanonicalBudget.gcd_two_dvd_two_mul, Eq, SSZ.V27.CanonicalBudget.kMin, Nat.mul_div_cancel&#x27;, SSZ.V27.CanonicalBudget.mMin, Nat.add_pos_left, Nat.div_pos, Nat.le_of_dvd, mul_pos, Nat.instMulZeroClass, PartialOrder.toPreorder, Nat.instPartialOrder, LinearOrderedCommMonoidWithZero.toPosMulStrictMono, Nat.instLinearOrderedCommMonoidWithZero, Mathlib.Meta.Positivity.pos_of_isNat, Nat.instSemiring, StarOrderedRing.toIsOrderedRing, Nat.instCommSemiring, Nat.instStarRing, Nat.instStarOrderedRing, Nat.instNontrivial, Mathlib.Meta.NormNum.isNat_ofNat, Nat.instAddMonoidWithOne, Eq.refl, Bool, Nat.ble, And.intro, And, SSZ.V27.CanonicalBudget.nMin, Trans.trans, instTransEq, Mathlib.Tactic.Ring.of_eq, Distrib.toAdd, instDistribOfSemiring, CommSemiring.toSemiring, Distrib.toMul, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Semiring.toMonoid, Nat.rawCast, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, Zero.toOfNat0, MulZeroClass.toZero, instMulZeroClassOfSemiring, Mathlib.Tactic.Ring.Common.mul_congr, Mathlib.Tactic.Ring.Common.atom_pf, rfl, Eq.mpr, id, congrArg, Eq.symm, Mathlib.Tactic.Ring.cast_pos, Mathlib.Tactic.Ring.Common.add_mul, Mathlib.Tactic.Ring.Common.mul_add, Mathlib.Tactic.Ring.Common.mul_pf_left, Mathlib.Tactic.Ring.Common.mul_pf_right, Mathlib.Meta.NormNum.IsNat.to_raw_eq, Mathlib.Meta.NormNum.isNat_mul, Mathlib.Meta.NormNum.IsNat.of_raw, Mathlib.Tactic.Ring.Common.mul_zero, Mathlib.Tactic.Ring.Common.add_pf_add_zero, Mathlib.Tactic.Ring.Common.zero_mul, Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap, Mathlib.Meta.NormNum.isNat_add, Mathlib.Tactic.Ring.Common.add_congr, Mathlib.Tactic.Ring.Common.add_pf_add_lt, Mathlib.Tactic.Ring.Common.add_pf_zero_add, Mathlib.Tactic.Ring.Common.add_pf_add_gt, Nat.eq_of_mul_eq_mul_left, Nat.instMonoid, Mathlib.Tactic.Ring.Common.add_pf_add_overlap, Mathlib.Tactic.Ring.Common.add_overlap_pf, Mathlib.Tactic.Ring.Common.pow_congr, Mathlib.Tactic.Ring.Common.pow_add, Mathlib.Tactic.Ring.Common.pow_nat, Mathlib.Tactic.Ring.Common.coeff_one, Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat, Mathlib.Meta.NormNum.IsNat.mk, Mathlib.Tactic.Ring.Common.pow_bit0, Mathlib.Tactic.Ring.Common.pow_one, Mathlib.Tactic.Ring.Common.pow_zero, HDiv.hDiv, instHDiv, Nat.instDiv, dvd_trans, Nat.instSemigroup, dvd_pow_self, Mathlib.Meta.NormNum.isNat_eq_false, Nat.instCharZero, Bool.false</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Für diese Dossierfassung liegt kein separater Nanoda-Nachweis vor.</p>
+<p><a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/budget/reproduction.json">Reproduktion</a></p>
+<h2>V27 im Zusammenhang</h2><nav><a href="budget-coprime_add_mul-dab34b6f98.html">coprime_add_mul</a> · <a href="budget-gcd_add_two_mul-dfa3c82b77.html">gcd_add_two_mul</a> · <a href="budget-kmin-f126218990.html">kMin</a> · <a href="budget-mmin-169efb1b97.html">mMin</a> · <a href="budget-nmin-734e65d5ae.html">nMin</a> · <a href="budget-gcd_two_dvd_two_mul-abf2b97757.html">gcd_two_dvd_two_mul</a> · <a href="budget-gcd_two_pos-509a6bf2c2.html">gcd_two_pos</a> · <a href="budget-canonical_diophantine_holds-ad7eb200e7.html">canonical_diophantine_holds</a> · <a href="budget-diophantine_scale_iff_dvd_kmin-2f5d467c46.html">diophantine_scale_iff_dvd_kMin</a> · <a href="budget-posrat_eq_one_of_isoffinorder-bf0f8c87c2.html">posRat_eq_one_of_isOfFinOrder</a> · <a href="budget-posrat_finite_subgroup_trivial-378ef36b43.html">posRat_finite_subgroup_trivial</a> · <a href="budget-posrat-795fef2d46.html">PosRat</a> · <a href="budget-betaofratio-28b6b2ce16.html">betaOfRatio</a> · <a href="budget-posrat_dense-c7fabbf719.html">posRat_dense</a> · <a href="budget-fixed_diophantine_not_closed-d671ec8ea6.html">fixed_diophantine_not_closed</a> · <a href="budget-goldenratio_pow_eq_fib-05abc66422.html">goldenRatio_pow_eq_fib</a> · <a href="budget-goldenratio_pow_nat_irrational-ab8950054c.html">goldenRatio_pow_nat_irrational</a> · <a href="budget-goldenratio_zpow_even_irrational-0ec1f3f210.html">goldenRatio_zpow_even_irrational</a> · <a href="budget-diophantine_iff_factorized-fc56745421.html">diophantine_iff_factorized</a> · <a href="budget-diophantine_factors_pos-16b31904ae.html">diophantine_factors_pos</a> · <a href="budget-diophantinesolutions-816f577a54.html">diophantineSolutions</a> · <a href="budget-mem_diophantinesolutions_iff-37be415ba6.html">mem_diophantineSolutions_iff</a> · <a href="budget-divisorofsol-aebbc7bfa7.html">divisorOfSol</a> · <a href="budget-exactdivisors-4f5445aa3a.html">exactDivisors</a> · <a href="budget-card_diophantine_eq_card_exactdivisors-47396b91ec.html">card_diophantine_eq_card_exactDivisors</a> · <a href="budget-exactdivisors_odd-24f6439412.html">exactDivisors_odd</a> · <a href="budget-card_diophantine_odd-77cc9f1b81.html">card_diophantine_odd</a> · <a href="budget-card_exactdivisors_two_pow_mul_odd-55f8518aae.html">card_exactDivisors_two_pow_mul_odd</a> · <a href="budget-card_diophantine_even-92347b8337.html">card_diophantine_even</a></nav></main></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Zählformel für gerade Budgets · V27</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/budget.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">V27 · Satz unter Voraussetzungen · SSZ.V27.Diophantine.card_diophantine_even</p>
+<h1>Die Zählformel für gerade Budgets</h1><p class="formula">Anzahl = (2s−1)·∏ für ungerade p von (2eₚ+1)</p><p>Bei m=2u trennt der Plot die Rolle der Zwei von den übrigen Primfaktoren.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Die waagerechte Achse zeigt den ersten Regler. Die Punktreihen zeigen ganzzahlige Eingaben. Zusammenfallende Werte sind durch konzentrische Kreise markiert. Die Gleichung für das harmonische Mittel lautet 2ab=m(a+b).</p><pre>theorem card_diophantine_even {m : ℕ} (hm : 0 &lt; m) (heven : Even m) :
+    (diophantineSolutions m).card =
+      (2 * m.factorization 2 - 1) *
+        ∏ p ∈ m.primeFactors.erase 2, (2 * m.factorization p + 1) </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von u</h2>
+<p>Bei u=3 ist m=6. Der Zweieranteil liefert eins, der Dreieranteil drei, also drei Lösungen.</p><div class="controls"><label>u <input type="range" min="1" max="15" step="1" value="3"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="direkte Suche;ungefilterte Teiler;Zählformel über Abhängigkeit von u" data-name="card_diophantine_even" data-labels="[&quot;direkte Suche&quot;, &quot;ungefilterte Teiler&quot;, &quot;Zählformel&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Zerlege m in 2ˢk mit ungeradem k und s≥1.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Der Zweierexponent im Teiler hat 2s−1 erlaubte Werte. Jeder Exponent einer ungeraden Primzahl p hat 2eₚ+1 Möglichkeiten.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Multipliziere diese Faktoren und übertrage das Ergebnis per Bijektion auf die geordneten Lösungen.</p></article></section></div>
+<p class="muted">Der senkrechte Strich markiert die Eingabe. Die drei Punktreihen verwenden eine gemeinsame Zahlenskala. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Für m=2 existiert nur das Paar (2,2). Der Faktor der ungeraden Primzahlen ist dann eins.</p>
+<h2>Gegenrechnung</h2><p>Bei m=24=2³·3 gibt es für den Zweierexponenten die fünf Werte 1 bis 5, für den Dreierexponenten die drei Werte 0 bis 2. Daraus folgen 15 geordnete Paare. Bei m=2 bleibt genau eines. Die Primzahl 2 wird aus dem übrigen Produkt entfernt, da sie bereits durch den Faktor 2s−1 erfasst ist. Der Satz fordert positives gerades m.</p><p><a href="../data/proof-atlas/review/budget-card_diophantine_even-92347b8337.md">Interne Zweitprüfung</a> · <a href="../data/proof-atlas/evidence/budget/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/92aa70f5974c283ca20c23e691fc04dbc6567740/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/SagnacDiophantineClosure.lean#L306">Quelle · Zeile 306</a> · Revision <code>92aa70f5974c283ca20c23e691fc04dbc6567740</code><br>SHA-256 der Datei <code>d01032a8cabf886a851f39957b8a5d2397f0a0ff091fde0417378d7273092fa6</code></p>
+<pre>theorem card_diophantine_even {m : ℕ} (hm : 0 &lt; m) (heven : Even m) :
+    (diophantineSolutions m).card =
+      (2 * m.factorization 2 - 1) *
+        ∏ p ∈ m.primeFactors.erase 2, (2 * m.factorization p + 1) := by
+  set s := m.factorization 2
+  set k := m / 2 ^ s
+  have hsplit : m = 2 ^ s * k := (Nat.mul_div_cancel&#x27; (Nat.ordProj_dvd m 2)).symm
+  have hs : 1 ≤ s :=
+    (Nat.Prime.dvd_iff_one_le_factorization Nat.prime_two (Nat.ne_of_gt hm)).mp
+      (even_iff_two_dvd.mp heven)
+  have hk_pos : 0 &lt; k := by
+    by_contra h
+    push Not at h
+    have : k = 0 := Nat.eq_zero_of_le_zero h
+    rw [this, mul_zero] at hsplit
+    omega
+  have h2_nd_k : ¬ 2 ∣ k := Nat.not_dvd_ordCompl Nat.prime_two (Nat.ne_of_gt hm)
+  have hk_odd : Odd k := Nat.not_even_iff_odd.mp (fun h =&gt; h2_nd_k (even_iff_two_dvd.mp h))
+  rw [card_diophantine_eq_card_exactDivisors hm]
+  conv_lhs =&gt; rw [hsplit]
+  rw [card_exactDivisors_two_pow_mul_odd hs hk_pos hk_odd]
+  congr 1
+  rw [Nat.card_divisors (pow_ne_zero 2 (Nat.ne_of_gt hk_pos))]
+  rw [Nat.primeFactors_pow k (by norm_num : 2 ≠ 0)]
+  have hpf_eq : m.primeFactors.erase 2 = k.primeFactors := by
+    ext p
+    simp only [Finset.mem_erase, Nat.mem_primeFactors]
+    constructor
+    · rintro ⟨hp2, hp, hpm, _⟩
+      refine ⟨hp, ?_, Nat.ne_of_gt hk_pos⟩
+      rw [hsplit] at hpm
+      have hcop : Nat.Coprime p (2 ^ s) :=
+        (hp.coprime_iff_not_dvd.mpr (fun h =&gt; hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h))).pow_right s
+      exact hcop.dvd_of_dvd_mul_left hpm
+    · rintro ⟨hp, hpk, _⟩
+      have hp2 : p ≠ 2 := by
+        rintro rfl; exact h2_nd_k hpk
+      exact ⟨hp2, hp, by rw [hsplit]; exact dvd_mul_of_dvd_right hpk _, Nat.ne_of_gt hm⟩
+  rw [hpf_eq]
+  refine Finset.prod_congr rfl ?_
+  intro p hp
+  have hp2 : p ≠ 2 := by
+    have : p ∣ k := (Nat.mem_primeFactors.mp hp).2.1
+    rintro rfl; exact h2_nd_k this
+  rw [Nat.factorization_pow]
+  simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+  congr 2
+  have hm_fac : m.factorization p = k.factorization p := by
+    conv_lhs =&gt; rw [hsplit]
+    rw [Nat.factorization_mul (by positivity) (Nat.ne_of_gt hk_pos), Finsupp.add_apply,
+        Nat.prime_two.factorization_pow, Finsupp.single_eq_of_ne hp2, zero_add]
+  exact hm_fac.symm</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m : Nat},
+  instLTNat.lt 0 m →
+    Even m →
+      Eq (SSZ.V27.Diophantine.diophantineSolutions m).card
+        (instHMul.hMul (instHSub.hSub (instHMul.hMul 2 (Finsupp.instFunLike.coe m.factorization 2)) 1)
+          ((m.primeFactors.erase 2).prod fun p ↦
+            instHAdd.hAdd (instHMul.hMul 2 (Finsupp.instFunLike.coe m.factorization p)) 1))</pre><h3>Typ</h3><pre>Nat, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Even, instAddNat, Eq, Finset.card, Prod, SSZ.V27.Diophantine.diophantineSolutions, HMul.hMul, instHMul, instMulNat, HSub.hSub, instHSub, instSubNat, DFunLike.coe, Finsupp, MulZeroClass.toZero, Nat.instMulZeroClass, Finsupp.instFunLike, Nat.factorization, Finset.prod, Nat.instCommMonoid, Finset.erase, instDecidableEqNat, Nat.primeFactors, HAdd.hAdd, instHAdd</pre><h3>Term</h3><pre>Nat, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Even, instAddNat, DFunLike.coe, Finsupp, MulZeroClass.toZero, Nat.instMulZeroClass, Finsupp.instFunLike, Nat.factorization, Eq.mpr, Eq, Finset.card, Prod, SSZ.V27.Diophantine.diophantineSolutions, HMul.hMul, instHMul, instMulNat, HSub.hSub, instHSub, instSubNat, Finset.prod, Nat.instCommMonoid, Finset.erase, instDecidableEqNat, Nat.primeFactors, HAdd.hAdd, instHAdd, id, congrArg, rfl, HDiv.hDiv, instHDiv, Nat.instDiv, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Nat.instMonoid, Eq.symm, Nat.mul_div_cancel&#x27;, Nat.ordProj_dvd, LE.le, instLENat, Iff.mp, Dvd.dvd, Nat.instDvd, Nat.Prime.dvd_iff_one_le_factorization, Nat.prime_two, Nat.ne_of_gt, Distrib.toAdd, instDistribOfSemiring, Nat.instSemiring, semigroupDvd, SemigroupWithZero.toSemigroup, NonUnitalSemiring.toSemigroupWithZero, Semiring.toNonUnitalSemiring, instOfNatAtLeastTwo, AddMonoidWithOne.toNatCast, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc, even_iff_two_dvd, Decidable.byContradiction, Nat.decLt, Not, Nat.eq_zero_of_le_zero, Eq.mp, Preorder.toLE, PartialOrder.toPreorder, LinearOrder.toPartialOrder, Nat.instLinearOrder, not_lt._simp_1, SSZ.V27.Diophantine.card_diophantine_even._proof_1_1, MulZeroClass.toMul, Zero.toOfNat0, MulZeroClass.mul_zero, Nat.not_dvd_ordCompl, Odd, Nat.not_even_iff_odd, SSZ.V27.Diophantine.exactDivisors, SSZ.V27.Diophantine.card_diophantine_eq_card_exactDivisors, Eq.rec, Eq.refl, Eq.trans, Nat.divisors, SSZ.V27.Diophantine.card_exactDivisors_two_pow_mul_odd, HMul, MonoidWithZero.toMonoid, Nat.instMonoidWithZero, Nat.card_divisors, pow_ne_zero, isReduced_of_noZeroDivisors, IsStrictOrderedRing.noZeroDivisors, Nat.instIsStrictOrderedRing, StarOrderedRing.toExistsAddOfLE, Nat.instNonUnitalSemiring, Nat.instPartialOrder, Nat.instStarRing, Nat.instStarOrderedRing, MulZeroOneClass.toMulZeroClass, MonoidWithZero.toMulZeroOneClass, Finset, Nat.primeFactors_pow, Mathlib.Meta.NormNum.isNat_eq_false, Nat.instAddMonoidWithOne, Nat.instCharZero, Mathlib.Meta.NormNum.isNat_ofNat, Bool, Bool.false, Finset.ext, Iff, Membership.mem, SetLike.instMembership, Finset.instSetLike, And, Ne, Nat.Prime, congr, SSZ.V27.Diophantine.card_diophantine_even._simp_1_2, SSZ.V27.Diophantine.card_diophantine_even._simp_1_3, Iff.intro, And.casesOn, And.intro, Nat.Coprime, Nat.Coprime.pow_right, Iff.mpr, Nat.Prime.coprime_iff_not_dvd, Nat.prime_dvd_prime_iff_eq, Nat.Coprime.dvd_of_dvd_mul_left, Eq.ndrec, False, dvd_mul_of_dvd_right, Nat.instCommSemigroup, Finset.prod_congr, And.left, And.right, Nat.mem_primeFactors, HSMul.hSMul, instHSMul, Finsupp.instNatSMul, Nat.instAddMonoid, Nat.factorization_pow, HAdd, Finsupp.instAdd, AddMonoid.toAddZeroClass, Nat.factorization_mul, ne_of_gt, pow_pos, Semiring.toMonoidWithZero, IsStrictOrderedRing.toPosMulStrictMono, IsStrictOrderedRing.toZeroLEOneClass, Mathlib.Meta.Positivity.pos_of_isNat, StarOrderedRing.toIsOrderedRing, Nat.instCommSemiring, Nat.instNontrivial, Nat.ble, AddZero.toAdd, AddZeroClass.toAddZero, AddZero.toZero, Finsupp.add_apply, Finsupp.single, Nat.Prime.factorization_pow, Finsupp.single_eq_of_ne, zero_add</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Für diese Dossierfassung liegt kein separater Nanoda-Nachweis vor.</p>
+<p><a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/budget/reproduction.json">Reproduktion</a></p>
+<h2>V27 im Zusammenhang</h2><nav><a href="budget-coprime_add_mul-dab34b6f98.html">coprime_add_mul</a> · <a href="budget-gcd_add_two_mul-dfa3c82b77.html">gcd_add_two_mul</a> · <a href="budget-kmin-f126218990.html">kMin</a> · <a href="budget-mmin-169efb1b97.html">mMin</a> · <a href="budget-nmin-734e65d5ae.html">nMin</a> · <a href="budget-gcd_two_dvd_two_mul-abf2b97757.html">gcd_two_dvd_two_mul</a> · <a href="budget-gcd_two_pos-509a6bf2c2.html">gcd_two_pos</a> · <a href="budget-canonical_diophantine_holds-ad7eb200e7.html">canonical_diophantine_holds</a> · <a href="budget-diophantine_scale_iff_dvd_kmin-2f5d467c46.html">diophantine_scale_iff_dvd_kMin</a> · <a href="budget-posrat_eq_one_of_isoffinorder-bf0f8c87c2.html">posRat_eq_one_of_isOfFinOrder</a> · <a href="budget-posrat_finite_subgroup_trivial-378ef36b43.html">posRat_finite_subgroup_trivial</a> · <a href="budget-posrat-795fef2d46.html">PosRat</a> · <a href="budget-betaofratio-28b6b2ce16.html">betaOfRatio</a> · <a href="budget-posrat_dense-c7fabbf719.html">posRat_dense</a> · <a href="budget-fixed_diophantine_not_closed-d671ec8ea6.html">fixed_diophantine_not_closed</a> · <a href="budget-goldenratio_pow_eq_fib-05abc66422.html">goldenRatio_pow_eq_fib</a> · <a href="budget-goldenratio_pow_nat_irrational-ab8950054c.html">goldenRatio_pow_nat_irrational</a> · <a href="budget-goldenratio_zpow_even_irrational-0ec1f3f210.html">goldenRatio_zpow_even_irrational</a> · <a href="budget-diophantine_iff_factorized-fc56745421.html">diophantine_iff_factorized</a> · <a href="budget-diophantine_factors_pos-16b31904ae.html">diophantine_factors_pos</a> · <a href="budget-diophantinesolutions-816f577a54.html">diophantineSolutions</a> · <a href="budget-mem_diophantinesolutions_iff-37be415ba6.html">mem_diophantineSolutions_iff</a> · <a href="budget-divisorofsol-aebbc7bfa7.html">divisorOfSol</a> · <a href="budget-exactdivisors-4f5445aa3a.html">exactDivisors</a> · <a href="budget-card_diophantine_eq_card_exactdivisors-47396b91ec.html">card_diophantine_eq_card_exactDivisors</a> · <a href="budget-exactdivisors_odd-24f6439412.html">exactDivisors_odd</a> · <a href="budget-card_diophantine_odd-77cc9f1b81.html">card_diophantine_odd</a> · <a href="budget-card_exactdivisors_two_pow_mul_odd-55f8518aae.html">card_exactDivisors_two_pow_mul_odd</a> · <a href="budget-card_diophantine_even-92347b8337.html">card_diophantine_even</a></nav></main></body></html>

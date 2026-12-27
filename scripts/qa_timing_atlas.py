@@ -2,24 +2,24 @@ import sys,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=sys.argv[1].rstrip("/")+"/"
-wanted={str(f) for key in ['rotation','rapidity','ticks','clocks'] for f in Path('proofs').glob(key+'-*.html')}
-assert len(wanted)==115
+wanted={str(f) for key in ['rotation','rapidity','ticks','clocks','budget'] for f in Path('proofs').glob(key+'-*.html')}
+assert len(wanted)==144
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium')
  p=b.new_page()
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.goto(base+'proofs.html',wait_until='domcontentloaded')
- p.wait_for_function("document.querySelectorAll('#pl-curated a').length>=494",timeout=60000)
+ p.wait_for_function("document.querySelectorAll('#pl-curated a').length>=523",timeout=60000)
  assert wanted<={l.split('#')[0] for l in p.locator('#pl-curated a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")}
  p.goto(base+'proof-atlas.html',wait_until='domcontentloaded')
- p.wait_for_function("document.querySelectorAll('#pl-select option').length>=494",timeout=180000)
+ p.wait_for_function("document.querySelectorAll('#pl-select option').length>=523",timeout=180000)
  seen=p.evaluate(r"""() => {
  const q=id=>document.getElementById(id), select=q('pl-select'), out=[];
  for (let i=0;i<select.options.length;i++){
  select.selectedIndex=i;select.dispatchEvent(new Event('change'));
  const path=q('pl-file').getAttribute('href').split('#')[0];
- if (!/^proofs\/(ticks|rotation|rapidity|clocks)-/.test(path)) continue;
+ if (!/^proofs\/(ticks|rotation|rapidity|clocks|budget)-/.test(path)) continue;
  const first=q('pl-math').textContent;
  q('pl-next').click();
  if(first!==q('pl-math').textContent && q('pl-status').textContent.includes('INTERNE ZWEITPRÜFUNG')) out.push(path);

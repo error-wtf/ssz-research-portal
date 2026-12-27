@@ -29,7 +29,7 @@ def group(cond):
 <script defer src="assets/js/v29.js"></script></head>
 <body>{shell.navigation('')}
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="{shell.SHELL_VERSION}">
-<div class="sektor"><article><p class="eyebrow"><a href="ssz-v28.html">Zurück zu V28</a> · <a href="#lean29">15 Lean-Sätze</a></p>
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v28.html">Zurück zu V28</a> · <a href="ssz-v30.html">Weiter zu V30</a> · <a href="#lean29">15 Lean-Sätze</a></p>
 <p><a href="https://raw.githubusercontent.com/error-wtf/beweise/{sha}/docs/pdf/nachweise/ssz-v29-potenzprofil.pdf">Bericht als PDF</a> · <a href="#profil">Potenzprofil ausprobieren</a></p>
 {body}
 <section id="profil"><h2>Wie verändert der Exponent die Kosten?</h2>

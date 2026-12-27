@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V30 · Lokale Masse und gewichtete Konzentration</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
+<script defer src="assets/js/site.js?v=20261222.3"></script>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="assets/css/sektoren.css">
+<style>.sektor table{display:block;min-width:0;max-width:100%;overflow:auto}.sektor td,.sektor th{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}.sektor summary{cursor:pointer;padding:.6rem}.sektor details{border-bottom:1px solid var(--line)}.sektor article{max-width:90ch;margin:1rem auto}</style>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tests.html">Tests</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v29.html">Zurück zu V29</a> · <a href="#lean30">10 Lean-Sätze</a></p>
+<p><a href="https://raw.githubusercontent.com/error-wtf/beweise/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/pdf/nachweise/ssz-v30-lokale-masse.pdf">Bericht als PDF</a></p>
+<h1>SSZ V30 · Wo bleibt die Materie unterhalb des Plateaus?</h1>
+<p>Carmen Casu und Lino Casu · KI als Forschungs- und Formalisierungsassistenz. Für das korrigierte M1-Modell beweisen wir eine räumliche Aussage über alle zulässigen Profile unter einer festen Energiegrenze. Die Beweise verwenden die <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v28/README.md">Schwelle aus V28</a> und die Definitionen des <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v27/README.md">M1-Funktionals</a>.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/V30Mass.lean">Lean-Modul</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/lean.txt">10 Typen und Axiome</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/nanoda.txt">Nanoda</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/REVIEW.md">Prüfung</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/ARCHIV.md">Offene Archiveinheiten</a></p>
+<h2>1 · Ein Kriterium für lokale Masse</h2>
+<p>Setze ρ=|f|² und J=∫exp(−4y)ρ. Für einen festen reellen Wert c bezeichne J_c den Teil von J aus dem Gebiet y&lt;−c. Es gelte</p>
+<pre><code>0 &lt; E &lt; E⋆,     E + m²R &lt; mQ.
+</code></pre>
+<p>Dann existiert ein b&gt;0, das nur von den Parametern, Q, E, c und R abhängt. Für jedes zulässige Profil mit Energie F(Q,u)≤E und J_c≤R existiert ein Zentrum z mit</p>
+<pre><code>∫ über die Kugel B(z,2) von ρ ≥ b.
+</code></pre>
+<p><strong>Ein punktweises Minimum von y ist dafür nicht nötig.</strong> Falls y≥−c fast überall gilt, verschwindet J_c und R=0 genügt. Beide Sätze sind für den vollständigen Typ QuarticDomain p bewiesen. Das Zentrum darf vom Profil abhängen. Die untere Massenschranke ist für die ganze betrachtete Klasse gleich.</p>
+<h2>2 · Was beim Verschwinden passieren müsste</h2>
+<p>Sei Q&gt;0 und e(Q)&lt;E⋆. Nehmen wir eine minimierende Folge, deren ungewichtete Masse in jeder Kugel vom Radius zwei gleichmäßig in der Wahl des Zentrums gegen null geht. Dann gilt für jedes feste c und jedes R unterhalb der folgenden Grenze schließlich</p>
+<pre><code>J_c(uₙ) &gt; R     für jedes R &lt; (mQ−e(Q))/m².
+</code></pre>
+<p>Der Wert rechts ist wegen strikter Bindung positiv. Zum Beweis wählt man E zwischen e(Q) und dem kleineren der Werte E⋆ und mQ−m²R. Die Folge erfüllt schließlich F≤E. Sobald J_c≤R gilt, erzwingt Abschnitt 1 eine Kugel mit mindestens b Masse. Dies widerspricht der angenommenen gleichmäßigen kleinen Masse.</p>
+<p>Andererseits gilt für jedes E<E⋆ mit einer endlichen Konstanten B>0 für sämtliche Ladungen und Profile der Energie höchstens E</p>
+<pre><code>∫ auf {y&lt;−c} von ρ ≤ exp(−4c) B.
+</code></pre>
+<p>Denn auf dieser Menge ist ρ≤exp(−4c) exp(−4y)ρ und <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v28/V28Critical.lean">V28</a> beschränkt J. Die ungewichtete Masse kann also klein sein, obwohl der gewichtete Beitrag groß bleibt. Aus einer bloßen Schranke für J folgt keine gleichmäßige Kleinheit von J_c. Der Grenzübergang in n erfolgt bei festem c.</p>
+<h2>3 · Beweis der lokalen Schranke</h2>
+<p>Aus dem Ladungsterm und der Nichtnegativität der übrigen Energien folgt mit U=∫exp(−2y)V(ρ)</p>
+<pre><code>mQ−E ≤ m²J−U.
+</code></pre>
+<p>Hier genügt das Quadrat (Q−2mJ)²≥0. Für jedes a&gt;0 definieren wir</p>
+<pre><code>L=4 exp(4c)m²,     K=L/a⁵ + exp(2c)λb₀,
+</code></pre>
+<p>wobei b₀ den Potentialparameter p.b bezeichnet. Auf y≥−c liefert die Exponentialabschätzung exp(−4y)−exp(−2y)≤4 exp(4c)|y|. Für y≥0 ist die linke Seite nichtpositiv. Für y&lt;0 verwendet man 1+4y≤exp(4y). Mit der M1-Potentialabschätzung m²ρ−V(ρ)≤λb₀ρ² und der gemischten Young-Ungleichung |y|ρ≤a(ρ+y⁶)+ρ²/a⁵ folgt nach Integration</p>
+<pre><code>m²J−U ≤ m²J_c + La(∫ρ + ∫y⁶) + K∫ρ².
+</code></pre>
+<p>Im Gebiet y&lt;−c reicht V≥0 aus. Die Messbarkeit der Menge wird für die schwachen Feldvertreter bis auf Nullmengen behandelt.</p>
+<p>Die globale obere Feldschranke aus M1 und die V28-Schranke für J liefern ∫ρ≤N. Die homogene Sobolev-Abschätzung für das Feld liefert ∫y⁶≤Y. Die kinetische Energie beträgt höchstens E. Setze D=mQ−E−m²R&gt;0, S=|N+Y|+1 und a=D/(2LS). Damit gilt</p>
+<pre><code>∫ρ² ≥ D/(2K) &gt; 0.
+</code></pre>
+<p>Das vorhandene M1-Lemma local_mass_of_density_gap wird auf das Materieprofil mit Vakuumfeld angewandt. Dessen Hilfsenergie ist ∫ρ+T≤N+E. Das Lemma liefert die Kugel vom Radius zwei. Bei diesem Schritt wird das ursprüngliche Energieproblem nicht verändert.</p>
+<h2>4 · Grenze des Resultats</h2>
+<p>Offen ist, ob der gewichtete Anteil J_c für jede minimierende Folge unterhalb des Plateaus bei genügend großem festem c unter die in Abschnitt 2 angegebene Grenze fällt. Eine gleichmäßige untere Feldschranke würde genügen. Auch die räumliche Spaltung, die Grenzannahme und die globale Defizitschranke aus <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v29/README.md">V29</a> sind damit nicht vollständig erledigt. Der Stand der korrigierten M1-Ziele bleibt bei acht von neun.</p>
+<h2 id="lean30">Formale Aussagen und Axiome</h2>
+<p>Öffne einen Satz, um seinen vollständigen Typ und die verwendeten Axiome zu sehen.</p>
+<details><summary>pointwise</summary><pre>SSZ.V30.pointwise (p : SSZPaper.Korrektur.Analytic.Parameters) {c y r a : ℝ} (hy : -c ≤ y) (hr : 0 ≤ r) (ha : 0 &lt; a) :
+  p.m ^ 2 * (Real.exp (-4 * y) * r) - Real.exp (-2 * y) * SSZPaper.Korrektur.Analytic.potential p r ≤
+    SSZ.V30.L p c * a * (r + y ^ 6) + SSZ.V30.K p c a * r ^ 2
+&#x27;SSZ.V30.pointwise&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>integrated</summary><pre>SSZ.V30.integrated (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {c a : ℝ} (hy : ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), -c ≤ (↑u).2.y x) (ha : 0 &lt; a) :
+  p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p u - SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2 ≤
+    SSZ.V30.L p c * a *
+        (SSZPaper.Korrektur.Analytic.normSq (↑u).1 + ∫ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ^ 6) +
+      SSZ.V30.K p c a * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 u x
+&#x27;SSZ.V30.integrated&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>budget</summary><pre>SSZ.V30.budget (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {Q E c : ℝ} (he : SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E) (hE : 0 &lt; E)
+  (hy : ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ≤ c) :
+  SSZPaper.Korrektur.Analytic.matterT (↑u).1 ≤ E ∧
+    SSZPaper.Korrektur.Analytic.normSq (↑u).1 ≤ Real.exp (4 * c) * SSZPaper.Korrektur.Plateau.J4 p u ∧
+      ∫ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ^ 6 ≤ SSZ.M1.fieldK * (8 * Real.pi * p.G * E) ^ 3
+&#x27;SSZ.V30.budget&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>binding_loss</summary><pre>SSZ.V30.binding_loss (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {Q E : ℝ} (he : SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E) :
+  p.m * Q - E ≤ p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p u - SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2
+&#x27;SSZ.V30.binding_loss&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>tail_integrable</summary><pre>SSZ.V30.tail_integrable (p : SSZPaper.Korrektur.Analytic.Parameters) (c : ℝ)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  MeasureTheory.Integrable (SSZ.V30.tailSite p c u) MeasureTheory.volume
+&#x27;SSZ.V30.tail_integrable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>tail_loss</summary><pre>SSZ.V30.tail_loss (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (c : ℝ)
+  {a : ℝ} (ha : 0 &lt; a) :
+  p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p u - SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2 ≤
+    p.m ^ 2 * SSZ.V30.tailJ p c u +
+      (SSZ.V30.L p c * a *
+          (SSZPaper.Korrektur.Analytic.normSq (↑u).1 + ∫ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ^ 6) +
+        SSZ.V30.K p c a * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 u x)
+&#x27;SSZ.V30.tail_loss&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>tail_local_mass</summary><pre>SSZ.V30.tail_local_mass (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E c R : ℝ} (hE : 0 &lt; E)
+  (hb : E + p.m ^ 2 * R &lt; p.m * Q) (hs : E &lt; SSZ.M1.asymptoticPlateau p) :
+  ∃ b &gt; 0,
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+        SSZ.V30.tailJ p c u ≤ R →
+          ∃ z,
+            b ≤
+              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall z 2,
+                SSZPaper.Korrektur.Analytic.density (↑u).1 x
+&#x27;SSZ.V30.tail_local_mass&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>vanishing_forces_tail</summary><pre>SSZ.V30.vanishing_forces_tail (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hQ : 0 &lt; Q)
+  (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hu :
+    Filter.Tendsto (fun n =&gt; SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q)))
+  (hs : SSZ.M1.quarticInfimum p Q &lt; SSZ.M1.asymptoticPlateau p)
+  (hv :
+    ∀ b &gt; 0,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (z : SSZPaper.Korrektur.Analytic.Space),
+          ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall z 2,
+              SSZPaper.Korrektur.Analytic.density (↑(u n)).1 x &lt;
+            b)
+  (c R : ℝ) (hr : R &lt; (p.m * Q - SSZ.M1.quarticInfimum p Q) / p.m ^ 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, R &lt; SSZ.V30.tailJ p c (u n)
+&#x27;SSZ.V30.vanishing_forces_tail&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>sublevel_local_mass</summary><pre>SSZ.V30.sublevel_local_mass (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E c : ℝ} (hE : 0 &lt; E) (hb : E &lt; p.m * Q)
+  (hs : E &lt; SSZ.M1.asymptoticPlateau p) :
+  ∃ b &gt; 0,
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+        (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), -c ≤ (↑u).2.y x) →
+          ∃ z,
+            b ≤
+              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall z 2,
+                SSZPaper.Korrektur.Analytic.density (↑u).1 x
+&#x27;SSZ.V30.sublevel_local_mass&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>small_tail_mass</summary><pre>SSZ.V30.small_tail_mass (p : SSZPaper.Korrektur.Analytic.Parameters) {E : ℝ} (hs : E &lt; SSZ.M1.asymptoticPlateau p) :
+  ∃ B &gt; 0,
+    ∀ (Q c : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+        ∫ (x : SSZPaper.Korrektur.Analytic.Space) in {x | (↑u).2.y x &lt; -c},
+            SSZPaper.Korrektur.Analytic.density (↑u).1 x ≤
+          Real.exp (-4 * c) * B
+&#x27;SSZ.V30.small_tail_mass&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
+<p><a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/README.md">Beweisstand d776ffdc53ef</a></p></article></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

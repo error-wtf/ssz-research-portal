@@ -1,8 +1,10 @@
 # Segmented Spacetime Research Portal
 
+[SSZ V30 · Lokale Masse und gewichtete Konzentration](ssz-v30.html)
+
 [SSZ V29 · Potenzprofil und Hardy-Schranke](ssz-v29.html)
 
-[Forschungsarchiv · 77 PDF-Dateien mit Suche und Prüfsummen](forschungsarchiv.html)
+[Forschungsarchiv · 78 PDF-Dateien mit Suche und Prüfsummen](forschungsarchiv.html)
 
 [SSZ V28 · Kritische Ladung und minimierende Folgen](ssz-v28.html)
 

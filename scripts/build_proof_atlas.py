@@ -438,6 +438,7 @@ def legacy_main() -> None:
             "namespace": ns,
             "domain": domain,
             "status": mod_status,
+            "receiptIds": [r["id"] for r in matching],
             "sha256": fhash[:16],
             "fullSourceSha256": fhash,
             "url": f"https://github.com/error-wtf/beweise/blob/{commit}/{rel}",

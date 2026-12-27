@@ -354,7 +354,7 @@
         host.appendChild(link);
       }
       if (p.kernelExported) {
-        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = it.depEvidence === 'kernel-direct' ? 'Kernel-Export · Quellhash zugeordnet' : 'Historischer Export · aktuelle Zuordnung offen'; }
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = it.depEvidence === 'kernel-direct' ? 'Kernel-Export · Quellhash zugeordnet' : 'Quellbeleg vorhanden · Graphzuordnung mehrdeutig'; }
         if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} Typ-Konstanten · ${p.proofDepsCount} Beweis-Konstanten · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;
         if (p.axioms && p.axioms.length) $('det-axioms').textContent = `[${p.axioms.join(', ')}] (Kernel-DFS)`;
         if (p.elaboratedType && $('det-elab-wrap')) {

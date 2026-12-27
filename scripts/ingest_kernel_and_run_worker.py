@@ -581,8 +581,16 @@ def _ingest_locked() -> None:
             krec, kernel_name, kernel_match_basis = select_kernel_record(
                 d, curated_record, curated_current, kernel_map, internal_kernel_map,
             )
-            if krec and krec.get("sourceSha256", ffull) != ffull:
-                krec = None
+            # A matching name alone does not establish which source revision
+            # was compiled. Historical unbound exports stay in the archive.
+            if krec:
+                digest = krec.get("sourceSha256")
+                source_ok = (digest == ffull if digest else curated_current)
+                module_ok = ("/" + fpath).endswith("/" + krec["module"].replace(".", "/") + ".lean")
+                expected_kind = {"lemma":"theorem", "structure":"inductive", "abbrev":"def"}.get(kind, kind)
+                if not source_ok or not module_ok or krec["kind"] != expected_kind:
+                    krec = None
+                    kernel_match_basis = "source-or-module-not-bound"
             has_kernel = krec is not None
             if has_kernel:
                 kernel_matched += 1

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V36 · Massenfamilie im M1-Vakuum</title><meta name="description" content="Wie sich die Bahnradien bei fester Länge mit der Masse ändern.">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
+<script defer src="assets/js/site.js?v=20261222.3"></script>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="assets/js/proof-page.js?v=20261222.4"></script>
+<script defer src="assets/js/mass-family.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tests.html">Tests</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main class="page" id="main">
+<header class="section"><p class="eyebrow">SSZ · V36 · Carmen Casu und Lino Casu</p>
+<h1>Wie verändert die Masse die Kreisbahnen?</h1>
+<p class="lead">Bei fester Länge ℓ halbiert eine Verdopplung der Masse den Parameter L = ℓ/μ mit μ = GM/c². Die Bahnradien in Einheiten von μ ändern sich dabei ebenfalls.</p>
+<nav aria-label="Forschungsreihe"><a href="ssz-v31.html">V31</a> · <a href="ssz-v32.html">V32</a> · <a href="ssz-v33.html">V33</a> · <a href="ssz-v34.html">V34</a> · <a href="ssz-v35.html">V35</a></nav></header>
+<section class="section card"><h2>Vom Grenzmodell zum kritischen Zweig</h2>
+<p>Wähle einen der zehn berechneten Fälle. Die Balken zeigen den arealen Radius in Einheiten von μ auf derselben Skala von 0 bis 7.</p>
+<label for="case">L auswählen</label> <select id="case" style="padding:.5rem;font:inherit"><option value="0">0</option><option value="1">0.1</option><option value="2">0.5</option><option value="3">1</option><option value="4">2</option><option value="5" selected>2.712474425 · kritisch</option><option value="6">3</option><option value="7">4</option><option value="8">5</option><option value="9">10</option></select>
+<div id="values" aria-live="polite"></div>
+<p>Ein Strich bedeutet, dass die Suche bis w = 1,5 keinen passenden Durchgang fand. Tangentiale Kontakte können unentdeckt bleiben. Die marginale Bahn ist auf dem kritischen Zweig unter den Voraussetzungen von V35 als ISCO identifiziert.</p>
+<details><summary>Alle zehn Ergebnisse aus RK45 und DOP853</summary><div style="overflow:auto"><table id="runs"><thead><tr><th>L</th><th>R Licht / μ</th><th>Stoßparameter / μ</th><th>R marginal / μ</th><th>Λ / Ω</th></tr></thead><tbody><tr><th scope="row">0</th><td>3.297442541</td><td>5.436563657</td><td>6.337940265</td><td>1.000000000</td></tr><tr><th scope="row">0.1</th><td>3.296449356</td><td>5.435938533</td><td>6.337435520</td><td>0.999253046</td></tr><tr><th scope="row">0.5</th><td>3.272475574</td><td>5.420860535</td><td>6.325261709</td><td>0.981503127</td></tr><tr><th scope="row">1</th><td>3.195775070</td><td>5.372774433</td><td>6.286452257</td><td>0.928043643</td></tr><tr><th scope="row">2</th><td>2.855354719</td><td>5.162791729</td><td>6.117826523</td><td>0.735346894</td></tr><tr><th scope="row">2.712474425</th><td>2.367884914</td><td>4.876964976</td><td>5.895111285</td><td>0.530686957</td></tr><tr><th scope="row">3</th><td>2.037601377</td><td>4.700447351</td><td>5.767095777</td><td>0.414093597</td></tr><tr><th scope="row">4</th><td>—</td><td>—</td><td>4.790738248</td><td>—</td></tr><tr><th scope="row">5</th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">10</th><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></details></section>
+<section class="section"><h2>Wie die Rechnung funktioniert</h2>
+<p>Vom räumlichen Unendlichen nach innen wächst w = μ/ρ. Mit p = −dy/dw und A = L² exp(2y) w⁴ bestimmt P = p + 2Ap³ genau ein p, denn die Steigung ist mindestens eins. Wir starten mit y = 0 und P = 1.</p>
+<p>Aus P′ = −p(P−p)/2 und 4p(P−p) ≤ P² folgt (1/P)′ ≤ 1/8. Deshalb bleibt P zwischen 1/(1+w/8) und 1. Mit 0 &lt; p ≤ P folgt −w ≤ y ≤ 0. Die Lösung lässt sich zu jedem endlichen w fortsetzen. Das Zentrum liegt bei w → ∞.</p>
+<p>Die Lichtbahn erreicht q = wp = ½ von unten. Mit b = L exp(y) w²p und F = (1+b²(3q−2))/(1+6b²) liegt die massive Stabilitätsgrenze bei 2(1−q)(1−2q) = F für 0 &lt; q &lt; ½.</p>
+<h2>Gegenprobe bei L = 0</h2><p>Dann ist y = −w und p = 1. Am Ring w = ½ folgen R/μ = 2√e und Stoßparameter/μ = 2e. Die erste relative Korrektur des Stoßparameters beträgt rund −0,01149623 L². Die Zahlen sind Modellrechnungen ohne Anpassung an Messdaten.</p>
+<h2>Was ist geprüft?</h2><p>Sechs Lean-Sätze prüfen die statische Antwort aus V32, kubische Eindeutigkeit, Flussidentität, bedingte Schranken, Grenzlösung und erste Variation. Der Fortsetzungsschluss ist analytisch. Die beiden Integratoren liefern numerische Gegenproben ohne Intervallzertifikat. Reguläre Materiequellen und die physikalische Realisierung des kritischen Zweigs bleiben offen.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/1b0bd144de45efa8c18fe7ce197d083f594026b4/docs/ssz-v36/README.md">Herleitung</a> · <a href="https://github.com/error-wtf/beweise/blob/1b0bd144de45efa8c18fe7ce197d083f594026b4/docs/ssz-v36/V36Mass.lean">Lean</a> · <a href="https://github.com/error-wtf/beweise/blob/1b0bd144de45efa8c18fe7ce197d083f594026b4/docs/ssz-v36/kernel.jsonl">Kernel</a> · <a href="https://github.com/error-wtf/beweise/blob/1b0bd144de45efa8c18fe7ce197d083f594026b4/docs/ssz-v36/ssz_v36_mass_family.py">Originalskript</a> · <a href="https://github.com/error-wtf/beweise/blob/1b0bd144de45efa8c18fe7ce197d083f594026b4/docs/ssz-v36/mass.csv">Tabelle</a> · <a href="https://github.com/error-wtf/beweise/blob/1b0bd144de45efa8c18fe7ce197d083f594026b4/docs/ssz-v36/check.py">Gegenprobe</a></p></section></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         p.set_viewport_size(dict(width=width,height=1050))
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         assert p.locator('.metric-sheet').evaluate('el=>el.scrollWidth<=el.clientWidth'),width
-    for n in range(32,36):
+    for n in range(32,37):
         p.locator(f'.research-path a[href="ssz-v{n}.html"]').click()
         p.wait_for_selector('#values:not(:empty)')
         print(n,p.locator('#values').inner_text())

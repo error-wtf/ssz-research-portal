@@ -1,0 +1,45 @@
+{
+  "id": "isco_crossing_polynomial-16fb54e169",
+  "fullName": "SSZ.V35.isco_crossing_polynomial",
+  "sourceCommit": "2da61bb7bfe4ce2f6cab3b60595762044cf8f294",
+  "sourceHash": "689e0c826a11ffde",
+  "fullSourceSha256": "689e0c826a11ffde80922aaf8022c79a1b3b34705fac151a078acd47563a2f24",
+  "detailPage": {
+    "path": "proofs/orbit-isco_crossing_polynomial-16fb54e169.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/orbit-isco_crossing_polynomial-16fb54e169.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/orbit-isco_crossing_polynomial-16fb54e169.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Auf der Grenzkurve H=2(1−q)(1−2q)=F mit F=(1+t(3q−2))/(1+6t) vereinfacht sich ein längerer Ausdruck. Der Regler s steht für q und wählt t über die rationale Grenze.",
+  "derivation": [
+    "Für S=H−F liefert die formale Kettenregel mit q′=qF und t′=2t(1−q+F) den Ausdruck K=(8q−6−3t/(1+6t))qF+2t(8−3q)(1−q+F)/(1+6t)². Die Lean-Aussage beginnt mit diesem algebraischen Ausdruck.",
+    "Ersetze F durch H. Wegen t≥0 und q<1/2 sind 1+6t und 3q−8 ungleich null. Multipliziere die Differenz beider Seiten mit (3q−8)(1+6t)². Nach Ausmultiplizieren ist sie ein Vielfaches von H(1+6t)−1−t(3q−2).",
+    "Die Grenzbedingung setzt diesen Faktor auf null. Nach Kürzen bleibt K=4(q−1)P(q)/(3q−8). Sowohl q−1 als auch 3q−8 sind negativ, also hat K dasselbe Vorzeichen wie P."
+  ],
+  "scopeNote": "Die Grafik vergleicht zwei Rechenwege auf der Grenze. Die Anwendung als Ableitung entlang einer Lösung erfordert die Flussgleichungen. Die Identität allein entscheidet keinen möglichen tangentialen Kontakt.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "q ist die dimensionslose Feldsteigung, t=b². Die Stabilitätsfunktion S verschwindet an der Grenze. P beschreibt die Ableitung auf dieser Grenze. Die Grafik vergleicht zwei Rechenwege auf der Grenze. Die Anwendung als Ableitung entlang einer Lösung erfordert die Flussgleichungen. Die Identität allein entscheidet keinen möglichen tangentialen Kontakt.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/orbit-isco_crossing_polynomial-16fb54e169.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-27T17:51:38.950046+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/orbit-isco_crossing_polynomial-16fb54e169.md",
+    "goldSet": "data/proof-atlas/review/orbit-isco_crossing_polynomial-16fb54e169.csv"
+  }
+}

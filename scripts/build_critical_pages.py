@@ -40,15 +40,16 @@ for n, data in reports.items():
     title, lead, first, second, formal, numbers, label, curve, ref, axis, low, high, top, bottom, focus = data
     path = src+f'ssz-v{n}/'
     labs=[]
-    for f in sorted((root/'proofs').glob('field-*.html')):
+    prefix = 'field-' if n<34 else 'orbit-'
+    for f in sorted((root/'proofs').glob(prefix+'*.html')):
         rec=json.loads((root/'data/proof-atlas/curation'/(f.stem[6:]+'.json')).read_text())
         if rec['fullName'].startswith(f'SSZ.V{n}.'):
             labs.append(f'<a href="proofs/{f.name}">{rec["fullName"].split(".")[-1]}</a>')
     more = ' · '.join(labs)
     if n==34:
-        more=f'<a href="{path}v32_kehle.py">Originalskript</a> · <a href="{path}shooting.txt">Radau-Ausgabe</a>'
+        more+=' · '+f'<a href="{path}v32_kehle.py">Originalskript</a> · <a href="{path}shooting.txt">Radau-Ausgabe</a>'
     if n==35:
-        more=f'<a href="{path}DERIVATION.md">Zweite Herleitung</a> · <a href="{path}orbits.py">Rechenweg</a> · <a href="{path}orbits.txt">Drei Integrationsläufe</a>'
+        more+=' · '+f'<a href="{path}DERIVATION.md">Zweite Herleitung</a> · <a href="{path}orbits.py">Rechenweg</a> · <a href="{path}orbits.txt">Drei Integrationsläufe</a>'
     model = ('Quadratische Terme der beiden Reihen in derselben Koordinate. Der große Bereich dient der Sichtbarkeit.' if n==32 else
         'Rechenbeispiel mit μ = GM/c² und ℓ/μ ≈ 2,7124744254. Die Integration beginnt bei log b = 8 und läuft nach außen mit RK4 und Schritt 0,002. Die Bahnschwellen werden im Gitterintervall durch Bisektion verfeinert. Die Zahlen sind keine Intervallzertifikate.')
     html=f'''<!doctype html>

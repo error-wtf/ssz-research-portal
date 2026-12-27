@@ -1,0 +1,268 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-27T17:51:04.575682+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "V34Orbit.lean": "80346eccdef2f47e2fa2c63baecc7b6f468c67791266c7c9bb8869b239d391a6",
+    "V35Polynomial.lean": "689e0c826a11ffde80922aaf8022c79a1b3b34705fac151a078acd47563a2f24",
+    "V35Stability.lean": "e0498d5f218675488dd5348a03db38fea0b8e9fc0b2900c0bfe35b206614f247"
+  },
+  "scriptSha256": "e11e880e68e98ba8712170f95ede06c8ccbe6cf4c4ba6f957d903b3058d3d003",
+  "inputs": {
+    "qs": [
+      "-1",
+      "0",
+      "1/20",
+      "1/5",
+      "1/4",
+      "1/3",
+      "2/5",
+      "499/1000",
+      "1/2",
+      "3/5",
+      "333/500"
+    ],
+    "ts": [
+      "0",
+      "1/100",
+      "1/3",
+      "1",
+      "2",
+      "100"
+    ],
+    "positive": [
+      "1/1000",
+      "1/2",
+      "1",
+      "3",
+      "100"
+    ],
+    "scaledTolerance": 1e-08,
+    "rootGrid": "q=k/1000 for 1<=k<=499",
+    "branchSettings": [
+      [
+        30,
+        0.005
+      ],
+      [
+        100,
+        0.0025
+      ]
+    ],
+    "coordinate": "log b",
+    "outerB": 1e-06,
+    "inner": "q=2/3-1/(9b\u00b2)",
+    "derivativeStep": "1/1000000, central directional difference"
+  },
+  "scope": "Exact rational identities, directional differences and two finite RK4 grids. Sign samples do not certify uniqueness, global existence or asymptotic assumptions.",
+  "polynomialBracket": [
+    "4955682616713567/17592186044416000",
+    "79290921867417073/281474976710656000"
+  ],
+  "branches": [
+    {
+      "start": 30,
+      "step": 0.005,
+      "points": 3444,
+      "photonB": [
+        0.5718934287483777,
+        0.5747600564893334
+      ],
+      "iscoQ": [
+        0.20474743231273315,
+        0.205302203916782
+      ]
+    },
+    {
+      "start": 100,
+      "step": 0.0025,
+      "points": 7369,
+      "photonB": [
+        0.5727363364308474,
+        0.5741699685654094
+      ],
+      "iscoQ": [
+        0.20491068862488848,
+        0.20518810828553316
+      ]
+    }
+  ],
+  "results": {
+    "numerator": {
+      "kind": "def",
+      "module": "V34Orbit",
+      "checks": 71,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "rate": {
+      "kind": "def",
+      "module": "V34Orbit",
+      "checks": 71,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "critical_flow_positive": {
+      "kind": "theorem",
+      "module": "V34Orbit",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "critical_flow_strict_mono": {
+      "kind": "theorem",
+      "module": "V34Orbit",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "photon_unique": {
+      "kind": "theorem",
+      "module": "V34Orbit",
+      "checks": 3,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "photon_instability": {
+      "kind": "theorem",
+      "module": "V34Orbit",
+      "checks": 125,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "circular_momentum": {
+      "kind": "theorem",
+      "module": "V34Orbit",
+      "checks": 56,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "iscoP": {
+      "kind": "def",
+      "module": "V35Polynomial",
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "isco_boundary_rational": {
+      "kind": "theorem",
+      "module": "V35Polynomial",
+      "checks": 53,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "isco_crossing_polynomial": {
+      "kind": "theorem",
+      "module": "V35Polynomial",
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "isco_polynomial_unique_root": {
+      "kind": "theorem",
+      "module": "V35Polynomial",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "H": {
+      "kind": "def",
+      "module": "V35Stability",
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "correction": {
+      "kind": "def",
+      "module": "V35Stability",
+      "checks": 65,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "drift": {
+      "kind": "def",
+      "module": "V35Stability",
+      "checks": 11,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "isco_stability_function": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 53,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "affine_identity": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 71,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "drift_sign": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 499,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "isco_exists_unique": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "F": {
+      "kind": "def",
+      "module": "V35Stability",
+      "checks": 71,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "stability": {
+      "kind": "def",
+      "module": "V35Stability",
+      "checks": 71,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "stability_derivative": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 71,
+      "maxScaledError": 4.806505904187326e-12,
+      "failures": []
+    },
+    "unique_on_branch": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 3,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "photon_orbital_frequency": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 25,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "photon_lyapunov_ratio": {
+      "kind": "theorem",
+      "module": "V35Stability",
+      "checks": 175,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "range alone does not ensure positive flow": true,
+    "stationary point with zero q derivative has zero curvature": true,
+    "photon threshold has no massive orbit at positive radius": true,
+    "drift alone omits the correction away from a root": true,
+    "zero lapse invalidates normalized Lyapunov ratio": true,
+    "incorrectly dropping factor two in squared Lyapunov ratio": true
+  }
+}

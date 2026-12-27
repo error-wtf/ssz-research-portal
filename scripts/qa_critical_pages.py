@@ -26,6 +26,7 @@ with sync_playwright() as pw:
             assert p.locator('#values').inner_text()==initial
         assert p.locator('a[href^="proofs/field-"]').count()=={32:4,33:9}.get(n,0)
         if n>33:
+            assert p.locator('a[href^="proofs/orbit-"]').count()=={34:7,35:4}[n]
             radius=float(initial.split('R/μ = ')[1].split(' ')[0].replace(',','.'))
             assert abs(radius-(2.367885 if n==34 else 5.895111))<.000003
     assert not errors,errors

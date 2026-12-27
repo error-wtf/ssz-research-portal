@@ -5,7 +5,7 @@ import json, subprocess, sys
 import portal_shell as shell
 
 root = Path(__file__).resolve().parents[1]
-sha = 'd776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0'
+sha = 'f3427916a17cc541a0bb89037889f30b544459da'
 base = f'https://github.com/error-wtf/beweise/blob/{sha}/docs/pdf/'
 raw = f'https://raw.githubusercontent.com/error-wtf/beweise/{sha}/docs/pdf/'
 rows = json.loads(subprocess.check_output(['git','-C',sys.argv[1],'show',sha+':docs/pdf/katalog.json']))
@@ -37,9 +37,9 @@ options = ''.join(f'<option value="{key}">{label}</option>' for key,label in gro
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="{shell.SHELL_VERSION}">
 <div id="archiv" class="sektor"><p class="eyebrow">SSZ und RH · {len(rows)} PDFs · {sum(r['pages'] for r in rows):,} Seiten</p>
 <h1>Forschungsarchiv</h1>
-<p>Die Titel öffnen die PDF-Dateien direkt. Ältere Manuskripte enthalten auch später korrigierte oder widerlegte Aussagen. Die formalen Ergebnisse und ihre Voraussetzungen findest du in <a href="ssz-v30.html">V30</a>, <a href="ssz-v29.html">V29</a>, <a href="ssz-v28.html">V28</a>, <a href="ssz-v27.html">V27</a> und im <a href="sektoren.html">RH-Labor</a>.</p>
+<p>Die Titel öffnen die PDF-Dateien direkt. Ältere Manuskripte enthalten auch später korrigierte oder widerlegte Aussagen. Die formalen Ergebnisse und ihre Voraussetzungen findest du in <a href="ssz-v31.html">V31</a>, <a href="ssz-v30.html">V30</a>, <a href="ssz-v29.html">V29</a>, <a href="ssz-v28.html">V28</a>, <a href="ssz-v27.html">V27</a> und im <a href="sektoren.html">RH-Labor</a>.</p>
 <p><a href="{base}README.md">Quellen und Rechte</a> · <a href="{raw}katalog.json">Katalog als JSON</a></p>
 <form role="search"><label>Titel oder Prüfsumme<input id="pdf-query" type="search" placeholder="z. B. V28, Sagnac, RH"></label>
 <label>Thema<select id="pdf-group"><option value="">Alle Themen</option>{options}</select></label></form>
 <p id="pdf-count" aria-live="polite">{len(rows)} Dokumente</p>
-{''.join(parts)}</div></main>{shell.footer('')}</body></html>'''.replace('1,509 Seiten','1.509 Seiten'))
+{''.join(parts)}</div></main>{shell.footer('')}</body></html>'''.replace('1,514 Seiten','1.514 Seiten'))

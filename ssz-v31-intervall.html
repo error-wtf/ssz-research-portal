@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V31 · Energieintervall</title><link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
+<script defer src="assets/js/site.js?v=20261222.3"></script>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="assets/css/sektoren.css">
+<style>.sektor table{display:block;min-width:0;max-width:100%;overflow:auto}.sektor td,.sektor th{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}.sektor summary{cursor:pointer;padding:.6rem}.sektor details{border-bottom:1px solid var(--line)}.sektor article{max-width:90ch;margin:1rem auto}.sektor nav{line-height:2;margin:1rem 0}</style></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tests.html">Tests</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean-Sätze</a></p>
+<nav aria-label="Kapitel"><a href="ssz-v31.html">Übersicht</a> · <a href="ssz-v31-kapazitaet.html">Kapazität</a> · <strong>Energieintervall</strong> · <a href="ssz-v31-virial.html">Virial und Fluss</a> · <a href="ssz-v31-fernfeld.html">Fernfeld</a></nav><h1>2 · Energieintervall</h1>
+<h2>Untere Grenze für jedes Radialfeld</h2>
+<p><a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Lower.lean">radial_lower</a> gilt für jedes Feld der Klasse Radial und alle positiven G und ℓ. Der Zwischenwertsatz liefert einen Radius R mit Z(R)=exp(−1/2). Die <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Morrey.lean">radiale Morrey-Schranke</a> impliziert für die innere quartische Energie</p>
+<pre><code>W₄ innen ≥ 8ℓ²/(27GR exp(2)).
+</code></pre>
+<p>Für den äußeren Anteil verwende die Nichtnegativität von (rZ′/Z−b/r)². Auf [R,t] ist log Z absolut stetig, weil Z dort nach unten beschränkt ist. Integration, t→∞ und die Wahl b=R/2 ergeben ∫ ab R von r²(Z′/Z)² ≥ R/4. Folglich</p>
+<pre><code>W[Z] ≥ R/(2G) + 8ℓ²/(27GR exp(2))
+     ≥ (ℓ/G) 4/(3√3 exp(1)).
+</code></pre>
+<p>Die letzte Ungleichung folgt durch quadratische Ergänzung. Das ist eine Feldschranke. Die Übertragung auf die in M1 bewiesene universelle Konstante benötigt noch die Brücke zur radialen Kapazität.</p>
+<h2>Obere Vergleichsrechnung</h2>
+<p>Wähle y=−b+a log(r/R) innen und y=−bR/r außen mit a=2/3 und b=1/2. Das Profil ist stetig bei R. Die Ableitungen dürfen dort springen. Bei null ist der Logarithmus mit Gewicht r² in L⁶, im Unendlichen fällt y wie 1/r. Einsetzen liefert</p>
+<pre><code>W₂ = (25/36) R/(2G),
+W₄ = ℓ²/(2GR) [16/(27 exp(1)) + (1/16) ∫₀¹ t⁴ exp(−t) dt].
+</code></pre>
+<p>Der Innenfaktor stammt aus <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v29/V29Power.lean">V29</a>. Außen ist t=R/r. Die Stammfunktion −(t⁴+4t³+12t²+24t+24)exp(−t) ergibt das exakte Integral 24−65/exp(1). <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Bounds.lean">V31Bounds</a> beweist diese Auswertung, die Positivität des resultierenden Faktors B und die strikte Verbesserung gegenüber der Ersetzung des Integrals durch 1/5.</p>
+<p>Mit A=25/36, B=16/(27 exp(1))+(24−65/exp(1))/16 und R=ℓ√(B/A) folgt für den Vergleich der Faktor √(AB). Die vollständige Einbettung des stückweisen Feldes und die Kapazitätsgleichheit sind analytische Schritte.</p>
+<table>
+<thead>
+<tr>
+<th>Dimensionsloser Faktor</th>
+<th style="text-align: right;">Näherung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Untergrenze der Radialklasse</td>
+<td style="text-align: right;">0,283193726</td>
+</tr>
+<tr>
+<td>Oberer Vergleich mit 1/5</td>
+<td style="text-align: right;">0,400089080</td>
+</tr>
+<tr>
+<td>Oberer Vergleich mit exaktem Integral</td>
+<td style="text-align: right;">0,393958192</td>
+</tr>
+</tbody>
+</table>
+<p>Die gerundeten Werte sind numerische Orientierung. Die Lean-Aussagen verwenden die exakten Ausdrücke. Keine Messdaten oder Anpassung von Parametern gehen in die Wahl des Vergleichsfeldes ein.</p><p><a class="button" href="https://raw.githubusercontent.com/error-wtf/beweise/f3427916a17cc541a0bb89037889f30b544459da/docs/pdf/nachweise/ssz-v31-intervall.pdf">Kapitel als PDF</a></p>
+<p>Carmen Casu und Lino Casu · KI-Assistenz · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Beweisstand f3427916a17c</a></p>
+</article></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

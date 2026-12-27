@@ -29,7 +29,7 @@ def group():
 </head>
 <body>{shell.navigation('')}
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="{shell.SHELL_VERSION}">
-<div class="sektor"><article><p class="eyebrow"><a href="ssz-v29.html">Zurück zu V29</a> · <a href="#lean30">10 Lean-Sätze</a></p>
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v29.html">Zurück zu V29</a> · <a href="ssz-v31.html">Weiter zu V31</a> · <a href="#lean30">10 Lean-Sätze</a></p>
 <p><a href="https://raw.githubusercontent.com/error-wtf/beweise/{sha}/docs/pdf/nachweise/ssz-v30-lokale-masse.pdf">Bericht als PDF</a></p>
 {body}
 <h2 id="lean30">Formale Aussagen und Axiome</h2>

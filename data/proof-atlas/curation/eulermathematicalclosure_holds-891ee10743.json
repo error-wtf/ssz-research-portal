@@ -1,0 +1,45 @@
+{
+  "id": "eulermathematicalclosure_holds-891ee10743",
+  "fullName": "SSZ.V26.Closure.eulerMathematicalClosure_holds",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "640c88909855b479",
+  "fullSourceSha256": "640c88909855b479aa2acf455d5db59c16d7d8969a70d0aab0b979bcf94dc0e5",
+  "detailPage": {
+    "path": "proofs/euler26-eulermathematicalclosure_holds-891ee10743.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/euler26-eulermathematicalclosure_holds-891ee10743.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/euler26-eulermathematicalclosure_holds-891ee10743.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der Satz setzt das Zertifikat Feld für Feld aus bewiesenen Aussagen zusammen. Der Regler h zeigt den besonders aufschlussreichen Fall zweier Einheitssegmente mit β₁=h, β₂=−h und c=1. Trotz verschwindender effektiver Asymmetrie wächst die harmonische Zeit.",
+  "derivation": [
+    "Für die ersten vier Felder setzt Lean die Kreisidentität und die vorhandenen Cayley-, Laufzeit- und Winkelabbildungen samt Rückwegen ein. Bei der Zeitrekonstruktion folgen die beiden Gleichungen aus √(am)√(a/m)=a und √(am)/√(a/m)=m für a,m>0.",
+    "Für die nächsten vier Felder verbindet Lean die Ableitungssätze mit den konstanten Invarianten, den beiden verschiedenen Generatorquadraten und den goldenen Spiralidentitäten. Beispielsweise heben sich in der Ableitung von tanh²η+sech²η die Terme 2 tanh η sech²η und −2 tanh η sech²η auf.",
+    "Den Abschluss liefern die beiden entgegengesetzten Segmentwerte, die endliche Varianzformel und ihre Integralversion samt Gleichheitsfällen. Im Beispiel ist jede gerichtete Zeit 1/(1−h)+1/(1+h)=2/(1−h²). Beide Richtungen stimmen überein, liegen aber für 0<h<1 über der Ruhezeit 2."
+  ],
+  "scopeNote": "Die elf Felder übernehmen jeweils ihre eigenen Voraussetzungen. Insbesondere braucht das Integral ein endliches Maß mit positiver Gesamtmasse, Messbarkeit und integrierbares Gewicht. Die mathematische Bündelung beweist keine eindeutige physikalische Uhrenwahl.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Die Struktur enthält elf Felder. Der ältere Kopfkommentar zählt neun. Die beiden zusätzlichen Felder betreffen die endliche und die maßtheoretische Varianz. Die elf Felder übernehmen jeweils ihre eigenen Voraussetzungen. Insbesondere braucht das Integral ein endliches Maß mit positiver Gesamtmasse, Messbarkeit und integrierbares Gewicht. Die mathematische Bündelung beweist keine eindeutige physikalische Uhrenwahl.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/euler26-eulermathematicalclosure_holds-891ee10743.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T03:33:09.578243+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/euler26-eulermathematicalclosure_holds-891ee10743.md",
+    "goldSet": "data/proof-atlas/review/euler26-eulermathematicalclosure_holds-891ee10743.csv"
+  }
+}

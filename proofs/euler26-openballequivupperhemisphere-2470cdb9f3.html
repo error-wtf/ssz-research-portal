@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine umkehrbare Ergänzung um eine Koordinate · V26</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/euler.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">V26 · Definition · SSZ.V26.MultiEuler.openBallEquivUpperHemisphere</p>
+<h1>Eine umkehrbare Ergänzung um eine Koordinate</h1><p class="formula">v ↦ (v,√(1−‖v‖²)), p ↦ (p₀,p₁,p₂)</p><p>Die vierte Koordinate lässt sich aus einem Punkt im offenen dreidimensionalen Einheitsball rekonstruieren. Der Regler r zeigt den Schnitt v=(3r/5,4r/5,0). Diese Wahl hat ‖v‖²=r².</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Die waagerechte Achse gehört zum ersten Regler. Der Regler A verwendet Grad. Für die Rechnung gilt α=A·π/180. β bezeichnet die auf c normierte Geschwindigkeit.</p><pre>noncomputable def openBallEquivUpperHemisphere :
+    {v : Fin 3 → ℝ // v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 &lt; 1} ≃
+    {p : Fin 4 → ℝ // p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2 = 1 ∧ 0 &lt; p 3}</pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von r</h2>
+<p>Für r=0,6 ist v=(0,36; 0,48; 0). Die ergänzte Höhe beträgt 0,8 und nach der Projektion bleiben genau die ersten drei Werte erhalten.</p><div class="controls"><label>r <input type="range" min="-0.99" max="0.99" step="0.01" value="0.6"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="erste Koordinate;zweite Koordinate;ergänzte Höhe über Abhängigkeit von r" data-name="openBallEquivUpperHemisphere" data-labels="[&quot;erste Koordinate&quot;, &quot;zweite Koordinate&quot;, &quot;ergänzte Höhe&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div></div>
+<section id="proof-player" aria-live="polite"><h2>Definition auswerten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Zu jedem v mit ‖v‖²&lt;1 ergänzt die Abbildung eine strikt positive Höhe √(1−‖v‖²). Die vier Quadrate ergeben zusammen eins.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Projiziere umgekehrt einen Punkt p der oberen Halbsphäre auf seine ersten drei Komponenten. Ihre Quadratsumme ist 1−p₃²&lt;1, weil die Höhe positiv ist.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Ergänzen und anschließendes Weglassen lässt v unverändert. In der Gegenrichtung erhält man √(p₃²)=p₃, da die positive Halbsphäre das Vorzeichen festlegt. Lean bündelt beide Umkehrbeweise in einer Äquivalenz.</p></article><figure><svg id="geometry" viewBox="0 0 310 290" style="max-width:330px" data-mode="height" data-keys="r" data-label="(r, D)" role="img" aria-label="Der Halbkreis zeigt den Zusammenhang zwischen der horizontalen Koordinate und der positiven Höhe D."></svg><figcaption>Der Halbkreis zeigt den Zusammenhang zwischen der horizontalen Koordinate und der positiven Höhe D.</figcaption></figure></section></div>
+<p class="muted">Der senkrechte Strich markiert die Eingabe. Die drei Kurven verwenden eine gemeinsame Zahlenskala. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Ein negativer Höhenwert würde durch die Wurzel gespiegelt. Die Bedingung p₃&gt;0 schließt sowohl die falsche Hälfte als auch den Äquator aus. Die Konstruktion belegt eine Bijektion, keine Längentreue.</p>
+<h2>Gegenrechnung</h2><p>Das Tripel (1/5,2/5,2/5) erhält als vierte Koordinate 4/5. Streichen dieser Koordinate gibt das ursprüngliche Tripel zurück. Umgekehrt ist für jeden Zielpunkt die ergänzte Koordinate √(p₃²)=p₃, da p₃ positiv ist. Die offene Halbsphäre schließt den Äquator aus. Bei Zulassung beider Vorzeichen wäre die Projektion mehrdeutig. Der Lean-Typ Equiv bescheinigt die Bijektion, keine Isometrie.</p><p><a href="../data/proof-atlas/review/euler26-openballequivupperhemisphere-2470cdb9f3.md">Interne Zweitprüfung</a> · <a href="../data/proof-atlas/evidence/euler/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/92aa70f5974c283ca20c23e691fc04dbc6567740/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/MultidimensionalEulerController.lean#L52">Quelle · Zeile 52</a> · Revision <code>92aa70f5974c283ca20c23e691fc04dbc6567740</code><br>SHA-256 der Datei <code>8f28e6f1116bc6380f4b82633bc73aa6031b8360515be188a5c40befd8be5dca</code></p>
+<pre>noncomputable def openBallEquivUpperHemisphere :
+    {v : Fin 3 → ℝ // v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 &lt; 1} ≃
+    {p : Fin 4 → ℝ // p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2 = 1 ∧ 0 &lt; p 3} where
+  toFun v :=
+    ⟨![v.1 0, v.1 1, v.1 2, √(1 - (v.1 0 ^ 2 + v.1 1 ^ 2 + v.1 2 ^ 2))], by
+      have hpos : 0 &lt; 1 - (v.1 0 ^ 2 + v.1 1 ^ 2 + v.1 2 ^ 2) := sub_pos.mpr v.2
+      refine ⟨?_, Real.sqrt_pos.mpr hpos⟩
+      change v.1 0 ^ 2 + v.1 1 ^ 2 + v.1 2 ^ 2 +
+          (√(1 - (v.1 0 ^ 2 + v.1 1 ^ 2 + v.1 2 ^ 2))) ^ 2 = 1
+      rw [Real.sq_sqrt hpos.le]; ring⟩
+  invFun p :=
+    ⟨![p.1 0, p.1 1, p.1 2], by
+      change p.1 0 ^ 2 + p.1 1 ^ 2 + p.1 2 ^ 2 &lt; 1
+      have hsq : 0 &lt; p.1 3 ^ 2 := sq_pos_of_pos p.2.2
+      linarith [p.2.1]⟩
+  left_inv v := by
+    apply Subtype.ext; funext i; fin_cases i &lt;;&gt; rfl
+  right_inv p := by
+    apply Subtype.ext; funext i; fin_cases i
+    · rfl
+    · rfl
+    · rfl
+    · change √(1 - (p.1 0 ^ 2 + p.1 1 ^ 2 + p.1 2 ^ 2)) = p.1 3
+      rw [show 1 - (p.1 0 ^ 2 + p.1 1 ^ 2 + p.1 2 ^ 2) = p.1 3 ^ 2 by linarith [p.2.1]]
+      exact Real.sqrt_sq p.2.2.le</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>Equiv
+  (Subtype fun v ↦
+    Real.instLT.lt
+      (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow (v 0) 2) (instHPow.hPow (v 1) 2)) (instHPow.hPow (v 2) 2)) 1)
+  (Subtype fun p ↦
+    And
+      (Eq
+        (instHAdd.hAdd
+          (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow (p 0) 2) (instHPow.hPow (p 1) 2)) (instHPow.hPow (p 2) 2))
+          (instHPow.hPow (p 3) 2))
+        1)
+      (Real.instLT.lt 0 (p 3)))</pre><h3>Typ</h3><pre>Equiv, Subtype, Fin, OfNat.ofNat, Nat, instOfNatNat, Real, LT.lt, Real.instLT, HAdd.hAdd, instHAdd, Real.instAdd, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, Fin.instOfNat, Nat.instNeZeroSucc, One.toOfNat1, Real.instOne, And, Eq, Zero.toOfNat0, Real.instZero</pre><h3>Term</h3><pre>Equiv.mk, Subtype, Fin, OfNat.ofNat, Nat, instOfNatNat, Real, LT.lt, Real.instLT, HAdd.hAdd, instHAdd, Real.instAdd, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, Fin.instOfNat, SSZ.V26.MultiEuler.openBallEquivUpperHemisphere._proof_1, One.toOfNat1, Real.instOne, And, Eq, SSZ.V26.MultiEuler.openBallEquivUpperHemisphere._proof_2, Zero.toOfNat0, Real.instZero, Subtype.mk, Matrix.vecCons, Subtype.val, Real.sqrt, HSub.hSub, instHSub, Real.instSub, Matrix.vecEmpty, SSZ.V26.MultiEuler.openBallEquivUpperHemisphere._proof_3, SSZ.V26.MultiEuler.openBallEquivUpperHemisphere._proof_4, SSZ.V26.MultiEuler.openBallEquivUpperHemisphere._proof_6, SSZ.V26.MultiEuler.openBallEquivUpperHemisphere._proof_8</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Für diese Dossierfassung liegt kein separater Nanoda-Nachweis vor.</p>
+<p><a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/euler/reproduction.json">Reproduktion</a></p>
+<h2>V26 im Zusammenhang</h2><nav><a href="euler26-eulermathematicalclosure-38179fcd29.html">EulerMathematicalClosure</a> · <a href="euler26-eulermathematicalclosure_holds-891ee10743.html">eulerMathematicalClosure_holds</a> · <a href="euler26-vx-1fbfa55178.html">vx</a> · <a href="euler26-vy-6b72777074.html">vy</a> · <a href="euler26-factord-3aa8d27b77.html">factorD</a> · <a href="euler26-speed_sq_rotation_invariant-842d889ccc.html">speed_sq_rotation_invariant</a> · <a href="euler26-sphere_invariant_2d-6d105ac3aa.html">sphere_invariant_2d</a> · <a href="euler26-sphere_invariant_3d-328053a15c.html">sphere_invariant_3d</a> · <a href="euler26-openballequivupperhemisphere-2470cdb9f3.html">openBallEquivUpperHemisphere</a> · <a href="euler26-direction_singular_at_zero-16104948b0.html">direction_singular_at_zero</a> · <a href="euler26-preset_relativistic-fd6677441b.html">preset_relativistic</a></nav></main></body></html>

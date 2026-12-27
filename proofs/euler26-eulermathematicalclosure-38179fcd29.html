@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elf Anforderungen an eine mathematische Rekonstruktion · V26</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/euler.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">V26 · Definition · SSZ.V26.Closure.EulerMathematicalClosure</p>
+<h1>Elf Anforderungen an eine mathematische Rekonstruktion</h1><p class="formula">EulerMathematicalClosure : Prop</p><p>Diese Struktur beschreibt, welche Belege gemeinsam vorliegen müssen. Das Diagramm prüft einen Ausschnitt der ersten drei Felder mit den positiven gerichteten Zeiten a und m. Es zeigt die Skala T=√(am), den Quotienten q=√(a/m) und die rekonstruierte Zeit Tq.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Die Struktur enthält elf Felder. Der ältere Kopfkommentar zählt neun. Die beiden zusätzlichen Felder betreffen die endliche und die maßtheoretische Varianz.</p><pre>structure EulerMathematicalClosure : Prop</pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von a</h2>
+<p>Für a=4 und m=1 ist T=2 und q=2. Die beiden Rückwege liefern 2·2=4 und 2/2=1. Eine gemeinsame Verdopplung der Zeiten verdoppelt T und lässt q gleich.</p><div class="controls"><label>a <input type="range" min="0.1" max="8" step="0.01" value="4"><output></output></label><label>m <input type="range" min="0.1" max="6" step="0.01" value="1"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Zeitskala T;Verhältnis q;rekonstruiertes a über Abhängigkeit von a" data-name="EulerMathematicalClosure" data-labels="[&quot;Zeitskala T&quot;, &quot;Verhältnis q&quot;, &quot;rekonstruiertes a&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div></div>
+<section id="proof-player" aria-live="polite"><h2>Definition auswerten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Die Felder 1 bis 4 fordern die Kreisidentität, die komplexe Cayley-Rückrechnung, die Rekonstruktion beider Zeiten durch Tq und T/q sowie die Brücke zwischen Rapidität und Euler-Winkel. Dabei erhält q die Asymmetrie und T die absolute Skala.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Die Felder 5 bis 8 verlangen die Ableitungen von tanh, sech und Winkel, die Konstanz zweier Invarianten, die Trennung von Kreis- und Boostgeneratoren durch J²=−I und K²=I sowie die Vierteldrehung und Injektivität der goldenen Spirale bei positivem Anfangsradius.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Die Felder 9 bis 11 ergänzen ein Zweisegment-Gegenbeispiel, die endliche gewichtete Varianz und ihr maßtheoretisches Gegenstück. Im endlichen Fall erzwingt Gleichheit ein konstantes Profil auf der Indexmenge, im Integral nur Konstanz fast überall.</p></article></section></div>
+<p class="muted">Der senkrechte Strich markiert die Eingabe. Die drei Kurven verwenden eine gemeinsame Zahlenskala. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Die Struktur formuliert die elf Pflichten. Erst der zugehörige Satz liefert eine Instanz. Weder die physikalische Auswahl der inneren Uhr noch eine Gleichsetzung verschiedener Wirkungsgrößen ist eines der Felder.</p>
+<h2>Die elf Felder im Einzelnen</h2><details class="field"><summary>1. <code>unitCircle</code></summary><p>Die normierte Differenz β und der Uhrenfaktor D liegen auf dem Einheitskreis. Für a=4 und b=1 sind die Koordinaten 3/5 und 4/5.</p></details><details class="field"><summary>2. <code>cayleyRoundTrip</code></summary><p>Der positive Parameter q=√(a/b) ergibt über (q+i)/(q−i) die komplexe Zahl β+iD. Die inverse Abbildung liefert wieder q.</p></details><details class="field"><summary>3. <code>timesRoundTrip</code></summary><p>Der Kreis enthält keine absolute Zeitskala. Mit T=√(ab) lassen sich beide Zeiten als Tq und T/q rekonstruieren.</p></details><details class="field"><summary>4. <code>eulerAngleBridge</code></summary><p>Der Winkel θ=2 arctan(exp(−η)) verknüpft die komplexe Phase mit der Rapidität. Aus dem halben Winkel erhält man η durch den Logarithmus des Kotangens.</p></details><details class="field"><summary>5. <code>differentialController</code></summary><p>Die Ableitungen nach η koppeln den Anstieg der Geschwindigkeitskoordinate an die Abnahme des Uhrenfaktors für η&gt;0.</p></details><details class="field"><summary>6. <code>invariantConservation</code></summary><p>Die Produktregel lässt die Ableitungen der quadratischen Invarianten verschwinden. Der jeweilige Anfangswert legt die Konstante fest.</p></details><details class="field"><summary>7. <code>circleHyperbolaSeparation</code></summary><p>Die Generatoren quadrieren zu −I und +I. Eine Ähnlichkeitstransformation würde ihre Quadrate ineinander überführen und ist damit ausgeschlossen.</p></details><details class="field"><summary>8. <code>goldenSpiralClosure</code></summary><p>Eine Vierteldrehung multipliziert den Spiralpunkt mit iφ. Bei positivem Anfangsradius trennt der wachsende Radius die Winkel. Der erste goldene Schritt liefert (1/√5,2/√5).</p></details><details class="field"><summary>9. <code>traversalVariance</code></summary><p>Zwei gleich lange Segmente mit entgegengesetzten Parametern ±b haben βeff=0. Für b≠0 wächst das harmonische Mittel dennoch um den Faktor 1/(1−b²).</p></details><details class="field"><summary>10. <code>traversalVarianceFinite</code></summary><p>Bei positiven Längen ist die Abweichung von der Ruhezeit eine Summe gewichteter Quadrate. Sie verschwindet genau für konstante Parameter auf der endlichen Indexmenge.</p></details><details class="field"><summary>11. <code>traversalVarianceIntegral</code></summary><p>Bei einem messbaren Profil und integrierbarem Gewicht übernimmt das Integral die Rolle der Summe. Gleichheit verlangt Konstanz fast überall. Einzelne Abweichungen auf Nullmengen sind unsichtbar.</p></details><h2>Gegenrechnung</h2><p>Die Struktur enthält elf Felder. Für die ersten drei liefern a=4 und b=1 den Kreiswert 3/5+4i/5, den Cayley-Parameter q=2 und die Skala T=2. Die Rückrechnung gibt Tq=4 und T/q=1. Die übrigen Felder verlangen zusätzlich Winkel- und Ableitungsbeziehungen, Erhaltung, Generatortrennung, goldene Spirale sowie drei Aussagen zur Laufzeitvarianz. Die Struktur formuliert die Anforderungen als Proposition. Der Kopfkommentar zählt nur neun Felder. Die endliche und die maßtheoretische Varianzaussage sind im Quelltext als Felder zehn und elf enthalten. Im Integralteil gilt Konstanz nur fast überall.</p><p><a href="../data/proof-atlas/review/euler26-eulermathematicalclosure-38179fcd29.md">Interne Zweitprüfung</a> · <a href="../data/proof-atlas/evidence/euler/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/92aa70f5974c283ca20c23e691fc04dbc6567740/forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/EulerClosureGate.lean#L29">Quelle · Zeile 29</a> · Revision <code>92aa70f5974c283ca20c23e691fc04dbc6567740</code><br>SHA-256 der Datei <code>640c88909855b479aa2acf455d5db59c16d7d8969a70d0aab0b979bcf94dc0e5</code></p>
+<pre>structure EulerMathematicalClosure : Prop where
+  /-- 1. Einheitskreis `β² + D² = 1` für alle positiven Laufzeiten. -/
+  unitCircle : ∀ {a b : ℝ}, 0 &lt; a → 0 &lt; b → beta a b ^ 2 + clockD a b ^ 2 = 1
+  /-- 2. Komplexe Cayley-Bijektion und exakte positive Rücktransformation. -/
+  cayleyRoundTrip : ∀ {a b : ℝ}, 0 &lt; a → 0 &lt; b →
+    eulerZ a b = cayleyZ (ratioQ a b) ∧ invCayley (cayleyZ (ratioQ a b)) = (ratioQ a b : ℂ)
+  /-- 3. Laufzeiten-Rekonstruktion `(a, b) ↔ (T, q)` ohne Informationsverlust. -/
+  timesRoundTrip : ∀ {a b : ℝ}, 0 &lt; a → 0 &lt; b →
+    scaleT a b * ratioQ a b = a ∧ scaleT a b / ratioQ a b = b
+  /-- 4. Euler-Winkel-Brücke `e^{iθ_E(η)} = cayleyZ(e^η)` und `η = log cot(θ_E/2)`. -/
+  eulerAngleBridge : ∀ η : ℝ,
+    Complex.exp (Complex.I * eulerAngle η) = cayleyZ (Real.exp η) ∧
+    Real.log ((Real.tan (eulerAngle η / 2))⁻¹) = η
+  /-- 5. Differentialcontroller (`HasDerivAt`-System). -/
+  differentialController : ∀ η : ℝ,
+    HasDerivAt Real.tanh ((Real.cosh η)⁻¹ ^ 2) η ∧
+    HasDerivAt (fun t =&gt; (Real.cosh t)⁻¹) (-Real.tanh η * (Real.cosh η)⁻¹) η ∧
+    HasDerivAt eulerAngle (-(Real.cosh η)⁻¹) η
+  /-- 6. Invarianten haben identisch verschwindende Rapiditätsableitung. -/
+  invariantConservation : ∀ η : ℝ,
+    HasDerivAt (fun t =&gt; Real.tanh t ^ 2 + (Real.cosh t)⁻¹ ^ 2) 0 η ∧
+    HasDerivAt (fun t =&gt; Real.exp t * Real.exp (-t)) 0 η
+  /-- 7. Kreis- vs. Boost-Generator (`J² = -I`, `K² = I`, über `ℝ` nicht ähnlich). -/
+  circleHyperbolaSeparation :
+    genJ * genJ = -(1 : Matrix (Fin 2) (Fin 2) ℝ) ∧
+    genK * genK = (1 : Matrix (Fin 2) (Fin 2) ℝ) ∧
+    ¬ ∃ S : Matrix (Fin 2) (Fin 2) ℝ, IsUnit S.det ∧ S * genJ * S⁻¹ = genK
+  /-- 8. Goldene Euler-Transposition (Vierteldrehung, Injektivität, `β₁ = 1/√5`, `D₁ = 2/√5`). -/
+  goldenSpiralClosure :
+    (∀ R₀ α : ℝ, goldenSpiral R₀ (α + Real.pi / 2) = Complex.I * (φ : ℂ) * goldenSpiral R₀ α) ∧
+    (∀ {R₀ : ℝ}, 0 &lt; R₀ → Function.Injective (goldenSpiral R₀)) ∧
+    ((φ ^ 2 - 1) / (φ ^ 2 + 1) = 1 / √5 ∧ 2 * φ / (φ ^ 2 + 1) = 2 / √5)
+  /-- 9. Nichtuniformer Sagnac-Varianzsatz (endlich) &amp; Gegenbeispiel `β_eff = 0`. -/
+  traversalVariance :
+    ∀ {c : ℝ}, 0 &lt; c → ∀ {b : ℝ}, |b| &lt; 1 → b ≠ 0 →
+      let β2 : Fin 2 → ℝ := fun i =&gt; if i = 0 then b else -b
+      let ℓ2 : Fin 2 → ℝ := fun _ =&gt; 1
+      segBetaEff Finset.univ ℓ2 β2 c = 0 ∧
+      segDEff Finset.univ ℓ2 β2 c = 1 ∧
+      segTHarmonic Finset.univ ℓ2 β2 c = (segLength Finset.univ ℓ2 / c) / (1 - b ^ 2) ∧
+      segLength Finset.univ ℓ2 / c &lt; segTHarmonic Finset.univ ℓ2 β2 c
+  /-- 10. Allgemeiner endlicher Sagnac-Varianzsatz und Konstanz-Charakterisierung. -/
+  traversalVarianceFinite :
+    ∀ {ι : Type*} (s : Finset ι) (ℓ β : ι → ℝ) (c : ℝ),
+      s.Nonempty → 0 &lt; c → (∀ i ∈ s, 0 &lt; ℓ i) → (∀ i ∈ s, |β i| &lt; 1) →
+        segTHarmonic s ℓ β c - segLength s ℓ / c =
+          (1 / c) * ∑ i ∈ s, ℓ i * weight (β i) * (β i - segBetaEff s ℓ β c) ^ 2 ∧
+        (segTHarmonic s ℓ β c = segLength s ℓ / c ↔
+          ∀ i ∈ s, β i = segBetaEff s ℓ β c)
+  /-- 11. Allgemeiner maßtheoretischer Sagnac-Varianzsatz und f.ü.-Konstanz-Charakterisierung. -/
+  traversalVarianceIntegral :
+    ∀ {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+      [MeasureTheory.IsFiniteMeasure μ] (β : X → ℝ) (c : ℝ),
+      μ Set.univ ≠ 0 → 0 &lt; c → MeasureTheory.AEStronglyMeasurable β μ →
+      (∀ x, |β x| &lt; 1) → MeasureTheory.Integrable (fun x =&gt; weight (β x)) μ →
+        intTHarmonic μ β c - μ.real Set.univ / c =
+          (1 / c) * ∫ x, weight (β x) * (β x - intBetaEff μ β c) ^ 2 ∂μ ∧
+        (intTHarmonic μ β c = μ.real Set.univ / c ↔
+          β =ᵐ[μ] fun _ =&gt; intBetaEff μ β c)</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>Prop</pre><h3>Typ</h3><pre></pre><h3>Term</h3><pre></pre></details>
+<p>Verwendete Axiome · keine. Dieses Modul wurde mit Lean neu kompiliert. Für diese Dossierfassung liegt kein separater Nanoda-Nachweis vor.</p>
+<p><a href="../data/proof-atlas/kernel-exports/v26_sagnac.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/euler/reproduction.json">Reproduktion</a></p>
+<h2>V26 im Zusammenhang</h2><nav><a href="euler26-eulermathematicalclosure-38179fcd29.html">EulerMathematicalClosure</a> · <a href="euler26-eulermathematicalclosure_holds-891ee10743.html">eulerMathematicalClosure_holds</a> · <a href="euler26-vx-1fbfa55178.html">vx</a> · <a href="euler26-vy-6b72777074.html">vy</a> · <a href="euler26-factord-3aa8d27b77.html">factorD</a> · <a href="euler26-speed_sq_rotation_invariant-842d889ccc.html">speed_sq_rotation_invariant</a> · <a href="euler26-sphere_invariant_2d-6d105ac3aa.html">sphere_invariant_2d</a> · <a href="euler26-sphere_invariant_3d-328053a15c.html">sphere_invariant_3d</a> · <a href="euler26-openballequivupperhemisphere-2470cdb9f3.html">openBallEquivUpperHemisphere</a> · <a href="euler26-direction_singular_at_zero-16104948b0.html">direction_singular_at_zero</a> · <a href="euler26-preset_relativistic-fd6677441b.html">preset_relativistic</a></nav></main></body></html>

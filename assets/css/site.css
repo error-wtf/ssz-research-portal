@@ -917,3 +917,120 @@ details li, details code, details a { overflow-wrap: anywhere; }
 
 .audit-gap{margin-top:1rem}
 .audit-gap-lg{margin-top:1.2rem}
+
+/* Prominent readable revision / archive notice bar (replaces cramped unstyled inline text) */
+.notice {
+  margin: .9rem 0;
+  padding: .9rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: .9rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .05);
+  font-size: .96rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.notice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .6rem;
+  border-left-color: var(--deep);
+}
+.notice-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: .45rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.notice-bar a:hover, .notice-bar a:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--surface);
+}
+.notice-bar a[href="forschungsarchiv.html"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--bg);
+}
+.notice-bar a[href="forschungsarchiv.html"]:hover,
+.notice-bar a[href="forschungsarchiv.html"]:focus-visible {
+  opacity: .92;
+  color: var(--bg);
+}
+.notice-bar a[href^="provenance.html"] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, var(--surface));
+  color: var(--text);
+}
+
+/* Large prominent document action strip */
+.doc-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: .9rem;
+  margin: 1.25rem 0;
+}
+.doc-cta-card {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 1.1rem 1.2rem;
+  min-height: 5.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .05);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  overflow-wrap: anywhere;
+}
+.doc-cta-card:hover, .doc-cta-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: var(--shadow);
+}
+.doc-cta-card.primary {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--bg);
+}
+.doc-cta-card.accent {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--surface));
+}
+.doc-cta-card .doc-cta-kicker {
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+.doc-cta-card strong {
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+.doc-cta-card small {
+  font-size: .88rem;
+  line-height: 1.4;
+  opacity: .88;
+}
+.doc-cta-card.primary small,
+.doc-cta-card.primary .doc-cta-kicker {
+  color: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+@media (max-width: 540px) {
+  .notice-bar { padding: .7rem .8rem; gap: .45rem; }
+  .notice-bar a { width: 100%; justify-content: center; }
+  .doc-cta-card { min-height: 0; padding: .95rem 1rem; }
+}

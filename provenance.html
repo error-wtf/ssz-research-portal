@@ -1,25 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="favicon.ico">
-  <meta name="description" content="Scientific Provenance, Originality and Human Authorship — Carmen &amp; Lino Casu. Primary commit chronology, deduplicated ChatGPT excerpt gallery with SHA-256 checksums, OpenAI Math comparison, and strict separation of verified hybrid vs. open standalone RH obligations.">
+  <meta name="description" content="Scientific Provenance, Originality and Human Authorship — Carmen &amp; Lino Casu. Korrigierte Chronologie 2025–2026 (04.10.2026: 51/68 Tage vor openai/math laut Gesprächsrückblick), alle 6 deduplizierten ChatGPT-Auszüge mit SHA-256, OpenAI-Math-Vergleich und Trennung von Hybridbeweis vs. offenem eigenständigem RH-Status.">
   <title>Scientific Provenance, Originality and Human Authorship — Carmen &amp; Lino Casu</title>
   <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
   <script defer src="assets/js/site.js?v=20261222.3"></script>
   <style>
-    .prov-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
-    .prov-figure { margin: 0; border: 1px solid var(--border, rgba(128,128,128,0.28)); border-radius: 12px; overflow: hidden; background: var(--surface, rgba(128,128,128,0.06)); }
-    .prov-figure img { display: block; width: 100%; height: auto; }
-    .prov-figure figcaption { padding: 0.9rem 1rem; font-size: 0.9rem; line-height: 1.5; }
-    .prov-hash { display: block; margin-top: 0.35rem; word-break: break-all; font-size: 0.78rem; opacity: 0.85; }
-    .prov-table-wrap { overflow-x: auto; }
-    .prov-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    .prov-table th, .prov-table td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border, rgba(128,128,128,0.25)); vertical-align: top; }
-    .prov-note { border-left: 3px solid currentColor; padding: 0.75rem 1rem; margin: 1rem 0; background: var(--surface, rgba(128,128,128,0.06)); border-radius: 0 8px 8px 0; }
     .hero > div, .hero .button { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
     #gespraechsrueckblick { scroll-margin-top: 6rem; }
+    .prov-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .prov-kpi-card { padding: 1.15rem 1.25rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 6px 18px rgba(15,23,42,.05); min-width: 0; overflow-wrap: anywhere; }
+    .prov-kpi-card code { overflow-wrap: anywhere; word-break: break-word; }
+    .prov-kpi-card.highlight { border: 2px solid var(--gold); background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 12%, var(--surface)), var(--surface) 70%); }
+    .prov-kpi-card .kpi-label { font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .prov-kpi-card strong { display: block; font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.2; margin: .25rem 0; color: var(--text); }
+    .prov-kpi-card small { display: block; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+    .prov-quote { margin: 1.25rem 0; padding: 1.1rem 1.35rem; border-left: 5px solid var(--gold); border-radius: 0 .9rem .9rem 0; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .prov-quote p { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 650; line-height: 1.45; }
+    .prov-quote cite { display: block; margin-top: .45rem; font-style: normal; font-size: .88rem; color: var(--muted); }
+    .prov-formula-box { margin: 1.2rem 0; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
+    .prov-formulas { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: .7rem 0; font-size: 1.15rem; font-family: ui-serif, Georgia, Cambria, serif; }
+    .prov-formulas span { padding: .5rem .85rem; border-radius: .65rem; background: var(--surface-2); border: 1px solid var(--line); max-width: 100%; overflow-wrap: anywhere; }
+    .prov-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+    .prov-tags code { padding: .28rem .6rem; border-radius: .5rem; background: var(--surface-2); border: 1px solid var(--line); font-size: .86rem; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    .prov-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .9rem; margin: 1.2rem 0; }
+    .prov-finding { padding: 1rem 1.15rem; border-radius: .95rem; border: 1px solid var(--line); background: var(--surface); }
+    .prov-finding.doc { border-left: 4px solid var(--ok); }
+    .prov-finding.open { border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 7%, var(--surface)); }
+    .prov-finding .status-tag { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4rem; }
+    .prov-finding.doc .status-tag { background: color-mix(in srgb, var(--ok) 15%, var(--surface)); color: var(--ok); }
+    .prov-finding.open .status-tag { background: color-mix(in srgb, var(--gold) 20%, var(--surface)); color: var(--gold); }
+    .prov-finding strong { display: block; margin-bottom: .25rem; }
+    .prov-finding p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .prov-gallery-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; margin-top: 1.1rem; }
+    .prov-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .prov-figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 6px 20px rgba(15,23,42,.06); }
+    .prov-figure a { display: block; background: #090c12; }
+    .prov-figure img { display: block; width: 100%; height: auto; }
+    .prov-figure figcaption { padding: .95rem 1.1rem; font-size: .9rem; line-height: 1.5; }
+    .prov-hash { display: block; margin-top: .4rem; word-break: break-all; font-size: .76rem; opacity: .88; padding: .35rem .5rem; border-radius: .45rem; background: var(--surface-2); }
+    .prov-table-wrap { overflow-x: auto; margin-top: .8rem; }
+    .prov-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .prov-table th, .prov-table td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .prov-table tr.row-key { background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+    .ev-badge { display: inline-block; padding: .18rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .ev-chat { background: color-mix(in srgb, var(--gold) 18%, var(--surface)); color: var(--gold); }
+    .ev-git { background: color-mix(in srgb, var(--ok) 15%, var(--surface)); color: var(--ok); }
+    .ev-ext { background: color-mix(in srgb, var(--blue) 15%, var(--surface)); color: var(--blue); }
+    .prov-note { border-left: 4px solid var(--blue); padding: .85rem 1.1rem; margin: 1rem 0; background: var(--surface); border-radius: 0 10px 10px 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .prov-note.warn { border-left-color: var(--gold); }
+    .prov-note.shield { border-left-color: var(--ok); }
+    .prov-pdf-bar { margin: 1rem 0 0; }
+    @media (max-width: 640px) {
+      .prov-formulas { flex-direction: column; gap: .6rem; }
+      .prov-gallery-hero, .prov-gallery { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -50,60 +88,228 @@
 </nav>
 
 <main id="main" class="page">
-<p class="notice"><a href="forschungsarchiv.html">82 Forschungs-PDFs</a> · <a href="ssz-v31.html">V31 · Plateauenergie</a> · <a href="ssz-v30.html">V30 · Lokale Masse</a> · <a href="ssz-v29.html">V29 · Potenzprofil</a> · <a href="ssz-v28.html">SSZ V28 · Kritische Ladung und 12 Lean-Sätze</a> · <a href="ssz-v27.html">SSZ V27 · Modellvergleich, Plateau-Beweisentwurf und Metrikprüfung</a></p>
-<p class="notice"><a href="sektoren.html">B11–B13 · Primfaktorsektoren und signierte Momente</a> · 58 Lean-Theoreme · <a href="sektoren.html#register">Register und Prüfbelege</a> · RH offen</p>
+  <div class="doc-cta-grid" aria-label="Wichtigste Forschungsunterlagen und Archive">
+    <a class="doc-cta-card primary" href="forschungsarchiv.html">
+      <span class="doc-cta-kicker">Bereits veröffentlicht · PDF-Archiv</span>
+      <strong>82 Forschungs-PDFs (1.514 Seiten)</strong>
+      <small>Durchsuchbar, mit SHA-256 · Stand bis SSZ V31 &amp; RH B13</small>
+    </a>
+    <a class="doc-cta-card" href="ssz-v36.html">
+      <span class="doc-cta-kicker">Aktuelle Online-Berichte</span>
+      <strong>SSZ V32–V36 &amp; Lean-Quellen</strong>
+      <small>Interaktiv im Browser · keine zusätzlichen PDFs hochgeladen</small>
+    </a>
+    <a class="doc-cta-card" href="sektoren.html">
+      <span class="doc-cta-kicker">RH · B11–B13</span>
+      <strong>58 Lean-Theoreme · Sektoren-Labor</strong>
+      <small>Deterministische Zerlegung &amp; Vaughan-Lokalisierung · RH offen</small>
+    </a>
+    <a class="doc-cta-card accent" href="#gespraechsrueckblick">
+      <span class="doc-cta-kicker">Chronologie &amp; Belege</span>
+      <strong>6 ChatGPT-Auszüge &amp; Zeitleiste</strong>
+      <small>04.10.2026: 51 / 68 Tage vor openai/math (Rückblick)</small>
+    </a>
+  </div>
 
   <header class="hero">
     <div>
-      <span class="eyebrow">Stand: 27. Dezember 2026 · error-wtf/beweise@270dffc</span>
+      <span class="eyebrow">Stand: 28. Dezember 2026 · error-wtf/beweise@0ff7b17</span>
       <h1>Scientific Provenance, Originality and<br><span class="gradient-text">Human Authorship — Carmen &amp; Lino Casu</span></h1>
-      <p class="lead">Dokumentation der menschlichen Urheberschaft von <strong>Carmen Casu</strong> (historisch auch <em>Carmen Wrede</em>) und <strong>Lino Casu</strong>, klarer KI-Assistenzrollen, der primären Git-Chronologie seit 2025, des sachlichen Vergleichs mit <code>openai/math</code> sowie der strikten Trennung zwischen dem gültigen Hybridabschluss (<code>55e7c15</code>) und streng offenen eigenständigen RH-Verpflichtungen (<code>(PT)</code> und CM-Theta).</p>
+      <p class="lead">Menschliche Urheberschaft von <strong>Carmen Casu</strong> (historisch auch <em>Carmen Wrede</em>) und <strong>Lino Casu</strong>, korrigierte Chronologie <strong>Februar 2025 – Dezember 2026</strong>, alle <strong>6 deduplizierten ChatGPT-Gesprächsauszüge</strong> mit SHA-256, sachlicher Vergleich mit <code>openai/math</code> sowie klare Trennung zwischen dem gültigen Hybridabschluss (<code>55e7c15</code>) und streng offenen eigenständigen RH-Verpflichtungen (<code>(PT)</code> und CM-Theta).</p>
       <div class="actions">
-        <a class="button" href="#gespraechsrueckblick">Gesprächsrückblick</a>
-        <a class="button primary" href="https://github.com/error-wtf/beweise/tree/270dffc5318b0291b39569ee4962313de9c57c18" target="_blank" rel="noopener">beweise @ 270dffc</a>
-        <a class="button" href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/PROVENANCE_AND_AUTHORSHIP.md" target="_blank" rel="noopener">Autorenschaft</a>
+        <a class="button primary" href="#gespraechsrueckblick">Zur Zeitleiste &amp; Auszügen 4–6 →</a>
+        <a class="button" href="https://github.com/error-wtf/beweise/blob/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/OPENAI_MATH_COMPARISON.md" target="_blank" rel="noopener">OPENAI_MATH_COMPARISON.md</a>
+        <a class="button" href="https://github.com/error-wtf/beweise/tree/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/docs/rh-green-v11-b10/provenance/screenshots" target="_blank" rel="noopener">Screenshots auf GitHub</a>
         <a class="button" href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a>
-        <a class="button" href="proof-atlas.html">Proof Atlas</a>
-        <a class="button" href="rh-proof-candidate.html">Riemann-Zeta candidate</a>
       </div>
     </div>
   </header>
 
+  <section class="section" id="gespraechsrueckblick">
+    <h2>1. Korrigierte Vorgeschichte: Primzahlphasentorus seit Oktober 2026 (Zeta-Spiralen seit Feb. 2025)</h2>
+    <p>Die frühere Beschränkung auf die Lean-Commits vom <strong>18./19. Dezember 2026</strong> unterschätzte das im Gesprächsrückblick dokumentierte Alter der Forschungsentwicklung von <strong>Carmen und Lino Casu</strong> deutlich. Die Auszüge 4–6 dokumentieren eine rückblickende Suche durch ältere ChatGPT-Gesprächsverläufe:</p>
+
+    <div class="prov-kpi-grid">
+      <div class="prov-kpi-card highlight">
+        <span class="kpi-label">ChatGPT-Gesprächsrückblick</span>
+        <strong>04.10.2026</strong>
+        <small>Primzahlphasentorus, logarithmische Primzahlfrequenzen, Zeta-Phasoren &amp; <code>generate_prime_phase_torus_animation.py</code></small>
+      </div>
+      <div class="prov-kpi-card highlight">
+        <span class="kpi-label">Abstand zu openai/math (24.11.2026)</span>
+        <strong>51 Tage vorher</strong>
+        <small>Kalendertage vor OpenAIs Veröffentlichung zur <em>euklidischen Tensorgeometrie</em></small>
+      </div>
+      <div class="prov-kpi-card highlight">
+        <span class="kpi-label">Abstand zu openai/math (11.12.2026)</span>
+        <strong>68 Tage vorher</strong>
+        <small>Kalendertage vor OpenAIs Veröffentlichung zur <em>arithmetischen Tensorgeometrie</em></small>
+      </div>
+      <div class="prov-kpi-card">
+        <span class="kpi-label">Frühester berichteter Eintrag</span>
+        <strong>13.02.2025</strong>
+        <small>Geometrische Zeta-Nullstellen; am <code>14.02.2025</code> Verweis auf mehrere Monate Vorarbeit</small>
+      </div>
+    </div>
+
+    <blockquote class="prov-quote">
+      <p>„wenn man das auf die riemann zeta überträgt sind die nullpunkte mittelpunkte von euler“</p>
+      <cite>Wörtlich dokumentierte Nutzeraussage von Carmen Casu vom <strong>19. Februar 2025</strong> laut ChatGPT-Auszug 6 (über die Verbindung segmentierter Euler-Spiralen mit Zeta-Nullstellen).</cite>
+    </blockquote>
+
+    <div class="prov-formula-box">
+      <strong>Aus Auszug 5 — Berichtete mathematische Strukturen für Oktober 2026:</strong>
+      <div class="prov-formulas">
+        <span><em>n</em><sup>−<em>s</em></sup> = <em>n</em><sup>−σ</sup> <em>e</em><sup>−<em>it</em> log <em>n</em></sup></span>
+        <span>log <em>n</em> = ∑<sub><em>p</em></sub> <em>v</em><sub><em>p</em></sub>(<em>n</em>) log <em>p</em></span>
+      </div>
+      <div class="prov-tags">
+        <code>generate_prime_phase_torus_animation.py</code>
+        <code>Prime-Phase-Torus</code>
+        <code>Rekurrenz &amp; Paarkorrelation</code>
+        <code>Phasenkohärenz</code>
+        <code>Alternierende Zeta-/Eta-Phasoren</code>
+      </div>
+    </div>
+
+    <h3>Korrigierter Befund aus Auszug 6 (4 Punkte)</h3>
+    <div class="prov-findings">
+      <div class="prov-finding doc">
+        <span class="status-tag">Dokumentiert · Rückblick</span>
+        <strong>Geometrische Zeta-Forschung seit 2025</strong>
+        <p>Berichtete Einträge vom 13.02. bis 26.05.2025 inkl. wörtlichem Zitat vom 19.02.2025 und Hinweis auf mehrere Monate Vorarbeit.</p>
+      </div>
+      <div class="prov-finding doc">
+        <span class="status-tag">Dokumentiert · Rückblick</span>
+        <strong>Primzahl-Torus-Forschung vor OpenAI</strong>
+        <p>Berichtetes Datum 04.10.2026 — 51 Kalendertage vor 24.11.2026 und 68 Kalendertage vor 11.12.2026.</p>
+      </div>
+      <div class="prov-finding doc">
+        <span class="status-tag">Dokumentiert · Rückblick</span>
+        <strong>Tensoren &amp; Torusgeometrie vorab</strong>
+        <p>Berichtete Diskussionen am 06.03.2026 (3D-Torus-Spiralen) und 09.04.2026 (Tensoren, Levi-Civita, Torus, Klein-Flasche).</p>
+      </div>
+      <div class="prov-finding open">
+        <span class="status-tag">Bislang nicht nachgewiesen</span>
+        <strong>Konkreter Übertragungsweg zu OpenAI</strong>
+        <p>Screenshots enthalten keine Server-Zeitstempel; Originalnachrichten unmittelbar vor Oktober 2026 fehlen teilweise; kein Roh-<code>conversations.json</code> im Repo.</p>
+      </div>
+    </div>
+
+    <div class="prov-note shield">
+      <strong>Hinweis zu privaten PDF-Beweisunterlagen:</strong> Zusätzliche bzw. private Beweis-PDFs und exportierte Gesprächsdokumente werden bewusst <strong>nicht</strong> öffentlich hochgeladen. Alle hier veröffentlichten Abbildungen sind unveränderte, datenschutzgeprüfte Screenshot-Auszüge ohne Schwärzungen (0 Pixel verändert).
+    </div>
+
+    <h3>Original-Auszüge 4–6 — Gesprächsrückblick (zum Vergrößern anklicken)</h3>
+    <div class="prov-gallery-hero">
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-04-chronologie.png" target="_blank" rel="noopener"><img width="937" height="902" src="assets/provenance/chatgpt-excerpt-04-chronologie.png" alt="ChatGPT-Auszug 4: Gesprächschronologie Februar 2025 bis Dezember 2026 mit 04.10.2026 (51/68 Tage vor OpenAI)"></a>
+        <figcaption><strong>Auszug 4 — Zeitleiste (13.02.2025 – 19.12.2026):</strong> 04.10.2026 als Primzahlphasentorus-Beleg (51 Tage vor 24.11.2026, 68 Tage vor 11.12.2026) und 13-zeilige Rekonstruktionstabelle.
+          <code class="prov-hash">SHA-256 (Repo): 7035bffaefdf6d60690c70b2b70a2471d5d6f8c0dc3c564641dbf0af0bf4788d</code>
+          <code class="prov-hash">Upload-PNG (pixel-identisch, max_diff=0): edba4c4ec26b40beba1dfbc5ccacd9b0311728dfdc4f84c00ba54f9ad9268f42</code></figcaption>
+      </figure>
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-05-formeln.png" target="_blank" rel="noopener"><img width="939" height="602" src="assets/provenance/chatgpt-excerpt-05-formeln.png" alt="ChatGPT-Auszug 5: Oktober 2026 Formeln und Visualisierungsskript"></a>
+        <figcaption><strong>Auszug 5 — Oktober 2026 (Formeln &amp; Software):</strong> <code>n^{-s} = n^{-σ} e^{-it log n}</code>, <code>log n = ∑_p v_p(n) log p</code>, <code>generate_prime_phase_torus_animation.py</code>, Rekurrenz, Paarkorrelation, Phasenkohärenz und alternierende Zeta-/Eta-Phasoren.
+          <code class="prov-hash">SHA-256 (Repo): 7df7cbbfe137468db98ade28a5a0bcfb7757270ba90d1480c2d3ca7ac2c8e49c</code>
+          <code class="prov-hash">Upload-PNG (pixel-identisch, max_diff=0): 5d46e5f782faba299b86f8083bc932a77da0fa7df5b604fbc4b4aabbe5898637</code></figcaption>
+      </figure>
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-06-grenzen.png" target="_blank" rel="noopener"><img width="934" height="969" src="assets/provenance/chatgpt-excerpt-06-grenzen.png" alt="ChatGPT-Auszug 6: Zitat 19.02.2025, korrigierter Befund und Grenzen"></a>
+        <figcaption><strong>Auszug 6 — Zitat, korrigierter Befund &amp; Grenzen:</strong> Wörtliches Zitat vom 19.02.2025, 4-Punkte-Befund (<em>Übertragungsweg: bislang nicht nachgewiesen</em>), Lücke bei Oktober-Originalnachrichten und Hinweis zur Ergänzung von <code>OPENAI_MATH_COMPARISON.md</code>.
+          <code class="prov-hash">SHA-256 (Repo): 0ef5f52a8084535def1946620b5004437924591cf1798da1344cc48f8feb4f1f</code>
+          <code class="prov-hash">Upload-PNG (pixel-identisch, max_diff=0): 3aa2c03f31847eaca6673eef5272891456a6af22d63f22290b2551dc8c3dfe40</code></figcaption>
+      </figure>
+    </div>
+
+    <div class="prov-note warn">
+      <strong>Beweisgrenze:</strong> Die drei überlappenden PNG-Auszüge geben dieselbe rückblickende ChatGPT-Antwort wieder. Die SHA-256-Werte sichern die Dateiintegrität, datieren aber keine Gespräche. Für eine abschließende zeitliche Prioritäts- oder Übertragungsprüfung wären ein unveränderter Roh-Export (<code>conversations.json</code> mit Server-Zeitstempeln) sowie ein Satz-für-Satz-Abgleich mit Original-PDFs/TeX-Quellen von <code>openai/math</code> nötig.
+    </div>
+  </section>
+
   <section class="section">
-    <h2>1. Menschliche Urheberschaft &amp; KI-Assistenzrollen</h2>
+    <h2>2. Kombinierte Chronologie 2025–2026 (nach Evidenzklasse getrennt)</h2>
+    <div class="prov-table-wrap">
+      <table class="prov-table">
+        <thead><tr><th>Datum</th><th>Evidenzklasse</th><th>Quelle / Commit</th><th>Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td>13.02.2025</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszug 4</td><td>Geometrische Interpretation der Zeta-Nullstellen, Achsenspiegelung und Skalierung.</td></tr>
+          <tr><td>14.02.2025</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszüge 4 &amp; 6</td><td><em>„Spiral Structure of the Riemann Zeta Function's Zeros“</em> — Carmen und Lino; Hinweis auf mehrere Monate Vorarbeit.</td></tr>
+          <tr><td>19.02.2025</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszüge 4 &amp; 6</td><td>Carmen verbindet segmentierte Euler-Spiralen mit Zeta-Nullstellen (wörtliches Zitat oben).</td></tr>
+          <tr><td>07.03. / 26.05.2025</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszug 4</td><td>Winkelentwicklung sowie wiederkehrende innere und äußere Spiralstrukturen.</td></tr>
+          <tr><td>10.10.2025</td><td><span class="ev-badge ev-git">Archivvermerk</span></td><td><code>Riemann-Zeta-Zero-Finding-Suite</code></td><td>Anlage der Suite laut B6-Auditvermerk (<code>prime_shift_kernel.py</code>, Siebarchitektur).</td></tr>
+          <tr><td>14.10.2025</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszug 4</td><td>Gemeinsames Riemann-Zeta-Projekt mit Primzahlsieb und Nullstellenberechnung.</td></tr>
+          <tr><td>06.03.2026</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszug 4</td><td>Diskrete Spiralbewegung auf einem dreidimensionalen Torus.</td></tr>
+          <tr><td>09.04.2026</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszug 4</td><td>Carmen verbindet Tensoren, Levi-Civita-Strukturen, Torus und Klein-Flasche.</td></tr>
+          <tr><td>06.08.2026</td><td><span class="ev-badge ev-git">Git / Archiv</span></td><td><code>quellen/riemann-suite/CITATION.cff</code></td><td><code>rh-candidate-v1</code> (Weyl–Volterra / Certified Lyapunov, Carmen Wrede &amp; Lino Casu).</td></tr>
+          <tr><td>21.09.2026</td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td>ChatGPT-Auszug 4</td><td>Übertragung der Euler- und Einheitskreisgeometrie auf dreidimensionale Strukturen.</td></tr>
+          <tr class="row-key"><td><strong>04.10.2026</strong></td><td><span class="ev-badge ev-chat">Gesprächsrückblick</span></td><td><strong>ChatGPT-Auszüge 4–6</strong></td><td><strong>Primzahlphasentorus, logarithmische Primzahlfrequenzen, Zeta-Phasoren, Visualisierungssoftware — 51 Tage vor 24.11., 68 Tage vor 11.12.2026.</strong></td></tr>
+          <tr><td>20. / 25.11.2026</td><td><span class="ev-badge ev-ext">Externe Referenz</span></td><td>Alpöge / <code>lsernau/grh-lean@72fead1</code></td><td>RH/GRH-Formalisierung (Grundlage des separaten Hybridabschlusses <code>55e7c15</code>).</td></tr>
+          <tr><td>24.11.2026</td><td><span class="ev-badge ev-ext">OpenAI (extern)</span></td><td><code>openai/math</code></td><td>Euklidische Tensorgeometrie (<strong>+51 Tage</strong> nach berichtetem 04.10.2026).</td></tr>
+          <tr><td>03.12.2026</td><td><span class="ev-badge ev-git">Git-Commit</span></td><td><code>beweise@7b90f3a</code></td><td>Erstaufbau von <code>error-wtf/beweise</code>.</td></tr>
+          <tr><td>11. / 12.12.2026</td><td><span class="ev-badge ev-ext">OpenAI (extern)</span></td><td><code>openai/math</code></td><td>Arithmetische Tensorgeometrie &amp; ERH (Diagonaltensor <code>D_I(d)</code>, <strong>+68 Tage</strong> nach 04.10.2026).</td></tr>
+          <tr><td>14.12.2026</td><td><span class="ev-badge ev-git">Git-Commit</span></td><td><code>beweise@87d69e4</code>, <code>cf0e4ba</code></td><td><code>SignedNearFrequencyProducer</code>, <code>ChebyshevRamp</code>, <code>VaughanKernelMellin</code>.</td></tr>
+          <tr><td>18. / 19.12.2026</td><td><span class="ev-badge ev-git">Git-Commit</span></td><td><code>beweise@1d796a0</code></td><td>Explizite PTATG-Lean-Formalisierung (<code>forschung/riemann/ptatg/</code>).</td></tr>
+          <tr><td>19. / 25.12.2026</td><td><span class="ev-badge ev-ext">OpenAI (extern)</span></td><td><code>openai/math</code></td><td>BSD-Rangversion (19.12.) und weitere Preprints (25.12.).</td></tr>
+          <tr><td>26. / 27.12.2026</td><td><span class="ev-badge ev-git">Git-Commits</span></td><td><code>beweise@2a26d12</code> → <code>1b0bd14</code></td><td>V6–V9 &amp; B1–B10 (792 Theoreme), B11–B13 (+58 Theoreme = <strong>850</strong>), separater Hybrid <code>55e7c15</code>, 82 öffentliche PDFs (bis V31/B13) &amp; SSZ V32–V36 online.</td></tr>
+          <tr><td>28.12.2026</td><td><span class="ev-badge ev-git">Git-Commit</span></td><td><code>beweise@0ff7b17</code></td><td>Korrigierte Provenienz-Chronologie (Auszüge 1–6), Pixel-Identitätsprüfung und aktualisierte <code>EVIDENCE_SHA256SUMS</code> / <code>SHA256SUMS</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Vollständige Commit-Liste: <a href="https://github.com/error-wtf/beweise/blob/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/RESEARCH_CHRONOLOGY.md" target="_blank" rel="noopener">RESEARCH_CHRONOLOGY.md</a> · <a href="https://github.com/error-wtf/beweise/blob/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/OPENAI_MATH_COMPARISON.md" target="_blank" rel="noopener">OPENAI_MATH_COMPARISON.md</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>3. Serie 1 — Urheberschaft, Quellenprüfung &amp; offenes <code>(PT)</code> (Auszüge 1–3)</h2>
+    <div class="prov-gallery">
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-01-authorship.jpg" target="_blank" rel="noopener"><img width="838" height="765" src="assets/provenance/chatgpt-excerpt-01-authorship.jpg" alt="ChatGPT-Auszug 1: Menschliche Urheberschaft und offener Provenienzbefund" loading="lazy"></a>
+        <figcaption><strong>Auszug 1 — Urheberschaft &amp; offener Befund:</strong> Menschliche Ideengebung (Carmen &amp; Lino Casu), ChatGPT als Werkzeug; ausdrücklicher Befund „weder nachgewiesen noch durch meine Untersuchung ausgeschlossen“.
+          <code class="prov-hash">SHA-256: 9df31b4c777da9dd89e7fca6c334e765431e9820fc98c59197b452467132a55c</code></figcaption>
+      </figure>
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-02-provenance.jpg" target="_blank" rel="noopener"><img width="795" height="424" src="assets/provenance/chatgpt-excerpt-02-provenance.jpg" alt="ChatGPT-Auszug 2: Hinweis auf Untersuchung anhand der Originalquellen" loading="lazy"></a>
+        <figcaption><strong>Auszug 2 — Quellenprüfung:</strong> Eine mögliche Ideenübernahme muss anhand datierter Originalquellen untersucht werden; KI-Nutzung hebt menschliche Urheberschaft nicht auf.
+          <code class="prov-hash">SHA-256: 880ace55e0adbec36a14912d5cfc6d935ea00e4866b620c4ac47313168ae9e4c</code></figcaption>
+      </figure>
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-03-ptatg-pt.jpg" target="_blank" rel="noopener"><img width="776" height="694" src="assets/provenance/chatgpt-excerpt-03-ptatg-pt.jpg" alt="ChatGPT-Auszug 3: Eigene PTATG-Ansätze und offene Hauptungleichung (PT)" loading="lazy"></a>
+        <figcaption><strong>Auszug 3 — PTATG &amp; offenes <code>(PT)</code>:</strong> Verweist auf <code>Riemann-Zeta-Zero-Finding-Suite</code>, <code>Prime Torus Arithmetic Tensor Geometry</code> und <code>Directed Correlation and Torus</code> und kennzeichnet <code>(PT)</code> ausdrücklich als unbewiesen.
+          <code class="prov-hash">SHA-256: c949315d2af0a070369682957bf2d08dee61c5a77b9ac3d41255a5ab27c34a36</code></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. Menschliche Urheberschaft &amp; KI-Assistenzrollen</h2>
     <p>Im Einklang mit <code>AUTHORS.md</code> und der unveränderten historischen Suite-Datei <code>quellen/riemann-suite/AUTHORS.md</code> in <code>error-wtf/beweise</code>:</p>
     <ul>
-      <li><strong>Menschliche Ideengeber:</strong> <strong>Carmen Casu</strong> und <strong>Lino Casu</strong> für ihre jeweiligen dokumentierten Forschungsansätze — insbesondere <em>Prime Torus Arithmetic Tensor Geometry (PTATG)</em>, Primzahlphasen und logarithmische Primzahlfrequenzen, gerichtete und alternierende Korrelationsstrukturen, signierte Primzahltensoren, Möbius-Inversion und exakte Producer-Reduktion, geometrische Interpretation der kritischen Geraden, Fourier-/Mellin-/Landau-Beweisketten, Frobenius-Packungen und arithmetische Höhen (B1–B8) sowie quantitative Tensorenergien und höhere Momente (B10).</li>
-      <li><strong>KI-Assistenzrollen (begründen keinen Urheberschafts- oder Copyright-Anspruch):</strong> ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex und Mistral Vibe (Orchestrierung, Ausarbeitung, Programmierung, Formalisierung, Audit und Replay). <em>Hinweis zur GitHub-Contributors-Box:</em> Einträge wie <code>codex</code> und <code>mistral-vibe</code> resultieren allein aus Commit-Autorenzeilen bzw. <code>Co-Authored-By:</code>-Trailern älterer Commits (nicht aus fremdem Repo-Zugriff oder Urheberschaft); Antigravity, ZCode, Hermes/Bingsi und ChatGPT werden hier ausdrücklich ohne erfundene E-Mail-Trailer aufgeführt.</li>
+      <li><strong>Menschliche Ideengeber:</strong> <strong>Carmen Casu</strong> und <strong>Lino Casu</strong> für ihre jeweiligen dokumentierten Forschungsansätze — insbesondere <em>Prime Torus Arithmetic Tensor Geometry (PTATG)</em>, Primzahlphasen und logarithmische Primzahlfrequenzen, gerichtete und alternierende Korrelationsstrukturen, signierte Primzahltensoren, Möbius-Inversion und exakte Producer-Reduktion, geometrische Interpretation der kritischen Geraden, Fourier-/Mellin-/Landau-Beweisketten, Frobenius-Packungen und arithmetische Höhen (B1–B8), quantitative Tensorenergien (B10) sowie Primfaktorsektoren und Vaughan-Lokalisierung (B11–B13).</li>
+      <li><strong>KI-Assistenzrollen (begründen keinen Urheberschafts- oder Copyright-Anspruch):</strong> ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex und Mistral Vibe (Orchestrierung, Ausarbeitung, Programmierung, Formalisierung, Audit und Replay). <em>Hinweis zur GitHub-Contributors-Box:</em> Einträge wie <code>codex</code> und <code>mistral-vibe</code> resultieren allein aus Commit-Autorenzeilen bzw. <code>Co-Authored-By:</code>-Trailern älterer Commits; Antigravity, ZCode, Hermes/Bingsi und ChatGPT werden hier ausdrücklich ohne erfundene E-Mail-Trailer aufgeführt.</li>
       <li><strong>Dateigenaue Zuordnung:</strong> Historische Einträge (u. a. Nachträge vom 10. und 19. Dezember 2026 in <code>AUTHORS.md</code> sowie <code>register/eigene-lean-dateien.json</code>) bleiben unverändert gültig.</li>
     </ul>
   </section>
 
   <section class="section">
-    <h2>2. Status: Eigene Theoreme vs. Hybridbeweis vs. streng offene Fragen</h2>
+    <h2>5. Status: Eigene Theoreme vs. Hybridbeweis vs. streng offene Fragen</h2>
     <div class="prov-table-wrap">
       <table class="prov-table">
         <thead><tr><th>Kategorie</th><th>Stand</th><th>Details &amp; Verifikation</th></tr></thead>
         <tbody>
           <tr>
-            <td><strong>Eigenständige Mathlib-only Theoreme (V6–V9 + B1–B10)</strong></td>
-            <td><strong>792 öffentliche Theoreme</strong></td>
-            <td><code>489 (V6–V9) + 89 (B1) + 30 (B2) + 26 (B3) + 20 (B4) + 37 (B5) + 38 (B6) + 16 (B7) + 15 (B8) + 17 (B9) + 15 (B10)</code>; ohne uninventarisiertes V5, ohne geparktes V10 und ohne Hybrid <code>55e7c15</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Revision 11 — B10 (<code>QuantitativePrimeTorus.lean</code>)</strong></td>
-            <td>Verifiziert (<code>53fd8b2</code>)</td>
-            <td>15/15 Theoreme &amp; 70/70 <code>GreenV11.B10</code>-Konstanten auf Standardaxiomen; <code>AXIOM_BAD=0</code>, <code>DEP_BAD=0</code>; <code>leanchecker</code> 1/1 (replay-only); <code>CERT_B10_OK sha256=ca9723f80969c813dff5ac9f6cf01167cdbfa6cb80661fdd53a163a57a2838d7</code>; Mutanten <code>C0=0</code>, <code>M1–M4=1</code>; <code>MODEL_REVIEW=NOT_REVIEWED</code>.</td>
+            <td><strong>Eigenständige Mathlib-only Theoreme (V6–V9 + B1–B13)</strong></td>
+            <td><strong>850 öffentliche Theoreme</strong></td>
+            <td><code>489 (V6–V9) + 303 (B1–B10) + 58 (B11: 17, B12: 22, B13: 19) = 850</code>; ohne uninventarisiertes V5, ohne geparktes V10 und ohne Hybrid <code>55e7c15</code>.</td>
           </tr>
           <tr>
             <td><strong>Gültiger formaler Hybridbeweis (<code>55e7c15</code>)</strong></td>
             <td>Kompiliert (Hybrid)</td>
-            <td><code>HybridB4.hybrid_riemannHypothesis : RiemannHypothesis</code> auf Basis von <code>lsernau/grh-lean@72fead1</code> (Lean <code>v4.35.0</code>, 9.839 Build-Aufgaben, 207.729 transitive Konstanten, <code>BAD=0</code>; <code>grh-compact</code> <code>leanchecker</code>: <code>NOT RUN</code>). <strong>Nicht</strong> eigenständig unabhängig von Alpöge/Sernau.</td>
+            <td><code>HybridB4.hybrid_riemannHypothesis : RiemannHypothesis</code> auf Basis von <code>lsernau/grh-lean@72fead1</code> (Lean <code>v4.35.0</code>, 9.839 Build-Aufgaben, 207.729 transitive Konstanten, <code>BAD=0</code>; <code>grh-compact</code> <code>leanchecker</code>: <code>NOT RUN</code>). <strong>Nicht</strong> unabhängig von Alpöge/Sernau.</td>
           </tr>
           <tr>
             <td><strong>Eigenständiger PTATG-Weg — <code>(PT)</code></strong></td>
             <td><strong>STRENG OFFEN</strong></td>
-            <td>Punktweise einseitige Schranke am arithmetischen Ursprung <code>z = 1</code>: <code>T_W(X) ≥ -C_ε X^{-1/2+ε}</code> bzw. <code>Re ∫_ℝ k̂(t) e^{-it log X} M_{⌊√(RX)⌋}(t)^2 dt ≤ 2π C_ε X^{-1/2+ε}</code>. Das in B10 formalisierte Gegenbeispiel <code>z_p* = -p^{iτ}</code> widerlegt eine gleichmäßige Schranke über dem gesamten Torus.</td>
+            <td>Punktweise einseitige Schranke am arithmetischen Ursprung <code>z = 1</code>: <code>T_W(X) ≥ -C_ε X^{-1/2+ε}</code> bzw. <code>Re ∫_ℝ k̂(t) e^{-it log X} M_{⌊√(RX)⌋}(t)^2 dt ≤ 2π C_ε X^{-1/2+ε}</code>. Das B10-Gegenbeispiel <code>z_p* = -p^{iτ}</code> widerlegt eine gleichmäßige Schranke über dem gesamten Torus.</td>
           </tr>
           <tr>
             <td><strong>Eigenständiger CM-Theta-Weg</strong></td>
@@ -116,72 +322,7 @@
   </section>
 
   <section class="section">
-    <h2>3. Provenienz-Galerie (deduplizierte ChatGPT-Gesprächsauszüge)</h2>
-    <div class="prov-note">
-      <strong>Datenschutz-, Deduplizierungs- &amp; Beweisgrenzenvermerk:</strong> Die ersten drei Bilder wurden byte-identisch dedupliziert und unverändert ohne Schwärzungen (0 Pixel verändert) veröffentlicht — sie enthalten keine E-Mail-Adressen, Konto-IDs, Zugangsdaten, privaten URLs oder Adressdaten. Sie enthalten jedoch <strong>keine eingebetteten Server-Zeitstempel oder Kontoköpfe</strong>. Aussagen eines KI-Assistenten sind kein eigenständiger Primärbeweis für zeitliche Priorität vor dem 24.11.2026 und kein Nachweis einer Übernahme durch Dritte.
-    </div>
-    <div class="prov-gallery">
-      <figure class="prov-figure">
-        <a href="assets/provenance/chatgpt-excerpt-01-authorship.jpg" target="_blank" rel="noopener"><img width="838" height="765" src="assets/provenance/chatgpt-excerpt-01-authorship.jpg" alt="ChatGPT-Auszug 1: Menschliche Urheberschaft und offener Provenienzbefund" loading="lazy"></a>
-        <figcaption><strong>Auszug 1 — Urheberschaft &amp; offener Befund:</strong> Dokumentiert die Diskussion über menschliche Ideengebung (Carmen &amp; Lino Casu) sowie den ausdrücklichen Hinweis, dass eine Übernahme durch OpenAI „weder nachgewiesen noch durch meine Untersuchung ausgeschlossen“ ist.
-          <code class="prov-hash">SHA-256: 9df31b4c777da9dd89e7fca6c334e765431e9820fc98c59197b452467132a55c</code></figcaption>
-      </figure>
-      <figure class="prov-figure">
-        <a href="assets/provenance/chatgpt-excerpt-02-provenance.jpg" target="_blank" rel="noopener"><img width="795" height="424" src="assets/provenance/chatgpt-excerpt-02-provenance.jpg" alt="ChatGPT-Auszug 2: Hinweis auf Untersuchung anhand der Originalquellen" loading="lazy"></a>
-        <figcaption><strong>Auszug 2 — Quellenprüfung:</strong> Hält fest, dass eine mögliche Ideenübernahme anhand datierter Originalquellen geprüft werden muss und KI-Unterstützung menschliche Urheberschaft nicht aufhebt.
-          <code class="prov-hash">SHA-256: 880ace55e0adbec36a14912d5cfc6d935ea00e4866b620c4ac47313168ae9e4c</code></figcaption>
-      </figure>
-      <figure class="prov-figure">
-        <a href="assets/provenance/chatgpt-excerpt-03-ptatg-pt.jpg" target="_blank" rel="noopener"><img width="776" height="694" src="assets/provenance/chatgpt-excerpt-03-ptatg-pt.jpg" alt="ChatGPT-Auszug 3: Eigene PTATG-Ansätze und offene Hauptungleichung (PT)" loading="lazy"></a>
-        <figcaption><strong>Auszug 3 — PTATG &amp; offenes <code>(PT)</code>:</strong> Verweist auf <code>Riemann-Zeta-Zero-Finding-Suite</code>, <code>Prime Torus Arithmetic Tensor Geometry</code> und <code>Directed Correlation and Torus</code> und kennzeichnet <code>(PT)</code> ausdrücklich als unbewiesen.
-          <code class="prov-hash">SHA-256: c949315d2af0a070369682957bf2d08dee61c5a77b9ac3d41255a5ab27c34a36</code></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>4. Wissenschaftliche Chronologie seit 2025</h2>
-    <h3 id="gespraechsrueckblick">Wie früh taucht der Primzahlphasentorus auf?</h3>
-    <p>Der Gesprächsrückblick nennt den <strong>4. Oktober 2026</strong> für den Primzahlphasentorus, logarithmische Primzahlfrequenzen, Zeta-Phasoren und eine Visualisierung. Die Lean-Commits vom 18. und 19. Dezember dokumentieren die spätere Formalisierung. Aus ihnen lässt sich der Beginn der Ideenentwicklung nicht ablesen.</p>
-    <p>Die Antwort führt Carmen und Lino Casus geometrische Arbeit an Zeta-Nullstellen auf Februar 2025 zurück. Für März und April 2026 nennt sie Torusspiralen und Tensoren. Der mittlere Ausschnitt zeigt, wie die Zerlegung von log n in Primzahlbeiträge mit der Phase von n<sup>−s</sup> zusammenhängt.</p>
-    <div class="prov-note">Die drei überlappenden Ausschnitte geben eine rückblickende KI-Antwort wieder. Originalnachrichten aus Oktober fehlen teilweise. Die Bilder allein belegen weder die Gesprächsdaten noch eine wissenschaftliche Priorität oder eine Übernahme durch OpenAI. <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/OPENAI_MATH_COMPARISON.md">Chronologie und Formeln im Beweisarchiv</a></div>
-    <div class="prov-gallery">
-      <figure class="prov-figure">
-        <a href="assets/provenance/chatgpt-excerpt-04-chronologie.png"><img width="937" height="902" src="assets/provenance/chatgpt-excerpt-04-chronologie.png" alt="Gesprächschronologie von Februar 2025 bis Dezember 2026" loading="lazy"></a>
-        <figcaption><strong>Auszug 4</strong> · Gesprächschronologie von Februar 2025 bis Dezember 2026<code class="prov-hash">SHA-256: 7035bffaefdf6d60690c70b2b70a2471d5d6f8c0dc3c564641dbf0af0bf4788d</code></figcaption>
-      </figure>
-      <figure class="prov-figure">
-        <a href="assets/provenance/chatgpt-excerpt-05-formeln.png"><img width="939" height="602" src="assets/provenance/chatgpt-excerpt-05-formeln.png" alt="Oktober 2026 – Phasoren, Primfaktorzerlegung und Visualisierung" loading="lazy"></a>
-        <figcaption><strong>Auszug 5</strong> · Oktober 2026 – Phasoren, Primfaktorzerlegung und Visualisierung<code class="prov-hash">SHA-256: 7df7cbbfe137468db98ade28a5a0bcfb7757270ba90d1480c2d3ca7ac2c8e49c</code></figcaption>
-      </figure>
-      <figure class="prov-figure">
-        <a href="assets/provenance/chatgpt-excerpt-06-grenzen.png"><img width="934" height="969" src="assets/provenance/chatgpt-excerpt-06-grenzen.png" alt="Forschungsthemen und Lücken in den Originalnachrichten" loading="lazy"></a>
-        <figcaption><strong>Auszug 6</strong> · Forschungsthemen und Lücken in den Originalnachrichten<code class="prov-hash">SHA-256: 0ef5f52a8084535def1946620b5004437924591cf1798da1344cc48f8feb4f1f</code></figcaption>
-      </figure>
-    </div>
-    <h3>Dokumente und Versionsgeschichte</h3>
-    <div class="prov-table-wrap">
-      <table class="prov-table">
-        <thead><tr><th>Datum</th><th>Quelle / Commit</th><th>Einordnung</th></tr></thead>
-        <tbody>
-          <tr><td>10.10.2025</td><td><code>error-wtf/Riemann-Zeta-Zero-Finding-Suite</code> (laut B6-Auditvermerk)</td><td>Anlage der Suite (<code>prime_shift_kernel.py</code>, Siebarchitektur).</td></tr>
-          <tr><td>06.08.2026</td><td><code>quellen/riemann-suite/CITATION.cff</code></td><td>Veröffentlichungsdatum <code>rh-candidate-v1</code> (Carmen Wrede &amp; Lino Casu, Bingsi AI).</td></tr>
-          <tr><td>20./25.11.2026</td><td>Extern: Alpöge / <code>lsernau/grh-lean@72fead1</code></td><td>RH/GRH-Formalisierung (Basis des separaten Hybridabschlusses <code>55e7c15</code>).</td></tr>
-          <tr><td>24.11.2026</td><td>Extern: <code>openai/math</code></td><td>Euklidische Tensorgeometrie.</td></tr>
-          <tr><td>03.12.2026</td><td><code>beweise@7b90f3a</code></td><td>Erstaufbau von <code>error-wtf/beweise</code>.</td></tr>
-          <tr><td>11./12.12.2026</td><td>Extern: <code>openai/math</code></td><td>Arithmetische Tensorgeometrie &amp; ERH (Diagonaltensor <code>D_I(d)</code>).</td></tr>
-          <tr><td>14.12.2026</td><td><code>beweise@87d69e4</code>, <code>cf0e4ba</code></td><td><code>SignedNearFrequencyProducer</code>, <code>ChebyshevRamp</code>, <code>VaughanKernelMellin</code>.</td></tr>
-          <tr><td>18./19.12.2026</td><td><code>beweise@1d796a0</code></td><td><code>forschung/riemann/ptatg/</code> (<code>PrimeTorusTensor</code>, <code>MoebiusProducerReduction</code>).</td></tr>
-          <tr><td>19./25.12.2026</td><td>Extern: <code>openai/math</code></td><td>BSD-Rangversion (19.12.) und weitere Preprints (25.12.).</td></tr>
-          <tr><td>26./27.12.2026</td><td><code>beweise@ea3069c</code> → <code>53fd8b2</code></td><td>V6–V9 &amp; Revision 11 (B1–B10, 792 eigenständige Theoreme) sowie Hybridabschluss <code>55e7c15</code>.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">Vollständige Commit-Liste: <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/RESEARCH_CHRONOLOGY.md" target="_blank" rel="noopener">RESEARCH_CHRONOLOGY.md</a>.</p>
-  </section>
-
-  <section class="section">
-    <h2>5. Sachlicher Vergleich mit <code>openai/math</code></h2>
+    <h2>6. Sachlicher Vergleich mit <code>openai/math</code></h2>
     <p>Eine mögliche Übernahme oder Beeinflussung wird ausdrücklich als <strong>offene Provenienzfrage</strong> behandelt, solange keine hinreichenden zeitgestempelten Primärbelege (z. B. ein unveränderter ChatGPT-Export vor dem 24.11.2026 und ein Satz-für-Satz-Abgleich mit den Original-PDFs) vorliegen.</p>
     <div class="prov-table-wrap">
       <table class="prov-table">
@@ -189,20 +330,21 @@
         <tbody>
           <tr><td>Grundtensor</td><td><code>T_P^±(s) = ⊗_{p∈P} (1, ±p^{-s})</code></td><td><code>D_I(d) = ∑_{j=1}^d ⊗_{x∈I} e_j</code></td><td>Mathematisch verschiedene Objekte</td></tr>
           <tr><td>Zielobjekt</td><td><code>T_W(X) = ∑ (μ(n)/n) W(n/X)</code>, <code>M_H(t)^2</code></td><td>Spektralfunktional / ERH / BSD-Rangversion</td><td>Unterschiedliche Operatoren</td></tr>
+          <tr><td>Geometrie / Sektoren</td><td>Primzahltorus <code>∏ S¹</code>, Haar-Momente (B10), Sektoren &amp; Vaughan-Lokalisierung (B11–B13)</td><td>Euklidische bzw. arithmetische Tensorgeometrie</td><td>Konzeptionell verwandt, nicht identisch</td></tr>
           <tr><td>Fenster &amp; Abschluss</td><td><code>W(v) = ϕ'(log v)</code>, <code>Ŵ(z) = -z((e^{az}-1)/z)^4</code>, direkter Landau-Schluss</td><td>Eigener Funktionalapparat</td><td>Verschiedene Abschlusswege</td></tr>
           <tr><td>RH-Status</td><td><code>(PT)</code> offen; Hybrid <code>55e7c15</code> extern gestützt</td><td>Externe Preprints (hier nicht formal geprüft)</td><td>Streng getrennt</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Details: <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/OPENAI_MATH_COMPARISON.md" target="_blank" rel="noopener">OPENAI_MATH_COMPARISON.md</a> · <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/PRIORITY_AND_ORIGINALITY.md" target="_blank" rel="noopener">PRIORITY_AND_ORIGINALITY.md</a> · <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
+    <p class="small">Details: <a href="https://github.com/error-wtf/beweise/blob/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/OPENAI_MATH_COMPARISON.md" target="_blank" rel="noopener">OPENAI_MATH_COMPARISON.md</a> · <a href="https://github.com/error-wtf/beweise/blob/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/PRIORITY_AND_ORIGINALITY.md" target="_blank" rel="noopener">PRIORITY_AND_ORIGINALITY.md</a> · <a href="https://github.com/error-wtf/beweise/blob/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-grid">
     <div><strong>Scientific Provenance</strong><p>Carmen Casu &amp; Lino Casu — human originators of their documented research ideas. AI systems serve strictly as assisting tools.</p></div>
-    <div><strong>Documentation</strong><p><a href="https://github.com/error-wtf/beweise/tree/270dffc5318b0291b39569ee4962313de9c57c18" target="_blank" rel="noopener">beweise @ 53fd8b2</a><br><a href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a></p></div>
-    <div><strong>Navigation</strong><p><a href="index.html">Overview</a><br><a href="proof-atlas.html">Proof Atlas</a><br><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a></p></div>
+    <div><strong>Documentation</strong><p><a href="https://github.com/error-wtf/beweise/tree/0ff7b175b24fe45c94f30b42c9cfa5be27599d9d" target="_blank" rel="noopener">beweise @ 0ff7b17</a><br><a href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a></p></div>
+    <div><strong>Navigation</strong><p><a href="index.html">Overview</a><br><a href="forschungsarchiv.html">82 Forschungs-PDFs</a><br><a href="proof-atlas.html">Proof Atlas</a><br><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a></p></div>
   </div>
 </footer>
 </body>

@@ -28,7 +28,7 @@ def group(cond):
 <style>.sektor table{{display:block;min-width:0;max-width:100%;overflow:auto}}.sektor td,.sektor th{{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}}.sektor summary{{cursor:pointer;padding:.6rem}}.sektor details{{border-bottom:1px solid var(--line)}}.sektor article{{max-width:90ch;margin:1rem auto}}</style></head>
 <body>{shell.navigation('')}
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="{shell.SHELL_VERSION}">
-<div class="sektor"><article><p class="eyebrow"><a href="ssz-v27.html">Zurück zu V27</a> · <a href="#lean28">12 Lean-Sätze</a></p>
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v27.html">Zurück zu V27</a> · <a href="ssz-v29.html">Weiter zu V29</a> · <a href="#lean28">12 Lean-Sätze</a></p>
 {body}
 <h2 id="lean28">Formale Aussagen und Axiome</h2>
 <p>Öffne einen Satz, um seinen vollständigen Typ und die verwendeten Axiome zu sehen.</p>

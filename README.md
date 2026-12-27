@@ -1,6 +1,8 @@
 # Segmented Spacetime Research Portal
 
-[Forschungsarchiv · 76 PDF-Dateien mit Suche und Prüfsummen](forschungsarchiv.html)
+[SSZ V29 · Potenzprofil und Hardy-Schranke](ssz-v29.html)
+
+[Forschungsarchiv · 77 PDF-Dateien mit Suche und Prüfsummen](forschungsarchiv.html)
 
 [SSZ V28 · Kritische Ladung und minimierende Folgen](ssz-v28.html)
 

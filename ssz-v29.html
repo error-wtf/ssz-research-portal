@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V29 · Potenzprofil und Hardy-Schranke</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
+<script defer src="assets/js/site.js?v=20261222.3"></script>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="assets/css/sektoren.css">
+<style>.sektor table{display:block;min-width:0;max-width:100%;overflow:auto}.sektor td,.sektor th{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}.sektor summary{cursor:pointer;padding:.6rem}.sektor details{border-bottom:1px solid var(--line)}.sektor article{max-width:90ch;margin:1rem auto}</style>
+<script defer src="assets/js/v29.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tests.html">Tests</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v28.html">Zurück zu V28</a> · <a href="#lean29">15 Lean-Sätze</a></p>
+<p><a href="https://raw.githubusercontent.com/error-wtf/beweise/7101dddbd979778bbfe76b98af3494209c615122/docs/pdf/nachweise/ssz-v29-potenzprofil.pdf">Bericht als PDF</a> · <a href="#profil">Potenzprofil ausprobieren</a></p>
+<h1>SSZ V29 · Potenzprofil und schärfere Hardy-Schranke</h1>
+<p>Carmen Casu und Lino Casu · KI als Forschungs- und Formalisierungsassistenz. Grundlage sind die korrigierten <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v27/README.md">M1-Funktionale</a>, der <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v27/PLATEAU.md">analytische Plateauentwurf</a> und die <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v28/README.md">Schwellenformel von V28</a>.</p>
+<p><strong>Ergebnis.</strong> Die optimale Potenz für den quartischen Kostenfaktor ist 2/3. Beim Abschätzen des positiven Überschusses lässt sich der Hardy-Koeffizient des vorgeschlagenen V29-Vergleichs nochmals durch vier teilen. Die daraus folgende Ladungsschranke ist bedingt. Der Beweis von T09 bleibt offen.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/V29Power.lean">Radiale Rechnung</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/V29Bridge.lean">Anschluss an M1</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/lean.txt">Typen und Axiome</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/nanoda.txt">Nanoda</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/REVIEW.md">Prüfung</a></p>
+<h2>1 · Minimierung des quartischen Faktors</h2>
+<p>Setze Yₐ(s)=Y(r)+a log(s/r) für 0<s≤r und Z(r)=exp(Y(r)/2). Dann ist Yₐ′=a/s. Mit dem Volumenelement 4πs² ds ergibt sich für a>1/2</p>
+<pre><code>W₂ = a² r/(2G)
+W₄ = a⁴ ℓ² Z(r)⁴/(2G r^(2a)) ∫₀ʳ s^(2a−2) ds
+   = [a⁴/(2a−1)] ℓ² Z(r)⁴/(2G r).
+</code></pre>
+<p>Lean prüft beide eindimensionalen Integrale. Der Übergang vom schwachen dreidimensionalen Profil zu diesen Integralen gehört zur offenen Konstruktion. Die Identität</p>
+<pre><code>27a⁴ − 16(2a−1) = (3a−2)²(3a²+4a+4)
+</code></pre>
+<p>zeigt die eindeutige Minimalstelle 2/3 für den quartischen Faktor. Dort sind die beiden Faktoren 4/9 und 16/27. Dies ist keine Minimierung der gesamten Energie über alle Feldprofile.</p>
+<h2>2 · Materie im schrumpfenden Ring</h2>
+<p>Wähle eine nichttriviale glatte Funktion ψ mit kompaktem Träger in 1&lt;|x|&lt;2. Für ε=n⁻³ und 2ε&lt;r sei fₙ(x)=nψ(x/ε). Die Substitution x=εξ liefert bei a=2/3 die Faktoren ε³ für das Volumen, n² für die Dichte und ε⁻⁸ᐟ³ für das Gewicht in J. Das Gewicht in U skaliert wie ε⁻⁴ᐟ³. Mit V(ρ)≤m²ρ folgt</p>
+<pre><code>J = j n,   T = t/n,   0 ≤ U ≤ v/n³,
+j = exp(−4Y(r)) r^(8/3) ∫ |ξ|^(−8/3) |ψ(ξ)|² dξ &gt; 0,
+t = ∫ |∇ψ|²,   v = m² exp(−2Y(r)) r^(4/3) ∫ |ξ|^(−4/3) |ψ(ξ)|² dξ.
+</code></pre>
+<p>Der Lean-Satz annular_limits prüft J→∞ und das Verschwinden der skalaren Energieobergrenze. Die Zulässigkeit der zusammengesetzten M1-Profile und diese Substitutionen sind analytisch beschrieben. Erst nach ihrem Nachweis in Lean kann daraus die radiale Vergleichsprämisse folgen.</p>
+<h2>3 · Der Massenterm verbessert die innere Schranke</h2>
+<p>Für d=E⋆−W₂−W₄&gt;0 und ein positives, radial nicht fallendes Z liefert der vorgeschlagene Vergleich nach innerem Ersatz und Grenzübergang für jede feste Ladung die folgende <strong>Voraussetzung</strong> von radial_residual.</p>
+<pre><code>2Gd ≤ (4/9)r + (16/27)ℓ² Z(r)⁴/r.
+</code></pre>
+<p>Setze r₀=9Gd/4. Bis r₀ gelten mit k=Gdr, t=4r²/9 und b=16ℓ²Z(r)⁴/27 die Beziehungen 0≤t≤k und b≥2k−t. Die übliche Abschätzung ersetzt b durch k. Man kann den t-Anteil behalten. Da b²/4+tb für b≥0 wächst, gilt</p>
+<pre><code>b²/4 + tb − k² ≥ (2k−t)²/4 + t(2k−t) − k²
+                = t(k−3t/4) ≥ 0.
+</code></pre>
+<p>Division durch G²r²Z(r)⁸ liefert die stärkere innere Schranke. Außerhalb genügt der Vergleich bei r₀ zusammen mit der Monotonie von Z. Damit gilt für jedes r&gt;0</p>
+<pre><code>max{d²/Z(r)⁸ − B/Z(r)⁴, 0} ≤ A/r²,
+B = 64ℓ²/(243G²),   A = 64ℓ⁴/(729G²).
+</code></pre>
+<p>Die linke Seite ist der positive Überschuss. Für d²/Z⁸ allein wäre die Verbesserung nicht gerechtfertigt.</p>
+<h2>4 · Vom radialen Vergleich zur Ladung</h2>
+<p>Für Z aus der Umordnung von (−y)₊ gilt Z≤1. Der Außenvergleich gibt d²≤B. Wie in V27 verschwindet daher der positive Überschuss für y≥0 und ist monoton in (−y)₊. Hardy–Littlewood auf diesen Überschuss und die umgeordnete Materiedichte sowie Hardy und Pólya–Szegő würden mit M=∫exp(−2y)|f|² und K=∫(|f|*)²/|x|² die folgenden drei Ungleichungen liefern.</p>
+<pre><code>m⋆² M ≤ U,   K ≤ 4T,   Jd² ≤ BM + AK.
+</code></pre>
+<p>Genau die Existenz solcher reellen M und K für alle relevanten Profile ist die offene Voraussetzung IntegralControl. Aus ihr folgen in Lean</p>
+<pre><code>Jd² ≤ C(T+U),   4J(E⋆−H) ≤ C,   Q⋆ ≤ √C,
+C = max{64ℓ²/(243G²m⋆²), 256ℓ⁴/(729G²)}.
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Vergleich</th>
+<th style="text-align: right;">Koeffizient von ℓ²/(G²m⋆²)</th>
+<th style="text-align: right;">Koeffizient von ℓ⁴/G²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V27</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>V29-Vorschlag</td>
+<td style="text-align: right;">64/243</td>
+<td style="text-align: right;">1024/729</td>
+</tr>
+<tr>
+<td>V29 mit positivem Überschuss</td>
+<td style="text-align: right;">64/243</td>
+<td style="text-align: right;">256/729</td>
+</tr>
+</tbody>
+</table>
+<p>Die beiden letzten Ladungsschranken stimmen überein, falls bereits beim Vorschlag der Massenterm dominiert. Der Faktor vier betrifft ausschließlich den zweiten Koeffizienten vor der Quadratwurzel.</p>
+<h2>5 · Minimierende Folgen</h2>
+<p>Die bereits bewiesene strikte Subadditivität in M1 schließt die Konvergenz der Summe zweier Teilenergien mit festen positiven Teilladungen gegen das gemeinsame Infimum aus. Zudem kann H−m²J auf keiner minimierenden Folge gegen null gehen. Denn Q²/(4J)+m²J≥mQ widerspräche der strikten Bindung. Beide Folgerungen gelten für alle positiven Ladungen.</p>
+<p>Für räumliches Verschwinden braucht man insbesondere die Abschätzung der Gewichtskorrekturen und des Potentials. Für eine räumliche Spaltung muss man die Fehler beim Abschneiden beherrschen. Die zwei Energiesätze allein liefern beides nicht. Die <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v28/README.md">V28-Schranke für J</a> kontrolliert keine punktweisen Feldwerte. Die gleichmäßige untere Schranke für Z, die Kompaktheit nach Translation und die allgemeine Existenz unterhalb des Plateaus sind im V27-Entwurf beschrieben und noch nicht vollständig formalisiert.</p>
+<p>Der letzte Anschluss finite_plateau_of_control hat den unveränderten Schluss FinitePlateauTarget p. Er verlangt IntegralControl und die Existenz von Minimierern für e(Q)&lt;E⋆. Der formale Stand bleibt <strong>8 von 9</strong>.</p>
+<section id="profil"><h2>Wie verändert der Exponent die Kosten?</h2>
+<p>Der Regler zeigt die Faktoren der beiden radialen Integrale. Bei 2/3 ist der quartische Faktor minimal. Der quadratische Faktor wächst weiter mit a.</p>
+<label for="power29">Exponent a in Schritten von 1/300</label>
+<input id="power29" style="width:100%" type="range" min="151" max="450" value="200">
+<output id="cost29" for="power29">a = 2/3 · quadratisch 4/9 · quartisch 16/27</output>
+<p><button class="button" type="button" id="opt29">Minimum bei 2/3</button> <button class="button" type="button" id="old29">V27 bei 1</button></p></section>
+<h2 id="lean29">Formale Aussagen und Axiome</h2>
+<p>Öffne einen Satz, um seinen vollständigen Typ und die verwendeten Axiome zu sehen.</p>
+<h3>10 Sätze ohne IntegralControl</h3><details><summary>inner_power_profile_energy</summary><pre>SSZ.V29.inner_power_profile_energy {a r G L z : ℝ} (ha : 1 / 2 &lt; a) (hr : 0 &lt; r) :
+  ∫ (_s : ℝ) in 0..r, a ^ 2 / (2 * G) = a ^ 2 * r / (2 * G) ∧
+    a ^ 4 * L ^ 2 * z ^ 4 / (2 * G * r ^ (2 * a)) * ∫ (s : ℝ) in 0..r, s ^ (2 * a - 2) =
+      a ^ 4 / (2 * a - 1) * (L ^ 2 * z ^ 4 / (2 * G * r))
+&#x27;SSZ.V29.inner_power_profile_energy&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>quartic_exponent_optimal</summary><pre>SSZ.V29.quartic_exponent_optimal {a : ℝ} (ha : 1 / 2 &lt; a) :
+  16 / 27 ≤ a ^ 4 / (2 * a - 1) ∧ (a ^ 4 / (2 * a - 1) = 16 / 27 ↔ a = 2 / 3)
+&#x27;SSZ.V29.quartic_exponent_optimal&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>annular_limits</summary><pre>SSZ.V29.annular_limits (j t v Q : ℝ) (hj : 0 &lt; j) :
+  Filter.Tendsto (fun n =&gt; ↑n * j) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun n =&gt; Q ^ 2 / (4 * (↑n * j)) + t / ↑n + v / ↑n ^ 3) Filter.atTop (nhds 0)
+&#x27;SSZ.V29.annular_limits&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>improved_inner_comparison</summary><pre>SSZ.V29.improved_inner_comparison {G L r d z : ℝ} (hr : 0 &lt; r) (hs : r ≤ 9 / 4 * G * d)
+  (h : 2 * G * d ≤ 4 / 9 * r + 16 / 27 * L ^ 2 * z ^ 4 / r) : G * r * d ≤ 16 / 27 * L ^ 2 * z ^ 4
+&#x27;SSZ.V29.improved_inner_comparison&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>residual_square</summary><pre>SSZ.V29.residual_square {k t b : ℝ} (ht : 0 ≤ t) (hk : t ≤ k) (hb : 2 * k - t ≤ b) : k ^ 2 ≤ b ^ 2 / 4 + t * b
+&#x27;SSZ.V29.residual_square&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>sharp_inner</summary><pre>SSZ.V29.sharp_inner {G L r d z : ℝ} (hg : 0 &lt; G) (hr : 0 &lt; r) (hz : 0 &lt; z) (hs : r ≤ 9 / 4 * G * d)
+  (h : 2 * G * d ≤ 4 / 9 * r + 16 / 27 * L ^ 2 * z ^ 4 / r) :
+  d ^ 2 / z ^ 8 ≤ 64 * L ^ 2 / (243 * G ^ 2) / z ^ 4 + 64 * L ^ 4 / (729 * G ^ 2) / r ^ 2
+&#x27;SSZ.V29.sharp_inner&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>outer_comparison</summary><pre>SSZ.V29.outer_comparison {G L d z z₀ : ℝ} (hg : 0 &lt; G) (hz : 0 &lt; z₀) (hm : z₀ ≤ z)
+  (h : G * (9 / 4 * G * d) * d ≤ 16 / 27 * L ^ 2 * z₀ ^ 4) : d ^ 2 / z ^ 8 ≤ 64 * L ^ 2 / (243 * G ^ 2) / z ^ 4
+&#x27;SSZ.V29.outer_comparison&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>radial_residual</summary><pre>SSZ.V29.radial_residual {G L d : ℝ} (hg : 0 &lt; G) (hd : 0 &lt; d) {Z : ℝ → ℝ} (hz : ∀ r &gt; 0, 0 &lt; Z r)
+  (hm : MonotoneOn Z (Set.Ioi 0)) (h : ∀ r &gt; 0, 2 * G * d ≤ 4 / 9 * r + 16 / 27 * L ^ 2 * Z r ^ 4 / r) (r : ℝ)
+  (hr : 0 &lt; r) : max (d ^ 2 / Z r ^ 8 - 64 * L ^ 2 / (243 * G ^ 2) / Z r ^ 4) 0 ≤ 64 * L ^ 4 / (729 * G ^ 2) / r ^ 2
+&#x27;SSZ.V29.radial_residual&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>no_energy_dichotomy</summary><pre>SSZ.V29.no_energy_dichotomy (p : SSZPaper.Korrektur.Analytic.Parameters) {q r : ℝ} (hq : 0 &lt; q) (hr : 0 &lt; r)
+  (u v : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  ¬Filter.Tendsto
+      (fun n =&gt;
+        SSZPaper.Korrektur.Analytic.quarticFunctional p q (u n) +
+          SSZPaper.Korrektur.Analytic.quarticFunctional p r (v n))
+      Filter.atTop (nhds (SSZ.M1.quarticInfimum p (q + r)))
+&#x27;SSZ.V29.no_energy_dichotomy&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>no_free_limit</summary><pre>SSZ.V29.no_free_limit (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hQ : 0 &lt; Q)
+  (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hu :
+    Filter.Tendsto (fun n =&gt; SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q))) :
+  ¬Filter.Tendsto (fun n =&gt; SSZPaper.Korrektur.Plateau.H4 p (u n) - p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p (u n))
+      Filter.atTop (nhds 0)
+&#x27;SSZ.V29.no_free_limit&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
+<h3>5 Sätze mit IntegralControl</h3><details><summary>improved_mixed_hardy_bound</summary><pre>SSZ.V29.improved_mixed_hardy_bound (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (hd : 0 &lt; SSZ.V29.distance p u) :
+  SSZPaper.Korrektur.Plateau.J4 p u * SSZ.V29.distance p u ^ 2 ≤
+    SSZ.V29.C p * (SSZPaper.Korrektur.Analytic.matterT (↑u).1 + SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2)
+&#x27;SSZ.V29.improved_mixed_hardy_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>deficit_bound</summary><pre>SSZ.V29.deficit_bound (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) : SSZ.V28.gap p u ≤ SSZ.V29.C p
+&#x27;SSZ.V29.deficit_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>bounded_of_control</summary><pre>SSZ.V29.bounded_of_control (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p) :
+  BddAbove (Set.range (SSZ.V28.gap p))
+&#x27;SSZ.V29.bounded_of_control&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>critical_upper</summary><pre>SSZ.V29.critical_upper (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p) :
+  SSZ.V28.critical p ≤ √(SSZ.V29.C p)
+&#x27;SSZ.V29.critical_upper&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>finite_plateau_of_control</summary><pre>SSZ.V29.finite_plateau_of_control (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+  (hs :
+    ∀ Q &gt; 0,
+      SSZ.M1.quarticInfimum p Q &lt; SSZ.M1.asymptoticPlateau p →
+        ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u) :
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p
+&#x27;SSZ.V29.finite_plateau_of_control&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
+<p><a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/README.md">Beweisstand 7101dddbd979</a></p></article></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

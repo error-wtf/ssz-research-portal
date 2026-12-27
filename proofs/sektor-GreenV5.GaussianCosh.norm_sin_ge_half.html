@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.GaussianCosh.norm_sin_ge_half · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> 
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>norm_sin_ge_half</h1><p>Elementary lower bound `‖sin z‖ ≥ ‖z‖ / 2` for `‖z‖ ≤ 1/2`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.GaussianCosh.norm_sin_ge_half {z : ℂ} (hz : ‖z‖ ≤ 1 / 2) : ‖z‖ / 2 ≤ ‖Complex.sin z‖</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/GaussianCoshCountermodel.lean#L312">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem norm_sin_ge_half {z : ℂ} (hz : ‖z‖ ≤ 1 / 2) : ‖z‖ / 2 ≤ ‖Complex.sin z‖ := by
+  have hmvt : ‖Complex.sin z - z‖ ≤ ‖z‖ / 2 := by
+    -- Wait: for ‖z‖ ≤ 1/2, we need ‖sin z - z‖ ≤ ‖z‖/2, which follows directly from ‖sin z - z‖ ≤ ‖z‖^2!
+    -- Indeed for ‖z‖ ≤ 1/2, ‖z‖² ≤ ‖z‖/2!
+    -- Let&#x27;s prove ‖sin z - z‖ ≤ ‖z‖ * (‖z‖) via HasDerivAt of sin w - w with ‖cos w - 1‖ ≤ ‖w‖ * exp(‖w‖)?
+    -- Even cleaner: for ‖w‖ ≤ 1/2, ‖cos w - 1‖ ≤ ‖w‖ * 2, wait no: for t ∈ [0,1], ‖sin(tz) - tz‖ has deriv ‖cos(tz) - 1‖ ≤ 2 * (t‖z‖) so integral ≤ ‖z‖²... we need ≤ ‖z‖/2!
+    -- Use ‖cos w - 1‖ = ‖∫₀^w -sin u du‖ ≤ ‖w‖ * sup ‖sin u‖; for ‖u‖ ≤ 1/2, ‖sin u‖ ≤ ‖u‖ * exp(1/2) ≤ 2‖u‖,
+    -- so ‖cos w - 1‖ ≤ 2 * ‖w‖²/2 = ‖w‖², so ‖sin z - z‖ ≤ ∫₀^1 ‖t z‖² ‖z‖ dt = ‖z‖³ / 3 ≤ ‖z‖ / 12 ≤ ‖z‖ / 2!
+    have hcos_bd : ∀ w : ℂ, ‖w‖ ≤ 1 / 2 → ‖Complex.cos w‖ ≤ 2 := by
+      intro w hw
+      rw [Complex.cos, norm_div, Complex.norm_ofNat]
+      have htri := norm_add_le (Complex.exp (w * Complex.I)) (Complex.exp (-w * Complex.I))
+      have h1&#x27; : ‖Complex.exp (w * Complex.I)‖ ≤ 2 := by
+        rw [Complex.norm_exp]
+        have : (w * Complex.I).re ≤ 1 / 2 := (Complex.re_le_norm _).trans (by simpa [norm_mul] using hw)
+        have hsq : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+        nlinarith [Real.exp_one_lt_d9, Real.exp_nonneg (1 / 2), Real.exp_le_exp.mpr this]
+      have h2&#x27; : ‖Complex.exp (-w * Complex.I)‖ ≤ 2 := by
+        rw [Complex.norm_exp]
+        have : (-w * Complex.I).re ≤ 1 / 2 := (Complex.re_le_norm _).trans (by simpa [norm_mul] using hw)
+        have hsq : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+        nlinarith [Real.exp_one_lt_d9, Real.exp_nonneg (1 / 2), Real.exp_le_exp.mpr this]
+      linarith
+    have hsin_bd : ∀ w : ℂ, ‖w‖ ≤ 1 / 2 → ‖Complex.sin w‖ ≤ 2 * ‖w‖ := by
+      intro w hw
+      have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+        (f := Complex.sin) (f&#x27; := Complex.cos) (s := Metric.closedBall (0 : ℂ) (1 / 2)) (C := 2)
+        (fun x _ =&gt; (Complex.hasDerivAt_sin x).hasDerivWithinAt)
+        (fun x hx =&gt; hcos_bd x (by simpa [Metric.mem_closedBall] using hx))
+        (convex_closedBall 0 (1 / 2))
+        (Metric.mem_closedBall_self (by norm_num))
+        (by simpa [Metric.mem_closedBall] using hw)
+      simpa using hm
+    have hcm1_bd : ∀ w : ℂ, ‖w‖ ≤ 1 / 2 → ‖Complex.cos w - 1‖ ≤ ‖w‖ := by
+      intro w hw
+      have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+        (f := Complex.cos) (f&#x27; := fun x =&gt; -Complex.sin x) (s := Metric.closedBall (0 : ℂ) (1 / 2)) (C := 1)
+        (fun x _ =&gt; (Complex.hasDerivAt_cos x).hasDerivWithinAt)
+        (fun x hx =&gt; by
+          rw [norm_neg]
+          have hxn : ‖x‖ ≤ 1 / 2 := by simpa [Metric.mem_closedBall] using hx
+          linarith [hsin_bd x hxn])
+        (convex_closedBall 0 (1 / 2))
+        (Metric.mem_closedBall_self (by norm_num))
+        (by simpa [Metric.mem_closedBall] using hw)
+      simpa using hm
+    have hsz : ‖Complex.sin z - z‖ ≤ ‖z‖ * ‖z‖ := by
+      have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+        (f := fun w : ℂ =&gt; Complex.sin w - w) (f&#x27; := fun w : ℂ =&gt; Complex.cos w - 1)
+        (s := Metric.closedBall (0 : ℂ) ‖z‖) (C := ‖z‖) (x := 0) (y := z)
+        (fun x _ =&gt; ((Complex.hasDerivAt_sin x).sub (hasDerivAt_id x)).hasDerivWithinAt)
+        (fun x hx =&gt; by
+          have hxn : ‖x‖ ≤ ‖z‖ := by simpa [Metric.mem_closedBall] using hx
+          exact (hcm1_bd x (hxn.trans hz)).trans hxn)
+        (convex_closedBall 0 ‖z‖)
+        (Metric.mem_closedBall_self (norm_nonneg z))
+        (Metric.mem_closedBall.mpr (by rw [dist_zero_right]))
+      simpa [sq] using hm
+    nlinarith [norm_nonneg z]
+  have htri : ‖z‖ - ‖Complex.sin z - z‖ ≤ ‖Complex.sin z‖ := by
+    have := norm_sub_norm_le z (z - Complex.sin z)
+    rw [sub_sub_cancel, norm_sub_rev] at this
+    exact this
+  linarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

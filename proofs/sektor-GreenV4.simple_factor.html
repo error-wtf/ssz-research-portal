@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV4.simple_factor · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-simple-factor.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V4 · Lean 4 · theorem</p><h1>simple_factor</h1><p>Der entsprechende Faktor verschwindet einfach. Die Ableitung wird am Kandidaten ausgewertet.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV4.simple_factor (b : ℝ) (hb : 0 &lt; b) :
+  have z := ↑Real.pi + ↑(b / 20) * Complex.I;
+  Complex.cos z = -↑(Real.cosh (b / 20)) ∧ Complex.sin z ≠ 0</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v4/GreenV4.lean#L35">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v4/lean.txt">Typenprotokoll</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem simple_factor (b : ℝ) (hb : 0 &lt; b) :
+    let z : ℂ := ↑Real.pi + ↑(b/20 : ℝ)*Complex.I
+    Complex.cos z = -↑(Real.cosh (b/20)) ∧ Complex.sin z ≠ 0 := by
+  dsimp only
+  rw [Complex.cos_add, Complex.sin_add, Complex.cos_pi, Complex.sin_pi,
+      Complex.cos_mul_I, Complex.sin_mul_I, ← Complex.ofReal_cosh, ← Complex.ofReal_sinh]
+  have h : Real.sinh (b/20) ≠ 0 := ne_of_gt (Real.sinh_pos_iff.mpr (by linarith))
+  simp only [zero_mul, sub_zero, neg_one_mul, zero_add, ne_eq, neg_eq_zero, mul_eq_zero, Complex.ofReal_eq_zero, h, Complex.I_ne_zero, or_self, not_false_eq_true, and_self]</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

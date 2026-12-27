@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.GaussianCosh.fourierProfile_zero_eq · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-fourierProfile_zero_eq.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>fourierProfile_zero_eq</h1><p>**Exact evaluation** of `fourierProfile b 0 α` for all `α : ℂ`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.GaussianCosh.fourierProfile_zero_eq (b : ℝ) (α : ℂ) :
+  GreenV5.GaussianCosh.fourierProfile b 0 α = GreenV5.GaussianCosh.F0_closed b α</pre>
+<p><a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile.html">GreenV5.GaussianCosh.fourierProfile</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.F0_closed.html">GreenV5.GaussianCosh.F0_closed</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile.html">GreenV5.DoubleExp.profile</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam.html">GreenV5.DoubleExp.cParam</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.integral_gauss_linear.html">GreenV5.GaussianCosh.integral_gauss_linear</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/GaussianCoshCountermodel.lean#L54">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem fourierProfile_zero_eq (b : ℝ) (α : ℂ) :
+    fourierProfile b 0 α = F0_closed b α := by
+  unfold fourierProfile F0_closed profile
+  have hint_g : ∀ w : ℂ,
+      Integrable (fun t : ℝ =&gt; Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + w * (t : ℂ))) := by
+    intro w
+    have hshift : ∀ μ : ℝ, Integrable (fun t : ℝ =&gt; Real.exp (-10 * (t - μ) ^ 2 + ‖w‖ ^ 2 / 40)) := by
+      intro μ
+      have h1 := ((integrable_exp_neg_mul_sq (by norm_num : (0 : ℝ) &lt; 10)).comp_sub_right μ).const_mul
+        (Real.exp (‖w‖ ^ 2 / 40))
+      refine h1.congr (Filter.Eventually.of_forall fun t =&gt; ?_)
+      dsimp only; rw [← Real.exp_add]; congr 1; ring
+    have hm : Integrable (fun t : ℝ =&gt; Real.exp (-10 * t ^ 2 + ‖w‖ * |t|)) := by
+      refine ((hshift (‖w‖ / 20)).add (hshift (-‖w‖ / 20))).mono&#x27; (by fun_prop)
+        (Filter.Eventually.of_forall fun t =&gt; ?_)
+      rw [Real.norm_of_nonneg (Real.exp_nonneg _), Pi.add_apply]
+      rcases le_or_gt 0 t with ht | ht
+      · rw [abs_of_nonneg ht, show -10 * t ^ 2 + ‖w‖ * t = -10 * (t - ‖w‖ / 20) ^ 2 + ‖w‖ ^ 2 / 40 by ring]
+        linarith [Real.exp_nonneg (-10 * (t - (-‖w‖ / 20)) ^ 2 + ‖w‖ ^ 2 / 40)]
+      · rw [abs_of_neg ht, show -10 * t ^ 2 + ‖w‖ * (-t) = -10 * (t - (-‖w‖ / 20)) ^ 2 + ‖w‖ ^ 2 / 40 by ring]
+        linarith [Real.exp_nonneg (-10 * (t - ‖w‖ / 20) ^ 2 + ‖w‖ ^ 2 / 40)]
+    refine hm.mono&#x27; (by fun_prop) (Filter.Eventually.of_forall fun t =&gt; ?_)
+    rw [Complex.norm_exp]
+    apply Real.exp_le_exp.mpr
+    have hre : ((-10 : ℂ) * (t : ℂ) ^ 2 + w * (t : ℂ)).re = -10 * t ^ 2 + w.re * t := by
+      simp [sq, Complex.mul_re]
+    rw [hre]
+    have h1 : w.re * t ≤ |w.re| * |t| := by rw [← abs_mul]; exact le_abs_self _
+    have h2 : |w.re| * |t| ≤ ‖w‖ * |t| := mul_le_mul_of_nonneg_right (Complex.abs_re_le_norm w) (abs_nonneg t)
+    linarith
+  have hsplit : ∀ t : ℝ,
+      (((Real.exp (-10 * t ^ 2 - 0 * Real.cosh (2 * t)) * (1 + cParam b * Real.cosh t) : ℝ) : ℂ) *
+        Complex.exp (Complex.I * α * (t : ℂ))) =
+      Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α) * (t : ℂ)) +
+      ((cParam b / 2 : ℝ) : ℂ) *
+        (Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α + 1) * (t : ℂ)) +
+         Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α - 1) * (t : ℂ))) := by
+    intro t
+    have hch : ((Real.cosh t : ℝ) : ℂ) = (Complex.exp (t : ℂ) + Complex.exp (-(t : ℂ))) / 2 := by
+      rw [Real.cosh_eq]; push_cast; rfl
+    simp only [zero_mul, sub_zero, Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_one, hch]
+    have h1 : Complex.exp ((-10 * t ^ 2 : ℝ) : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) =
+        Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + Complex.I * α * (t : ℂ)) := by
+      rw [← Complex.exp_add]; congr 1; push_cast; ring
+    have h2 : Complex.exp ((-10 * t ^ 2 : ℝ) : ℂ) * Complex.exp (t : ℂ) *
+          Complex.exp (Complex.I * α * (t : ℂ)) =
+        Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α + 1) * (t : ℂ)) := by
+      rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; push_cast; ring
+    have h3 : Complex.exp ((-10 * t ^ 2 : ℝ) : ℂ) * Complex.exp (-(t : ℂ)) *
+          Complex.exp (Complex.I * α * (t : ℂ)) =
+        Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α - 1) * (t : ℂ)) := by
+      rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; push_cast; ring
+    rw [Complex.ofReal_exp, Complex.ofReal_div, Complex.ofReal_ofNat]
+    linear_combination h1 + ((cParam b : ℂ) / 2) * (h2 + h3)
+  simp_rw [hsplit]
+  have hint_rhs : Integrable (fun t : ℝ =&gt;
+      Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α + 1) * (t : ℂ)) +
+      Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α - 1) * (t : ℂ))) :=
+    (hint_g (Complex.I * α + 1)).add (hint_g (Complex.I * α - 1))
+  rw [integral_add (f := fun t : ℝ =&gt; Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + Complex.I * α * (t : ℂ)))
+      (g := fun t : ℝ =&gt; ((cParam b / 2 : ℝ) : ℂ) *
+        (Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α + 1) * (t : ℂ)) +
+         Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α - 1) * (t : ℂ))))
+      (hint_g (Complex.I * α)) (hint_rhs.const_mul _),
+    integral_const_mul,
+    integral_add (f := fun t : ℝ =&gt; Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α + 1) * (t : ℂ)))
+      (g := fun t : ℝ =&gt; Complex.exp ((-10 : ℂ) * (t : ℂ) ^ 2 + (Complex.I * α - 1) * (t : ℂ)))
+      (hint_g (Complex.I * α + 1)) (hint_g (Complex.I * α - 1)),
+    integral_gauss_linear, integral_gauss_linear, integral_gauss_linear]
+  have hcos : Complex.cos (α / 20) =
+      (Complex.exp (Complex.I * α / 20) + Complex.exp (-(Complex.I * α / 20))) / 2 := by
+    rw [Complex.cos]; congr 1; ring_nf
+  have he1 : Complex.exp ((Complex.I * α + 1) ^ 2 / 40) =
+      Complex.exp (-(α ^ 2) / 40) * Complex.exp (1 / 40) * Complex.exp (Complex.I * α / 20) := by
+    rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; ring_nf; rw [Complex.I_sq]; ring
+  have he2 : Complex.exp ((Complex.I * α - 1) ^ 2 / 40) =
+      Complex.exp (-(α ^ 2) / 40) * Complex.exp (1 / 40) * Complex.exp (-(Complex.I * α / 20)) := by
+    rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; ring_nf; rw [Complex.I_sq]; ring
+  have he0 : Complex.exp ((Complex.I * α) ^ 2 / 40) = Complex.exp (-(α ^ 2) / 40) := by
+    congr 1; ring_nf; rw [Complex.I_sq]; ring
+  have hcc : ((cParam b : ℝ) : ℂ) * Complex.exp (1 / 40) = ((Real.cosh (b / 20) : ℝ) : ℂ)⁻¹ := by
+    unfold cParam
+    have hexp : Real.exp (-1 / 40) * Real.exp (1 / 40) = 1 := by
+      rw [← Real.exp_add]; norm_num
+    rw [show (1 / 40 : ℂ) = ((1 / 40 : ℝ) : ℂ) by push_cast; norm_num,
+      ← Complex.ofReal_exp, ← Complex.ofReal_mul]
+    rw [show Real.exp (-1 / 40) / Real.cosh (b / 20) * Real.exp (1 / 40) =
+      (Real.exp (-1 / 40) * Real.exp (1 / 40)) / Real.cosh (b / 20) by ring, hexp, one_div]
+    exact Complex.ofReal_inv (Real.cosh (b / 20))
+  rw [he0, he1, he2, hcos, Complex.ofReal_div, Complex.ofReal_ofNat]
+  calc ((Real.sqrt (Real.pi / 10) : ℝ) : ℂ) * Complex.exp (-(α ^ 2) / 40) +
+        (cParam b : ℂ) / 2 *
+          (((Real.sqrt (Real.pi / 10) : ℝ) : ℂ) *
+              (Complex.exp (-(α ^ 2) / 40) * Complex.exp (1 / 40) * Complex.exp (Complex.I * α / 20)) +
+           ((Real.sqrt (Real.pi / 10) : ℝ) : ℂ) *
+              (Complex.exp (-(α ^ 2) / 40) * Complex.exp (1 / 40) * Complex.exp (-(Complex.I * α / 20))))
+      = ((Real.sqrt (Real.pi / 10) : ℝ) : ℂ) * Complex.exp (-(α ^ 2) / 40) *
+          (1 + ((cParam b : ℂ) * Complex.exp (1 / 40)) *
+            ((Complex.exp (Complex.I * α / 20) + Complex.exp (-(Complex.I * α / 20))) / 2)) := by ring
+    _ = ((Real.sqrt (Real.pi / 10) : ℝ) : ℂ) * Complex.exp (-(α ^ 2) / 40) *
+          (1 + (Complex.exp (Complex.I * α / 20) + Complex.exp (-(Complex.I * α / 20))) / 2 /
+            ((Real.cosh (b / 20) : ℝ) : ℂ)) := by rw [hcc]; ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

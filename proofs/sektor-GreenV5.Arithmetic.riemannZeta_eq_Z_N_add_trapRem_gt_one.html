@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> 
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>riemannZeta_eq_Z_N_add_trapRem_gt_one</h1><p>Exact identity `ζ(s) = Z_N(s) + trapRem N s` on `1 &lt; Re(s)`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 1 &lt; s.re) :
+  riemannZeta s = GreenV5.Arithmetic.Z_N N s + GreenV5.Arithmetic.trapRem N s</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.Z_N.html">GreenV5.Arithmetic.Z_N</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.trapRem.html">GreenV5.Arithmetic.trapRem</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.trapRemTerm.html">GreenV5.Arithmetic.trapRemTerm</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.hasDerivAt_ofReal_cpow.html">GreenV5.Arithmetic.hasDerivAt_ofReal_cpow</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.summable_telescope_rpow.html">GreenV5.Arithmetic.summable_telescope_rpow</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.norm_trapRemTerm_le.html">GreenV5.Arithmetic.norm_trapRemTerm_le</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L242">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem riemannZeta_eq_Z_N_add_trapRem_gt_one {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 1 &lt; s.re) :
+    riemannZeta s = Z_N N s + trapRem N s := by
+  have hs0 : s ≠ 0 := by intro h; rw [h] at hs; norm_num at hs
+  have hs1 : s ≠ 1 := by intro h; rw [h] at hs; norm_num at hs
+  have hsre0 : 0 &lt; s.re := by linarith
+  have hsum_all : Summable (fun m : ℕ =&gt; (m : ℂ) ^ (-s)) :=
+    (Complex.summable_one_div_nat_cpow.mpr hs).congr fun m =&gt; by rw [Complex.cpow_neg, one_div]
+  have hzeta : riemannZeta s = ∑&#x27; m : ℕ, (m : ℂ) ^ (-s) := by
+    rw [zeta_eq_tsum_one_div_nat_cpow hs]
+    exact tsum_congr fun m =&gt; by rw [Complex.cpow_neg, one_div]
+  have hpart : ∀ m : ℕ,
+      ∑ k ∈ Finset.range m, trapRemTerm N s k =
+        (∑ k ∈ Finset.range m, ((N + k + 1 : ℕ) : ℂ) ^ (-s)) +
+          (N : ℂ) ^ (-s) / 2 - ((N + m : ℕ) : ℂ) ^ (-s) / 2 -
+          (N : ℂ) ^ (-s) * (N : ℂ) / (s - 1) +
+          ((N + m : ℕ) : ℂ) ^ (-s) * ((N + m : ℕ) : ℂ) / (s - 1) := by
+    intro m
+    induction m with
+    | zero =&gt;
+      simp only [Finset.range_zero, Finset.sum_empty, add_zero, zero_add]; ring
+    | succ m ih =&gt;
+      rw [Finset.sum_range_succ, ih, Finset.sum_range_succ]
+      unfold trapRemTerm
+      have hint_eq : ∫ x in ((N + m : ℕ) : ℝ)..((N + m + 1 : ℕ) : ℝ), (x : ℂ) ^ (-s) =
+          ((N + m + 1 : ℕ) : ℂ) ^ (-s) * ((N + m + 1 : ℕ) : ℂ) / (1 - s) -
+            ((N + m : ℕ) : ℂ) ^ (-s) * ((N + m : ℕ) : ℂ) / (1 - s) := by
+        have hpos : ∀ x ∈ Set.uIcc ((N + m : ℕ) : ℝ) ((N + m + 1 : ℕ) : ℝ), 0 &lt; x := by
+          intro x hx
+          have hle : ((N + m : ℕ) : ℝ) ≤ ((N + m + 1 : ℕ) : ℝ) := by exact_mod_cast (Nat.le_succ _)
+          rw [Set.uIcc_of_le hle] at hx
+          have h1 : (1 : ℝ) ≤ (N + m : ℕ) := by exact_mod_cast (show 1 ≤ N + m by omega)
+          linarith [hx.1]
+        have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+          (f := fun x : ℝ =&gt; (x : ℂ) ^ (1 - s) / (1 - s))
+          (f&#x27; := fun x : ℝ =&gt; (x : ℂ) ^ (-s))
+          (fun x hx =&gt; by
+            have h1 := (hasDerivAt_ofReal_cpow (1 - s) (hpos x hx)).div_const (1 - s)
+            convert h1 using 1
+            have h1s : 1 - s ≠ 0 := sub_ne_zero.mpr hs1.symm
+            rw [show 1 - s - 1 = -s by ring]; field_simp [h1s])
+          (ContinuousOn.intervalIntegrable fun x hx =&gt;
+            (hasDerivAt_ofReal_cpow (-s) (hpos x hx)).continuousAt.continuousWithinAt)
+        rw [hftc]
+        have hpow_split : ∀ k : ℕ, 1 ≤ k → (k : ℂ) ^ (1 - s) = (k : ℂ) ^ (-s) * (k : ℂ) := by
+          intro k hk
+          have hk0 : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+          rw [show (1 - s : ℂ) = -s + 1 by ring, Complex.cpow_add _ _ hk0, Complex.cpow_one]
+        push_cast
+        have h1 := hpow_split (N + m + 1) (by omega)
+        have h2 := hpow_split (N + m) (by omega)
+        push_cast at h1 h2
+        rw [h1, h2]
+      rw [hint_eq]
+      have hs1&#x27; : s - 1 ≠ 0 := sub_ne_zero.mpr hs1
+      have h1s&#x27; : 1 - s ≠ 0 := sub_ne_zero.mpr hs1.symm
+      field_simp [hs1&#x27;, h1s&#x27;]; push_cast; ring
+  have hsum_rem : Summable (trapRemTerm N s) := by
+    have htel := (summable_telescope_rpow hN (by linarith : 0 &lt; s.re + 1)).mul_left
+      (‖s * (s + 1)‖ / (8 * (s.re + 1)))
+    refine Summable.of_norm_bounded (g := fun k =&gt; ‖s * (s + 1)‖ / (8 * (s.re + 1)) *
+      (((N + k : ℕ) : ℝ) ^ (-s.re - 1) - ((N + k + 1 : ℕ) : ℝ) ^ (-s.re - 1))) ?_
+      (norm_trapRemTerm_le hN hsre0)
+    exact htel.summable.congr fun k =&gt; by congr 3 &lt;;&gt; ring
+  have ht_rem : Tendsto (fun m : ℕ =&gt; ∑ k ∈ Finset.range m, trapRemTerm N s k)
+      atTop (nhds (trapRem N s)) := hsum_rem.hasSum.tendsto_sum_nat
+  have ht_tail : Tendsto (fun m : ℕ =&gt; ∑ k ∈ Finset.range m, ((N + k + 1 : ℕ) : ℂ) ^ (-s))
+      atTop (nhds (∑&#x27; k : ℕ, ((N + k + 1 : ℕ) : ℂ) ^ (-s))) :=
+    (hsum_all.comp_injective (fun a b h =&gt; by omega)).hasSum.tendsto_sum_nat
+  have ht_b1 : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℂ) ^ (-s) / 2) atTop (nhds 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    have h1 : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℝ) ^ (-s.re) / 2) atTop (nhds 0) := by
+      have hcast : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℝ)) atTop atTop :=
+        tendsto_natCast_atTop_atTop.comp ((tendsto_add_atTop_nat N).congr fun m =&gt; add_comm m N)
+      have hpow : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℝ) ^ (-s.re)) atTop (nhds 0) :=
+        (tendsto_rpow_neg_atTop hsre0).comp hcast
+      simpa only [zero_div] using hpow.div_const 2
+    refine h1.congr fun m =&gt; ?_
+    have hmp : (0 : ℝ) &lt; (N + m : ℕ) := by exact_mod_cast (show 0 &lt; N + m by omega)
+    rw [norm_div, ← Complex.ofReal_natCast, Complex.norm_cpow_eq_rpow_re_of_pos hmp,
+      Complex.neg_re, Complex.norm_ofNat]
+  have ht_b2 : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℂ) ^ (-s) * ((N + m : ℕ) : ℂ) / (s - 1))
+      atTop (nhds 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    have h1 : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℝ) ^ (-(s.re - 1)) / ‖s - 1‖)
+        atTop (nhds 0) := by
+      have hcast : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℝ)) atTop atTop :=
+        tendsto_natCast_atTop_atTop.comp ((tendsto_add_atTop_nat N).congr fun m =&gt; add_comm m N)
+      have hpow : Tendsto (fun m : ℕ =&gt; ((N + m : ℕ) : ℝ) ^ (-(s.re - 1))) atTop (nhds 0) :=
+        (tendsto_rpow_neg_atTop (by linarith : 0 &lt; s.re - 1)).comp hcast
+      simpa only [zero_div] using hpow.div_const ‖s - 1‖
+    refine h1.congr fun m =&gt; ?_
+    have hmp : (0 : ℝ) &lt; (N + m : ℕ) := by exact_mod_cast (show 0 &lt; N + m by omega)
+    rw [norm_div, norm_mul, ← Complex.ofReal_natCast, Complex.norm_cpow_eq_rpow_re_of_pos hmp,
+      Complex.neg_re, Complex.norm_real, Real.norm_of_nonneg hmp.le]
+    congr 1
+    rw [show ((N + m : ℕ) : ℝ) ^ (-s.re) * ((N + m : ℕ) : ℝ) =
+      ((N + m : ℕ) : ℝ) ^ (-s.re) * ((N + m : ℕ) : ℝ) ^ (1 : ℝ) by rw [Real.rpow_one],
+      ← Real.rpow_add hmp]
+    congr 1; ring
+  have ht_rhs := (((ht_tail.add_const ((N : ℂ) ^ (-s) / 2)).sub ht_b1).sub_const
+    ((N : ℂ) ^ (-s) * (N : ℂ) / (s - 1))).add ht_b2
+  have hrem_eq : trapRem N s =
+      (∑&#x27; k : ℕ, ((N + k + 1 : ℕ) : ℂ) ^ (-s)) + (N : ℂ) ^ (-s) / 2 -
+        (N : ℂ) ^ (-s) * (N : ℂ) / (s - 1) := by
+    have := tendsto_nhds_unique (ht_rem.congr fun m =&gt; hpart m) ht_rhs
+    simpa only [sub_zero, add_zero] using this
+  have hsplit : ∑&#x27; m : ℕ, (m : ℂ) ^ (-s) =
+      (∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s)) + ∑&#x27; k : ℕ, ((N + k + 1 : ℕ) : ℂ) ^ (-s) := by
+    rw [← hsum_all.sum_add_tsum_nat_add (N + 1)]
+    congr 1
+    · rw [Finset.sum_range_eq_add_Ico _ (by omega : 0 &lt; N + 1)]
+      have h0 : ((0 : ℕ) : ℂ) ^ (-s) = 0 := by simp [Complex.zero_cpow (neg_ne_zero.mpr hs0)]
+      rw [h0, zero_add]
+      refine Finset.sum_congr ?_ fun _ _ =&gt; rfl
+      ext n; simp only [Finset.mem_Ico, Finset.mem_Icc]; omega
+    · refine tsum_congr fun k =&gt; ?_; congr 2; omega
+  rw [hzeta, hsplit, hrem_eq]
+  unfold Z_N
+  ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

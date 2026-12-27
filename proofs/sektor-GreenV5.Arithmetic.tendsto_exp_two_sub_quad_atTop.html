@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.tendsto_exp_two_sub_quad_atTop · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> 
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>tendsto_exp_two_sub_quad_atTop</h1><p>Helper: `c * exp(2t) - 10t² - a*t → +∞` as `t → +∞` for any `c &gt; 0, a : ℝ`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.tendsto_exp_two_sub_quad_atTop {c a : ℝ} (hc : 0 &lt; c) :
+  Filter.Tendsto (fun t =&gt; c * Real.exp (2 * t) - 10 * t ^ 2 - a * t) Filter.atTop Filter.atTop</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L1007">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem tendsto_exp_two_sub_quad_atTop {c a : ℝ} (hc : 0 &lt; c) :
+    Tendsto (fun t : ℝ =&gt; c * Real.exp (2 * t) - 10 * t ^ 2 - a * t) atTop atTop := by
+  refine tendsto_atTop_mono&#x27; atTop ?_ (tendsto_id (α := ℝ))
+  filter_upwards [eventually_ge_atTop (max 1 (2 * (11 + |a|) / c))] with t ht
+  have ht1 : 1 ≤ t := (le_max_left _ _).trans ht
+  have htM : 2 * (11 + |a|) / c ≤ t := (le_max_right _ _).trans ht
+  have hcm : 2 * (11 + |a|) ≤ c * t := by
+    rw [div_le_iff₀ hc] at htM; linarith
+  have hdom : (2 * t) ^ 4 / 24 ≤ Real.exp (2 * t) := by
+    have h := Real.pow_div_factorial_le_exp (2 * t) (by linarith) 4
+    have hfp : (4 : ℕ).factorial = 24 := by decide
+    rwa [hfp] at h
+  have hlin : (2 * t) ^ 4 / 24 = (2 / 3 : ℝ) * t ^ 4 := by ring
+  rw [hlin] at hdom
+  have hcoef : 11 + |a| ≤ 2 * c / 3 * t := by
+    have : 0 ≤ 11 + |a| := by positivity
+    linarith
+  have ha_bd : a * t ≤ |a| * t ^ 2 := by
+    have h1 := mul_le_mul_of_nonneg_right (le_abs_self a) (by linarith : 0 ≤ t)
+    have h2 : |a| * t ≤ |a| * t ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) (abs_nonneg a)
+    exact h1.trans h2
+  have ht23 : t ^ 2 ≤ t ^ 3 := by nlinarith [sq_nonneg t]
+  have hmain : (11 + |a|) * t ^ 2 ≤ c * ((2 / 3 : ℝ) * t ^ 4) := by
+    calc (11 + |a|) * t ^ 2 ≤ (2 * c / 3 * t) * t ^ 2 :=
+          mul_le_mul_of_nonneg_right hcoef (sq_nonneg t)
+      _ ≤ (2 * c / 3 * t) * t ^ 3 :=
+          mul_le_mul_of_nonneg_left ht23 (by positivity)
+      _ = c * ((2 / 3 : ℝ) * t ^ 4) := by ring
+  have hce : c * ((2 / 3 : ℝ) * t ^ 4) ≤ c * Real.exp (2 * t) :=
+    mul_le_mul_of_nonneg_left hdom hc.le
+  change t ≤ c * Real.exp (2 * t) - 10 * t ^ 2 - a * t
+  have hsq : t ≤ t ^ 2 := by nlinarith
+  linarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

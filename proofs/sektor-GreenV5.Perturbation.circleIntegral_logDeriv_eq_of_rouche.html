@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-circleIntegral_logDeriv_eq_of_rouche.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>circleIntegral_logDeriv_eq_of_rouche</h1><p>Helper: `∮ logDeriv (g) = ∮ logDeriv (f)` when `‖g - f‖ &lt; ‖f‖` on `sphere a r`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+  (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∮ (z : ℂ) in C(a, r), logDeriv g z = ∮ (z : ℂ) in C(a, r), logDeriv f z</pre>
+<p><a href="../proofs/sektor-GreenV5.Perturbation.logDeriv_mul_eq.html">GreenV5.Perturbation.logDeriv_mul_eq</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/FourierPerturbationStability.lean#L359">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem circleIntegral_logDeriv_eq_of_rouche {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+    (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
+    (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+    (∮ z in C(a, r), logDeriv g z) = ∮ z in C(a, r), logDeriv f z := by
+  have hf_ne : ∀ z ∈ Metric.sphere a r, f z ≠ 0 := by
+    intro z hz hf0
+    have := hrouche z hz; rw [hf0, norm_zero] at this; linarith [norm_nonneg (g z - 0)]
+  have hg_ne : ∀ z ∈ Metric.sphere a r, g z ≠ 0 := by
+    intro z hz hg0
+    have := hrouche z hz; rw [hg0, zero_sub, norm_neg] at this; exact lt_irrefl _ this
+  let h : ℂ → ℂ := fun z =&gt; g z / f z
+  have h_re_pos : ∀ z ∈ Metric.sphere a r, 0 &lt; (h z).re := by
+    intro z hz
+    have h1 : ‖h z - 1‖ &lt; 1 := by
+      dsimp only [h]
+      have hf0 := hf_ne z hz
+      rw [show g z / f z - 1 = (g z - f z) / f z by field_simp [hf0], norm_div]
+      exact (div_lt_one (norm_pos_iff.mpr hf0)).mpr (hrouche z hz)
+    have hre : |(h z - 1).re| &lt; 1 := (Complex.abs_re_le_norm _).trans_lt h1
+    rw [Complex.sub_re, Complex.one_re, abs_lt] at hre
+    linarith
+  have h_deriv_zero : (∮ z in C(a, r), logDeriv h z) = 0 := by
+    have hd : ∀ z ∈ Metric.sphere a r, HasDerivAt (fun w =&gt; Complex.log (h w)) (logDeriv h z) z := by
+      intro z hz
+      have hh_diff : DifferentiableAt ℂ h z := (hg z).div (hf z) (hf_ne z hz)
+      have hlog := hh_diff.hasDerivAt.clog (Or.inl (h_re_pos z hz))
+      simpa only [logDeriv_apply] using hlog
+    exact circleIntegral.integral_eq_zero_of_hasDerivWithinAt hr.le
+      (fun z hz =&gt; (hd z hz).hasDerivWithinAt)
+  have hdiff_eq : ∀ z ∈ Metric.sphere a r, logDeriv g z - logDeriv f z = logDeriv h z := by
+    intro z hz
+    have hf0 := hf_ne z hz
+    have hg0 := hg_ne z hz
+    have hh0 : h z ≠ 0 := div_ne_zero hg0 hf0
+    have heq : g =ᶠ[nhds z] fun w =&gt; h w * f w := by
+      have hne_nhds : ∀ᶠ w in nhds z, f w ≠ 0 :=
+        (hf z).continuousAt.eventually_ne hf0
+      filter_upwards [hne_nhds] with w hw
+      dsimp only [h]; field_simp [hw]
+    have hld_eq : logDeriv g z = logDeriv (fun w =&gt; h w * f w) z := by
+      simp only [logDeriv_apply, heq.eq_of_nhds, heq.deriv_eq]
+    rw [hld_eq]
+    have hmul := logDeriv_mul_eq (f := h) (g := f) ((hg z).div (hf z) hf0) (hf z) hh0 hf0
+    rw [hmul]
+    ring
+  have hcont_f : ContinuousOn (logDeriv f) (Metric.sphere a r) := by
+    intro z hz
+    exact (((hf.deriv z).div (hf z) (hf_ne z hz)).continuousAt).continuousWithinAt
+  have hcont_g : ContinuousOn (logDeriv g) (Metric.sphere a r) := by
+    intro z hz
+    exact (((hg.deriv z).div (hg z) (hg_ne z hz)).continuousAt).continuousWithinAt
+  have hsub : (∮ z in C(a, r), logDeriv g z) - (∮ z in C(a, r), logDeriv f z) = 0 := by
+    rw [← circleIntegral.integral_sub (hcont_g.circleIntegrable hr.le)
+      (hcont_f.circleIntegrable hr.le)]
+    rw [circleIntegral.integral_congr hr.le hdiff_eq]
+    exact h_deriv_zero
+  exact sub_eq_zero.mp hsub</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

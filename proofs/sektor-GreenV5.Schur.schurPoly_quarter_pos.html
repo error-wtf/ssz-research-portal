@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Schur.schurPoly_quarter_pos · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-schurPoly_quarter_pos.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>schurPoly_quarter_pos</h1><p>Exact 56-coefficient rational Bernstein proof that `H(x, 1/4) &gt; 0` for all `x ∈ [0, 1]`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Schur.schurPoly_quarter_pos (x : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) : 0 &lt; GreenV5.Schur.schurPoly x (1 / 4)</pre>
+<p><a href="../proofs/sektor-GreenV5.Schur.schurPoly.html">GreenV5.Schur.schurPoly</a> · <a href="../proofs/sektor-GreenV5.Schur.corrF.html">GreenV5.Schur.corrF</a> · <a href="../proofs/sektor-GreenV5.Schur.corrF-prime.html">GreenV5.Schur.corrF&#x27;</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/CountermodelSchurPositivity.lean#L70">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem schurPoly_quarter_pos (x : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) :
+    0 &lt; schurPoly x (1 / 4) := by
+  by_cases upper0 : 8 * x ≤ 1
+  · have ha : 0 ≤ 8 * x - 0 := by linarith
+    have hc : 0 ≤ 1 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (6) * 1 * (8 * x - 0) ^ 0 * (1 - 8 * x) ^ 6 +
+        (265 / 48) * 6 * (8 * x - 0) ^ 1 * (1 - 8 * x) ^ 5 +
+        (1873 / 384) * 15 * (8 * x - 0) ^ 2 * (1 - 8 * x) ^ 4 +
+        (8527 / 2048) * 20 * (8 * x - 0) ^ 3 * (1 - 8 * x) ^ 3 +
+        (84695 / 24576) * 15 * (8 * x - 0) ^ 4 * (1 - 8 * x) ^ 2 +
+        (136297 / 49152) * 6 * (8 * x - 0) ^ 5 * (1 - 8 * x) ^ 1 +
+        (570285 / 262144) * 1 * (8 * x - 0) ^ 6 * (1 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 0
+    · positivity
+    · have h&#x27; : 0 &lt; 1 - 8 * x := by linarith
+      positivity
+  by_cases upper1 : 8 * x ≤ 2
+  · have ha : 0 ≤ 8 * x - 1 := by linarith
+    have hc : 0 ≤ 2 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (570285 / 262144) * 1 * (8 * x - 1) ^ 0 * (2 - 8 * x) ^ 6 +
+        (620479 / 393216) * 6 * (8 * x - 1) ^ 1 * (2 - 8 * x) ^ 5 +
+        (69221 / 65536) * 15 * (8 * x - 1) ^ 2 * (2 - 8 * x) ^ 4 +
+        (21037 / 32768) * 20 * (8 * x - 1) ^ 3 * (2 - 8 * x) ^ 3 +
+        (5757 / 16384) * 15 * (8 * x - 1) ^ 4 * (2 - 8 * x) ^ 2 +
+        (4655 / 24576) * 6 * (8 * x - 1) ^ 5 * (2 - 8 * x) ^ 1 +
+        (629 / 4096) * 1 * (8 * x - 1) ^ 6 * (2 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 1
+    · positivity
+    · have h&#x27; : 0 &lt; 2 - 8 * x := by linarith
+      positivity
+  by_cases upper2 : 8 * x ≤ 3
+  · have ha : 0 ≤ 8 * x - 2 := by linarith
+    have hc : 0 ≤ 3 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (629 / 4096) * 1 * (8 * x - 2) ^ 0 * (3 - 8 * x) ^ 6 +
+        (2893 / 24576) * 6 * (8 * x - 2) ^ 1 * (3 - 8 * x) ^ 5 +
+        (10223 / 49152) * 15 * (8 * x - 2) ^ 2 * (3 - 8 * x) ^ 4 +
+        (13823 / 32768) * 20 * (8 * x - 2) ^ 3 * (3 - 8 * x) ^ 3 +
+        (147295 / 196608) * 15 * (8 * x - 2) ^ 4 * (3 - 8 * x) ^ 2 +
+        (462349 / 393216) * 6 * (8 * x - 2) ^ 5 * (3 - 8 * x) ^ 1 +
+        (441957 / 262144) * 1 * (8 * x - 2) ^ 6 * (3 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 2
+    · positivity
+    · have h&#x27; : 0 &lt; 3 - 8 * x := by linarith
+      positivity
+  by_cases upper3 : 8 * x ≤ 4
+  · have ha : 0 ≤ 8 * x - 3 := by linarith
+    have hc : 0 ≤ 4 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (441957 / 262144) * 1 * (8 * x - 3) ^ 0 * (4 - 8 * x) ^ 6 +
+        (431761 / 196608) * 6 * (8 * x - 3) ^ 1 * (4 - 8 * x) ^ 5 +
+        (137117 / 49152) * 15 * (8 * x - 3) ^ 2 * (4 - 8 * x) ^ 4 +
+        (14135 / 4096) * 20 * (8 * x - 3) ^ 3 * (4 - 8 * x) ^ 3 +
+        (12787 / 3072) * 15 * (8 * x - 3) ^ 4 * (4 - 8 * x) ^ 2 +
+        (3769 / 768) * 6 * (8 * x - 3) ^ 5 * (4 - 8 * x) ^ 1 +
+        (363 / 64) * 1 * (8 * x - 3) ^ 6 * (4 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 3
+    · positivity
+    · have h&#x27; : 0 &lt; 4 - 8 * x := by linarith
+      positivity
+  by_cases upper4 : 8 * x ≤ 5
+  · have ha : 0 ≤ 8 * x - 4 := by linarith
+    have hc : 0 ≤ 5 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (363 / 64) * 1 * (8 * x - 4) ^ 0 * (5 - 8 * x) ^ 6 +
+        (4943 / 768) * 6 * (8 * x - 4) ^ 1 * (5 - 8 * x) ^ 5 +
+        (7393 / 1024) * 15 * (8 * x - 4) ^ 2 * (5 - 8 * x) ^ 4 +
+        (32801 / 4096) * 20 * (8 * x - 4) ^ 3 * (5 - 8 * x) ^ 3 +
+        (143999 / 16384) * 15 * (8 * x - 4) ^ 4 * (5 - 8 * x) ^ 2 +
+        (1878391 / 196608) * 6 * (8 * x - 4) ^ 5 * (5 - 8 * x) ^ 1 +
+        (2699669 / 262144) * 1 * (8 * x - 4) ^ 6 * (5 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 4
+    · positivity
+    · have h&#x27; : 0 &lt; 5 - 8 * x := by linarith
+      positivity
+  by_cases upper5 : 8 * x ≤ 6
+  · have ha : 0 ≤ 8 * x - 5 := by linarith
+    have hc : 0 ≤ 6 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (2699669 / 262144) * 1 * (8 * x - 5) ^ 0 * (6 - 8 * x) ^ 6 +
+        (4342225 / 393216) * 6 * (8 * x - 5) ^ 1 * (6 - 8 * x) ^ 5 +
+        (2313431 / 196608) * 15 * (8 * x - 5) ^ 2 * (6 - 8 * x) ^ 4 +
+        (408467 / 32768) * 20 * (8 * x - 5) ^ 3 * (6 - 8 * x) ^ 3 +
+        (645775 / 49152) * 15 * (8 * x - 5) ^ 4 * (6 - 8 * x) ^ 2 +
+        (338881 / 24576) * 6 * (8 * x - 5) ^ 5 * (6 - 8 * x) ^ 1 +
+        (59085 / 4096) * 1 * (8 * x - 5) ^ 6 * (6 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 5
+    · positivity
+    · have h&#x27; : 0 &lt; 6 - 8 * x := by linarith
+      positivity
+  by_cases upper6 : 8 * x ≤ 7
+  · have ha : 0 ≤ 8 * x - 6 := by linarith
+    have hc : 0 ≤ 7 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (59085 / 4096) * 1 * (8 * x - 6) ^ 0 * (7 - 8 * x) ^ 6 +
+        (370139 / 24576) * 6 * (8 * x - 6) ^ 1 * (7 - 8 * x) ^ 5 +
+        (770807 / 49152) * 15 * (8 * x - 6) ^ 2 * (7 - 8 * x) ^ 4 +
+        (533977 / 32768) * 20 * (8 * x - 6) ^ 3 * (7 - 8 * x) ^ 3 +
+        (3325159 / 196608) * 15 * (8 * x - 6) ^ 4 * (7 - 8 * x) ^ 2 +
+        (6899675 / 393216) * 6 * (8 * x - 6) ^ 5 * (7 - 8 * x) ^ 1 +
+        (4774461 / 262144) * 1 * (8 * x - 6) ^ 6 * (7 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 6
+    · positivity
+    · have h&#x27; : 0 &lt; 7 - 8 * x := by linarith
+      positivity
+  · have ha : 0 ≤ 8 * x - 7 := by linarith
+    have hc : 0 ≤ 8 - 8 * x := by linarith
+    have eq : schurPoly x (1 / 4) =
+        (4774461 / 262144) * 1 * (8 * x - 7) ^ 0 * (8 - 8 * x) ^ 6 +
+        (1855927 / 98304) * 6 * (8 * x - 7) ^ 1 * (8 - 8 * x) ^ 5 +
+        (160383 / 8192) * 15 * (8 * x - 7) ^ 2 * (8 - 8 * x) ^ 4 +
+        (41623 / 2048) * 20 * (8 * x - 7) ^ 3 * (8 - 8 * x) ^ 3 +
+        (2705 / 128) * 15 * (8 * x - 7) ^ 4 * (8 - 8 * x) ^ 2 +
+        (1057 / 48) * 6 * (8 * x - 7) ^ 5 * (8 - 8 * x) ^ 1 +
+        (23) * 1 * (8 * x - 7) ^ 6 * (8 - 8 * x) ^ 0 := by
+      unfold schurPoly corrF corrF&#x27;; ring
+    rw [eq]
+    by_cases h : 0 &lt; 8 * x - 7
+    · positivity
+    · have h&#x27; : 0 &lt; 8 - 8 * x := by linarith
+      positivity</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

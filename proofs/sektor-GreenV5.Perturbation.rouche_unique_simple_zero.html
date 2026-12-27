@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Perturbation.rouche_unique_simple_zero · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-rouche_unique_simple_zero.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>rouche_unique_simple_zero</h1><p>**Full Rouché multiplicity-1 theorem**: if `f, g` are entire, `f` has a unique simple zero at `a`
+in `closedBall a r`, and `‖g z - f z‖ &lt; ‖f z‖` on `sphere a r`, then `g` has a **unique simple zero**
+in `ball a r`!</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Perturbation.rouche_unique_simple_zero {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (hf : Differentiable ℂ f)
+  (hg : Differentiable ℂ g) (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+  (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+  ∃! z, z ∈ Metric.ball a r ∧ g z = 0 ∧ deriv g z ≠ 0</pre>
+<p><a href="../proofs/sektor-GreenV5.Perturbation.entire_factor_zero.html">GreenV5.Perturbation.entire_factor_zero</a> · <a href="../proofs/sektor-GreenV5.Perturbation.logDeriv_mul_eq.html">GreenV5.Perturbation.logDeriv_mul_eq</a> · <a href="../proofs/sektor-GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero.html">GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero</a> · <a href="../proofs/sektor-GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche.html">GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche</a> · <a href="../proofs/sektor-GreenV5.Perturbation.finite_zeros_closedBall.html">GreenV5.Perturbation.finite_zeros_closedBall</a> · <a href="../proofs/sektor-GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul.html">GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/FourierPerturbationStability.lean#L610">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem rouche_unique_simple_zero {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+    (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
+    (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+    (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0)
+    (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ &lt; ‖f z‖) :
+    ∃! z : ℂ, z ∈ Metric.ball a r ∧ g z = 0 ∧ deriv g z ≠ 0 := by
+  obtain ⟨f₁, hf₁, hfact_f⟩ := entire_factor_zero hf hfa
+  have hf₁_nz : ∀ z ∈ Metric.closedBall a r, f₁ z ≠ 0 := by
+    intro z hz h0
+    by_cases hza : z = a
+    · have hd : deriv f a = f₁ a := by
+        have hlin_d : HasDerivAt (fun w : ℂ =&gt; w - a) 1 a := by
+          simpa only [Pi.sub_def, id_eq, sub_zero] using (hasDerivAt_id a).sub (hasDerivAt_const a a)
+        have hmul_d : HasDerivAt (fun w : ℂ =&gt; (w - a) * f₁ w) (1 * f₁ a + (a - a) * deriv f₁ a) a :=
+          hlin_d.mul (hf₁ a).hasDerivAt
+        have heq : f = fun w =&gt; (w - a) * f₁ w := funext hfact_f
+        rw [heq]; simpa using hmul_d.deriv
+      rw [hza] at h0
+      exact hfda (hd.trans h0)
+    · exact hf_nz z hz hza (by rw [hfact_f, h0, mul_zero])
+  have hIf : (∮ z in C(a, r), logDeriv f z) = 2 * Real.pi * Complex.I := by
+    have hld : ∀ z ∈ Metric.sphere a r, logDeriv f z = (z - a)⁻¹ + logDeriv f₁ z := by
+      intro z hz
+      have hza : z - a ≠ 0 := sub_ne_zero.mpr fun h =&gt; by
+        subst h; rw [Metric.mem_sphere, dist_self] at hz; linarith
+      have hf_eq : f = fun w =&gt; (w - a) * f₁ w := funext hfact_f
+      rw [hf_eq, logDeriv_mul_eq (f := fun w : ℂ =&gt; w - a) (g := f₁)
+        (differentiableAt_id.sub (differentiableAt_const a))
+        (hf₁ z) hza (hf₁_nz z (Metric.sphere_subset_closedBall hz))]
+      congr 1; simp [logDeriv_apply]
+    have hcont1 : ContinuousOn (fun z : ℂ =&gt; (z - a)⁻¹) (Metric.sphere a r) := by
+      intro z hz
+      have hza : z - a ≠ 0 := sub_ne_zero.mpr fun h =&gt; by
+        subst h; rw [Metric.mem_sphere, dist_self] at hz; linarith
+      exact ((continuousAt_id.sub continuousAt_const).inv₀ hza).continuousWithinAt
+    have hcont2 : ContinuousOn (logDeriv f₁) (Metric.sphere a r) := by
+      intro z hz
+      exact ((hf₁.deriv z).div (hf₁ z) (hf₁_nz z (Metric.sphere_subset_closedBall hz))).continuousAt.continuousWithinAt
+    rw [circleIntegral.integral_congr hr.le hld,
+      circleIntegral.integral_add (hcont1.circleIntegrable hr.le) (hcont2.circleIntegrable hr.le),
+      circleIntegral.integral_sub_inv_of_mem_ball (Metric.mem_ball_self hr),
+      circleIntegral_logDeriv_eq_zero hr hf₁ hf₁_nz, add_zero]
+  have hIg : (∮ z in C(a, r), logDeriv g z) = 2 * Real.pi * Complex.I :=
+    (circleIntegral_logDeriv_eq_of_rouche hr hf hg hrouche).trans hIf
+  have hg_sph_ne : ∀ z ∈ Metric.sphere a r, g z ≠ 0 := by
+    intro z hz hg0
+    have := hrouche z hz; rw [hg0, zero_sub, norm_neg] at this; exact lt_irrefl _ this
+  have hfin_g := finite_zeros_closedBall hr hg hg_sph_ne
+  obtain ⟨k, hk_int, hk_sum⟩ := circleIntegral_logDeriv_eq_nat_mul hr
+    (∑ w ∈ hfin_g.toFinset, analyticOrderNatAt g w) g hg hg_sph_ne (fun h =&gt; by
+      have : h.toFinset = hfin_g.toFinset := by ext z; simp
+      rw [this])
+  have hk_eq_one : k = 1 := by
+    have h2pi_ne : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
+        Complex.I_ne_zero
+    have hmul : (k : ℂ) * (2 * Real.pi * Complex.I) = (1 : ℂ) * (2 * Real.pi * Complex.I) := by
+      rw [one_mul, ← hk_int, hIg]
+    have : (k : ℂ) = 1 := mul_right_cancel₀ h2pi_ne hmul
+    exact_mod_cast this
+  have hsum_one : ∑ w ∈ hfin_g.toFinset, analyticOrderNatAt g w = 1 := by
+    rw [← hk_sum hfin_g, hk_eq_one]
+  have hpos_ord : ∀ w ∈ hfin_g.toFinset, 1 ≤ analyticOrderNatAt g w := by
+    intro w hw
+    have hp := hfin_g.mem_toFinset.mp hw
+    have hana : AnalyticAt ℂ g w := (hg.differentiableOn.analyticOnNhd isOpen_univ) w (Set.mem_univ w)
+    have hord_ne : analyticOrderAt g w ≠ ⊤ := by
+      intro htop
+      have hnz : g (a + (r : ℂ)) ≠ 0 := hg_sph_ne _ (by
+        rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le])
+      exact hnz ((hg.differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero
+        isPreconnected_univ (Set.mem_univ w)
+        ((analyticOrderAt_eq_top.mp htop).filter_mono nhdsWithin_le_nhds).frequently (Set.mem_univ _))
+    have hne0 : analyticOrderAt g w ≠ 0 := hana.analyticOrderAt_ne_zero.mpr hp.2
+    exact Nat.succ_le_of_lt (Nat.pos_of_ne_zero fun h0 =&gt; by
+      rcases ENat.toNat_eq_zero.mp h0 with h | h
+      · exact hne0 h
+      · exact hord_ne h)
+  have hcard_le : hfin_g.toFinset.card ≤ 1 := by
+    calc hfin_g.toFinset.card = ∑ _w ∈ hfin_g.toFinset, 1 := by simp
+      _ ≤ ∑ w ∈ hfin_g.toFinset, analyticOrderNatAt g w := Finset.sum_le_sum hpos_ord
+      _ = 1 := hsum_one
+  have hne_empty : hfin_g.toFinset.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    rw [hemp, Finset.sum_empty] at hsum_one
+    norm_num at hsum_one
+  obtain ⟨z₁, hz₁_mem⟩ := hne_empty
+  have hz₁_pair := hfin_g.mem_toFinset.mp hz₁_mem
+  have hz₁_ball : z₁ ∈ Metric.ball a r := by
+    rw [← Metric.ball_union_sphere] at hz₁_pair
+    rcases hz₁_pair.1 with hb | hs
+    · exact hb
+    · exact absurd hz₁_pair.2 (hg_sph_ne z₁ hs)
+  have hord1 : analyticOrderNatAt g z₁ = 1 := by
+    have hsing : hfin_g.toFinset = {z₁} := Finset.card_eq_one.mp (le_antisymm hcard_le
+      (Finset.one_le_card.mpr ⟨z₁, hz₁_mem⟩)) |&gt;.elim fun x hx =&gt; by
+        rw [hx] at hz₁_mem; simp at hz₁_mem; subst hz₁_mem; exact hx
+    rw [hsing, Finset.sum_singleton] at hsum_one
+    exact hsum_one
+  have hdg₁ : deriv g z₁ ≠ 0 := by
+    intro hd0
+    obtain ⟨g₁, hg₁, hfact_g⟩ := entire_factor_zero hg hz₁_pair.2
+    have hgz1 : g₁ z₁ = 0 := by
+      have := ((hasDerivAt_id z₁).sub (hasDerivAt_const z₁ z₁)).mul (hg₁ z₁).hasDerivAt
+      have heq : g = fun w =&gt; (w - z₁) * g₁ w := funext hfact_g
+      rw [heq] at hd0; simpa using this.deriv.symm.trans hd0
+    have hana1 : AnalyticAt ℂ g₁ z₁ := (hg₁.differentiableOn.analyticOnNhd isOpen_univ) z₁ (Set.mem_univ z₁)
+    have hlin : AnalyticAt ℂ (fun u : ℂ =&gt; u - z₁) z₁ := analyticAt_id.sub analyticAt_const
+    have hne_top : analyticOrderAt g₁ z₁ ≠ ⊤ := by
+      intro htop
+      have hnz : g₁ (a + (r : ℂ)) ≠ 0 := fun h0 =&gt; hg_sph_ne _ (by
+        rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le])
+        (by rw [hfact_g, h0, mul_zero])
+      exact hnz ((hg₁.differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero
+        isPreconnected_univ (Set.mem_univ z₁)
+        ((analyticOrderAt_eq_top.mp htop).filter_mono nhdsWithin_le_nhds).frequently (Set.mem_univ _))
+    have hord_g1_pos : 1 ≤ analyticOrderNatAt g₁ z₁ :=
+      Nat.succ_le_of_lt (Nat.pos_of_ne_zero fun h0 =&gt; by
+        rcases ENat.toNat_eq_zero.mp h0 with h | h
+        · exact (hana1.analyticOrderAt_ne_zero.mpr hgz1) h
+        · exact hne_top h)
+    have hlin_nt : analyticOrderAt (fun u : ℂ =&gt; u - z₁) z₁ ≠ ⊤ := by
+      rw [analyticOrderAt_id_sub_const_self]; exact ENat.natCast_ne_top 1
+    have hgeq : g = fun w =&gt; (w - z₁) * g₁ w := funext hfact_g
+    have h2 : analyticOrderNatAt g z₁ = 1 + analyticOrderNatAt g₁ z₁ := by
+      rw [hgeq]
+      have hm := analyticOrderNatAt_mul (f := fun u : ℂ =&gt; u - z₁) (g := g₁) hlin hana1 hlin_nt hne_top
+      change analyticOrderNatAt ((fun u : ℂ =&gt; u - z₁) * g₁) z₁ = _ at hm
+      rw [show (fun u : ℂ =&gt; (u - z₁) * g₁ u) = (fun u : ℂ =&gt; u - z₁) * g₁ from rfl, hm]
+      simp [analyticOrderNatAt, analyticOrderAt_id_sub_const_self]
+    omega
+  refine ⟨z₁, ⟨hz₁_ball, hz₁_pair.2, hdg₁⟩, ?_⟩
+  rintro z₂ ⟨hz₂_ball, hgz₂, _⟩
+  have hz₂_mem : z₂ ∈ hfin_g.toFinset := hfin_g.mem_toFinset.mpr ⟨Metric.ball_subset_closedBall hz₂_ball, hgz₂⟩
+  exact Finset.card_le_one.mp hcard_le z₂ hz₂_mem z₁ hz₁_mem</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

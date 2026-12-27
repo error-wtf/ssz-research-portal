@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.DoubleExp.logTerm4_abs_le_four · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-logTerm4_abs_le_four.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>logTerm4_abs_le_four</h1><p>Uniform bound `|L&#x27;&#x27;&#x27;&#x27;(t)| ≤ 4` for all `t ∈ ℝ`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.DoubleExp.logTerm4_abs_le_four (b t : ℝ) : |GreenV5.DoubleExp.logTerm4 b t| ≤ 4</pre>
+<p><a href="../proofs/sektor-GreenV5.DoubleExp.logTerm4.html">GreenV5.DoubleExp.logTerm4</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam.html">GreenV5.DoubleExp.cParam</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam_pos.html">GreenV5.DoubleExp.cParam_pos</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam_lt_one.html">GreenV5.DoubleExp.cParam_lt_one</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/DoubleExponentialCountermodel.lean#L256">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem logTerm4_abs_le_four (b t : ℝ) : |logTerm4 b t| ≤ 4 := by
+  unfold logTerm4
+  set c := cParam b
+  set u := Real.cosh t
+  set x := c * u
+  set s := c ^ 2
+  have hc0 : 0 &lt; c := cParam_pos b
+  have hc1 : c &lt; 1 := cParam_lt_one b
+  have hu1 : 1 ≤ u := Real.one_le_cosh t
+  have hx0 : 0 &lt; x := by positivity
+  have hs0 : 0 &lt; s := by positivity
+  have hs1 : s &lt; 1 := by nlinarith
+  have hd_pos : 0 &lt; (1 + x) ^ 4 := by positivity
+  have hnum_eq :
+      c * (4 * c ^ 3 * u ^ 2 - 6 * c ^ 3 + c ^ 2 * u ^ 3 - 4 * c ^ 2 * u -
+        4 * c * u ^ 2 + 4 * c + u) =
+      -6 * s ^ 2 + 4 * s * x ^ 2 - 4 * s * x + 4 * s + x ^ 3 - 4 * x ^ 2 + x := by
+    dsimp only [x, s]; ring
+  rw [hnum_eq, abs_div, abs_of_pos hd_pos, div_le_iff₀ hd_pos, abs_le]
+  constructor
+  · have hpos : 0 ≤ 4 * (1 + x) ^ 4 +
+        (-6 * s ^ 2 + 4 * s * x ^ 2 - 4 * s * x + 4 * s + x ^ 3 - 4 * x ^ 2 + x) := by
+      have h1 : -6 * s ^ 2 + 4 * s ≥ -2 := by nlinarith
+      have h2 : 4 * s * x ^ 2 ≥ 0 := by positivity
+      have h3 : -4 * s * x ≥ -4 * x := by nlinarith
+      nlinarith [sq_nonneg x, sq_nonneg (x ^ 2)]
+    linarith
+  · have hpos : 0 ≤ 4 * (1 + x) ^ 4 -
+        (-6 * s ^ 2 + 4 * s * x ^ 2 - 4 * s * x + 4 * s + x ^ 3 - 4 * x ^ 2 + x) := by
+      have h1 : -4 * s * x ^ 2 ≥ -4 * x ^ 2 := by nlinarith [sq_nonneg x]
+      have h2 : -4 * s ≥ -4 := by linarith
+      have h3 : 6 * s ^ 2 ≥ 0 := by positivity
+      have h4 : 4 * s * x ≥ 0 := by positivity
+      nlinarith [sq_nonneg x, sq_nonneg (x ^ 2)]
+    linarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

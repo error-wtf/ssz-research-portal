@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.moebius_mul_dirichlet_eq · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-moebius_mul_dirichlet_eq.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>moebius_mul_dirichlet_eq</h1><p>Exact multiplication expansion `M_H(s) * ∑_{n=1}^N n^(-s) = ∑_{k=1}^{HN} c_{H,N}(k) k^(-s)`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.moebius_mul_dirichlet_eq (H N : ℕ) (s : ℂ) :
+  GreenV5.Arithmetic.moebiusPoly H s * ∑ n ∈ Finset.Icc 1 N, ↑n ^ (-s) =
+    ∑ k ∈ Finset.Icc 1 (H * N), ↑(GreenV5.Arithmetic.truncCoeff H N k) * ↑k ^ (-s)</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.moebiusPoly.html">GreenV5.Arithmetic.moebiusPoly</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.truncCoeff.html">GreenV5.Arithmetic.truncCoeff</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.nat_cpow_neg_mul.html">GreenV5.Arithmetic.nat_cpow_neg_mul</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L686">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem moebius_mul_dirichlet_eq (H N : ℕ) (s : ℂ) :
+    moebiusPoly H s * (∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s)) =
+      ∑ k ∈ Finset.Icc 1 (H * N), (truncCoeff H N k : ℂ) * (k : ℂ) ^ (-s) := by
+  unfold moebiusPoly truncCoeff
+  rw [Finset.sum_mul]
+  calc ∑ d ∈ Finset.Icc 1 H,
+          (ArithmeticFunction.moebius d : ℂ) * (d : ℂ) ^ (-s) *
+            ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s)
+      = ∑ d ∈ Finset.Icc 1 H, ∑ n ∈ Finset.Icc 1 N,
+          (ArithmeticFunction.moebius d : ℂ) * ((d * n : ℕ) : ℂ) ^ (-s) := by
+        refine Finset.sum_congr rfl fun d hd =&gt; ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun n hn =&gt; ?_
+        rw [nat_cpow_neg_mul (Finset.mem_Icc.mp hd).1 (Finset.mem_Icc.mp hn).1 s]; ring
+    _ = ∑ d ∈ Finset.Icc 1 H, ∑ k ∈ Finset.Icc 1 (H * N),
+          (if d ∣ k ∧ k / d ≤ N then (ArithmeticFunction.moebius d : ℂ) else 0) *
+            (k : ℂ) ^ (-s) := by
+        refine Finset.sum_congr rfl fun d hd =&gt; ?_
+        have hd_pos : 0 &lt; d := (Finset.mem_Icc.mp hd).1
+        have hd_le : d ≤ H := (Finset.mem_Icc.mp hd).2
+        symm
+        calc ∑ k ∈ Finset.Icc 1 (H * N),
+                (if d ∣ k ∧ k / d ≤ N then (ArithmeticFunction.moebius d : ℂ) else 0) *
+                  (k : ℂ) ^ (-s)
+            = ∑ k ∈ (Finset.Icc 1 (H * N)).filter (fun k =&gt; d ∣ k ∧ k / d ≤ N),
+                (ArithmeticFunction.moebius d : ℂ) * (k : ℂ) ^ (-s) := by
+              rw [Finset.sum_filter]
+              refine Finset.sum_congr rfl fun k _ =&gt; ?_; split_ifs &lt;;&gt; simp
+          _ = ∑ n ∈ Finset.Icc 1 N,
+                (ArithmeticFunction.moebius d : ℂ) * ((d * n : ℕ) : ℂ) ^ (-s) := by
+              refine Finset.sum_nbij (fun k =&gt; k / d) ?_ ?_ ?_ ?_
+              · intro k hk
+                simp only [Finset.mem_filter, Finset.mem_Icc] at hk ⊢
+                refine ⟨?_, hk.2.2⟩
+                obtain ⟨q, rfl⟩ := hk.2.1
+                rw [Nat.mul_div_cancel_left q hd_pos]
+                by_contra hq
+                have : q = 0 := by omega
+                subst this; simp at hk
+              · intro k₁ hk₁ k₂ hk₂ heq
+                simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc] at hk₁ hk₂
+                dsimp only at heq
+                rw [← Nat.mul_div_cancel&#x27; hk₁.2.1, ← Nat.mul_div_cancel&#x27; hk₂.2.1, heq]
+              · intro n hn
+                have hn&#x27; := Finset.mem_Icc.mp (Finset.mem_coe.mp hn)
+                refine ⟨d * n, ?_, Nat.mul_div_cancel_left n hd_pos⟩
+                simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc]
+                refine ⟨⟨Nat.mul_pos hd_pos hn&#x27;.1, Nat.mul_le_mul hd_le hn&#x27;.2⟩,
+                  dvd_mul_right d n, ?_⟩
+                rw [Nat.mul_div_cancel_left n hd_pos]; exact hn&#x27;.2
+              · intro k hk
+                simp only [Finset.mem_filter] at hk
+                rw [Nat.mul_div_cancel&#x27; hk.2.1]
+    _ = ∑ k ∈ Finset.Icc 1 (H * N), (truncCoeff H N k : ℂ) * (k : ℂ) ^ (-s) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun k _ =&gt; ?_
+        rw [← Finset.sum_mul]; congr 1
+        rw [truncCoeff, Int.cast_sum]
+        refine Finset.sum_congr rfl fun d _ =&gt; ?_; split_ifs &lt;;&gt; simp</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

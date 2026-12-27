@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-ratio_dichotomy_ge_two_pi.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>ratio_dichotomy_ge_two_pi</h1><p>Ab der Schwelle 2π erzwingt der zusätzliche quadratische Exponent auch im Grenzfall das Verschwinden des Quotienten.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi {b d : ℝ} (hd : 2 * Real.pi ≤ d) :
+  Filter.Tendsto (fun t =&gt; GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t) Filter.atTop (nhds 0)</pre>
+<p><a href="../proofs/sektor-GreenV5.DoubleExp.profile.html">GreenV5.DoubleExp.profile</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.thetaR.html">GreenV5.Arithmetic.thetaR</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.double_exp_upper.html">GreenV5.DoubleExp.double_exp_upper</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.thetaR_lower.html">GreenV5.Arithmetic.thetaR_lower</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_pos.html">GreenV5.DoubleExp.profile_pos</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L1075">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem ratio_dichotomy_ge_two_pi {b d : ℝ} (hd : 2 * Real.pi ≤ d) :
+    Tendsto (fun t : ℝ =&gt; GreenV5.DoubleExp.profile b d t / thetaR t) atTop (nhds 0) := by
+  have hd0 : 0 ≤ d := by linarith [Real.pi_pos]
+  have hlim : Tendsto (fun t : ℝ =&gt; (2 / (Real.pi * (2 * Real.pi - 3))) * Real.exp (-t))
+      atTop (nhds 0) := by
+    have h := (Real.tendsto_exp_atBot.comp tendsto_neg_atTop_atBot).const_mul
+      (2 / (Real.pi * (2 * Real.pi - 3)))
+    simpa only [Function.comp_def, mul_zero] using h
+  refine squeeze_zero_norm&#x27; ?_ hlim
+  filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
+  have hup := GreenV5.DoubleExp.double_exp_upper hd0 t (b := b)
+  have hlo := thetaR_lower ht
+  have hpi3 : 3 &lt; Real.pi := Real.pi_gt_three
+  have hden_pos : 0 &lt; Real.pi * (2 * Real.pi - 3) := mul_pos Real.pi_pos (by linarith)
+  have htr_pos : 0 &lt; thetaR t := lt_of_lt_of_le (mul_pos hden_pos (Real.exp_pos _)) hlo
+  rw [abs_of_nonneg ht] at hup
+  rw [Real.norm_of_nonneg (div_nonneg (GreenV5.DoubleExp.profile_pos b d t).le htr_pos.le)]
+  calc GreenV5.DoubleExp.profile b d t / thetaR t
+      ≤ (2 * Real.exp (-(d / 2) * Real.exp (2 * t) - 10 * t ^ 2 + t)) /
+          (Real.pi * (2 * Real.pi - 3) * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t))) :=
+        div_le_div₀ (by positivity) hup (mul_pos hden_pos (Real.exp_pos _)) hlo
+    _ = (2 / (Real.pi * (2 * Real.pi - 3))) *
+          Real.exp ((Real.pi - d / 2) * Real.exp (2 * t) - 10 * t ^ 2 - 7 * t / 2) := by
+        rw [mul_div_mul_comm, ← Real.exp_sub]; congr 2; ring
+    _ ≤ (2 / (Real.pi * (2 * Real.pi - 3))) * Real.exp (-t) := by
+        refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
+        have h1 : (Real.pi - d / 2) * Real.exp (2 * t) ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (by linarith) (Real.exp_nonneg _)
+        nlinarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

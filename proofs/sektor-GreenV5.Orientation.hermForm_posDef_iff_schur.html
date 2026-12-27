@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Orientation.hermForm_posDef_iff_schur · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-hermForm_posDef_iff_schur.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>hermForm_posDef_iff_schur</h1><p>Exact Schur-complement characterization of strict positive definiteness for 2×2 Hermitian
+matrices (with `a &gt; 0`).</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Orientation.hermForm_posDef_iff_schur {a c : ℝ} {b : ℂ} (ha : 0 &lt; a) :
+  (∀ (v₁ v₂ : ℂ), v₁ ≠ 0 ∨ v₂ ≠ 0 → 0 &lt; GreenV5.Orientation.hermForm a c b v₁ v₂) ↔ 0 &lt; a * c - ‖b‖ ^ 2</pre>
+<p><a href="../proofs/sektor-GreenV5.Orientation.hermForm.html">GreenV5.Orientation.hermForm</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/GreenOrientationNoGo.lean#L161">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem hermForm_posDef_iff_schur {a c : ℝ} {b : ℂ} (ha : 0 &lt; a) :
+    (∀ v₁ v₂ : ℂ, (v₁ ≠ 0 ∨ v₂ ≠ 0) → 0 &lt; hermForm a c b v₁ v₂) ↔
+    0 &lt; a * c - ‖b‖ ^ 2 := by
+  constructor
+  · intro h
+    have hv := h (-b) (a : ℂ) (Or.inr (Complex.ofReal_ne_zero.mpr ha.ne&#x27;))
+    have hval : hermForm a c b (-b) (a : ℂ) = a * (a * c - ‖b‖ ^ 2) := by
+      unfold hermForm
+      have hre : (star (-b) * b * (a : ℂ)).re = -(a * ‖b‖ ^ 2) := by
+        simp only [star_neg, neg_mul, Complex.neg_re, Complex.star_def]
+        have hmul : (starRingEnd ℂ) b * b = ((‖b‖ ^ 2 : ℝ) : ℂ) := by
+          rw [mul_comm, Complex.mul_conj&#x27;]
+          norm_cast
+        rw [hmul, ← Complex.ofReal_mul, Complex.ofReal_re]
+        ring
+      rw [norm_neg, Complex.norm_real, Real.norm_of_nonneg ha.le, hre]
+      ring
+    rw [hval] at hv
+    nlinarith
+  · intro hdet v₁ v₂ hne
+    unfold hermForm
+    have hid : a * (a * ‖v₁‖ ^ 2 + 2 * (star v₁ * b * v₂).re + c * ‖v₂‖ ^ 2) =
+        ‖(a : ℂ) * v₁ + b * v₂‖ ^ 2 + (a * c - ‖b‖ ^ 2) * ‖v₂‖ ^ 2 := by
+      have hsq : ‖(a : ℂ) * v₁ + b * v₂‖ ^ 2 =
+          a ^ 2 * ‖v₁‖ ^ 2 + 2 * a * (star v₁ * b * v₂).re + ‖b‖ ^ 2 * ‖v₂‖ ^ 2 := by
+        have hns : ∀ z : ℂ, ‖z‖ ^ 2 = Complex.normSq z := fun z =&gt; (Complex.normSq_eq_norm_sq z).symm
+        simp only [hns, Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re,
+          Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.star_def,
+          Complex.conj_re, Complex.conj_im]
+        ring
+      rw [hsq]; ring
+    have hrhs_pos : 0 &lt; ‖(a : ℂ) * v₁ + b * v₂‖ ^ 2 + (a * c - ‖b‖ ^ 2) * ‖v₂‖ ^ 2 := by
+      by_cases hv2 : v₂ = 0
+      · have hv1 : v₁ ≠ 0 := hne.resolve_right (not_not.mpr hv2)
+        subst hv2
+        simp only [mul_zero, add_zero, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+          zero_pow, norm_mul, Complex.norm_real, Real.norm_of_nonneg ha.le]
+        have : 0 &lt; ‖v₁‖ := norm_pos_iff.mpr hv1
+        positivity
+      · have : 0 &lt; ‖v₂‖ := norm_pos_iff.mpr hv2
+        have h1 : 0 ≤ ‖(a : ℂ) * v₁ + b * v₂‖ ^ 2 := sq_nonneg _
+        have h2 : 0 &lt; (a * c - ‖b‖ ^ 2) * ‖v₂‖ ^ 2 := by positivity
+        linarith
+    nlinarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

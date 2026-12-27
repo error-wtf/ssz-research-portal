@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Perturbation.hasDerivAt_fourierProfile · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> 
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>hasDerivAt_fourierProfile</h1><p>**Entirety of `fourierProfile b d`** for all `d ≥ 0` (differentiation under integral sign).</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Perturbation.hasDerivAt_fourierProfile {b d : ℝ} (hd : 0 ≤ d) (α₀ : ℂ) :
+  HasDerivAt (GreenV5.GaussianCosh.fourierProfile b d)
+    (∫ (t : ℝ), ↑(GreenV5.DoubleExp.profile b d t) * (Complex.I * ↑t) * Complex.exp (Complex.I * α₀ * ↑t)) α₀</pre>
+<p><a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile.html">GreenV5.GaussianCosh.fourierProfile</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile.html">GreenV5.DoubleExp.profile</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam.html">GreenV5.DoubleExp.cParam</a> · <a href="../proofs/sektor-GreenV5.Perturbation.profile_fourier_integrable.html">GreenV5.Perturbation.profile_fourier_integrable</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_pos.html">GreenV5.DoubleExp.profile_pos</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_pow_exp_integrable.html">GreenV5.DoubleExp.profile_pow_exp_integrable</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/FourierPerturbationStability.lean#L286">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem hasDerivAt_fourierProfile {b d : ℝ} (hd : 0 ≤ d) (α₀ : ℂ) :
+    HasDerivAt (fourierProfile b d)
+      (∫ t : ℝ, (profile b d t : ℂ) * (Complex.I * (t : ℂ)) *
+        Complex.exp (Complex.I * α₀ * (t : ℂ))) α₀ := by
+  let F : ℂ → ℝ → ℂ := fun α t =&gt; (profile b d t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))
+  let F&#x27; : ℂ → ℝ → ℂ := fun α t =&gt;
+    (profile b d t : ℂ) * (Complex.I * (t : ℂ)) * Complex.exp (Complex.I * α * (t : ℂ))
+  let bound : ℝ → ℝ := fun t =&gt; |t| ^ 1 * profile b d t * Real.exp ((|α₀.im| + 1) * |t|)
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := F) (F&#x27; := F&#x27;) (bound := bound)
+    (Metric.ball_mem_nhds α₀ zero_lt_one)
+    (Eventually.of_forall fun α =&gt; (by unfold F profile; fun_prop : Continuous (F α)).aestronglyMeasurable)
+    (profile_fourier_integrable hd α₀)
+    (by unfold F&#x27; profile; fun_prop : Continuous (F&#x27; α₀)).aestronglyMeasurable
+    (Eventually.of_forall fun t α hα =&gt; ?_)
+    (profile_pow_exp_integrable (b := b) (B := |α₀.im| + 1) hd 1)
+    (Eventually.of_forall fun t α _ =&gt; ?_)).2
+  · have hdist : ‖α - α₀‖ &lt; 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hα
+    have him : |α.im| ≤ |α₀.im| + 1 := by
+      have h1 : |α.im - α₀.im| ≤ ‖α - α₀‖ := by
+        simpa [Complex.sub_im] using Complex.abs_im_le_norm (α - α₀)
+      have h2 := abs_sub_abs_le_abs_sub α.im α₀.im
+      linarith
+    simp only [F&#x27;, bound, pow_one, norm_mul, Complex.norm_real,
+      Real.norm_of_nonneg (profile_pos b d t).le, Complex.norm_I, one_mul,
+      Real.norm_eq_abs, Complex.norm_exp]
+    have hre : (Complex.I * α * (t : ℂ)).re = -α.im * t := by simp [Complex.mul_re]
+    rw [hre]
+    have hexp : Real.exp (-α.im * t) ≤ Real.exp ((|α₀.im| + 1) * |t|) := by
+      apply Real.exp_le_exp.mpr
+      calc -α.im * t ≤ |-α.im * t| := le_abs_self _
+        _ = |α.im| * |t| := by rw [abs_mul, abs_neg]
+        _ ≤ (|α₀.im| + 1) * |t| := mul_le_mul_of_nonneg_right him (abs_nonneg t)
+    calc profile b d t * |t| * Real.exp (-α.im * t)
+        = |t| * profile b d t * Real.exp (-α.im * t) := by ring
+      _ ≤ |t| * profile b d t * Real.exp ((|α₀.im| + 1) * |t|) :=
+          mul_le_mul_of_nonneg_left hexp (mul_nonneg (abs_nonneg t) (profile_pos b d t).le)
+  · dsimp only [F, F&#x27;]
+    have harg : HasDerivAt (fun α : ℂ =&gt; Complex.I * α * (t : ℂ)) (Complex.I * (t : ℂ)) α := by
+      simpa only [id_eq, mul_one] using ((hasDerivAt_id α).const_mul Complex.I).mul_const (t : ℂ)
+    convert (harg.cexp).const_mul (profile b d t : ℂ) using 1; ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

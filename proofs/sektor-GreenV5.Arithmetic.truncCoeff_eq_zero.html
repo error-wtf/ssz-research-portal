@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.truncCoeff_eq_zero · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-truncCoeff_eq_zero.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>truncCoeff_eq_zero</h1><p>**Exact finite Möbius cancellation**: for EVERY `1 &lt; k ≤ min(H, N)`, `c_{H,N}(k) = 0`!</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.truncCoeff_eq_zero {H N k : ℕ} (hk1 : 1 &lt; k) (hk : k ≤ min H N) :
+  GreenV5.Arithmetic.truncCoeff H N k = 0</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.truncCoeff.html">GreenV5.Arithmetic.truncCoeff</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L758">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem truncCoeff_eq_zero {H N k : ℕ} (hk1 : 1 &lt; k) (hk : k ≤ min H N) :
+    truncCoeff H N k = 0 := by
+  unfold truncCoeff
+  have hkH : k ≤ H := hk.trans (min_le_left _ _)
+  have hkN : k ≤ N := hk.trans (min_le_right _ _)
+  have heq : (∑ d ∈ Finset.Icc 1 H, if d ∣ k ∧ k / d ≤ N then ArithmeticFunction.moebius d else 0) =
+      ∑ d ∈ k.divisors, ArithmeticFunction.moebius d := by
+    rw [← Finset.sum_filter]
+    refine Finset.sum_congr ?_ fun _ _ =&gt; rfl
+    ext d
+    simp only [Finset.mem_filter, Finset.mem_Icc, Nat.mem_divisors]
+    constructor
+    · rintro ⟨_, hd, _⟩; exact ⟨hd, by omega⟩
+    · rintro ⟨hd, _⟩
+      exact ⟨⟨Nat.pos_of_dvd_of_pos hd (by omega), (Nat.le_of_dvd (by omega) hd).trans hkH⟩,
+        hd, (Nat.div_le_self k d).trans hkN⟩
+  rw [heq]
+  have hmul : ((ArithmeticFunction.moebius : ArithmeticFunction ℤ) *
+      (ArithmeticFunction.zeta : ArithmeticFunction ℤ)) k = 0 := by
+    rw [ArithmeticFunction.moebius_mul_coe_zeta]
+    simp [show k ≠ 1 by omega]
+  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal (f := fun d q =&gt;
+    ArithmeticFunction.moebius d * (ArithmeticFunction.zeta : ArithmeticFunction ℤ) q)] at hmul
+  rw [← hmul]
+  refine Finset.sum_congr rfl fun d hd =&gt; ?_
+  have hd&#x27; := Nat.mem_divisors.mp hd
+  have hd_pos : 0 &lt; d := Nat.pos_of_dvd_of_pos hd&#x27;.1 (by omega)
+  have hq : k / d ≠ 0 := by
+    have := Nat.div_pos (Nat.le_of_dvd (by omega) hd&#x27;.1) hd_pos; omega
+  rw [ArithmeticFunction.natCoe_apply, ArithmeticFunction.zeta_apply, ite_eq_right hq, Nat.cast_one, mul_one]</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

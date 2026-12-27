@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-riemannZeta_eq_Z_N_add_trapRem.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>riemannZeta_eq_Z_N_add_trapRem</h1><p>Analytic continuation of `riemannZeta s = Z_N N s + trapRem N s` to ALL `0 &lt; Re(s), s ≠ 1`!</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 0 &lt; s.re) (hs1 : s ≠ 1) :
+  riemannZeta s = GreenV5.Arithmetic.Z_N N s + GreenV5.Arithmetic.trapRem N s</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.Z_N.html">GreenV5.Arithmetic.Z_N</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.trapRem.html">GreenV5.Arithmetic.trapRem</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.nat_cpow_neg_differentiable.html">GreenV5.Arithmetic.nat_cpow_neg_differentiable</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.trapRem_differentiableOn.html">GreenV5.Arithmetic.trapRem_differentiableOn</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one.html">GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L548">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem riemannZeta_eq_Z_N_add_trapRem {N : ℕ} (hN : 1 ≤ N) {s : ℂ}
+    (hs : 0 &lt; s.re) (hs1 : s ≠ 1) :
+    riemannZeta s = Z_N N s + trapRem N s := by
+  let Ω : Set ℂ := {z : ℂ | 0 &lt; z.re ∧ z ≠ 1}
+  have hΩ_open : IsOpen Ω :=
+    (isOpen_lt continuous_const Complex.continuous_re).inter isOpen_compl_singleton
+  have hΩ_conn : IsPreconnected Ω := by
+    have hseg : ∀ {u v : ℂ}, u ∈ Ω → v ∈ Ω →
+        (∀ t ∈ Set.Icc (0 : ℝ) 1, (1 - (t : ℂ)) * u + (t : ℂ) * v ≠ 1) →
+        JoinedIn Ω u v := by
+      intro u v hu hv hne1
+      refine ⟨⟨⟨fun t =&gt; (1 - ((t : ℝ) : ℂ)) * u + ((t : ℝ) : ℂ) * v, by fun_prop⟩,
+        by simp, by simp⟩, fun t =&gt; ?_⟩
+      have ht0 : 0 ≤ (t : ℝ) := t.2.1
+      have ht1 : (t : ℝ) ≤ 1 := t.2.2
+      have hre : 0 &lt; ((1 - ((t : ℝ) : ℂ)) * u + ((t : ℝ) : ℂ) * v).re := by
+        simp only [Complex.add_re, Complex.mul_re, Complex.sub_re, Complex.one_re,
+          Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.one_im,
+          sub_zero, zero_mul]
+        have hu1 : 0 &lt; u.re := hu.1
+        have hv1 : 0 &lt; v.re := hv.1
+        rcases eq_or_lt_of_le ht0 with h0 | h0
+        · rw [← h0]; linarith
+        · nlinarith [mul_nonneg (sub_nonneg.mpr ht1) hu1.le, mul_pos h0 hv1]
+      exact ⟨hre, hne1 t t.2⟩
+    have hbase : (2 : ℂ) + Complex.I ∈ Ω :=
+      ⟨by norm_num, by intro h; have := congrArg Complex.im h; norm_num at this⟩
+    have hjoin : ∀ z ∈ Ω, JoinedIn Ω z ((2 : ℂ) + Complex.I) := by
+      intro z hz
+      by_cases hp : 0 &lt; z.im
+      · refine hseg hz hbase fun t ht heq =&gt; ?_
+        have him := congrArg Complex.im heq
+        simp only [Complex.add_im, Complex.mul_im, Complex.sub_re, Complex.one_re,
+          Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.one_im,
+          Complex.I_im, Complex.im_ofNat, sub_zero, zero_mul, zero_add] at him
+        rcases eq_or_lt_of_le ht.1 with h0 | h0
+        · rw [← h0] at him; linarith
+        · linarith [mul_nonneg (sub_nonneg.mpr ht.2) hp.le, mul_pos h0 (by norm_num : (0 : ℝ) &lt; 1)]
+      · by_cases hn : z.im &lt; 0
+        · have hm : (2 : ℂ) - Complex.I ∈ Ω :=
+            ⟨by norm_num, by intro h; have := congrArg Complex.im h; norm_num at this⟩
+          have hj1 : JoinedIn Ω z ((2 : ℂ) - Complex.I) := by
+            refine hseg hz hm fun t ht heq =&gt; ?_
+            have him := congrArg Complex.im heq
+            simp only [Complex.add_im, Complex.sub_im, Complex.mul_im, Complex.sub_re,
+              Complex.one_re, Complex.ofReal_re, Complex.ofReal_im, Complex.one_im,
+              Complex.I_im, Complex.im_ofNat, sub_zero, zero_mul, zero_sub] at him
+            rcases eq_or_lt_of_le ht.1 with h0 | h0
+            · rw [← h0] at him; linarith
+            · linarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr ht.2) hn.le,
+                mul_pos h0 (by norm_num : (0 : ℝ) &lt; 1)]
+          have hj2 : JoinedIn Ω ((2 : ℂ) - Complex.I) ((2 : ℂ) + Complex.I) := by
+            refine hseg hm hbase fun t _ heq =&gt; ?_
+            have hre := congrArg Complex.re heq
+            simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.one_re,
+              Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.one_im,
+              Complex.I_re, Complex.re_ofNat, sub_zero, zero_mul] at hre
+            linarith
+          exact hj1.trans hj2
+        · have him0 : z.im = 0 := le_antisymm (not_lt.mp hp) (not_lt.mp hn)
+          have hre_ne : z.re ≠ 1 := fun h =&gt; hz.2 (Complex.ext h (by simp [him0]))
+          have hm : z + Complex.I ∈ Ω :=
+            ⟨by simp [hz.1], by intro h; have := congrArg Complex.im h; simp [him0] at this⟩
+          have hj1 : JoinedIn Ω z (z + Complex.I) := by
+            refine hseg hz hm fun t _ heq =&gt; ?_
+            have hre := congrArg Complex.re heq
+            simp only [Complex.add_re, Complex.mul_re, Complex.sub_re, Complex.one_re,
+              Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.one_im,
+              Complex.I_re] at hre
+            exact hre_ne (by linarith)
+          have hj2 : JoinedIn Ω (z + Complex.I) ((2 : ℂ) + Complex.I) := by
+            refine hseg hm hbase fun t _ heq =&gt; ?_
+            have him := congrArg Complex.im heq
+            simp only [Complex.add_im, Complex.mul_im, Complex.sub_re, Complex.one_re,
+              Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.one_im,
+              Complex.I_im, Complex.im_ofNat, him0] at him
+            linarith
+          exact hj1.trans hj2
+    exact (show IsPathConnected Ω from ⟨(2 : ℂ) + Complex.I, hbase, fun z hz =&gt; (hjoin z hz).symm⟩).isConnected.isPreconnected
+  have hZ_diff : DifferentiableOn ℂ (Z_N N) Ω := by
+    intro z hz
+    unfold Z_N
+    have hsum : DifferentiableAt ℂ (fun w : ℂ =&gt; ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-w)) z :=
+      DifferentiableAt.fun_sum fun n hn =&gt;
+        nat_cpow_neg_differentiable (Finset.mem_Icc.mp hn).1 z
+    have htail : DifferentiableAt ℂ
+        (fun w : ℂ =&gt; (N : ℂ) ^ (-w) * ((N : ℂ) / (w - 1) - 1 / 2)) z :=
+      (nat_cpow_neg_differentiable hN z).mul
+        (((differentiableAt_const (N : ℂ)).div (differentiableAt_id.sub (differentiableAt_const (1 : ℂ)))
+          (sub_ne_zero.mpr hz.2)).sub (differentiableAt_const (1 / 2 : ℂ)))
+    exact (hsum.add htail).differentiableWithinAt
+  have hR_diff : DifferentiableOn ℂ (fun z =&gt; Z_N N z + trapRem N z) Ω :=
+    hZ_diff.add ((trapRem_differentiableOn hN).mono fun _ hz =&gt; hz.1)
+  have hζ_diff : DifferentiableOn ℂ riemannZeta Ω :=
+    fun z hz =&gt; (differentiableAt_riemannZeta hz.2).differentiableWithinAt
+  have hEq := AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+    (hζ_diff.analyticOnNhd hΩ_open) (hR_diff.analyticOnNhd hΩ_open) hΩ_conn
+    (z₀ := (2 : ℂ)) ⟨by norm_num, by norm_num⟩ ?_
+  · exact hEq ⟨hs, hs1⟩
+  · filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+      (by norm_num : (1 : ℝ) &lt; (2 : ℂ).re)] with z hz
+    exact riemannZeta_eq_Z_N_add_trapRem_gt_one hN hz</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

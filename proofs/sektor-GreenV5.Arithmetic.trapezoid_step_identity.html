@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.trapezoid_step_identity · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-trapezoid_step_identity.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>trapezoid_step_identity</h1><p>Single-interval trapezoid identity for `f(x) = x^(-s)` on `[n, n+1]`, `n ≥ 1`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.trapezoid_step_identity {n : ℕ} (hn : 1 ≤ n) (s : ℂ) :
+  (↑n ^ (-s) + ↑(n + 1) ^ (-s)) / 2 - ∫ (x : ℝ) in ↑n..↑n + 1, ↑x ^ (-s) =
+    s * (s + 1) * ∫ (x : ℝ) in ↑n..↑n + 1, ↑(GreenV5.Arithmetic.trapKern n x) * ↑x ^ (-s - 2)</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.trapKern.html">GreenV5.Arithmetic.trapKern</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.hasDerivAt_ofReal_cpow.html">GreenV5.Arithmetic.hasDerivAt_ofReal_cpow</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L63">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem trapezoid_step_identity {n : ℕ} (hn : 1 ≤ n) (s : ℂ) :
+    ((n : ℂ) ^ (-s) + ((n + 1 : ℕ) : ℂ) ^ (-s)) / 2 -
+      ∫ x in (n : ℝ)..((n : ℝ) + 1), (x : ℂ) ^ (-s) =
+    s * (s + 1) *
+      ∫ x in (n : ℝ)..((n : ℝ) + 1), (trapKern n x : ℂ) * (x : ℂ) ^ (-s - 2) := by
+  have hpos : ∀ x ∈ Set.uIcc (n : ℝ) ((n : ℝ) + 1), 0 &lt; x := by
+    intro x hx
+    rw [Set.uIcc_of_le (by linarith)] at hx
+    have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith [hx.1]
+  let G : ℝ → ℂ := fun x =&gt;
+    (((x - (n : ℝ) - 1 / 2) : ℝ) : ℂ) * (x : ℂ) ^ (-s) -
+      ((trapKern n x : ℂ) * s) * (x : ℂ) ^ (-s - 1)
+  have hG_deriv : ∀ x ∈ Set.uIcc (n : ℝ) ((n : ℝ) + 1),
+      HasDerivAt G
+        ((x : ℂ) ^ (-s) + s * (s + 1) * ((trapKern n x : ℂ) * (x : ℂ) ^ (-s - 2))) x := by
+    intro x hx
+    have hxp := hpos x hx
+    have hK_real : HasDerivAt (trapKern n) (-(x - (n : ℝ) - 1 / 2)) x := by
+      unfold trapKern
+      have ha : HasDerivAt (fun t : ℝ =&gt; t - (n : ℝ)) 1 x := by
+        simpa only [Pi.sub_def, id_eq, sub_zero] using (hasDerivAt_id x).sub (hasDerivAt_const x (n : ℝ))
+      have hb : HasDerivAt (fun t : ℝ =&gt; (n : ℝ) + 1 - t) (-1) x := by
+        simpa only [Pi.sub_def, id_eq, zero_sub] using (hasDerivAt_const x ((n : ℝ) + 1)).sub (hasDerivAt_id x)
+      convert (ha.mul hb).div_const 2 using 1; ring
+    have hK : HasDerivAt (fun t : ℝ =&gt; (trapKern n t : ℂ))
+        ((-(x - (n : ℝ) - 1 / 2) : ℝ) : ℂ) x := hK_real.ofReal_comp
+    have hlin_real : HasDerivAt (fun t : ℝ =&gt; t - (n : ℝ) - 1 / 2) 1 x := by
+      simpa only [Pi.sub_def, id_eq, sub_zero] using
+        ((hasDerivAt_id x).sub (hasDerivAt_const x (n : ℝ))).sub (hasDerivAt_const x (1 / 2 : ℝ))
+    have hlin : HasDerivAt (fun t : ℝ =&gt; (((t - (n : ℝ) - 1 / 2) : ℝ) : ℂ)) 1 x := by
+      simpa only [Complex.ofReal_one] using hlin_real.ofReal_comp
+    have h1 := hlin.mul (hasDerivAt_ofReal_cpow (-s) hxp)
+    have h2 := (hK.mul_const s).mul (hasDerivAt_ofReal_cpow (-s - 1) hxp)
+    convert h1.sub h2 using 1
+    rw [show -s - 1 - 1 = -s - 2 by ring]
+    push_cast; ring
+  have hcont_pow : ∀ w : ℂ, ContinuousOn (fun x : ℝ =&gt; (x : ℂ) ^ w) (Set.uIcc (n : ℝ) ((n : ℝ) + 1)) := by
+    intro w x hx
+    exact (hasDerivAt_ofReal_cpow w (hpos x hx)).continuousAt.continuousWithinAt
+  have hint1 : IntervalIntegrable (fun x : ℝ =&gt; (x : ℂ) ^ (-s)) MeasureTheory.volume
+      (n : ℝ) ((n : ℝ) + 1) := (hcont_pow (-s)).intervalIntegrable
+  have hint2 : IntervalIntegrable
+      (fun x : ℝ =&gt; s * (s + 1) * ((trapKern n x : ℂ) * (x : ℂ) ^ (-s - 2)))
+      MeasureTheory.volume (n : ℝ) ((n : ℝ) + 1) := by
+    refine ContinuousOn.intervalIntegrable ?_
+    exact continuousOn_const.mul ((by unfold trapKern; fun_prop :
+      ContinuousOn (fun x : ℝ =&gt; (trapKern n x : ℂ)) _).mul (hcont_pow (-s - 2)))
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG_deriv (hint1.add hint2)
+  rw [intervalIntegral.integral_add hint1 hint2, intervalIntegral.integral_const_mul] at hftc
+  have hGn : G (n : ℝ) = -((n : ℂ) ^ (-s)) / 2 := by
+    dsimp only [G, trapKern]
+    push_cast; ring
+  have hGn1 : G ((n : ℝ) + 1) = (((n + 1 : ℕ) : ℂ) ^ (-s)) / 2 := by
+    dsimp only [G, trapKern]
+    push_cast; ring
+  rw [hGn, hGn1] at hftc
+  linear_combination -hftc</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

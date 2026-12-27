@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Orientation.flux_limit_balance · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-flux_limit_balance.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>flux_limit_balance</h1><p>Exact global Green balance under reflection and matching at `0`.
+Because both integrals are oriented outward, vanishing outer boundary terms give
+`E₋ = -M₋(0)` and `E₊ = -M₊(0)`. Matching `M₋(0) = M₊(0)` yields `E₋ = E₊` (NO contradiction),
+and `E₋ + E₊ = 2 E₊ ≠ 0` whenever `E₊ &gt; 0`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Orientation.flux_limit_balance {M_minus M_minus&#x27; M_plus M_plus&#x27; : ℝ → ℝ} {E_minus E_plus : ℝ}
+  (hderivL : ∀ (R : ℝ), 0 ≤ R → ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_minus (M_minus&#x27; (-t)) (-t))
+  (hderivR : ∀ (R : ℝ), 0 ≤ R → ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_plus (M_plus&#x27; t) t)
+  (hintL : ∀ (R : ℝ), 0 ≤ R → IntervalIntegrable (fun t =&gt; -M_minus&#x27; (-t)) MeasureTheory.volume 0 R)
+  (hintR : ∀ (R : ℝ), 0 ≤ R → IntervalIntegrable M_plus&#x27; MeasureTheory.volume 0 R)
+  (hbdL : Filter.Tendsto (fun R =&gt; M_minus (-R)) Filter.atTop (nhds 0))
+  (hbdR : Filter.Tendsto (fun R =&gt; M_plus R) Filter.atTop (nhds 0))
+  (hEL : Filter.Tendsto (fun R =&gt; ∫ (t : ℝ) in 0..R, -M_minus&#x27; (-t)) Filter.atTop (nhds E_minus))
+  (hER : Filter.Tendsto (fun R =&gt; ∫ (t : ℝ) in 0..R, M_plus&#x27; t) Filter.atTop (nhds E_plus))
+  (hmatch : M_minus 0 = M_plus 0) (hnonnegR : ∀ (t : ℝ), 0 ≤ t → 0 ≤ M_plus&#x27; t) :
+  E_minus = -M_minus 0 ∧
+    E_plus = -M_plus 0 ∧
+      E_minus = E_plus ∧ 0 ≤ E_plus ∧ E_minus + E_plus = 2 * E_plus ∧ (0 &lt; E_plus → E_minus + E_plus ≠ 0)</pre>
+<p><a href="../proofs/sektor-GreenV5.Orientation.flux_integral_left.html">GreenV5.Orientation.flux_integral_left</a> · <a href="../proofs/sektor-GreenV5.Orientation.flux_integral_right.html">GreenV5.Orientation.flux_integral_right</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/GreenOrientationNoGo.lean#L47">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem flux_limit_balance
+    {M_minus M_minus&#x27; M_plus M_plus&#x27; : ℝ → ℝ} {E_minus E_plus : ℝ}
+    (hderivL : ∀ R : ℝ, 0 ≤ R → ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_minus (M_minus&#x27; (-t)) (-t))
+    (hderivR : ∀ R : ℝ, 0 ≤ R → ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_plus (M_plus&#x27; t) t)
+    (hintL : ∀ R : ℝ, 0 ≤ R → IntervalIntegrable (fun t =&gt; -M_minus&#x27; (-t)) MeasureTheory.volume 0 R)
+    (hintR : ∀ R : ℝ, 0 ≤ R → IntervalIntegrable M_plus&#x27; MeasureTheory.volume 0 R)
+    (hbdL : Tendsto (fun R =&gt; M_minus (-R)) atTop (nhds 0))
+    (hbdR : Tendsto (fun R =&gt; M_plus R) atTop (nhds 0))
+    (hEL : Tendsto (fun R =&gt; ∫ t in (0 : ℝ)..R, (-M_minus&#x27; (-t))) atTop (nhds E_minus))
+    (hER : Tendsto (fun R =&gt; ∫ t in (0 : ℝ)..R, M_plus&#x27; t) atTop (nhds E_plus))
+    (hmatch : M_minus 0 = M_plus 0)
+    (hnonnegR : ∀ t : ℝ, 0 ≤ t → 0 ≤ M_plus&#x27; t) :
+    E_minus = -M_minus 0 ∧
+    E_plus = -M_plus 0 ∧
+    E_minus = E_plus ∧
+    0 ≤ E_plus ∧
+    E_minus + E_plus = 2 * E_plus ∧
+    (0 &lt; E_plus → E_minus + E_plus ≠ 0) := by
+  have heqL : Tendsto (fun R =&gt; M_minus (-R) - M_minus 0) atTop (nhds E_minus) := by
+    refine hEL.congr&#x27; ?_
+    filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with R hR
+    exact flux_integral_left (hderivL R hR) (hintL R hR)
+  have heqR : Tendsto (fun R =&gt; M_plus R - M_plus 0) atTop (nhds E_plus) := by
+    refine hER.congr&#x27; ?_
+    filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with R hR
+    exact flux_integral_right (hderivR R hR) (hintR R hR)
+  have hlimL : E_minus = -M_minus 0 := by
+    have h0 := hbdL.sub_const (M_minus 0)
+    rw [zero_sub] at h0
+    exact tendsto_nhds_unique heqL h0
+  have hlimR : E_plus = -M_plus 0 := by
+    have h0 := hbdR.sub_const (M_plus 0)
+    rw [zero_sub] at h0
+    exact tendsto_nhds_unique heqR h0
+  have hnn : 0 ≤ E_plus := by
+    refine ge_of_tendsto hER ?_
+    filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with R hR
+    exact intervalIntegral.integral_nonneg hR (fun t ht =&gt; hnonnegR t ht.1)
+  have heq : E_minus = E_plus := by linarith
+  refine ⟨hlimL, hlimR, heq, hnn, by linarith, fun hp =&gt; by linarith⟩</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

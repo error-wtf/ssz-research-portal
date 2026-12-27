@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.intervalIntegral_cpow_differentiable · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> 
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>intervalIntegral_cpow_differentiable</h1><p>Helper: `s ↦ ∫ x in a..b, (x : ℂ)^(-s)` is entire for `0 &lt; a ≤ b`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.intervalIntegral_cpow_differentiable {a b : ℝ} (ha : 0 &lt; a) (hab : a ≤ b) :
+  Differentiable ℂ fun s =&gt; ∫ (x : ℝ) in a..b, ↑x ^ (-s)</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.hasDerivAt_ofReal_cpow.html">GreenV5.Arithmetic.hasDerivAt_ofReal_cpow</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L363">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem intervalIntegral_cpow_differentiable {a b : ℝ} (ha : 0 &lt; a) (hab : a ≤ b) :
+    Differentiable ℂ (fun s : ℂ =&gt; ∫ x in a..b, (x : ℂ) ^ (-s)) := by
+  intro s0
+  have hmem : Metric.ball s0 1 ∈ nhds s0 := Metric.ball_mem_nhds s0 zero_lt_one
+  have heq : (fun s : ℂ =&gt; ∫ x in a..b, (x : ℂ) ^ (-s)) =
+      fun s : ℂ =&gt; ∫ x in Set.Ioc a b, (x : ℂ) ^ (-s) := by
+    ext s; exact intervalIntegral.integral_of_le hab
+  rw [heq]
+  let L : ℝ := max (|Real.log a|) (|Real.log b|)
+  let M : ℝ := L * (1 + max (a ^ (-(s0.re + 1))) (a ^ (-(s0.re - 1))) +
+    max (b ^ (-(s0.re + 1))) (b ^ (-(s0.re - 1))))
+  have hcont_pow : ∀ s : ℂ, ContinuousOn (fun x : ℝ =&gt; (x : ℂ) ^ (-s)) (Set.Icc a b) := by
+    intro s x hx
+    exact (hasDerivAt_ofReal_cpow (-s) (lt_of_lt_of_le ha hx.1)).continuousAt.continuousWithinAt
+  have hcont_d : ∀ s : ℂ, ContinuousOn (fun x : ℝ =&gt; -Complex.log (x : ℂ) * (x : ℂ) ^ (-s))
+      (Set.Icc a b) := by
+    intro s x hx
+    have hxp : 0 &lt; x := lt_of_lt_of_le ha hx.1
+    have hcl : ContinuousAt (fun t : ℝ =&gt; Complex.log (t : ℂ)) x := by
+      have heq : (fun t : ℝ =&gt; Complex.log (t : ℂ)) =ᶠ[nhds x]
+          fun t : ℝ =&gt; ((Real.log t : ℝ) : ℂ) := by
+        filter_upwards [isOpen_Ioi.mem_nhds hxp] with t ht
+        exact (Complex.ofReal_log (le_of_lt ht)).symm
+      exact ((Complex.continuous_ofReal.continuousAt.comp (Real.continuousAt_log hxp.ne&#x27;))).congr heq.symm
+    exact (hcl.neg.mul (hasDerivAt_ofReal_cpow (-s) hxp).continuousAt).continuousWithinAt
+  have hmem_int : IntegrableOn (fun x : ℝ =&gt; (x : ℂ) ^ (-s0)) (Set.Ioc a b) :=
+    ((hcont_pow s0).integrableOn_Icc).mono_set Set.Ioc_subset_Icc_self
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (μ := MeasureTheory.volume.restrict (Set.Ioc a b))
+    (F := fun (s : ℂ) (x : ℝ) =&gt; (x : ℂ) ^ (-s))
+    (F&#x27; := fun (s : ℂ) (x : ℝ) =&gt; -Complex.log (x : ℂ) * (x : ℂ) ^ (-s))
+    (bound := fun _ : ℝ =&gt; M) hmem
+    (Eventually.of_forall fun s =&gt;
+      ((hcont_pow s).mono Set.Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc)
+    hmem_int
+    (((hcont_d s0).mono Set.Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc)
+    ?_
+    (integrableOn_const (hs := measure_Ioc_lt_top.ne))
+    ?_).2.differentiableAt
+  · refine (ae_restrict_mem measurableSet_Ioc).mono fun x hx s hs =&gt; ?_
+    have hxp : 0 &lt; x := lt_trans ha hx.1
+    have hdist : ‖s - s0‖ &lt; 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hs
+    have hre_diff : |s.re - s0.re| ≤ 1 := by
+      have := Complex.abs_re_le_norm (s - s0); rw [Complex.sub_re] at this; linarith
+    have hre_lo : s0.re - 1 ≤ s.re := by linarith [(abs_le.mp hre_diff).1]
+    have hre_hi : s.re ≤ s0.re + 1 := by linarith [(abs_le.mp hre_diff).2]
+    rw [norm_mul, norm_neg, Complex.norm_cpow_eq_rpow_re_of_pos hxp, Complex.neg_re,
+      ← Complex.ofReal_log hxp.le, Complex.norm_real, Real.norm_eq_abs]
+    have hlog_le : |Real.log x| ≤ L := by
+      have h1 : Real.log a ≤ Real.log x := Real.log_le_log ha hx.1.le
+      have h2 : Real.log x ≤ Real.log b := Real.log_le_log hxp hx.2
+      rw [abs_le]
+      exact ⟨by linarith [neg_abs_le (Real.log a), le_max_left |Real.log a| |Real.log b|],
+             by linarith [le_abs_self (Real.log b), le_max_right |Real.log a| |Real.log b|]⟩
+    have hpow_le : x ^ (-s.re) ≤ 1 +
+        max (a ^ (-(s0.re + 1))) (a ^ (-(s0.re - 1))) +
+        max (b ^ (-(s0.re + 1))) (b ^ (-(s0.re - 1))) := by
+      have hA_nn : 0 ≤ max (a ^ (-(s0.re + 1))) (a ^ (-(s0.re - 1))) :=
+        le_max_of_le_left (Real.rpow_nonneg ha.le _)
+      have hB_nn : 0 ≤ max (b ^ (-(s0.re + 1))) (b ^ (-(s0.re - 1))) :=
+        le_max_of_le_left (Real.rpow_nonneg (lt_of_lt_of_le ha hab).le _)
+      by_cases h1x : x ≤ 1
+      · by_cases hneg : -s.re ≤ 0
+        · have h1 : x ^ (-s.re) ≤ a ^ (-s.re) := Real.rpow_le_rpow_of_nonpos ha hx.1.le hneg
+          have h2 : a ^ (-s.re) ≤ max (a ^ (-(s0.re + 1))) (a ^ (-(s0.re - 1))) := by
+            rcases le_total a 1 with ha1 | ha1
+            · exact (Real.rpow_le_rpow_of_exponent_ge ha ha1 (by linarith)).trans (le_max_left _ _)
+            · exact (Real.rpow_le_rpow_of_exponent_le ha1 (by linarith)).trans (le_max_right _ _)
+          linarith
+        · linarith [Real.rpow_le_one hxp.le h1x (by linarith : 0 ≤ -s.re)]
+      · have hx1 : 1 ≤ x := le_of_not_ge h1x
+        by_cases hneg : -s.re ≤ 0
+        · linarith [Real.rpow_le_one_of_one_le_of_nonpos hx1 hneg]
+        · have h1 : x ^ (-s.re) ≤ b ^ (-s.re) := Real.rpow_le_rpow hxp.le hx.2 (by linarith)
+          have h2 : b ^ (-s.re) ≤ max (b ^ (-(s0.re + 1))) (b ^ (-(s0.re - 1))) :=
+            (Real.rpow_le_rpow_of_exponent_le (hx1.trans hx.2) (by linarith)).trans (le_max_right _ _)
+          linarith
+    exact mul_le_mul hlog_le hpow_le (Real.rpow_nonneg hxp.le _) (by positivity)
+  · refine (ae_restrict_mem measurableSet_Ioc).mono fun x hx s _ =&gt; ?_
+    have hxp : 0 &lt; x := lt_trans ha hx.1
+    have hcp : HasDerivAt (fun w : ℂ =&gt; (x : ℂ) ^ (-w))
+        ((x : ℂ) ^ (-s) * Complex.log (x : ℂ) * (-1)) s :=
+      (hasDerivAt_id s).neg.const_cpow (Or.inl (by simpa using hxp.ne&#x27;))
+    convert hcp using 1; ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

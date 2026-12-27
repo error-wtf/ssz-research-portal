@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-laguerre_F0_at_20pi_neg.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>laguerre_F0_at_20pi_neg</h1><p>**Laguerre inequality violation directly on the real axis at `α = 20π`!**
+For EVERY `0 &lt; b &lt; 1/2`, `(F&#x27;(20π))² - F(20π) F&#x27;&#x27;(20π) &lt; 0`.
+This unconditionally certifies that `F_{b,0}` cannot belong to the Laguerre-Pólya class
+(hence cannot have all real zeros), completely independent of the Green balance or Rouché!</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg {b : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) :
+  deriv (GreenV5.GaussianCosh.F0_real b) (20 * Real.pi) ^ 2 -
+      GreenV5.GaussianCosh.F0_real b (20 * Real.pi) * deriv (deriv (GreenV5.GaussianCosh.F0_real b)) (20 * Real.pi) &lt;
+    0</pre>
+<p><a href="../proofs/sektor-GreenV5.GaussianCosh.F0_real.html">GreenV5.GaussianCosh.F0_real</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cosh_one_lt_two.html">GreenV5.DoubleExp.cosh_one_lt_two</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/GaussianCoshCountermodel.lean#L534">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem laguerre_F0_at_20pi_neg {b : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) :
+    (deriv (F0_real b) (20 * Real.pi)) ^ 2 -
+      F0_real b (20 * Real.pi) * deriv (deriv (F0_real b)) (20 * Real.pi) &lt; 0 := by
+  let c := Real.sqrt (Real.pi / 10)
+  let ch := Real.cosh (b / 20)
+  let g : ℝ → ℝ := fun x =&gt; 1 + Real.cos (x / 20) / ch
+  let e : ℝ → ℝ := fun x =&gt; Real.exp (-(x ^ 2) / 40)
+  have hch_gt : 1 &lt; ch := by
+    have : 0 &lt; b / 20 := by linarith
+    exact Real.one_lt_cosh.mpr this.ne&#x27;
+  have hch_lt : ch &lt; 21 / 20 := by
+    have hu : 0 &lt; b / 20 := by linarith
+    have hu1 : b / 20 &lt; 1 / 40 := by linarith
+    have hch_le : Real.cosh (b / 20) ≤ 1 + (b / 20) ^ 2 := by
+      let h : ℝ → ℝ := fun s =&gt; 1 + s ^ 2 - Real.cosh s
+      have hderiv : ∀ s : ℝ, HasDerivAt h (2 * s - Real.sinh s) s := by
+        intro s
+        have := ((hasDerivAt_const s (1 : ℝ)).add (hasDerivAt_pow 2 s)).sub (Real.hasDerivAt_cosh s)
+        convert this using 1; ring
+      have hsh_le : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → Real.sinh s ≤ 2 * s := by
+        intro s hs0 hs1
+        have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+          (f := Real.sinh) (f&#x27; := Real.cosh) (s := Set.Icc (0 : ℝ) 1) (C := 2)
+          (fun x _ =&gt; (Real.hasDerivAt_sinh x).hasDerivWithinAt)
+          (fun x hx =&gt; by
+            rw [Real.norm_of_nonneg (Real.cosh_pos x).le]
+            have hmono : MonotoneOn Real.cosh (Set.Ici 0) := by
+              refine monotoneOn_of_deriv_nonneg (convex_Ici 0) Real.continuous_cosh.continuousOn
+                Real.differentiable_cosh.differentiableOn fun y hy =&gt; ?_
+              rw [Real.deriv_cosh]
+              exact Real.sinh_nonneg_iff.mpr (le_of_lt (by simpa [interior_Ici] using hy))
+            exact (hmono (Set.mem_Ici.mpr hx.1) (Set.mem_Ici.mpr (by norm_num)) hx.2).trans
+              cosh_one_lt_two.le)
+          (convex_Icc 0 1) (Set.left_mem_Icc.mpr zero_le_one) ⟨hs0, hs1⟩
+        have h&#x27; : |Real.sinh s| ≤ 2 * |s| := by simpa [Real.norm_eq_abs] using hm
+        rw [abs_of_nonneg (Real.sinh_nonneg_iff.mpr hs0), abs_of_nonneg hs0] at h&#x27;
+        exact h&#x27;
+      have hmono : MonotoneOn h (Set.Icc 0 1) := by
+        refine monotoneOn_of_deriv_nonneg (convex_Icc 0 1)
+          (continuous_iff_continuousAt.mpr fun s =&gt; (hderiv s).differentiableAt.continuousAt).continuousOn
+          (fun s _ =&gt; (hderiv s).differentiableAt.differentiableWithinAt) fun s hs =&gt; ?_
+        rw [(hderiv s).deriv]
+        have hs&#x27; : s ∈ Set.Ioo 0 1 := by simpa [interior_Icc] using hs
+        linarith [hsh_le s hs&#x27;.1.le hs&#x27;.2.le]
+      have := hmono (Set.left_mem_Icc.mpr zero_le_one) ⟨hu.le, by linarith⟩ hu.le
+      dsimp only [h] at this
+      simp only [zero_pow (by norm_num : 2 ≠ 0), add_zero, Real.cosh_zero, sub_self] at this
+      linarith
+    nlinarith
+  have hd_g : ∀ x, HasDerivAt g (-Real.sin (x / 20) / (20 * ch)) x := by
+    intro x
+    have hdiv : HasDerivAt (fun s : ℝ =&gt; s / 20) (1 / 20) x := by
+      simpa only [one_div, id_eq] using (hasDerivAt_id x).div_const (20 : ℝ)
+    have h1_0 : HasDerivAt (Real.cos ∘ fun s : ℝ =&gt; s / 20) (-Real.sin (x / 20) * (1 / 20)) x :=
+      HasDerivAt.comp x (Real.hasDerivAt_cos (x / 20)) hdiv
+    have h1 : HasDerivAt (fun s : ℝ =&gt; Real.cos (s / 20)) (-Real.sin (x / 20) * (1 / 20)) x := h1_0
+    have h2 : HasDerivAt (fun s : ℝ =&gt; 1 + Real.cos (s / 20) / ch)
+        (0 + -Real.sin (x / 20) * (1 / 20) / ch) x :=
+      (hasDerivAt_const x (1 : ℝ)).add (h1.div_const ch)
+    convert h2 using 1; ring
+  have hd_g&#x27; : ∀ x, HasDerivAt (fun s =&gt; -Real.sin (s / 20) / (20 * ch))
+      (-Real.cos (x / 20) / (400 * ch)) x := by
+    intro x
+    have hdiv : HasDerivAt (fun s : ℝ =&gt; s / 20) (1 / 20) x := by
+      simpa only [one_div, id_eq] using (hasDerivAt_id x).div_const (20 : ℝ)
+    have h1_0 : HasDerivAt (Real.sin ∘ fun s : ℝ =&gt; s / 20) (Real.cos (x / 20) * (1 / 20)) x :=
+      HasDerivAt.comp x (Real.hasDerivAt_sin (x / 20)) hdiv
+    have h1 : HasDerivAt (fun s : ℝ =&gt; Real.sin (s / 20)) (Real.cos (x / 20) * (1 / 20)) x := h1_0
+    convert h1.neg.div_const (20 * ch) using 1; ring
+  have hd_e : ∀ x, HasDerivAt e (-(x / 20) * e x) x := by
+    intro x
+    have hp : HasDerivAt (fun s : ℝ =&gt; -(s ^ 2) / 40) (-(x / 20)) x := by
+      convert (((hasDerivAt_pow 2 x).neg).div_const 40) using 1; ring
+    convert hp.exp using 1; ring
+  have hd1 : ∀ x, HasDerivAt (F0_real b)
+      (c * e x * (-(x / 20) * g x + -Real.sin (x / 20) / (20 * ch))) x := by
+    intro x
+    have h : HasDerivAt (fun s =&gt; (c * e s) * g s)
+        (c * (-(x / 20) * e x) * g x + c * e x * (-Real.sin (x / 20) / (20 * ch))) x :=
+      ((hd_e x).const_mul c).mul (hd_g x)
+    convert h using 1
+    · ext s; simp [F0_real, c, e, g, ch]
+    · ring
+  have hd2 : ∀ x, HasDerivAt (deriv (F0_real b))
+      (c * e x * (((x ^ 2 / 400 - 1 / 20) * g x) +
+        2 * (-(x / 20)) * (-Real.sin (x / 20) / (20 * ch)) +
+        (-Real.cos (x / 20) / (400 * ch)))) x := by
+    intro x
+    rw [show deriv (F0_real b) = fun s =&gt; c * e s * (-(s / 20) * g s + -Real.sin (s / 20) / (20 * ch))
+      from funext fun s =&gt; (hd1 s).deriv]
+    have hlin : HasDerivAt (fun s : ℝ =&gt; -(s / 20)) (-1 / 20) x := by
+      have := ((hasDerivAt_id x).div_const (20 : ℝ)).neg
+      have h&#x27; : HasDerivAt (fun s : ℝ =&gt; -(s / 20)) (-(1 / 20)) x := this
+      simpa only [neg_div] using h&#x27;
+    have hinner : HasDerivAt (fun s =&gt; -(s / 20) * g s + -Real.sin (s / 20) / (20 * ch))
+        ((-1 / 20) * g x + -(x / 20) * (-Real.sin (x / 20) / (20 * ch)) +
+          -Real.cos (x / 20) / (400 * ch)) x :=
+      (hlin.mul (hd_g x)).add (hd_g&#x27; x)
+    have h := ((hd_e x).const_mul c).mul hinner
+    convert h using 1; ring
+  set x0 := 20 * Real.pi
+  have hx0 : x0 / 20 = Real.pi := by dsimp only [x0]; ring
+  rw [(hd1 x0).deriv, (hd2 x0).deriv]
+  have hgx0 : g x0 = 1 - 1 / ch := by
+    dsimp only [g]; rw [hx0, Real.cos_pi]; ring
+  have hsx0 : Real.sin (x0 / 20) = 0 := by rw [hx0, Real.sin_pi]
+  have hcx0 : Real.cos (x0 / 20) = -1 := by rw [hx0, Real.cos_pi]
+  have hf_eq : F0_real b x0 = c * e x0 * g x0 := rfl
+  rw [hf_eq, hsx0, hcx0]
+  have hreduce : (c * e x0 * (-(x0 / 20) * g x0 + -0 / (20 * ch))) ^ 2 -
+      c * e x0 * g x0 * (c * e x0 * ((x0 ^ 2 / 400 - 1 / 20) * g x0 +
+        2 * -(x0 / 20) * (-0 / (20 * ch)) + -(-1) / (400 * ch))) =
+      (c * e x0) ^ 2 * g x0 * (g x0 / 20 - 1 / (400 * ch)) := by
+    dsimp only [x0]; ring
+  rw [hreduce]
+  have hce_pos : 0 &lt; (c * e x0) ^ 2 := by
+    have hc_pos : 0 &lt; c := Real.sqrt_pos.mpr (by positivity)
+    have he_pos : 0 &lt; e x0 := Real.exp_pos _
+    positivity
+  have hg_pos : 0 &lt; g x0 := by
+    rw [hgx0]
+    have : 1 / ch &lt; 1 := (div_lt_one (by linarith)).mpr hch_gt
+    linarith
+  have hneg : g x0 / 20 - 1 / (400 * ch) &lt; 0 := by
+    rw [hgx0]
+    have h1 : (1 - 1 / ch) / 20 - 1 / (400 * ch) = (20 * ch - 21) / (400 * ch) := by
+      field_simp [show ch ≠ 0 by linarith]; ring
+    rw [h1]
+    exact div_neg_of_neg_of_pos (by linarith) (by linarith)
+  exact mul_neg_of_pos_of_neg (mul_pos hce_pos hg_pos) hneg</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

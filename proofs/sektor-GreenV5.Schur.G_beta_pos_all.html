@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Schur.G_beta_pos_all · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-G_beta_pos_all.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>G_beta_pos_all</h1><p>**Unconditional positivity of `G_β(t)` for ALL `t &gt; 0`, `0 ≤ δ ≤ 1/4`, `0 &lt; β ≤ 1/2`.**
+Uses `DoubleExponentialCountermodel.T_fn_gt_27`, `P_fn_lt_22`, and `schurPoly_pos` —
+zero external interval oracle and zero undischarged hypotheses!</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Schur.G_beta_pos_all {b d β t : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 4) (hβ0 : 0 &lt; β) (hβ1 : β ≤ 1 / 2)
+  (ht : 0 &lt; t) : 0 &lt; GreenV5.Schur.G_beta b d β t</pre>
+<p><a href="../proofs/sektor-GreenV5.Schur.G_beta.html">GreenV5.Schur.G_beta</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.T_fn.html">GreenV5.DoubleExp.T_fn</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.T_fn_gt_27.html">GreenV5.DoubleExp.T_fn_gt_27</a> · <a href="../proofs/sektor-GreenV5.Schur.corrF.html">GreenV5.Schur.corrF</a> · <a href="../proofs/sektor-GreenV5.Schur.corrK.html">GreenV5.Schur.corrK</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.P_fn.html">GreenV5.DoubleExp.P_fn</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.P_fn_lt_22.html">GreenV5.DoubleExp.P_fn_lt_22</a> · <a href="../proofs/sektor-GreenV5.Schur.schurPoly.html">GreenV5.Schur.schurPoly</a> · <a href="../proofs/sektor-GreenV5.Schur.schurPoly_pos.html">GreenV5.Schur.schurPoly_pos</a> · <a href="../proofs/sektor-GreenV5.Schur.corrF-prime.html">GreenV5.Schur.corrF&#x27;</a> · <a href="../proofs/sektor-GreenV5.Schur.corrK-prime.html">GreenV5.Schur.corrK&#x27;</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/CountermodelSchurPositivity.lean#L232">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem G_beta_pos_all {b d β t : ℝ}
+    (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 4) (hβ0 : 0 &lt; β) (hβ1 : β ≤ 1 / 2) (ht : 0 &lt; t) :
+    0 &lt; G_beta b d β t := by
+  have hT := T_fn_gt_27 hd0 ht (b := b)
+  by_cases hle : t ≤ β
+  · have hx0 : 0 ≤ t / β := div_nonneg ht.le hβ0.le
+    have hx1 : t / β ≤ 1 := (div_le_one hβ0).mpr hle
+    have hf_nn : 0 ≤ corrF (t / β) := by unfold corrF; positivity
+    have hk_eq : corrK β t = β ^ 2 * corrF (t / β) := by simp [corrK, hle]
+    have hP22 : P_fn b d t ≤ 22 := (P_fn_lt_22 hd1 ht.le (by linarith)).le
+    have hschur := schurPoly_pos hx0 hx1 (sq_nonneg β) (by nlinarith)
+    have hmul : β * schurPoly (t / β) (β ^ 2) &gt; 0 := mul_pos hβ0 hschur
+    have hk&#x27;_ge : β * corrF&#x27; (t / β) ≤ corrK&#x27; β t := by
+      unfold corrK&#x27;
+      split_ifs with hlt
+      · exact le_rfl
+      · have hxeq : t / β = 1 := by
+          have heq : t = β := le_antisymm hle (not_lt.mp hlt)
+          rw [heq, div_self hβ0.ne&#x27;]
+        rw [hxeq]; unfold corrF&#x27;; norm_num
+    have h1k : 0 &lt; 1 + corrK β t := by rw [hk_eq]; positivity
+    have hterm1 : (1 + corrK β t) * (27 * t - 4 * β) ≤ (1 + corrK β t) * (T_fn b d t - 4 * β) :=
+      mul_le_mul_of_nonneg_left (by linarith) h1k.le
+    have hterm3 : P_fn b d t * (corrK β t) ^ 2 / (2 * β) ≤
+        22 * (corrK β t) ^ 2 / (2 * β) :=
+      div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hP22 (sq_nonneg _)) (by positivity)
+    have hred : β * schurPoly (t / β) (β ^ 2) =
+        (1 + β ^ 2 * corrF (t / β)) * (27 * t - 4 * β) + β * corrF&#x27; (t / β) -
+          22 * (β ^ 2 * corrF (t / β)) ^ 2 / (2 * β) := by
+      unfold schurPoly
+      field_simp [hβ0.ne&#x27;]
+      ring
+    unfold G_beta
+    rw [hk_eq] at hterm1 hterm3 ⊢
+    linarith
+  · have hlt : β &lt; t := not_le.mp hle
+    have hk0 : corrK β t = 0 := by simp [corrK, hle]
+    have hk&#x27;0 : corrK&#x27; β t = 0 := by simp [corrK&#x27;, not_lt.mpr hlt.le]
+    unfold G_beta
+    rw [hk0, hk&#x27;0]
+    simp only [add_zero, one_mul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+      mul_zero, zero_div, sub_zero]
+    linarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

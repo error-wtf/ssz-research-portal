@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Perturbation.extended_green_nogo_theorem · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-extended_green_nogo_theorem.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>extended_green_nogo_theorem</h1><p>**THE EXTENDED GREEN NO-GO THEOREM (Revision 5, unconditional end-to-end in Lean 4)**
+For EVERY `0 &lt; b &lt; 1/2` and EVERY `0 &lt; d ≤ 10^(-51) * r * (2b - r)`:
+1. `θ_{b,d}` is even, strictly positive, `C^∞` smooth, with two-sided double-exponential decay.
+2. `Φ_{b,d}` is strictly convex, `P ≥ 19`, `P &lt; 22` on `[0, 1/2]`, and `T(t) &gt; 27t` for all `t &gt; 0`.
+3. For ALL `0 &lt; β ≤ 1/2` and ALL `t &gt; 0`, `G_β(t) &gt; 0` and BOTH 2×2 Hermitian matrices `H₊(t), H₋(t)`
+   are strictly positive definite (using the original `A = 10, L = 1` correction).
+4. Both outer boundary flux majorants tend to `0` as `t → ∞`.
+5. `F_{b,d}` possesses a **unique simple non-real zero** inside `Metric.ball (alpha0 b) (radius b)`,
+   strictly inside the open strip `0 &lt; Im z &lt; 1/2`!</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Perturbation.extended_green_nogo_theorem {b d : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2) (hd0 : 0 &lt; d)
+  (hd1 : d ≤ 10 ^ (-51) * GreenV5.GaussianCosh.radius b * (2 * b - GreenV5.GaussianCosh.radius b)) :
+  have r := GreenV5.GaussianCosh.radius b;
+  (∀ (t : ℝ), GreenV5.DoubleExp.profile b d (-t) = GreenV5.DoubleExp.profile b d t) ∧
+    (∀ (t : ℝ), 0 &lt; GreenV5.DoubleExp.profile b d t) ∧
+      ContDiff ℝ ⊤ (GreenV5.DoubleExp.profile b d) ∧
+        (∀ (t : ℝ), GreenV5.DoubleExp.profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) ∧
+          StrictConvexOn ℝ Set.univ (GreenV5.DoubleExp.Phi b d) ∧
+            (∀ (t : ℝ), 19 ≤ GreenV5.DoubleExp.P_fn b d t) ∧
+              (∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → GreenV5.DoubleExp.P_fn b d t &lt; 22) ∧
+                (∀ (t : ℝ), 0 &lt; t → 27 * t &lt; GreenV5.DoubleExp.T_fn b d t) ∧
+                  (∀ (β t : ℝ), 0 &lt; β → β ≤ 1 / 2 → 0 &lt; t → 0 &lt; GreenV5.Schur.G_beta b d β t) ∧
+                    (∀ (β α_n : ℝ),
+                        0 &lt; β → Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_n) Filter.atTop (nhds 0)) ∧
+                      (∃! z,
+                          z ∈ Metric.ball (GreenV5.GaussianCosh.alpha0 b) r ∧
+                            GreenV5.GaussianCosh.fourierProfile b d z = 0 ∧
+                              deriv (GreenV5.GaussianCosh.fourierProfile b d) z ≠ 0) ∧
+                        ∃ z, 0 &lt; z.im ∧ z.im &lt; 1 / 2 ∧ GreenV5.GaussianCosh.fourierProfile b d z = 0</pre>
+<p><a href="../proofs/sektor-GreenV5.GaussianCosh.radius.html">GreenV5.GaussianCosh.radius</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile.html">GreenV5.DoubleExp.profile</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.Phi.html">GreenV5.DoubleExp.Phi</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.P_fn.html">GreenV5.DoubleExp.P_fn</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.T_fn.html">GreenV5.DoubleExp.T_fn</a> · <a href="../proofs/sektor-GreenV5.Schur.G_beta.html">GreenV5.Schur.G_beta</a> · <a href="../proofs/sektor-GreenV5.Orientation.boundaryFluxBound.html">GreenV5.Orientation.boundaryFluxBound</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.alpha0.html">GreenV5.GaussianCosh.alpha0</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile.html">GreenV5.GaussianCosh.fourierProfile</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.radius_pos.html">GreenV5.GaussianCosh.radius_pos</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.radius_lt_b.html">GreenV5.GaussianCosh.radius_lt_b</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.radius_strip.html">GreenV5.GaussianCosh.radius_strip</a> · <a href="../proofs/sektor-GreenV5.Perturbation.KB.html">GreenV5.Perturbation.KB</a> · <a href="../proofs/sektor-GreenV5.Perturbation.fourierProfile_perturbation_bound.html">GreenV5.Perturbation.fourierProfile_perturbation_bound</a> · <a href="../proofs/sektor-GreenV5.Perturbation.KB_half_lt_four.html">GreenV5.Perturbation.KB_half_lt_four</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.margin.html">GreenV5.GaussianCosh.margin</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower.html">GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.margin_pos.html">GreenV5.GaussianCosh.margin_pos</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff.html">GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff</a> · <a href="../proofs/sektor-GreenV5.Perturbation.rouche_unique_simple_zero.html">GreenV5.Perturbation.rouche_unique_simple_zero</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile_zero_differentiable.html">GreenV5.GaussianCosh.fourierProfile_zero_differentiable</a> · <a href="../proofs/sektor-GreenV5.Perturbation.fourierProfile_differentiable.html">GreenV5.Perturbation.fourierProfile_differentiable</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile_zero_root.html">GreenV5.GaussianCosh.fourierProfile_zero_root</a> · <a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile_zero_simple.html">GreenV5.GaussianCosh.fourierProfile_zero_simple</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_even.html">GreenV5.DoubleExp.profile_even</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_pos.html">GreenV5.DoubleExp.profile_pos</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_smooth.html">GreenV5.DoubleExp.profile_smooth</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.double_exp_upper.html">GreenV5.DoubleExp.double_exp_upper</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.Phi_strictConvexOn.html">GreenV5.DoubleExp.Phi_strictConvexOn</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.P_fn_ge_19.html">GreenV5.DoubleExp.P_fn_ge_19</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.P_fn_lt_22.html">GreenV5.DoubleExp.P_fn_lt_22</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.T_fn_gt_27.html">GreenV5.DoubleExp.T_fn_gt_27</a> · <a href="../proofs/sektor-GreenV5.Schur.G_beta_pos_all.html">GreenV5.Schur.G_beta_pos_all</a> · <a href="../proofs/sektor-GreenV5.Orientation.boundary_flux_tendsto_zero.html">GreenV5.Orientation.boundary_flux_tendsto_zero</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/FourierPerturbationStability.lean#L756">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem extended_green_nogo_theorem {b d : ℝ} (hb0 : 0 &lt; b) (hb1 : b &lt; 1 / 2)
+    (hd0 : 0 &lt; d) (hd1 : d ≤ (10 : ℝ) ^ (-51 : ℤ) * radius b * (2 * b - radius b)) :
+    let r := radius b
+    (∀ t : ℝ, profile b d (-t) = profile b d t) ∧
+    (∀ t : ℝ, 0 &lt; profile b d t) ∧
+    ContDiff ℝ ⊤ (profile b d) ∧
+    (∀ t : ℝ, profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) ∧
+    StrictConvexOn ℝ Set.univ (Phi b d) ∧
+    (∀ t : ℝ, 19 ≤ P_fn b d t) ∧
+    (∀ t : ℝ, 0 ≤ t → t ≤ 1 / 2 → P_fn b d t &lt; 22) ∧
+    (∀ t : ℝ, 0 &lt; t → 27 * t &lt; T_fn b d t) ∧
+    (∀ β t : ℝ, 0 &lt; β → β ≤ 1 / 2 → 0 &lt; t → 0 &lt; G_beta b d β t) ∧
+    (∀ β α_n : ℝ, 0 &lt; β → Tendsto (boundaryFluxBound β α_n) atTop (nhds 0)) ∧
+    (∃! z : ℂ, z ∈ Metric.ball (alpha0 b) r ∧ fourierProfile b d z = 0 ∧
+      deriv (fourierProfile b d) z ≠ 0) ∧
+    (∃ z : ℂ, 0 &lt; z.im ∧ z.im &lt; 1 / 2 ∧ fourierProfile b d z = 0) := by
+  dsimp only
+  have hr_pos := radius_pos hb0 hb1
+  have hrb := radius_lt_b hb0
+  have hstrip := radius_strip hb0 hb1
+  have hd_quarter : d ≤ 1 / 4 := by
+    have h1 : radius b ≤ 1 / 1024 := (min_le_right _ _).trans (min_le_right _ _)
+    have h2 : 2 * b - radius b &lt; 1 := by linarith
+    have h3 : (10 : ℝ) ^ (-51 : ℤ) &lt; 1 / 4 := by norm_num
+    have hprod_le : radius b * (2 * b - radius b) ≤ 1 := by nlinarith
+    have h4 : (10 : ℝ) ^ (-51 : ℤ) * (radius b * (2 * b - radius b)) ≤ (10 : ℝ) ^ (-51 : ℤ) * 1 :=
+      mul_le_mul_of_nonneg_left hprod_le (by positivity)
+    rw [mul_one] at h4
+    rw [mul_assoc] at hd1
+    exact hd1.trans (h4.trans h3.le)
+  have hrouche : ∀ z ∈ Metric.sphere (alpha0 b) (radius b),
+      ‖fourierProfile b d z - fourierProfile b 0 z‖ &lt; ‖fourierProfile b 0 z‖ := by
+    intro z hz
+    have hdist : ‖z - alpha0 b‖ = radius b := by simpa [Metric.mem_sphere, dist_eq_norm] using hz
+    have him : |z.im| ≤ 1 / 2 := by
+      have h1 : |z.im - (alpha0 b).im| ≤ ‖z - alpha0 b‖ := by
+        simpa [Complex.sub_im] using Complex.abs_im_le_norm (z - alpha0 b)
+      have hb_im : (alpha0 b).im = b := by unfold alpha0; simp
+      rw [hb_im, hdist] at h1
+      rw [abs_le] at h1 ⊢
+      constructor &lt;;&gt; linarith [hstrip.1, hstrip.2, hb_im]
+    have hpert := fourierProfile_perturbation_bound hd0.le him (b := b)
+    have hK := KB_half_lt_four b
+    have hlb := fourierProfile_zero_sphere_lower hb0 hb1 hz
+    have hm_pos := margin_pos hb0 hb1
+    have h4d : d * KB b (1 / 2) &lt; margin b := by
+      unfold margin
+      have h10 : 4 * (10 : ℝ) ^ (-51 : ℤ) &lt; (10 : ℝ) ^ (-44 : ℤ) / 12800 := by norm_num
+      have hprod_pos : 0 &lt; radius b * (2 * b - radius b) := mul_pos hr_pos (by linarith)
+      calc d * KB b (1 / 2) &lt; d * 4 := mul_lt_mul_of_pos_left hK hd0
+        _ ≤ ((10 : ℝ) ^ (-51 : ℤ) * radius b * (2 * b - radius b)) * 4 :=
+            mul_le_mul_of_nonneg_right hd1 (by norm_num)
+        _ = (4 * (10 : ℝ) ^ (-51 : ℤ)) * (radius b * (2 * b - radius b)) := by ring
+        _ &lt; ((10 : ℝ) ^ (-44 : ℤ) / 12800) * (radius b * (2 * b - radius b)) :=
+            mul_lt_mul_of_pos_right h10 hprod_pos
+        _ = (10 : ℝ) ^ (-44 : ℤ) * radius b * (2 * b - radius b) / 12800 := by ring
+    linarith
+  have hf_nz : ∀ z ∈ Metric.closedBall (alpha0 b) (radius b), z ≠ alpha0 b →
+      fourierProfile b 0 z ≠ 0 := by
+    intro z hz hne h0
+    rw [fourierProfile_zero_eq_zero_iff] at h0
+    obtain ⟨k, hk | hk⟩ := h0
+    · have hre : z.re = (2 * (k : ℝ) + 1) * 20 * Real.pi := by rw [hk]; simp
+      have ha_re : (alpha0 b).re = 20 * Real.pi := by unfold alpha0; simp
+      have hdist : ‖z - alpha0 b‖ ≤ radius b := by simpa [Metric.mem_closedBall, dist_eq_norm] using hz
+      have hre_d : |z.re - (alpha0 b).re| ≤ radius b :=
+        (Complex.abs_re_le_norm (z - alpha0 b)).trans hdist
+      rw [hre, ha_re] at hre_d
+      have hpi : 3 &lt; Real.pi := Real.pi_gt_three
+      have hr_sm : radius b ≤ 1 / 1024 := (min_le_right _ _).trans (min_le_right _ _)
+      have hk0 : k = 0 := by
+        by_contra hkne
+        have h1 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hkne
+        have h2 : |((2 * (k : ℝ) + 1) * 20 * Real.pi - 20 * Real.pi)| = 40 * Real.pi * |(k : ℝ)| := by
+          rw [show (2 * (k : ℝ) + 1) * 20 * Real.pi - 20 * Real.pi = 40 * Real.pi * (k : ℝ) by ring,
+            abs_mul, abs_of_pos (by linarith)]
+        rw [h2] at hre_d; nlinarith
+      subst hk0
+      exact hne (by rw [hk]; unfold alpha0; push_cast; ring)
+    · have him : z.im = -b := by rw [hk]; simp
+      have ha_im : (alpha0 b).im = b := by unfold alpha0; simp
+      have hdist : ‖z - alpha0 b‖ ≤ radius b := by simpa [Metric.mem_closedBall, dist_eq_norm] using hz
+      have him_d : |z.im - (alpha0 b).im| ≤ radius b :=
+        (Complex.abs_im_le_norm (z - alpha0 b)).trans hdist
+      rw [him, ha_im, show -b - b = -(2 * b) by ring, abs_neg, abs_of_pos (by linarith)] at him_d
+      linarith
+  have huniq := rouche_unique_simple_zero hr_pos (fourierProfile_zero_differentiable b)
+    (fourierProfile_differentiable hd0.le) (fourierProfile_zero_root b)
+    (fourierProfile_zero_simple hb0) hf_nz hrouche
+  have ⟨z, ⟨hz_ball, hgz, _⟩, _⟩ := huniq
+  have hzd : ‖z - alpha0 b‖ &lt; radius b := by simpa [Metric.mem_ball, dist_eq_norm] using hz_ball
+  have hzim := (Complex.abs_im_le_norm (z - alpha0 b)).trans_lt hzd
+  rw [Complex.sub_im] at hzim
+  exact ⟨profile_even b d, profile_pos b d, profile_smooth b d, double_exp_upper hd0.le,
+    Phi_strictConvexOn hd0.le, P_fn_ge_19 hd0.le, fun t ht0 ht1 =&gt; P_fn_lt_22 hd_quarter ht0 ht1,
+    fun t ht =&gt; T_fn_gt_27 hd0.le ht,
+    fun β t hβ0 hβ1 ht =&gt; G_beta_pos_all hd0.le hd_quarter hβ0 hβ1 ht,
+    fun β α_n hβ =&gt; boundary_flux_tendsto_zero hβ,
+    huniq,
+    ⟨z, by linarith [(abs_lt.mp hzim).1, hstrip.1],
+      by linarith [(abs_lt.mp hzim).2, hstrip.2], hgz⟩⟩</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

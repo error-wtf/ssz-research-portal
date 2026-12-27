@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.DoubleExp.profile_pow_exp_integrable · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-profile_pow_exp_integrable.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>profile_pow_exp_integrable</h1><p>Moment integrability for all `k : ℕ`, `B : ℝ`, `δ ≥ 0`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.DoubleExp.profile_pow_exp_integrable {b d B : ℝ} (hd : 0 ≤ d) (k : ℕ) :
+  MeasureTheory.Integrable (fun t =&gt; |t| ^ k * GreenV5.DoubleExp.profile b d t * Real.exp (B * |t|))
+    MeasureTheory.volume</pre>
+<p><a href="../proofs/sektor-GreenV5.DoubleExp.profile.html">GreenV5.DoubleExp.profile</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam.html">GreenV5.DoubleExp.cParam</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.double_exp_upper.html">GreenV5.DoubleExp.double_exp_upper</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_pos.html">GreenV5.DoubleExp.profile_pos</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/DoubleExponentialCountermodel.lean#L477">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem profile_pow_exp_integrable {b d B : ℝ} (hd : 0 ≤ d) (k : ℕ) :
+    Integrable (fun t : ℝ =&gt; |t| ^ k * profile b d t * Real.exp (B * |t|)) := by
+  let M := |B| + 1
+  have hshift_int : ∀ μ : ℝ, Integrable (fun t : ℝ =&gt; Real.exp (-(t - μ) ^ 2 + M ^ 2 / 4)) := by
+    intro μ
+    have h1 := ((integrable_exp_neg_mul_sq (by norm_num : (0 : ℝ) &lt; 1)).comp_sub_right μ).const_mul
+      (Real.exp (M ^ 2 / 4))
+    refine h1.congr (Filter.Eventually.of_forall fun t =&gt; ?_)
+    dsimp only
+    rw [← Real.exp_add]; congr 1; ring
+  have hgauss : Integrable (fun t : ℝ =&gt; Real.exp (-t ^ 2 + M * |t|)) := by
+    refine ((hshift_int (M / 2)).add (hshift_int (-M / 2))).mono&#x27; (by fun_prop)
+      (Filter.Eventually.of_forall fun t =&gt; ?_)
+    rw [Real.norm_of_nonneg (Real.exp_nonneg _), Pi.add_apply]
+    rcases le_or_gt 0 t with ht | ht
+    · rw [abs_of_nonneg ht, show -t ^ 2 + M * t = -(t - M / 2) ^ 2 + M ^ 2 / 4 by ring]
+      linarith [Real.exp_nonneg (-(t - (-M / 2)) ^ 2 + M ^ 2 / 4)]
+    · rw [abs_of_neg ht, show -t ^ 2 + M * (-t) = -(t - (-M / 2)) ^ 2 + M ^ 2 / 4 by ring]
+      linarith [Real.exp_nonneg (-(t - M / 2) ^ 2 + M ^ 2 / 4)]
+  have hpow : ∀ t : ℝ, |t| ^ k * Real.exp (-9 * t ^ 2) ≤ 2 * (k.factorial : ℝ) := by
+    intro t
+    have h4 : (t ^ 2) ^ k ≤ (k.factorial : ℝ) * Real.exp (t ^ 2) := by
+      have := Real.pow_div_factorial_le_exp (t ^ 2) (sq_nonneg t) k
+      have hfp : (0 : ℝ) &lt; (k.factorial : ℝ) := by positivity
+      have := (div_le_iff₀ hfp).mp this
+      linarith
+    have hbase : |t| ^ k ≤ 1 + (t ^ 2) ^ k := by
+      by_cases hle : |t| ≤ 1
+      · linarith [pow_le_one₀ (abs_nonneg t) hle (n := k), pow_nonneg (sq_nonneg t) k]
+      · have hge : 1 ≤ |t| := le_of_not_ge hle
+        have hsq : |t| ≤ t ^ 2 := by nlinarith [sq_abs t]
+        linarith [pow_le_pow_left₀ (abs_nonneg t) hsq k]
+    have hfact1 : (1 : ℝ) ≤ (k.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos k
+    calc |t| ^ k * Real.exp (-9 * t ^ 2)
+        ≤ (1 + (t ^ 2) ^ k) * Real.exp (-9 * t ^ 2) :=
+          mul_le_mul_of_nonneg_right hbase (Real.exp_nonneg _)
+      _ ≤ (1 + (k.factorial : ℝ) * Real.exp (t ^ 2)) * Real.exp (-9 * t ^ 2) :=
+          mul_le_mul_of_nonneg_right (by linarith) (Real.exp_nonneg _)
+      _ = Real.exp (-9 * t ^ 2) + (k.factorial : ℝ) * Real.exp (-8 * t ^ 2) := by
+          rw [add_mul, one_mul, mul_assoc, ← Real.exp_add]; congr 3; ring
+      _ ≤ 1 + (k.factorial : ℝ) * 1 := by
+          have := Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg t] : -9 * t ^ 2 ≤ 0)
+          have := Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg t] : -8 * t ^ 2 ≤ 0)
+          nlinarith
+      _ ≤ 2 * (k.factorial : ℝ) := by linarith
+  have hmaj : Integrable (fun t : ℝ =&gt; 4 * (k.factorial : ℝ) * Real.exp (-t ^ 2 + M * |t|)) :=
+    hgauss.const_mul (4 * (k.factorial : ℝ))
+  refine hmaj.mono&#x27; (by unfold profile; fun_prop) (Filter.Eventually.of_forall fun t =&gt; ?_)
+  have hup := double_exp_upper hd t (b := b)
+  rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg (pow_nonneg (abs_nonneg t) k)
+    (profile_pos b d t).le) (Real.exp_nonneg _))]
+  have hde : Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|) * Real.exp (B * |t|) ≤
+      Real.exp (-9 * t ^ 2) * Real.exp (-t ^ 2 + M * |t|) := by
+    rw [← Real.exp_add, ← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    have h1 : 0 ≤ (d / 2) * Real.exp (2 * |t|) := by positivity
+    have h2 : B * |t| ≤ |B| * |t| := mul_le_mul_of_nonneg_right (le_abs_self B) (abs_nonneg t)
+    dsimp only [M]; linarith
+  calc |t| ^ k * profile b d t * Real.exp (B * |t|)
+      ≤ |t| ^ k * (2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) *
+          Real.exp (B * |t|) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hup (pow_nonneg (abs_nonneg t) k)) (Real.exp_nonneg _)
+    _ = 2 * (|t| ^ k * (Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|) *
+          Real.exp (B * |t|))) := by ring
+    _ ≤ 2 * (|t| ^ k * (Real.exp (-9 * t ^ 2) * Real.exp (-t ^ 2 + M * |t|))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hde (pow_nonneg (abs_nonneg t) k)) (by norm_num)
+    _ = 2 * (|t| ^ k * Real.exp (-9 * t ^ 2)) * Real.exp (-t ^ 2 + M * |t|) := by ring
+    _ ≤ 2 * (2 * (k.factorial : ℝ)) * Real.exp (-t ^ 2 + M * |t|) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left (hpow t) (by norm_num)) (Real.exp_nonneg _)
+    _ = 4 * (k.factorial : ℝ) * Real.exp (-t ^ 2 + M * |t|) := by ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

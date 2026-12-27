@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Perturbation.finite_zeros_closedBall · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> 
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>finite_zeros_closedBall</h1><p>Every entire function nonzero on `sphere a r` has finitely many zeros in `closedBall a r`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Perturbation.finite_zeros_closedBall {q : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r) (hq : Differentiable ℂ q)
+  (hsphere : ∀ z ∈ Metric.sphere a r, q z ≠ 0) : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite</pre>
+<p>Keine direkt referenzierte Deklaration aus diesem Teilregister.</p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/FourierPerturbationStability.lean#L426">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem finite_zeros_closedBall {q : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 &lt; r)
+    (hq : Differentiable ℂ q) (hsphere : ∀ z ∈ Metric.sphere a r, q z ≠ 0) :
+    {z ∈ Metric.closedBall a r | q z = 0}.Finite := by
+  have hana : AnalyticOnNhd ℂ q Set.univ := hq.differentiableOn.analyticOnNhd isOpen_univ
+  have hnz_pt : q (a + (r : ℂ)) ≠ 0 := by
+    apply hsphere
+    rw [Metric.mem_sphere, dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg hr.le]
+  have hord_ne : ∀ w : ℂ, analyticOrderAt q w ≠ ⊤ := by
+    intro w htop
+    have heq := hana.eqOn_zero_of_preconnected_of_frequently_eq_zero isPreconnected_univ
+      (Set.mem_univ w) (by
+        rw [analyticOrderAt_eq_top] at htop
+        exact (htop.filter_mono nhdsWithin_le_nhds).frequently)
+    exact hnz_pt (heq (Set.mem_univ _))
+  let Z : Set ℂ := {z ∈ Metric.closedBall a r | q z = 0}
+  have hZ_comp : IsCompact Z :=
+    (isCompact_closedBall a r).of_isClosed_subset
+      (Metric.isClosed_closedBall.inter (isClosed_eq hq.continuous continuous_const))
+      (fun _ hz =&gt; hz.1)
+  have hU_exists : ∀ w : ℂ, ∃ U : Set ℂ, IsOpen U ∧ w ∈ U ∧ ∀ z ∈ U, z ≠ w → q z ≠ 0 := by
+    intro w
+    have hev : ∀ᶠ z in nhdsWithin w {w}ᶜ, q z ≠ 0 := by
+      rcases (hana w (Set.mem_univ w)).eventually_eq_zero_or_eventually_ne_zero with h0 | hne
+      · exact absurd (analyticOrderAt_eq_top.mpr h0) (hord_ne w)
+      · exact hne
+    rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at hev
+    obtain ⟨δ, hδ, hmem⟩ := hev
+    exact ⟨Metric.ball w δ, Metric.isOpen_ball, Metric.mem_ball_self hδ,
+      fun z hz hne =&gt; hmem hz hne⟩
+  choose U hU_open hU_mem hU_iso using hU_exists
+  obtain ⟨t, ht⟩ := hZ_comp.elim_finite_subcover U hU_open (fun w _ =&gt; Set.mem_iUnion.mpr ⟨w, hU_mem w⟩)
+  refine t.finite_toSet.subset fun z hz =&gt; ?_
+  have hcov := ht hz
+  obtain ⟨w, hwt, hzwU⟩ := Set.mem_iUnion₂.mp hcov
+  by_contra hnot
+  have hne : z ≠ w := fun h =&gt; hnot (h ▸ hwt)
+  exact hU_iso w z hzwU hne hz.2</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Arithmetic.thetaR_upper · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-thetaR_upper.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>thetaR_upper</h1><p>Two-sided upper bound for `thetaR` (`t ≥ 0`).</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Arithmetic.thetaR_upper {t : ℝ} (ht : 0 ≤ t) :
+  GreenV5.Arithmetic.thetaR t ≤ 192 * Real.pi ^ 2 * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t))</pre>
+<p><a href="../proofs/sektor-GreenV5.Arithmetic.thetaR.html">GreenV5.Arithmetic.thetaR</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.thetaR_summable.html">GreenV5.Arithmetic.thetaR_summable</a> · <a href="../proofs/sektor-GreenV5.Arithmetic.pow4_exp_neg_le.html">GreenV5.Arithmetic.pow4_exp_neg_le</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/ArithmeticThetaSeparation.lean#L918">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem thetaR_upper {t : ℝ} (ht : 0 ≤ t) :
+    thetaR t ≤ 192 * Real.pi ^ 2 * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t)) := by
+  unfold thetaR
+  have hE : 1 ≤ Real.exp (2 * t) := Real.one_le_exp (by linarith)
+  let r := Real.exp (-1)
+  have hr_lt : r &lt; 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  have hgeom_sum : ∑&#x27; n : ℕ, r ^ n ≤ 2 := by
+    rw [tsum_geometric_of_lt_one (Real.exp_nonneg _) hr_lt]
+    have hre : r ≤ 1 / 2 := by
+      dsimp only [r]
+      rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos 1) (by norm_num : (0 : ℝ) &lt; 1 / 2)]
+      linarith [Real.add_one_le_exp (1 : ℝ)]
+    rw [inv_le_comm₀ (by linarith) (by norm_num : (0 : ℝ) &lt; 2)]
+    linarith
+  have hsum_s := thetaR_summable ht
+  rw [hsum_s.tsum_eq_zero_add]
+  have ht0 : ((0 + 1 : ℕ) : ℝ) ^ 2 *
+      (2 * Real.pi * ((0 + 1 : ℕ) : ℝ) ^ 2 - 3 * Real.exp (-2 * t)) *
+      Real.exp (-Real.pi * ((0 + 1 : ℕ) : ℝ) ^ 2 * Real.exp (2 * t)) ≤
+      2 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) := by
+    simp only [zero_add, Nat.cast_one, one_pow, one_mul, mul_one]
+    have : 0 ≤ 3 * Real.exp (-2 * t) := by positivity
+    exact mul_le_mul_of_nonneg_right (by linarith) (Real.exp_nonneg _)
+  have htail_pt : ∀ k : ℕ,
+      ((k + 1 + 1 : ℕ) : ℝ) ^ 2 *
+        (2 * Real.pi * ((k + 1 + 1 : ℕ) : ℝ) ^ 2 - 3 * Real.exp (-2 * t)) *
+        Real.exp (-Real.pi * ((k + 1 + 1 : ℕ) : ℝ) ^ 2 * Real.exp (2 * t)) ≤
+      48 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) * r ^ k := by
+    intro k
+    set m : ℝ := ((k + 1 + 1 : ℕ) : ℝ)
+    have hm2 : 2 ≤ m := by dsimp only [m]; exact_mod_cast (show 2 ≤ k + 2 by omega)
+    have hfactor : m ^ 2 * (2 * Real.pi * m ^ 2 - 3 * Real.exp (-2 * t)) ≤ 2 * Real.pi * m ^ 4 := by
+      have : 0 ≤ 3 * Real.exp (-2 * t) := by positivity
+      nlinarith [sq_nonneg m]
+    have hexp_le : Real.exp (-Real.pi * m ^ 2 * Real.exp (2 * t)) ≤
+        Real.exp (-Real.pi * Real.exp (2 * t)) * (Real.exp (-m) * Real.exp (-k)) := by
+      rw [← Real.exp_add, ← Real.exp_add]
+      apply Real.exp_le_exp.mpr
+      have hpi : 3 &lt; Real.pi := Real.pi_gt_three
+      have hmk : (k : ℝ) ≤ m := by dsimp only [m]; push_cast; linarith
+      have hsq : m ≤ m ^ 2 - 1 := by nlinarith
+      have h1 : m ^ 2 - 1 ≤ (m ^ 2 - 1) * Real.exp (2 * t) :=
+        le_mul_of_one_le_right (by nlinarith) hE
+      nlinarith
+    have hpow := pow4_exp_neg_le m (by linarith)
+    calc m ^ 2 * (2 * Real.pi * m ^ 2 - 3 * Real.exp (-2 * t)) *
+            Real.exp (-Real.pi * m ^ 2 * Real.exp (2 * t))
+        ≤ (2 * Real.pi * m ^ 4) *
+            (Real.exp (-Real.pi * Real.exp (2 * t)) * (Real.exp (-m) * Real.exp (-k))) :=
+          mul_le_mul hfactor hexp_le (Real.exp_nonneg _) (by positivity)
+      _ = 2 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) *
+            (m ^ 4 * Real.exp (-m)) * Real.exp (-k) := by ring
+      _ ≤ 2 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) * 24 * r ^ k := by
+          have hg : Real.exp (-k) = r ^ k := by dsimp only [r]; rw [← Real.exp_nat_mul]; congr 1; ring
+          rw [hg]
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left hpow (by positivity)) (by positivity)
+      _ = 48 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) * r ^ k := by ring
+  have htail_sum : ∑&#x27; k : ℕ, ((k + 1 + 1 : ℕ) : ℝ) ^ 2 *
+        (2 * Real.pi * ((k + 1 + 1 : ℕ) : ℝ) ^ 2 - 3 * Real.exp (-2 * t)) *
+        Real.exp (-Real.pi * ((k + 1 + 1 : ℕ) : ℝ) ^ 2 * Real.exp (2 * t)) ≤
+      96 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) := by
+    have hmaj := (summable_geometric_of_lt_one (Real.exp_nonneg _) hr_lt).mul_left
+      (48 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)))
+    calc _ ≤ ∑&#x27; k : ℕ, 48 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) * r ^ k :=
+          (hsum_s.comp_injective Nat.succ_injective).tsum_le_tsum htail_pt hmaj
+      _ = 48 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) * ∑&#x27; k : ℕ, r ^ k :=
+          tsum_mul_left
+      _ ≤ 48 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) * 2 :=
+          mul_le_mul_of_nonneg_left hgeom_sum (by positivity)
+      _ = 96 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) := by ring
+  have hcomb : ((0 + 1 : ℕ) : ℝ) ^ 2 *
+        (2 * Real.pi * ((0 + 1 : ℕ) : ℝ) ^ 2 - 3 * Real.exp (-2 * t)) *
+        Real.exp (-Real.pi * ((0 + 1 : ℕ) : ℝ) ^ 2 * Real.exp (2 * t)) +
+      ∑&#x27; k : ℕ, ((k + 1 + 1 : ℕ) : ℝ) ^ 2 *
+        (2 * Real.pi * ((k + 1 + 1 : ℕ) : ℝ) ^ 2 - 3 * Real.exp (-2 * t)) *
+        Real.exp (-Real.pi * ((k + 1 + 1 : ℕ) : ℝ) ^ 2 * Real.exp (2 * t)) ≤
+      192 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) := by
+    have hpos_pe : 0 ≤ Real.pi * Real.exp (-Real.pi * Real.exp (2 * t)) := by positivity
+    linarith [ht0, htail_sum]
+  calc Real.pi * Real.exp (9 * t / 2) * _
+      ≤ Real.pi * Real.exp (9 * t / 2) *
+          (192 * Real.pi * Real.exp (-Real.pi * Real.exp (2 * t))) :=
+        mul_le_mul_of_nonneg_left hcomb (by positivity)
+    _ = 192 * Real.pi ^ 2 * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t)) := by
+        rw [show 9 * t / 2 - Real.pi * Real.exp (2 * t) =
+          9 * t / 2 + -Real.pi * Real.exp (2 * t) by ring, Real.exp_add]; ring</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

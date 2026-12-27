@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.DoubleExp.P_fn_lt_22 · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-P_fn_lt_22.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>P_fn_lt_22</h1><p>On `[0, 1/2]` with `0 ≤ δ ≤ 1/4`, `P_{b,δ}(t) &lt; 22`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.DoubleExp.P_fn_lt_22 {b d t : ℝ} (hd1 : d ≤ 1 / 4) (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 2) :
+  GreenV5.DoubleExp.P_fn b d t &lt; 22</pre>
+<p><a href="../proofs/sektor-GreenV5.DoubleExp.P_fn.html">GreenV5.DoubleExp.P_fn</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.logTerm2.html">GreenV5.DoubleExp.logTerm2</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.P_fn_eq.html">GreenV5.DoubleExp.P_fn_eq</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.logTerm2_bounds.html">GreenV5.DoubleExp.logTerm2_bounds</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cosh_one_lt_two.html">GreenV5.DoubleExp.cosh_one_lt_two</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/DoubleExponentialCountermodel.lean#L417">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem P_fn_lt_22 {b d t : ℝ} (hd1 : d ≤ 1 / 4) (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 2) :
+    P_fn b d t &lt; 22 := by
+  rw [P_fn_eq]
+  have hL := (logTerm2_bounds b t).1
+  have hch_le : Real.cosh (2 * t) ≤ Real.cosh 1 := by
+    have hmono : MonotoneOn Real.cosh (Set.Ici 0) := by
+      refine monotoneOn_of_deriv_nonneg (convex_Ici 0) Real.continuous_cosh.continuousOn
+        Real.differentiable_cosh.differentiableOn fun x hx =&gt; ?_
+      rw [Real.deriv_cosh]
+      exact Real.sinh_nonneg_iff.mpr (le_of_lt (by simpa [interior_Ici] using hx))
+    exact hmono (Set.mem_Ici.mpr (by linarith)) (Set.mem_Ici.mpr (by norm_num)) (by linarith)
+  have hch2 := cosh_one_lt_two
+  have h1 : 4 * d * Real.cosh (2 * t) ≤ Real.cosh (2 * t) := by
+    nlinarith [Real.cosh_pos (2 * t)]
+  linarith</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

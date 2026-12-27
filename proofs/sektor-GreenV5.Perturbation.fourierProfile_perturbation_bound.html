@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenV5.Perturbation.fourierProfile_perturbation_bound · SSZ</title><link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="../assets/css/proof-page.css?v=20261222.4">
+<script defer src="../assets/js/site.js?v=20261222.3"></script>
+<script defer src="../assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="../assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="../assets/js/proof-page.js?v=20261222.4"></script>
+<link rel="stylesheet" href="../assets/css/sektoren.css">
+<script defer src="../assets/js/sektoren.js"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="../proofs.html" aria-current="page">Proofs</a>
+      <a href="../proof-atlas.html">Proof Atlas</a>
+      <a href="../euler-controller.html">Euler Controller</a>
+      <a href="../theory.html">Theory</a>
+      <a href="../evidence.html">Evidence</a>
+      <a href="../tests.html">Tests</a>
+      <a href="../reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
+<div class="sektor"><a href="../sektoren.html#register">← Register</a> <a href="../proofs/green-v5-fourierProfile_perturbation_bound.html">Bestehende Detailseite →</a>
+<p class="eyebrow">V5 · Lean 4 · theorem</p><h1>fourierProfile_perturbation_bound</h1><p>**Uniform horizontal-strip perturbation bound**:
+`‖F_{b,d}(α) - F_{b,0}(α)‖ ≤ d * K_B` for ALL `d ≥ 0`, `|α.im| ≤ B`.</p>
+<section><h2>Geprüfter Typ</h2><pre>GreenV5.Perturbation.fourierProfile_perturbation_bound {b d B : ℝ} (hd : 0 ≤ d) {α : ℂ} (hα : |α.im| ≤ B) :
+  ‖GreenV5.GaussianCosh.fourierProfile b d α - GreenV5.GaussianCosh.fourierProfile b 0 α‖ ≤
+    d * GreenV5.Perturbation.KB b B</pre>
+<p><a href="../proofs/sektor-GreenV5.GaussianCosh.fourierProfile.html">GreenV5.GaussianCosh.fourierProfile</a> · <a href="../proofs/sektor-GreenV5.Perturbation.KB.html">GreenV5.Perturbation.KB</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile.html">GreenV5.DoubleExp.profile</a> · <a href="../proofs/sektor-GreenV5.Perturbation.profile_fourier_integrable.html">GreenV5.Perturbation.profile_fourier_integrable</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.cParam.html">GreenV5.DoubleExp.cParam</a> · <a href="../proofs/sektor-GreenV5.DoubleExp.profile_pos.html">GreenV5.DoubleExp.profile_pos</a> · <a href="../proofs/sektor-GreenV5.Perturbation.KB_integrable.html">GreenV5.Perturbation.KB_integrable</a></p><p>Axiome · propext, Classical.choice, Quot.sound</p><a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v5/FourierPerturbationStability.lean#L220">Quelle</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/v5-types.txt">Typenprotokoll</a> · <a href="https://github.com/error-wtf/beweise/blob/e224539e83515ba5af425403893e417bd8d3f03e/docs/rh-green-v11-b12/nanoda-v5-all.txt">Nanoda</a></section>
+<section><h2>Quelltext schrittweise lesen</h2><p>Jeder Balken zeigt die Länge einer Zeile. Gold markiert die Auswahl. Der Player zeigt Quelltext, keine simulierten Lean-Ziele.</p>
+<svg id="trace" role="img" aria-label="Zeilenlängen" viewBox="0 0 600 120"></svg>
+<label><output id="step"></output><input id="line" type="range" min="1" value="1" aria-label="Zeile"></label>
+<button class="button" id="prev">Zurück</button> <button class="button primary" id="next">Weiter</button>
+<pre><span id="fragment"></span><span class="now" id="now"></span></pre>
+<details><summary>Vollständige Deklaration</summary><pre id="src">theorem fourierProfile_perturbation_bound {b d B : ℝ} (hd : 0 ≤ d)
+    {α : ℂ} (hα : |α.im| ≤ B) :
+    ‖fourierProfile b d α - fourierProfile b 0 α‖ ≤ d * KB b B := by
+  unfold fourierProfile KB
+  rw [← integral_sub (profile_fourier_integrable hd α) (profile_fourier_integrable le_rfl α)]
+  have hpt : ∀ t : ℝ,
+      ‖(profile b d t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) -
+        (profile b 0 t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ))‖ ≤
+      d * (profile b 0 t * Real.cosh (2 * t) * Real.exp (B * |t|)) := by
+    intro t
+    rw [← sub_mul, ← Complex.ofReal_sub, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+      Complex.norm_exp]
+    have hprof : profile b 0 t - profile b d t =
+        profile b 0 t * (1 - Real.exp (-d * Real.cosh (2 * t))) := by
+      unfold profile
+      simp only [zero_mul, sub_zero]
+      rw [show -10 * t ^ 2 - d * Real.cosh (2 * t) = -10 * t ^ 2 + (-d * Real.cosh (2 * t)) by ring,
+        Real.exp_add]
+      ring
+    have hv_nn : 0 ≤ d * Real.cosh (2 * t) := mul_nonneg hd (Real.cosh_pos _).le
+    have h1sub_nn : 0 ≤ 1 - Real.exp (-d * Real.cosh (2 * t)) := by
+      have := Real.exp_le_one_iff.mpr (by linarith : -d * Real.cosh (2 * t) ≤ 0); linarith
+    have h1sub_le : 1 - Real.exp (-d * Real.cosh (2 * t)) ≤ d * Real.cosh (2 * t) := by
+      have := Real.add_one_le_exp (-d * Real.cosh (2 * t)); linarith
+    have habs : |profile b d t - profile b 0 t| ≤ d * profile b 0 t * Real.cosh (2 * t) := by
+      rw [abs_sub_comm, hprof, abs_of_nonneg (mul_nonneg (profile_pos b 0 t).le h1sub_nn)]
+      have := mul_le_mul_of_nonneg_left h1sub_le (profile_pos b 0 t).le
+      linarith
+    have hre : (Complex.I * α * (t : ℂ)).re = -α.im * t := by simp [Complex.mul_re]
+    rw [hre]
+    have hexp_le : Real.exp (-α.im * t) ≤ Real.exp (B * |t|) := by
+      apply Real.exp_le_exp.mpr
+      calc -α.im * t ≤ |-α.im * t| := le_abs_self _
+        _ = |α.im| * |t| := by rw [abs_mul, abs_neg]
+        _ ≤ B * |t| := mul_le_mul_of_nonneg_right hα (abs_nonneg t)
+    calc |profile b d t - profile b 0 t| * Real.exp (-α.im * t)
+        ≤ (d * profile b 0 t * Real.cosh (2 * t)) * Real.exp (B * |t|) :=
+          mul_le_mul habs hexp_le (Real.exp_nonneg _) (by
+            have := profile_pos b 0 t; have := Real.cosh_pos (2 * t); positivity)
+      _ = d * (profile b 0 t * Real.cosh (2 * t) * Real.exp (B * |t|)) := by ring
+  calc ‖∫ t : ℝ, ((profile b d t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)) -
+          (profile b 0 t : ℂ) * Complex.exp (Complex.I * α * (t : ℂ)))‖
+      ≤ ∫ t : ℝ, d * (profile b 0 t * Real.cosh (2 * t) * Real.exp (B * |t|)) :=
+        norm_integral_le_of_norm_le ((KB_integrable b B).const_mul d) (Eventually.of_forall hpt)
+    _ = d * KB b B := integral_const_mul d _</pre></details></section></div></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="../theory.html">Theory</a><br><a href="../tests.html">Tests</a><br><a href="../repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="../reproducibility.html">Reproducibility</a><br><a href="../SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="../CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

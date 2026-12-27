@@ -26,7 +26,11 @@ class RevisionDiscoveryTest(unittest.TestCase):
             tracked.parent.rmdir()
             (repo / "docs/rh-green-v12").mkdir()
             (repo / "docs/rh-green-v12-backup").mkdir()
+            for name in ("ssz-v28", "rh-green-v11-b13"):
+                (repo / "docs" / name).mkdir()
             roots = own_source_roots(repo)
+            self.assertIn("docs/ssz-v28", roots)
+            self.assertIn("docs/rh-green-v11-b13", roots)
             self.assertIn("docs/rh-green-v8", roots)
             self.assertIn("docs/rh-green-v12", roots)
             self.assertNotIn("docs/rh-green-v12-backup", roots)

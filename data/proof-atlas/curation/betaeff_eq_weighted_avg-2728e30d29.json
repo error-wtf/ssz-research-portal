@@ -1,0 +1,45 @@
+{
+  "id": "betaeff_eq_weighted_avg-2728e30d29",
+  "fullName": "SSZ.V26.betaEff_eq_weighted_avg",
+  "sourceCommit": "097b3d661fdf952719bcd686c99d9fe80deef0a0",
+  "sourceHash": "4305150ed382c3f4",
+  "fullSourceSha256": "4305150ed382c3f4b9c51564b6c8ab9ed5d4b60451e986a7e0f165c7f58608a0",
+  "detailPage": {
+    "path": "proofs/traversal-betaeff_eq_weighted_avg-2728e30d29.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/traversal-betaeff_eq_weighted_avg-2728e30d29.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/traversal-betaeff_eq_weighted_avg-2728e30d29.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der Zeitquotient ist ein gewichtetes Mittel der lokalen Parameter. Die Grafik zeigt zwei gleich lange Segmente mit u und v, jeweils 1 m bei c=1 m/s, und vergleicht die Rechnung mit dem einfachen Mittel.",
+  "derivation": [
+    "Setze Wᵢ=ℓᵢ/(1−βᵢ²), W=ΣWᵢ und B=ΣWᵢβᵢ. Für ein stationäres Profil mit lokalen Beträgen unter eins gilt T₊−T₋=2B/c.",
+    "Die Summe ist T₊+T₋=2W/c. Beide Ausdrücke enthalten denselben von null verschiedenen Faktor 2/c, denn c>0.",
+    "Setze sie in die normierte Zeitdifferenz ein und kürze 2/c. Übrig bleibt B/W. Positive Längen und ein nichtleeres Profil machen dies zu einem gewöhnlichen gewichteten Mittel."
+  ],
+  "scopeNote": "Die Lean-Gleichheit fordert hier keine Nichtleerheit oder positiven Längen. Bei W=0 greifen totalisierte Quotienten. Die Mittelwertdeutung im Plot setzt W>0 voraus.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "w(β)=1/(1−β²), c ist die Signalgeschwindigkeit. ℓ bezeichnet die Segmentlänge, β das dimensionslose Geschwindigkeitsprofil. Die Regler zeigen ausgewählte Fälle der Lean-Aussage. Die Lean-Gleichheit fordert hier keine Nichtleerheit oder positiven Längen. Bei W=0 greifen totalisierte Quotienten. Die Mittelwertdeutung im Plot setzt W>0 voraus.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/traversal-betaeff_eq_weighted_avg-2728e30d29.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T09:34:37.876391+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/traversal-betaeff_eq_weighted_avg-2728e30d29.md",
+    "goldSet": "data/proof-atlas/review/traversal-betaeff_eq_weighted_avg-2728e30d29.csv"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "harmonic_time_sub_rest_eq_variance-61a76799db",
+  "fullName": "SSZ.V26.harmonic_time_sub_rest_eq_variance",
+  "sourceCommit": "097b3d661fdf952719bcd686c99d9fe80deef0a0",
+  "sourceHash": "4305150ed382c3f4",
+  "fullSourceSha256": "4305150ed382c3f4b9c51564b6c8ab9ed5d4b60451e986a7e0f165c7f58608a0",
+  "detailPage": {
+    "path": "proofs/traversal-harmonic_time_sub_rest_eq_variance-61a76799db.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/traversal-harmonic_time_sub_rest_eq_variance-61a76799db.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/traversal-harmonic_time_sub_rest_eq_variance-61a76799db.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Wie viel länger ist das harmonische Zeitmittel als die Ruhezeit? Das Diagramm zeigt die beiden lokalen Streuungsbeiträge und die unabhängig aus den Umlaufzeiten berechnete Differenz. Die Parameter u,v gehören zu je 1 m bei c=1 m/s.",
+  "derivation": [
+    "Setze Wᵢ=ℓᵢ/(1−βᵢ²), W=ΣWᵢ und d=βeff=ΣWᵢβᵢ/W. Für ein nichtleeres stationäres Profil mit positiven Längen, c>0 und −1<βᵢ<1 ist W positiv. Aus Wᵢ(1−βᵢ²)=ℓᵢ folgt L=W−ΣWᵢβᵢ².",
+    "Die harmonische Zeit erfüllt cTₕ=W(1−d²). Subtrahiere L und erhalte cTₕ−L=ΣWᵢβᵢ²−Wd².",
+    "Entwickle ΣWᵢ(βᵢ−d)². Der gemischte Term ist −2dΣWᵢβᵢ=−2Wd². Zusammen mit Wd² bleibt genau der vorherige Ausdruck. Division durch c liefert die Zeitdifferenz."
+  ],
+  "scopeNote": "Die Summe ist durch c skaliert und hat die Einheit Zeit. Eine dimensionslose gewichtete Varianz entsteht erst durch Normierung der Quadratsumme mit W. Die Formel fordert ein stationäres Profil.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "w(β)=1/(1−β²), c ist die Signalgeschwindigkeit. ℓ bezeichnet die Segmentlänge, β das dimensionslose Geschwindigkeitsprofil. Die Regler zeigen ausgewählte Fälle der Lean-Aussage. Die Summe ist durch c skaliert und hat die Einheit Zeit. Eine dimensionslose gewichtete Varianz entsteht erst durch Normierung der Quadratsumme mit W. Die Formel fordert ein stationäres Profil.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/traversal-harmonic_time_sub_rest_eq_variance-61a76799db.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T09:34:37.878050+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/traversal-harmonic_time_sub_rest_eq_variance-61a76799db.md",
+    "goldSet": "data/proof-atlas/review/traversal-harmonic_time_sub_rest_eq_variance-61a76799db.csv"
+  }
+}

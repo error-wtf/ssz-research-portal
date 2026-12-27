@@ -1,0 +1,45 @@
+{
+  "id": "segtplus_add_segtminus-69e224e258",
+  "fullName": "SSZ.V26.segTPlus_add_segTMinus",
+  "sourceCommit": "097b3d661fdf952719bcd686c99d9fe80deef0a0",
+  "sourceHash": "4305150ed382c3f4",
+  "fullSourceSha256": "4305150ed382c3f4b9c51564b6c8ab9ed5d4b60451e986a7e0f165c7f58608a0",
+  "detailPage": {
+    "path": "proofs/traversal-segtplus_add_segtminus-69e224e258.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/traversal-segtplus_add_segtminus-69e224e258.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/traversal-segtplus_add_segtminus-69e224e258.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der gemeinsame Anteil der Laufzeiten enthält genau die gewichtete Länge W. Die Grafik vergleicht zwei Abschnitte von je 1 m mit β-Werten u und v. Der Regler c misst die Signalgeschwindigkeit in m/s.",
+  "derivation": [
+    "Fasse die beiden endlichen Summen segmentweise zusammen. Pro Abschnitt steht der Faktor ℓᵢ/c vor der Summe 1/(1−βᵢ)+1/(1+βᵢ).",
+    "Bei −1<βᵢ<1 ergibt diese Summe 2/(1−βᵢ²)=2w(βᵢ). Der lokale Beitrag ist also 2ℓᵢw(βᵢ)/c.",
+    "Klammere das gemeinsame 2/c aus der Summe aus. Der Rest ist genau W=Σℓᵢw(βᵢ)."
+  ],
+  "scopeNote": "Für die algebraische Zerlegung genügen c≠0 und die lokalen Betragsschranken. Die Zeitinterpretation der Grafik verwendet positive Längen und c>0.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "w(β)=1/(1−β²), c ist die Signalgeschwindigkeit. ℓ bezeichnet die Segmentlänge, β das dimensionslose Geschwindigkeitsprofil. Die Regler zeigen ausgewählte Fälle der Lean-Aussage. Für die algebraische Zerlegung genügen c≠0 und die lokalen Betragsschranken. Die Zeitinterpretation der Grafik verwendet positive Längen und c>0.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/traversal-segtplus_add_segtminus-69e224e258.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T09:34:37.872872+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/traversal-segtplus_add_segtminus-69e224e258.md",
+    "goldSet": "data/proof-atlas/review/traversal-segtplus_add_segtminus-69e224e258.csv"
+  }
+}

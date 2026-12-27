@@ -188,7 +188,7 @@ def main() -> int:
         "declarations": declarations,
         "scopeNote": (
             "Der Vergleich regeneriert den eigenen Lean-Bestand aus eigen/, forschung/, projekte/ "
-            "und allen nummerierten Revisionen unter docs/rh-green-vN/ "
+            "und allen nummerierten Revisionen unter docs/rh-green-vN/, docs/rh-green-vN-bM/ und docs/ssz-vN/ "
             "in einem frischen Ausgabeverzeichnis. Commit- und URL-Felder werden bei bestehenden "
             "Deklarationen nicht als inhaltliche Änderung gewertet; Hashes, Zeilen, Typen, Status, "
             "Signaturen und Abhängigkeiten schon. Indexabdeckung ist keine individuelle mathematische "

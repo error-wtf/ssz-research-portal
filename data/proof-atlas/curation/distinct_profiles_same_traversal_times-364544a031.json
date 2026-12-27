@@ -1,0 +1,45 @@
+{
+  "id": "distinct_profiles_same_traversal_times-364544a031",
+  "fullName": "SSZ.V26.distinct_profiles_same_traversal_times",
+  "sourceCommit": "097b3d661fdf952719bcd686c99d9fe80deef0a0",
+  "sourceHash": "4305150ed382c3f4",
+  "fullSourceSha256": "4305150ed382c3f4b9c51564b6c8ab9ed5d4b60451e986a7e0f165c7f58608a0",
+  "detailPage": {
+    "path": "proofs/traversal-distinct_profiles_same_traversal_times-364544a031.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/traversal-distinct_profiles_same_traversal_times-364544a031.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/traversal-distinct_profiles_same_traversal_times-364544a031.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die gewöhnliche Summation bemerkt keinen Tausch zweier gleich langer Segmente. Der Regler h gibt b>0 vor. Beide Abschnitte sind 1 m lang und c ist die Signalgeschwindigkeit in m/s. Die Grafik zeigt die unterschiedlichen ersten Teilzeiten und den gemeinsamen positiven Umlauf.",
+  "derivation": [
+    "Vergleiche die Profile am Index null. Gleichheit würde b=−b und damit b=0 erzwingen. Für b≠0 sind die beiden Funktionen auf den Indizes verschieden.",
+    "In positiver Richtung sind die Einzelzeiten 1/(c(1−b)) und 1/(c(1+b)). Im zweiten Profil stehen dieselben beiden Zahlen in umgekehrter Reihenfolge. Die Summe bleibt gleich.",
+    "In der Gegenrichtung vertauschen sich die Vorzeichen in den Nennern. Erneut unterscheiden sich die Summen nur in der Reihenfolge. Beide Messwerte stimmen somit gleichzeitig überein."
+  ],
+  "scopeNote": "Für den algebraischen Tausch setzt Lean nur b≠0 voraus. Der Plot verlangt zusätzlich c>0 und b<1 für physikalische Laufzeiten. Die Nicht-Eindeutigkeit betrifft die Reihenfolge der lokalen Werte.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "w(β)=1/(1−β²), c ist die Signalgeschwindigkeit. ℓ bezeichnet die Segmentlänge, β das dimensionslose Geschwindigkeitsprofil. Die Regler zeigen ausgewählte Fälle der Lean-Aussage. Für den algebraischen Tausch setzt Lean nur b≠0 voraus. Der Plot verlangt zusätzlich c>0 und b<1 für physikalische Laufzeiten. Die Nicht-Eindeutigkeit betrifft die Reihenfolge der lokalen Werte.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/traversal-distinct_profiles_same_traversal_times-364544a031.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T09:34:37.880118+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/traversal-distinct_profiles_same_traversal_times-364544a031.md",
+    "goldSet": "data/proof-atlas/review/traversal-distinct_profiles_same_traversal_times-364544a031.csv"
+  }
+}

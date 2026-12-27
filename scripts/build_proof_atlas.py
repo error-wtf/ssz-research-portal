@@ -19,15 +19,15 @@ PORTAL = Path(__file__).resolve().parent.parent
 OUT = PORTAL / "data" / "proof-atlas"
 
 def own_source_roots(repo: Path) -> list[str]:
-    """Include numbered Green revisions in the checkout and at HEAD, even after local deletion."""
+    """Include numbered Green and SSZ revisions in the checkout and at HEAD, even after local deletion."""
     tracked = subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "-d", "--name-only", "HEAD", "docs/"],
         text=True,
     ).splitlines()
-    present = [path.relative_to(repo).as_posix() for path in (repo / "docs").glob("rh-green-v*")
+    present = [path.relative_to(repo).as_posix() for path in (repo / "docs").glob("*-v*")
                if path.is_dir() and not path.is_symlink()]
     revisions = sorted(path for path in set(tracked + present)
-                       if re.fullmatch(r"docs/rh-green-v[0-9]+", path))
+                       if re.fullmatch(r"docs/(?:rh-green|ssz)-v[0-9]+(?:-b[0-9]+)?", path))
     return ["eigen", "forschung", "projekte", *revisions]
 
 
@@ -343,7 +343,7 @@ def legacy_main() -> None:
                 if k:
                     quittung_mods[k] = entry
 
-    # Collect ALL own Lean files across eigen/, forschung/, projekte/, and numbered Green revisions (excluding third-party/ & quellen/)
+    # Collect ALL own Lean files across eigen/, forschung/, projekte/, and numbered Green and SSZ revisions (excluding third-party/ & quellen/)
     lean_paths: list[Path] = []
     for root_name in own_source_roots(BEWEISE):
         root_dir = BEWEISE / root_name

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
   <script defer src="assets/js/site.js?v=20261222.3"></script>
   <style>
-    .prov-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .prov-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
     .prov-figure { margin: 0; border: 1px solid var(--border, rgba(128,128,128,0.28)); border-radius: 12px; overflow: hidden; background: var(--surface, rgba(128,128,128,0.06)); }
     .prov-figure img { display: block; width: 100%; height: auto; }
     .prov-figure figcaption { padding: 0.9rem 1rem; font-size: 0.9rem; line-height: 1.5; }
@@ -18,6 +18,8 @@
     .prov-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     .prov-table th, .prov-table td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border, rgba(128,128,128,0.25)); vertical-align: top; }
     .prov-note { border-left: 3px solid currentColor; padding: 0.75rem 1rem; margin: 1rem 0; background: var(--surface, rgba(128,128,128,0.06)); border-radius: 0 8px 8px 0; }
+    .hero > div, .hero .button { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+    #gespraechsrueckblick { scroll-margin-top: 6rem; }
   </style>
 </head>
 <body>
@@ -53,12 +55,13 @@
 
   <header class="hero">
     <div>
-      <span class="eyebrow">Stand: 27. Dezember 2026 · error-wtf/beweise@53fd8b2</span>
+      <span class="eyebrow">Stand: 27. Dezember 2026 · error-wtf/beweise@270dffc</span>
       <h1>Scientific Provenance, Originality and<br><span class="gradient-text">Human Authorship — Carmen &amp; Lino Casu</span></h1>
-      <p class="lead">Vollständige, überprüfbare Dokumentation der menschlichen Urheberschaft von <strong>Carmen Casu</strong> (historisch auch <em>Carmen Wrede</em>) und <strong>Lino Casu</strong>, klarer KI-Assistenzrollen, der primären Git-Chronologie seit 2025, des sachlichen Vergleichs mit <code>openai/math</code> sowie der strikten Trennung zwischen dem gültigen Hybridabschluss (<code>55e7c15</code>) und streng offenen eigenständigen RH-Verpflichtungen (<code>(PT)</code> und CM-Theta).</p>
+      <p class="lead">Dokumentation der menschlichen Urheberschaft von <strong>Carmen Casu</strong> (historisch auch <em>Carmen Wrede</em>) und <strong>Lino Casu</strong>, klarer KI-Assistenzrollen, der primären Git-Chronologie seit 2025, des sachlichen Vergleichs mit <code>openai/math</code> sowie der strikten Trennung zwischen dem gültigen Hybridabschluss (<code>55e7c15</code>) und streng offenen eigenständigen RH-Verpflichtungen (<code>(PT)</code> und CM-Theta).</p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/error-wtf/beweise/tree/53fd8b24060bd04a2a885128c886183cee5845b1" target="_blank" rel="noopener">beweise @ B10 (53fd8b2)</a>
-        <a class="button" href="https://github.com/error-wtf/beweise/blob/53fd8b24060bd04a2a885128c886183cee5845b1/PROVENANCE_AND_AUTHORSHIP.md" target="_blank" rel="noopener">PROVENANCE_AND_AUTHORSHIP.md</a>
+        <a class="button" href="#gespraechsrueckblick">Gesprächsrückblick</a>
+        <a class="button primary" href="https://github.com/error-wtf/beweise/tree/270dffc5318b0291b39569ee4962313de9c57c18" target="_blank" rel="noopener">beweise @ 270dffc</a>
+        <a class="button" href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/PROVENANCE_AND_AUTHORSHIP.md" target="_blank" rel="noopener">Autorenschaft</a>
         <a class="button" href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a>
         <a class="button" href="proof-atlas.html">Proof Atlas</a>
         <a class="button" href="rh-proof-candidate.html">Riemann-Zeta candidate</a>
@@ -115,7 +118,7 @@
   <section class="section">
     <h2>3. Provenienz-Galerie (deduplizierte ChatGPT-Gesprächsauszüge)</h2>
     <div class="prov-note">
-      <strong>Datenschutz-, Deduplizierungs- &amp; Beweisgrenzenvermerk:</strong> Die drei Bilder wurden byte-identisch dedupliziert und unverändert ohne Schwärzungen (0 Pixel verändert) veröffentlicht — sie enthalten keine E-Mail-Adressen, Konto-IDs, Zugangsdaten, privaten URLs oder Adressdaten. Sie enthalten jedoch <strong>keine eingebetteten Server-Zeitstempel oder Kontoköpfe</strong>. Aussagen eines KI-Assistenten sind kein eigenständiger Primärbeweis für zeitliche Priorität vor dem 24.11.2026 und kein Nachweis einer Übernahme durch Dritte.
+      <strong>Datenschutz-, Deduplizierungs- &amp; Beweisgrenzenvermerk:</strong> Die ersten drei Bilder wurden byte-identisch dedupliziert und unverändert ohne Schwärzungen (0 Pixel verändert) veröffentlicht — sie enthalten keine E-Mail-Adressen, Konto-IDs, Zugangsdaten, privaten URLs oder Adressdaten. Sie enthalten jedoch <strong>keine eingebetteten Server-Zeitstempel oder Kontoköpfe</strong>. Aussagen eines KI-Assistenten sind kein eigenständiger Primärbeweis für zeitliche Priorität vor dem 24.11.2026 und kein Nachweis einer Übernahme durch Dritte.
     </div>
     <div class="prov-gallery">
       <figure class="prov-figure">
@@ -138,6 +141,25 @@
 
   <section class="section">
     <h2>4. Wissenschaftliche Chronologie seit 2025</h2>
+    <h3 id="gespraechsrueckblick">Wie früh taucht der Primzahlphasentorus auf?</h3>
+    <p>Der Gesprächsrückblick nennt den <strong>4. Oktober 2026</strong> für den Primzahlphasentorus, logarithmische Primzahlfrequenzen, Zeta-Phasoren und eine Visualisierung. Die Lean-Commits vom 18. und 19. Dezember dokumentieren die spätere Formalisierung. Aus ihnen lässt sich der Beginn der Ideenentwicklung nicht ablesen.</p>
+    <p>Die Antwort führt Carmen und Lino Casus geometrische Arbeit an Zeta-Nullstellen auf Februar 2025 zurück. Für März und April 2026 nennt sie Torusspiralen und Tensoren. Der mittlere Ausschnitt zeigt, wie die Zerlegung von log n in Primzahlbeiträge mit der Phase von n<sup>−s</sup> zusammenhängt.</p>
+    <div class="prov-note">Die drei überlappenden Ausschnitte geben eine rückblickende KI-Antwort wieder. Originalnachrichten aus Oktober fehlen teilweise. Die Bilder allein belegen weder die Gesprächsdaten noch eine wissenschaftliche Priorität oder eine Übernahme durch OpenAI. <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/OPENAI_MATH_COMPARISON.md">Chronologie und Formeln im Beweisarchiv</a></div>
+    <div class="prov-gallery">
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-04-chronologie.png"><img src="assets/provenance/chatgpt-excerpt-04-chronologie.png" alt="Gesprächschronologie von Februar 2025 bis Dezember 2026" loading="lazy"></a>
+        <figcaption><strong>Auszug 4</strong> · Gesprächschronologie von Februar 2025 bis Dezember 2026<code class="prov-hash">SHA-256: 7035bffaefdf6d60690c70b2b70a2471d5d6f8c0dc3c564641dbf0af0bf4788d</code></figcaption>
+      </figure>
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-05-formeln.png"><img src="assets/provenance/chatgpt-excerpt-05-formeln.png" alt="Oktober 2026 – Phasoren, Primfaktorzerlegung und Visualisierung" loading="lazy"></a>
+        <figcaption><strong>Auszug 5</strong> · Oktober 2026 – Phasoren, Primfaktorzerlegung und Visualisierung<code class="prov-hash">SHA-256: 7df7cbbfe137468db98ade28a5a0bcfb7757270ba90d1480c2d3ca7ac2c8e49c</code></figcaption>
+      </figure>
+      <figure class="prov-figure">
+        <a href="assets/provenance/chatgpt-excerpt-06-grenzen.png"><img src="assets/provenance/chatgpt-excerpt-06-grenzen.png" alt="Forschungsthemen und Lücken in den Originalnachrichten" loading="lazy"></a>
+        <figcaption><strong>Auszug 6</strong> · Forschungsthemen und Lücken in den Originalnachrichten<code class="prov-hash">SHA-256: 0ef5f52a8084535def1946620b5004437924591cf1798da1344cc48f8feb4f1f</code></figcaption>
+      </figure>
+    </div>
+    <h3>Dokumente und Versionsgeschichte</h3>
     <div class="prov-table-wrap">
       <table class="prov-table">
         <thead><tr><th>Datum</th><th>Quelle / Commit</th><th>Einordnung</th></tr></thead>
@@ -155,7 +177,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small">Vollständige Commit-Liste: <a href="https://github.com/error-wtf/beweise/blob/53fd8b24060bd04a2a885128c886183cee5845b1/RESEARCH_CHRONOLOGY.md" target="_blank" rel="noopener">RESEARCH_CHRONOLOGY.md</a>.</p>
+    <p class="small">Vollständige Commit-Liste: <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/RESEARCH_CHRONOLOGY.md" target="_blank" rel="noopener">RESEARCH_CHRONOLOGY.md</a>.</p>
   </section>
 
   <section class="section">
@@ -172,14 +194,14 @@
         </tbody>
       </table>
     </div>
-    <p class="small">Details: <a href="https://github.com/error-wtf/beweise/blob/53fd8b24060bd04a2a885128c886183cee5845b1/OPENAI_MATH_COMPARISON.md" target="_blank" rel="noopener">OPENAI_MATH_COMPARISON.md</a> · <a href="https://github.com/error-wtf/beweise/blob/53fd8b24060bd04a2a885128c886183cee5845b1/PRIORITY_AND_ORIGINALITY.md" target="_blank" rel="noopener">PRIORITY_AND_ORIGINALITY.md</a> · <a href="https://github.com/error-wtf/beweise/blob/53fd8b24060bd04a2a885128c886183cee5845b1/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
+    <p class="small">Details: <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/OPENAI_MATH_COMPARISON.md" target="_blank" rel="noopener">OPENAI_MATH_COMPARISON.md</a> · <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/PRIORITY_AND_ORIGINALITY.md" target="_blank" rel="noopener">PRIORITY_AND_ORIGINALITY.md</a> · <a href="https://github.com/error-wtf/beweise/blob/270dffc5318b0291b39569ee4962313de9c57c18/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-grid">
     <div><strong>Scientific Provenance</strong><p>Carmen Casu &amp; Lino Casu — human originators of their documented research ideas. AI systems serve strictly as assisting tools.</p></div>
-    <div><strong>Documentation</strong><p><a href="https://github.com/error-wtf/beweise/tree/53fd8b24060bd04a2a885128c886183cee5845b1" target="_blank" rel="noopener">beweise @ 53fd8b2</a><br><a href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a></p></div>
+    <div><strong>Documentation</strong><p><a href="https://github.com/error-wtf/beweise/tree/270dffc5318b0291b39569ee4962313de9c57c18" target="_blank" rel="noopener">beweise @ 53fd8b2</a><br><a href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a></p></div>
     <div><strong>Navigation</strong><p><a href="index.html">Overview</a><br><a href="proof-atlas.html">Proof Atlas</a><br><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a></p></div>
   </div>
 </footer>

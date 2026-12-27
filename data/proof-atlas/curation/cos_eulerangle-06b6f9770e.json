@@ -1,0 +1,45 @@
+{
+  "id": "cos_eulerangle-06b6f9770e",
+  "fullName": "SSZ.V26.Euler.cos_eulerAngle",
+  "sourceCommit": "92aa70f5974c283ca20c23e691fc04dbc6567740",
+  "sourceHash": "ebe158513f2ca8c4",
+  "fullSourceSha256": "ebe158513f2ca8c4209a1f49ca0b124b396a2c0ce929e925bee3cbcfd4815c9d",
+  "detailPage": {
+    "path": "proofs/cayley-cos_eulerangle-06b6f9770e.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/cayley-cos_eulerangle-06b6f9770e.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/cayley-cos_eulerangle-06b6f9770e.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die horizontale Kreiskoordinate kann trigonometrisch oder hyperbolisch berechnet werden. Der Regler eta ist die dimensionslose Rapidität, θ wird im Bogenmaß ausgewertet.",
+  "derivation": [
+    "Setze t=e^(−η) und θ=2 arctan t. Die Doppelwinkelformel ergibt cos θ=2 cos²(arctan t)−1.",
+    "Mit cos(arctan t)=1/√(1+t²) vereinfacht sich der Ausdruck zu (1−t²)/(1+t²).",
+    "Multipliziere Zähler und Nenner mit e^η. Dann erhält man (e^η−e^(−η))/(e^η+e^(−η))=tanh η."
+  ],
+  "scopeNote": "Die Identität ist an die vorgegebene Winkelabbildung gebunden. Der Kosinus eines frei gewählten räumlichen Winkels liefert nicht allgemein die Rapiditätsfunktion.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Die waagerechte Achse gehört zum ersten Regler. Winkel sind im Bogenmaß angegeben. β=tanh η, D=1/cosh η und θ=2 arctan(exp(−η)). Die Identität ist an die vorgegebene Winkelabbildung gebunden. Der Kosinus eines frei gewählten räumlichen Winkels liefert nicht allgemein die Rapiditätsfunktion.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/cayley-cos_eulerangle-06b6f9770e.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T07:37:38.157207+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/cayley-cos_eulerangle-06b6f9770e.md",
+    "goldSet": "data/proof-atlas/review/cayley-cos_eulerangle-06b6f9770e.csv"
+  }
+}

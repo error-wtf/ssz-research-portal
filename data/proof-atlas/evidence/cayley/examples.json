@@ -1,0 +1,505 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-27T07:37:38.225186+00:00",
+  "python": "3.14.11",
+  "sourceSha256": "ebe158513f2ca8c4209a1f49ca0b124b396a2c0ce929e925bee3cbcfd4815c9d",
+  "scriptSha256": "63c4b0e63b8a413b50494a8ead2f7e2426dfc0037f23b122e1ae90787f3b9ab6",
+  "inputs": {
+    "times": [
+      0.001,
+      0.125,
+      0.5,
+      1,
+      3,
+      4,
+      19,
+      100
+    ],
+    "ratios": [
+      -1000,
+      -4,
+      -1,
+      -0.125,
+      0,
+      0.001,
+      0.25,
+      1,
+      1.618033988749895,
+      2,
+      5,
+      1000
+    ],
+    "etas": [
+      -7,
+      -2,
+      -0.6931471805599453,
+      -0.01,
+      0,
+      0.01,
+      0.48121182505960347,
+      0.6931471805599453,
+      3,
+      7
+    ],
+    "betas": [
+      -0.999,
+      -0.9,
+      -0.6,
+      -0.25,
+      0,
+      0.25,
+      0.6,
+      0.9,
+      0.999
+    ],
+    "angles": [
+      0.001,
+      0.39269908169872414,
+      0.7853981633974483,
+      1.5707963267948966,
+      2,
+      2.6179938779914944,
+      3.1405926535897932
+    ],
+    "curve": [
+      -6.283185307179586,
+      -3.141592653589793,
+      -1,
+      -0.1,
+      0,
+      1.5707963267948966,
+      3.141592653589793,
+      6.283185307179586,
+      12.566370614359172
+    ],
+    "radii": [
+      -1,
+      0,
+      0.01,
+      1,
+      3
+    ],
+    "vectors": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        2,
+        -3
+      ]
+    ],
+    "scaledTolerance": 1e-11,
+    "scaledDerivativeTolerance": 1e-08,
+    "derivative": "5-point central, h=0.0005 in eta, h=0.0005*(1-abs(b)) in beta"
+  },
+  "scope": "Numerical probes only. Five-point derivatives and sampled injectivity are not universal proofs.",
+  "results": {
+    "beta": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "clockD": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "ratioQ": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 3.891802844472397e-16,
+      "failures": []
+    },
+    "scaleT": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 4.2632564145605995e-16,
+      "failures": []
+    },
+    "rapidity": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 7,
+      "maxScaledError": 5.551115123125783e-17,
+      "failures": []
+    },
+    "eulerAngle": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 1.404637805461486e-16,
+      "failures": []
+    },
+    "cayleyZ": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 12,
+      "maxScaledError": 1.2412670766236366e-16,
+      "failures": []
+    },
+    "invCayley": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 7,
+      "maxScaledError": 5.404078527289245e-17,
+      "failures": []
+    },
+    "eulerZ": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 3.1401849173675503e-16,
+      "failures": []
+    },
+    "beta_sq_add_clockD_sq": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 3.3306690738754696e-16,
+      "failures": []
+    },
+    "ratioQ_pos": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "scaleT_pos": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "beta_eq_ratioQ": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "clockD_eq_ratioQ": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "scale_mul_ratioQ": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "scale_div_ratioQ": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 1.8698493046318425e-16,
+      "failures": []
+    },
+    "eulerZ_eq_cayleyZ": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 64,
+      "maxScaledError": 2.2887833992611187e-16,
+      "failures": []
+    },
+    "invCayley_cayleyZ": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 12,
+      "maxScaledError": 5.633731328669178e-15,
+      "failures": []
+    },
+    "cayleyZ_norm_eq_one": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 12,
+      "maxScaledError": 1.1102230246251565e-16,
+      "failures": []
+    },
+    "cayleyZ_im_pos": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 7,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "eulerAngle_mem_Ioo": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "cos_eulerAngle": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 1.7694179454963432e-16,
+      "failures": []
+    },
+    "sin_eulerAngle": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 1.732555071631836e-16,
+      "failures": []
+    },
+    "exp_I_eulerAngle": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 2.235640653646888e-16,
+      "failures": []
+    },
+    "eulerAngle_neg": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "cot_half_eulerAngle": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 2.220446049250313e-16,
+      "failures": []
+    },
+    "log_cot_half_eulerAngle": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 1.3576441558273344e-14,
+      "failures": []
+    },
+    "timesEquivScaleRatio": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 128,
+      "maxScaledError": 1.4217791915866692e-14,
+      "failures": []
+    },
+    "ratioEquivRapidity": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 17,
+      "maxScaledError": 2.2737367544323206e-16,
+      "failures": []
+    },
+    "rapidityEquivEulerAngle": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 17,
+      "maxScaledError": 1.3576441558273344e-14,
+      "failures": []
+    },
+    "hasDerivAt_beta_rapidity": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 1.2580388120131403e-13,
+      "failures": []
+    },
+    "hasDerivAt_clockD_rapidity": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 4.669042930061096e-13,
+      "failures": []
+    },
+    "hasDerivAt_eulerAngle_rapidity": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 5.632222119245078e-13,
+      "failures": []
+    },
+    "hasDerivAt_eulerAngle_beta": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 9,
+      "maxScaledError": 1.1899778218480784e-10,
+      "failures": []
+    },
+    "hasDerivAt_rapidity_beta": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 9,
+      "maxScaledError": 1.2015156056577162e-10,
+      "failures": []
+    },
+    "hasDerivAt_clockD_beta": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 9,
+      "maxScaledError": 1.5610127509437492e-10,
+      "failures": []
+    },
+    "hasDerivAt_circle_invariant": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 7.771561172376096e-13,
+      "failures": []
+    },
+    "hasDerivAt_lightcone_invariant": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 3.1456319031046104e-13,
+      "failures": []
+    },
+    "genJ": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "genK": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "genJ_sq": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "genK_sq": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 5,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "genJ_not_similar_genK": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 1,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "complex_cos_I_mul": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 0.0,
+      "failures": []
+    },
+    "complex_sin_I_mul": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 10,
+      "maxScaledError": 0.0,
+      "failures": []
+    },
+    "goldenSpiral": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 45,
+      "maxScaledError": 6.049912216271929e-16,
+      "failures": []
+    },
+    "goldenSpiral_quarter": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 45,
+      "maxScaledError": 4.0299283711282993e-16,
+      "failures": []
+    },
+    "goldenSpiral_norm": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 27,
+      "maxScaledError": 1.5263478975618728e-16,
+      "failures": []
+    },
+    "unit_circle_proj_not_injective": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 9,
+      "maxScaledError": 2.482534153247273e-16,
+      "failures": []
+    },
+    "goldenSpiral_injective": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 108,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "golden_step_one": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 2,
+      "maxScaledError": 0.0,
+      "failures": []
+    },
+    "eulerComp": {
+      "kind": "def",
+      "module": "EulerSagnacController",
+      "checks": 49,
+      "maxScaledError": 1.937824289749755e-16,
+      "failures": []
+    },
+    "eulerComp_identity": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 7,
+      "maxScaledError": 1.4135798584282297e-16,
+      "failures": []
+    },
+    "eulerComp_inverse": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 7,
+      "maxScaledError": 7.788825019939546e-14,
+      "failures": []
+    },
+    "eulerComp_ne_add": {
+      "kind": "theorem",
+      "module": "EulerSagnacController",
+      "checks": 1,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "zero ratio violates open half circle": true,
+    "negative ratio lies below the real axis": true,
+    "zero radius collapses the spiral": true,
+    "endpoint beta has no finite inverse slope": true,
+    "swapping times changes recovered beta sign": true,
+    "ordinary angle addition fails at identity": true,
+    "wrong inverse Cayley sign reverses ratio": true
+  }
+}

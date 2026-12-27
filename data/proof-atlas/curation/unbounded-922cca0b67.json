@@ -1,0 +1,45 @@
+{
+  "id": "unbounded-922cca0b67",
+  "fullName": "SSZ.V33.unbounded",
+  "sourceCommit": "c3c4d249447b6cb53c40d53c247d14940136541c",
+  "sourceHash": "da9baa172e2ae3a2",
+  "fullSourceSha256": "da9baa172e2ae3a25271ccac0c87e70eeada7ce1fe4bc0049c8bba7527b5040d",
+  "detailPage": {
+    "path": "proofs/field-unbounded-922cca0b67.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/field-unbounded-922cca0b67.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/field-unbounded-922cca0b67.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die Grafik wählt a=0, M=2 und f(t)=ct+t². Die dimensionslosen Regler t und c zeigen die Funktion, die lineare Untergrenze und das Zielniveau.",
+  "derivation": [
+    "Betrachte g(t)=f(t)−ct. Für t≥a lautet die Ableitung g′(t)=f′(t)−c≥0. Daher ist g auf dieser Halbgeraden monoton wachsend im nichtstrikten Sinn.",
+    "Aus g(t)≥g(a) ergibt sich f(t)≥f(a)+c(t−a). Die rechte Seite wächst wegen c>0 unbegrenzt.",
+    "Wähle t größer als a und (M−f(a)+ca)/c. Dann liegt schon die lineare Untergrenze über M und damit auch f(t)."
+  ],
+  "scopeNote": "Eine bloß positive Ableitung ohne feste positive Untergrenze reicht nicht. Beispielsweise wächst 1−e^(−t) streng, bleibt aber unter eins. Das Diagramm zeigt nur einen endlichen Ausschnitt.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Der Fluss wird in der nach innen zunehmenden Variablen u betrachtet. Die genauen Voraussetzungen stehen im Lean-Typ. Eine bloß positive Ableitung ohne feste positive Untergrenze reicht nicht. Beispielsweise wächst 1−e^(−t) streng, bleibt aber unter eins. Das Diagramm zeigt nur einen endlichen Ausschnitt.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/field-unbounded-922cca0b67.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T12:45:19.949231+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/field-unbounded-922cca0b67.md",
+    "goldSet": "data/proof-atlas/review/field-unbounded-922cca0b67.csv"
+  }
+}

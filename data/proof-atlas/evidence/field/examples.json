@@ -1,0 +1,177 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-27T12:44:33.601186+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "V32Metric.lean": "63cda7233dd55f994d6a73f89678dd1a05a8a64c0a3e7fb2fe17321bad5688a1",
+    "V33Flow.lean": "da9baa172e2ae3a25271ccac0c87e70eeada7ce1fe4bc0049c8bba7527b5040d"
+  },
+  "scriptSha256": "af326c860b02461730ce34ed63ca8e88472de23e8406227005ced13e345e4c24",
+  "inputs": {
+    "lapses": [
+      "1/1000",
+      "1/4",
+      "1/2",
+      "1",
+      "2",
+      "25"
+    ],
+    "w": [
+      "-2",
+      "-1/4",
+      "-1/1000",
+      "0",
+      "1/1000",
+      "1/4",
+      "1/2",
+      "1",
+      "3"
+    ],
+    "q": [
+      "-1",
+      "0",
+      "1/4",
+      "1/2",
+      "2/3",
+      "666667/1000000",
+      "1",
+      "8/3",
+      "10"
+    ],
+    "b": [
+      "-100",
+      "-1",
+      "-1/4",
+      "0",
+      "1/3",
+      "1",
+      "10000"
+    ],
+    "times": [
+      -3,
+      -1,
+      0,
+      0.5,
+      1,
+      3,
+      7
+    ],
+    "levels": [
+      -10,
+      0,
+      1,
+      10,
+      10000
+    ],
+    "scaledTolerance": 1e-08,
+    "derivativeStep": 0.0005,
+    "derivative": "five-point central",
+    "slope": "q=A exp(t), b=0",
+    "barrier": "constant q<2/3, b=1/sqrt(2\u22123q), E=\u2212q\u00b2 exp(\u2212t), M=0",
+    "unbounded": "f(t)=c*t+(t-a)^3, c positive"
+  },
+  "scope": "Finite rational checks with floating derivatives on explicit scalar solutions. The slope and barrier probes do not establish global branch existence, a coupled solution, or universal bounds.",
+  "results": {
+    "reconstruction": {
+      "kind": "theorem",
+      "module": "V32Metric",
+      "checks": 6,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "areal_jet": {
+      "kind": "theorem",
+      "module": "V32Metric",
+      "checks": 9,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "isotropic_jet": {
+      "kind": "theorem",
+      "module": "V32Metric",
+      "checks": 9,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "perihelion_factors": {
+      "kind": "theorem",
+      "module": "V32Metric",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "flow": {
+      "kind": "def",
+      "module": "V33Flow",
+      "checks": 63,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "flux_reduction": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 63,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "log_rate": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 49,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "escape": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 35,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "slope": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 51,
+      "maxScaledError": 7.758586241618559e-13,
+      "failures": []
+    },
+    "unbounded": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 90,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "barrier": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 102,
+      "maxScaledError": 4.5334138657024173e-13,
+      "failures": []
+    },
+    "no_throat": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 24,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "curvature": {
+      "kind": "theorem",
+      "module": "V33Flow",
+      "checks": 1,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "negative lapse allows opposite sign reconstruction": true,
+    "dropping areal remainder fails at w=1": true,
+    "below the escape threshold flow may be negative": true,
+    "zero q and totalized division invalidate log rate at b=0": true,
+    "zero derivative lower bound permits bounded constant function": true,
+    "without energy bound q=exp(t) crosses threshold and E=exp(t) grows": true,
+    "strict no-throat inequality fails at equality": true,
+    "negative D reverses no-throat inequality at q=0": true
+  }
+}

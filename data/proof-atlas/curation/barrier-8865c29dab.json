@@ -1,0 +1,45 @@
+{
+  "id": "barrier-8865c29dab",
+  "fullName": "SSZ.V33.barrier",
+  "sourceCommit": "c3c4d249447b6cb53c40d53c247d14940136541c",
+  "sourceHash": "da9baa172e2ae3a2",
+  "fullSourceSha256": "da9baa172e2ae3a25271ccac0c87e70eeada7ce1fe4bc0049c8bba7527b5040d",
+  "detailPage": {
+    "path": "proofs/field-barrier-8865c29dab.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/field-barrier-8865c29dab.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/field-barrier-8865c29dab.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der Beweis nimmt eine Berührung der Schwelle an und erzwingt daraus unbeschränktes Energiewachstum. Der Plot illustriert die widersprechende Alternative mit b=0, q=(2/3)e^t und E(0)=0. t ist dimensionslos.",
+  "derivation": [
+    "Angenommen q(a)≥2/3. Dann wächst q streng. Wähle s>a und setze k=min(1,(3q(s)−2)/6)>0. Für t≥s gilt 1+b(t)²(3q(t)−2)≥k(1+6b(t)²), also q′(t)≥q(s)k>0.",
+    "Die positive Mindeststeigung erzwingt einen Zeitpunkt u mit q(u)>8/3. Danach gilt 3q−2≥6 und somit q′≥q. Für G=q²e^(−t) folgt G′=e^(−t)(2qq′−q²)≥G>0.",
+    "Daher ist E′(t)=G(t)≥G(u)>0 für t≥u. Erneut liefert die Mindeststeigung einen Zeitpunkt mit E(t)>M. Dieser Widerspruch schließt q(a)≥2/3 aus."
+  ],
+  "scopeNote": "Das Beispiel zeigt bewusst einen Verlauf ohne beschränkte Energie. Der formale Satz setzt die Ableitungsbeziehungen und eine globale obere Schranke voraus. Er behauptet keine Existenz einer Lösung mit diesen Eigenschaften.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Der Fluss wird in der nach innen zunehmenden Variablen u betrachtet. Die genauen Voraussetzungen stehen im Lean-Typ. Das Beispiel zeigt bewusst einen Verlauf ohne beschränkte Energie. Der formale Satz setzt die Ableitungsbeziehungen und eine globale obere Schranke voraus. Er behauptet keine Existenz einer Lösung mit diesen Eigenschaften.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/field-barrier-8865c29dab.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T12:45:19.949523+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/field-barrier-8865c29dab.md",
+    "goldSet": "data/proof-atlas/review/field-barrier-8865c29dab.csv"
+  }
+}

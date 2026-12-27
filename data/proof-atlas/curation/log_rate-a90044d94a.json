@@ -1,0 +1,45 @@
+{
+  "id": "log_rate-a90044d94a",
+  "fullName": "SSZ.V33.log_rate",
+  "sourceCommit": "c3c4d249447b6cb53c40d53c247d14940136541c",
+  "sourceHash": "da9baa172e2ae3a2",
+  "fullSourceSha256": "da9baa172e2ae3a25271ccac0c87e70eeada7ce1fe4bc0049c8bba7527b5040d",
+  "detailPage": {
+    "path": "proofs/field-log_rate-a90044d94a.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/field-log_rate-a90044d94a.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/field-log_rate-a90044d94a.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der dimensionslose Regler q bleibt positiv. Die Grafik zerlegt die Rate in den Anteil 1−q und das Verhältnis von Fluss zu q. Der Parameter b steuert die quadratische Korrektur.",
+  "derivation": [
+    "Setze F=q(1+b²(3q−2))/(1+6b²) ein. Wegen q>0 lässt sich q im Quotienten vollständig kürzen.",
+    "Erweitere 1−q mit dem positiven Nenner 1+6b². Der gesamte Zähler lautet (1−q)(1+6b²)+1+b²(3q−2).",
+    "Die konstanten Anteile ergeben 2−q. Der Koeffizient von b² ist 6−6q+3q−2=4−3q. Das liefert die rechte Seite."
+  ],
+  "scopeNote": "Bei q=0 wäre die Kürzung durch q nicht zulässig. Eine Interpretation als Ableitung eines Logarithmus erfordert zusätzlich die entsprechende Differentialgleichung.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Der Fluss wird in der nach innen zunehmenden Variablen u betrachtet. Die genauen Voraussetzungen stehen im Lean-Typ. Bei q=0 wäre die Kürzung durch q nicht zulässig. Eine Interpretation als Ableitung eines Logarithmus erfordert zusätzlich die entsprechende Differentialgleichung.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "evidence": "data/proof-atlas/review/field-log_rate-a90044d94a.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex-Review und Numerik-Agent, interne mathematische und numerische Gegenprüfung",
+    "checkedAt": "2026-12-27T12:45:19.948298+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/field-log_rate-a90044d94a.md",
+    "goldSet": "data/proof-atlas/review/field-log_rate-a90044d94a.csv"
+  }
+}

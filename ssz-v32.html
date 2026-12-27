@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V32 · Zwei Metriken im Schwachfeld</title><meta name="description" content="Gleiche Lichtablenkung erster Ordnung lässt verschiedene Periheldrehungen zu.">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
+<link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
+<script defer src="assets/js/site.js?v=20261222.3"></script>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<script defer src="assets/js/proof-page.js?v=20261222.4"></script>
+<script defer src="assets/js/critical-orbits.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · RESEARCH PORTAL</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html" aria-current="page">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tests.html">Tests</a>
+      <a href="reproducibility.html">Reproduce</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<main class="page" id="main"><header class="section"><p class="eyebrow">SSZ · V32 · Carmen Casu und Lino Casu</p>
+<h1>Zwei Metriken im Schwachfeld</h1><p class="lead">Gleiche Lichtablenkung erster Ordnung lässt verschiedene Periheldrehungen zu.</p><nav aria-label="Forschungsreihe"><a href="ssz-v31.html">V31</a> · <a href="ssz-v32.html">V32</a> · <a href="ssz-v33.html">V33</a> · <a href="ssz-v34.html">V34</a> · <a href="ssz-v35.html">V35</a> · <a href="weak-field.html#v32">Weak field</a></nav></header>
+<section class="section grid grid-2"><article class="card"><h2>Ausgangspunkt</h2><p>Für die areale Metrik mit Ξ = GM/(rc²) ist A = (1+Ξ)⁻². Der isotrope Radius ist ρ = r exp(−Ξ). In w = GM/(ρc²) lautet die Entwicklung A = 1 − 2w + 5w² + O(w³).</p><p>Unter minimaler Kopplung legen die M1-Materiegewichte eine positive Lapse D = exp(y) und den räumlichen Faktor D⁻² fest. Mit dem bedingten Fernfeld y = −w + O(w⁵) folgt A = 1 − 2w + 2w² + O(w³).</p></article>
+<article class="card"><h2>Was Lean prüft</h2><p>Vier Lean-Sätze prüfen die skalare Rekonstruktion, Polynomidentitäten und die beiden Perihelfaktoren. Die Wirkungsannahme und der Koordinatenwechsel sind analytische Schritte.</p><p><a href="https://github.com/error-wtf/beweise/blob/2da61bb7bfe4ce2f6cab3b60595762044cf8f294/docs/ssz-v32/kernel.jsonl">Kerneltypen und Axiome</a> · <a href="https://github.com/error-wtf/beweise/blob/2da61bb7bfe4ce2f6cab3b60595762044cf8f294/docs/ssz-v32/README.md">Herleitung</a></p></article></section>
+<section class="section card" id="profile" data-version="32"><h2>Quadratische Beiträge zu A</h2><p>Türkis zeigt 5w². Die gestrichelte Linie markiert 2w².</p>
+<svg width="100%" viewBox="0 0 640 258" role="img" aria-label="Quadratische Beiträge zu A über w">
+<path d="M52 30V218H600" fill="none" stroke="currentColor"/><g font-size="16" fill="currentColor"><text x="46" y="34" text-anchor="end">0,0125</text><text x="46" y="218" text-anchor="end">0</text><text x="52" y="245">0</text><text x="303" y="245">w</text><text x="600" y="245" text-anchor="end">0,05</text></g>
+<polyline id="line-a" fill="none" stroke="#0aaba4" stroke-width="3"/><polyline id="line-b" fill="none" stroke="#d88a21" stroke-dasharray="7 4" stroke-width="2"/>
+<line y1="30" y2="218" id="cursor" stroke="currentColor" opacity=".55"/><circle id="marker" r="6" fill="#d88a21"/></svg>
+<label for="position">w</label> <input type="range" id="position" min="0" step="1"> <button class="nav-button" id="focus-point">w = 0,02</button>
+<p><output for="position" id="values"></output></p><p id="interpretation"></p><small>Quadratische Terme der beiden Reihen in derselben Koordinate. Der große Bereich dient der Sichtbarkeit.</small></section>
+<section class="section"><h2>Einordnung</h2><p>Bei γ = 1 ergibt β = 5/2 im arealen Modell die Hälfte der ART-Periheldrehung. β = 1 ergibt im statischen isotropen M1-Modell den vollen führenden Term. Eine dynamische Theorie ist damit nicht festgelegt.</p><h2>Einzelprüfungen und Belege</h2><p class="notice"><a href="proofs/field-areal_jet-87a8765dc1.html">areal_jet</a> · <a href="proofs/field-isotropic_jet-7b335a504d.html">isotropic_jet</a> · <a href="proofs/field-perihelion_factors-fd86218fa4.html">perihelion_factors</a> · <a href="proofs/field-reconstruction-af1aa4c5b4.html">reconstruction</a></p><a href="proof-atlas.html">Zum Proof Atlas</a></section></main><footer class="footer"><div class="footer-inner">
+  <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
+  <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
+  <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>
+</div></footer></body></html>

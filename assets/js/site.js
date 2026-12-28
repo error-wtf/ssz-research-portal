@@ -1371,9 +1371,26 @@
   window.SSZFoundationChapters = allFoundationChapters;
   window.SSZTestLessons = testLessons;
   window.SSZExplainers = {ruleForFormula, symbolsFor, verificationFor, ruleForVisual, decorateExplanations};
-  const savedTheme = localStorage.getItem("ssz-theme");
-  if (savedTheme) root.dataset.theme = savedTheme;
-  if (localStorage.getItem("ssz-reviewer") === "true") root.dataset.reviewer = "true";
+  const themeMedia = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const readStoredTheme = () => {
+    try {
+      const value = localStorage.getItem("ssz-theme");
+      return value === "dark" || value === "light" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+  const writeStoredTheme = theme => {
+    try { localStorage.setItem("ssz-theme", theme); } catch { /* ignore blocked storage */ }
+  };
+  const applyTheme = theme => {
+    const next = theme === "dark" ? "dark" : "light";
+    root.dataset.theme = next;
+    root.style.colorScheme = next;
+    return next;
+  };
+  applyTheme(readStoredTheme() || (root.dataset.theme === "dark" || root.dataset.theme === "light" ? root.dataset.theme : (themeMedia && themeMedia.matches ? "dark" : "light")));
+  try { if (localStorage.getItem("ssz-reviewer") === "true") root.dataset.reviewer = "true"; } catch { /* ignore blocked storage */ }
 
   document.addEventListener("DOMContentLoaded", () => {
     const pathname = location.pathname;
@@ -1477,23 +1494,53 @@
       toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     });
 
-    document.querySelectorAll("[data-theme-toggle]").forEach(button => {
-      const syncEmbeddedThemes = () => document.querySelectorAll('iframe[src*="zeta_grid_map_animated"]').forEach(frame => {
-        frame.contentWindow?.postMessage({type: "ssz-theme", theme: root.dataset.theme}, "*");
-      });
-      document.querySelectorAll('iframe[src*="zeta_grid_map_animated"]').forEach(frame => frame.addEventListener("load", syncEmbeddedThemes, {once: true}));
-      button.addEventListener("click", () => {
-        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("ssz-theme", root.dataset.theme);
-        window.dispatchEvent(new CustomEvent("ssz-theme-change"));
-        syncEmbeddedThemes();
-      });
+    const syncEmbeddedThemes = () => document.querySelectorAll('iframe[src*="zeta_grid_map_animated"]').forEach(frame => {
+      frame.contentWindow?.postMessage({type: "ssz-theme", theme: root.dataset.theme}, "*");
     });
+    const syncThemeButtons = () => document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+      const dark = root.dataset.theme === "dark";
+      const label = dark ? "☀ Light" : "☾ Dark";
+      const aria = dark ? "Switch to light theme" : "Switch to dark theme";
+      if (button.textContent !== label) button.textContent = label;
+      if (button.getAttribute("aria-pressed") !== String(dark)) button.setAttribute("aria-pressed", String(dark));
+      if (button.getAttribute("aria-label") !== aria) button.setAttribute("aria-label", aria);
+      if (button.title !== aria) button.title = aria;
+    });
+    const setTheme = (theme, persist = true) => {
+      const next = applyTheme(theme);
+      if (persist) writeStoredTheme(next);
+      window.dispatchEvent(new CustomEvent("ssz-theme-change", {detail: {theme: next}}));
+      syncThemeButtons();
+      syncEmbeddedThemes();
+    };
+    window.SSZTheme = Object.freeze({setTheme, getTheme: () => root.dataset.theme, syncButtons: syncThemeButtons});
+    document.querySelectorAll('iframe[src*="zeta_grid_map_animated"]').forEach(frame => frame.addEventListener("load", syncEmbeddedThemes, {once: true}));
+    const bindThemeButtons = () => {
+      document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+        if (button.dataset.sszThemeBound === "true") return;
+        button.dataset.sszThemeBound = "true";
+        button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+      });
+      syncThemeButtons();
+    };
+    bindThemeButtons();
+    window.addEventListener("ssz-theme-change", syncThemeButtons);
+    window.addEventListener("storage", event => {
+      if (event.key === "ssz-theme" && (event.newValue === "dark" || event.newValue === "light")) {
+        setTheme(event.newValue, false);
+      }
+    });
+    if (themeMedia) {
+      const onThemeMediaChange = event => { if (!readStoredTheme()) setTheme(event.matches ? "dark" : "light", false); };
+      if (typeof themeMedia.addEventListener === "function") themeMedia.addEventListener("change", onThemeMediaChange);
+      else if (typeof themeMedia.addListener === "function") themeMedia.addListener(onThemeMediaChange);
+    }
     document.querySelectorAll("[data-reviewer-toggle]").forEach(button=>button.addEventListener("click",()=>{
       const enabled=root.dataset.reviewer!=="true";root.dataset.reviewer=String(enabled);
-      localStorage.setItem("ssz-reviewer",String(enabled));localStorage.setItem("ssz-reviewer-toggles",String(Number(localStorage.getItem("ssz-reviewer-toggles")||0)+1));button.textContent=enabled?"Reviewer: ON":"Reviewer: OFF";button.setAttribute("aria-pressed",String(enabled));renderReviewerPanel();
+      try { localStorage.setItem("ssz-reviewer",String(enabled));localStorage.setItem("ssz-reviewer-toggles",String(Number(localStorage.getItem("ssz-reviewer-toggles")||0)+1)); } catch {}
+      button.textContent=enabled?"Reviewer: ON":"Reviewer: OFF";button.setAttribute("aria-pressed",String(enabled));renderReviewerPanel();
     }));
-    function renderReviewerPanel(){let panel=document.getElementById("reviewer-panel");if(root.dataset.reviewer!=="true"){panel?.remove();return;}if(!panel){panel=document.createElement("aside");panel.id="reviewer-panel";panel.className="reviewer-panel";panel.setAttribute("aria-live","polite");document.body.append(panel);}const views=Number(localStorage.getItem("ssz-reviewer-views")||0)+1;localStorage.setItem("ssz-reviewer-views",String(views));panel.innerHTML=`<strong>Reviewer mode active</strong><span>Report scientific, code or provenance issues:</span><a href="mailto:mail@error.wtf?subject=SSZ%20Research%20Portal%20review">mail@error.wtf</a><small>Local browser statistics: ${views} reviewer-mode page activations · ${Number(localStorage.getItem("ssz-reviewer-toggles")||0)} toggles. No data is transmitted.</small>`;}
+    function renderReviewerPanel(){let panel=document.getElementById("reviewer-panel");if(root.dataset.reviewer!=="true"){panel?.remove();return;}if(!panel){panel=document.createElement("aside");panel.id="reviewer-panel";panel.className="reviewer-panel";panel.setAttribute("aria-live","polite");document.body.append(panel);}let views=0,toggles=0;try{views=Number(localStorage.getItem("ssz-reviewer-views")||0)+1;localStorage.setItem("ssz-reviewer-views",String(views));toggles=Number(localStorage.getItem("ssz-reviewer-toggles")||0);}catch{}panel.innerHTML=`<strong>Reviewer mode active</strong><span>Report scientific, code or provenance issues:</span><a href="mailto:mail@error.wtf?subject=SSZ%20Research%20Portal%20review">mail@error.wtf</a><small>Local browser statistics: ${views} reviewer-mode page activations · ${toggles} toggles. No data is transmitted.</small>`;}
     renderReviewerPanel();
 
     // Full-resolution research-archive images stay on the page and close via

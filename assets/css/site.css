@@ -1,5 +1,6 @@
 
 :root {
+  color-scheme: light;
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-2: #f1f5f9;
@@ -24,6 +25,7 @@
 .reviewer-priority { display:none; }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1120;
   --surface: #111827;
   --surface-2: #1e293b;
@@ -38,15 +40,34 @@
 }
 [data-theme="dark"] .button.primary,
 [data-theme="dark"] .button.primary:hover {
-  color: var(--bg);
-  background: var(--deep);
-  border-color: var(--deep);
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #3b82f6;
 }
 [data-theme="dark"] .button:not(.primary) {
   color: var(--text);
   background: var(--surface);
   border-color: var(--line);
 }
+[data-theme="dark"] .galactic-webgl {
+  background: linear-gradient(180deg, #0b1120, #111827);
+}
+[data-theme="dark"] .qm-cat-orbit {
+  color: #c4b5fd;
+  background: radial-gradient(circle, #1e1b4b 0 16%, transparent 17%), linear-gradient(135deg, rgba(167,139,250,.18), transparent 65%);
+}
+[data-theme="dark"] .qm-lab {
+  border-color: rgba(167,139,250,.38);
+  background: linear-gradient(135deg, rgba(124,58,237,.16), rgba(17,24,39,.92));
+}
+[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+.theme-toggle-btn, [data-theme-toggle] { white-space: nowrap; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
@@ -1028,6 +1049,22 @@ details li, details code, details a { overflow-wrap: anywhere; }
 .doc-cta-card.primary small,
 .doc-cta-card.primary .doc-cta-kicker {
   color: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+[data-theme="dark"] .notice-bar a[href="forschungsarchiv.html"],
+[data-theme="dark"] .notice-bar a[href="forschungsarchiv.html"]:hover,
+[data-theme="dark"] .notice-bar a[href="forschungsarchiv.html"]:focus-visible {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+[data-theme="dark"] .doc-cta-card.primary {
+  background: #1d4ed8;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+[data-theme="dark"] .doc-cta-card.primary small,
+[data-theme="dark"] .doc-cta-card.primary .doc-cta-kicker {
+  color: rgba(255, 255, 255, .88);
 }
 @media (max-width: 540px) {
   .notice-bar { padding: .7rem .8rem; gap: .45rem; }

@@ -17,3 +17,16 @@ PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis : RiemannHypothesis
   `HYBRID_PTATG_AUDIT axioms=[propext, Classical.choice, Quot.sound] extra=[] visited=208162 forbiddenHits=[] BAD=0`
   (zero occurrences of `HybridB4.hybrid_riemannHypothesis`, `New.grh`, `New.zeros_on_line`, `New.zeta_zeros_on_line`, `riemannHypothesis`, or `Challenge`).
 - **Dual-Nanoda replay (`4.9 GiB` export, SHA-256 `f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171`):** **`PASS_BOTH_NANODA_BINARIES`** (`nanoda_stdout_identical: true`, stdout SHA-256 `265f30f01d9b59433867bc66c502e6535417f5d0ee395efd80afb772c5b8fc30`; see `PTATG_HYBRID_DIRECT_CLOSURE_NANODA_REPORT.json`). No `.export`/`.olean`/`.pdf` files are uploaded to git.
+
+## Exported Arithmetic Producer (`PTATGHybridArithmeticProducer.lean`)
+Five theorems extracted with actual finite Vaughan back-transfer over `Finset` (**zero `hsplit` hypothesis**; Hybrid-dependent, NOT standalone):
+- `mertens_bound_of_hybrid`
+- `elemT_abs_bound_of_hybrid`
+- `a11_producer_of_hybrid`
+- `vaughan_core_pair_abs_bound_of_hybrid`
+- `vaughan_core_pair_producer_of_hybrid`
+
+- **Compile (`-DwarningAsError=true`) & `leanchecker`:** `PASS`
+- **Transitive audit (`hybrid_arithmetic_producer_compile_audit.txt`):** `PRODUCER_AUDIT visited=208144 forbiddenHits=[] BAD=0` (excludes `HybridB4.hybrid_riemannHypothesis`, `PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis`, `New.grh`, `New.zeros_on_line`, `New.zeta_zeros_on_line`, `riemannHypothesis`, `Challenge`).
+- **Dual-Nanoda replay (`4.9 GiB` export, SHA-256 `411cc4407e84315a788059b62f7921cbc26fb64d3fb5c37af785c287809303e6`):** **`PASS_BOTH_NANODA_BINARIES`** (`nanoda_stdout_identical: true`, stdout SHA-256 `deece33143c53ef4dd4155d2ea248610fde8c54081a216a23ebdf2655b503fe7`; see `PTATG_HYBRID_ARITHMETIC_PRODUCER_NANODA_REPORT.json`).
+

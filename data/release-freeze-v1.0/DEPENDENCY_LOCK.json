@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0.0",
+  "release_tag": "rh-hybrid-ptatg-v1.0",
+  "generated_utc": "2026-12-28T17:00:38Z",
+  "repositories": {
+    "beweise": {
+      "url": "https://github.com/error-wtf/beweise",
+      "base_freeze_tag": "rh-hybrid-ptatg-v1.0-base",
+      "base_freeze_commit": "6cdb37e637b0aa0553bd5ee9ce0ee2f0753de940",
+      "license": "Anti-Capitalist Software License v1.4"
+    },
+    "ssz_research_portal": {
+      "url": "https://github.com/error-wtf/ssz-research-portal",
+      "base_freeze_tag": "rh-hybrid-ptatg-v1.0-base",
+      "base_freeze_commit": "bacd2dbe3912fbc63c5f46fc7a7e0e1195e600f6",
+      "license": "SEE-LICENSE-IN-LICENSE_INFORMATION.md"
+    },
+    "grh_compact_external": {
+      "url": "https://github.com/lsernau/grh-lean",
+      "subdir": "grh-compact",
+      "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "license": "Apache-2.0",
+      "original_proof_author": "Levent Alp\u00f6ge (rewriting copyright 2026 Anthropic, PBC, with Claude)",
+      "lean_toolchain": "leanprover/lean4:v4.35.0"
+    }
+  },
+  "toolchain_and_checkers": {
+    "lean": {
+      "version": "4.35.0",
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "bytes": 9024
+    },
+    "leanchecker": {
+      "version": "4.35.0",
+      "sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "bytes": 59656
+    },
+    "leanexport": {
+      "version": "4.35.0",
+      "sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "bytes": 700728
+    },
+    "nanoda_1": {
+      "role": "toolchain_v4.35.0_nanoda_bin",
+      "sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+      "bytes": 1339280
+    },
+    "nanoda_2": {
+      "role": "independent_ssz_v37_nanoda_bin",
+      "sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35",
+      "bytes": 1370488
+    }
+  },
+  "mathlib_and_lake_packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "license": "MIT"
+    }
+  ],
+  "module_origins": {
+    "PTATGLiouvilleParityTensor": "error-wtf/beweise:docs/ptatg-bridge/PTATGLiouvilleParityTensor.lean",
+    "PTATGCoupledPairAndPlateaus": "error-wtf/beweise:docs/ptatg-bridge/PTATGCoupledPairAndPlateaus.lean",
+    "PTATGKernelAndHybridBridge": "error-wtf/beweise:docs/ptatg-bridge/PTATGKernelAndHybridBridge.lean",
+    "PTATGLittlewoodPerron": "error-wtf/beweise:docs/ptatg-bridge/PTATGLittlewoodPerron.lean",
+    "PTATGPerronAndZetaLog": "error-wtf/beweise:docs/ptatg-bridge/PTATGPerronAndZetaLog.lean",
+    "PTATGPerronClosure": "error-wtf/beweise:docs/ptatg-bridge/PTATGPerronClosure.lean",
+    "ElementaryMellinKernel": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElementaryMellinKernel.lean",
+    "LandauLaplace": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/LandauLaplace.lean",
+    "LandauTaylorDirect": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/LandauTaylorDirect.lean",
+    "FiniteTaylorContinuation": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/FiniteTaylorContinuation.lean",
+    "ZetaPoleFactor": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaPoleFactor.lean",
+    "ZetaRealNonvanishing": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaRealNonvanishing.lean",
+    "EtaHolomorphicExtension": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/EtaHolomorphicExtension.lean",
+    "ElemMellinDirichlet": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemMellinDirichlet.lean",
+    "ElemLaplaceIdentity": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemLaplaceIdentity.lean",
+    "ElemLaplaceSwap": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemLaplaceSwap.lean",
+    "A11DirectClosure": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/A11DirectClosure.lean",
+    "ElemArithmeticReduction": "error-wtf/beweise:forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElemArithmeticReduction.lean",
+    "HybridAdapter18480": "error-wtf/beweise:docs/rh-green-v11-b4/hybrid/HybridAdapter18480.lean",
+    "PTATGHybridDirectClosure": "error-wtf/beweise:docs/ptatg-hybrid-bridge/PTATGHybridDirectClosure.lean",
+    "PTATGHybridArithmeticProducer": "error-wtf/beweise:docs/ptatg-hybrid-bridge/PTATGHybridArithmeticProducer.lean"
+  },
+  "module_sha256": {
+    "PTATGLiouvilleParityTensor.lean": "e5f38a3e82772054ed6e6412817d0b930fe9d8e24a978f4561a33c43ac77d657",
+    "PTATGCoupledPairAndPlateaus.lean": "2aaa201fe219dcd7bb1bc3d0ed82147adf85e93db0760e65f374f837ad498c00",
+    "PTATGKernelAndHybridBridge.lean": "418476f653232b72bc916317a03ed8ca1fb4f62851646783c3935e98036341c0",
+    "PTATGLittlewoodPerron.lean": "c28c96029a023336d0badd1585d1a46f16416d0a9613602db5ebcea1a5fdd26a",
+    "PTATGPerronAndZetaLog.lean": "19b79fe4044c261b08f36cc360815227af8b4dac8feb1944be6ae848e5cf29ae",
+    "PTATGPerronClosure.lean": "14385ff6a1555a1c7e0443293ffc179999d380297ae9ff4ad73467e2af1099b7",
+    "ElementaryMellinKernel.lean": "50b32ac98a5bf130e99190610930c712a9ef47d5cfe4df45c0d6d94663288d74",
+    "LandauLaplace.lean": "44bbf957d2be70faf1503144a6c89bf871ae9f7b841ee72df6345a4cf67701d1",
+    "LandauTaylorDirect.lean": "769cb822f54d07e64ed8ea8d8dafbe507326f0c9bfb21af59050a4b5ecda96e0",
+    "FiniteTaylorContinuation.lean": "bb0697e5262e65262a80b297fe2aeaf2a77b8a27c5f70d0d5c43699634298db7",
+    "ZetaPoleFactor.lean": "eb8225112f701ccb6135dd4e90a48660e86e1f7689cce27e9adacbe86afce77d",
+    "ZetaRealNonvanishing.lean": "b563d5cc07ac92f945895e043a0af20f10f63eb3d36b176c6a4a783c877c2ba2",
+    "EtaHolomorphicExtension.lean": "968568f3ecd763c59693c8ad8d2a9e58183cb29157123742349ead8ec17b1028",
+    "ElemMellinDirichlet.lean": "6ccab2e532176640b317316e4df59829dc8ca4b42a9271b52226c17616d57bd3",
+    "ElemLaplaceIdentity.lean": "2f010363f85260a02d0036d7454a84338b7a2144777216d26285a98259bb5650",
+    "ElemLaplaceSwap.lean": "4ec62705a08d98cf791c9b3c22f14090efe6351e89beda1e4f3e112b228d6de7",
+    "A11DirectClosure.lean": "bfe1921da6c181a7e6ba5f839b418ca1b4db6e4567ab9209eade7b467556942a",
+    "ElemArithmeticReduction.lean": "186d406109255affee9d4e89eea1a853791f08fa4827f8b86ae0be6b788a841d",
+    "HybridAdapter18480.lean": "fb90a5e4ac053a582854b01dbc290c6af27961ee075b2a6086861f41e9f41985",
+    "PTATGHybridDirectClosure.lean": "18b3bbc9688eb89c0ecf03c477a69a9e91f708e855510ed17c8dbf48bed131e1",
+    "PTATGHybridArithmeticProducer.lean": "6de54d454cf4bd81eb72274832f007651218fa1f1424194fe5cfa9f8ac6614a5"
+  },
+  "import_edges": [
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.Data.Nat.Squarefree",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.Data.Nat.Factorization.Basic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.Data.Fintype.Pi",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLiouvilleParityTensor",
+      "to": "Mathlib.Tactic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.Data.Nat.Squarefree",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.Data.Nat.Factorization.Basic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "Mathlib.Tactic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGCoupledPairAndPlateaus",
+      "to": "PTATGLiouvilleParityTensor",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "Mathlib.Tactic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGKernelAndHybridBridge",
+      "to": "PTATGCoupledPairAndPlateaus",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.Complex.BorelCaratheodory",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.Complex.Hadamard",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.Complex.AbsMax",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.Complex.CauchyIntegral",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.NumberTheory.LSeries.SumCoeff",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "Mathlib.Tactic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGLittlewoodPerron",
+      "to": "PTATGKernelAndHybridBridge",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.Complex.HasPrimitives",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.Complex.CauchyIntegral",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.Complex.RemovableSingularity",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.Real.Pi.Bounds",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Analysis.Complex.ExponentialBounds",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "Mathlib.Tactic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronAndZetaLog",
+      "to": "PTATGLittlewoodPerron",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.Complex.CauchyIntegral",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.Calculus.SmoothSeries",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.Calculus.MeanValue",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.Analytic.Uniqueness",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Analysis.Complex.LocallyUniformLimit",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.NumberTheory.LSeries.Dirichlet",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.NumberTheory.LSeries.Nonvanishing",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "Mathlib.Tactic",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "PTATGPerronClosure",
+      "to": "PTATGPerronAndZetaLog",
+      "kind": "local_module"
+    },
+    {
+      "from": "ElementaryMellinKernel",
+      "to": "Mathlib",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "LandauLaplace",
+      "to": "Mathlib",
+      "kind": "external_mathlib"
+    },
+    {
+      "from": "LandauTaylorDirect",
+      "to": "LandauLaplace",
+      "kind": "local_module"
+    },
+    {
+      "from": "FiniteTaylorContinuation",
+      "to": "LandauTaylorDirect",
+      "kind": "local_module"
+    },
+    {
+      "from": "ZetaPoleFactor",
+      "to": "ElementaryMellinKernel",
+      "kind": "local_module"
+    },
+    {
+      "from": "ZetaPoleFactor",
+      "to": "FiniteTaylorContinuation",
+      "kind": "local_module"
+    },
+    {
+      "from": "ZetaRealNonvanishing",
+      "to": "ZetaPoleFactor",
+      "kind": "local_module"
+    },
+    {
+      "from": "EtaHolomorphicExtension",
+      "to": "ZetaRealNonvanishing",
+      "kind": "local_module"
+    },
+    {
+      "from": "ElemMellinDirichlet",
+      "to": "ZetaPoleFactor",
+      "kind": "local_module"
+    },
+    {
+      "from": "ElemLaplaceIdentity",
+      "to": "ElemMellinDirichlet",
+      "kind": "local_module"
+    },
+    {
+      "from": "ElemLaplaceSwap",
+      "to": "ElemLaplaceIdentity",
+      "kind": "local_module"
+    },
+    {
+      "from": "A11DirectClosure",
+      "to": "ElemLaplaceSwap",
+      "kind": "local_module"
+    },
+    {
+      "from": "A11DirectClosure",
+      "to": "EtaHolomorphicExtension",
+      "kind": "local_module"
+    },
+    {
+      "from": "ElemArithmeticReduction",
+      "to": "A11DirectClosure",
+      "kind": "local_module"
+    },
+    {
+      "from": "HybridAdapter18480",
+      "to": "New.Main",
+      "kind": "external_grh_compact"
+    },
+    {
+      "from": "PTATGHybridDirectClosure",
+      "to": "HybridAdapter18480",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGHybridDirectClosure",
+      "to": "PTATGPerronClosure",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGHybridDirectClosure",
+      "to": "ElemArithmeticReduction",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer",
+      "to": "HybridAdapter18480",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer",
+      "to": "PTATGPerronClosure",
+      "kind": "local_module"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer",
+      "to": "ElemArithmeticReduction",
+      "kind": "local_module"
+    }
+  ],
+  "semantic_theorem_edges": [
+    {
+      "from": "HybridB4.parameters18480",
+      "to": "Parameters (New.Main)",
+      "kind": "external_specialization",
+      "note": "Q=18480, d=9239 mod 18480"
+    },
+    {
+      "from": "HybridB4.primeError_eq_R_dQ",
+      "to": "primeError (New.Main)",
+      "kind": "exact_equality"
+    },
+    {
+      "from": "HybridB4.eventually_R_dQ_le_rpow",
+      "to": "eventually_primeError_le_rpow (New.Main)",
+      "kind": "external_arithmetic_producer"
+    },
+    {
+      "from": "HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re",
+      "to": "entireL_ne_zero_of_primeError_le (New.Main)",
+      "kind": "external_zero_free_bridge"
+    },
+    {
+      "from": "HybridB4.hybrid_riemannHypothesis",
+      "to": "HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re",
+      "kind": "track_a_functional_equation"
+    },
+    {
+      "from": "PTATGPerronClosure.mertens_bound_of_zero_free",
+      "to": "PTATGPerronClosure.littlewood_inv_zeta_global",
+      "kind": "analytic_perron_transfer"
+    },
+    {
+      "from": "PTATGPerronClosure.mertens_bound_of_zero_free",
+      "to": "PTATGPerronClosure.truncated_perron_kernel_bound",
+      "kind": "analytic_perron_transfer"
+    },
+    {
+      "from": "PTATGPerronClosure.mertens_bound_of_zero_free",
+      "to": "PTATGPerronClosure.LSeries_moebius_eq_invZetaCont",
+      "kind": "analytic_perron_transfer"
+    },
+    {
+      "from": "PTATGPerronClosure.littlewood_inv_zeta_global",
+      "to": "PTATGPerronClosure.riemannZeta_EM_bound",
+      "kind": "analytic_log_bound"
+    },
+    {
+      "from": "PTATGPerronClosure.truncated_perron_kernel_bound",
+      "to": "PTATGPerronClosure.integral_boundary_rect_exp_div_eq",
+      "kind": "analytic_contour"
+    },
+    {
+      "from": "PTATGPerronClosure.integral_boundary_rect_exp_div_eq",
+      "to": "PTATGPerronClosure.integral_boundary_rect_inv_eq",
+      "kind": "elementary_arctan_contour"
+    },
+    {
+      "from": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis",
+      "to": "HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re",
+      "kind": "track_b_external_hypothesis"
+    },
+    {
+      "from": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis",
+      "to": "PTATGPerronClosure.mertens_bound_of_zero_free",
+      "kind": "track_b_littlewood_perron"
+    },
+    {
+      "from": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis",
+      "to": "PTATGKernelAndHybridBridge.mertensHarm_interval_abs_le_five_mul",
+      "kind": "track_b_finite_abel"
+    },
+    {
+      "from": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis",
+      "to": "PTATGKernelAndHybridBridge.elemT_abs_le_ten_mul",
+      "kind": "track_b_a11_window"
+    },
+    {
+      "from": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis",
+      "to": "RH.A11.Elem.elemT_eq_second_diff_mertensHarm",
+      "kind": "track_b_a11_identity"
+    },
+    {
+      "from": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis",
+      "to": "RH.A11.Closure.riemannHypothesis_of_elem_producer",
+      "kind": "track_b_a11_consumer"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer.mertens_bound_of_hybrid",
+      "to": "HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re",
+      "kind": "track_b_external_hypothesis"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer.mertens_bound_of_hybrid",
+      "to": "PTATGPerronClosure.mertens_bound_of_zero_free",
+      "kind": "track_b_littlewood_perron"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer.elemT_abs_bound_of_hybrid",
+      "to": "PTATGHybridArithmeticProducer.mertens_bound_of_hybrid",
+      "kind": "track_b_finite_abel"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer.a11_producer_of_hybrid",
+      "to": "PTATGHybridArithmeticProducer.elemT_abs_bound_of_hybrid",
+      "kind": "track_b_one_sided_bound"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer.vaughan_core_pair_abs_bound_of_hybrid",
+      "to": "PTATGHybridArithmeticProducer.elemT_abs_bound_of_hybrid",
+      "kind": "track_b_finite_vaughan_back_transfer"
+    },
+    {
+      "from": "PTATGHybridArithmeticProducer.vaughan_core_pair_producer_of_hybrid",
+      "to": "PTATGHybridArithmeticProducer.vaughan_core_pair_abs_bound_of_hybrid",
+      "kind": "track_b_one_sided_bound"
+    }
+  ],
+  "excluded_shortcuts": [
+    "New.grh",
+    "New.zeros_on_line",
+    "New.zeta_zeros_on_line",
+    "riemannHypothesis",
+    "Challenge",
+    "HybridB4.hybrid_riemannHypothesis",
+    "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis (excluded from Producer audit)"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "release_tag": "rh-hybrid-ptatg-v1.0",
+  "base_freeze_tag": "rh-hybrid-ptatg-v1.0-base",
+  "generated_utc": "2026-12-28T17:00:38Z",
+  "human_research_authors": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "ai_role": "Assistance only (drafting, formalization support, verification automation; no authorship claim)",
+  "manuscript_title": "A Machine-Verified Hybrid Route to the Riemann Hypothesis via Littlewood\u2013Perron Transfer, Finite Abel Summation and the Casu\u2013Casu A11 Framework",
+  "immutable_base_commits": {
+    "error-wtf/beweise": "6cdb37e637b0aa0553bd5ee9ce0ee2f0753de940",
+    "error-wtf/ssz-research-portal": "bacd2dbe3912fbc63c5f46fc7a7e0e1195e600f6",
+    "lsernau/grh-lean": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "leanprover-community/mathlib4": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "leanprover/lean4": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  },
+  "tracks": {
+    "A_original_hybrid": {
+      "theorem": "HybridB4.hybrid_riemannHypothesis : RiemannHypothesis",
+      "status": "COMPILED_V4_35_0_WITH_EXTERNAL_DEP",
+      "leanchecker": "NOT_RUN",
+      "independent_of_grh_compact": false
+    },
+    "B_hybrid_ptatg_bridge": {
+      "theorem": "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis : RiemannHypothesis",
+      "open_proof_parameters": 0,
+      "sorry_dependencies": 0,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "extra_axioms": [],
+      "visited_constants": 208162,
+      "forbidden_hits": [],
+      "bad": 0,
+      "leanchecker": "PASS",
+      "dual_nanoda": "PASS_BOTH_NANODA_BINARIES",
+      "nanoda_stdout_identical": true,
+      "independent_of_grh_compact": false,
+      "producer_module": {
+        "file": "PTATGHybridArithmeticProducer.lean",
+        "theorem_count": 5,
+        "vaughan_back_transfer": "actual_finite_finset_no_hsplit",
+        "visited_constants": 208144,
+        "forbidden_hits": [],
+        "bad": 0,
+        "leanchecker": "PASS",
+        "dual_nanoda": "PASS_BOTH_NANODA_BINARIES"
+      }
+    },
+    "C_standalone_casu_casu_ptatg": {
+      "status": "STRICTLY_OPEN",
+      "hybrid_imports": 0,
+      "open_obligation": "Unconditional S_X <= C'_eps * X^(-1/2 + eps) (hprod)"
+    }
+  },
+  "peer_review_status": "PENDING",
+  "key_lean_sources_sha256": {
+    "PTATGLiouvilleParityTensor.lean": "e5f38a3e82772054ed6e6412817d0b930fe9d8e24a978f4561a33c43ac77d657",
+    "PTATGCoupledPairAndPlateaus.lean": "2aaa201fe219dcd7bb1bc3d0ed82147adf85e93db0760e65f374f837ad498c00",
+    "PTATGKernelAndHybridBridge.lean": "418476f653232b72bc916317a03ed8ca1fb4f62851646783c3935e98036341c0",
+    "PTATGLittlewoodPerron.lean": "c28c96029a023336d0badd1585d1a46f16416d0a9613602db5ebcea1a5fdd26a",
+    "PTATGPerronAndZetaLog.lean": "19b79fe4044c261b08f36cc360815227af8b4dac8feb1944be6ae848e5cf29ae",
+    "PTATGPerronClosure.lean": "14385ff6a1555a1c7e0443293ffc179999d380297ae9ff4ad73467e2af1099b7",
+    "ElementaryMellinKernel.lean": "50b32ac98a5bf130e99190610930c712a9ef47d5cfe4df45c0d6d94663288d74",
+    "LandauLaplace.lean": "44bbf957d2be70faf1503144a6c89bf871ae9f7b841ee72df6345a4cf67701d1",
+    "LandauTaylorDirect.lean": "769cb822f54d07e64ed8ea8d8dafbe507326f0c9bfb21af59050a4b5ecda96e0",
+    "FiniteTaylorContinuation.lean": "bb0697e5262e65262a80b297fe2aeaf2a77b8a27c5f70d0d5c43699634298db7",
+    "ZetaPoleFactor.lean": "eb8225112f701ccb6135dd4e90a48660e86e1f7689cce27e9adacbe86afce77d",
+    "ZetaRealNonvanishing.lean": "b563d5cc07ac92f945895e043a0af20f10f63eb3d36b176c6a4a783c877c2ba2",
+    "EtaHolomorphicExtension.lean": "968568f3ecd763c59693c8ad8d2a9e58183cb29157123742349ead8ec17b1028",
+    "ElemMellinDirichlet.lean": "6ccab2e532176640b317316e4df59829dc8ca4b42a9271b52226c17616d57bd3",
+    "ElemLaplaceIdentity.lean": "2f010363f85260a02d0036d7454a84338b7a2144777216d26285a98259bb5650",
+    "ElemLaplaceSwap.lean": "4ec62705a08d98cf791c9b3c22f14090efe6351e89beda1e4f3e112b228d6de7",
+    "A11DirectClosure.lean": "bfe1921da6c181a7e6ba5f839b418ca1b4db6e4567ab9209eade7b467556942a",
+    "ElemArithmeticReduction.lean": "186d406109255affee9d4e89eea1a853791f08fa4827f8b86ae0be6b788a841d",
+    "HybridAdapter18480.lean": "fb90a5e4ac053a582854b01dbc290c6af27961ee075b2a6086861f41e9f41985",
+    "PTATGHybridDirectClosure.lean": "18b3bbc9688eb89c0ecf03c477a69a9e91f708e855510ed17c8dbf48bed131e1",
+    "PTATGHybridArithmeticProducer.lean": "6de54d454cf4bd81eb72274832f007651218fa1f1424194fe5cfa9f8ac6614a5"
+  },
+  "key_lean_sources_bytes": {
+    "PTATGLiouvilleParityTensor.lean": 55570,
+    "PTATGCoupledPairAndPlateaus.lean": 33731,
+    "PTATGKernelAndHybridBridge.lean": 55077,
+    "PTATGLittlewoodPerron.lean": 35044,
+    "PTATGPerronAndZetaLog.lean": 21847,
+    "PTATGPerronClosure.lean": 123913,
+    "ElementaryMellinKernel.lean": 12787,
+    "LandauLaplace.lean": 9202,
+    "LandauTaylorDirect.lean": 8301,
+    "FiniteTaylorContinuation.lean": 7703,
+    "ZetaPoleFactor.lean": 12222,
+    "ZetaRealNonvanishing.lean": 11976,
+    "EtaHolomorphicExtension.lean": 9084,
+    "ElemMellinDirichlet.lean": 6393,
+    "ElemLaplaceIdentity.lean": 10787,
+    "ElemLaplaceSwap.lean": 14739,
+    "A11DirectClosure.lean": 44494,
+    "ElemArithmeticReduction.lean": 10142,
+    "HybridAdapter18480.lean": 12014,
+    "PTATGHybridDirectClosure.lean": 3746,
+    "PTATGHybridArithmeticProducer.lean": 36661
+  },
+  "toolchain_binaries_sha256": {
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "preserved_local_exports": {
+    "ptatg_perron_closure_proofs.export": {
+      "bytes": 438727906,
+      "sha256": "b483e26213bedf72055251cc58057b5722a7e36e4695bc012472ffd3a002cf75",
+      "stored_in_git": false,
+      "retention_policy": "preserved_locally_option_3"
+    },
+    "ptatg_hybrid_direct_closure_proofs.export": {
+      "bytes": 5189918425,
+      "sha256": "f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171",
+      "stored_in_git": false,
+      "retention_policy": "preserved_locally_option_3"
+    },
+    "ptatg_hybrid_arithmetic_producer_proofs.export": {
+      "bytes": 5189095831,
+      "sha256": "411cc4407e84315a788059b62f7921cbc26fb64d3fb5c37af785c287809303e6",
+      "stored_in_git": false,
+      "retention_policy": "preserved_locally_after_dual_nanoda"
+    }
+  },
+  "non_self_referential_note": "FREEZE_MANIFEST.json excludes its own hash and SHA256SUMS. Verify sibling files with sha256sum -c SHA256SUMS."
+}

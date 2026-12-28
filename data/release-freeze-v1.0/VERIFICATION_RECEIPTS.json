@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "release_tag": "rh-hybrid-ptatg-v1.0",
+  "generated_utc": "2026-12-28T17:00:38Z",
+  "environment": {
+    "os": "Linux 7.3.7 x86_64",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i9-11900K @ 3.50GHz",
+    "logical_threads": 16,
+    "ram_total": "62 GiB",
+    "nanoda_rss_approx": "5.0 GiB per replay",
+    "lean_version": "4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc)"
+  },
+  "receipts": {
+    "HybridAdapter18480": {
+      "source_sha256": "fb90a5e4ac053a582854b01dbc290c6af27961ee075b2a6086861f41e9f41985",
+      "theorems": [
+        "HybridB4.parameters18480",
+        "HybridB4.primeError_eq_R_dQ",
+        "HybridB4.eventually_R_dQ_le_rpow",
+        "HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re",
+        "HybridB4.hybrid_riemannHypothesis"
+      ],
+      "transitive_audit": "HYBRID_AUDIT axioms=[propext, Classical.choice, Quot.sound] extra=[] visited=207729 forbiddenHits=[] BAD=0",
+      "compile_status": "PASS",
+      "leanchecker_status": "NOT_RUN",
+      "dual_nanoda_status": "NOT_RUN",
+      "note": "Original Track A adapter; leanchecker/Dual-Nanoda were not run separately on HybridB4.hybrid_riemannHypothesis."
+    },
+    "PTATGPerronClosure": {
+      "source_sha256": "14385ff6a1555a1c7e0443293ffc179999d380297ae9ff4ad73467e2af1099b7",
+      "receipt": {
+        "schema_version": "1.0.0",
+        "generated_utc": "2026-12-28T14:42:53Z",
+        "human_authors": [
+          "Carmen Casu",
+          "Lino Philipp Casu"
+        ],
+        "scope": "Within B1-B14 x PTATG I-XXXVIII x A11-DIRECT (eliminates hEM, hlog, hcontour, h_littlewood)",
+        "toolchain": "Lean 4.35.0",
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module_count": 1,
+        "modules": {
+          "PTATGPerronClosure.lean": "14385ff6a1555a1c7e0443293ffc179999d380297ae9ff4ad73467e2af1099b7"
+        },
+        "theorem_count": 7,
+        "theorems": [
+          "PTATGPerronClosure.integral_boundary_rect_inv_eq",
+          "PTATGPerronClosure.integral_boundary_rect_exp_div_eq",
+          "PTATGPerronClosure.truncated_perron_kernel_bound",
+          "PTATGPerronClosure.riemannZeta_EM_bound",
+          "PTATGPerronClosure.littlewood_inv_zeta_global",
+          "PTATGPerronClosure.LSeries_moebius_eq_invZetaCont",
+          "PTATGPerronClosure.mertens_bound_of_zero_free"
+        ],
+        "status": "PASS_BOTH_NANODA_BINARIES",
+        "proofs_sha256": "b483e26213bedf72055251cc58057b5722a7e36e4695bc012472ffd3a002cf75",
+        "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+        "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35",
+        "nanoda_1_stdout_sha256": "2808a48f6320bfcbc4d3f9a771acaddbff96b0093f36696879e511db3d81aebb",
+        "nanoda_2_stdout_sha256": "2808a48f6320bfcbc4d3f9a771acaddbff96b0093f36696879e511db3d81aebb",
+        "nanoda_stdout_identical": true
+      },
+      "export_bytes": 438727906,
+      "compile_flags": "-DwarningAsError=true",
+      "leanchecker_status": "PASS"
+    },
+    "PTATGHybridDirectClosure": {
+      "source_sha256": "18b3bbc9688eb89c0ecf03c477a69a9e91f708e855510ed17c8dbf48bed131e1",
+      "receipt": {
+        "schema_version": "1.0.0",
+        "generated_utc": "2026-12-28T15:38:01Z",
+        "human_authors": [
+          "Carmen Casu",
+          "Lino Philipp Casu"
+        ],
+        "scope": "Zero-parameter Hybrid -> Littlewood-Perron -> Finite Abel -> PTATG -> A11-DIRECT RH bridge (NOT independent of grh-compact@72fead1)",
+        "toolchain": "Lean 4.35.0",
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module_count": 1,
+        "modules": {
+          "PTATGHybridDirectClosure.lean": "18b3bbc9688eb89c0ecf03c477a69a9e91f708e855510ed17c8dbf48bed131e1"
+        },
+        "theorem_count": 1,
+        "theorems": [
+          "PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis"
+        ],
+        "transitive_audit": [
+          "HYBRID_PTATG_AUDIT axioms=[propext, Classical.choice, Quot.sound] extra=[] visited=208162 forbiddenHits=[] BAD=0"
+        ],
+        "leanchecker_status": "PASS",
+        "status": "PASS_BOTH_NANODA_BINARIES",
+        "proofs_sha256": "f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171",
+        "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+        "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35",
+        "nanoda_1_stdout_sha256": "265f30f01d9b59433867bc66c502e6535417f5d0ee395efd80afb772c5b8fc30",
+        "nanoda_2_stdout_sha256": "265f30f01d9b59433867bc66c502e6535417f5d0ee395efd80afb772c5b8fc30",
+        "nanoda_stdout_identical": true
+      },
+      "export_bytes": 5189918425,
+      "compile_flags": "-DwarningAsError=true",
+      "warning_count": 0,
+      "error_count": 0,
+      "sorry_count": 0
+    },
+    "PTATGHybridArithmeticProducer": {
+      "source_sha256": "6de54d454cf4bd81eb72274832f007651218fa1f1424194fe5cfa9f8ac6614a5",
+      "compile_flags": "-DwarningAsError=true",
+      "compile_status": "PASS",
+      "leanchecker_status": "PASS",
+      "transitive_audit_raw": "'PTATGHybridArithmeticProducer.mertens_bound_of_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PTATGHybridArithmeticProducer.elemT_abs_bound_of_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PTATGHybridArithmeticProducer.a11_producer_of_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PTATGHybridArithmeticProducer.vaughan_core_pair_abs_bound_of_hybrid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PTATGHybridArithmeticProducer.vaughan_core_pair_producer_of_hybrid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPRODUCER_AUDIT visited=208144 forbiddenHits=[] BAD=0",
+      "theorems": [
+        "PTATGHybridArithmeticProducer.mertens_bound_of_hybrid",
+        "PTATGHybridArithmeticProducer.elemT_abs_bound_of_hybrid",
+        "PTATGHybridArithmeticProducer.a11_producer_of_hybrid",
+        "PTATGHybridArithmeticProducer.vaughan_core_pair_abs_bound_of_hybrid",
+        "PTATGHybridArithmeticProducer.vaughan_core_pair_producer_of_hybrid"
+      ],
+      "receipt": {
+        "schema_version": "1.0.0",
+        "generated_utc": "2026-12-28T16:59:43Z",
+        "human_authors": [
+          "Carmen Casu",
+          "Lino Philipp Casu"
+        ],
+        "scope": "Exported arithmetic producer theorems + actual finite Vaughan back-transfer (Hybrid-dependent, NOT standalone)",
+        "toolchain": "Lean 4.35.0",
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module_count": 1,
+        "modules": {
+          "PTATGHybridArithmeticProducer.lean": "6de54d454cf4bd81eb72274832f007651218fa1f1424194fe5cfa9f8ac6614a5"
+        },
+        "theorem_count": 5,
+        "theorems": [
+          "PTATGHybridArithmeticProducer.mertens_bound_of_hybrid",
+          "PTATGHybridArithmeticProducer.elemT_abs_bound_of_hybrid",
+          "PTATGHybridArithmeticProducer.a11_producer_of_hybrid",
+          "PTATGHybridArithmeticProducer.vaughan_core_pair_abs_bound_of_hybrid",
+          "PTATGHybridArithmeticProducer.vaughan_core_pair_producer_of_hybrid"
+        ],
+        "transitive_audit": [
+          "PRODUCER_AUDIT visited=208144 forbiddenHits=[] BAD=0"
+        ],
+        "leanchecker_status": "PASS",
+        "status": "PASS_BOTH_NANODA_BINARIES",
+        "proofs_sha256": "411cc4407e84315a788059b62f7921cbc26fb64d3fb5c37af785c287809303e6",
+        "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+        "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35",
+        "nanoda_1_stdout_sha256": "deece33143c53ef4dd4155d2ea248610fde8c54081a216a23ebdf2655b503fe7",
+        "nanoda_2_stdout_sha256": "deece33143c53ef4dd4155d2ea248610fde8c54081a216a23ebdf2655b503fe7",
+        "nanoda_stdout_identical": true
+      }
+    }
+  },
+  "additional_verified_reference": {
+    "portal_unified_ptatg_modules": 16,
+    "portal_unified_ptatg_theorems": 119,
+    "portal_total_modules_at_base_freeze": 76,
+    "portal_total_theorems_at_base_freeze": 332,
+    "note": "Counts from base freeze ssz-research-portal@bacd2db; PTATGHybridDirectClosure and PTATGHybridArithmeticProducer are tracked in docs/ptatg-hybrid-bridge/ and data/ptatg-hybrid-bridge/."
+  }
+}

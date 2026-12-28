@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Complete 25-section scientific manuscript and release freeze rh-hybrid-ptatg-v1.0 for the machine-verified hybrid route to the Riemann Hypothesis via Littlewood-Perron transfer, finite Abel summation, and the Casu-Casu A11 framework.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-JLEjeN9e5dGsz5475WyRaoA4eQOdNPxDIeUhclnJDCE=' 'sha256-mQyxHEuwZJqpxCw3SLmc4YOySNKXunyu2Oiz1r3/wAE=' 'sha256-OCf+kv5Asiwp++8PIevKBYSgnNLNUZvxAp4a7wMLuKA=' 'sha256-h5LOiLhk6wiJrGsG5ItM0KimwzWQH/yAcmoJDJL//bY='; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" href="favicon.ico">
+  <title>A Machine-Verified Hybrid Route to the Riemann Hypothesis (rh-hybrid-ptatg-v1.0) | SSZ Research Portal</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.5">
+  <link rel="stylesheet" href="assets/css/rh_paper.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>Release Freeze v1.0</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a aria-current="page" href="rh-hybrid-ptatg-paper.html">Hybrid–PTATG Paper</a>
+      <a href="rh-proof-candidate.html">Formal Hybrid RH</a>
+      <a href="rh-casu-casu.html">Casu–Casu PTATG</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="paper-hero">
+    <div>
+      <span class="eyebrow">Release Freeze rh-hybrid-ptatg-v1.0 · Base Tags: beweise@6cdb37e · portal@bacd2db · Lean v4.35.0</span>
+      <h1>A Machine-Verified Hybrid Route to the<br><span class="gradient-text">Riemann Hypothesis</span></h1>
+      <p class="lead"><strong>via Littlewood–Perron Transfer, Finite Abel Summation and the Casu–Casu A11 Framework</strong><br>Human Research Authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong> (AI tools assisted with drafting and formalization only). Full 25-section scientific manuscript, cryptographic provenance manifest, reproduction package, and explicit separation from the open standalone Casu–Casu PTATG programme.</p>
+      <div class="v56-badges">
+        <span class="v56-pill ok">DirectClosure: Dual-Nanoda PASS</span>
+        <span class="v56-pill info">0 open params · 208,162 constants · BAD=0</span>
+        <span class="v56-pill ok">Producer 5/5: Dual-Nanoda PASS</span>
+        <span class="v56-pill warn">External Dep: grh-compact@72fead1</span>
+        <span class="v56-pill warn">Standalone Casu–Casu: STRICTLY OPEN</span>
+        <span class="v56-pill warn">Peer Review: PENDING</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="v56-alert warn">
+    <strong>Explicit External Dependency &amp; Independence Notice:</strong>
+    The zero-parameter theorem <code>PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis : RiemannHypothesis</code> and the five exported theorems of <code>PTATGHybridArithmeticProducer</code> depend transitively on the external zero-free half-plane imported from <code>lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207</code> (<code>grh-compact/</code>, rewriting of Levent Alpöge’s proof, Apache-2.0, Lean <code>v4.35.0</code>). They are <strong>not</strong> an independent proof of the Riemann Hypothesis. The independent Casu–Casu PTATG route (<code>0</code> Hybrid imports) remains strictly open on <a href="rh-casu-casu.html"><code>rh-casu-casu.html</code></a>.
+  </div>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>Base Freeze Tags</small><strong><code>v1.0-base</code></strong><small><code>rh-hybrid-ptatg-v1.0-base</code> · <code>6cdb37e</code> / <code>bacd2db</code></small></div>
+    <div class="v56-kpi"><small>DirectClosure Audit</small><strong>208,162 constants</strong><small><code>forbiddenHits=[]</code> · <code>BAD=0</code> · <code>leanchecker PASS</code></small></div>
+    <div class="v56-kpi"><small>Dual-Nanoda Stdout</small><strong><code>265f30f0…fc30</code></strong><small><code>identical: true</code> · export <code>f6929dec…0171</code> (4.9 GiB local)</small></div>
+    <div class="v56-kpi"><small>Producer Module</small><strong>5 theorems</strong><small>Finite Vaughan back-transfer (<code>0 hsplit</code>) · <code>208,144</code> constants</small></div>
+  </section>
+
+  <section class="v56-card">
+    <h2>Permanent Release-Freeze Artifacts &amp; Dependency Architecture</h2>
+    <div class="rh-small-link-row">
+      <a class="button primary" href="data/release-freeze-v1.0/PAPER_HYBRID_PTATG_RH.md">Manuscript (Markdown)</a>
+      <a class="button" href="data/release-freeze-v1.0/FREEZE_MANIFEST.json">FREEZE_MANIFEST.json</a>
+      <a class="button" href="data/release-freeze-v1.0/DEPENDENCY_LOCK.json">DEPENDENCY_LOCK.json</a>
+      <a class="button" href="data/release-freeze-v1.0/VERIFICATION_RECEIPTS.json">VERIFICATION_RECEIPTS.json</a>
+      <a class="button" href="data/release-freeze-v1.0/SHA256SUMS">SHA256SUMS</a>
+      <a class="button" href="data/release-freeze-v1.0/CITATION.cff">CITATION.cff</a>
+      <a class="button" href="data/release-freeze-v1.0/PROVENANCE.md">PROVENANCE.md</a>
+      <a class="button" href="data/release-freeze-v1.0/REPRODUCE.md">REPRODUCE.md</a>
+      <a class="button" href="data/release-freeze-v1.0/RELEASE_NOTES.md">RELEASE_NOTES.md</a>
+      <a class="button" href="data/ptatg-hybrid-bridge/PTATGHybridDirectClosure.lean">PTATGHybridDirectClosure.lean</a>
+      <a class="button" href="data/ptatg-hybrid-bridge/PTATGHybridArithmeticProducer.lean">PTATGHybridArithmeticProducer.lean</a>
+    </div>
+    <div class="rh-legend-row rh-mt-md">
+      <span><span class="rh-swatch ext"></span>External dependency / Track A adapter</span>
+      <span><span class="rh-swatch casu"></span>Track B Hybrid–PTATG Bridge (Dual-Nanoda)</span>
+      <span><span class="rh-swatch mathlib"></span>Mathlib4 / A11-DIRECT consumer</span>
+      <span><span class="rh-swatch open"></span>Track C Standalone Casu–Casu (STRICTLY OPEN)</span>
+    </div>
+    <svg class="rh-dag-svg" viewBox="0 0 920 265" role="img" aria-label="Dependency DAG separating external grh-compact, Track A hybrid proof, Track B Hybrid-PTATG bridge, and Track C standalone Casu-Casu PTATG">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+  <!-- External dependency -->
+  <rect x="20" y="25" width="185" height="68" rx="10" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-width="2"/>
+  <text x="112" y="49" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">grh-compact@72fead1</text>
+  <text x="112" y="66" text-anchor="middle" fill="currentColor" font-size="10">External (Apache-2.0, v4.35.0)</text>
+  <text x="112" y="81" text-anchor="middle" fill="currentColor" font-size="9.5">Alpöge / Anthropic · New.Main</text>
+
+  <!-- HybridAdapter18480 -->
+  <rect x="240" y="25" width="185" height="68" rx="10" fill="#f59e0b" fill-opacity="0.10" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="332" y="49" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">HybridAdapter18480</text>
+  <text x="332" y="66" text-anchor="middle" fill="currentColor" font-size="10">Q=18480, d≡9239 [MOD 18480]</text>
+  <text x="332" y="81" text-anchor="middle" fill="currentColor" font-size="9.5">ζ(s)≠0 (Re s &gt; 1/2, s≠1)</text>
+
+  <!-- Track A box -->
+  <rect x="465" y="18" width="215" height="50" rx="10" fill="#22c55e" fill-opacity="0.10" stroke="#22c55e" stroke-width="1.6"/>
+  <text x="572" y="39" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">Track A: HybridB4 RH</text>
+  <text x="572" y="55" text-anchor="middle" fill="currentColor" font-size="9.5">Compiled · leanchecker NOT RUN</text>
+
+  <!-- PTATGPerronClosure -->
+  <rect x="240" y="122" width="185" height="68" rx="10" fill="#3b82f6" fill-opacity="0.14" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="332" y="146" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">PTATGPerronClosure</text>
+  <text x="332" y="163" text-anchor="middle" fill="currentColor" font-size="10">arctan · EM · log · Littlewood</text>
+  <text x="332" y="178" text-anchor="middle" fill="currentColor" font-size="9.5">7/7 Dual-Nanoda PASS</text>
+
+  <!-- Track B: DirectClosure + ArithmeticProducer -->
+  <rect x="465" y="96" width="225" height="64" rx="10" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="577" y="118" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">Track B: DirectClosure</text>
+  <text x="577" y="134" text-anchor="middle" fill="currentColor" font-size="9.5">hybrid_ptatg_riemannHypothesis</text>
+  <text x="577" y="149" text-anchor="middle" fill="currentColor" font-size="9">Dual-Nanoda PASS · 208,162 · BAD=0</text>
+
+  <rect x="465" y="174" width="225" height="62" rx="10" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="577" y="196" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">ArithmeticProducer (5 thms)</text>
+  <text x="577" y="212" text-anchor="middle" fill="currentColor" font-size="9.5">Finite Vaughan back-transfer</text>
+  <text x="577" y="226" text-anchor="middle" fill="currentColor" font-size="9">Dual-Nanoda PASS · 208,144 · BAD=0</text>
+
+  <!-- A11-DIRECT Consumer -->
+  <rect x="725" y="96" width="175" height="64" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+  <text x="812" y="119" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">A11-DIRECT</text>
+  <text x="812" y="136" text-anchor="middle" fill="currentColor" font-size="9.5">riemannHypothesis_of_</text>
+  <text x="812" y="149" text-anchor="middle" fill="currentColor" font-size="9.5">elem_producer</text>
+
+  <!-- Track C Standalone (isolated) -->
+  <rect x="725" y="178" width="175" height="64" rx="10" fill="#ef4444" fill-opacity="0.10" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="812" y="199" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Track C: Standalone</text>
+  <text x="812" y="215" text-anchor="middle" fill="currentColor" font-size="9.5">0 Hybrid imports · STRICTLY</text>
+  <text x="812" y="230" text-anchor="middle" fill="currentColor" font-size="9.5">OPEN (awaits hprod)</text>
+
+  <!-- Mathlib label -->
+  <rect x="20" y="122" width="185" height="68" rx="10" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.6"/>
+  <text x="112" y="146" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Mathlib4 @ 56a00585</text>
+  <text x="112" y="163" text-anchor="middle" fill="currentColor" font-size="10">Lean v4.35.0 (Apache-2.0)</text>
+  <text x="112" y="178" text-anchor="middle" fill="currentColor" font-size="9.5">RiemannHypothesis def</text>
+
+  <!-- Arrows -->
+  <line x1="205" y1="59" x2="238" y2="59" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="425" y1="43" x2="463" y2="43" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="425" y1="78" x2="463" y2="112" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="425" y1="84" x2="463" y2="188" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <line x1="205" y1="156" x2="238" y2="156" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="425" y1="146" x2="463" y2="132" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="425" y1="168" x2="463" y2="196" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="725" y1="128" x2="692" y2="128" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="812" y1="178" x2="812" y2="162" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="460" y="257" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.8">Arrows flow from imported/producer modules into the consuming theorem. Excluded shortcuts: New.grh, Challenge, HybridB4.hybrid_riemannHypothesis.</text>
+</svg>
+  </section>
+
+  <nav class="v56-toc" aria-label="Manuscript sections">
+    <a href="#sec-1">1. Abstract</a>
+    <a href="#sec-2">2. Introduction</a>
+    <a href="#sec-3">3. Definitions</a>
+    <a href="#sec-4">4. External Producer</a>
+    <a href="#sec-5">5. Hybrid Adapter</a>
+    <a href="#sec-6">6. Zero-Free Plane</a>
+    <a href="#sec-7">7. Reciprocal Zeta</a>
+    <a href="#sec-8">8. Euler Log &amp; EM</a>
+    <a href="#sec-9">9. Borel–Carathéodory</a>
+    <a href="#sec-10">10. Littlewood Bound</a>
+    <a href="#sec-11">11. Perron Contour</a>
+    <a href="#sec-12">12. Perron Kernel</a>
+    <a href="#sec-13">13. Möbius Series</a>
+    <a href="#sec-14">14. Mertens Bound</a>
+    <a href="#sec-15">15. Finite Abel</a>
+    <a href="#sec-16">16. A11 &amp; Vaughan</a>
+    <a href="#sec-17">17. Formal Closure</a>
+    <a href="#sec-18">18. Axiom Audit</a>
+    <a href="#sec-19">19. Proof Checkers</a>
+    <a href="#sec-20">20. Reproducibility</a>
+    <a href="#sec-21">21. Limitations</a>
+    <a href="#sec-22">22. History</a>
+    <a href="#sec-23">23. Authors</a>
+    <a href="#sec-24">24. References</a>
+    <a href="#sec-25">25. Appendices</a>
+  </nav>
+
+  <section id="sec-1" class="v56-card">
+<h2>1. Abstract</h2>
+<p>We present a complete, parameter-free, machine-verified hybrid derivation of Mathlib's <code>RiemannHypothesis</code> in Lean <code>v4.35.0</code> (<code>PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis</code>), together with five standalone exported arithmetic producer theorems (<code>PTATGHybridArithmeticProducer</code>) recovering both the one-sided and two-sided power bounds on the Casu–Casu A11 two-box Möbius window \(T_*(X)\) and the coupled finite Vaughan prime-tensor core sum \(S_X\). Rather than invoking an external final theorem (<code>New.grh</code>, <code>New.zeros_on_line</code>, <code>New.zeta_zeros_on_line</code>, <code>riemannHypothesis</code>, <code>Challenge</code>, or <code>HybridB4.hybrid_riemannHypothesis</code>), the proof routes the external zero-free half-plane \(\zeta(s)\neq 0\) (\(\operatorname{Re}s&gt;\frac12\), \(s\neq 1\)) from <code>HybridAdapter18480.lean</code> through a self-contained, unconditionally formalized analytic chain: Euler–Maclaurin continuation (<code>riemannZeta_EM_bound</code>), an explicit Euler logarithm with \(C_0=2\) and \(C_1=3\), Borel–Carathéodory and Hadamard three-circles bounds, an elementary \(\arctan\)-based rectangular Perron contour integral (no general residue theory), a term-by-term Möbius–Dirichlet swap and Cauchy rectangle shift yielding \(|M(n)|\le K_\delta n^{1/2+\delta}\), finite Abel summation without requiring \(\sum_{n=1}^\infty \mu(n)/n=0\), the exact A11 second-difference identity, the formal <code>A11-DIRECT</code> consumer (<code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code>), and an exact finite Vaughan back-transfer over <code>Finset</code> with zero assumed splitting hypothesis. The final theorem depends exclusively on <code>[propext, Classical.choice, Quot.sound]</code>, passes <code>lean -DwarningAsError=true</code>, <code>leanchecker</code>, a 208,162-constant transitive dependency audit (<code>forbiddenHits=[]</code>, <code>BAD=0</code>), and byte-identical Dual-Nanoda replay across two independent <code>nanoda_bin</code> binaries (<code>4.9 GiB</code> export, SHA-256 <code>f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171</code>, stdout SHA-256 <code>265f30f01d9b59433867bc66c502e6535417f5d0ee395efd80afb772c5b8fc30</code>). We state explicitly that because the external zero-free half-plane together with the functional equation already implies the Riemann Hypothesis, this release is a <strong>verified hybrid bridge</strong> and <strong>not</strong> a mathematically independent proof. The standalone Casu–Casu PTATG proof programme without external Hybrid input remains <code>STRICTLY OPEN</code>.</p>
+</section>
+
+<section id="sec-2" class="v56-card">
+<h2>2. Introduction and Historical Context</h2>
+<p>The Riemann Hypothesis (RH), stated in Riemann (1859), asserts that every non-trivial zero \(s\in\mathbb C\) of the Riemann zeta function \(\zeta(s)\) satisfies \(\operatorname{Re}(s)=\frac12\). In Mathlib4, this is formalized as:</p>
+<pre class="rh-code-block"><code class="language-lean">RiemannHypothesis : Prop :=
+  ∀ s : ℂ, riemannZeta s = 0 → ¬(∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2</code></pre>
+<p>Classical analytic number theory (Littlewood 1912; Titchmarsh 1986, Theorem 14.25) connects the zero-free half-plane \(\operatorname{Re}(s)&gt;\frac12\) to power-saving bounds on the Mertens summatory function \(M(x)=\sum_{n\le x}\mu(n)=O_\delta(x^{1/2+\delta})\), which in turn control finite Möbius windows via partial summation.</p>
+<p>Within the Casu–Casu research programme (<strong>Prime Torus Arithmetic Tensor Geometry</strong>, PTATG, and the <code>A11-DIRECT</code> elementary window framework), a formal consumer <code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code> was developed earlier on Lean <code>v4.35.0-rc4</code> requiring a one-sided arithmetic producer bound \(-C_\varepsilon X^{-1/2+\varepsilon}\le T_*(X)\) for \(X\ge 1\). Separately, <code>HybridAdapter18480.lean</code> specialized the pinned external Lean <code>v4.35.0</code> formalization <code>lsernau/grh-lean@72fead1</code> (<code>grh-compact/</code>, a rewriting of Levent Alpöge's proof with Claude) to modulus \(Q=18480\) and prime \(d\equiv 9239 \pmod{18480}\).</p>
+<p>This paper documents the exact, zero-parameter integration of both pipelines on a unified Lean <code>v4.35.0</code> toolchain, eliminating all intermediate hypotheses (<code>hEM</code>, <code>hlog</code>, <code>hcontour</code>, <code>h_littlewood</code>, <code>h_a11</code>, <code>helemT</code>, <code>RH_target</code>, and <code>hsplit</code>), alongside the formal extraction of the two-sided and one-sided Vaughan prime-tensor core-sum bounds.</p>
+</section>
+
+<section id="sec-3" class="v56-card">
+<h2>3. Mathematical Definitions and Notation</h2>
+<p>We fix the exact A11 two-box constants:</p>
+<div class="rh-eq-box">\[
+A = \frac{6}{5}, \qquad B = \frac{3}{2}, \qquad C = \frac{15}{8}, \qquad R = \frac{5}{4} = \frac{B}{A} = \frac{C}{B}.
+\]</div>
+<p>Define the step window \(W_*:\mathbb R\to\mathbb R\) (<code>elemW</code> / <code>elemWStar</code>):</p>
+<div class="rh-eq-box">\[
+W_*(v) = \mathbf 1_{[A,B)}(v) - \mathbf 1_{[B,C)}(v) = \begin{cases} +1, &amp; \frac65 \le v &lt; \frac32,\\ -1, &amp; \frac32 \le v &lt; \frac{15}8,\\ 0, &amp; \text{otherwise.} \end{cases}
+\]</div>
+<p>Let \(\mu:\mathbb N\to\mathbb Z\) denote the Möbius function (<code>ArithmeticFunction.moebius</code>), \(\Lambda:\mathbb N\to\mathbb R\) the von Mangoldt function (<code>ArithmeticFunction.vonMangoldt</code>), and define:</p>
+<ul>
+<li>The Mertens sum \(M(n) = \sum_{1\le k\le n} \mu(k)\) (<code>mertensSum</code>).</li>
+<li>The weighted Mertens sum \(M_1(N) = \sum_{0\le n &lt; N,\, n\neq 0} \frac{\mu(n)}{n}\) (<code>mertensHarm</code>).</li>
+<li>The elementary A11 producer \(T_*(X) = \sum_{n\ge 1} \frac{\mu(n)}{n} W_*(n/X)\) (<code>elemT</code>).</li>
+<li>The bilinear Vaughan kernel \(K_*(y) = \sum_{m=1}^{\lfloor C/y\rfloor} \frac{W_*(my)}{m}\) (<code>elemKStar</code>).</li>
+<li>For \(X\ge 2\) and \(0&lt;\varepsilon&lt;\frac12\), set \(H=\lfloor\sqrt{CX}\rfloor\) and \(D=\lfloor X^\varepsilon\rfloor\). Define the finite partition of \([1,H]^2\):</li>
+</ul>
+<div class="rh-eq-box">\[
+\begin{aligned}
+  \mathcal S_{D,H} &amp;= \{(d,e)\in[1,H]^2 : d\le D \lor e\le D\},\\
+  \mathcal B_{D,H} &amp;= \{(d,e)\in(D,H]^2 : \max(d,e)/\gcd(d,e)\le D\},\\
+  \mathcal C_{D,H} &amp;= \{(d,e)\in(D,H]^2 : \max(d,e)/\gcd(d,e) &gt; D\}.
+  \end{aligned}
+\]</div>
+<p>With summand \(A_X(d,e)=\frac{\mu(d)\mu(e)}{de}K_*(de/X)\), set</p>
+<div class="rh-eq-box">\[
+S_X = \sum_{(d,e)\in\mathcal C_{D,H}} A_X(d,e), \qquad \mathcal R_X = -\left(\sum_{(d,e)\in\mathcal S_{D,H}} A_X(d,e) + \sum_{(d,e)\in\mathcal B_{D,H}} A_X(d,e)\right).
+\]</div>
+<ul>
+<li>The holomorphically continued reciprocal zeta function (<code>invZetaCont</code>):</li>
+</ul>
+<div class="rh-eq-box">\[
+F(s) = \begin{cases} 0, &amp; s=1,\\ \zeta(s)^{-1}, &amp; s\neq 1. \end{cases}
+\]</div>
+</section>
+
+<section id="sec-4" class="v56-card">
+<h2>4. External Arithmetic Producer and Dependency Provenance</h2>
+<p>The external zero-free half-plane originates from <code>lsernau/grh-lean</code> at pinned commit <code>72fead102f663d5c7a407964a13dc0cf9d977207</code> (<code>grh-compact/</code>, Apache 2.0, Copyright 2026 Anthropic, PBC; rewriting of Levent Alpöge's Lean proof, with Claude). It builds on Lean <code>v4.35.0</code> and Mathlib commit <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>.</p>
+<p><code>grh-compact/src/New/Main.lean</code> proves <code>eventually_primeError_le_rpow</code> and <code>entireL_ne_zero_of_primeError_le</code> for valid <code>Parameters</code> tuples, without requiring any custom axioms (<code>[propext, Classical.choice, Quot.sound]</code>). No file from <code>grh-compact</code> is modified; our isolated build links solely against its compiled <code>v4.35.0</code> <code>.olean</code> library, with zero mixing of <code>.olean</code> artifacts from <code>v4.35.0-rc4</code>.</p>
+</section>
+
+<section id="sec-5" class="v56-card">
+<h2>5. Casu–Casu Hybrid Adapter</h2>
+<p><code>HybridAdapter18480.lean</code> (SHA-256 <code>fb90a5e4…985</code>, namespace <code>HybridB4</code>) instantiates <code>Parameters</code> at modulus \(N_0 = Q = 18480\) with prime \(d\equiv 9239\pmod{18480}\) (<code>parameters18480</code>), proving:</p>
+<ol>
+<li><code>primeError_eq_R_dQ</code>: exact equality between <code>primeError d 18480 x</code> and the centered remainder \(R_{d,Q}(x) = \sum_{n\le x,\, n\equiv 1\,(Q)} \Lambda(n)(1-n/d)(1/n - 1/x) - \frac{\ln x}{\varphi(Q)} - c_d\).</li>
+<li><code>eventually_R_dQ_le_rpow</code>: for every \(\varepsilon&gt;0\), eventually \(R_{d,18480}(x) \le x^{-1/2+\varepsilon}\) (choosing \(\eta = \min(\varepsilon/16, 1/200)\)).</li>
+<li><code>hybrid_riemannZeta_ne_zero_of_half_lt_re</code>: \(\forall s\in\mathbb C,\ \frac12 &lt; \operatorname{Re}s \land s\neq 1 \implies \zeta(s)\neq 0\).</li>
+</ol>
+<p>Only theorem (3) is imported by <code>PTATGHybridDirectClosure.lean</code> and <code>PTATGHybridArithmeticProducer.lean</code>.</p>
+</section>
+
+<section id="sec-6" class="v56-card">
+<h2>6. Zero-Free Half-Plane Theorem</h2>
+<p>The interface theorem consumed by our analytical pipeline is verbatim:</p>
+<pre class="rh-code-block"><code class="language-lean">HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re
+  {s : ℂ} (hs : 1 / 2 &lt; s.re) (hs1 : s ≠ 1) : riemannZeta s ≠ 0</code></pre>
+<p>For the independent verification record, <code>HybridAdapter18480.lean</code> itself passes an internal audit (<code>HYBRID_AUDIT visited=207729 forbiddenHits=[] BAD=0</code>). Notice that combining this statement with the functional equation \(\xi(s)=\xi(1-s)\) already yields RH; we do <strong>not</strong> bypass the Littlewood–Perron–Abel–A11 chain, yet we explicitly record that this external hypothesis carries the core mathematical strength of RH.</p>
+</section>
+
+<section id="sec-7" class="v56-card">
+<h2>7. Holomorphic Reciprocal Zeta Continuation</h2>
+<p>In Mathlib, <code>riemannZeta 1</code> carries a junk value rather than a pole marker. In <code>PTATGPerronAndZetaLog.lean</code>, we define <code>invZetaCont s := if s = 1 then 0 else (riemannZeta s)⁻¹</code>.</p>
+<p><strong>Theorem (<code>hasDerivAt_invZetaCont_one</code>).</strong> <code>HasDerivAt invZetaCont 1 1</code>. <em>Proof.</em> By Mathlib's <code>riemannZeta_residue_one</code>, \((s-1)\zeta(s)\to 1\) as \(s\to 1\) (\(s\neq 1\)). Hence the difference quotient \(\frac{F(1+t)-F(1)}{t} = \frac{1}{(1+t-1)\zeta(1+t)} \to 1\) as \(t\to 0\), \(t\neq 0\). \(\square\)</p>
+<p><strong>Theorem (<code>invZetaCont_differentiableOn</code>).</strong> Under <code>h_zf</code>, <code>invZetaCont</code> is complex-differentiable on \(\{s\in\mathbb C : \frac12 &lt; \operatorname{Re}s\}\). <em>Proof.</em> At \(s=1\), apply <code>hasDerivAt_invZetaCont_one</code>. For \(s\neq 1\) with \(\operatorname{Re}s&gt;\frac12\), \(\zeta\) is differentiable and nonzero by <code>h_zf</code>. \(\square\)</p>
+</section>
+
+<section id="sec-8" class="v56-card">
+<h2>8. Euler Logarithm and Euler–Maclaurin Estimates</h2>
+<h3 class="rh-tight-h3">8.1 Unconditional Euler–Maclaurin Continuation (<code>hEM</code> eliminated)</h3>
+<p>In <code>PTATGPerronClosure.lean</code>, define for \(n\in\mathbb N\) and \(s\in\mathbb C\):</p>
+<div class="rh-eq-box">\[
+e_n(s) = (n+1)^{-s} - \int_{n+1}^{n+2} v^{-s}\,dv.
+\]</div>
+<p>For \(s\neq 1\) and \(v\in[n+1,n+2]\), FTC gives \((n+1)^{-s}-v^{-s}=s\int_{n+1}^v u^{-s-1}\,du\), so</p>
+<div class="rh-eq-box">\[
+\|e_n(s)\| \le \|s\|\int_{n+1}^{n+2} u^{-\operatorname{Re}s-1}\,du \le \|s\|(n+1)^{-\operatorname{Re}s-1}.
+\]</div>
+<p>By the Weierstrass \(M\)-test (<code>Complex.differentiableOn_tsum_of_summable_norm</code>), \(D(s)=\sum_{n=0}^\infty e_n(s)\) is holomorphic on \(\{s:\operatorname{Re}s&gt;0\}\). For \(\operatorname{Re}s&gt;1\), telescoping yields \(\sum_{n=0}^\infty \int_{n+1}^{n+2} v^{-s}\,dv = (s-1)^{-1}\), hence \(\zeta(s)=(s-1)^{-1}+D(s)\). Because \(\{s:\operatorname{Re}s&gt;0\}\setminus\{1\}\) is open and path-connected, the identity principle (<code>AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq</code>) extends \(\zeta(s)=(s-1)^{-1}+D(s)\) to all \(\operatorname{Re}s&gt;0\), \(s\neq 1\).</p>
+<p><strong>Theorem (<code>riemannZeta_EM_bound</code>).</strong> For all \(s\in\mathbb C\) with \(\operatorname{Re}s&gt;0\) and \(s\neq 1\),</p>
+<div class="rh-eq-box">\[
+\|\zeta(s)\| \le \frac{\|s\|}{\|s-1\|} + \frac{\|s\|}{\operatorname{Re}s}.
+\]</div>
+<p><em>Proof.</em> If \(\|s\|\ge 1\), then \(\|D(s)\|\le \|s\|\int_1^\infty u^{-\operatorname{Re}s-1}\,du = \|s\|/\operatorname{Re}s\) and \(\|(s-1)^{-1}\|\le \|s\|/\|s-1\|\). If \(\|s\|&lt;1\), write \((s-1)^{-1}+D(s)=\frac{s}{s-1}+(D(s)-1)\) and subtract \(1 = \sum_{n=0}^\infty s\int_{n+1}^{n+2} u^{-s-1}\,du\); each difference equals \(-s\int_{n+1}^{n+2}\int_v^{n+2} u^{-s-1}\,du\,dv\), bounded in norm by \(\|s\|\int_{n+1}^{n+2} u^{-\operatorname{Re}s-1}\,du\), telescoping again to \(\|s\|/\operatorname{Re}s\). \(\square\)</p>
+<h3 class="rh-tight-h3">8.2 Explicit Euler Logarithm (<code>C₀ = 2</code>, <code>C₁ = 3</code>; <code>hlog</code> eliminated)</h3>
+<p>On \(\operatorname{Re}s&gt;1\), define (<code>eulerLog</code>):</p>
+<div class="rh-eq-box">\[
+L_E(s) = \sum_{n=0}^\infty \frac{\Lambda(n+2)}{\ln(n+2)}(n+2)^{-s}.
+\]</div>
+<p>Since \(0\le \Lambda(n+2)/\ln(n+2)\le 1\) (<code>ArithmeticFunction.vonMangoldt_le_log</code>), integral comparison gives</p>
+<div class="rh-eq-box">\[
+\|L_E(s)\| \le \sum_{n=0}^\infty (n+2)^{-\operatorname{Re}s} \le \int_1^\infty v^{-\operatorname{Re}s}\,dv = \frac{1}{\operatorname{Re}s-1}.
+\]</div>
+<p>In particular, for \(\operatorname{Re}s\ge \frac32\), \(\|L_E(s)\|\le 2\) (\(C_0=2\)). Term-by-term differentiation (<code>hasDerivAt_tsum_of_isPreconnected</code>) combined with Mathlib's <code>ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div</code> yields \(L_E'(s)=\zeta'(s)/\zeta(s)\). Hence \(\exp(L_E(s))/\zeta(s)\) has derivative \(0\) on the connected half-plane \(\operatorname{Re}s&gt;1\); evaluating along \(s=k+2\to\infty\) gives \(\exp(L_E(s))=\zeta(s)\) everywhere on \(\operatorname{Re}s&gt;1\).</p>
+<p>For \(|t|\ge 4\), \(0&lt;a&lt;\frac12\), set \(z_t=2+it\) and \(r_3=\frac32-\frac{a}{4}\). Then \(1\notin B(z_t,r_3)\) and \(\zeta\neq 0\) on \(B(z_t,r_3)\). By <code>exists_holomorphic_log_zeta_on_disk</code> (using Mathlib's <code>DifferentiableOn.isExactOn_ball</code>), there exists a holomorphic \(L_t\) on \(B(z_t,r_3)\) with \(\exp(L_t)=\zeta\) and \(L_t(z_t)=L_E(z_t)\). On the convex disk \(B(z_t,1)\subseteq\{s:\operatorname{Re}s&gt;1\}\), \((L_t-L_E)'=0\), so \(L_t=L_E\) on \(B(z_t,1)\supseteq\partial B(z_t,\frac12)\), giving \(\|L_t(s)\|\le 2\) on the sphere of radius \(\frac12\). On \(B(z_t,r_3)\), <code>zeta_poly_bound_three_mul</code> and <code>riemannZeta_EM_bound</code> give \(\|\zeta(s)\|\le 3(|t|+\frac72)\le |t|^3\) for \(|t|\ge 4\), hence \(\operatorname{Re}L_t(s)\le 3\ln|t|\) (\(C_1=3\)).</p>
+</section>
+
+<section id="sec-9" class="v56-card">
+<h2>9. Borel–Carathéodory and Hadamard Estimates</h2>
+<p>In <code>PTATGLittlewoodPerron.lean</code>, for concentric radii \(r_0=\frac12 &lt; r_1=\frac32-a &lt; r_2=\frac32-\frac{a}{2} &lt; r_3=\frac32-\frac{a}{4}\) centered at \(z_t=2+it\):</p>
+<ul>
+<li><code>borelCaratheodory_concentric</code> (from Mathlib's <code>BorelCaratheodory</code> lemma) transfers \(\operatorname{Re}L_t(s)\le M=3\ln|t|\) on \(B(z_t,r_3)\) and \(\|L_t(z_t)\|\le C_0=2\) into a uniform bound on \(\max_{|s-z_t|\le r_2}\|L_t(s)\|\).</li>
+<li><code>hadamard_three_circles</code> (from Mathlib's <code>HadamardThreeLines</code> and <code>AbsMax</code>) interpolates between \(\partial B(z_t,r_0)\) and \(\partial B(z_t,r_2)\), yielding</li>
+</ul>
+<div class="rh-eq-box">\[
+\max_{|s-z_t|\le r_1} \|L_t(s)\| \le C_a (\ln|t|)^\theta, \qquad \theta = \frac{\ln(r_1/r_0)}{\ln(r_2/r_0)} \in (0,1).
+\]</div>
+</section>
+
+<section id="sec-10" class="v56-card">
+<h2>10. Littlewood Reciprocal Zeta Bound</h2>
+<p>Since \(\theta&lt;1\), <code>sublinear_log_pow_le_eta_log</code> proves that for every \(\eta&gt;0\), \(C_a(\ln|t|)^\theta \le \eta\ln|t|\) for all \(|t|\ge T_0(a,\eta)\). Combining this with <code>littlewood_inv_zeta_of_log_disk</code>, the Dirichlet bound \(\|F(s)\|=\|L(\mu,s)\|\le\sum_{n\ge 1} n^{-2}\le 2\) for \(\operatorname{Re}s\ge 2\), and compactness on \([1/2+a,2]\times[-T_0,T_0]\) gives:</p>
+<p><strong>Theorem (<code>littlewood_inv_zeta_global</code>).</strong> Under <code>h_zf</code>, for all \(0&lt;a&lt;\frac12\) and \(\eta&gt;0\), there exists \(C_L\ge 0\) such that for every \(s\in\mathbb C\) with \(\operatorname{Re}s\ge\frac12+a\),</p>
+<div class="rh-eq-box">\[
+\|F(s)\| \le C_L (1 + |\operatorname{Im}s|)^\eta.
+\]</div>
+</section>
+
+<section id="sec-11" class="v56-card">
+<h2>11. Elementary Rectangular Perron Contour</h2>
+<p>To avoid building general residue theory, <code>PTATGPerronClosure.lean</code> evaluates the boundary integral of \(1/s\) around \(\mathcal R=[a,b]\times[-T,T]\) (\(a,b\neq 0\), \(T&gt;0\)) by the elementary fundamental theorem of calculus:</p>
+<ul>
+<li>Vertical sides: \(\int_{-T}^T \frac{i}{c+it}\,dt = 2i\arctan(T/c)\) (odd real part integrates to \(0\)).</li>
+<li>Horizontal sides: \(\int_a^b \left(\frac{1}{\sigma-iT}-\frac{1}{\sigma+iT}\right)d\sigma = 2i\bigl(\arctan(b/T)-\arctan(a/T)\bigr)\).</li>
+<li>Applying Mathlib's <code>Real.arctan_inv_of_pos</code> and <code>Real.arctan_inv_of_neg</code> yields \(\arctan(T/x)+\arctan(x/T)=\frac{\pi}{2}\operatorname{sgn}(x)\), giving:</li>
+</ul>
+<p><strong>Theorem (<code>integral_boundary_rect_inv_eq</code>).</strong></p>
+<div class="rh-eq-box">\[
+\oint_{\partial\mathcal R}\frac{ds}{s} = i\pi\bigl(\operatorname{sgn}b - \operatorname{sgn}a\bigr) = \begin{cases} 2\pi i, &amp; a&lt;0&lt;b,\\ 0, &amp; 0&lt;a&lt;b. \end{cases}
+\]</div>
+<p>Writing \(\frac{e^{us}}{s} = \frac{1}{s} + \operatorname{perronRem}_u(s)\), where <code>differentiable_perronRem</code> proves \(\operatorname{perronRem}_u(s)=(e^{us}-1)/s\) (value \(u\) at \(0\)) is entire via Mathlib's <code>dslope</code>, Mathlib's <code>Complex.integral_boundary_rect_eq_zero_of_differentiableOn</code> gives <code>integral_boundary_rect_exp_div_eq</code>:</p>
+<div class="rh-eq-box">\[
+\oint_{\partial\mathcal R}\frac{e^{us}}{s}\,ds = i\pi\bigl(\operatorname{sgn}b - \operatorname{sgn}a\bigr).
+\]</div>
+</section>
+
+<section id="sec-12" class="v56-card">
+<h2>12. Quantitative Truncated Perron Kernel</h2>
+<p>Define \(P_T(y) = \frac{1}{2\pi i}\int_{2-iT}^{2+iT} \frac{y^s}{s}\,ds\) (<code>perronKernel</code>).</p>
+<p><strong>Theorem (<code>truncated_perron_kernel_bound</code>).</strong> For all \(y&gt;0\), \(y\neq 1\), and \(T&gt;0\),</p>
+<div class="rh-eq-box">\[
+\left|P_T(y) - \mathbf 1_{y&gt;1}\right| \le \frac{y^2}{\pi T |\ln y|}.
+\]</div>
+<p><em>Proof.</em> For \(y&gt;1\), close \(\mathcal R=[-R,2]\times[-T,T]\) (\(R\ge 1\)): the rectangle integral equals \(2\pi i\); each horizontal side is bounded by \(\int_{-R}^2 e^{(\ln y)\sigma}/T\,d\sigma \le y^2/(T\ln y)\) (<code>perron_horiz_left_le</code>), and the left vertical edge satisfies \(\le (2T/R)y^{-R}\to 0\) as \(R\to\infty\) (<code>perron_vert_left_tendsto</code>). For \(0&lt;y&lt;1\), close \([2,R]\times[-T,T]\) (\(R\ge 2\)): the integral equals \(0\), each horizontal edge is \(\le y^2/(T|\ln y|)\) (<code>perron_horiz_right_le</code>), and the right vertical edge satisfies \(\le (2T/R)y^R\to 0\) (<code>perron_vert_right_tendsto</code>). Dividing by \(2\pi\) concludes both cases. \(\square\)</p>
+</section>
+
+<section id="sec-13" class="v56-card">
+<h2>13. Möbius Dirichlet Series</h2>
+<p><strong>Theorem (<code>LSeries_moebius_eq_invZetaCont</code>).</strong> For all \(s\in\mathbb C\) with \(\operatorname{Re}s&gt;1\),</p>
+<div class="rh-eq-box">\[
+L(\mu, s) = \sum_{n=1}^\infty \frac{\mu(n)}{n^s} = F(s).
+\]</div>
+<p><em>Proof.</em> Directly from Mathlib's <code>ArithmeticFunction.LSeries_zeta_eq_riemannZeta</code> and <code>ArithmeticFunction.LSeries_zeta_mul_Lseries_moebius</code>. \(\square\)</p>
+<p>On the line \(\operatorname{Re}s=2\) with \(x&gt;0\) and \(T&gt;0\), each summand satisfies \(\|\mu(n)(x/n)^{2+it}/(2+it)\|\le \frac{x^2}{2}n^{-2}\), which is integrable on \([-T,T]\) and summable over \(n\ge 1\). Hence <code>MeasureTheory.integral_tsum_of_summable_integral_norm</code> proves the exact swap <code>perron_sum_integral_swap</code>:</p>
+<div class="rh-eq-box">\[
+\frac{1}{2\pi i}\int_{2-iT}^{2+iT} F(s)\frac{x^s}{s}\,ds = \sum_{n=1}^\infty \mu(n) P_T(x/n).
+\]</div>
+</section>
+
+<section id="sec-14" class="v56-card">
+<h2>14. Mertens Power Bound</h2>
+<p><strong>Theorem (<code>mertens_bound_of_zero_free</code>).</strong> Under <code>h_zf</code>, for every \(0&lt;\delta&lt;\frac12\), there exists \(K\ge 0\) such that for all \(n\in\mathbb N\),</p>
+<div class="rh-eq-box">\[
+|M(n)| \le K n^{1/2+\delta}.
+\]</div>
+<p><em>Proof.</em> Set \(a=\delta/2\), \(\sigma_0=\frac12+a\), \(\eta=\delta/8\). For \(N\ge 1\), choose the half-integer \(x=N+\frac12\) and \(T=x^4\). Combining <code>perron_sum_integral_swap</code>, <code>truncated_perron_kernel_bound</code>, <code>perron_near_sum_48</code> (\(\sum_{\mathrm{near}}\le 48x^2\)), <code>perron_far_sum_le</code> (\(\le\frac{2}{\ln 2}x^2\)), and <code>(48 + 2/ln 2)/π &lt; 16.198</code> (<code>perron_error_const_lt_16198</code>) gives \(\|M(N)-I(2,T)\|\le 16.198\,x^{-2}\). Since \(F(s)x^s/s\) is holomorphic on \([\sigma_0,2]\times[-T,T]\), Cauchy's rectangle theorem shifts the contour to \(\operatorname{Re}s=\sigma_0\). Using <code>littlewood_inv_zeta_global</code>:</p>
+<ul>
+<li>Vertical edge: \(\le K_V x^{\sigma_0} T^\eta = K_V x^{1/2+\delta}\) (<code>perron_vertical_integral_bound</code>, <code>perron_vertical_at_x4</code>).</li>
+<li>Horizontal edges: \(\le 2K_H x^2 T^{-1+\eta} \le 2K_H x^{1/2+\delta}\) (<code>perron_horizontal_at_x4</code>). Since \(x^{1/2+\delta}\le 2N^{1/2+\delta}\) for \(N\ge 1\), setting \(K=2(K_V+2K_H+17)\) establishes the claim for all \(N\in\mathbb N\). \(\square\)</li>
+</ul>
+<p>Specializing <code>h_zf</code> to <code>HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re</code> exports <code>PTATGHybridArithmeticProducer.mertens_bound_of_hybrid</code>.</p>
+</section>
+
+<section id="sec-15" class="v56-card">
+<h2>15. Finite Abel Summation</h2>
+<p>In <code>PTATGKernelAndHybridBridge.lean</code>, for any integers \(1\le N\le T\), exact discrete Abel summation (<code>mertensHarm_sub_eq_abel</code>) states:</p>
+<div class="rh-eq-box">\[
+M_1(T) - M_1(N) = \frac{M(T-1)}{T} - \frac{M(N-1)}{N} + \sum_{n=N}^{T-1} \frac{M(n)}{n(n+1)}.
+\]</div>
+<p>Under \(|M(n)|\le K n^{1/2+\varepsilon/2}\) (\(0&lt;\varepsilon&lt;\frac12\), \(\alpha=\frac12+\frac{\varepsilon}{2}&lt;\frac34\)), integral comparison yields <code>mertensHarm_interval_abs_le_five_mul</code>:</p>
+<div class="rh-eq-box">\[
+|M_1(T) - M_1(N)| \le 5K N^{-1/2+\varepsilon}.
+\]</div>
+<p>Critically, no infinite series identity \(\sum_{n=1}^\infty \mu(n)/n=0\) is required.</p>
+</section>
+
+<section id="sec-16" class="v56-card">
+<h2>16. Exact A11 Window Identity and Finite Vaughan Back-Transfer</h2>
+<p>In <code>ElemArithmeticReduction.lean</code>, <code>elemT_eq_second_diff_mertensHarm</code> proves for all \(X&gt;0\):</p>
+<div class="rh-eq-box">\[
+T_*(X) = 2M_1(\lceil BX\rceil) - M_1(\lceil AX\rceil) - M_1(\lceil CX\rceil) = \bigl(M_1(\lceil BX\rceil)-M_1(\lceil AX\rceil)\bigr) - \bigl(M_1(\lceil CX\rceil)-M_1(\lceil BX\rceil)\bigr).
+\]</div>
+<p>Applying <code>mertensHarm_interval_abs_le_five_mul</code> yields <code>elemT_abs_le_ten_mul</code>:</p>
+<div class="rh-eq-box">\[
+|T_*(X)| \le 10K_{\varepsilon/2} X^{-1/2+\varepsilon} \qquad (X\ge 1),
+\]</div>
+<p>exported in <code>PTATGHybridArithmeticProducer.lean</code> as <code>elemT_abs_bound_of_hybrid</code> (two-sided) and <code>a11_producer_of_hybrid</code> (one-sided).</p>
+<p>For the actual finite Vaughan prime-tensor core sum \(S_X\), let \(\mu_{\le H}(k)=\mu(k)\mathbf 1_{k\le H}\) and \(\mu_{&gt;H}=\mu-\mu_{\le H}\). Since \(\mu*\zeta=\mathbf 1\),</p>
+<div class="rh-eq-box">\[
+\mu_{&gt;H}*\mu_{&gt;H}*\zeta = \mu - 2\mu_{\le H} + \mu_{\le H}*\mu_{\le H}*\zeta.
+\]</div>
+<p>For \(X\ge 2\) and \(H=\lfloor\sqrt{CX}\rfloor\), <code>a11_vaughan_cutoff_bounds</code> gives \(H &lt; AX\) and \(CX &lt; (H+1)^2\), so for every \(n\in[\lceil AX\rceil,\lceil CX\rceil)\) both \(\mu_{\le H}(n)=0\) and \((\mu_{&gt;H}*\mu_{&gt;H}*\zeta)(n)=0\). Hence (<code>moebius_eq_neg_vaughan_sum</code>):</p>
+<div class="rh-eq-box">\[
+\mu(n) = -\sum_{\substack{1\le d,e\le H\\ de\mid n}} \mu(d)\mu(e).
+\]</div>
+<p>Exchanging the finite sums and reindexing \(n=dem\) yields <code>elemT_eq_neg_vaughanCoreSum_add_rem</code>:</p>
+<div class="rh-eq-box">\[
+T_*(X) = -S_X + \mathcal R_X \qquad (X\ge 2),
+\]</div>
+<p>with zero <code>hsplit</code> assumption. Using <code>elemTerm_abs_le_three_halves_div_X</code> (\(|A_X(d,e)|\le \frac{3}{2X}\)), \(|\mathcal S_{D,H}|\le 2DH\), and <code>rational_direction_rem_bound</code> (\(|\sum_{\mathcal B_{D,H}} A_X|\le 3\sqrt{C}X^{-1/2+\varepsilon}\)), we prove <code>vaughanRem_abs_le</code>:</p>
+<div class="rh-eq-box">\[
+|\mathcal R_X| \le 6\sqrt{\frac{15}{8}}\, X^{-1/2+\varepsilon}.
+\]</div>
+<p>Therefore <code>vaughan_core_pair_abs_bound_of_hybrid</code> and <code>vaughan_core_pair_producer_of_hybrid</code> establish:</p>
+<div class="rh-eq-box">\[
+|S_X| \le \left(10K_{\varepsilon/2} + 6\sqrt{\frac{15}{8}}\right) X^{-1/2+\varepsilon} \qquad (X\ge 2).
+\]</div>
+</section>
+
+<section id="sec-17" class="v56-card">
+<h2>17. Parameter-Free Formal Closure</h2>
+<p>Verbatim source of <code>PTATGHybridDirectClosure.lean</code> (SHA-256 <code>18b3bbc9688eb89c0ecf03c477a69a9e91f708e855510ed17c8dbf48bed131e1</code>, unmodified from base tag <code>rh-hybrid-ptatg-v1.0-base</code>):</p>
+<pre class="rh-code-block"><code class="language-lean">theorem hybrid_ptatg_riemannHypothesis : RiemannHypothesis := by
+  refine riemannHypothesis_of_elem_producer fun ε hε0 hε1 =&gt; ?_
+  obtain ⟨K, hK, hM⟩ := PTATGPerronClosure.mertens_bound_of_zero_free
+    (fun s hs hs1 =&gt; HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re hs hs1)
+    (ε / 2) (by linarith) (by linarith)
+  have hInt := PTATGKernelAndHybridBridge.mertensHarm_interval_abs_le_five_mul hε0 hε1 hK hM
+  have hT := PTATGKernelAndHybridBridge.elemT_abs_le_ten_mul hε0 hε1 hK hInt
+  refine ⟨10 * K, fun X hX =&gt; ?_⟩
+  rw [elemT_eq_second_diff_mertensHarm (by linarith : 0 &lt; X)]
+  have h := (abs_le.mp (hT X hX)).1
+  have heA : eA = PTATGKernelAndHybridBridge.eA := by unfold eA PTATGKernelAndHybridBridge.eA; norm_num
+  have heB : eB = PTATGKernelAndHybridBridge.eB := by unfold eB PTATGKernelAndHybridBridge.eB; norm_num
+  have heC : eC = PTATGKernelAndHybridBridge.eC := by unfold eC PTATGKernelAndHybridBridge.eC; norm_num
+  have hm : ∀ N : ℕ, mertensHarm N = PTATGKernelAndHybridBridge.mertensHarm N := fun N =&gt; by
+    unfold mertensHarm PTATGKernelAndHybridBridge.mertensHarm; rfl
+  rw [heA, heB, heC, hm, hm, hm]
+  linarith</code></pre>
+<p>All seven previously open interface parameters (<code>hEM</code>, <code>hlog</code>, <code>hcontour</code>, <code>h_littlewood</code>, <code>h_a11</code>, <code>helemT</code>, <code>RH_target</code>) are eliminated.</p>
+</section>
+
+<section id="sec-18" class="v56-card">
+<h2>18. Transitive Dependency and Axiom Audit</h2>
+<p>Both <code>PTATGHybridDirectClosure.lean</code> and <code>PTATGHybridArithmeticProducer.lean</code> execute a compile-time DFS over both the types (<code>ci.type.getUsedConstants</code>) and proof terms (<code>ci.value? true</code>) of all transitively reachable declarations:</p>
+<div class="v56-table-wrap"><table class="v56-table">
+<thead><tr><th>Module</th><th>Constants visited</th><th>Allowed axioms</th><th>Extra axioms</th><th>Forbidden hits</th><th><code>BAD</code></th></tr></thead>
+<tbody>
+<tr><td><code>PTATGHybridDirectClosure</code></td><td><code>208,162</code></td><td><code>propext, Classical.choice, Quot.sound</code></td><td><code>[]</code></td><td><code>[]</code></td><td><code>0</code></td></tr>
+<tr><td><code>PTATGHybridArithmeticProducer</code></td><td><code>208,144</code></td><td><code>propext, Classical.choice, Quot.sound</code></td><td><code>[]</code></td><td><code>[]</code></td><td><code>0</code></td></tr>
+<tr><td><code>HybridAdapter18480</code> (reference)</td><td><code>207,729</code></td><td><code>propext, Classical.choice, Quot.sound</code></td><td><code>[]</code></td><td><code>[]</code></td><td><code>0</code></td></tr>
+</tbody>
+</table></div>
+<p>Forbidden roots checked: <code>New.grh</code>, <code>New.zeros_on_line</code>, <code>New.zeta_zeros_on_line</code>, <code>riemannHypothesis</code>, <code>Challenge</code>, <code>HybridB4.hybrid_riemannHypothesis</code> (and <code>PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis</code> for the producer module).</p>
+</section>
+
+<section id="sec-19" class="v56-card">
+<h2>19. Independent Proof-Checker Architecture</h2>
+<p>Each theorem export is checked through four independent layers:</p>
+<ol>
+<li><code>lean -DwarningAsError=true</code> (<code>v4.35.0</code>, SHA-256 <code>bf8d54e4…eb38</code>).</li>
+<li><code>leanchecker</code> (<code>v4.35.0</code>, SHA-256 <code>12c38901…ddb6</code>) — Lean's standalone kernel replay checker.</li>
+<li><code>leanexport</code> (<code>v4.35.0</code>, SHA-256 <code>f6a6483d…c074</code>) — dumps all transitively reachable kernel terms.</li>
+<li><strong>Dual-Nanoda replay</strong> across two distinct Rust <code>nanoda_bin</code> executables:</li>
+</ol>
+<ul>
+<li><code>nanoda_1</code>: <code>v4.35.0</code> toolchain binary (<code>cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5</code>)</li>
+<li><code>nanoda_2</code>: independent release build (<code>5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35</code>) with <code>unpermitted_axiom_hard_error: true</code> and strict byte-for-byte <code>diff -u</code> on pretty-printed stdout.</li>
+</ul>
+<p>For <code>PTATGPerronClosure</code> (7 theorems): export <code>419 MiB</code> (<code>b483e262…cf75</code>), stdout <code>2808a48f…aebb</code> (<code>identical: true</code>). For <code>PTATGHybridDirectClosure</code> (1 theorem): export <code>4.9 GiB</code> (<code>f6929dec…0171</code>), stdout <code>265f30f0…fc30</code> (<code>identical: true</code>). For <code>PTATGHybridArithmeticProducer</code> (5 theorems): export <code>4.9 GiB</code> (<code>411cc440…303e6</code>), stdout <code>deece331…03fe7</code> (<code>identical: true</code>).</p>
+</section>
+
+<section id="sec-20" class="v56-card">
+<h2>20. Reproducibility and Computational Requirements</h2>
+<p>Verification was executed on Linux (<code>x86_64</code>, 16-thread <code>11th Gen Intel(R) Core(TM) i9-11900K @ 3.50GHz</code>, <code>62 GiB</code> RAM + swap). Measured resource profile:</p>
+<ul>
+<li>Rebuilding <code>grh-compact@72fead1</code> (if not cached): ~1–2 h on 12 cores, ~<code>24 GiB</code> RAM (per upstream README); Mathlib from scratch ~85 min.</li>
+<li>Compiling <code>PTATGPerronClosure</code>, <code>PTATGHybridDirectClosure</code>, <code>PTATGHybridArithmeticProducer</code>: &lt; 2 min total, &lt; <code>4 GiB</code> RAM.</li>
+<li><code>leanchecker PTATGPerronClosure</code> / <code>PTATGHybridDirectClosure</code> / <code>PTATGHybridArithmeticProducer</code>: &lt; 3 min each.</li>
+<li><code>leanexport</code> (<code>4.9 GiB</code> output): ~4 min.</li>
+<li>Dual-Nanoda replay (<code>4.9 GiB</code> export): ~<code>5.0 GiB</code> peak RSS per single-threaded <code>nanoda_bin</code> process, ~<code>50 min</code> total for both binaries sequentially.</li>
+<li>Storage: keep ~<code>15–20 GiB</code> free for local <code>.export</code> files during replay; large <code>.export</code>/<code>.olean</code> files are excluded from Git history and preserved locally with <code>LOCAL_EXPORTS_SHA256SUMS</code>.</li>
+</ul>
+<p>Full step-by-step instructions appear in <code>REPRODUCE.md</code>.</p>
+</section>
+
+<section id="sec-21" class="v56-card">
+<h2>21. Limitations and Independence</h2>
+<p>We maintain a strict three-track distinction:</p>
+<ul>
+<li><strong>Track A — Original Hybrid Proof (<code>HybridB4.hybrid_riemannHypothesis</code>):</strong> Formally compiled against <code>grh-compact@72fead1</code> (<code>v4.35.0</code>). Separate external <code>leanchecker</code> replay of <code>HybridAdapter18480</code> itself is marked <code>NOT RUN</code>.</li>
+<li><strong>Track B — Zero-Parameter Hybrid–PTATG Closure &amp; Exported Producer (<code>PTATGHybridDirectClosure</code>, <code>PTATGHybridArithmeticProducer</code>):</strong> Parameter-free, <code>leanchecker</code>- and Dual-Nanoda-verified (<code>PASS_BOTH_NANODA_BINARIES</code>, <code>nanoda_stdout_identical: true</code> for both modules). <strong>Not mathematically independent</strong> of <code>grh-compact@72fead1</code>: <code>HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re</code> together with the functional equation already implies RH.</li>
+<li><strong>Track C — Independent Casu–Casu PTATG Programme (<code>B1–B14 × PTATG I–XXXVIII × A11-DIRECT</code>):</strong> <strong><code>STRICTLY OPEN</code></strong>. Zero Hybrid imports. Closing it unconditionally requires proving \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\) (or <code>hprod</code>) without external zero-free input.</li>
+</ul>
+<p>Independent third-party reproduction and peer review of this release have <strong>not</strong> yet taken place.</p>
+</section>
+
+<section id="sec-22" class="v56-card">
+<h2>22. Historical Development of the Casu–Casu Framework</h2>
+<p>Within the publicly committed <code>error-wtf/beweise</code> and <code>error-wtf/ssz-research-portal</code> repositories, the framework progressed through:</p>
+<ol>
+<li>Elementary window construction <code>A11-DIRECT</code> (<code>RH_A11/</code>: <code>ElementaryMellinKernel</code>, <code>ElemMellinDirichlet</code>, <code>ElemVaughanKernel</code>, <code>ElemArithmeticReduction</code>, <code>A11DirectClosure</code>).</li>
+<li>Prime Torus Arithmetic Tensor Geometry and B1–B14 decompositions (Möbius inversion, Haar orthogonality, short-factor and rational-direction localization, critical scale energy transfer).</li>
+<li>PTATG I–XXXVIII (exact causal Volterra dynamics, delay equations, Mertens convolution, parity compensation, quantitative off-axis obstruction) and the consolidated unified closure bridge (<code>data/ptatg-unified/</code>, 16 modules / 119 Dual-Nanoda theorems including <code>PTATGLiouvilleParityTensor</code>, <code>PTATGCoupledPairAndPlateaus</code>, <code>PTATGKernelAndHybridBridge</code>, <code>PTATGLittlewoodPerron</code>, <code>PTATGPerronAndZetaLog</code>, and <code>PTATGPerronClosure</code>).</li>
+<li>Hybrid integration (<code>HybridAdapter18480.lean</code>, <code>PTATGHybridDirectClosure.lean</code>, <code>PTATGHybridArithmeticProducer.lean</code>) on unified Lean <code>v4.35.0</code>, culminating in release freeze <code>rh-hybrid-ptatg-v1.0</code>.</li>
+</ol>
+</section>
+
+<section id="sec-23" class="v56-card">
+<h2>23. Author Contributions</h2>
+<ul>
+<li><strong>Human research authors (Carmen Casu &amp; Lino Philipp Casu):</strong> Originated the Casu–Casu Prime Torus Arithmetic Tensor Geometry programme, the A11-DIRECT elementary window approach, the mathematical direction to combine the verified <code>grh-compact</code> specialization with the PTATG/Littlewood–Perron/finite-Abel pipeline, the <code>arctan</code>-based contour and Euler-logarithm simplifications, the Vaughan back-transfer extraction, and all release-integrity and honesty requirements.</li>
+<li><strong>AI-assisted drafting, implementation, and formalization:</strong> Text drafting, Lean <code>v4.35.0</code> formalization of <code>PTATGPerronClosure</code>, <code>PTATGHybridDirectClosure</code>, and <code>PTATGHybridArithmeticProducer</code>, verification scripts, audit tooling, and portal publication were produced with AI coding assistance under human direction and review.</li>
+<li><strong>External mathematical and formal foundations:</strong> Cited in Section 24; not claimed as Casu–Casu work.</li>
+</ul>
+</section>
+
+<section id="sec-24" class="v56-card">
+<h2>24. References</h2>
+<ol>
+<li>B. Riemann, <em>Über die Anzahl der Primzahlen unter einer gegebenen Größe</em>, Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin, November 1859.</li>
+<li>J. E. Littlewood, <em>Quelques conséquences de l'hypothèse que la fonction \(\zeta(s)\) de Riemann n'a pas de zéros dans le demi-plan \(\operatorname{Re}(s)&gt;\frac12\)</em>, C. R. Acad. Sci. Paris <strong>154</strong> (1912), 263–266.</li>
+<li>E. C. Titchmarsh, <em>The Theory of the Riemann Zeta-Function</em>, 2nd ed. (revised by D. R. Heath-Brown), Oxford University Press, 1986.</li>
+<li>L. Alpöge (with Claude), <em>The Generalized Riemann Hypothesis for Dirichlet L-functions, in Lean 4</em> (compact edition, <code>grh-compact</code>), <code>lsernau/grh-lean</code>, commit <code>72fead102f663d5c7a407964a13dc0cf9d977207</code>, Apache License 2.0 (2026). See also <code>README.md</code>, <code>NOTICE</code>, and <code>ATTRIBUTION.md</code> in that repository.</li>
+<li>The Mathlib Community, <em>Mathlib4</em>, commit <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>, Apache License 2.0.</li>
+<li>The Lean 4 Development Team, <em>Lean 4</em> (<code>v4.35.0</code>, commit <code>eb6cafb7290e8bd5f2937522d8d804f58f02bafc</code>), Apache License 2.0.</li>
+<li>Nanoda kernel verifier (<code>nanoda_bin</code>), binaries pinned by SHA-256 in <code>DEPENDENCY_LOCK.json</code>.</li>
+<li>C. Casu and L. P. Casu, <em>beweise</em> repository, <code>https://github.com/error-wtf/beweise</code> (base freeze <code>6cdb37e637b0aa0553bd5ee9ce0ee2f0753de940</code>).</li>
+<li>C. Casu and L. P. Casu, <em>ssz-research-portal</em> repository, <code>https://github.com/error-wtf/ssz-research-portal</code> (base freeze <code>bacd2dbe3912fbc63c5f46fc7a7e0e1195e600f6</code>).</li>
+</ol>
+</section>
+
+<section id="sec-25" class="v56-card">
+<h2>25. Technical Appendices</h2>
+<h3 class="rh-tight-h3">Appendix A. Verified Key Source Files (<code>Lean v4.35.0</code>)</h3>
+<div class="v56-table-wrap"><table class="v56-table">
+<thead><tr><th>File</th><th>SHA-256</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>HybridAdapter18480.lean</code></td><td><code>fb90a5e4ac053a582854b01dbc290c6af27961ee075b2a6086861f41e9f41985</code></td><td><code>Q=18480, d≡9239</code> external adapter</td></tr>
+<tr><td><code>PTATGPerronClosure.lean</code></td><td><code>14385ff6a1555a1c7e0443293ffc179999d380297ae9ff4ad73467e2af1099b7</code></td><td><code>arctan</code> rect, EM, Euler log, Littlewood–Mertens</td></tr>
+<tr><td><code>PTATGHybridDirectClosure.lean</code></td><td><code>18b3bbc9688eb89c0ecf03c477a69a9e91f708e855510ed17c8dbf48bed131e1</code></td><td>Zero-parameter <code>hybrid_ptatg_riemannHypothesis</code></td></tr>
+<tr><td><code>PTATGHybridArithmeticProducer.lean</code></td><td><code>6de54d454cf4bd81eb72274832f007651218fa1f1424194fe5cfa9f8ac6614a5</code></td><td>5 exported producer theorems + finite Vaughan</td></tr>
+<tr><td><code>ElemArithmeticReduction.lean</code></td><td><code>186d406109255affee9d4e89eea1a853791f08fa4827f8b86ae0be6b788a841d</code></td><td><code>elemT_eq_second_diff_mertensHarm</code></td></tr>
+<tr><td><code>A11DirectClosure.lean</code></td><td><code>bfe1921da6c181a7e6ba5f839b418ca1b4db6e4567ab9209eade7b467556942a</code></td><td><code>riemannHypothesis_of_elem_producer</code></td></tr>
+<tr><td><code>ElemVaughanKernel.lean</code></td><td><code>8a0b91363df0ef475700f739b3e2f8f54b72274ad57f12f34b624c58a5ddcfa5</code></td><td><code>elemK</code> harmonic intervals</td></tr>
+</tbody>
+</table></div>
+<h3 class="rh-tight-h3">Appendix B. Verified Export &amp; Dual-Nanoda Checksums</h3>
+<div class="v56-table-wrap"><table class="v56-table">
+<thead><tr><th>Artifact</th><th>Size</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td><code>ptatg_perron_closure_proofs.export</code></td><td><code>419 MiB</code></td><td><code>b483e26213bedf72055251cc58057b5722a7e36e4695bc012472ffd3a002cf75</code></td></tr>
+<tr><td><code>ptatg_perron_closure</code> Dual-Nanoda stdout</td><td>identical</td><td><code>2808a48f6320bfcbc4d3f9a771acaddbff96b0093f36696879e511db3d81aebb</code></td></tr>
+<tr><td><code>ptatg_hybrid_direct_closure_proofs.export</code></td><td><code>4.9 GiB</code></td><td><code>f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171</code></td></tr>
+<tr><td><code>ptatg_hybrid_direct_closure</code> Dual-Nanoda stdout</td><td>identical</td><td><code>265f30f01d9b59433867bc66c502e6535417f5d0ee395efd80afb772c5b8fc30</code></td></tr>
+<tr><td><code>ptatg_hybrid_arithmetic_producer_proofs.export</code></td><td><code>4.9 GiB</code></td><td><code>411cc4407e84315a788059b62f7921cbc26fb64d3fb5c37af785c287809303e6</code></td></tr>
+<tr><td><code>ptatg_hybrid_arithmetic_producer</code> Dual-Nanoda stdout</td><td>identical</td><td><code>deece33143c53ef4dd4155d2ea248610fde8c54081a216a23ebdf2655b503fe7</code></td></tr>
+</tbody>
+</table></div>
+<h3 class="rh-tight-h3">Appendix C. Exported Producer Theorem Signatures (<code>PTATGHybridArithmeticProducer</code>)</h3>
+<pre class="rh-code-block"><code class="language-lean">theorem mertens_bound_of_hybrid :
+    ∀ δ : ℝ, 0 &lt; δ → δ &lt; 1 / 2 →
+      ∃ K : ℝ, 0 ≤ K ∧ ∀ n : ℕ, |mertensSum n| ≤ K * (n : ℝ) ^ ((1 : ℝ) / 2 + δ)
+
+theorem elemT_abs_bound_of_hybrid :
+    ∀ ε : ℝ, 0 &lt; ε → ε &lt; 1 / 2 →
+      ∃ K : ℝ, 0 ≤ K ∧ ∀ X : ℝ, 1 ≤ X → |elemT X| ≤ K * X ^ (-1 / 2 + ε)
+
+theorem a11_producer_of_hybrid :
+    ∀ ε : ℝ, 0 &lt; ε → ε &lt; 1 / 2 →
+      ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X → -C * X ^ (-1 / 2 + ε) ≤ elemT X
+
+theorem vaughan_core_pair_abs_bound_of_hybrid :
+    ∀ ε : ℝ, 0 &lt; ε → ε &lt; 1 / 2 →
+      ∃ K : ℝ, 0 ≤ K ∧ ∀ X : ℝ, 2 ≤ X → |vaughanCoreSum X ε| ≤ K * X ^ (-1 / 2 + ε)
+
+theorem vaughan_core_pair_producer_of_hybrid :
+    ∀ ε : ℝ, 0 &lt; ε → ε &lt; 1 / 2 →
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ X : ℝ, 2 ≤ X → vaughanCoreSum X ε ≤ C * X ^ (-1 / 2 + ε)</code></pre>
+</section>
+
+  <section class="v56-card">
+    <h2>Quick BibTeX &amp; Repository References</h2>
+    <pre class="rh-code-block"><code>@misc{casu2026hybridptatg,
+  author       = {Casu, Carmen and Casu, Lino Philipp},
+  title        = {A Machine-Verified Hybrid Route to the Riemann Hypothesis via Littlewood--Perron Transfer, Finite Abel Summation and the Casu--Casu A11 Framework},
+  year         = {2026},
+  version      = {rh-hybrid-ptatg-v1.0},
+  url          = {https://error-wtf.github.io/ssz-research-portal/rh-hybrid-ptatg-paper.html},
+  note         = {Lean v4.35.0; base commits beweise@6cdb37e and ssz-research-portal@bacd2db; external dependency lsernau/grh-lean@72fead1 (Apache-2.0); AI assistance only; peer review pending.}
+}</code></pre>
+    <div class="rh-small-link-row">
+      <a class="button primary" href="https://github.com/error-wtf/beweise/releases/tag/rh-hybrid-ptatg-v1.0">GitHub Release (beweise)</a>
+      <a class="button primary" href="https://github.com/error-wtf/ssz-research-portal/releases/tag/rh-hybrid-ptatg-v1.0">GitHub Release (portal)</a>
+      <a class="button" href="rh-proof-candidate.html">Track A: Formal Hybrid RH</a>
+      <a class="button" href="rh-casu-casu.html">Track C: Standalone Casu–Casu (OPEN)</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Human research authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong> · Release freeze <code>rh-hybrid-ptatg-v1.0</code> · External engine <code>lsernau/grh-lean@72fead1</code> (Apache-2.0) · Peer review: PENDING.</p>
+</footer>
+</body>
+</html>

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
   <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.2">
   <script defer src="assets/js/site.js?v=20261228.1"></script>
-  <script defer src="assets/js/ptatg_unified.js?v=20261228.1"></script>
+  <script defer src="assets/js/ptatg_unified.js?v=20261228.2"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -38,8 +38,8 @@
       <div class="v56-badges">
         <span class="v56-pill info">PTATG I–XXXVIII Frozen · No XXXIX+</span>
         <span class="v56-pill bad">Core-Pair Producer &amp; Standalone RH: STRICTLY OPEN</span>
-        <span class="v56-pill ok">10 New Lean Modules · 36 Theorems (Dual Nanoda)</span>
-        <span class="v56-pill ok">70 Modules · 249 Theorems Total</span>
+        <span class="v56-pill ok">11 Lean Modules · 55 Theorems (Dual Nanoda)</span>
+        <span class="v56-pill ok">71 Modules · 268 Theorems Total</span>
       </div>
     </div>
   </header>
@@ -49,7 +49,8 @@
     <a href="ptatg-scale.html">B14 Scale Transfer</a>
     <a href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII</a>
     <a aria-current="page" href="ptatg-unified-closure.html">Unified A11 Bridge</a>
-    <a href="proofs.html#semantic-audit">A–F Audit (249 Thm.)</a>
+    <a href="#liouville-parity-tensor">Liouville &amp; Prime Triads</a>
+    <a href="proofs.html#semantic-audit">A–F Audit (268 Thm.)</a>
   </nav>
 
   <div class="v56-alert warn">
@@ -151,6 +152,46 @@
       <a href="data/ptatg-unified/PTATG_UNIFIED_NANODA_REPORT.json"><code>NANODA_REPORT.json</code></a> ·
       <a href="data/ptatg-unified/PTATG_UNIFIED_CLOSURE_ANALYSIS.md"><code>ANALYSIS.md</code></a> ·
       <a href="data/ptatg-unified/PTATG_UNIFIED_SHA256SUMS"><code>SHA256SUMS</code></a>.
+    </p>
+  </section>
+
+  <section id="liouville-parity-tensor" class="v56-card">
+    <h2>6. Exact Liouville Product Grouping, Prime-Tensor Parity Triads <code>(1, −1/p, 1/p²)</code> &amp; Lattice Monotonicity</h2>
+    <p>Within <code>B1–B14 × PTATG I–XXXVIII × A11-DIRECT</code> (no new PTATG version, no new proof obligation), we group the existing core sum <code>S<sub>X</sub> = ∑<sub>(d,e)∈<b>C</b><sub>X</sub></sub> A<sub>X</sub>(d,e)</code> directly by product <code>n = de</code> using Mathlib’s <code>ArithmeticFunction.moebius</code> and <code>ArithmeticFunction.cardFactors</code> (<code>λ(n) = (−1)<sup>Ω(n)</sup></code>):</p>
+    <ul>
+      <li><strong>Exact pointwise identity (all <code>d, e : ℕ</code>, incl. <code>gcd(d,e) &gt; 1</code>):</strong> <code>μ(d)μ(e) = μ(d)²μ(e)² λ(de)</code>, yielding <code>S<sub>X</sub> = ∑<sub>n≤H²</sub> (λ(n)/n) D<sub><b>C</b><sub>X</sub></sub>(n) K<sub>*</sub>(n/X)</code> with <code>D<sub><b>C</b><sub>X</sub></sub>(n) = ∑<sub>de=n,(d,e)∈<b>C</b><sub>X</sub></sub> μ(d)²μ(e)² ≥ 0</code>.</li>
+      <li><strong>Vanishing prime cubes &amp; local tensor triad:</strong> squarefree <code>d, e</code> enforce <code>v<sub>p</sub>(de) ≤ 2</code>, so <code>D<sub><b>C</b><sub>X</sub></sub>(p³m) = 0</code> for every prime <code>p</code>. At <code>p = 2</code> this yields <code>S<sub>X</sub> = ∑<sub>m odd</sub> (λ(m)/m)[D(m)K<sub>*</sub>(m/X) − ½D(2m)K<sub>*</sub>(2m/X) + ¼D(4m)K<sub>*</sub>(4m/X)]</code>; for any finite prime set <code>P</code> it couples to the B10 tensor structure <code>⊗<sub>p∈P</sub> (1, −p⁻¹, p⁻²)</code>.</li>
+      <li><strong>Complete lattice monotonicity (Dual-Nanoda proved):</strong> for any two finite prime sets <code>P ⊆ Q</code>, the triangle inequality gives <code>|S<sub>X</sub>| ≤ L<sub>Q</sub>(X) ≤ L<sub>P</sub>(X) ≤ L<sub>0</sub>(X)</code> unconditionally, with exact endpoints <code>L<sub>∅</sub> = L<sub>0</sub></code> and <code>L<sub>{p≤N prime}</sub> = |S<sub>X</sub>|</code>.</li>
+    </ul>
+    <div class="v56-alert warn" style="margin:.7rem 0">
+      <strong>Coupling &amp; Asymptotic Caveat (No Premature Closure):</strong>
+      The multiplicity <code>D<sub><b>C</b><sub>X</sub></sub>(n)</code> couples prime directions through the factor cutoffs and rational-direction constraints and must <strong>not</strong> be replaced by an uncoupled Euler product. Finite floating-point majorant reductions (<code>46.95%</code> for <code>P={2}</code>, <code>75.65%</code> for <code>P={2,3,5,7}</code>, <code>81.96%</code> for dynamic B13 <code>P<sub>D</sub>={p≤⌊X<sup>¼</sup>⌋}</code> at <code>X=200,000</code>) preserve <code>S<sub>X</sub></code> identically but do <strong>not</strong> prove a uniform asymptotic power-saving bound <code>S<sub>X</sub> ≤ C′<sub>ε</sub> X<sup>−1/2+ε</sup></code>. Note also that <code>|S<sub>X</sub>| ≤ 3C = 5.625</code> is only an <code>O(1)</code> upper bound — not a proof that <code>S<sub>X</sub> = Θ(1)</code>.
+    </div>
+    <h3 style="margin:.85rem 0 .35rem;font-size:1rem">6a. Exact <code>p = 2</code> Parity Triad &amp; Small Prime-Set Tensor Groupings (<code>X = 100 … 200,000</code>)</h3>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>X</code></th><th>Pairs</th><th>Distinct <code>n</code></th><th>Odd <code>m</code></th><th><code>|S<sub>X</sub>|</code></th><th><code>L<sub>0</sub></code></th><th><code>L<sub>2</sub></code> (red.)</th><th><code>L<sub>2,3</sub></code> (red.)</th><th><code>L<sub>2,3,5</sub></code> (red.)</th><th><code>L<sub>2,3,5,7</sub></code> (red.)</th><th>|Δ|</th></tr></thead>
+        <tbody id="pu-liouville-tbody"></tbody>
+      </table>
+    </div>
+    <h3 style="margin:.85rem 0 .35rem;font-size:1rem">6b. Monotonicity Tower: Fixed <code>P<sub>y</sub></code> vs. Dynamic B13 Cutoff <code>P<sub>D</sub> = {p ≤ ⌊X<sup>¼</sup>⌋}</code></h3>
+    <svg id="pu-liouville-svg" class="v56-chart" viewBox="0 0 600 220" role="img" aria-label="Log-scale monotonicity tower comparing L_0, L_2, L_23, L_235, L_D, and |S_X| across X = 100 to 200000"></svg>
+    <div class="v56-table-wrap" style="margin-top:.55rem">
+      <table class="v56-table">
+        <thead><tr><th><code>X</code></th><th><code>D</code></th><th><code>L<sub>0</sub></code></th><th><code>L<sub>2</sub></code></th><th><code>L<sub>5</sub></code></th><th><code>L<sub>13</sub></code></th><th><code>L<sub>31</sub></code></th><th><code>L<sub>61</sub></code></th><th><code>L<sub>D</sub></code> (red. / cores)</th><th><code>|S<sub>X</sub>|</code></th></tr></thead>
+        <tbody id="pu-tower-tbody"></tbody>
+      </table>
+    </div>
+    <p id="pu-slope-note" class="v56-note" style="margin-top:.45rem">Loading effective log-log scaling slopes…</p>
+    <div id="pu-liouville-nanoda-box" class="v56-alert ok" style="margin-top:.7rem">Loading Dual-Nanoda receipt for <code>PTATGLiouvilleParityTensor.lean</code>…</div>
+    <p class="v56-note">
+      New module &amp; reproducible artifacts (zero fitted parameters, zero PDFs/binaries):
+      <a href="data/ptatg-unified/PTATGLiouvilleParityTensor.lean"><code>PTATGLiouvilleParityTensor.lean</code></a> ·
+      <a href="data/ptatg-unified/ptatg_liouville_parity_names.txt"><code>19 theorem names</code></a> ·
+      <a href="data/ptatg-unified/PTATG_LIOUVILLE_PARITY_NANODA_REPORT.json"><code>NANODA_REPORT.json</code></a> ·
+      <a href="data/ptatg-unified/PTATG_LIOUVILLE_PARITY_TENSOR_RESULTS.json"><code>RESULTS.json</code></a> ·
+      <a href="data/ptatg-unified/ptatg_liouville_parity_tensor.py"><code>ptatg_liouville_parity_tensor.py</code></a> ·
+      <a href="data/ptatg-unified/verify_ptatg_liouville_parity_lean.sh"><code>verify_ptatg_liouville_parity_lean.sh</code></a>.
     </p>
   </section>
 </main>

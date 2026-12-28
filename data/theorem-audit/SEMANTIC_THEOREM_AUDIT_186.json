@@ -6,8 +6,8 @@
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 70,
-  "total_theorems": 249,
+  "total_modules": 71,
+  "total_theorems": 268,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,8 +18,8 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 70,
-    "B": 111,
+    "A": 85,
+    "B": 115,
     "C": 32,
     "D": 8,
     "E": 16,
@@ -69,6 +69,10 @@
       "B": 8,
       "E": 1,
       "F": 3
+    },
+    "PTATG Liouville & Prime-Tensor Lattice": {
+      "A": 15,
+      "B": 4
     }
   },
   "ptatg_xi_xxxii_abstraction_audit": {
@@ -780,6 +784,21 @@
       "sha256": "0e5887deb625a08015684e7a02df0b4ea0fe482f06c8d7e2215f43ca5a7059b9",
       "imports": [
         "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGLiouvilleParityTensor": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "sha256": "e5f38a3e82772054ed6e6412817d0b930fe9d8e24a978f4561a33c43ac77d657",
+      "imports": [
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+        "Mathlib.Data.Nat.Squarefree",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Tactic"
       ],
       "local_deps": []
     },
@@ -3601,6 +3620,215 @@
       "semantic_note": "Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate).",
       "statement_preview": "theorem unified_standalone_rh_remains_open : currentUnifiedLedger.unconditional_a11_core_pair_producer = .openUnconditional \u2227 currentUnifiedLedger.unconditional_boundary_producer = .openUnconditional \u2227 currentUnifiedLedger.standalone_casu_c",
       "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.liouville_mul",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 49,
+      "class": "A",
+      "semantic_note": "Complete multiplicativity \u03bb(a\u00b7b) = \u03bb(a)\u00b7\u03bb(b) for nonzero a, b : \u2115 over Mathlib ArithmeticFunction.cardFactors.",
+      "statement_preview": "theorem liouville_mul {a b : \u2115} (ha : a \u2260 0) (hb : b \u2260 0) : liouville (a * b) = liouville a * liouville b := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.liouville_prime_pow",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 55,
+      "class": "A",
+      "semantic_note": "Exact value \u03bb(p^j) = (-1)^j for every prime p and j : \u2115 via cardFactors_pow and cardFactors_apply_prime.",
+      "statement_preview": "theorem liouville_prime_pow {p : \u2115} (hp : Nat.Prime p) (j : \u2115) : liouville (p ^ j) = (-1 : \u2124) ^ j := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.liouville_prod_prime_pow",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 61,
+      "class": "A",
+      "semantic_note": "Finset-induction proof of \u03bb(\u220f p_i^{j_i}) = (-1)^{\u2211 j_i} for finite families of primes.",
+      "statement_preview": "theorem liouville_prod_prime_pow {\u03b9 : Type*} [DecidableEq \u03b9] (P : Finset \u03b9) (fp : \u03b9 \u2192 \u2115) (hP : \u2200 i \u2208 P, Nat.Prime (fp i)) (j : \u03b9 \u2192 \u2115) : liouville (\u220f i \u2208 P, fp i ^ j i) = (-1 : \u2124) ^ (\u2211 i \u2208 P, j i) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.moebius_mul_eq_sq_mul_liouville",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 78,
+      "class": "A",
+      "semantic_note": "Exact pointwise identity \u03bc(d)\u03bc(e) = \u03bc(d)\u00b2\u03bc(e)\u00b2 \u03bb(de) over Mathlib moebius & cardFactors for ALL d, e : \u2115 (incl. gcd(d,e) > 1 and zero/non-squarefree).",
+      "statement_preview": "theorem moebius_mul_eq_sq_mul_liouville (d e : \u2115) : moebius d * moebius e = moebius d ^ 2 * moebius e ^ 2 * liouville (d * e) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.pairMult_nonneg",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 95,
+      "class": "B",
+      "semantic_note": "Nonnegativity D_S(n) \u2265 0 of product multiplicity over Finset (\u2115 \u00d7 \u2115).",
+      "statement_preview": "theorem pairMult_nonneg (S : Finset (\u2115 \u00d7 \u2115)) (n : \u2115) : 0 \u2264 pairMult S n := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.pairMult_eq_zero_of_forall_ne",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 101,
+      "class": "B",
+      "semantic_note": "Exact vanishing of D_S(n) outside the image products {d\u00b7e : (d,e) \u2208 S}.",
+      "statement_preview": "theorem pairMult_eq_zero_of_forall_ne (S : Finset (\u2115 \u00d7 \u2115)) (n : \u2115) (h : \u2200 x \u2208 S, x.1 * x.2 \u2260 n) : pairMult S n = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.core_pair_sum_eq_liouville_product_sum",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 111,
+      "class": "A",
+      "semantic_note": "Exact fiberwise reindexing \u2211_{(d,e)\u2208S} (\u03bc(d)\u03bc(e)/(de)) K(de) = \u2211_{n\u2208[1,N]} (\u03bb(n)/n) D_S(n) K(n) over Mathlib moebius.",
+      "statement_preview": "theorem core_pair_sum_eq_liouville_product_sum (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : \u2211 x \u2208 S, ((moebius x.1 : \u211d) * (moebius x.2 : \u211d) / ((x.1 * x.2 : \u2115) : \u211d)) * K (x.1 * ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.pairMult_eq_zero_of_three_le_factorization",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 134,
+      "class": "A",
+      "semantic_note": "Vanishing D_S(n) = 0 whenever v_p(n) \u2265 3, from Squarefree.natFactorization_le_one on both factors.",
+      "statement_preview": "theorem pairMult_eq_zero_of_three_le_factorization (S : Finset (\u2115 \u00d7 \u2115)) {p n : \u2115} (_hp : Nat.Prime p) (h3 : 3 \u2264 n.factorization p) : pairMult S n = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.pairMult_mul_prime_cube_eq_zero",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 153,
+      "class": "A",
+      "semantic_note": "Corollary D_S(p\u00b3\u00b7m) = 0 for every prime p and every m : \u2115.",
+      "statement_preview": "theorem pairMult_mul_prime_cube_eq_zero (S : Finset (\u2115 \u00d7 \u2115)) {p : \u2115} (hp : Nat.Prime p) (m : \u2115) : pairMult S (p ^ 3 * m) = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.liouville_prime_triad_grouping",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 171,
+      "class": "A",
+      "semantic_note": "Exact single-prime (1, -1/p, 1/p\u00b2) triad grouping bijection on S for every prime p.",
+      "statement_preview": "theorem liouville_prime_triad_grouping (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) {p : \u2115} (hp : Nat.Prime p) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : \u2211 x \u2208 S, ((moebius x.1 : \u211d) * (moebius x.2 : \u211d) / ((x.1 * x.2 : \u2115",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.liouville_parity_triad_p2",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 302,
+      "class": "A",
+      "semantic_note": "Explicit p = 2 parity triad (1, -1/2, 1/4) grouping on S.",
+      "statement_preview": "theorem liouville_parity_triad_p2 (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : \u2211 x \u2208 S, ((moebius x.1 : \u211d) * (moebius x.2 : \u211d) / ((x.1 * x.2 : \u2115) : \u211d)) * K (x.1 * x.2) = \u2211 m \u2208 ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.liouville_finset_primes_tensor_grouping",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 319,
+      "class": "A",
+      "semantic_note": "Exact finite-prime-set tensor-factor grouping \u2297_{p\u2208P} (1, -p\u207b\u00b9, p\u207b\u00b2) via Finset.sum_bij and Nat.factorization_prod_apply.",
+      "statement_preview": "theorem liouville_finset_primes_tensor_grouping (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P : Finset \u2115) (hP : \u2200 p \u2208 P, Nat.Prime p) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : \u2211 x \u2208 S, ((moebius x.1 : \u211d) * (moebius x",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.abs_core_sum_le_prime_triad_majorant_le_L0",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 483,
+      "class": "A",
+      "semantic_note": "Unconditional sandwich |S_X| \u2264 L_p \u2264 L_0 via triangle inequality and prime-triad bijection.",
+      "statement_preview": "theorem abs_core_sum_le_prime_triad_majorant_le_L0 (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) {p : \u2115} (hp : Nat.Prime p) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : |\u2211 x \u2208 S, ((moebius x.1 : \u211d) * (moebius x.2 : \u211d) / ((",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.abs_core_sum_le_finset_primes_majorant_le_L0",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 621,
+      "class": "A",
+      "semantic_note": "Unconditional sandwich |S_X| \u2264 L_P \u2264 L_0 for every finite prime set P.",
+      "statement_preview": "theorem abs_core_sum_le_finset_primes_majorant_le_L0 (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P : Finset \u2115) (hP : \u2200 p \u2208 P, Nat.Prime p) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : |\u2211 x \u2208 S, ((moebius x.1 : \u211d) * (moe",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.primeSetMajorant_eq_fiber_abs",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 806,
+      "class": "B",
+      "semantic_note": "Exact rewrite of L_P as sum of absolute values over {0,1,2}^P exponent fibers.",
+      "statement_preview": "theorem primeSetMajorant_eq_fiber_abs (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P : Finset \u2115) (hP : \u2200 p \u2208 P, Nat.Prime p) (N : \u2115) : primeSetMajorant S K P N = \u2211 m \u2208 (Finset.Icc 1 N).filter (fun m => \u2200 p \u2208 P, \u00ac p \u2223 m), |\u2211 j \u2208 Fintype.piFinset (fun _",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.primeSetMajorant_empty_eq_L0",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 834,
+      "class": "B",
+      "semantic_note": "Bottom lattice endpoint L_\u2205 = L_0.",
+      "statement_preview": "theorem primeSetMajorant_empty_eq_L0 (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (N : \u2115) : primeSetMajorant S K \u2205 N = ungroupedMajorant S K N := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.primeSetMajorant_insert_le",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 850,
+      "class": "A",
+      "semantic_note": "One-step monotonicity L_{insert q P} \u2264 L_P for any prime q \u2209 P via subtype-product bijection and triangle inequality.",
+      "statement_preview": "theorem primeSetMajorant_insert_le (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P : Finset \u2115) (hP : \u2200 p \u2208 P, Nat.Prime p) {q : \u2115} (hq : Nat.Prime q) (hqP : q \u2209 P) (N : \u2115) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : primeSetMajorant S K (insert q P) N \u2264 primeSetMa",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 1043,
+      "class": "A",
+      "semantic_note": "Complete lattice monotonicity theorem: P \u2286 Q \u21d2 |S_X| \u2264 L_Q \u2264 L_P \u2264 L_0 proved by induction on Q \\ P.",
+      "statement_preview": "theorem primeSetMajorant_tower_of_subset (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P Q : Finset \u2115) (hPQ : P \u2286 Q) (hQ : \u2200 p \u2208 Q, Nat.Prime p) (N : \u2115) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2 \u2264 N) : |\u2211 x \u2208 S, ((moebius x.1 : \u211d) * ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLiouvilleParityTensor.primeSetMajorant_eq_abs_sum_of_all_primes",
+      "suite": "PTATG Liouville & Prime-Tensor Lattice",
+      "module": "PTATGLiouvilleParityTensor",
+      "file": "data/ptatg-unified/PTATGLiouvilleParityTensor.lean",
+      "line": 1085,
+      "class": "A",
+      "semantic_note": "Top lattice endpoint: if every prime p \u2264 N lies in P, then L_P = |S_X|.",
+      "statement_preview": "theorem primeSetMajorant_eq_abs_sum_of_all_primes (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P : Finset \u2115) (hP : \u2200 p \u2208 P, Nat.Prime p) (N : \u2115) (hAll : \u2200 p : \u2115, Nat.Prime p \u2192 p \u2264 N \u2192 p \u2208 P) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2",
+      "has_open_hypothesis": false
     }
   ]
 }

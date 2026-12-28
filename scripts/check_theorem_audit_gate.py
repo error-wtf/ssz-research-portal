@@ -27,8 +27,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
 
     d = json.loads((adir / "SEMANTIC_THEOREM_AUDIT_186.json").read_text(encoding="utf-8"))
-    require(d["total_modules"] == 70, f"Expected 70 modules, got {d['total_modules']}")
-    require(d["total_theorems"] == 249, f"Expected 249 theorems, got {d['total_theorems']}")
+    require(d["total_modules"] == 71, f"Expected 71 modules, got {d['total_modules']}")
+    require(d["total_theorems"] == 268, f"Expected 268 theorems, got {d['total_theorems']}")
     require(d["rh_equivalent_imports_found"] == [], "Forbidden RH-equivalent imports detected")
     by_name = {r["theorem"]: r for r in d["theorems"]}
 
@@ -46,6 +46,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
     require(by_name["PTATG.ExplicitBoundaryBound.parityOsc_zero_mean_period2"]["class"] == "A", "parityOsc_zero_mean_period2 must be Class A")
     require(by_name["PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound"]["class"] == "F", "standalone_rh_of_a11_core_pair_bound must be Class F")
     require(by_name["PTATG.StandaloneRH.unified_standalone_rh_remains_open"]["class"] == "E", "unified_standalone_rh_remains_open must be Class E")
+    require(by_name["PTATGLiouvilleParityTensor.moebius_mul_eq_sq_mul_liouville"]["class"] == "A", "moebius_mul_eq_sq_mul_liouville must be Class A")
+    require(by_name["PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset"]["class"] == "A", "primeSetMajorant_tower_of_subset must be Class A")
 
     # Portal regression locks: tests.html 66/67 banner & Boonserm 2018 citations
     tests_html = (root / "tests.html").read_text(encoding="utf-8")

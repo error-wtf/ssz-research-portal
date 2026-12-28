@@ -1,15 +1,15 @@
-# Semantic Theorem Audit — All 249 Dual-Nanoda Theorems (70 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 268 Dual-Nanoda Theorems (71 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 249 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 70 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 268 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 71 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 70 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 111 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 85 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 115 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
 | **E** | 16 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
@@ -26,6 +26,7 @@
 | PTATG XXXIII | 6 | 0 | 0 | 0 | 1 | 1 | **8** |
 | PTATG XXXIV-XXXVIII | 10 | 4 | 0 | 0 | 2 | 3 | **19** |
 | PTATG Unified A11 Bridge | 24 | 8 | 0 | 0 | 1 | 3 | **36** |
+| PTATG Liouville & Prime-Tensor Lattice | 15 | 4 | 0 | 0 | 0 | 0 | **19** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -50,7 +51,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 249-Theorem Classification Table
+## Full 268-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -303,3 +304,22 @@
 | **F** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:103` | `PTATG.UnconditionalArithmeticProducer.elemT_producer_of_core_pair_bound` | Conditional reduction of A11-DIRECT elemT producer to the open core-pair bound on 𝒞_X. |
 | **F** | PTATG Unified A11 Bridge | `PTATGStandaloneRiemannHypothesis:63` | `PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound` | Conditional composition with beweise@4db0b5a A11-DIRECT consumer; requires unproved core-pair producer. |
 | **E** | PTATG Unified A11 Bridge | `PTATGStandaloneRiemannHypothesis:83` | `PTATG.StandaloneRH.unified_standalone_rh_remains_open` | Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate). |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:49` | `PTATGLiouvilleParityTensor.liouville_mul` | Complete multiplicativity λ(a·b) = λ(a)·λ(b) for nonzero a, b : ℕ over Mathlib ArithmeticFunction.cardFactors. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:55` | `PTATGLiouvilleParityTensor.liouville_prime_pow` | Exact value λ(p^j) = (-1)^j for every prime p and j : ℕ via cardFactors_pow and cardFactors_apply_prime. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:61` | `PTATGLiouvilleParityTensor.liouville_prod_prime_pow` | Finset-induction proof of λ(∏ p_i^{j_i}) = (-1)^{∑ j_i} for finite families of primes. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:78` | `PTATGLiouvilleParityTensor.moebius_mul_eq_sq_mul_liouville` | Exact pointwise identity μ(d)μ(e) = μ(d)²μ(e)² λ(de) over Mathlib moebius & cardFactors for ALL d, e : ℕ (incl. gcd(d,e) > 1 and zero/non-squarefree). |
+| **B** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:95` | `PTATGLiouvilleParityTensor.pairMult_nonneg` | Nonnegativity D_S(n) ≥ 0 of product multiplicity over Finset (ℕ × ℕ). |
+| **B** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:101` | `PTATGLiouvilleParityTensor.pairMult_eq_zero_of_forall_ne` | Exact vanishing of D_S(n) outside the image products {d·e : (d,e) ∈ S}. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:111` | `PTATGLiouvilleParityTensor.core_pair_sum_eq_liouville_product_sum` | Exact fiberwise reindexing ∑_{(d,e)∈S} (μ(d)μ(e)/(de)) K(de) = ∑_{n∈[1,N]} (λ(n)/n) D_S(n) K(n) over Mathlib moebius. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:134` | `PTATGLiouvilleParityTensor.pairMult_eq_zero_of_three_le_factorization` | Vanishing D_S(n) = 0 whenever v_p(n) ≥ 3, from Squarefree.natFactorization_le_one on both factors. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:153` | `PTATGLiouvilleParityTensor.pairMult_mul_prime_cube_eq_zero` | Corollary D_S(p³·m) = 0 for every prime p and every m : ℕ. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:171` | `PTATGLiouvilleParityTensor.liouville_prime_triad_grouping` | Exact single-prime (1, -1/p, 1/p²) triad grouping bijection on S for every prime p. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:302` | `PTATGLiouvilleParityTensor.liouville_parity_triad_p2` | Explicit p = 2 parity triad (1, -1/2, 1/4) grouping on S. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:319` | `PTATGLiouvilleParityTensor.liouville_finset_primes_tensor_grouping` | Exact finite-prime-set tensor-factor grouping ⊗_{p∈P} (1, -p⁻¹, p⁻²) via Finset.sum_bij and Nat.factorization_prod_apply. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:483` | `PTATGLiouvilleParityTensor.abs_core_sum_le_prime_triad_majorant_le_L0` | Unconditional sandwich |S_X| ≤ L_p ≤ L_0 via triangle inequality and prime-triad bijection. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:621` | `PTATGLiouvilleParityTensor.abs_core_sum_le_finset_primes_majorant_le_L0` | Unconditional sandwich |S_X| ≤ L_P ≤ L_0 for every finite prime set P. |
+| **B** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:806` | `PTATGLiouvilleParityTensor.primeSetMajorant_eq_fiber_abs` | Exact rewrite of L_P as sum of absolute values over {0,1,2}^P exponent fibers. |
+| **B** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:834` | `PTATGLiouvilleParityTensor.primeSetMajorant_empty_eq_L0` | Bottom lattice endpoint L_∅ = L_0. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:850` | `PTATGLiouvilleParityTensor.primeSetMajorant_insert_le` | One-step monotonicity L_{insert q P} ≤ L_P for any prime q ∉ P via subtype-product bijection and triangle inequality. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:1043` | `PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset` | Complete lattice monotonicity theorem: P ⊆ Q ⇒ |S_X| ≤ L_Q ≤ L_P ≤ L_0 proved by induction on Q \ P. |
+| **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:1085` | `PTATGLiouvilleParityTensor.primeSetMajorant_eq_abs_sum_of_all_primes` | Top lattice endpoint: if every prime p ≤ N lies in P, then L_P = |S_X|. |

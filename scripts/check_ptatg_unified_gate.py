@@ -31,7 +31,7 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
         require(fp.is_file(), f"Missing hashed file {name}")
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
         checked += 1
-    require(checked >= 15, f"Too few hashed files: {checked}")
+    require(checked >= 21, f"Too few hashed files: {checked}")
 
     res = json.loads((ddir / "PTATG_UNIFIED_RESULTS.json").read_text(encoding="utf-8"))
     st = res["status_ledger"]
@@ -65,7 +65,21 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
     page = (root / "ptatg-unified-closure.html").read_text(encoding="utf-8")
     require("Carmen Casu" in page and "Lino Philipp Casu" in page, "Missing human authorship")
     require("STRICTLY OPEN" in page and "4db0b5a" in page, "Missing OPEN declaration or beweise commit ref")
-    return {"files": checked, "modules": rep["module_count"], "theorems": rep["theorem_count"]}
+    lrep = json.loads((ddir / "PTATG_LIOUVILLE_PARITY_NANODA_REPORT.json").read_text(encoding="utf-8"))
+    require(lrep["status"] == "PASS_BOTH_NANODA_BINARIES", "Liouville Nanoda status must be PASS_BOTH_NANODA_BINARIES")
+    require(lrep["nanoda_stdout_identical"] is True, "Liouville Dual Nanoda stdout mismatch")
+    require(set(lrep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Liouville unpermitted axiom")
+    require(lrep["module_count"] == 1 and lrep["theorem_count"] == 19, "Unexpected Liouville module/theorem count")
+
+    lt = json.loads((ddir / "PTATG_LIOUVILLE_PARITY_TENSOR_RESULTS.json").read_text(encoding="utf-8"))
+    require(lt["standalone_ptatg_rh_status"] == "STRICTLY_OPEN", "Liouville results must keep standalone RH STRICTLY_OPEN")
+    require(lt["fitted_parameters"] == 0, "Zero fitted parameters required")
+    require(lt["pointwise_identity_check"]["exact_failures"] == 0, "Pointwise identity failures detected")
+    for row in lt["monotonicity_tower"]["rows"]:
+        require(row["abs_S_X"] <= row["P_D"]["L"] + 1e-12 <= row["L0"] + 1e-12, "Lattice monotonicity violated")
+    require("liouville-parity-tensor" in page and "PTATGLiouvilleParityTensor.lean" in page, "Missing Section 6")
+
+    return {"files": checked, "modules": rep["module_count"] + lrep["module_count"], "theorems": rep["theorem_count"] + lrep["theorem_count"]}
 
 
 if __name__ == "__main__":

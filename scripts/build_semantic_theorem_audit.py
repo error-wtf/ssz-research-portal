@@ -337,7 +337,30 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
     "PTATG.UnconditionalArithmeticProducer.second_diff_telescope_exact": ("A", "Exact finite 2nd-difference telescoping identity proved by induction for ALL S : ℕ → ℝ and ALL K : ℕ."),
     "PTATG.UnconditionalArithmeticProducer.elemT_producer_of_core_pair_bound": ("F", "Conditional reduction of A11-DIRECT elemT producer to the open core-pair bound on 𝒞_X."),
     "PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound": ("F", "Conditional composition with beweise@4db0b5a A11-DIRECT consumer; requires unproved core-pair producer."),
-    "PTATG.StandaloneRH.unified_standalone_rh_remains_open": ("E", "Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate)."),
+    "PTATG.StandaloneRH.unified_standalone_rh_remains_open": (
+        "E",
+        "Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate).",
+    ),
+    # Liouville Product Grouping, Prime-Tensor Parity Triads & Lattice Monotonicity (1 module, 19 theorems)
+    "PTATGLiouvilleParityTensor.liouville_mul": ("A", "Complete multiplicativity λ(a·b) = λ(a)·λ(b) for nonzero a, b : ℕ over Mathlib ArithmeticFunction.cardFactors."),
+    "PTATGLiouvilleParityTensor.liouville_prime_pow": ("A", "Exact value λ(p^j) = (-1)^j for every prime p and j : ℕ via cardFactors_pow and cardFactors_apply_prime."),
+    "PTATGLiouvilleParityTensor.liouville_prod_prime_pow": ("A", "Finset-induction proof of λ(∏ p_i^{j_i}) = (-1)^{∑ j_i} for finite families of primes."),
+    "PTATGLiouvilleParityTensor.moebius_mul_eq_sq_mul_liouville": ("A", "Exact pointwise identity μ(d)μ(e) = μ(d)²μ(e)² λ(de) over Mathlib moebius & cardFactors for ALL d, e : ℕ (incl. gcd(d,e) > 1 and zero/non-squarefree)."),
+    "PTATGLiouvilleParityTensor.pairMult_nonneg": ("B", "Nonnegativity D_S(n) ≥ 0 of product multiplicity over Finset (ℕ × ℕ)."),
+    "PTATGLiouvilleParityTensor.pairMult_eq_zero_of_forall_ne": ("B", "Exact vanishing of D_S(n) outside the image products {d·e : (d,e) ∈ S}."),
+    "PTATGLiouvilleParityTensor.core_pair_sum_eq_liouville_product_sum": ("A", "Exact fiberwise reindexing ∑_{(d,e)∈S} (μ(d)μ(e)/(de)) K(de) = ∑_{n∈[1,N]} (λ(n)/n) D_S(n) K(n) over Mathlib moebius."),
+    "PTATGLiouvilleParityTensor.pairMult_eq_zero_of_three_le_factorization": ("A", "Vanishing D_S(n) = 0 whenever v_p(n) ≥ 3, from Squarefree.natFactorization_le_one on both factors."),
+    "PTATGLiouvilleParityTensor.pairMult_mul_prime_cube_eq_zero": ("A", "Corollary D_S(p³·m) = 0 for every prime p and every m : ℕ."),
+    "PTATGLiouvilleParityTensor.liouville_prime_triad_grouping": ("A", "Exact single-prime (1, -1/p, 1/p²) triad grouping bijection on S for every prime p."),
+    "PTATGLiouvilleParityTensor.liouville_parity_triad_p2": ("A", "Explicit p = 2 parity triad (1, -1/2, 1/4) grouping on S."),
+    "PTATGLiouvilleParityTensor.liouville_finset_primes_tensor_grouping": ("A", "Exact finite-prime-set tensor-factor grouping ⊗_{p∈P} (1, -p⁻¹, p⁻²) via Finset.sum_bij and Nat.factorization_prod_apply."),
+    "PTATGLiouvilleParityTensor.abs_core_sum_le_prime_triad_majorant_le_L0": ("A", "Unconditional sandwich |S_X| ≤ L_p ≤ L_0 via triangle inequality and prime-triad bijection."),
+    "PTATGLiouvilleParityTensor.abs_core_sum_le_finset_primes_majorant_le_L0": ("A", "Unconditional sandwich |S_X| ≤ L_P ≤ L_0 for every finite prime set P."),
+    "PTATGLiouvilleParityTensor.primeSetMajorant_eq_fiber_abs": ("B", "Exact rewrite of L_P as sum of absolute values over {0,1,2}^P exponent fibers."),
+    "PTATGLiouvilleParityTensor.primeSetMajorant_empty_eq_L0": ("B", "Bottom lattice endpoint L_∅ = L_0."),
+    "PTATGLiouvilleParityTensor.primeSetMajorant_insert_le": ("A", "One-step monotonicity L_{insert q P} ≤ L_P for any prime q ∉ P via subtype-product bijection and triangle inequality."),
+    "PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset": ("A", "Complete lattice monotonicity theorem: P ⊆ Q ⇒ |S_X| ≤ L_Q ≤ L_P ≤ L_0 proved by induction on Q \\ P."),
+    "PTATGLiouvilleParityTensor.primeSetMajorant_eq_abs_sum_of_all_primes": ("A", "Top lattice endpoint: if every prime p ≤ N lies in P, then L_P = |S_X|."),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -404,6 +427,7 @@ def main() -> None:
         ("PTATG XXXIII", ROOT / "data/ptatg-xxxiii/PTATG_XXXIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiii", "theorems"),
         ("PTATG XXXIV-XXXVIII", ROOT / "data/ptatg-xxxiv-xxxviii/PTATG_XXXIV_XXXVIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiv-xxxviii", "theorems"),
         ("PTATG Unified A11 Bridge", ROOT / "data/ptatg-unified/PTATG_UNIFIED_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
+        ("PTATG Liouville & Prime-Tensor Lattice", ROOT / "data/ptatg-unified/PTATG_LIOUVILLE_PARITY_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
     ]
 
     all_records = []
@@ -416,6 +440,21 @@ def main() -> None:
         parsed: dict[str, dict] = {}
         for lp in sorted(ldir.glob("*.lean")):
             rel = lp.relative_to(ROOT).as_posix()
+            if rel in file_hashes:
+                # Same directory shared by two Nanoda reports; parse theorems without duplicating DAG entry.
+                txt = lp.read_text(encoding="utf-8")
+                lines = txt.splitlines()
+                ns = None
+                for i, line in enumerate(lines):
+                    mns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)\s*$", line)
+                    if mns: ns = mns.group(1); continue
+                    if re.match(r"^end\s+", line): ns = None; continue
+                    mth = re.match(r"^(?:theorem|lemma)\s+([A-Za-z0-9_]+)", line)
+                    if mth:
+                        full = f"{ns}.{mth.group(1)}" if ns else mth.group(1)
+                        stmt, pbody, _ = extract_theorem_block(lines, i)
+                        parsed[full] = {"file": rel, "module": lp.stem, "line": i + 1, "statement_preview": stmt[:240], "proof_body": pbody}
+                continue
             raw = lp.read_bytes()
             file_hashes[rel] = hashlib.sha256(raw).hexdigest()
             txt = raw.decode("utf-8")
@@ -474,8 +513,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 249, f"Expected 249 theorems, got {len(all_records)}"
-    assert len(module_dag) == 70, f"Expected 70 modules, got {len(module_dag)}"
+    assert len(all_records) == 268, f"Expected 268 theorems, got {len(all_records)}"
+    assert len(module_dag) == 71, f"Expected 71 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -522,11 +561,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 249 Dual-Nanoda Theorems (70 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 268 Dual-Nanoda Theorems (71 Lean 4.35.0-rc4 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 249 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 70 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 268 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 71 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -561,7 +600,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 249-Theorem Classification Table",
+        "## Full 268-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

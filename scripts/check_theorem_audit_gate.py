@@ -27,12 +27,12 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
 
     d = json.loads((adir / "SEMANTIC_THEOREM_AUDIT_186.json").read_text(encoding="utf-8"))
-    require(d["total_modules"] == 60, f"Expected 60 modules, got {d['total_modules']}")
-    require(d["total_theorems"] == 213, f"Expected 213 theorems, got {d['total_theorems']}")
+    require(d["total_modules"] == 70, f"Expected 70 modules, got {d['total_modules']}")
+    require(d["total_theorems"] == 249, f"Expected 249 theorems, got {d['total_theorems']}")
     require(d["rh_equivalent_imports_found"] == [], "Forbidden RH-equivalent imports detected")
     by_name = {r["theorem"]: r for r in d["theorems"]}
 
-    # Anti-inflation locks (external review 2026-12-28 + PTATG XXXIV-XXXVIII)
+    # Anti-inflation locks (external review 2026-12-28 + PTATG XXXIV-XXXVIII + Unified Bridge)
     require(by_name["SSZ.V56.Constraints.nec_violation_does_not_imply_ghost"]["class"] == "D", "nec_violation_does_not_imply_ghost must be Class D")
     require(by_name["SSZ.V59.Identifiability.nicer_elongated_indistinguishable"]["class"] == "D", "nicer_elongated_indistinguishable must be Class D")
     require(by_name["SSZ.V56.Causal.kessence_concavity_nogo"]["class"] == "C", "kessence_concavity_nogo must be Class C")
@@ -42,6 +42,10 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
     require(by_name["PTATG.ContinuousPairAndBand.continuous_pair_ftc_exact"]["class"] == "A", "continuous_pair_ftc_exact must be Class A")
     require(by_name["PTATG.BoundaryClosure.quantitative_boundary_instability_integral"]["class"] == "F", "quantitative_boundary_instability_integral must be Class F")
     require(by_name["PTATG.BoundaryClosure.ptatg_i_xxxviii_standalone_rh_remains_open"]["class"] == "E", "ptatg_i_xxxviii_standalone_rh_remains_open must be Class E")
+    require(by_name["PTATG.ExactVolterraConvolution.exact_volterra_convolution_eq_h"]["class"] == "A", "exact_volterra_convolution_eq_h must be Class A")
+    require(by_name["PTATG.ExplicitBoundaryBound.parityOsc_zero_mean_period2"]["class"] == "A", "parityOsc_zero_mean_period2 must be Class A")
+    require(by_name["PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound"]["class"] == "F", "standalone_rh_of_a11_core_pair_bound must be Class F")
+    require(by_name["PTATG.StandaloneRH.unified_standalone_rh_remains_open"]["class"] == "E", "unified_standalone_rh_remains_open must be Class E")
 
     # Portal regression locks: tests.html 66/67 banner & Boonserm 2018 citations
     tests_html = (root / "tests.html").read_text(encoding="utf-8")

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Automated CI gate for Unified A11-DIRECT x B1-B14 x PTATG I-XXXVIII bridge."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ValueError(msg)
+
+
+def verify_ptatg_unified(root: Path = ROOT) -> dict:
+    ddir = root / "data" / "ptatg-unified"
+    require(ddir.is_dir(), "Missing data/ptatg-unified")
+    require(not list(ddir.rglob("*.pdf")), "Forbidden PDF inside data/ptatg-unified")
+    require(not list(ddir.rglob("*.olean")) and not list(ddir.rglob("*.export")), "Forbidden binary artifact")
+
+    sums = ddir / "PTATG_UNIFIED_SHA256SUMS"
+    require(sums.is_file(), "Missing PTATG_UNIFIED_SHA256SUMS")
+    checked = 0
+    for line in sums.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        exp, name = line.split(None, 1)
+        fp = ddir / name.strip()
+        require(fp.is_file(), f"Missing hashed file {name}")
+        require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
+        checked += 1
+    require(checked >= 15, f"Too few hashed files: {checked}")
+
+    res = json.loads((ddir / "PTATG_UNIFIED_RESULTS.json").read_text(encoding="utf-8"))
+    st = res["status_ledger"]
+    require(st["unconditional_a11_core_pair_producer"] == "OPEN", "A11 core-pair producer must remain OPEN")
+    require(st["unconditional_boundary_producer"] == "OPEN", "Boundary producer must remain OPEN")
+    require(st["standalone_casu_casu_ptatg_rh"] == "OPEN", "Standalone PTATG RH must remain OPEN")
+    require(st["hybrid_rh_55e7c15"] == "SEPARATE_EXTERNAL_BOUND_NOT_STANDALONE", "Hybrid RH must remain separate")
+
+    pa = res["part_a_a11_vaughan_bridge"]
+    require(pa["Var_G_star"] == 3.0, "Var(G_*) must equal 3.0")
+    require(max(r["abs_err"] for r in pa["vaughan_checks"]) < 1e-12, "Vaughan exact identity error too large")
+    require(pa["max_abs_K_over_h_tested"] <= 3.0, "|K_*(h)|/h exceeded 3.0")
+
+    pb = res["part_b_bspline_two_box_reconstruction"]
+    require(pb["coefficients"] == [1, 2, 3, 4, 3, 2, 1], "Unexpected reconstruction coefficients")
+    require(pb["max_reconstruction_err"] < 1e-12, "Reconstruction error too large")
+
+    pc = res["part_c_mertens_conv_and_boundary"]
+    require(pc["max_mertens_conv_err"] < 1e-11, "Mertens convolution error too large")
+
+    pe = res["part_e_parity_compensation"]
+    require(abs(pe["constant_background_integral"]) < 1e-10, "Constant background did not vanish")
+    require(max(r["diff_orig_vs_ibp"] for r in pe["parity_ibp_checks"]) < 1e-10, "Parity IBP diff too large")
+
+    rep = json.loads((ddir / "PTATG_UNIFIED_NANODA_REPORT.json").read_text(encoding="utf-8"))
+    require(rep["status"] == "PASS_BOTH_NANODA_BINARIES", "Nanoda status must be PASS_BOTH_NANODA_BINARIES")
+    require(rep["nanoda_stdout_identical"] is True, "Dual Nanoda stdout mismatch")
+    require(set(rep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Unpermitted axiom")
+    require(rep["module_count"] == 10 and rep["theorem_count"] == 36, "Unexpected unified module/theorem count")
+
+    page = (root / "ptatg-unified-closure.html").read_text(encoding="utf-8")
+    require("Carmen Casu" in page and "Lino Philipp Casu" in page, "Missing human authorship")
+    require("STRICTLY OPEN" in page and "4db0b5a" in page, "Missing OPEN declaration or beweise commit ref")
+    return {"files": checked, "modules": rep["module_count"], "theorems": rep["theorem_count"]}
+
+
+if __name__ == "__main__":
+    s = verify_ptatg_unified(ROOT)
+    print(f"PTATG_UNIFIED_GATE_OK files={s['files']} modules={s['modules']} theorems={s['theorems']}")

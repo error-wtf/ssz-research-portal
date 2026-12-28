@@ -301,6 +301,43 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
         "E",
         "Consolidated PTATG I-XXXVIII honesty invariant (decide) binding openUnconditional status.",
     ),
+    # PTATG Unified A11 x B1-B14 x PTATG Bridge (10 modules, 36 theorems)
+    "PTATG.ArithmeticMeasures.altSign_eq_one_sub_two_even": ("B", "Exact decomposition a(n) = 1 - 2·1_{2|n} for n ≥ 1."),
+    "PTATG.ArithmeticMeasures.altSign_mul_moebius_eq": ("A", "Unconditional Dirichlet convolution over Mathlib ArithmeticFunction.moebius: (a * μ)(n) = δ_{n,1} - 2δ_{n,2} for ALL n : ℕ."),
+    "PTATG.ArithmeticMeasures.eta_measure_conv_eq": ("A", "Divided form of causal measure identity 𝔞 * 𝔪 = δ_0 - δ_{ln 2} for ALL n : ℕ."),
+    "PTATG.ArithmeticMeasures.gMeasure_zero_of_neg": ("A", "Causal vanishing of gMeasure w t = (𝔪 * w)(t) for all t < 0."),
+    "PTATG.ArithmeticMeasures.causal_dirichlet_action_exact": ("A", "Exact locally finite causal action (𝔞 * (𝔪 * w))(t) = w(t) - w(t - ln 2) for ALL causal w : ℝ → ℝ and ALL t : ℝ."),
+    "PTATG.ExactVolterraConvolution.kMeasure_eq_exp_alt_sum": ("B", "Pointwise representation of causal eta kernel k = q * 𝔞 for t ≥ 0."),
+    "PTATG.ExactVolterraConvolution.q_conv_diff_eq_h": ("A", "Genuine Mathlib intervalIntegral convolution identity ∫_0^t e^{-(t-u)}(w(u)-w(u-ln 2)) du = (q*w)(t) - (q*w)(t-ln 2)."),
+    "PTATG.ExactVolterraConvolution.exact_volterra_convolution_eq_h": ("A", "Genuine Mathlib intervalIntegral proof of k * g = q * (𝔞 * 𝔪) * w = q * (δ_0 - δ_{ln 2}) * w = h for ALL causal continuous w and ALL t ≥ 0."),
+    "PTATG.ExactVolterraConvolution.exact_h_self_consistent": ("A", "Integral congruence equating causal Volterra LHS directly to q * (δ_0 - δ_{ln 2}) * w."),
+    "PTATG.MertensConvolution.mertensNat_succ": ("B", "Discrete increment M(n+1) - M(n) = μ(n+1) over ArithmeticFunction.moebius."),
+    "PTATG.MertensConvolution.mertens_unit_interval_ibp": ("A", "Genuine Mathlib intervalIntegral FTC integration by parts on [n, n+1] for any C¹ test function φ."),
+    "PTATG.MertensConvolution.mertens_stieltjes_summation_by_parts": ("A", "Exact induction proof connecting ∑_{n≤N} (μ(n)/n)φ(n) to M(N)φ(N)/N + ∑ ∫_n^{n+1} (M(n)/x²)(φ - xφ') dx."),
+    "PTATG.MertensConvolution.weighted_mertens_convolution_integrand": ("B", "Exact change-of-variables identity matching f_σ = v_σ * m_σ."),
+    "PTATG.AllOrderRegularity.mertens_conv_all_order_bound": ("A", "Genuine intervalIntegral bound proving |v_j * m_σ(t)| ≤ C_j e^{(θ-σ)t} from |M(e^s)| ≤ C_M e^{θs}."),
+    "PTATG.AllOrderRegularity.sobolev_L2_tail_integrable": ("A", "Genuine MeasureTheory.integral proof ∫_{Ioi 0} e^{2(θ-σ)t} = 1/(2(σ-θ)) for all θ < σ."),
+    "PTATG.ExplicitBoundaryBound.local_commutator_L2_integral": ("A", "Genuine MeasureTheory.integral proof ∫_{Ioi U} e^{-2σ(t-U)} = 1/(2σ) for all σ > 0."),
+    "PTATG.ExplicitBoundaryBound.mertens_boundary_exp_cancel": ("B", "Exact exponential cancellation linking local commutator integral to Mertens integral."),
+    "PTATG.ExplicitBoundaryBound.parityAntideriv_bounds": ("A", "Unconditional uniform bound -1/2 ≤ A(x) ≤ 0 and |A(x)| ≤ 1/2 for ALL x : ℝ."),
+    "PTATG.ExplicitBoundaryBound.parityOsc_zero_mean_period2": ("A", "Genuine intervalIntegral proof ∫_1^3 p(x) dx = 0 for period-2 parity oscillation p(x) = 1_{⌊x⌋ even} - 1/2."),
+    "PTATG.ExplicitBoundaryBound.constant_background_vanishes_exact": ("A", "Genuine intervalIntegral FTC proof ∫_0^{U+1} e^{σv}(σF(v)+F'(v)) dv = 0 for any C¹ F vanishing at 0 and U+1."),
+    "PTATG.ExplicitBoundaryBound.parity_plus_one_decay_gain": ("A", "Genuine intervalIntegral bound proving unconditional +1 decay rate gain e^{-(σ+1)(t-U-1)}/(8(σ+1))."),
+    "PTATG.UnconditionalSigmaOne.abs_mertensNat_le": ("A", "Unconditional elementary bound |M(N)| ≤ N for ALL N : ℕ via ArithmeticFunction.abs_moebius_le_one."),
+    "PTATG.UnconditionalSigmaOne.trivial_mertens_boundary_bound": ("A", "Genuine intervalIntegral bound e^{-σU} ∫_0^{U+1} e^s ds ≤ e·e^{(1-σ)U}."),
+    "PTATG.UnconditionalSigmaOne.sigma_one_boundary_tendsto_zero": ("A", "Genuine Filter.Tendsto + intervalIntegral proof that M_e(s) = o(e^s) implies lim_{U→∞} e^{-U} ∫_0^{U+1} |M_e(s)| ds = 0."),
+    "PTATG.SourceNonvanishing.one_sub_two_cpow_ne_zero": ("A", "Genuine complex proof 1 - 2^{1-ρ} ≠ 0 for all Re ρ < 1 via Complex.norm_cpow_eq_rpow_re_of_pos."),
+    "PTATG.SourceNonvanishing.source_bhat_ne_zero": ("A", "Full nonvanishing of b̂_σ(ρ-σ) = (1 - 2^{1-ρ}) e^{-(ρ-1)L} L_W(ρ) from Re ρ < 1 and L_W(ρ) ≠ 0."),
+    "PTATG.QuantitativeZeroObstruction.forced_mertens_growth_of_off_axis_zero": ("F", "Conditional derivation forcing ∫_0^{U+1} |M(e^s)| ds ≥ (√(2(β-σ))|b̂_σ|/C) e^{βU} from a hypothetical off-axis zero β > σ."),
+    "PTATG.QuantitativeZeroObstruction.exponent_gap_positive": ("B", "Linear ordering 0 < β - σ < 1 - σ for 1/2 < σ < β < 1."),
+    "PTATG.UnconditionalArithmeticProducer.a11_ratio_and_var_exact": ("B", "Exact A11 ratio identities B/A = C/B = 5/4, ln(B/A) - ln(C/B) = 0, and Var(G_*) = 2/A + 2/B = 3."),
+    "PTATG.UnconditionalArithmeticProducer.a11_vaughan_cutoff_bounds": ("A", "Exact Vaughan cutoff proof H = ⌊√(CX)⌋ < AX and CX < (H+1)² for ALL X ≥ 2."),
+    "PTATG.UnconditionalArithmeticProducer.a11_vaughan_remainder_bound": ("A", "Explicit short-factor + rational-direction bound 6(D+Q)H/X ≤ 12√C X^{-1/2+ε}."),
+    "PTATG.UnconditionalArithmeticProducer.bspline_two_box_poly_exact": ("B", "Exact polynomial identity (1+z+z²+z³)² = 1+2z+3z²+4z³+3z⁴+2z⁵+z⁶."),
+    "PTATG.UnconditionalArithmeticProducer.second_diff_telescope_exact": ("A", "Exact finite 2nd-difference telescoping identity proved by induction for ALL S : ℕ → ℝ and ALL K : ℕ."),
+    "PTATG.UnconditionalArithmeticProducer.elemT_producer_of_core_pair_bound": ("F", "Conditional reduction of A11-DIRECT elemT producer to the open core-pair bound on 𝒞_X."),
+    "PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound": ("F", "Conditional composition with beweise@4db0b5a A11-DIRECT consumer; requires unproved core-pair producer."),
+    "PTATG.StandaloneRH.unified_standalone_rh_remains_open": ("E", "Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate)."),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -366,6 +403,7 @@ def main() -> None:
         ("PTATG XI-XXXII", ROOT / "data/ptatg-xi-xxxii/PTATG_XI_XXXII_NANODA_REPORT.json", ROOT / "data/ptatg-xi-xxxii", "theorems"),
         ("PTATG XXXIII", ROOT / "data/ptatg-xxxiii/PTATG_XXXIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiii", "theorems"),
         ("PTATG XXXIV-XXXVIII", ROOT / "data/ptatg-xxxiv-xxxviii/PTATG_XXXIV_XXXVIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiv-xxxviii", "theorems"),
+        ("PTATG Unified A11 Bridge", ROOT / "data/ptatg-unified/PTATG_UNIFIED_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
     ]
 
     all_records = []
@@ -388,7 +426,8 @@ def main() -> None:
                 if pat in stripped:
                     rh_import_hits.append(f"{rel}:{pat}")
             imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)", txt, re.M)
-            module_dag[lp.stem] = {
+            dag_key = lp.stem if lp.stem not in module_dag else rel
+            module_dag[dag_key] = {
                 "suite": gname,
                 "path": rel,
                 "sha256": file_hashes[rel],
@@ -435,8 +474,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 213, f"Expected 213 theorems, got {len(all_records)}"
-    assert len(module_dag) == 60, f"Expected 60 modules, got {len(module_dag)}"
+    assert len(all_records) == 249, f"Expected 249 theorems, got {len(all_records)}"
+    assert len(module_dag) == 70, f"Expected 70 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -466,7 +505,7 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_json = {
         "schema_version": "1.0.0",
-        "generated_utc": "2026-12-28T11:10:00Z",
+        "generated_utc": "2026-12-28T11:34:00Z",
         "human_authors": ["Carmen Casu", "Lino Philipp Casu"],
         "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
         "total_modules": len(module_dag),
@@ -483,11 +522,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 213 Dual-Nanoda Theorems (60 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 249 Dual-Nanoda Theorems (70 Lean 4.35.0-rc4 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 213 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 60 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 249 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 70 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -522,7 +561,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 213-Theorem Classification Table",
+        "## Full 249-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

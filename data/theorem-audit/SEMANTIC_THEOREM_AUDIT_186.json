@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-28T11:10:00Z",
+  "generated_utc": "2026-12-28T11:34:00Z",
   "human_authors": [
     "Carmen Casu",
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 60,
-  "total_theorems": 213,
+  "total_modules": 70,
+  "total_theorems": 249,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,12 +18,12 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 46,
-    "B": 103,
+    "A": 70,
+    "B": 111,
     "C": 32,
     "D": 8,
-    "E": 15,
-    "F": 9
+    "E": 16,
+    "F": 12
   },
   "class_counts_by_suite": {
     "V37-V50": {
@@ -62,6 +62,12 @@
       "A": 10,
       "B": 4,
       "E": 2,
+      "F": 3
+    },
+    "PTATG Unified A11 Bridge": {
+      "A": 24,
+      "B": 8,
+      "E": 1,
       "F": 3
     }
   },
@@ -737,6 +743,123 @@
         "Mathlib"
       ],
       "local_deps": []
+    },
+    "PTATGAllOrderRegularity": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGAllOrderRegularity.lean",
+      "sha256": "1985591e23cc10c749cd9e13a33ace04ab4addc59d174fbafc1d6d44d0c5bae6",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGArithmeticMeasures": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGArithmeticMeasures.lean",
+      "sha256": "920480306bff5400f85586a529143fb32f8539354e6dff9ffb16aabbccbdc77d",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGExactVolterraConvolution": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGExactVolterraConvolution.lean",
+      "sha256": "4690906e8fc0f173c2b413ed693c590cb1987d0d0bbd381878ade0207e439fc3",
+      "imports": [
+        "Mathlib",
+        "PTATGArithmeticMeasures"
+      ],
+      "local_deps": [
+        "PTATGArithmeticMeasures"
+      ]
+    },
+    "PTATGExplicitBoundaryBound": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "sha256": "0e5887deb625a08015684e7a02df0b4ea0fe482f06c8d7e2215f43ca5a7059b9",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGMertensConvolution": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGMertensConvolution.lean",
+      "sha256": "8e7d73e8b58fe4928fec2cdd29c7a9dfb3a3cacb81818fe7819c92619f79b854",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGQuantitativeZeroObstruction": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGQuantitativeZeroObstruction.lean",
+      "sha256": "37883aeaa9a34d1bd6a0d361e884296595445623f6cf54ab361dcf318ffbf884",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGSourceNonvanishing": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGSourceNonvanishing.lean",
+      "sha256": "3e0efa9bd632ab1bce99312e2c6bfd41b80b51c9b59e42c4174ec0baf73b0749",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "data/ptatg-unified/PTATGStandaloneRiemannHypothesis.lean": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGStandaloneRiemannHypothesis.lean",
+      "sha256": "5f6c8f73a546088e3360fcfef1f9d614bcec6ef859c9a1d919aa45ad9a643248",
+      "imports": [
+        "Mathlib",
+        "PTATGArithmeticMeasures",
+        "PTATGExactVolterraConvolution",
+        "PTATGMertensConvolution",
+        "PTATGAllOrderRegularity",
+        "PTATGExplicitBoundaryBound",
+        "PTATGUnconditionalSigmaOne",
+        "PTATGSourceNonvanishing",
+        "PTATGQuantitativeZeroObstruction",
+        "PTATGUnconditionalArithmeticProducer",
+        "the"
+      ],
+      "local_deps": [
+        "PTATGArithmeticMeasures",
+        "PTATGExactVolterraConvolution",
+        "PTATGMertensConvolution",
+        "PTATGAllOrderRegularity",
+        "PTATGExplicitBoundaryBound",
+        "PTATGUnconditionalSigmaOne",
+        "PTATGSourceNonvanishing",
+        "PTATGQuantitativeZeroObstruction",
+        "PTATGUnconditionalArithmeticProducer",
+        "the"
+      ]
+    },
+    "PTATGUnconditionalArithmeticProducer": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "sha256": "68249deb2ff7db5e1432b0dd853802b1e9c81307bcd126e96b957a32e28f0072",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGUnconditionalSigmaOne": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGUnconditionalSigmaOne.lean",
+      "sha256": "92b40fbc52c6b7f3664f1832f52335c80ef476e9b97168886e242c32b2fb2224",
+      "imports": [
+        "Mathlib",
+        "PTATGMertensConvolution"
+      ],
+      "local_deps": [
+        "PTATGMertensConvolution"
+      ]
     }
   },
   "theorems": [
@@ -3081,6 +3204,402 @@
       "class": "E",
       "semantic_note": "Consolidated PTATG I-XXXVIII honesty invariant (decide) binding openUnconditional status.",
       "statement_preview": "theorem ptatg_final_consolidated_honesty : PTATG.BoundaryClosure.currentFinalLedger.unconditional_boundary_producer = .openUnconditional \u2227 PTATG.BoundaryClosure.currentFinalLedger.standalone_casu_casu_ptatg_rh = .openUnconditional := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.ArithmeticMeasures.altSign_eq_one_sub_two_even",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGArithmeticMeasures",
+      "file": "data/ptatg-unified/PTATGArithmeticMeasures.lean",
+      "line": 26,
+      "class": "B",
+      "semantic_note": "Exact decomposition a(n) = 1 - 2\u00b71_{2|n} for n \u2265 1.",
+      "statement_preview": "theorem altSign_eq_one_sub_two_even {n : \u2115} (hn : n \u2260 0) : altSign n = 1 - (if 2 \u2223 n then 2 else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ArithmeticMeasures.altSign_mul_moebius_eq",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGArithmeticMeasures",
+      "file": "data/ptatg-unified/PTATGArithmeticMeasures.lean",
+      "line": 38,
+      "class": "A",
+      "semantic_note": "Unconditional Dirichlet convolution over Mathlib ArithmeticFunction.moebius: (a * \u03bc)(n) = \u03b4_{n,1} - 2\u03b4_{n,2} for ALL n : \u2115.",
+      "statement_preview": "theorem altSign_mul_moebius_eq (n : \u2115) : \u2211 d \u2208 n.divisors, altSign d * (ArithmeticFunction.moebius (n / d) : \u2124) = (if n = 1 then 1 else 0) - (if n = 2 then 2 else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ArithmeticMeasures.eta_measure_conv_eq",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGArithmeticMeasures",
+      "file": "data/ptatg-unified/PTATGArithmeticMeasures.lean",
+      "line": 117,
+      "class": "A",
+      "semantic_note": "Divided form of causal measure identity \ud835\udd1e * \ud835\udd2a = \u03b4_0 - \u03b4_{ln 2} for ALL n : \u2115.",
+      "statement_preview": "theorem eta_measure_conv_eq (n : \u2115) : (\u2211 d \u2208 n.divisors, (altSign d : \u211d) * ((ArithmeticFunction.moebius (n / d) : \u2124) : \u211d)) / (n : \u211d) = (if n = 1 then (1 : \u211d) else 0) - (if n = 2 then (1 : \u211d) else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ArithmeticMeasures.gMeasure_zero_of_neg",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGArithmeticMeasures",
+      "file": "data/ptatg-unified/PTATGArithmeticMeasures.lean",
+      "line": 136,
+      "class": "A",
+      "semantic_note": "Causal vanishing of gMeasure w t = (\ud835\udd2a * w)(t) for all t < 0.",
+      "statement_preview": "theorem gMeasure_zero_of_neg (w : \u211d \u2192 \u211d) {t : \u211d} (ht : t < 0) : gMeasure w t = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ArithmeticMeasures.causal_dirichlet_action_exact",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGArithmeticMeasures",
+      "file": "data/ptatg-unified/PTATGArithmeticMeasures.lean",
+      "line": 144,
+      "class": "A",
+      "semantic_note": "Exact locally finite causal action (\ud835\udd1e * (\ud835\udd2a * w))(t) = w(t) - w(t - ln 2) for ALL causal w : \u211d \u2192 \u211d and ALL t : \u211d.",
+      "statement_preview": "theorem causal_dirichlet_action_exact (w : \u211d \u2192 \u211d) (hw : \u2200 s < 0, w s = 0) (t : \u211d) : \u2211 d \u2208 Finset.Icc 1 (Nat.floor (Real.exp t)), (altSign d : \u211d) / (d : \u211d) * gMeasure w (t - Real.log (d : \u211d)) = w t - w (t - Real.log 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExactVolterraConvolution.kMeasure_eq_exp_alt_sum",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExactVolterraConvolution",
+      "file": "data/ptatg-unified/PTATGExactVolterraConvolution.lean",
+      "line": 31,
+      "class": "B",
+      "semantic_note": "Pointwise representation of causal eta kernel k = q * \ud835\udd1e for t \u2265 0.",
+      "statement_preview": "theorem kMeasure_eq_exp_alt_sum {t : \u211d} (_ht : 0 \u2264 t) : kMeasure t = Real.exp (-t) * \u2211 d \u2208 Finset.Icc 1 (Nat.floor (Real.exp t)), (altSign d : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExactVolterraConvolution.q_conv_diff_eq_h",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExactVolterraConvolution",
+      "file": "data/ptatg-unified/PTATGExactVolterraConvolution.lean",
+      "line": 55,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral convolution identity \u222b_0^t e^{-(t-u)}(w(u)-w(u-ln 2)) du = (q*w)(t) - (q*w)(t-ln 2).",
+      "statement_preview": "theorem q_conv_diff_eq_h {w : \u211d \u2192 \u211d} (hw_cont : Continuous w) (hw_zero : \u2200 s < 0, w s = 0) {t : \u211d} (ht : 0 \u2264 t) : \u222b u in (0 : \u211d)..t, Real.exp (-(t - u)) * (w u - w (u - Real.log 2)) = (\u222b u in (0 : \u211d)..t, Real.exp (-(t - u)) * w u) - (if Rea",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExactVolterraConvolution.exact_volterra_convolution_eq_h",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExactVolterraConvolution",
+      "file": "data/ptatg-unified/PTATGExactVolterraConvolution.lean",
+      "line": 118,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral proof of k * g = q * (\ud835\udd1e * \ud835\udd2a) * w = q * (\u03b4_0 - \u03b4_{ln 2}) * w = h for ALL causal continuous w and ALL t \u2265 0.",
+      "statement_preview": "theorem exact_volterra_convolution_eq_h {w : \u211d \u2192 \u211d} (hw_cont : Continuous w) (hw_zero : \u2200 s < 0, w s = 0) {t : \u211d} (ht : 0 \u2264 t) : \u222b u in (0 : \u211d)..t, Real.exp (-(t - u)) * (\u2211 d \u2208 Finset.Icc 1 (Nat.floor (Real.exp u)), (altSign d : \u211d) / (d : \u211d",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExactVolterraConvolution.exact_h_self_consistent",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExactVolterraConvolution",
+      "file": "data/ptatg-unified/PTATGExactVolterraConvolution.lean",
+      "line": 138,
+      "class": "A",
+      "semantic_note": "Integral congruence equating causal Volterra LHS directly to q * (\u03b4_0 - \u03b4_{ln 2}) * w.",
+      "statement_preview": "theorem exact_h_self_consistent {w : \u211d \u2192 \u211d} (_hw_cont : Continuous w) (hw_zero : \u2200 s < 0, w s = 0) {t : \u211d} (_ht : 0 \u2264 t) : \u222b u in (0 : \u211d)..t, Real.exp (-(t - u)) * (\u2211 d \u2208 Finset.Icc 1 (Nat.floor (Real.exp u)), (altSign d : \u211d) / (d : \u211d) * gM",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.MertensConvolution.mertensNat_succ",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGMertensConvolution",
+      "file": "data/ptatg-unified/PTATGMertensConvolution.lean",
+      "line": 27,
+      "class": "B",
+      "semantic_note": "Discrete increment M(n+1) - M(n) = \u03bc(n+1) over ArithmeticFunction.moebius.",
+      "statement_preview": "theorem mertensNat_succ (n : \u2115) : mertensNat (n + 1) - mertensNat n = ((ArithmeticFunction.moebius (n + 1) : \u2124) : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.MertensConvolution.mertens_unit_interval_ibp",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGMertensConvolution",
+      "file": "data/ptatg-unified/PTATGMertensConvolution.lean",
+      "line": 38,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral FTC integration by parts on [n, n+1] for any C\u00b9 test function \u03c6.",
+      "statement_preview": "theorem mertens_unit_interval_ibp {\u03c6 \u03c6' : \u211d \u2192 \u211d} (h\u03c6 : \u2200 x : \u211d, HasDerivAt \u03c6 (\u03c6' x) x) (h\u03c6'_cont : Continuous \u03c6') (M_n : \u211d) {n : \u2115} (hn : 1 \u2264 n) : \u222b x in (n : \u211d)..((n + 1 : \u2115) : \u211d), (M_n / x ^ 2) * (\u03c6 x - x * \u03c6' x) = M_n * (\u03c6 (n : \u211d) / (n :",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.MertensConvolution.mertens_stieltjes_summation_by_parts",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGMertensConvolution",
+      "file": "data/ptatg-unified/PTATGMertensConvolution.lean",
+      "line": 71,
+      "class": "A",
+      "semantic_note": "Exact induction proof connecting \u2211_{n\u2264N} (\u03bc(n)/n)\u03c6(n) to M(N)\u03c6(N)/N + \u2211 \u222b_n^{n+1} (M(n)/x\u00b2)(\u03c6 - x\u03c6') dx.",
+      "statement_preview": "theorem mertens_stieltjes_summation_by_parts {\u03c6 \u03c6' : \u211d \u2192 \u211d} (h\u03c6 : \u2200 x : \u211d, HasDerivAt \u03c6 (\u03c6' x) x) (h\u03c6'_cont : Continuous \u03c6') : \u2200 N : \u2115, 1 \u2264 N \u2192 \u2211 n \u2208 Finset.Icc 1 N, ((ArithmeticFunction.moebius n : \u2124) : \u211d) / (n : \u211d) * \u03c6 (n : \u211d) = mertensNa",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.MertensConvolution.weighted_mertens_convolution_integrand",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGMertensConvolution",
+      "file": "data/ptatg-unified/PTATGMertensConvolution.lean",
+      "line": 103,
+      "class": "B",
+      "semantic_note": "Exact change-of-variables identity matching f_\u03c3 = v_\u03c3 * m_\u03c3.",
+      "statement_preview": "theorem weighted_mertens_convolution_integrand (w w' M_e : \u211d \u2192 \u211d) (\u03c3 t u : \u211d) : Real.exp ((1 - \u03c3) * t) * (Real.exp (u - t) * M_e (t - u) * (w u + w' u)) = (Real.exp ((1 - \u03c3) * u) * (w u + w' u)) * (Real.exp (-\u03c3 * (t - u)) * M_e (t - u)) := ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.AllOrderRegularity.mertens_conv_all_order_bound",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGAllOrderRegularity",
+      "file": "data/ptatg-unified/PTATGAllOrderRegularity.lean",
+      "line": 21,
+      "class": "A",
+      "semantic_note": "Genuine intervalIntegral bound proving |v_j * m_\u03c3(t)| \u2264 C_j e^{(\u03b8-\u03c3)t} from |M(e^s)| \u2264 C_M e^{\u03b8s}.",
+      "statement_preview": "theorem mertens_conv_all_order_bound {v_j M_e : \u211d \u2192 \u211d} {L \u03c3 \u03b8 C_M t : \u211d} (hL : 0 \u2264 L) (_hCM : 0 \u2264 C_M) (hv_cont : ContinuousOn v_j (Set.Icc 0 L)) (hM_cont : ContinuousOn M_e (Set.Icc (t - L) t)) (hM_bd : \u2200 s : \u211d, |M_e s| \u2264 C_M * Real.exp (\u03b8",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.AllOrderRegularity.sobolev_L2_tail_integrable",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGAllOrderRegularity",
+      "file": "data/ptatg-unified/PTATGAllOrderRegularity.lean",
+      "line": 62,
+      "class": "A",
+      "semantic_note": "Genuine MeasureTheory.integral proof \u222b_{Ioi 0} e^{2(\u03b8-\u03c3)t} = 1/(2(\u03c3-\u03b8)) for all \u03b8 < \u03c3.",
+      "statement_preview": "theorem sobolev_L2_tail_integrable {\u03c3 \u03b8 : \u211d} (h\u03c3\u03c4 : \u03b8 < \u03c3) : \u222b t in Set.Ioi (0 : \u211d), Real.exp (2 * (\u03b8 - \u03c3) * t) = 1 / (2 * (\u03c3 - \u03b8)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExplicitBoundaryBound.local_commutator_L2_integral",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExplicitBoundaryBound",
+      "file": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "line": 26,
+      "class": "A",
+      "semantic_note": "Genuine MeasureTheory.integral proof \u222b_{Ioi U} e^{-2\u03c3(t-U)} = 1/(2\u03c3) for all \u03c3 > 0.",
+      "statement_preview": "theorem local_commutator_L2_integral {\u03c3 U : \u211d} (h\u03c3 : 0 < \u03c3) : \u222b t in Set.Ioi U, Real.exp (-2 * \u03c3 * (t - U)) = 1 / (2 * \u03c3) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExplicitBoundaryBound.mertens_boundary_exp_cancel",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExplicitBoundaryBound",
+      "file": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "line": 44,
+      "class": "B",
+      "semantic_note": "Exact exponential cancellation linking local commutator integral to Mertens integral.",
+      "statement_preview": "theorem mertens_boundary_exp_cancel (\u03c3 U v u : \u211d) : Real.exp (-\u03c3 * (U - v)) * Real.exp (-\u03c3 * (v - u)) = Real.exp (-\u03c3 * U) * Real.exp (\u03c3 * u) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExplicitBoundaryBound.parityAntideriv_bounds",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExplicitBoundaryBound",
+      "file": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "line": 59,
+      "class": "A",
+      "semantic_note": "Unconditional uniform bound -1/2 \u2264 A(x) \u2264 0 and |A(x)| \u2264 1/2 for ALL x : \u211d.",
+      "statement_preview": "theorem parityAntideriv_bounds (x : \u211d) : -(1 : \u211d) / 2 \u2264 parityAntideriv x \u2227 parityAntideriv x \u2264 0 \u2227 |parityAntideriv x| \u2264 1 / 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExplicitBoundaryBound.parityOsc_zero_mean_period2",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExplicitBoundaryBound",
+      "file": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "line": 75,
+      "class": "A",
+      "semantic_note": "Genuine intervalIntegral proof \u222b_1^3 p(x) dx = 0 for period-2 parity oscillation p(x) = 1_{\u230ax\u230b even} - 1/2.",
+      "statement_preview": "theorem parityOsc_zero_mean_period2 : \u222b x in (1 : \u211d)..(3 : \u211d), parityOsc x = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExplicitBoundaryBound.constant_background_vanishes_exact",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExplicitBoundaryBound",
+      "file": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "line": 138,
+      "class": "A",
+      "semantic_note": "Genuine intervalIntegral FTC proof \u222b_0^{U+1} e^{\u03c3v}(\u03c3F(v)+F'(v)) dv = 0 for any C\u00b9 F vanishing at 0 and U+1.",
+      "statement_preview": "theorem constant_background_vanishes_exact {F F' : \u211d \u2192 \u211d} (hF : \u2200 v : \u211d, HasDerivAt F (F' v) v) (hF'_cont : Continuous F') (\u03c3 U : \u211d) (h0 : F 0 = 0) (hU : F (U + 1) = 0) : \u222b v in (0 : \u211d)..(U + 1), Real.exp (\u03c3 * v) * (\u03c3 * F v + F' v) = 0 := b",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ExplicitBoundaryBound.parity_plus_one_decay_gain",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGExplicitBoundaryBound",
+      "file": "data/ptatg-unified/PTATGExplicitBoundaryBound.lean",
+      "line": 161,
+      "class": "A",
+      "semantic_note": "Genuine intervalIntegral bound proving unconditional +1 decay rate gain e^{-(\u03c3+1)(t-U-1)}/(8(\u03c3+1)).",
+      "statement_preview": "theorem parity_plus_one_decay_gain {\u03c3 U t : \u211d} (h\u03c3 : 0 < \u03c3) : ((1 : \u211d) / 2) ^ 2 * (\u222b v in (0 : \u211d)..(U + 1), Real.exp (-2 * (\u03c3 + 1) * (t - v))) \u2264 Real.exp (-2 * (\u03c3 + 1) * (t - U - 1)) / (8 * (\u03c3 + 1)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalSigmaOne.abs_mertensNat_le",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalSigmaOne",
+      "file": "data/ptatg-unified/PTATGUnconditionalSigmaOne.lean",
+      "line": 24,
+      "class": "A",
+      "semantic_note": "Unconditional elementary bound |M(N)| \u2264 N for ALL N : \u2115 via ArithmeticFunction.abs_moebius_le_one.",
+      "statement_preview": "theorem abs_mertensNat_le (N : \u2115) : |mertensNat N| \u2264 (N : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalSigmaOne.trivial_mertens_boundary_bound",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalSigmaOne",
+      "file": "data/ptatg-unified/PTATGUnconditionalSigmaOne.lean",
+      "line": 38,
+      "class": "A",
+      "semantic_note": "Genuine intervalIntegral bound e^{-\u03c3U} \u222b_0^{U+1} e^s ds \u2264 e\u00b7e^{(1-\u03c3)U}.",
+      "statement_preview": "theorem trivial_mertens_boundary_bound (\u03c3 U : \u211d) : Real.exp (-\u03c3 * U) * (\u222b s in (0 : \u211d)..(U + 1), Real.exp s) \u2264 Real.exp 1 * Real.exp ((1 - \u03c3) * U) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalSigmaOne.sigma_one_boundary_tendsto_zero",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalSigmaOne",
+      "file": "data/ptatg-unified/PTATGUnconditionalSigmaOne.lean",
+      "line": 51,
+      "class": "A",
+      "semantic_note": "Genuine Filter.Tendsto + intervalIntegral proof that M_e(s) = o(e^s) implies lim_{U\u2192\u221e} e^{-U} \u222b_0^{U+1} |M_e(s)| ds = 0.",
+      "statement_preview": "theorem sigma_one_boundary_tendsto_zero {M_e : \u211d \u2192 \u211d} (hM_cont : Continuous M_e) (hM_triv : \u2200 s : \u211d, |M_e s| \u2264 Real.exp s) (hM_o : \u2200 \u03b7 > 0, \u2203 S : \u211d, 0 \u2264 S \u2227 \u2200 s \u2265 S, |M_e s| \u2264 \u03b7 * Real.exp s) : Tendsto (fun U : \u211d => Real.exp (-U) * \u222b s in (",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SourceNonvanishing.one_sub_two_cpow_ne_zero",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGSourceNonvanishing",
+      "file": "data/ptatg-unified/PTATGSourceNonvanishing.lean",
+      "line": 18,
+      "class": "A",
+      "semantic_note": "Genuine complex proof 1 - 2^{1-\u03c1} \u2260 0 for all Re \u03c1 < 1 via Complex.norm_cpow_eq_rpow_re_of_pos.",
+      "statement_preview": "theorem one_sub_two_cpow_ne_zero {\u03c1 : \u2102} (hre : \u03c1.re < 1) : (1 : \u2102) - (2 : \u2102) ^ (1 - \u03c1) \u2260 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SourceNonvanishing.source_bhat_ne_zero",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGSourceNonvanishing",
+      "file": "data/ptatg-unified/PTATGSourceNonvanishing.lean",
+      "line": 33,
+      "class": "A",
+      "semantic_note": "Full nonvanishing of b\u0302_\u03c3(\u03c1-\u03c3) = (1 - 2^{1-\u03c1}) e^{-(\u03c1-1)L} L_W(\u03c1) from Re \u03c1 < 1 and L_W(\u03c1) \u2260 0.",
+      "statement_preview": "theorem source_bhat_ne_zero {\u03c1 L_W_val : \u2102} (hre : \u03c1.re < 1) (L : \u211d) (hLW : L_W_val \u2260 0) : ((1 : \u2102) - (2 : \u2102) ^ (1 - \u03c1)) * Complex.exp (-(\u03c1 - 1) * (L : \u2102)) * L_W_val \u2260 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.QuantitativeZeroObstruction.forced_mertens_growth_of_off_axis_zero",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGQuantitativeZeroObstruction",
+      "file": "data/ptatg-unified/PTATGQuantitativeZeroObstruction.lean",
+      "line": 18,
+      "class": "F",
+      "semantic_note": "Conditional derivation forcing \u222b_0^{U+1} |M(e^s)| ds \u2265 (\u221a(2(\u03b2-\u03c3))|b\u0302_\u03c3|/C) e^{\u03b2U} from a hypothetical off-axis zero \u03b2 > \u03c3.",
+      "statement_preview": "theorem forced_mertens_growth_of_off_axis_zero {\u03b2 \u03c3 U b_abs C_bd R_norm M_int : \u211d} (_h\u03b2\u03c3 : \u03c3 < \u03b2) (hC : 0 < C_bd) (hlower : Real.sqrt (2 * (\u03b2 - \u03c3)) * b_abs * Real.exp ((\u03b2 - \u03c3) * U) \u2264 R_norm) (hupper : R_norm \u2264 C_bd * Real.exp (-\u03c3 * U) * M_i",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.QuantitativeZeroObstruction.exponent_gap_positive",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGQuantitativeZeroObstruction",
+      "file": "data/ptatg-unified/PTATGQuantitativeZeroObstruction.lean",
+      "line": 50,
+      "class": "B",
+      "semantic_note": "Linear ordering 0 < \u03b2 - \u03c3 < 1 - \u03c3 for 1/2 < \u03c3 < \u03b2 < 1.",
+      "statement_preview": "theorem exponent_gap_positive {\u03b2 \u03c3 : \u211d} (_h\u03c31 : (1 : \u211d) / 2 < \u03c3) (_h\u03b2\u03c3 : \u03c3 < \u03b2) (h\u03b21 : \u03b2 < 1) : 0 < \u03b2 - \u03c3 \u2227 \u03b2 - \u03c3 < 1 - \u03c3 \u2227 0 < 1 - \u03c3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalArithmeticProducer.a11_ratio_and_var_exact",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalArithmeticProducer",
+      "file": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "line": 33,
+      "class": "B",
+      "semantic_note": "Exact A11 ratio identities B/A = C/B = 5/4, ln(B/A) - ln(C/B) = 0, and Var(G_*) = 2/A + 2/B = 3.",
+      "statement_preview": "theorem a11_ratio_and_var_exact : eB / eA = eR \u2227 eC / eB = eR \u2227 Real.log (eB / eA) - Real.log (eC / eB) = 0 \u2227 2 / eA + 2 / eB = 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalArithmeticProducer.a11_vaughan_cutoff_bounds",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalArithmeticProducer",
+      "file": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "line": 41,
+      "class": "A",
+      "semantic_note": "Exact Vaughan cutoff proof H = \u230a\u221a(CX)\u230b < AX and CX < (H+1)\u00b2 for ALL X \u2265 2.",
+      "statement_preview": "theorem a11_vaughan_cutoff_bounds {X : \u211d} (hX : 2 \u2264 X) : let H : \u2115 := Nat.floor (Real.sqrt (eC * X))",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalArithmeticProducer.a11_vaughan_remainder_bound",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalArithmeticProducer",
+      "file": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "line": 62,
+      "class": "A",
+      "semantic_note": "Explicit short-factor + rational-direction bound 6(D+Q)H/X \u2264 12\u221aC X^{-1/2+\u03b5}.",
+      "statement_preview": "theorem a11_vaughan_remainder_bound {X H D Q \u03b5 : \u211d} (hX : 0 < X) (hH0 : 0 \u2264 H) (hH : H \u2264 Real.sqrt (eC * X)) (_hD0 : 0 \u2264 D) (hD : D \u2264 X ^ \u03b5) (_hQ0 : 0 \u2264 Q) (hQ : Q \u2264 X ^ \u03b5) : 6 * (D + Q) * H / X \u2264 12 * Real.sqrt eC * X ^ (-1 / 2 + \u03b5) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalArithmeticProducer.bspline_two_box_poly_exact",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalArithmeticProducer",
+      "file": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "line": 84,
+      "class": "B",
+      "semantic_note": "Exact polynomial identity (1+z+z\u00b2+z\u00b3)\u00b2 = 1+2z+3z\u00b2+4z\u00b3+3z\u2074+2z\u2075+z\u2076.",
+      "statement_preview": "theorem bspline_two_box_poly_exact (z : \u211d) : (1 + z + z ^ 2 + z ^ 3) ^ 2 = 1 + 2 * z + 3 * z ^ 2 + 4 * z ^ 3 + 3 * z ^ 4 + 2 * z ^ 5 + z ^ 6 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalArithmeticProducer.second_diff_telescope_exact",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalArithmeticProducer",
+      "file": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "line": 91,
+      "class": "A",
+      "semantic_note": "Exact finite 2nd-difference telescoping identity proved by induction for ALL S : \u2115 \u2192 \u211d and ALL K : \u2115.",
+      "statement_preview": "theorem second_diff_telescope_exact (S : \u2115 \u2192 \u211d) (K : \u2115) : \u2211 k \u2208 Finset.range (K + 1), ((k + 1 : \u2115) : \u211d) * (S k - 2 * S (k + 1) + S (k + 2)) = S 0 - ((K + 2 : \u2115) : \u211d) * S (K + 1) + ((K + 1 : \u2115) : \u211d) * S (K + 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UnconditionalArithmeticProducer.elemT_producer_of_core_pair_bound",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGUnconditionalArithmeticProducer",
+      "file": "data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean",
+      "line": 103,
+      "class": "F",
+      "semantic_note": "Conditional reduction of A11-DIRECT elemT producer to the open core-pair bound on \ud835\udc9e_X.",
+      "statement_preview": "theorem elemT_producer_of_core_pair_bound {X \u03b5 T_star core_sum rem : \u211d} (hsplit : T_star = -core_sum + rem) (hrem : |rem| \u2264 12 * Real.sqrt eC * X ^ (-1 / 2 + \u03b5)) {C_core : \u211d} (hcore : core_sum \u2264 C_core * X ^ (-1 / 2 + \u03b5)) : -(C_core + 12 * ",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGStandaloneRiemannHypothesis",
+      "file": "data/ptatg-unified/PTATGStandaloneRiemannHypothesis.lean",
+      "line": 63,
+      "class": "F",
+      "semantic_note": "Conditional composition with beweise@4db0b5a A11-DIRECT consumer; requires unproved core-pair producer.",
+      "statement_preview": "theorem standalone_rh_of_a11_core_pair_bound (RH_target : Prop) (elemT : \u211d \u2192 \u211d) (a11_direct_consumer : (\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03b5 < 1 / 2 \u2192 \u2203 C : \u211d, \u2200 X : \u211d, 1 \u2264 X \u2192 -C * X ^ (-1 / 2 + \u03b5) \u2264 elemT X) \u2192 RH_target) (h_open_core_producer : \u2200 \u03b5 : \u211d, 0 ",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.StandaloneRH.unified_standalone_rh_remains_open",
+      "suite": "PTATG Unified A11 Bridge",
+      "module": "PTATGStandaloneRiemannHypothesis",
+      "file": "data/ptatg-unified/PTATGStandaloneRiemannHypothesis.lean",
+      "line": 83,
+      "class": "E",
+      "semantic_note": "Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate).",
+      "statement_preview": "theorem unified_standalone_rh_remains_open : currentUnifiedLedger.unconditional_a11_core_pair_producer = .openUnconditional \u2227 currentUnifiedLedger.unconditional_boundary_producer = .openUnconditional \u2227 currentUnifiedLedger.standalone_casu_c",
       "has_open_hypothesis": true
     }
   ]

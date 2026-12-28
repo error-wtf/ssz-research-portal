@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="Direct unified composition of existing beweise@4db0b5a A11-DIRECT, B1-B14, and PTATG I-XXXVIII: exact A11 Vaughan double-sum (Var=3, |K*|<=3h, 12sqrt(C) remainder), B13<->A11 (1,2,3,4,3,2,1) reconstruction, exact causal Volterra k*g=h, Mertens convolution & unconditional sigma=1 stability, exact parity compensation (+1 gain), and source nonvanishing. Core-pair producer & standalone RH remain STRICTLY OPEN.">
+  <title>Unified Closure Bridge — A11-DIRECT × B1–B14 × PTATG I–XXXVIII</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.2">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/ptatg_unified.js?v=20261228.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>Unified A11 × B1–B14 × PTATG</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="sektoren.html">B11–B13</a>
+      <a href="ptatg-scale.html">B14 Scale</a>
+      <a href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII</a>
+      <a aria-current="page" href="ptatg-unified-closure.html">Unified Bridge</a>
+      <a href="proofs.html">Proofs</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Direct Mathematical Composition · PTATG I–XXXVIII Frozen (No XXXIX+) · 2026-12-28</span>
+      <h1>Unified Bridge<br><span class="gradient-text">A11-DIRECT × B1–B14 × PTATG</span></h1>
+      <p class="lead">Unites all existing verified components from <code>beweise@4db0b5a</code> and <code>PTATG I–XXXVIII</code> directly onto the single formalized <code>A11-DIRECT</code> consumer (<code>riemannHypothesis_of_elem_producer</code>) — without inventing PTATG XXXIX+, without redundant stability subgoals, and without importing the separate hybrid proof (<code>55e7c15</code>). Human research authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong>.</p>
+      <div class="v56-badges">
+        <span class="v56-pill info">PTATG I–XXXVIII Frozen · No XXXIX+</span>
+        <span class="v56-pill bad">Core-Pair Producer &amp; Standalone RH: STRICTLY OPEN</span>
+        <span class="v56-pill ok">10 New Lean Modules · 36 Theorems (Dual Nanoda)</span>
+        <span class="v56-pill ok">70 Modules · 249 Theorems Total</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v56-toc" aria-label="Unified proof chain">
+    <a href="sektoren.html">B11–B13 Sectors</a>
+    <a href="ptatg-scale.html">B14 Scale Transfer</a>
+    <a href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII</a>
+    <a aria-current="page" href="ptatg-unified-closure.html">Unified A11 Bridge</a>
+    <a href="proofs.html#semantic-audit">A–F Audit (249 Thm.)</a>
+  </nav>
+
+  <div class="v56-alert warn">
+    <strong>Single Remaining Obligation &amp; Anti-Circularity Declaration:</strong>
+    Every auxiliary structure — exact A11 Vaughan decomposition (<code>|K<sub>*</sub>(h)| ≤ 3h</code>), short factors &amp; rational directions (<code>12√C X<sup>−1/2+ε</sup></code>), B13↔A11 <code>(1,2,3,4,3,2,1)</code> reconstruction, exact causal Volterra convolution <code>k * g = h</code>, Mertens Stieltjes convolution, unconditional <code>σ = 1</code> stability, exact parity compensation (<code>+1</code> gain), source nonvanishing, and the <code>A11-DIRECT</code> analytic consumer — is verified. <strong>Only one unconditional arithmetic estimate remains STRICTLY OPEN:</strong>
+    <code>∑<sub>(d,e)∈<b>C</b><sub>X</sub></sub> (μ(d)μ(e)/de) K<sub>*</sub>(de/X) ≤ C′<sub>ε</sub> X<sup>−1/2+ε</sup></code> (equivalently <code>T<sub>*</sub>(X) ≥ −C<sub>ε</sub> X<sup>−1/2+ε</sup></code>). The separate hybrid proof <code>HybridAdapter18480.lean</code> (<code>55e7c15</code>) is <strong>not</strong> imported.
+  </div>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>A11 Vaughan Exactness</small><strong>6.42 × 10⁻¹⁷</strong><small><code>X = 1024</code> · <code>Var(G<sub>*</sub>) = 3</code> · <code>|K<sub>*</sub>|/h ≤ 1.062</code></small></div>
+    <div class="v56-kpi"><small>B13 ↔ A11 (1,2,3,4,3,2,1)</small><strong>1.94 × 10⁻¹⁶</strong><small>2nd-diff telescope error <code>5.55 × 10⁻¹⁷</code></small></div>
+    <div class="v56-kpi"><small>Mertens Conv. &amp; σ=1</small><strong>1.50 × 10⁻¹⁵</strong><small><code>lim<sub>U→∞</sub> ‖R<sub>U</sub>‖₂ = 0</code> from <code>M(x)=o(x)</code></small></div>
+    <div class="v56-kpi"><small>Parity IBP (+1 Gain)</small><strong>1.02 × 10⁻¹³</strong><small><code>bg_int = −1.08×10⁻¹³</code> · <code>7.39×</code> at <code>t=5.5</code></small></div>
+  </section>
+
+  <section class="v56-card">
+    <h2>1. Direct <code>A11-DIRECT × B13/PTATG</code> Vaughan Composition (Zero Remainder)</h2>
+    <p>Using the exact <code>ElemArithmeticReduction.lean</code> (<code>beweise@4db0b5a</code>) constants <code>A = 6/5, B = 3/2, C = 15/8, R = 5/4</code>, <code>H = ⌊√(CX)⌋</code> satisfies <code>H &lt; AX</code> and <code>(H+1)² &gt; CX</code> for all <code>X ≥ 2</code>. Thus <code>T<sub>*</sub>(X) = 2M₁(⌈BX⌉) − M₁(⌈AX⌉) − M₁(⌈CX⌉) = −∑<sub>d,e≤H</sub> A<sub>X</sub>(d,e)</code>. Since <code>∫ G<sub>*</sub> = ln(B/A) − ln(C/B) = 0</code> and <code>Var(G<sub>*</sub>) = 2/A + 2/B = 3</code>, we obtain <code>|K<sub>*</sub>(h)| ≤ 3h</code> (tightening <code>ElemVaughanKernel.lean</code>'s <code>4y</code>). Removing short factors (<code>min(d,e) ≤ D</code>) and rational directions (<code>q(d,e) ≤ Q</code>) with <code>D = Q = ⌊X<sup>ε</sup>⌋</code> bounds the remainder by <code>12√C X<sup>−1/2+ε</sup></code> (<code>12√C = 16.4317</code>; shown at <code>ε = 0.25</code>):</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>X</code></th><th><code>H</code></th><th><code>D=Q</code></th><th><code>T<sub>*</sub>(X)</code></th><th>Vaughan |Δ|</th><th>Short</th><th>Rat. Dir.</th><th>Core <code><b>C</b><sub>X</sub></code></th><th><code>|Rem| ≤ 12√C X<sup>−¼</sup></code></th><th><code>#<b>C</b><sub>X</sub></code></th></tr></thead>
+        <tbody id="pu-vaughan-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v56-card">
+    <h2>2. Exact B13 B-Spline ↔ A11 Two-Box Reconstruction (<code>1, 2, 3, 4, 3, 2, 1</code>)</h2>
+    <p>With <code>a = L/4 = ¼ ln(5/4)</code> and <code>(1 + z + z² + z³)² = 1 + 2z + 3z² + 4z³ + 3z⁴ + 2z⁵ + z⁶</code>, the discontinuous A11 window equals seven shifted width-<code>a</code> two-box windows <code>∑<sub>j=0</sub><sup>6</sup> c<sub>j</sub> S<sub>a</sub>(x + ln A + ja)</code>. <em>Caution:</em> this exact algebraic bridge does not transfer B13's cubic kernel bound to the discontinuous window; Section 1 handles A11 directly.</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>X</code></th><th><code>T<sub>*</sub>(X)</code> Direct</th><th><code>∑ c<sub>j</sub> S<sub>a</sub></code> Reconstructed</th><th><code>|Abs Err|</code></th></tr></thead>
+        <tbody id="pu-recon-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v56-card">
+    <h2>3. Exact Arithmetic Measures (<code>k*g=h</code>), Mertens Convolution &amp; Unconditional <code>σ = 1</code></h2>
+    <p>Using Mathlib's <code>ArithmeticFunction.moebius</code>, <code>PTATGArithmeticMeasures.lean</code> proves <code><b>a</b> * <b>m</b> = δ₀ − δ<sub>ln 2</sub></code> and <code>PTATGExactVolterraConvolution.lean</code> proves <code>k * g = q * (δ₀ − δ<sub>ln 2</sub>) * w = h</code> over genuine <code>intervalIntegral</code>. Stieltjes integration by parts expresses <code>g(t) = ∫₀<sup>L</sup> e<sup>u−t</sup> M(e<sup>t−u</sup>)[w(u)+w′(u)] du</code>, giving <code>‖R<sub>U</sub>‖₂ ≤ C<sub>σ,w,χ</sub> e<sup>−σU</sup> ∫₀<sup>U+1</sup> |M(e<sup>s</sup>)| ds</code> and unconditional <code>lim<sub>U→∞</sub> ‖R<sub>U</sub>‖₂ = 0</code> at <code>σ = 1</code> (from PNT <code>M(x) = o(x)</code>):</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>t</code></th><th><code>g(t)</code> Direct</th><th>Mertens Conv.</th><th><code>|Abs Err|</code></th></tr></thead>
+        <tbody id="pu-mertens-tbody"></tbody>
+      </table>
+    </div>
+    <h3 style="margin:.9rem 0 .4rem;font-size:1rem">Explicit Local Mertens Boundary Bound (<code>B<sub>χ</sub> = 1.5</code>)</h3>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>σ</code></th><th><code>U</code></th><th><code>C<sub>σ,w,χ</sub></code></th><th><code>∫₀<sup>U+1</sup> |M(e<sup>s</sup>)| ds</code></th><th><code>‖R<sub>U</sub>‖₂</code> (disc.)</th><th>RHS Bound</th><th>Ratio</th></tr></thead>
+        <tbody id="pu-boundary-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v56-card">
+    <h2>4. Exact Parity Compensation (<code>+1</code> Decay Gain), Source Nonvanishing &amp; Exponent Gap</h2>
+    <p>Splitting <code>1<sub>⌊x⌋ even</sub> = ½ + p(x)</code> with <code>∫₁³ p(x) dx = 0</code> and bounded sawtooth antiderivative <code>−½ ≤ A(x) ≤ 0</code> cancels the entire constant background (<code>∫₀<sup>U+1</sup> e<sup>σv</sup> D<sub>σ</sub> F<sub>U</sub>(v) dv = 0</code>, numerical <code>−1.08×10⁻¹³</code>) and improves exterior decay unconditionally from <code>e<sup>−σ(t−U−1)</sup></code> to <code>e<sup>−(σ+1)(t−U−1)</sup></code> (at <code>σ = 0.55, U = 2.5</code>):</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>t</code></th><th><code>R<sub>U</sub><sup>even</sup>(t)</code></th><th><code>|Orig − p|</code></th><th><code>|Orig − IBP(A)|</code></th><th><code>k=1</code> Bound</th><th>Decay Gain</th></tr></thead>
+        <tbody id="pu-parity-tbody"></tbody>
+      </table>
+    </div>
+    <div id="pu-source-box" class="v56-alert ok" style="margin:.75rem 0">Loading source nonvanishing check…</div>
+    <svg id="pu-gap-svg" class="v56-chart" viewBox="0 0 560 138" role="img" aria-label="Exponent gap between unconditional upper bound, hypothetical lower bound, and target producer"></svg>
+  </section>
+
+  <section class="v56-card">
+    <h2>5. Existing <code>beweise@4db0b5a</code> Assets &amp; 10 New Dual-Nanoda Modules</h2>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>Component</th><th>Source / Repository</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>riemannHypothesis_of_elem_producer</code></td><td><code>beweise@4db0b5a</code> · <code>RH_A11/A11DirectClosure.lean</code></td><td>Formalized Consumer</td></tr>
+          <tr><td><code>elemT_eq_second_diff_mertensHarm</code></td><td><code>beweise@4db0b5a</code> · <code>RH_A11/ElemArithmeticReduction.lean</code></td><td>Formalized Identity</td></tr>
+          <tr><td>Short factors &amp; rational directions</td><td><code>beweise@4db0b5a</code> · <code>docs/rh-green-v11-b13/</code></td><td>Formalized (linked above)</td></tr>
+          <tr><td>Critical scale transfer <code>E<sub>1/2</sub> ↔ E<sub>1/2+δ</sub></code></td><td><code>beweise@4db0b5a</code> · <code>docs/rh-green-v11-b14/</code></td><td>Formalized (B14)</td></tr>
+          <tr><td><code>HybridB4.hybrid_riemannHypothesis</code></td><td><code>beweise@4db0b5a</code> · <code>HybridAdapter18480.lean</code> (<code>55e7c15</code>)</td><td>Separate Hybrid (NOT imported)</td></tr>
+          <tr><td><strong>Unconditional core-pair / boundary producer</strong></td><td><code><b>C</b><sub>X</sub></code> signed cancellation / <code>‖R<sub>U</sub>‖₂ = O<sub>σ,δ</sub>(e<sup>δU</sup>)</code></td><td><strong>STRICTLY OPEN</strong></td></tr>
+          <tr><td><strong>Standalone Casu–Casu PTATG RH</strong></td><td><code>PTATGStandaloneRiemannHypothesis.lean</code></td><td><strong>STRICTLY OPEN</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="pu-nanoda-box" class="v56-alert ok" style="margin-top:.75rem">Loading dual-Nanoda receipt…</div>
+    <p class="v56-note">
+      All 10 new Lean 4.35.0-rc4 modules:
+      <a href="data/ptatg-unified/PTATGArithmeticMeasures.lean"><code>ArithmeticMeasures</code></a> ·
+      <a href="data/ptatg-unified/PTATGExactVolterraConvolution.lean"><code>ExactVolterraConvolution</code></a> ·
+      <a href="data/ptatg-unified/PTATGMertensConvolution.lean"><code>MertensConvolution</code></a> ·
+      <a href="data/ptatg-unified/PTATGAllOrderRegularity.lean"><code>AllOrderRegularity</code></a> ·
+      <a href="data/ptatg-unified/PTATGExplicitBoundaryBound.lean"><code>ExplicitBoundaryBound</code></a> ·
+      <a href="data/ptatg-unified/PTATGUnconditionalSigmaOne.lean"><code>UnconditionalSigmaOne</code></a> ·
+      <a href="data/ptatg-unified/PTATGSourceNonvanishing.lean"><code>SourceNonvanishing</code></a> ·
+      <a href="data/ptatg-unified/PTATGQuantitativeZeroObstruction.lean"><code>QuantitativeZeroObstruction</code></a> ·
+      <a href="data/ptatg-unified/PTATGUnconditionalArithmeticProducer.lean"><code>UnconditionalArithmeticProducer</code></a> ·
+      <a href="data/ptatg-unified/PTATGStandaloneRiemannHypothesis.lean"><code>StandaloneRiemannHypothesis</code></a>.<br>
+      Artifacts: <a href="data/ptatg-unified/PTATG_UNIFIED_RESULTS.json"><code>RESULTS.json</code></a> ·
+      <a href="data/ptatg-unified/PTATG_UNIFIED_NANODA_REPORT.json"><code>NANODA_REPORT.json</code></a> ·
+      <a href="data/ptatg-unified/PTATG_UNIFIED_CLOSURE_ANALYSIS.md"><code>ANALYSIS.md</code></a> ·
+      <a href="data/ptatg-unified/PTATG_UNIFIED_SHA256SUMS"><code>SHA256SUMS</code></a>.
+    </p>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p><strong>Human Research Authors:</strong> Carmen Casu &amp; Lino Philipp Casu · AI tools: symbolic/formal assistance only · Zero PDFs uploaded · <a href="ptatg-xxxiv-xxxviii.html">Back to PTATG I–XXXVIII</a></p></div></footer>
+</body>
+</html>

@@ -1,19 +1,19 @@
-# Semantic Theorem Audit — All 213 Dual-Nanoda Theorems (60 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 249 Dual-Nanoda Theorems (70 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 213 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 60 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 249 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 70 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 46 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 103 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 70 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 111 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
-| **E** | 15 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
-| **F** | 9 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
+| **E** | 16 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
+| **F** | 12 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
 
 ## Breakdown by Suite
 
@@ -25,6 +25,7 @@
 | PTATG XI-XXXII | 13 | 14 | 3 | 0 | 2 | 2 | **34** |
 | PTATG XXXIII | 6 | 0 | 0 | 0 | 1 | 1 | **8** |
 | PTATG XXXIV-XXXVIII | 10 | 4 | 0 | 0 | 2 | 3 | **19** |
+| PTATG Unified A11 Bridge | 24 | 8 | 0 | 0 | 1 | 3 | **36** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -49,7 +50,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 213-Theorem Classification Table
+## Full 249-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -266,3 +267,39 @@
 | **F** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:198` | `PTATG.BoundaryClosure.ptatg_xxxviii_final_rh_reduction` | Conditional final RH reduction: strip + symmetry (s ↦ 1-s) + unproved hno_right ⇒ Re ρ = 1/2. |
 | **E** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:240` | `PTATG.BoundaryClosure.ptatg_i_xxxviii_standalone_rh_remains_open` | Honesty ledger invariant (decide) asserting unconditional_boundary_producer and standalone_casu_casu_ptatg_rh remain openUnconditional. |
 | **E** | PTATG XXXIV-XXXVIII | `PTATGFinalClosureConsolidated:12` | `PTATG.FinalClosureRoot.ptatg_final_consolidated_honesty` | Consolidated PTATG I-XXXVIII honesty invariant (decide) binding openUnconditional status. |
+| **B** | PTATG Unified A11 Bridge | `PTATGArithmeticMeasures:26` | `PTATG.ArithmeticMeasures.altSign_eq_one_sub_two_even` | Exact decomposition a(n) = 1 - 2·1_{2|n} for n ≥ 1. |
+| **A** | PTATG Unified A11 Bridge | `PTATGArithmeticMeasures:38` | `PTATG.ArithmeticMeasures.altSign_mul_moebius_eq` | Unconditional Dirichlet convolution over Mathlib ArithmeticFunction.moebius: (a * μ)(n) = δ_{n,1} - 2δ_{n,2} for ALL n : ℕ. |
+| **A** | PTATG Unified A11 Bridge | `PTATGArithmeticMeasures:117` | `PTATG.ArithmeticMeasures.eta_measure_conv_eq` | Divided form of causal measure identity 𝔞 * 𝔪 = δ_0 - δ_{ln 2} for ALL n : ℕ. |
+| **A** | PTATG Unified A11 Bridge | `PTATGArithmeticMeasures:136` | `PTATG.ArithmeticMeasures.gMeasure_zero_of_neg` | Causal vanishing of gMeasure w t = (𝔪 * w)(t) for all t < 0. |
+| **A** | PTATG Unified A11 Bridge | `PTATGArithmeticMeasures:144` | `PTATG.ArithmeticMeasures.causal_dirichlet_action_exact` | Exact locally finite causal action (𝔞 * (𝔪 * w))(t) = w(t) - w(t - ln 2) for ALL causal w : ℝ → ℝ and ALL t : ℝ. |
+| **B** | PTATG Unified A11 Bridge | `PTATGExactVolterraConvolution:31` | `PTATG.ExactVolterraConvolution.kMeasure_eq_exp_alt_sum` | Pointwise representation of causal eta kernel k = q * 𝔞 for t ≥ 0. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExactVolterraConvolution:55` | `PTATG.ExactVolterraConvolution.q_conv_diff_eq_h` | Genuine Mathlib intervalIntegral convolution identity ∫_0^t e^{-(t-u)}(w(u)-w(u-ln 2)) du = (q*w)(t) - (q*w)(t-ln 2). |
+| **A** | PTATG Unified A11 Bridge | `PTATGExactVolterraConvolution:118` | `PTATG.ExactVolterraConvolution.exact_volterra_convolution_eq_h` | Genuine Mathlib intervalIntegral proof of k * g = q * (𝔞 * 𝔪) * w = q * (δ_0 - δ_{ln 2}) * w = h for ALL causal continuous w and ALL t ≥ 0. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExactVolterraConvolution:138` | `PTATG.ExactVolterraConvolution.exact_h_self_consistent` | Integral congruence equating causal Volterra LHS directly to q * (δ_0 - δ_{ln 2}) * w. |
+| **B** | PTATG Unified A11 Bridge | `PTATGMertensConvolution:27` | `PTATG.MertensConvolution.mertensNat_succ` | Discrete increment M(n+1) - M(n) = μ(n+1) over ArithmeticFunction.moebius. |
+| **A** | PTATG Unified A11 Bridge | `PTATGMertensConvolution:38` | `PTATG.MertensConvolution.mertens_unit_interval_ibp` | Genuine Mathlib intervalIntegral FTC integration by parts on [n, n+1] for any C¹ test function φ. |
+| **A** | PTATG Unified A11 Bridge | `PTATGMertensConvolution:71` | `PTATG.MertensConvolution.mertens_stieltjes_summation_by_parts` | Exact induction proof connecting ∑_{n≤N} (μ(n)/n)φ(n) to M(N)φ(N)/N + ∑ ∫_n^{n+1} (M(n)/x²)(φ - xφ') dx. |
+| **B** | PTATG Unified A11 Bridge | `PTATGMertensConvolution:103` | `PTATG.MertensConvolution.weighted_mertens_convolution_integrand` | Exact change-of-variables identity matching f_σ = v_σ * m_σ. |
+| **A** | PTATG Unified A11 Bridge | `PTATGAllOrderRegularity:21` | `PTATG.AllOrderRegularity.mertens_conv_all_order_bound` | Genuine intervalIntegral bound proving |v_j * m_σ(t)| ≤ C_j e^{(θ-σ)t} from |M(e^s)| ≤ C_M e^{θs}. |
+| **A** | PTATG Unified A11 Bridge | `PTATGAllOrderRegularity:62` | `PTATG.AllOrderRegularity.sobolev_L2_tail_integrable` | Genuine MeasureTheory.integral proof ∫_{Ioi 0} e^{2(θ-σ)t} = 1/(2(σ-θ)) for all θ < σ. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExplicitBoundaryBound:26` | `PTATG.ExplicitBoundaryBound.local_commutator_L2_integral` | Genuine MeasureTheory.integral proof ∫_{Ioi U} e^{-2σ(t-U)} = 1/(2σ) for all σ > 0. |
+| **B** | PTATG Unified A11 Bridge | `PTATGExplicitBoundaryBound:44` | `PTATG.ExplicitBoundaryBound.mertens_boundary_exp_cancel` | Exact exponential cancellation linking local commutator integral to Mertens integral. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExplicitBoundaryBound:59` | `PTATG.ExplicitBoundaryBound.parityAntideriv_bounds` | Unconditional uniform bound -1/2 ≤ A(x) ≤ 0 and |A(x)| ≤ 1/2 for ALL x : ℝ. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExplicitBoundaryBound:75` | `PTATG.ExplicitBoundaryBound.parityOsc_zero_mean_period2` | Genuine intervalIntegral proof ∫_1^3 p(x) dx = 0 for period-2 parity oscillation p(x) = 1_{⌊x⌋ even} - 1/2. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExplicitBoundaryBound:138` | `PTATG.ExplicitBoundaryBound.constant_background_vanishes_exact` | Genuine intervalIntegral FTC proof ∫_0^{U+1} e^{σv}(σF(v)+F'(v)) dv = 0 for any C¹ F vanishing at 0 and U+1. |
+| **A** | PTATG Unified A11 Bridge | `PTATGExplicitBoundaryBound:161` | `PTATG.ExplicitBoundaryBound.parity_plus_one_decay_gain` | Genuine intervalIntegral bound proving unconditional +1 decay rate gain e^{-(σ+1)(t-U-1)}/(8(σ+1)). |
+| **A** | PTATG Unified A11 Bridge | `PTATGUnconditionalSigmaOne:24` | `PTATG.UnconditionalSigmaOne.abs_mertensNat_le` | Unconditional elementary bound |M(N)| ≤ N for ALL N : ℕ via ArithmeticFunction.abs_moebius_le_one. |
+| **A** | PTATG Unified A11 Bridge | `PTATGUnconditionalSigmaOne:38` | `PTATG.UnconditionalSigmaOne.trivial_mertens_boundary_bound` | Genuine intervalIntegral bound e^{-σU} ∫_0^{U+1} e^s ds ≤ e·e^{(1-σ)U}. |
+| **A** | PTATG Unified A11 Bridge | `PTATGUnconditionalSigmaOne:51` | `PTATG.UnconditionalSigmaOne.sigma_one_boundary_tendsto_zero` | Genuine Filter.Tendsto + intervalIntegral proof that M_e(s) = o(e^s) implies lim_{U→∞} e^{-U} ∫_0^{U+1} |M_e(s)| ds = 0. |
+| **A** | PTATG Unified A11 Bridge | `PTATGSourceNonvanishing:18` | `PTATG.SourceNonvanishing.one_sub_two_cpow_ne_zero` | Genuine complex proof 1 - 2^{1-ρ} ≠ 0 for all Re ρ < 1 via Complex.norm_cpow_eq_rpow_re_of_pos. |
+| **A** | PTATG Unified A11 Bridge | `PTATGSourceNonvanishing:33` | `PTATG.SourceNonvanishing.source_bhat_ne_zero` | Full nonvanishing of b̂_σ(ρ-σ) = (1 - 2^{1-ρ}) e^{-(ρ-1)L} L_W(ρ) from Re ρ < 1 and L_W(ρ) ≠ 0. |
+| **F** | PTATG Unified A11 Bridge | `PTATGQuantitativeZeroObstruction:18` | `PTATG.QuantitativeZeroObstruction.forced_mertens_growth_of_off_axis_zero` | Conditional derivation forcing ∫_0^{U+1} |M(e^s)| ds ≥ (√(2(β-σ))|b̂_σ|/C) e^{βU} from a hypothetical off-axis zero β > σ. |
+| **B** | PTATG Unified A11 Bridge | `PTATGQuantitativeZeroObstruction:50` | `PTATG.QuantitativeZeroObstruction.exponent_gap_positive` | Linear ordering 0 < β - σ < 1 - σ for 1/2 < σ < β < 1. |
+| **B** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:33` | `PTATG.UnconditionalArithmeticProducer.a11_ratio_and_var_exact` | Exact A11 ratio identities B/A = C/B = 5/4, ln(B/A) - ln(C/B) = 0, and Var(G_*) = 2/A + 2/B = 3. |
+| **A** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:41` | `PTATG.UnconditionalArithmeticProducer.a11_vaughan_cutoff_bounds` | Exact Vaughan cutoff proof H = ⌊√(CX)⌋ < AX and CX < (H+1)² for ALL X ≥ 2. |
+| **A** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:62` | `PTATG.UnconditionalArithmeticProducer.a11_vaughan_remainder_bound` | Explicit short-factor + rational-direction bound 6(D+Q)H/X ≤ 12√C X^{-1/2+ε}. |
+| **B** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:84` | `PTATG.UnconditionalArithmeticProducer.bspline_two_box_poly_exact` | Exact polynomial identity (1+z+z²+z³)² = 1+2z+3z²+4z³+3z⁴+2z⁵+z⁶. |
+| **A** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:91` | `PTATG.UnconditionalArithmeticProducer.second_diff_telescope_exact` | Exact finite 2nd-difference telescoping identity proved by induction for ALL S : ℕ → ℝ and ALL K : ℕ. |
+| **F** | PTATG Unified A11 Bridge | `PTATGUnconditionalArithmeticProducer:103` | `PTATG.UnconditionalArithmeticProducer.elemT_producer_of_core_pair_bound` | Conditional reduction of A11-DIRECT elemT producer to the open core-pair bound on 𝒞_X. |
+| **F** | PTATG Unified A11 Bridge | `PTATGStandaloneRiemannHypothesis:63` | `PTATG.StandaloneRH.standalone_rh_of_a11_core_pair_bound` | Conditional composition with beweise@4db0b5a A11-DIRECT consumer; requires unproved core-pair producer. |
+| **E** | PTATG Unified A11 Bridge | `PTATGStandaloneRiemannHypothesis:83` | `PTATG.StandaloneRH.unified_standalone_rh_remains_open` | Machine-checked honesty invariant (decide) asserting core-pair producer, boundary producer, and standalone Casu-Casu PTATG RH remain openUnconditional (hybrid 55e7c15 separate). |

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T02:24:00Z",
+  "policy": "Preserve every historical artifact intact for forensic auditability; remove all quarantined claims from current empirical-validation headlines.",
+  "quarantined_claims": [
+    {
+      "id": "HQ-01",
+      "claim": "66/67 (98.5%) empirical win rate over GR/SR",
+      "source_artifact": "deltaM_best_debug.csv (b9c4a22, pre-37075636!)",
+      "status": "CONTAMINATED",
+      "affected_by_37075636_mask_bug": false,
+      "actual_cause": "Pre-existing z_geom_hint (~0.620*z_obs: 31/57 exact rounded 0.62 vs 11/57 overlapping 1/phi, 0 exclusive 1/phi), r_emit=3*r_s defaults, and dummy redshifts; collapses to 0/67 without z_geom_hint.",
+      "replaces_in_portal": "Generation 3 blind benchmark (SSZ_GR_BLIND_COMPARISON.json)"
+    },
+    {
+      "id": "HQ-02",
+      "claim": "46/47 (97.9%) ESO spectroscopy empirical validation",
+      "source_artifact": "data/real_data_emission_lines_clean.csv + perfect_paired_test.py",
+      "status": "CONTAMINATED",
+      "affected_by_37075636_mask_bug": true,
+      "actual_cause": "0 real ESO spectroscopy rows; mirrors b9c4a22[:67]; 43/47 corrupted by 37075636; 22/47 keyboard dummies; 47/47 leaked ~0.620*z_obs and 3*r_s; collapses to 0/47 without z_geom_hint."
+    },
+    {
+      "id": "HQ-03",
+      "claim": "110/111 (99.1%) combined evaluation outcomes",
+      "source_artifact": "final_validation_findings.py:39-70 + observations.html (retired in 4132ef9)",
+      "status": "CONTAMINATED",
+      "actual_cause": "Hardcoded sum of 46/47 + loop counter 64/64 ('Processed: 64/64 stellar systems / Failed: 0') from segmented-energy/full_output.md; overlaps 3-5 objects."
+    },
+    {
+      "id": "HQ-04",
+      "claim": "A=98.01, alpha=2.7177e4, B=1.96 are non-arbitrary φ-spiral constants",
+      "source_artifact": "segmented_mass.py:58 + data/formula-candidates.json (56 rows annotated in 4132ef9)",
+      "status": "HISTORICAL",
+      "actual_cause": "Commented '# Fit-Parameter aus dem Paper'; exp(-alpha*r_s) underflows to 0 for all stars/BHs; process_eso_fits_to_csv.py multiplied M_kg directly by 1.96."
+    },
+    {
+      "id": "HQ-05",
+      "claim": "Historical areal metric A=1-2w+5w^2 has PPN beta=gamma=1",
+      "source_artifact": "Legacy READMEs / older data/provenance.json (fixed in 4132ef9)",
+      "status": "FALSIFIED_WITHIN_SCOPE",
+      "actual_cause": "True PPN is gamma=1, beta=5/2 (f_SP=0.5), falsified at +38,462 sigma by Mercury MESSENGER (Park 2017) and -3.158 sigma by S2 precession (GRAVITY 2020). Superseded conditionally by M1 (beta=gamma=1)."
+    },
+    {
+      "id": "HQ-06",
+      "claim": "Singularity-free / horizonless regular black-hole interior",
+      "source_artifact": "ssz-lagrange / legacy docs",
+      "status": "FALSIFIED_WITHIN_SCOPE",
+      "actual_cause": "P0 areal diverges (K ~ 9/(4r^4)); V33 M1 critical branch diverges (R^4 K -> 304/81, R^2 R_scalar -> 4/9)."
+    },
+    {
+      "id": "HQ-07",
+      "claim": "55e7c15 hybrid RH proof is an independent standalone Casu-Casu proof",
+      "source_artifact": "beweise@55e7c15 HybridAdapter18480.lean",
+      "status": "SUPERSEDED",
+      "actual_cause": "Valid formal HYBRID proof delegating arithmetic producer to external lsernau/grh-lean@72fead1; standalone RH proof remains OPEN."
+    },
+    {
+      "id": "HQ-08",
+      "claim": "278 M87 NED continuum rows as local gravitational redshift tests",
+      "source_artifact": "2ca9129/8ce7b98 real_data_full.csv",
+      "status": "CONTAMINATED",
+      "actual_cause": "Placed at r_emit = 1.2e13 m = 0.6251 r_s (inside the event horizon) using Newtonian GM/(r*c^2)."
+    }
+  ]
+}

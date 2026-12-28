@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T02:24:00Z",
+  "repository": "error-wtf/Segmented-Spacetime-Mass-Projection-Unified-Results",
+  "critical_correction_from_second_external_audit": (
+    "Claude is RIGHT: deltaM_best_debug.csv (67 rows, SHA-256 262eec9b...) was created in "
+    "commit b9c4a22 (2025-10-19 02:02:29 +0200), ~7.5 hours BEFORE commit 37075636 (09:27:48 +0200), "
+    "and was NEVER touched by fix_scientific_errors.py. Therefore commit 37075636 did NOT corrupt "
+    "the 66/67 comparison's orbital parameters. Two strictly independent problems exist: "
+    "(A) the 37075636 Pandas operator-precedence bug (corrupting real_data_full.csv and 43/47 rows "
+    "of the later 46/47 comparison), and (B) pre-existing z_geom_hint target leakage (~0.620*z_obs), "
+    "r_emit = 3*r_s defaults, and dummy redshifts already present in b9c4a22."
+  ),
+  "separated_chains": [
+    {
+      "chain_id": "CHAIN_1_HISTORICAL_ORIGINAL_INPUTS",
+      "commit": "b9c4a226af67a4b7bc80f2fbd4cb51b7607e7502",
+      "timestamp": "2025-10-19T02:02:29+02:00",
+      "file": "real_data_full.csv",
+      "sha256_prefix": "37964601e730cb00",
+      "rows": 127,
+      "pre_37075636": true,
+      "issues_already_present": [
+        "r_emit_m = 3 * r_s forced uniformly via segspace_kappa_sweep.py:4,38",
+        "22+ keyboard-sequence dummy redshifts (e.g., 0.000234123456789, 0.0001987654321098)",
+        "48 rows (9-55, 66) with z_geom_hint clustered around ~0.620 * z_obs (NOT 1/phi)",
+        "Rows 0-8 genuine GR Schwarzschild pericenter hints (later deleted by a45ce0c)"
+      ]
+    },
+    {
+      "chain_id": "CHAIN_2_66_OF_67_EVALUATION",
+      "commit": "b9c4a226af67a4b7bc80f2fbd4cb51b7607e7502",
+      "timestamp": "2025-10-19T02:02:29+02:00",
+      "files": [
+        {"path": "deltaM_best_debug.csv", "sha256": "262eec9bc1fa64024a51fe8ce63b271cc4c40e72abe613c9cb358066c5d1aedc", "rows": 67},
+        {"path": "redshift_debug.csv", "note": "committed in b9c4a22, untouched by 37075636"}
+      ],
+      "affected_by_37075636_mask_bug": false,
+      "match_counts_vs_37075636_parent": {"a_m": 57, "e": 57, "P_year": 51, "category": 67},
+      "match_counts_vs_37075636_post": {"a_m": 4, "e": 4, "P_year": 4, "category": 4},
+      "sample_pre_corruption_values": {
+        "S1_SgrA*": {"a_m": 8.937e13, "r_emit_m": 38071497974.22413, "z": 0.000234123456789, "z_geom_hint": 0.0001456},
+        "S8_SgrA*": {"a_m": 1.447e14, "r_emit_m": 38071497974.22413, "z": 0.0001987654321098, "z_geom_hint": 0.0001234},
+        "3C279_jet": {"a_m": 1.8e17, "r_emit_m": 7442415242808.535, "z": 0.536, "z_geom_hint": 0.332}
+      },
+      "replayed_outcome": "66/67 (sole loser 3C279_jet)",
+      "without_z_geom_hint": "0/67",
+      "evidence_status": "CONTAMINATED",
+      "reason_invalid": "Independent of 37075636: driven entirely by z_geom_hint (~0.620*z_obs), 3*r_s defaults, and dummy redshifts."
+    },
+    {
+      "chain_id": "CHAIN_3_FAULTY_ORBITAL_MASK_CORRECTION",
+      "commit": "37075636f3309cc53395022db6e70535935bd46b",
+      "timestamp": "2025-10-19T09:27:48+02:00",
+      "generator": "scripts/data_generators/fix_scientific_errors.py:73",
+      "parent_csv": {"ref": "37075636^:real_data_full.csv", "sha256_prefix": "33d843d5bbddd2f1", "rows": 177},
+      "post_csv": {"ref": "37075636:real_data_full.csv", "sha256_prefix": "36bce6c73cc19dcd", "rows": 177},
+      "rows_overwritten": 173,
+      "cells_changed": 672,
+      "precedence_bug": "(contains('S2') & contains('S2[0-9]')) == False",
+      "touched_deltaM_best_debug_csv": false,
+      "evidence_status": "CONTAMINATED"
+    },
+    {
+      "chain_id": "CHAIN_4_DOWNSTREAM_CORRUPTED_DATASETS",
+      "commits": ["a45ce0cfbd84236ea8630a655bfb764be650c7e1", "2ca91296569227096e82d1d4fa2c86c2967d0eee", "d5c82b4f2d24cda3b618ffea7721e2ed61f95db7", "8ce7b98fa7aa6a16641d5dc37d4d21114000e98e"],
+      "head_commit": "a1a7545",
+      "downstream_corrupted_csvs": [
+        "real_data_full.csv (139/427 rows with S2 orbital overwrite)",
+        "data/real_data_emission_lines.csv (139/143)",
+        "data/real_data_emission_lines_clean.csv (43/47)",
+        "data/real_data_emission_lines_best.csv (22/26)",
+        "data/real_data_full_typed.csv (139/427)",
+        "out/_enhanced_debug.csv (139/427)",
+        "out/phi_step_debug_full.csv (139/427)",
+        "out/phi_step_results.csv (139/427)",
+        "out/phi_step_top50.csv (43/50)",
+        "segspace_pi_bridge_out/segspace_pi_bridge_debug.csv (139/427)"
+      ],
+      "additional_deletion_bug": "a45ce0c remove_synthetic_data.py deleted 34 rows including S2_SgrA* and PSR_J1748-2446ad via substring matching.",
+      "surviving_corrupted_original_rows_in_head": 129,
+      "surviving_corrupted_cells_in_head": 516,
+      "evidence_status": "CONTAMINATED"
+    },
+    {
+      "chain_id": "CHAIN_5_46_OF_47_EVALUATION",
+      "commit": "5024fbbf33b39dd92cac1c836c689ce75369e313",
+      "timestamp": "2025-10-21T02:14:32+02:00",
+      "files": ["data/real_data_emission_lines_clean.csv", "perfect_paired_test.py"],
+      "affected_by_37075636_mask_bug": true,
+      "corrupted_rows_count": "43/47",
+      "real_eso_spectroscopy_rows": 0,
+      "mirrors_b9c4a22_prefix": "47/47 match b9c4a22[:67] to <1e-12 on z, z_geom_hint, and r_emit_m",
+      "replayed_outcome": "46/47 (sole loser 3C279_jet)",
+      "without_z_geom_hint": "0/47",
+      "evidence_status": "CONTAMINATED"
+    },
+    {
+      "chain_id": "CHAIN_6_LATER_PIPELINES_AND_110_OF_111",
+      "components": [
+        "2ca9129/8ce7b98 NED continuum (284 rows; 278 M87 rows placed at r_emit=0.6251*r_s inside horizon using Newtonian GM/(rc^2))",
+        "final_validation_findings.py:39-70 (hardcoded sum 46/47 + 64/64 = 110/111)",
+        "segmented-energy/full_output.md (64/64 = loop completion counter 'Processed: 64/64 stellar systems / Failed: 0', NOT empirical test vs GR)"
+      ],
+      "evidence_status": "CONTAMINATED"
+    }
+  ],
+  "edges": [
+    {"from": "CHAIN_1_HISTORICAL_ORIGINAL_INPUTS", "to": "CHAIN_2_66_OF_67_EVALUATION", "type": "direct_input_pre_37075636"},
+    {"from": "CHAIN_1_HISTORICAL_ORIGINAL_INPUTS", "to": "CHAIN_3_FAULTY_ORBITAL_MASK_CORRECTION", "type": "via_commits_c0f0745_to_575ae20"},
+    {"from": "CHAIN_3_FAULTY_ORBITAL_MASK_CORRECTION", "to": "CHAIN_4_DOWNSTREAM_CORRUPTED_DATASETS", "type": "direct_corruption_propagation"},
+    {"from": "CHAIN_4_DOWNSTREAM_CORRUPTED_DATASETS", "to": "CHAIN_5_46_OF_47_EVALUATION", "type": "43_of_47_corrupted_rows_copied"},
+    {"from": "CHAIN_2_66_OF_67_EVALUATION", "to": "CHAIN_5_46_OF_47_EVALUATION", "type": "47_of_47_z_zh_remit_identical"},
+    {"from": "CHAIN_5_46_OF_47_EVALUATION", "to": "CHAIN_6_LATER_PIPELINES_AND_110_OF_111", "type": "hardcoded_sum_46_plus_64"}
+  ]
+}

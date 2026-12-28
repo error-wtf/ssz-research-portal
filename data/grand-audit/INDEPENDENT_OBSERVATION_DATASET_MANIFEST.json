@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T02:24:00Z",
+  "ground_truth_policy": "Zero rows imported from legacy CSV backups (b9c4a22, 37075636^, real_data_emission_lines*.csv).",
+  "base_manifest_ref": "ORIGINAL_OBSERVATION_MANIFEST.json",
+  "programs": {
+    "ESO_GRAVITY_S_STARS": {
+      "archive_url": "https://archive.eso.org/cms.html",
+      "primary_dois": ["10.1051/0004-6361/201833718", "10.1051/0004-6361/202037813", "10.1051/0004-6361/202142465", "10.3847/1538-4357/aa5c41"],
+      "local_raw_fits_verified": 0,
+      "summary_benchmarks_active": ["S2_PERICENTER_REDSHIFT_GRAVITY_2018", "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020"],
+      "pending_epoch_data": ["S1", "S8"],
+      "status": "REFERENCE_COMPATIBLE"
+    },
+    "ESO_XSHOOTER": {
+      "archive_url": "https://archive.eso.org/cms.html",
+      "primary_dois": [],
+      "local_raw_fits_verified": 0,
+      "legacy_clean_csv_real_xshooter_rows": 0,
+      "status": "OPEN"
+    },
+    "NASA_NICER_HEASARC": {
+      "archive_url": "https://heasarc.gsfc.nasa.gov/docs/nicer/",
+      "primary_dois": ["10.3847/2041-8213/ab481c", "10.3847/2041-8213/ab50c5", "10.3847/2041-8213/ac0a81", "10.3847/1538-4357/ad5f1f", "10.3847/1538-4357/ad5f1e", "10.1038/s41586-018-0803-x", "10.1093/mnras/staa678", "10.1093/mnrasl/slaa010"],
+      "targets": ["PSR J0030+0451", "PSR J0740+6620", "MAXI J1820+070"],
+      "local_raw_fits_verified": 0,
+      "status": "DATASET_CONDITIONAL"
+    },
+    "EHT": {
+      "archive_url": "https://eventhorizontelescope.org/for-astronomers/data",
+      "primary_dois": ["10.3847/2041-8213/ab0ec7", "10.3847/2041-8213/ac6756", "10.1088/0004-637X/729/2/119"],
+      "independent_m87_mass_prior": {"source": "Gebhardt et al. (2011), ApJ 729, 119", "mass_msun": 6.6e9, "sigma_msun": 0.4e9},
+      "circular_m87_mass_prior_excluded": {"source": "EHT Paper I (2019)", "mass_msun": 6.5e9},
+      "local_raw_uvfits_verified": 0,
+      "status": "DATASET_CONDITIONAL"
+    },
+    "GWOSC": {
+      "archive_url": "https://gwosc.org/",
+      "primary_dois": ["10.1103/PhysRevLett.116.061102"],
+      "reference_event": {"id": "GW150914", "m1_msun": 36.0, "m2_msun": 29.0, "m_final_msun": 62.0},
+      "ssz_ligo_tests_gw240925_note": "L1 20-100 Hz SSZ-SNR equals off-source background mean (DQ-blocked); rotating/QNM SSZ model not locked.",
+      "status": "OPEN"
+    },
+    "OTHER_PRIMARY_WEAK_FIELD": {
+      "primary_dois": ["10.1051/0004-6361/202038937", "10.1103/PhysRevLett.121.231101", "10.1093/mnras/sty2404", "10.3847/1538-4357/aa6af8", "10.1126/science.aav8137", "10.3847/1538-3881/aa5be2", "10.1038/nature01997"],
+      "status": "REFERENCE_COMPATIBLE"
+    }
+  }
+}

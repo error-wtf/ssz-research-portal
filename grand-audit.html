@@ -43,6 +43,7 @@
     <a href="#v32-v36">V32–V36 &amp; Phase 11</a>
     <a href="#lean">Lean &amp; RH</a>
     <a href="#claude">Claude Response</a>
+    <a href="#addendum">2nd Audit Addendum</a>
     <a href="#downloads">Artifacts</a>
   </nav>
 
@@ -231,6 +232,22 @@
     </table></div>
   </section>
 
+    <section id="addendum" class="section">
+    <div class="section-head"><span class="badge">Second External Audit Addendum</span><h2>Separated Chains, Exact <code>31 vs 11</code> Check &amp; V36 Sgr A* / M87*</h2></div>
+    <div class="ga-callout">
+      <strong>Attribution correction confirmed:</strong> <code>deltaM_best_debug.csv</code> (<code>67</code> rows, <code>SHA-256: 262eec9b…</code>) dates from <code>b9c4a22</code> (<code>2025-10-19 02:02:29 +0200</code>), ~7.5 h <em>before</em> commit <code>37075636</code> (<code>09:27:48 +0200</code>), and still holds pre-corruption orbital values (<code>a_m</code> matches <code>37075636^</code> on <code>57/67</code> vs <code>4/67</code> post-corruption). Thus <code>37075636</code> contaminated <code>43/47</code> rows of <code>46/47</code>, <strong>not</strong> the orbital inputs of <code>66/67</code> — which independently collapses to <code>0/67</code> due to pre-existing <code>z_geom_hint</code>, <code>3 r_s</code> defaults, and dummy redshifts.
+    </div>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>Second-Audit Check</th><th>Verified Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Decimal-precision test on <code>57</code> non-zero hints (<code>0.62×z_obs</code> vs <code>z_obs/φ</code>)</td><td>Exact rounding (<code>HALF_UP</code> / <code>HALF_EVEN</code> / <code>±0.5 ULP</code>): <strong><code>31/57</code> match <code>0.62</code> vs <code>11/57</code> match <code>1/φ</code></strong> — and all <code>11</code> overlap <code>0.62</code> (<strong><code>0</code> exclusive <code>1/φ</code> matches!</strong>). At 4 sig figs: <code>7</code> vs <code>0</code>.</td><td><span class="ga-status st-bad">CONTAMINATED</span></td></tr>
+        <tr><td>V36 Sgr A* vs M87* mass-ratio test (<code>L* = 2.712474425435331</code>)</td><td><code>M87*</code> (Gebhardt 2011: <code>6.6e9 M☉</code>) / <code>Sgr A*</code> (VLTI 2022: <code>4.297e6 M☉</code>) = <strong><code>1,535.96×</code></strong> → required <code>ℓ</code>: <code>2.644e13 m</code> vs <code>1.721e10 m</code>. One fixed <code>ℓ_0</code> cannot place both on the critical vacuum branch.</td><td><span class="ga-status st-warn">OPEN</span></td></tr>
+        <tr><td>Rigorous interval arithmetic (<code>mpmath.iv</code>, 60 dps)</td><td>Exact rational <code>SSZ.V35.iscoP(q)</code> root: <code>q_c ∈ [0.281697942723074357, 0.281697942723074413]</code> (<code>width = 5.55e-17</code>); full ODE shooting enclosure still open.</td><td><span class="ga-status st-info">NUMERICALLY_REPRODUCED</span></td></tr>
+        <tr><td>External AI cross-check scope (Claude)</td><td>Numerical agreement <em>given the prescribed V33 flow equation only</em> — not confirmation of the derivation, physical assumptions, or empirical validity.</td><td><span class="ga-status st-info">REFERENCE_COMPATIBLE</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <section id="downloads" class="section">
     <div class="section-head"><span class="badge">Audit Bundle · No PDFs</span><h2>Downloadable Data, Checksums &amp; Reports</h2></div>
     <p class="ga-meta">All files below are verified JSON, CSV, or Markdown under <code>data/grand-audit/</code> (checksummed via <code>AUDIT_SHA256SUMS</code>). Zero private PDFs are included.</p>
@@ -254,6 +271,15 @@
       <a href="data/grand-audit/EMPIRICAL_RECONSTRUCTION_REPORT.md">EMPIRICAL_RECONSTRUCTION_REPORT.md</a>
       <a href="data/grand-audit/CLAUDE_POINT_BY_POINT_RESPONSE.md">CLAUDE_POINT_BY_POINT_RESPONSE.md</a>
       <a href="data/grand-audit/OPEN_PROBLEMS_AND_FALSIFIERS.md">OPEN_PROBLEMS_AND_FALSIFIERS.md</a>
+            <a href="data/grand-audit/SECOND_EXTERNAL_AUDIT_RESPONSE.md">SECOND_EXTERNAL_AUDIT_RESPONSE.md</a>
+      <a href="data/grand-audit/LEGACY_DATA_DEPENDENCY_GRAPH.json">LEGACY_DATA_DEPENDENCY_GRAPH.json</a>
+      <a href="data/grand-audit/PHI_VS_062_FORENSIC_ANALYSIS.csv">PHI_VS_062_FORENSIC_ANALYSIS.csv</a>
+      <a href="data/grand-audit/PRIMARY_SOURCE_RECONSTRUCTION_REPORT.md">PRIMARY_SOURCE_RECONSTRUCTION_REPORT.md</a>
+      <a href="data/grand-audit/INDEPENDENT_OBSERVATION_DATASET_MANIFEST.json">INDEPENDENT_OBSERVATION_DATASET_MANIFEST.json</a>
+      <a href="data/grand-audit/MASS_SCALING_DERIVATION.md">MASS_SCALING_DERIVATION.md</a>
+      <a href="data/grand-audit/UNIVERSAL_SSZ_SOLUTION_FAMILY.md">UNIVERSAL_SSZ_SOLUTION_FAMILY.md</a>
+      <a href="data/grand-audit/SGR_A_M87_CONSISTENCY_REPORT.md">SGR_A_M87_CONSISTENCY_REPORT.md</a>
+      <a href="data/grand-audit/HISTORICAL_CLAIM_QUARANTINE.json">HISTORICAL_CLAIM_QUARANTINE.json</a>
       <a href="data/grand-audit/AUDIT_SHA256SUMS">AUDIT_SHA256SUMS</a>
     </div>
   </section>

@@ -12,7 +12,7 @@
   <script defer src="assets/js/site.js?v=20261228.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
-  <script defer src="assets/js/rh_casu_casu.js?v=20261228.1"></script>
+  <script defer src="assets/js/rh_casu_casu.js?v=20261228.2"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -39,7 +39,7 @@
       <h1>The Casu–Casu Approach to the Riemann Hypothesis<br><span class="gradient-text">Prime Torus Arithmetic Tensor Geometry</span></h1>
       <p class="lead"><strong>Independent Arithmetic Proof Programme by Carmen Casu &amp; Lino Philipp Casu.</strong> Complete self-contained presentation of B1–B14, PTATG I–XXXVIII, the compiled <code>A11-DIRECT</code> consumer, exact Mertens/Volterra response dynamics, Liouville product grouping, coupled prime-tensor parity triads \(\bigotimes_{p \in P}(1, -p^{-1}, p^{-2})\), and complete lattice monotonicity \(|S_X| \le L_Q(X) \le L_P(X) \le L_0(X)\). Strictly separated from the external hybrid proof.</p>
       <div class="v56-badges">
-        <span class="v56-pill ok">71 Lean Modules · 268 Dual-Nanoda Theorems</span>
+        <span class="v56-pill ok">72 Lean Modules · 280 Dual-Nanoda Theorems</span>
         <span class="v56-pill info">PTATG I–XXXVIII Frozen · No XXXIX+</span>
         <span class="v56-pill ok">0 Hybrid / grh-compact Imports</span>
         <span class="v56-pill bad">Single Open Hypothesis: hprod (STRICTLY OPEN)</span>
@@ -56,6 +56,7 @@
     <a href="#cc-mertens">6. Mertens &amp; σ=1</a>
     <a href="#cc-liouville">7. Liouville &amp; Triads</a>
     <a href="#cc-tensor">8. Tensor Lattice</a>
+    <a href="#cc-prime-pair">8b. Prime-Pair Sector</a>
     <a href="#cc-labs">9. Interactive Labs</a>
     <a href="#cc-dag">10. Proof Graph</a>
     <a href="#cc-open">11. Exact Open Step</a>
@@ -69,7 +70,7 @@
   </div>
 
   <section class="v56-kpis">
-    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>71 / 268</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
+    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>72 / 280</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
     <div class="v56-kpi"><small>Liouville &amp; Tensor Lattice</small><strong>19 / 19</strong><small><code>PTATGLiouvilleParityTensor.lean</code> · <code>A=15, B=4</code></small></div>
     <div class="v56-kpi"><small>A11 Vaughan Tightening</small><strong>\(|K_*(h)| \le 3h\)</strong><small><code>Var(G_*) = 3</code> · remainder \(\le 12\sqrt{C} X^{-1/2+\varepsilon}\)</small></div>
     <div class="v56-kpi"><small>Monotone Majorant (200k)</small><strong>−81.96%</strong><small><code>L<sub>D</sub> = 0.0481</code> vs <code>L<sub>0</sub> = 0.2667</code> · <code>|S<sub>X</sub>| = 0.001489</code></small></div>
@@ -187,6 +188,30 @@
     <p class="rh-note">On \([10{,}000, 200{,}000]\), fixed prime sets give constant-factor reductions (effective slope \(\alpha \ge 0\)), while dynamic B13 cutoff \(P_D = \{p \le \lfloor X^{1/4} \rfloor\}\) bends \(\alpha\) negative to \(-0.087\) (81.96% reduction at \(X = 200{,}000\), 5,358 remaining coprime cores). Reaching the required \(\alpha \le -0.5 + \varepsilon\) still demands controlling cancellation across those coupled cores — this finite evaluation is an exact structural diagnostic, <strong>not</strong> an asymptotic proof.</p>
   </section>
 
+
+  <section id="cc-prime-pair" class="v56-card">
+    <h2>8b. Multiplicity Dominance, Exact <code>K<sub>*</sub></code> Plateaus, Prime-Pair Mellin Constants &amp; Cross-Sector Compensation</h2>
+    <p class="rh-section-lead">Formalized in <a href="data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean"><code>PTATGCoupledPairAndPlateaus.lean</code></a> (<strong>12/12 Dual-Nanoda theorems</strong>, <code>A=8, B=4</code>, <code>0 sorry</code>, Export SHA-256 <code>5c0f5851…4bdb</code>; no new PTATG version, no new proof obligation):</p>
+    <ul>
+      <li><strong>Exact slot-dominance relation (every prime \(p\), every \(D, H \in \mathbb{N}\), \(p \nmid m\)):</strong> an explicit disjoint-image injection from slot 2 to slot 1 proves unconditionally <strong>\(D_2(m) \le D_1(m)\)</strong> (<code>pairMult_prime_sq_le_pairMult_prime</code>). Consequently, slot patterns <code>{2}</code> and <code>{0, 2}</code> are strictly impossible for every prime \(p\) (verified across <code>12,099</code> slot-2 instances at \(X=200{,}000\), <code>0</code> violations).</li>
+      <li><strong>Exact dead zone &amp; constant plateaus of \(K_*(y)\):</strong> \(K_*(y) \equiv 0\) on \([\tfrac{15}{16}, \tfrac65)\) (eliminating <code>3,781</code> products identically at \(X=200{,}000\)), \(K_*(y) \equiv +1\) on \([\tfrac65, \tfrac32)\), and \(K_*(y) \equiv -1\) on \([\tfrac32, \tfrac{15}{8})\) (<code>446</code> exact rational checks, <code>0</code> failures).</li>
+      <li><strong>Why small-prime grouping alone cannot reach \(X^{-1/2+\varepsilon}\):</strong> distinct primes \(p, q \in I_H = [\tfrac56 H, \tfrac78 H]\) lie strictly above \(D\), satisfy \(pq/X \in (\tfrac65, \tfrac32)\) (\(K_*=1\), \(\lambda(pq)=1\), \(D(pq)=2\)), and stay isolated from all primes \(\le D\). Thus <code>prime_pair_isolated_lower_bound_LD</code> proves unconditionally \(L_D(X) \ge \sum_{p,q \in I_H,\,p\ne q} \frac{1}{pq}\), which by PNT yields \(L_D(X) \ge c / (\ln X)^2\).</li>
+      <li><strong>Exact Mellin evaluation of the full prime-pair sector \(S_{\mathrm{PP}}(X)\) &amp; band cancellation:</strong> with \(L = \ln(5/4)\) and \(\mathcal{K}(s) = \zeta(1+s)\widehat{W}_*(s) = -L^2 - L^2(\ln B + \gamma)s + O(s^2)\),
+        \[I_C = \int_0^C K_*(y)\ln\frac{C}{y}\,\frac{dy}{y} = L^2(\gamma - L) = 0.0176303285\ldots,\qquad I_{\mathrm{top}} = L^2 = 0.0497930445\ldots,\qquad I_{\mathrm{lower}} = L^2(\gamma - L - 1) = -0.0321627160\ldots,\]
+        accounting analytically for <strong>\(1 - \gamma + L = 64.59\%\)</strong> cancellation between upper and lower bands.</li>
+      <li><strong>Unconditional cross-sector cancellation:</strong> combining \(S_X = S_{\mathrm{PP}}(X) + S_{\mathrm{rest}}(X) = -T_*(X) + \mathcal{R}_X\) with classical Mertens \(T_*(X) = O(e^{-c\sqrt{\ln X}})\) and \(|\mathcal{R}_X| \le 12\sqrt{C} X^{-1/2+\varepsilon}\) forces <strong>\(S_{\mathrm{rest}}(X) \sim -L^2(\gamma - L)/(\ln H)^2\)</strong> unconditionally.</li>
+      <li><strong>Type-II bilinear diagnostic (non-proof):</strong> decomposing \(S_X = \sum_{D&lt;d\le H} \frac{\mu(d)}{d}\,\mathrm{in}_X(d)\) shows Cauchy–Schwarz in \(d\) hits its diagonal barrier \(O(X^{-1/4}\sqrt{\ln X})\) (<code>CS_d = 0.01629</code> at \(200{,}000\); \(\sum_d |\mathrm{in}_X(d)|/d \approx 0.22 X^{-1/4}\)), while <code>d_rms = √(∑(in(d)/d)²)</code> sits near \(0.31 X^{-1/2}\) across \(X = 400\ldots 200{,}000\) — locating the remaining open power saving strictly in joint bilinear \((d, e)\)-cancellation.</li>
+    </ul>
+    <svg id="cc-pp-svg" class="v56-chart rh-mt-sm" viewBox="0 0 600 198" role="img" aria-label="Normalized prime-pair sector convergence to analytical Mellin limits up to X = 10,000,000"></svg>
+    <div class="v56-table-wrap rh-mt-sm">
+      <table class="v56-table">
+        <thead><tr><th>\(X\)</th><th>\(H\)</th><th>\(D\)</th><th>\((\ln H)^2 S_{\mathrm{PP}}\)</th><th>\((\ln H)^2 S_{\mathrm{PP,top}}\)</th><th>\((\ln H)^2 S_{\mathrm{PP,low}}\)</th><th>\(I_H\) LB on \(L_D\)</th></tr></thead>
+        <tbody id="cc-pp-tbody"></tbody>
+      </table>
+    </div>
+    <p class="rh-note">Analytical limits (zero fitted parameters): <code>I_C = 0.017630</code>, <code>I_top = 0.049793</code>, <code>I_lower = −0.032163</code>. The logarithmic cross-sector cancellation does <strong>not</strong> prove \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\); standalone Casu–Casu PTATG RH remains <strong>STRICTLY OPEN</strong>. Artifacts: <a href="data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean"><code>PTATGCoupledPairAndPlateaus.lean</code></a> · <a href="data/ptatg-unified/PTATG_COUPLED_PAIR_NANODA_REPORT.json"><code>NANODA_REPORT.json</code></a> · <a href="data/ptatg-unified/PTATG_COUPLED_PAIR_MELLIN_RESULTS.json"><code>MELLIN_RESULTS.json</code></a> · <a href="data/ptatg-unified/PTATG_CORE_SUM_DIAGNOSTIC.json"><code>CORE_SUM_DIAGNOSTIC.json</code></a>.</p>
+  </section>
+
   <section id="cc-labs" class="v56-card">
     <h2>9. Interactive Mathematical Labs</h2>
     <div class="rh-lab-box">
@@ -255,7 +280,7 @@
       <a class="button" href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII →</a>
       <a class="button" href="sektoren.html">B11–B13 Sectors →</a>
       <a class="button" href="ptatg-scale.html">B14 Scale →</a>
-      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (268 Thm.) →</a>
+      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (280 Thm.) →</a>
     </div>
   </section>
 
@@ -263,7 +288,7 @@
     <div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to read the Casu–Casu PTATG Programme</h2><p class="lead">This page documents the independent arithmetic route strictly separated from the external hybrid proof, distinguishing verified structural identities from the single open asymptotic bound.</p></div>
     <div class="reading-compass-grid">
       <article><span>1 · Reading path</span><p>Start with the Prime Torus and B11–B14 sectors (Sections 2–3), follow PTATG I–XXXVIII and <code>A11-DIRECT</code> (Sections 4–6), then inspect the Liouville tensor lattice and interactive labs (Sections 7–9).</p></article>
-      <article><span>2 · What is proved</span><p>All 71 Lean 4.35.0-rc4 modules / 268 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
+      <article><span>2 · What is proved</span><p>All 72 Lean 4.35.0-rc4 modules / 280 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
       <article><span>3 · What remains open</span><p>Exactly one unconditional power-saving inequality: \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\) (<code>hprod</code>). Numerical reductions do not replace this proof.</p></article>
     </div>
   </section>
@@ -272,7 +297,7 @@
     <div class="section-head"><span class="section-kicker">Foundational synthesis</span><h2 id="foundational-synthesis-title">Independent authorship, transparent boundaries</h2><p class="lead">Carmen Casu &amp; Lino Philipp Casu originate this programme; AI tools assist strictly with formalization, computation, and exposition.</p></div>
     <div class="foundation-grid">
       <article><span>01</span><div><h3>Independent path</h3><p>Zero imports from <code>grh-compact@72fead1</code> or <code>HybridAdapter18480.lean</code> (<code>55e7c15</code>).</p></div></article>
-      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 268 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
+      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 280 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
       <article><span>03</span><div><h3>Cross-links</h3><p><a href="rh-proof-candidate.html">Formal Hybrid RH Proof</a> · <a href="rh-historical-research.html">Historical Green/Weyl/Volterra Archive</a>.</p></div></article>
     </div>
   </section>

@@ -361,6 +361,19 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
     "PTATGLiouvilleParityTensor.primeSetMajorant_insert_le": ("A", "One-step monotonicity L_{insert q P} ≤ L_P for any prime q ∉ P via subtype-product bijection and triangle inequality."),
     "PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset": ("A", "Complete lattice monotonicity theorem: P ⊆ Q ⇒ |S_X| ≤ L_Q ≤ L_P ≤ L_0 proved by induction on Q \\ P."),
     "PTATGLiouvilleParityTensor.primeSetMajorant_eq_abs_sum_of_all_primes": ("A", "Top lattice endpoint: if every prime p ≤ N lies in P, then L_P = |S_X|."),
+    # Coupled Prime-Pair Sector, Slot Dominance & Exact K_* Plateaus (1 module, 12 theorems)
+    "PTATGCoupledPairAndPlateaus.mem_coreSet_iff": ("B", "Definitional characterization of the exact A11 core region C_{D,H}."),
+    "PTATGCoupledPairAndPlateaus.pairMult_prime_sq_le_pairMult_prime": ("A", "Unconditional multiplicity dominance D_2(m) ≤ D_1(m) for ALL primes p, ALL D, H : ℕ, and ALL p ∤ m via explicit disjoint-image injection."),
+    "PTATGCoupledPairAndPlateaus.pairMult_prime_pos_of_prime_sq_pos": ("A", "Corollary: 0 < D_2(m) → 0 < D_1(m), proving slot patterns {2} and {0,2} are impossible for every prime p."),
+    "PTATGCoupledPairAndPlateaus.elemKStar_eq_zero_of_dead_zone": ("A", "Exact dead zone K_*(y) = 0 identically on [15/16, 6/5) for the A11 two-box window."),
+    "PTATGCoupledPairAndPlateaus.elemKStar_eq_one_of_pos_band": ("A", "Exact positive plateau K_*(y) = 1 identically on [6/5, 3/2)."),
+    "PTATGCoupledPairAndPlateaus.elemKStar_eq_neg_one_of_neg_band": ("A", "Exact negative plateau K_*(y) = -1 identically on [3/2, 15/8)."),
+    "PTATGCoupledPairAndPlateaus.mellin_I_top_integral_exact": ("A", "Genuine Mathlib intervalIntegral FTC proof ∫_L^{2L} u du - ∫_0^L u du = L² for all L : ℝ."),
+    "PTATGCoupledPairAndPlateaus.mellin_I_C_exact": ("B", "Exact algebraic Mellin constant relation ln C·(-L²) - (-L²(ln B + γ)) = L²(γ - L) given ln C - ln B = L; Mellin transfer from ζ(1+s) is external."),
+    "PTATGCoupledPairAndPlateaus.mellin_I_lower_exact": ("B", "Exact subtraction I_C - I_top = L²(γ - L - 1)."),
+    "PTATGCoupledPairAndPlateaus.mellin_compensation_fraction_exact": ("B", "Exact cancellation ratio -I_lower / I_top = 1 - γ + L for L ≠ 0."),
+    "PTATGCoupledPairAndPlateaus.prime_pair_isolated_lower_bound_LD": ("A", "Exact finite isolated prime-pair lower bound ∑_{p,q∈I_H prime, p≠q} 1/(pq) ≤ L_D(X) over primeSetMajorant; PNT asymptotic c/(ln X)² is external."),
+    "PTATGCoupledPairAndPlateaus.core_sum_eq_prime_pair_add_rest": ("A", "Exact cross-sector decomposition S_X = S_PP + S_rest using μ(p)μ(q) = 1 for distinct primes p, q."),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -428,6 +441,7 @@ def main() -> None:
         ("PTATG XXXIV-XXXVIII", ROOT / "data/ptatg-xxxiv-xxxviii/PTATG_XXXIV_XXXVIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiv-xxxviii", "theorems"),
         ("PTATG Unified A11 Bridge", ROOT / "data/ptatg-unified/PTATG_UNIFIED_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Liouville & Prime-Tensor Lattice", ROOT / "data/ptatg-unified/PTATG_LIOUVILLE_PARITY_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
+        ("PTATG Coupled Prime-Pair & Plateaus", ROOT / "data/ptatg-unified/PTATG_COUPLED_PAIR_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
     ]
 
     all_records = []
@@ -513,8 +527,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 268, f"Expected 268 theorems, got {len(all_records)}"
-    assert len(module_dag) == 71, f"Expected 71 modules, got {len(module_dag)}"
+    assert len(all_records) == 280, f"Expected 280 theorems, got {len(all_records)}"
+    assert len(module_dag) == 72, f"Expected 72 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -561,11 +575,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 268 Dual-Nanoda Theorems (71 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 280 Dual-Nanoda Theorems (72 Lean 4.35.0-rc4 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 268 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 71 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 280 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 72 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -600,7 +614,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 268-Theorem Classification Table",
+        "## Full 280-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

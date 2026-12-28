@@ -1,15 +1,15 @@
-# Semantic Theorem Audit — All 268 Dual-Nanoda Theorems (71 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 280 Dual-Nanoda Theorems (72 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 268 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 71 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 280 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 72 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 85 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 115 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 93 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 119 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
 | **E** | 16 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
@@ -27,6 +27,7 @@
 | PTATG XXXIV-XXXVIII | 10 | 4 | 0 | 0 | 2 | 3 | **19** |
 | PTATG Unified A11 Bridge | 24 | 8 | 0 | 0 | 1 | 3 | **36** |
 | PTATG Liouville & Prime-Tensor Lattice | 15 | 4 | 0 | 0 | 0 | 0 | **19** |
+| PTATG Coupled Prime-Pair & Plateaus | 8 | 4 | 0 | 0 | 0 | 0 | **12** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -51,7 +52,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 268-Theorem Classification Table
+## Full 280-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -323,3 +324,15 @@
 | **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:850` | `PTATGLiouvilleParityTensor.primeSetMajorant_insert_le` | One-step monotonicity L_{insert q P} ≤ L_P for any prime q ∉ P via subtype-product bijection and triangle inequality. |
 | **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:1043` | `PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset` | Complete lattice monotonicity theorem: P ⊆ Q ⇒ |S_X| ≤ L_Q ≤ L_P ≤ L_0 proved by induction on Q \ P. |
 | **A** | PTATG Liouville & Prime-Tensor Lattice | `PTATGLiouvilleParityTensor:1085` | `PTATGLiouvilleParityTensor.primeSetMajorant_eq_abs_sum_of_all_primes` | Top lattice endpoint: if every prime p ≤ N lies in P, then L_P = |S_X|. |
+| **B** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:50` | `PTATGCoupledPairAndPlateaus.mem_coreSet_iff` | Definitional characterization of the exact A11 core region C_{D,H}. |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:56` | `PTATGCoupledPairAndPlateaus.pairMult_prime_sq_le_pairMult_prime` | Unconditional multiplicity dominance D_2(m) ≤ D_1(m) for ALL primes p, ALL D, H : ℕ, and ALL p ∤ m via explicit disjoint-image injection. |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:240` | `PTATGCoupledPairAndPlateaus.pairMult_prime_pos_of_prime_sq_pos` | Corollary: 0 < D_2(m) → 0 < D_1(m), proving slot patterns {2} and {0,2} are impossible for every prime p. |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:256` | `PTATGCoupledPairAndPlateaus.elemKStar_eq_zero_of_dead_zone` | Exact dead zone K_*(y) = 0 identically on [15/16, 6/5) for the A11 two-box window. |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:277` | `PTATGCoupledPairAndPlateaus.elemKStar_eq_one_of_pos_band` | Exact positive plateau K_*(y) = 1 identically on [6/5, 3/2). |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:289` | `PTATGCoupledPairAndPlateaus.elemKStar_eq_neg_one_of_neg_band` | Exact negative plateau K_*(y) = -1 identically on [3/2, 15/8). |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:302` | `PTATGCoupledPairAndPlateaus.mellin_I_top_integral_exact` | Genuine Mathlib intervalIntegral FTC proof ∫_L^{2L} u du - ∫_0^L u du = L² for all L : ℝ. |
+| **B** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:315` | `PTATGCoupledPairAndPlateaus.mellin_I_C_exact` | Exact algebraic Mellin constant relation ln C·(-L²) - (-L²(ln B + γ)) = L²(γ - L) given ln C - ln B = L; Mellin transfer from ζ(1+s) is external. |
+| **B** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:320` | `PTATGCoupledPairAndPlateaus.mellin_I_lower_exact` | Exact subtraction I_C - I_top = L²(γ - L - 1). |
+| **B** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:324` | `PTATGCoupledPairAndPlateaus.mellin_compensation_fraction_exact` | Exact cancellation ratio -I_lower / I_top = 1 - γ + L for L ≠ 0. |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:334` | `PTATGCoupledPairAndPlateaus.prime_pair_isolated_lower_bound_LD` | Exact finite isolated prime-pair lower bound ∑_{p,q∈I_H prime, p≠q} 1/(pq) ≤ L_D(X) over primeSetMajorant; PNT asymptotic c/(ln X)² is external. |
+| **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:579` | `PTATGCoupledPairAndPlateaus.core_sum_eq_prime_pair_add_rest` | Exact cross-sector decomposition S_X = S_PP + S_rest using μ(p)μ(q) = 1 for distinct primes p, q. |

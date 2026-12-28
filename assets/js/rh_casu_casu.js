@@ -325,6 +325,74 @@
       }
     }
 
+
+    if (el("cc-pp-tbody") && el("cc-pp-svg")) {
+      try {
+        const cm = await loadJson("data/ptatg-unified/PTATG_COUPLED_PAIR_MELLIN_RESULTS.json");
+        const rows = cm.prime_pair_scan;
+        const I_C = cm.mellin_50dps.I_C_float;
+        const I_top = cm.mellin_50dps.I_top_float;
+        el("cc-pp-tbody").innerHTML =
+          rows
+            .map(
+              (r) =>
+                `<tr><td class="v56-num">${r.X.toLocaleString("en-US")}</td>` +
+                `<td class="v56-num">${r.H.toLocaleString("en-US")}</td>` +
+                `<td class="v56-num">${r.D}</td>` +
+                `<td class="v56-num">${r.lnH2_S_PP.toFixed(6)}</td>` +
+                `<td class="v56-num">${r.lnH2_S_PP_top.toFixed(6)}</td>` +
+                `<td class="v56-num">${r.lnH2_S_PP_lower.toFixed(6)}</td>` +
+                `<td class="v56-num">${r.IH_lower_bound_on_LD.toFixed(6)}</td></tr>`
+            )
+            .join("") +
+          `<tr><td colspan="3"><strong>Analytical Mellin limit</strong></td>` +
+          `<td class="v56-num"><strong>${I_C.toFixed(6)}</strong></td>` +
+          `<td class="v56-num"><strong>${I_top.toFixed(6)}</strong></td>` +
+          `<td class="v56-num"><strong>${cm.mellin_50dps.I_lower_float.toFixed(6)}</strong></td>` +
+          `<td class="v56-num">c / (ln X)²</td></tr>`;
+
+        const W = 600, H = 198, PL = 52, PR = 20, PT = 34, PB = 38;
+        const pw = W - PL - PR, ph = H - PT - PB;
+        const logMinX = Math.log10(10000), logMaxX = Math.log10(10000000);
+        const yMin = -0.042, yMax = 0.062;
+        const sx = (x) => PL + ((Math.log10(x) - logMinX) / (logMaxX - logMinX)) * pw;
+        const sy = (y) => PT + ((yMax - y) / (yMax - yMin)) * ph;
+        let out = "";
+        [-0.04, -0.02, 0, 0.02, 0.04, 0.06].forEach((yv) => {
+          const yy = sy(yv);
+          out += `<line x1="${PL}" y1="${yy.toFixed(1)}" x2="${W - PR}" y2="${yy.toFixed(1)}" stroke="currentColor" stroke-opacity="${yv === 0 ? "0.35" : "0.14"}"/>`;
+          out += `<text x="${PL - 6}" y="${(yy + 3.5).toFixed(1)}" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.72">${yv.toFixed(2)}</text>`;
+        });
+        // Dashed analytical limits
+        out += `<line x1="${PL}" y1="${sy(I_C).toFixed(1)}" x2="${W - PR}" y2="${sy(I_C).toFixed(1)}" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="5 3"/>`;
+        out += `<line x1="${PL}" y1="${sy(I_top).toFixed(1)}" x2="${W - PR}" y2="${sy(I_top).toFixed(1)}" stroke="#10b981" stroke-width="1.4" stroke-dasharray="5 3"/>`;
+        out += `<line x1="${PL}" y1="${sy(cm.mellin_50dps.I_lower_float).toFixed(1)}" x2="${W - PR}" y2="${sy(cm.mellin_50dps.I_lower_float).toFixed(1)}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 3"/>`;
+        const series = [
+          { name: "Top band (I_top)", color: "#10b981", get: (r) => r.lnH2_S_PP_top },
+          { name: "Total S_PP (I_C)", color: "#3b82f6", get: (r) => r.lnH2_S_PP },
+          { name: "Lower band (I_low)", color: "#f59e0b", get: (r) => r.lnH2_S_PP_lower },
+        ];
+        series.forEach((s, i) => {
+          const lx = PL + i * 168;
+          out += `<line x1="${lx}" y1="15" x2="${lx + 18}" y2="15" stroke="${s.color}" stroke-width="2.2"/>`;
+          out += `<text x="${lx + 22}" y="18.5" font-size="10" font-weight="600" fill="${s.color}">${s.name}</text>`;
+          const pts = rows.map((r) => `${sx(r.X).toFixed(1)},${sy(s.get(r)).toFixed(1)}`).join(" ");
+          out += `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${pts}"/>`;
+          rows.forEach((r) => {
+            out += `<circle cx="${sx(r.X).toFixed(1)}" cy="${sy(s.get(r)).toFixed(1)}" r="3" fill="${s.color}"/>`;
+          });
+        });
+        rows.forEach((r) => {
+          const lbl = r.X >= 1000000 ? (r.X / 1000000) + "M" : (r.X / 1000) + "k";
+          out += `<text x="${sx(r.X).toFixed(1)}" y="${H - PB + 14}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.75">${lbl}</text>`;
+        });
+        out += `<text x="${(PL + W - PR) / 2}" y="${H - 8}" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.78">X (log scale) · dashed lines: exact Mellin limits I_top=0.0498, I_C=0.0176, I_lower=−0.0322</text>`;
+        el("cc-pp-svg").innerHTML = out;
+      } catch (e) {
+        el("cc-pp-tbody").innerHTML = `<tr><td colspan="7">Load error: ${esc(e.message)}</td></tr>`;
+      }
+    }
+
     if (el("cc-audit-box")) {
       try {
         const audit = await loadJson("data/theorem-audit/SEMANTIC_THEOREM_AUDIT_186.json");

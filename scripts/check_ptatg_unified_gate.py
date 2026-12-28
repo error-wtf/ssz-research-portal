@@ -31,7 +31,7 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
         require(fp.is_file(), f"Missing hashed file {name}")
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
         checked += 1
-    require(checked >= 21, f"Too few hashed files: {checked}")
+    require(checked >= 29, f"Too few hashed files: {checked}")
 
     res = json.loads((ddir / "PTATG_UNIFIED_RESULTS.json").read_text(encoding="utf-8"))
     st = res["status_ledger"]
@@ -79,7 +79,23 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
         require(row["abs_S_X"] <= row["P_D"]["L"] + 1e-12 <= row["L0"] + 1e-12, "Lattice monotonicity violated")
     require("liouville-parity-tensor" in page and "PTATGLiouvilleParityTensor.lean" in page, "Missing Section 6")
 
-    return {"files": checked, "modules": rep["module_count"] + lrep["module_count"], "theorems": rep["theorem_count"] + lrep["theorem_count"]}
+    crep = json.loads((ddir / "PTATG_COUPLED_PAIR_NANODA_REPORT.json").read_text(encoding="utf-8"))
+    require(crep["status"] == "PASS_BOTH_NANODA_BINARIES", "Coupled-pair Nanoda status failed")
+    require(crep["nanoda_stdout_identical"] is True, "Coupled-pair Dual Nanoda stdout mismatch")
+    require(set(crep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Coupled-pair unpermitted axiom")
+    require(crep["module_count"] == 1 and crep["theorem_count"] == 12, "Unexpected coupled-pair module/theorem count")
+
+    cm = json.loads((ddir / "PTATG_COUPLED_PAIR_MELLIN_RESULTS.json").read_text(encoding="utf-8"))
+    require(cm["standalone_ptatg_rh_status"] == "STRICTLY_OPEN", "Coupled-pair results must keep RH STRICTLY_OPEN")
+    require(cm["fitted_parameters"] == 0, "Zero fitted parameters required")
+    require(cm["k_star_plateaus"]["exact_failures"] == 0, "K_* plateau failures detected")
+    require(all(r["violations"] == 0 for r in cm["multiplicity_dominance_D2_le_D1"]), "D_2 <= D_1 violation")
+
+    return {
+        "files": checked,
+        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"],
+        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"],
+    }
 
 
 if __name__ == "__main__":

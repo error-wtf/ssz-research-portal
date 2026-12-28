@@ -6,8 +6,8 @@
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 71,
-  "total_theorems": 268,
+  "total_modules": 72,
+  "total_theorems": 280,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,8 +18,8 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 85,
-    "B": 115,
+    "A": 93,
+    "B": 119,
     "C": 32,
     "D": 8,
     "E": 16,
@@ -72,6 +72,10 @@
     },
     "PTATG Liouville & Prime-Tensor Lattice": {
       "A": 15,
+      "B": 4
+    },
+    "PTATG Coupled Prime-Pair & Plateaus": {
+      "A": 8,
       "B": 4
     }
   },
@@ -765,6 +769,24 @@
         "Mathlib"
       ],
       "local_deps": []
+    },
+    "PTATGCoupledPairAndPlateaus": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "sha256": "2aaa201fe219dcd7bb1bc3d0ed82147adf85e93db0760e65f374f837ad498c00",
+      "imports": [
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+        "Mathlib.Data.Nat.Squarefree",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Tactic",
+        "PTATGLiouvilleParityTensor"
+      ],
+      "local_deps": [
+        "PTATGLiouvilleParityTensor"
+      ]
     },
     "PTATGExactVolterraConvolution": {
       "suite": "PTATG Unified A11 Bridge",
@@ -3828,6 +3850,138 @@
       "class": "A",
       "semantic_note": "Top lattice endpoint: if every prime p \u2264 N lies in P, then L_P = |S_X|.",
       "statement_preview": "theorem primeSetMajorant_eq_abs_sum_of_all_primes (S : Finset (\u2115 \u00d7 \u2115)) (K : \u2115 \u2192 \u211d) (P : Finset \u2115) (hP : \u2200 p \u2208 P, Nat.Prime p) (N : \u2115) (hAll : \u2200 p : \u2115, Nat.Prime p \u2192 p \u2264 N \u2192 p \u2208 P) (hpos : \u2200 x \u2208 S, 0 < x.1 \u2227 0 < x.2) (hN : \u2200 x \u2208 S, x.1 * x.2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.mem_coreSet_iff",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 50,
+      "class": "B",
+      "semantic_note": "Definitional characterization of the exact A11 core region C_{D,H}.",
+      "statement_preview": "theorem mem_coreSet_iff {D H : \u2115} {x : \u2115 \u00d7 \u2115} : x \u2208 coreSet D H \u2194 D < x.1 \u2227 x.1 \u2264 H \u2227 D < x.2 \u2227 x.2 \u2264 H \u2227 D < max x.1 x.2 / Nat.gcd x.1 x.2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.pairMult_prime_sq_le_pairMult_prime",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 56,
+      "class": "A",
+      "semantic_note": "Unconditional multiplicity dominance D_2(m) \u2264 D_1(m) for ALL primes p, ALL D, H : \u2115, and ALL p \u2224 m via explicit disjoint-image injection.",
+      "statement_preview": "theorem pairMult_prime_sq_le_pairMult_prime (D H : \u2115) {p m : \u2115} (hp : Nat.Prime p) (hpm : \u00ac p \u2223 m) : pairMult (coreSet D H) (p ^ 2 * m) \u2264 pairMult (coreSet D H) (p * m) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.pairMult_prime_pos_of_prime_sq_pos",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 240,
+      "class": "A",
+      "semantic_note": "Corollary: 0 < D_2(m) \u2192 0 < D_1(m), proving slot patterns {2} and {0,2} are impossible for every prime p.",
+      "statement_preview": "theorem pairMult_prime_pos_of_prime_sq_pos (D H : \u2115) {p m : \u2115} (hp : Nat.Prime p) (hpm : \u00ac p \u2223 m) (hpos : 0 < pairMult (coreSet D H) (p ^ 2 * m)) : 0 < pairMult (coreSet D H) (p * m) :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.elemKStar_eq_zero_of_dead_zone",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 256,
+      "class": "A",
+      "semantic_note": "Exact dead zone K_*(y) = 0 identically on [15/16, 6/5) for the A11 two-box window.",
+      "statement_preview": "theorem elemKStar_eq_zero_of_dead_zone {y : \u211d} (hlo : (15 : \u211d) / 16 \u2264 y) (hhi : y < 6 / 5) : elemKStar y = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.elemKStar_eq_one_of_pos_band",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 277,
+      "class": "A",
+      "semantic_note": "Exact positive plateau K_*(y) = 1 identically on [6/5, 3/2).",
+      "statement_preview": "theorem elemKStar_eq_one_of_pos_band {y : \u211d} (hlo : (6 : \u211d) / 5 \u2264 y) (hhi : y < 3 / 2) : elemKStar y = 1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.elemKStar_eq_neg_one_of_neg_band",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 289,
+      "class": "A",
+      "semantic_note": "Exact negative plateau K_*(y) = -1 identically on [3/2, 15/8).",
+      "statement_preview": "theorem elemKStar_eq_neg_one_of_neg_band {y : \u211d} (hlo : (3 : \u211d) / 2 \u2264 y) (hhi : y < 15 / 8) : elemKStar y = -1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.mellin_I_top_integral_exact",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 302,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral FTC proof \u222b_L^{2L} u du - \u222b_0^L u du = L\u00b2 for all L : \u211d.",
+      "statement_preview": "theorem mellin_I_top_integral_exact (L : \u211d) : (\u222b u in L..(2 * L), u) - (\u222b u in (0 : \u211d)..L, u) = L ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.mellin_I_C_exact",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 315,
+      "class": "B",
+      "semantic_note": "Exact algebraic Mellin constant relation ln C\u00b7(-L\u00b2) - (-L\u00b2(ln B + \u03b3)) = L\u00b2(\u03b3 - L) given ln C - ln B = L; Mellin transfer from \u03b6(1+s) is external.",
+      "statement_preview": "theorem mellin_I_C_exact {L lnB lnC \u03b3 : \u211d} (hLC : lnC - lnB = L) : lnC * (-(L ^ 2)) - (-(L ^ 2 * (lnB + \u03b3))) = L ^ 2 * (\u03b3 - L) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.mellin_I_lower_exact",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 320,
+      "class": "B",
+      "semantic_note": "Exact subtraction I_C - I_top = L\u00b2(\u03b3 - L - 1).",
+      "statement_preview": "theorem mellin_I_lower_exact (L \u03b3 : \u211d) : L ^ 2 * (\u03b3 - L) - L ^ 2 = L ^ 2 * (\u03b3 - L - 1) := by ring",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.mellin_compensation_fraction_exact",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 324,
+      "class": "B",
+      "semantic_note": "Exact cancellation ratio -I_lower / I_top = 1 - \u03b3 + L for L \u2260 0.",
+      "statement_preview": "theorem mellin_compensation_fraction_exact {L \u03b3 : \u211d} (hL : L \u2260 0) : -(L ^ 2 * (\u03b3 - L - 1)) / L ^ 2 = 1 - \u03b3 + L := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.prime_pair_isolated_lower_bound_LD",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 334,
+      "class": "A",
+      "semantic_note": "Exact finite isolated prime-pair lower bound \u2211_{p,q\u2208I_H prime, p\u2260q} 1/(pq) \u2264 L_D(X) over primeSetMajorant; PNT asymptotic c/(ln X)\u00b2 is external.",
+      "statement_preview": "theorem prime_pair_isolated_lower_bound_LD (D H : \u2115) (X : \u211d) (hX : 0 < X) (hD2 : 2 \u2264 D) (hIH_lo : 6 * D < 5 * H) (hpos_lo : (6 : \u211d) / 5 * X \u2264 ((5 : \u211d) / 6 * H) ^ 2) (hpos_hi : ((7 : \u211d) / 8 * H) ^ 2 < (3 : \u211d) / 2 * X) : let P := (Finset.Icc ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGCoupledPairAndPlateaus.core_sum_eq_prime_pair_add_rest",
+      "suite": "PTATG Coupled Prime-Pair & Plateaus",
+      "module": "PTATGCoupledPairAndPlateaus",
+      "file": "data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean",
+      "line": 579,
+      "class": "A",
+      "semantic_note": "Exact cross-sector decomposition S_X = S_PP + S_rest using \u03bc(p)\u03bc(q) = 1 for distinct primes p, q.",
+      "statement_preview": "theorem core_sum_eq_prime_pair_add_rest (D H : \u2115) (K : \u2115 \u2192 \u211d) : let S := coreSet D H",
       "has_open_hypothesis": false
     }
   ]

@@ -1,15 +1,15 @@
-# Semantic Theorem Audit — All 311 Dual-Nanoda Theorems (74 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 325 Dual-Nanoda Theorems (75 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 311 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 74 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 325 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 75 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 112 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 128 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 122 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 132 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
 | **E** | 16 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
@@ -30,6 +30,7 @@
 | PTATG Coupled Prime-Pair & Plateaus | 8 | 4 | 0 | 0 | 0 | 0 | **12** |
 | PTATG Kernel Bound & Hybrid-Mertens Bridge | 11 | 5 | 0 | 0 | 0 | 2 | **18** |
 | PTATG Littlewood-Perron Building Blocks | 8 | 4 | 0 | 0 | 0 | 1 | **13** |
+| PTATG Perron Rectangle & Zeta Log | 10 | 4 | 0 | 0 | 0 | 0 | **14** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -54,7 +55,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 311-Theorem Classification Table
+## Full 325-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -369,3 +370,17 @@
 | **B** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:402` | `PTATGLittlewoodPerron.perron_error_at_x4` | Exact Perron error decay (x^2 + x*log x)/x^4 <= 2*x^(1/2+delta). |
 | **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:418` | `PTATGLittlewoodPerron.perron_vertical_integral_bound` | Full intervalIntegral bound int_{-T}^T (1+|t|)^eta / sqrt(sigma0^2+t^2) dt <= (4/sigma0 + 4/eta)*T^eta. |
 | **F** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:495` | `PTATGLittlewoodPerron.mertens_and_elemT_from_perron_contour` | Conditional composition of the three contour bounds at sigma0=1/2+delta/2, T=x^4, eta=delta/8 with PTATGKernelAndHybridBridge finite Abel transfer. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:60` | `PTATGPerronAndZetaLog.hasDerivAt_invZetaCont_one` | Removable singularity: invZetaCont (value 0 at s=1) has exact complex derivative 1 at s=1 via Mathlib's riemannZeta_residue_one. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:82` | `PTATGPerronAndZetaLog.invZetaCont_differentiableOn` | Holomorphic continuation of 1/zeta(s) across s=1 on Re(s) > 1/2 under h_zf (never conflating Mathlib's junk value at 1). |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:103` | `PTATGPerronAndZetaLog.exists_holomorphic_log_zeta_on_disk` | Explicit primitive construction of holomorphic L_t(s) = log zeta(s) on any zero-free open disk avoiding 1 via Mathlib's DifferentiableOn.isExactOn_ball. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:160` | `PTATGPerronAndZetaLog.zeta_poly_bound_three_mul` | Explicit polynomial growth bound ||zeta(s)|| <= 3(|t|+7/2) on ball (2+it) (3/2-a/4) from Euler-Maclaurin bound. |
+| **B** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:192` | `PTATGPerronAndZetaLog.log_zeta_re_le_of_poly` | Converts ||zeta(s)|| <= 3(|t|+7/2) into Re(L_t s) <= log(3|t|+21/2). |
+| **B** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:208` | `PTATGPerronAndZetaLog.exp_div_eq_inv_add_perronRem` | Exact pole split exp(u*s)/s = s^-1 + perronRem u s for s != 0. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:215` | `PTATGPerronAndZetaLog.differentiable_perronRem` | Proves perronRem u = (exp(u*s)-1)/s (value u at 0) is entire via Mathlib's dslope. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:234` | `PTATGPerronAndZetaLog.perron_horiz_left_le` | Exact left-closed horizontal Perron integral bound int_{-R}^2 e^{u*sigma}/T dsigma <= y^2/(T*log y) for y > 1. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:258` | `PTATGPerronAndZetaLog.perron_horiz_right_le` | Exact right-closed horizontal Perron integral bound int_2^R e^{u*sigma}/T dsigma <= y^2/(T*|log y|) for 0 < y < 1. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:287` | `PTATGPerronAndZetaLog.perron_vert_left_tendsto` | Left vertical rectangle edge (2T/R)*y^(-R) -> 0 as R -> inf for y > 1. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:300` | `PTATGPerronAndZetaLog.perron_vert_right_tendsto` | Right vertical rectangle edge (2T/R)*y^R -> 0 as R -> inf for 0 < y < 1. |
+| **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:316` | `PTATGPerronAndZetaLog.perron_near_sum_48` | Simplified half-integer Perron near-range bound sum_{near} <= 48*x^2 (no harmonic sum needed). |
+| **B** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:348` | `PTATGPerronAndZetaLog.perron_error_const_lt_16198` | Analytical constant bound (48 + 2/log 2)/pi < 16.198. |
+| **B** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:365` | `PTATGPerronAndZetaLog.perron_error_at_x4_16198` | Combined simplified Perron error bound |E(x, x^4)| <= 16.198*x^-2. |

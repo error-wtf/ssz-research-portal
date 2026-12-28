@@ -8,11 +8,11 @@
   <link rel="icon" href="favicon.ico">
   <title>The Casu–Casu Approach to the Riemann Hypothesis — Prime Torus Arithmetic Tensor Geometry | SSZ</title>
   <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
-  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.3">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.5">
   <script defer src="assets/js/site.js?v=20261228.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
-  <script defer src="assets/js/rh_casu_casu.js?v=20261228.2"></script>
+  <script defer src="assets/js/rh_casu_casu.js?v=20261228.4"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -39,7 +39,7 @@
       <h1>The Casu–Casu Approach to the Riemann Hypothesis<br><span class="gradient-text">Prime Torus Arithmetic Tensor Geometry</span></h1>
       <p class="lead"><strong>Independent Arithmetic Proof Programme by Carmen Casu &amp; Lino Philipp Casu.</strong> Complete self-contained presentation of B1–B14, PTATG I–XXXVIII, the compiled <code>A11-DIRECT</code> consumer, exact Mertens/Volterra response dynamics, Liouville product grouping, coupled prime-tensor parity triads \(\bigotimes_{p \in P}(1, -p^{-1}, p^{-2})\), and complete lattice monotonicity \(|S_X| \le L_Q(X) \le L_P(X) \le L_0(X)\). Strictly separated from the external hybrid proof.</p>
       <div class="v56-badges">
-        <span class="v56-pill ok">74 Lean Modules · 311 Dual-Nanoda Theorems</span>
+        <span class="v56-pill ok">75 Lean Modules · 325 Dual-Nanoda Theorems</span>
         <span class="v56-pill info">PTATG I–XXXVIII Frozen · No XXXIX+</span>
         <span class="v56-pill ok">0 Hybrid / grh-compact Imports</span>
         <span class="v56-pill bad">Single Open Hypothesis: hprod (STRICTLY OPEN)</span>
@@ -59,6 +59,7 @@
     <a href="#cc-prime-pair">8b. Prime-Pair Sector</a>
     <a href="#cc-kernel-hybrid-bridge">8c. Kernel 3/2 &amp; Hybrid Bridge</a>
     <a href="#cc-labs">9. Interactive Labs</a>
+    <a href="#cc-lp-lab">9d. Littlewood–Perron Lab</a>
     <a href="#cc-dag">10. Proof Graph</a>
     <a href="#cc-open">11. Exact Open Step</a>
   </nav>
@@ -71,7 +72,7 @@
   </div>
 
   <section class="v56-kpis">
-    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>74 / 311</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
+    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>75 / 325</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
     <div class="v56-kpi"><small>Liouville &amp; Tensor Lattice</small><strong>19 / 19</strong><small><code>PTATGLiouvilleParityTensor.lean</code> · <code>A=15, B=4</code></small></div>
     <div class="v56-kpi"><small>A11 Vaughan Tightening</small><strong>\(|K_*(h)| \le 3h\)</strong><small><code>Var(G_*) = 3</code> · remainder \(\le 12\sqrt{C} X^{-1/2+\varepsilon}\)</small></div>
     <div class="v56-kpi"><small>Monotone Majorant (200k)</small><strong>−81.96%</strong><small><code>L<sub>D</sub> = 0.0481</code> vs <code>L<sub>0</sub> = 0.2667</code> · <code>|S<sub>X</sub>| = 0.001489</code></small></div>
@@ -223,7 +224,7 @@
       <li><strong>Purely finite Abel Littlewood–Mertens transfer (Part B, Class A/B — NO \(\sum \mu(n)/n = 0\) needed):</strong> exact finite Abel summation (<code>mertensHarm_sub_eq_abel</code>) cancels the upper boundary term \(K T^{\alpha-1} - \tfrac{K}{1-\alpha}T^{\alpha-1} = -\tfrac{\alpha}{1-\alpha} K T^{\alpha-1} \le 0\) identically, halving the transfer constant from \(20K\) to \(10K\) for all \(0 &lt; \varepsilon &lt; \tfrac12\) and \(1 \le N \le T\):
         \[|M_1(T) - M_1(N)| \le 5K\,N^{-1/2+\varepsilon}, \qquad |T_*(X)| \le 10K\,X^{-1/2+\varepsilon}, \qquad |S_X| \le \Bigl(10K + 6\sqrt{\tfrac{15}{8}}\Bigr)X^{-1/2+\varepsilon}.\]</li>
       <li><strong>Shortened Hybrid-to-PTATG bridge (Class F — NOT an independent second RH proof):</strong> <code>ptatg_producer_of_hybrid_zero_free</code> and <code>riemannHypothesis_of_hybrid_zero_free_via_ptatg</code> take only <strong>two</strong> explicit external inputs (no infinite Möbius series, no hidden axioms, no <code>.olean</code> mixing between <code>grh-compact</code> Lean <code>v4.35.0</code> and <code>ptatg_unified</code> Lean <code>v4.35.0-rc4</code>): (1) <code>h_zf</code> matching the exact type of <code>HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re</code> (<code>grh-compact@72fead1</code>, <code>leanchecker</code>: <code>NOT RUN</code>), and (2) classical Littlewood–Mertens (Titchmarsh Theorem 14.25, not yet in Mathlib/<code>grh-compact</code>).</li>
-      <li><strong>Littlewood–Perron analytic building blocks (<a href="data/ptatg-unified/PTATGLittlewoodPerron.lean"><code>PTATGLittlewoodPerron.lean</code></a>, 13/13 Dual-Nanoda theorems, <code>A=8, B=4, F=1</code>, Export SHA-256 <code>e0382f1d…c68e</code>):</strong> derived directly from Mathlib’s <code>BorelCaratheodory</code>, <code>Hadamard</code>, and <code>AbsMax</code> — formalizing <code>hadamard_three_circles</code>, <code>borelCaratheodory_concentric</code>, <code>sublinear_log_pow_le_eta_log</code>, <code>littlewood_inv_zeta_of_log_disk</code> (exact radii \(r_0=\tfrac12, r_1=\tfrac32-a, r_2=\tfrac32-\tfrac a2, r_3=\tfrac32-\tfrac a4\) around \(2+it\)), Perron near/far bounds (<code>abs_log_ge_log_two_of_far</code>, <code>abs_log_div_ge_near</code>, <code>perron_near_term_le</code>, <code>perron_far_sum_le</code> \(\le \tfrac{2}{\ln 2}x^2\)), and the contour integral bounds at \(\sigma_0=\tfrac12+\tfrac\delta2,\ T=x^4,\ \eta=\tfrac\delta8\) (<code>perron_vertical_integral_bound</code>, <code>mertens_and_elemT_from_perron_contour</code>). Remaining glue to reach a zero-parameter <code>hybrid_ptatg_riemannHypothesis : RiemannHypothesis</code>: (a) holomorphic branch \(\log\zeta(s)\) and polynomial \(\zeta\) bound on the disk from <code>h_zf</code>, (b) truncated Perron kernel \(|P_T(y)-\mathbf1_{y&gt;1}|\ll y^2/(T|\ln y|)\) and Cauchy rectangle shift, and (c) unifying <code>grh-compact@72fead1</code> (<code>v4.35.0</code>) with <code>ptatg_unified</code>/<code>A11-DIRECT</code> (<code>v4.35.0-rc4</code>).</li>
+      <li><strong>Littlewood–Perron analytic building blocks (<a href="data/ptatg-unified/PTATGLittlewoodPerron.lean"><code>PTATGLittlewoodPerron.lean</code></a>, 13/13 Dual-Nanoda theorems, <code>A=8, B=4, F=1</code>, Export SHA-256 <code>e0382f1d…c68e</code>):</strong> derived directly from Mathlib’s <code>BorelCaratheodory</code>, <code>Hadamard</code>, and <code>AbsMax</code> — formalizing <code>hadamard_three_circles</code>, <code>borelCaratheodory_concentric</code>, <code>sublinear_log_pow_le_eta_log</code>, <code>littlewood_inv_zeta_of_log_disk</code> (exact radii \(r_0=\tfrac12, r_1=\tfrac32-a, r_2=\tfrac32-\tfrac a2, r_3=\tfrac32-\tfrac a4\) around \(2+it\)), Perron near/far bounds (<code>abs_log_ge_log_two_of_far</code>, <code>abs_log_div_ge_near</code>, <code>perron_near_term_le</code>, <code>perron_far_sum_le</code> \(\le \tfrac{2}{\ln 2}x^2\)), and the contour integral bounds at \(\sigma_0=\tfrac12+\tfrac\delta2,\ T=x^4,\ \eta=\tfrac\delta8\) (<code>perron_vertical_integral_bound</code>, <code>mertens_and_elemT_from_perron_contour</code>). <strong>Direct rectangle &amp; log-primitive module (<a href="data/ptatg-unified/PTATGPerronAndZetaLog.lean"><code>PTATGPerronAndZetaLog.lean</code></a>, 14/14 Dual-Nanoda theorems, <code>A=10, B=4</code>, Export SHA-256 <code>8db0fddb…9c32</code>):</strong> proves removable singularity <code>invZetaCont 1 = 0</code> with derivative <code>1</code> (<code>riemannZeta_residue_one</code>), explicit holomorphic <code>L_t(s)=log ζ(s)</code> via <code>DifferentiableOn.isExactOn_ball</code>, polynomial bound \(|\zeta(s)|\le 3(|t|+\tfrac72)\) and \(\operatorname{Re}L_t\le\ln(3|t|+\tfrac{21}2)\), entire <code>perronRem u</code> via <code>dslope</code>, Perron horizontal/vertical rectangle bounds (<code>y²/(T|ln y|)</code>, <code>(2T/R)y<sup>∓R</sup>→0</code>), simplified half-integer near-range bound \(\sum_{\mathrm{nah}}\le 48x^2\), and \(|E(x,x^4)|\le 16.198\,x^{-2}\). Remaining final step to a zero-parameter <code>hybrid_ptatg_riemannHypothesis : RiemannHypothesis</code>: assembling the full Cauchy rectangle contour shift in Lean + aligning <code>grh-compact@72fead1</code> (<code>v4.35.0</code>) with <code>ptatg_unified</code>/<code>A11-DIRECT</code> (<code>v4.35.0-rc4</code>).</li>
     </ul>
     <div class="v56-table-wrap rh-mt-sm">
       <table class="v56-table">
@@ -235,7 +236,7 @@
         </tbody>
       </table>
     </div>
-    <p class="rh-note">Artifacts: <a href="data/ptatg-unified/PTATGKernelAndHybridBridge.lean"><code>PTATGKernelAndHybridBridge.lean</code></a> · <a href="data/ptatg-unified/PTATG_KERNEL_BRIDGE_NANODA_REPORT.json"><code>PTATG_KERNEL_BRIDGE_NANODA_REPORT.json</code></a> · <a href="data/ptatg-unified/verify_ptatg_kernel_bridge_lean.sh"><code>verify_ptatg_kernel_bridge_lean.sh</code></a> · <a href="data/ptatg-unified/PTATGLittlewoodPerron.lean"><code>PTATGLittlewoodPerron.lean</code></a> · <a href="data/ptatg-unified/PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json"><code>PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json</code></a>.</p>
+    <p class="rh-note">Artifacts: <a href="data/ptatg-unified/PTATGKernelAndHybridBridge.lean"><code>PTATGKernelAndHybridBridge.lean</code></a> · <a href="data/ptatg-unified/PTATG_KERNEL_BRIDGE_NANODA_REPORT.json"><code>PTATG_KERNEL_BRIDGE_NANODA_REPORT.json</code></a> · <a href="data/ptatg-unified/verify_ptatg_kernel_bridge_lean.sh"><code>verify_ptatg_kernel_bridge_lean.sh</code></a> · <a href="data/ptatg-unified/PTATGLittlewoodPerron.lean"><code>PTATGLittlewoodPerron.lean</code></a> · <a href="data/ptatg-unified/PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json"><code>PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json</code></a> · <a href="data/ptatg-unified/PTATGPerronAndZetaLog.lean"><code>PTATGPerronAndZetaLog.lean</code></a> · <a href="data/ptatg-unified/PTATG_PERRON_ZETALOG_NANODA_REPORT.json"><code>PTATG_PERRON_ZETALOG_NANODA_REPORT.json</code></a>.</p>
   </section>
 
   <section id="cc-labs" class="v56-card">
@@ -279,6 +280,42 @@
     </div>
   </section>
 
+  <section id="cc-lp-lab" class="v56-card">
+    <h2>9d. Interactive Littlewood–Perron Disk &amp; Rectangle Contour Lab</h2>
+    <p class="rh-section-lead">Explore both core geometric constructions formalized in <a href="data/ptatg-unified/PTATGLittlewoodPerron.lean"><code>PTATGLittlewoodPerron.lean</code></a> and <a href="data/ptatg-unified/PTATGPerronAndZetaLog.lean"><code>PTATGPerronAndZetaLog.lean</code></a>. Geometric visualization only — never substitutes for a formal proof.</p>
+    <div class="rh-lab-box">
+      <div class="rh-lab-controls">
+        <label>Strip gap \(a\): <input id="cc-lp-a" type="range" min="0.05" max="0.45" step="0.01" value="0.15"><span id="cc-lp-a-val">0.15</span></label>
+        <label>Height \(t\): <input id="cc-lp-t" type="range" min="4" max="50" step="1" value="14"><span id="cc-lp-t-val">14</span></label>
+        <label>Ratio \(y\): <input id="cc-lp-y" type="range" min="0.25" max="3.00" step="0.05" value="1.55"><span id="cc-lp-y-val">1.55</span></label>
+        <label>Cutoff \(T\): <input id="cc-lp-T" type="range" min="2" max="20" step="1" value="8"><span id="cc-lp-T-val">8</span></label>
+        <button id="cc-lp-play" type="button" class="rh-anim-btn">Pause animation</button>
+      </div>
+      <div class="rh-lp-grid">
+        <div class="rh-lp-panel">
+          <h4>Borel–Carathéodory &amp; Hadamard Concentric Disks</h4>
+          <svg id="cc-bc-svg" class="rh-dag-svg" viewBox="0 0 460 260" role="img" aria-label="Concentric disks around 2+it for Borel-Caratheodory and Hadamard three-circles"></svg>
+          <div class="rh-lp-metrics">
+            <div class="rh-lp-metric">Radii r₁ / r₂ / r₃<strong id="cc-bc-m1">—</strong></div>
+            <div class="rh-lp-metric">Exponent θ &lt; 1<strong id="cc-bc-m2">—</strong></div>
+            <div class="rh-lp-metric">ln(3|t|+21/2)<strong id="cc-bc-m3">—</strong></div>
+            <div class="rh-lp-metric">3(|t|+7/2)<strong id="cc-bc-m4">—</strong></div>
+          </div>
+        </div>
+        <div class="rh-lp-panel">
+          <h4>Truncated Perron Rectangle Contour \(P_T(y)\)</h4>
+          <svg id="cc-perron-svg" class="rh-dag-svg" viewBox="0 0 460 260" role="img" aria-label="Truncated Perron rectangle closing left for y>1 or right for 0<y<1"></svg>
+          <div class="rh-lp-metrics">
+            <div class="rh-lp-metric">u = ln y<strong id="cc-pr-m1">—</strong></div>
+            <div class="rh-lp-metric">Residue 1<sub>y&gt;1</sub><strong id="cc-pr-m2">—</strong></div>
+            <div class="rh-lp-metric">y²/(πT|ln y|)<strong id="cc-pr-m3">—</strong></div>
+            <div class="rh-lp-metric">E(x, x⁴) bound<strong id="cc-pr-m4">—</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="cc-dag" class="v56-card">
     <h2>10. Strictly Standalone Proof-Dependency Graph (Zero Hybrid Edges)</h2>
     <p class="rh-section-lead">Click any node to inspect its verified source file, theorem count, and exact status. Notice that <code>HybridB4</code> / <code>grh-compact@72fead1</code> is structurally disconnected.</p>
@@ -306,7 +343,7 @@
       <a class="button" href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII →</a>
       <a class="button" href="sektoren.html">B11–B13 Sectors →</a>
       <a class="button" href="ptatg-scale.html">B14 Scale →</a>
-      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (311 Thm.) →</a>
+      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (325 Thm.) →</a>
     </div>
   </section>
 
@@ -314,7 +351,7 @@
     <div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to read the Casu–Casu PTATG Programme</h2><p class="lead">This page documents the independent arithmetic route strictly separated from the external hybrid proof, distinguishing verified structural identities from the single open asymptotic bound.</p></div>
     <div class="reading-compass-grid">
       <article><span>1 · Reading path</span><p>Start with the Prime Torus and B11–B14 sectors (Sections 2–3), follow PTATG I–XXXVIII and <code>A11-DIRECT</code> (Sections 4–6), then inspect the Liouville tensor lattice and interactive labs (Sections 7–9).</p></article>
-      <article><span>2 · What is proved</span><p>All 74 Lean 4.35.0-rc4 modules / 311 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
+      <article><span>2 · What is proved</span><p>All 75 Lean 4.35.0-rc4 modules / 325 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
       <article><span>3 · What remains open</span><p>Exactly one unconditional power-saving inequality: \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\) (<code>hprod</code>). Numerical reductions do not replace this proof.</p></article>
     </div>
   </section>
@@ -323,7 +360,7 @@
     <div class="section-head"><span class="section-kicker">Foundational synthesis</span><h2 id="foundational-synthesis-title">Independent authorship, transparent boundaries</h2><p class="lead">Carmen Casu &amp; Lino Philipp Casu originate this programme; AI tools assist strictly with formalization, computation, and exposition.</p></div>
     <div class="foundation-grid">
       <article><span>01</span><div><h3>Independent path</h3><p>Zero imports from <code>grh-compact@72fead1</code> or <code>HybridAdapter18480.lean</code> (<code>55e7c15</code>).</p></div></article>
-      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 311 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
+      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 325 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
       <article><span>03</span><div><h3>Cross-links</h3><p><a href="rh-proof-candidate.html">Formal Hybrid RH Proof</a> · <a href="rh-historical-research.html">Historical Green/Weyl/Volterra Archive</a>.</p></div></article>
     </div>
   </section>

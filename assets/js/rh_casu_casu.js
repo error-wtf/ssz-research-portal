@@ -408,10 +408,163 @@
     }
   }
 
+
+  function initLittlewoodPerronLab() {
+    const bcSvg = el("cc-bc-svg");
+    const prSvg = el("cc-perron-svg");
+    if (!bcSvg || !prSvg) return;
+
+    const aIn = el("cc-lp-a");
+    const tIn = el("cc-lp-t");
+    const yIn = el("cc-lp-y");
+    const TIn = el("cc-lp-T");
+    const playBtn = el("cc-lp-play");
+    let animOn = true;
+    let phase = 0.0;
+    let rafId = null;
+
+    function getState() {
+      const a = parseFloat(aIn.value);
+      const t = parseFloat(tIn.value);
+      let y = parseFloat(yIn.value);
+      if (Math.abs(y - 1.0) < 0.04) y = y >= 1.0 ? 1.05 : 0.95;
+      const T = parseFloat(TIn.value);
+      return { a, t, y, T };
+    }
+
+    function drawDisks(st) {
+      const { a, t } = st;
+      const r0 = 0.5, r1 = 1.5 - a, r2 = 1.5 - a / 2, r3 = 1.5 - a / 4;
+      const theta = Math.log(r1 / r0) / Math.log(r2 / r0);
+      const reLog = Math.log(3 * t + 10.5);
+      const W = 460, H = 260;
+      const cx = 290, cy = 112, S = 74;
+      const sx = (re) => cx + (re - 2.0) * S;
+      const sy = (im) => cy - (im - t) * S;
+
+      let out = "";
+      out += `<rect x="${sx(0.5).toFixed(1)}" y="14" width="${(W - 14 - sx(0.5)).toFixed(1)}" height="${H - 36}" fill="#22c55e" fill-opacity="0.08"/>`;
+      out += `<line x1="${sx(0.5).toFixed(1)}" y1="14" x2="${sx(0.5).toFixed(1)}" y2="${H - 22}" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+      out += `<text x="${(sx(0.5) - 6).toFixed(1)}" y="${H - 30}" font-size="9.5" text-anchor="end" fill="#ef4444" font-weight="700">Re s = ½</text>`;
+      out += `<line x1="16" y1="${cy}" x2="${W - 14}" y2="${cy}" stroke="currentColor" opacity="0.22"/>`;
+      out += `<line x1="${sx(1.0).toFixed(1)}" y1="14" x2="${sx(1.0).toFixed(1)}" y2="${H - 22}" stroke="currentColor" opacity="0.16" stroke-dasharray="2 3"/>`;
+      out += `<text x="${sx(1.0).toFixed(1)}" y="${H - 8}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">1</text>`;
+      out += `<text x="${sx(2.0).toFixed(1)}" y="${H - 8}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">2</text>`;
+      out += `<text x="${sx(0.5).toFixed(1)}" y="${H - 8}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">0.5</text>`;
+
+      const rings = [
+        { r: r3, col: "#f59e0b", lbl: "r₃", op: 0.08, dash: "5 3", lx: cx + r3 * S + 6, ly: cy - 22 },
+        { r: r2, col: "#a855f7", lbl: "r₂", op: 0.10, dash: "", lx: cx + r2 * S + 6, ly: cy + 2 },
+        { r: r1, col: "#3b82f6", lbl: "r₁", op: 0.12, dash: "", lx: cx + r1 * S + 6, ly: cy + 26 },
+        { r: r0, col: "#10b981", lbl: "r₀", op: 0.18, dash: "", lx: cx + r0 * S + 5, ly: cy - 5 },
+      ];
+      rings.forEach((rg) => {
+        out += `<circle cx="${cx}" cy="${cy}" r="${(rg.r * S).toFixed(1)}" fill="${rg.col}" fill-opacity="${rg.op}" stroke="${rg.col}" stroke-width="1.6"${rg.dash ? ` stroke-dasharray="${rg.dash}"` : ""}/>`;
+        out += `<text x="${rg.lx.toFixed(1)}" y="${rg.ly.toFixed(1)}" font-size="9.5" fill="${rg.col}" font-weight="700">${rg.lbl}</text>`;
+      });
+
+      const ang = phase * Math.PI * 2;
+      const px = cx + r1 * S * Math.cos(ang);
+      const py = cy + r1 * S * Math.sin(ang);
+      out += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#10b981"/>`;
+      out += `<text x="${cx + 5}" y="${cy + 13}" font-size="9.5" fill="currentColor" opacity="0.85">z_t = 2+${t.toFixed(0)}i</text>`;
+      out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.2" fill="#3b82f6" stroke="#ffffff" stroke-width="1.2"/>`;
+      out += `<text x="16" y="22" font-size="9.5" fill="currentColor" opacity="0.88">Zero-free B(z_t, r₃) · s=1 outside</text>`;
+      out += `<text x="16" y="36" font-size="9.5" fill="#f59e0b">min Re = ${(2 - r3).toFixed(3)} &gt; 0.5</text>`;
+      bcSvg.innerHTML = out;
+
+      el("cc-lp-a-val").textContent = a.toFixed(2);
+      el("cc-lp-t-val").textContent = t.toFixed(0);
+      el("cc-bc-m1").textContent = `${r1.toFixed(3)} / ${r2.toFixed(3)} / ${r3.toFixed(3)}`;
+      el("cc-bc-m2").textContent = theta.toFixed(4);
+      el("cc-bc-m3").textContent = reLog.toFixed(3);
+      el("cc-bc-m4").textContent = (3 * (t + 3.5)).toFixed(1);
+    }
+
+    function drawPerron(st) {
+      const { y, T } = st;
+      const u = Math.log(y);
+      const isLeft = y > 1.0;
+      const bound = (y * y) / (Math.PI * T * Math.abs(u));
+      const W = 460, H = 260;
+      const x0 = 230, cy = 128;
+      const xMain = 315, xFar = isLeft ? 88 : 398;
+      const yTop = 44, yBot = 212;
+      const col = isLeft ? "#3b82f6" : "#f59e0b";
+
+      let out = "";
+      out += `<line x1="20" y1="${cy}" x2="${W - 20}" y2="${cy}" stroke="currentColor" opacity="0.24"/>`;
+      out += `<line x1="${x0}" y1="18" x2="${x0}" y2="${H - 22}" stroke="currentColor" opacity="0.24"/>`;
+      out += `<text x="${x0 - 6}" y="${cy + 14}" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.8">0</text>`;
+      out += `<text x="${xMain + 5}" y="${cy + 14}" font-size="9.5" fill="currentColor" opacity="0.8">2</text>`;
+      out += `<text x="${isLeft ? xFar - 6 : xFar + 6}" y="${cy + 14}" font-size="9.5" text-anchor="${isLeft ? "end" : "start"}" fill="${col}">${isLeft ? "−R → −∞" : "+R → +∞"}</text>`;
+      out += `<text x="${isLeft ? xMain + 6 : xMain - 6}" y="${yTop + 4}" font-size="9.5" text-anchor="${isLeft ? "start" : "end"}" fill="currentColor" opacity="0.8">2+${T.toFixed(0)}i</text>`;
+      out += `<text x="${isLeft ? xMain + 6 : xMain - 6}" y="${yBot - 2}" font-size="9.5" text-anchor="${isLeft ? "start" : "end"}" fill="currentColor" opacity="0.8">2−${T.toFixed(0)}i</text>`;
+
+      const rx = Math.min(xMain, xFar), rw = Math.abs(xMain - xFar);
+      out += `<rect x="${rx}" y="${yTop}" width="${rw}" height="${yBot - yTop}" fill="${col}" fill-opacity="0.11" stroke="${col}" stroke-width="2"/>`;
+      out += `<line x1="${xMain}" y1="${yBot}" x2="${xMain}" y2="${yTop}" stroke="#10b981" stroke-width="2.8"/>`;
+
+      // Pole at s = 0
+      out += `<circle cx="${x0}" cy="${cy}" r="6" fill="${isLeft ? "#ef4444" : "#64748b"}" fill-opacity="0.25" stroke="${isLeft ? "#ef4444" : "#64748b"}" stroke-width="1.8"/>`;
+      out += `<text x="${x0}" y="${cy - 10}" font-size="9.5" text-anchor="middle" fill="${isLeft ? "#ef4444" : "currentColor"}">${isLeft ? "pole s=0 (Res=1 inside)" : "s=0 outside (Res=0)"}</text>`;
+
+      // Animated tracer dot around rectangle
+      const pts = isLeft
+        ? [[xMain, yBot], [xMain, yTop], [xFar, yTop], [xFar, yBot]]
+        : [[xMain, yBot], [xMain, yTop], [xFar, yTop], [xFar, yBot]];
+      const seg = Math.floor(phase * 4) % 4;
+      const frac = (phase * 4) - Math.floor(phase * 4);
+      const pA = pts[seg], pB = pts[(seg + 1) % 4];
+      const dx = pA[0] + (pB[0] - pA[0]) * frac;
+      const dy = pA[1] + (pB[1] - pA[1]) * frac;
+      out += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.8" fill="${col}" stroke="#ffffff" stroke-width="1.4"/>`;
+
+      out += `<text x="20" y="24" font-size="10.2" font-weight="700" fill="${col}">${isLeft ? "Case A (y > 1): close LEFT · P_T(y) → 1" : "Case B (0 < y < 1): close RIGHT · P_T(y) → 0"}</text>`;
+      out += `<text x="${W / 2}" y="${H - 8}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.78">Vertical tail: (2T/R)·y^${isLeft ? "−R" : "+R"} → 0 · Horiz ≤ y²/(πT|ln y|)</text>`;
+      prSvg.innerHTML = out;
+
+      el("cc-lp-y-val").textContent = y.toFixed(2);
+      el("cc-lp-T-val").textContent = T.toFixed(0);
+      el("cc-pr-m1").textContent = (u >= 0 ? "+" : "") + u.toFixed(4);
+      el("cc-pr-m2").textContent = isLeft ? "1 (enclosed)" : "0 (outside)";
+      el("cc-pr-m3").textContent = bound.toExponential(2);
+      el("cc-pr-m4").textContent = "16.198·x⁻²";
+    }
+
+    function render() {
+      const st = getState();
+      drawDisks(st);
+      drawPerron(st);
+    }
+
+    function tick() {
+      if (animOn) {
+        phase = (phase + 0.0045) % 1.0;
+        render();
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    [aIn, tIn, yIn, TIn].forEach((inp) => inp.addEventListener("input", render));
+    playBtn.addEventListener("click", () => {
+      animOn = !animOn;
+      playBtn.textContent = animOn ? "Pause animation" : "Play animation";
+    });
+    render();
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      animOn = false;
+      playBtn.textContent = "Play animation";
+    }
+  }
+
   function init() {
     initPrimeTensorLab();
     initVolterraCompressionLab();
     initScaleParityLab();
+    initLittlewoodPerronLab();
     initStandaloneDag();
     initDataPanels();
   }

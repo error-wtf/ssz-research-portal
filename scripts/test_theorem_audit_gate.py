@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class TestTheoremAuditGate(unittest.TestCase):
     def test_real_tree_passes(self) -> None:
         info = gate.verify_theorem_audit(ROOT)
-        self.assertEqual(info["theorems"], 311)
-        self.assertEqual(info["modules"], 74)
+        self.assertEqual(info["theorems"], 325)
+        self.assertEqual(info["modules"], 75)
 
     def test_mutation_rejects_inflated_class_D_to_A(self) -> None:
         with tempfile.TemporaryDirectory() as td:

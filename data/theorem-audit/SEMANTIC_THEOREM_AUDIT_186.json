@@ -6,8 +6,8 @@
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 74,
-  "total_theorems": 311,
+  "total_modules": 75,
+  "total_theorems": 325,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,8 +18,8 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 112,
-    "B": 128,
+    "A": 122,
+    "B": 132,
     "C": 32,
     "D": 8,
     "E": 16,
@@ -87,6 +87,10 @@
       "A": 8,
       "B": 4,
       "F": 1
+    },
+    "PTATG Perron Rectangle & Zeta Log": {
+      "A": 10,
+      "B": 4
     }
   },
   "ptatg_xi_xxxii_abstraction_audit": {
@@ -881,6 +885,27 @@
         "Mathlib"
       ],
       "local_deps": []
+    },
+    "PTATGPerronAndZetaLog": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "sha256": "19b79fe4044c261b08f36cc360815227af8b4dac8feb1944be6ae848e5cf29ae",
+      "imports": [
+        "Mathlib.Analysis.Complex.HasPrimitives",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic",
+        "PTATGLittlewoodPerron"
+      ],
+      "local_deps": [
+        "PTATGLittlewoodPerron"
+      ]
     },
     "PTATGQuantitativeZeroObstruction": {
       "suite": "PTATG Unified A11 Bridge",
@@ -4373,6 +4398,160 @@
       "semantic_note": "Conditional composition of the three contour bounds at sigma0=1/2+delta/2, T=x^4, eta=delta/8 with PTATGKernelAndHybridBridge finite Abel transfer.",
       "statement_preview": "theorem mertens_and_elemT_from_perron_contour {\u03b5 K_V K_H K_E : \u211d} (h\u03b50 : 0 < \u03b5) (h\u03b51 : \u03b5 < 1 / 2) (hKV : 0 \u2264 K_V) (hKH : 0 \u2264 K_H) (hKE : 0 \u2264 K_E) (hcontour : \u2200 n : \u2115, 1 \u2264 n \u2192 let x := (n : \u211d) + 1 / 2",
       "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.hasDerivAt_invZetaCont_one",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 60,
+      "class": "A",
+      "semantic_note": "Removable singularity: invZetaCont (value 0 at s=1) has exact complex derivative 1 at s=1 via Mathlib's riemannZeta_residue_one.",
+      "statement_preview": "theorem hasDerivAt_invZetaCont_one : HasDerivAt invZetaCont 1 1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.invZetaCont_differentiableOn",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 82,
+      "class": "A",
+      "semantic_note": "Holomorphic continuation of 1/zeta(s) across s=1 on Re(s) > 1/2 under h_zf (never conflating Mathlib's junk value at 1).",
+      "statement_preview": "theorem invZetaCont_differentiableOn (h_zf : \u2200 s : \u2102, 1 / 2 < s.re \u2192 s \u2260 1 \u2192 riemannZeta s \u2260 0) : DifferentiableOn \u2102 invZetaCont {s : \u2102 | 1 / 2 < s.re} := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.exists_holomorphic_log_zeta_on_disk",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 103,
+      "class": "A",
+      "semantic_note": "Explicit primitive construction of holomorphic L_t(s) = log zeta(s) on any zero-free open disk avoiding 1 via Mathlib's DifferentiableOn.isExactOn_ball.",
+      "statement_preview": "theorem exists_holomorphic_log_zeta_on_disk {z\u2080 L\u2080 : \u2102} {r : \u211d} (hr : 0 < r) (h1_out : (1 : \u2102) \u2209 Metric.ball z\u2080 r) (hnz : \u2200 s \u2208 Metric.ball z\u2080 r, riemannZeta s \u2260 0) (hL\u2080 : Complex.exp L\u2080 = riemannZeta z\u2080) : \u2203 L : \u2102 \u2192 \u2102, L z\u2080 = L\u2080 \u2227 Differen",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.zeta_poly_bound_three_mul",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 160,
+      "class": "A",
+      "semantic_note": "Explicit polynomial growth bound ||zeta(s)|| <= 3(|t|+7/2) on ball (2+it) (3/2-a/4) from Euler-Maclaurin bound.",
+      "statement_preview": "theorem zeta_poly_bound_three_mul {s : \u2102} {a t : \u211d} (ha0 : 0 < a) (ha1 : a < 1 / 2) (ht : 4 \u2264 |t|) (hs : s \u2208 Metric.ball (2 + t * I) (3 / 2 - a / 4)) (hEM : \u2016riemannZeta s\u2016 \u2264 \u2016s\u2016 / \u2016s - 1\u2016 + \u2016s\u2016 / s.re) : \u2016riemannZeta s\u2016 \u2264 3 * (|t| + 7 / 2)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.log_zeta_re_le_of_poly",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 192,
+      "class": "B",
+      "semantic_note": "Converts ||zeta(s)|| <= 3(|t|+7/2) into Re(L_t s) <= log(3|t|+21/2).",
+      "statement_preview": "theorem log_zeta_re_le_of_poly {L : \u2102 \u2192 \u2102} {s : \u2102} {t : \u211d} (hLexp : Complex.exp (L s) = riemannZeta s) (hpoly : \u2016riemannZeta s\u2016 \u2264 3 * (|t| + 7 / 2)) : (L s).re \u2264 Real.log (3 * |t| + 21 / 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.exp_div_eq_inv_add_perronRem",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 208,
+      "class": "B",
+      "semantic_note": "Exact pole split exp(u*s)/s = s^-1 + perronRem u s for s != 0.",
+      "statement_preview": "theorem exp_div_eq_inv_add_perronRem {u : \u211d} {s : \u2102} (hs : s \u2260 0) : Complex.exp ((u : \u2102) * s) / s = s\u207b\u00b9 + perronRem u s := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.differentiable_perronRem",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 215,
+      "class": "A",
+      "semantic_note": "Proves perronRem u = (exp(u*s)-1)/s (value u at 0) is entire via Mathlib's dslope.",
+      "statement_preview": "theorem differentiable_perronRem (u : \u211d) : Differentiable \u2102 (perronRem u) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_horiz_left_le",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 234,
+      "class": "A",
+      "semantic_note": "Exact left-closed horizontal Perron integral bound int_{-R}^2 e^{u*sigma}/T dsigma <= y^2/(T*log y) for y > 1.",
+      "statement_preview": "theorem perron_horiz_left_le {y T R : \u211d} (hy : 1 < y) (hT : 0 < T) (_hR : 0 < R) : \u222b \u03c3 in (-R)..(2 : \u211d), Real.exp (Real.log y * \u03c3) / T \u2264 y ^ 2 / (T * Real.log y) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_horiz_right_le",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 258,
+      "class": "A",
+      "semantic_note": "Exact right-closed horizontal Perron integral bound int_2^R e^{u*sigma}/T dsigma <= y^2/(T*|log y|) for 0 < y < 1.",
+      "statement_preview": "theorem perron_horiz_right_le {y T R : \u211d} (hy0 : 0 < y) (hy1 : y < 1) (hT : 0 < T) (_hR : 2 \u2264 R) : \u222b \u03c3 in (2 : \u211d)..R, Real.exp (Real.log y * \u03c3) / T \u2264 y ^ 2 / (T * |Real.log y|) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_vert_left_tendsto",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 287,
+      "class": "A",
+      "semantic_note": "Left vertical rectangle edge (2T/R)*y^(-R) -> 0 as R -> inf for y > 1.",
+      "statement_preview": "theorem perron_vert_left_tendsto {y T : \u211d} (hy : 1 < y) : Tendsto (fun R : \u211d => (2 * T / R) * y ^ (-R)) atTop (\ud835\udcdd 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_vert_right_tendsto",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 300,
+      "class": "A",
+      "semantic_note": "Right vertical rectangle edge (2T/R)*y^R -> 0 as R -> inf for 0 < y < 1.",
+      "statement_preview": "theorem perron_vert_right_tendsto {y T : \u211d} (hy0 : 0 < y) (hy1 : y < 1) : Tendsto (fun R : \u211d => (2 * T / R) * y ^ R) atTop (\ud835\udcdd 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_near_sum_48",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 316,
+      "class": "A",
+      "semantic_note": "Simplified half-integer Perron near-range bound sum_{near} <= 48*x^2 (no harmonic sum needed).",
+      "statement_preview": "theorem perron_near_sum_48 (N : \u2115) (hN : 1 \u2264 N) : let x : \u211d := (N : \u211d) + 1 / 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_error_const_lt_16198",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 348,
+      "class": "B",
+      "semantic_note": "Analytical constant bound (48 + 2/log 2)/pi < 16.198.",
+      "statement_preview": "theorem perron_error_const_lt_16198 : (48 + 2 / Real.log 2) / Real.pi < 16.198 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronAndZetaLog.perron_error_at_x4_16198",
+      "suite": "PTATG Perron Rectangle & Zeta Log",
+      "module": "PTATGPerronAndZetaLog",
+      "file": "data/ptatg-unified/PTATGPerronAndZetaLog.lean",
+      "line": 365,
+      "class": "B",
+      "semantic_note": "Combined simplified Perron error bound |E(x, x^4)| <= 16.198*x^-2.",
+      "statement_preview": "theorem perron_error_at_x4_16198 {x E : \u211d} (hx : 0 < x) (hE : |E| \u2264 ((48 + 2 / Real.log 2) / Real.pi) * (x ^ 2 / x ^ 4)) : |E| \u2264 16.198 * x ^ (-2 : \u211d) := by",
+      "has_open_hypothesis": false
     }
   ]
 }

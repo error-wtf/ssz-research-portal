@@ -27,8 +27,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
 
     d = json.loads((adir / "SEMANTIC_THEOREM_AUDIT_186.json").read_text(encoding="utf-8"))
-    require(d["total_modules"] == 74, f"Expected 74 modules, got {d['total_modules']}")
-    require(d["total_theorems"] == 311, f"Expected 311 theorems, got {d['total_theorems']}")
+    require(d["total_modules"] == 75, f"Expected 75 modules, got {d['total_modules']}")
+    require(d["total_theorems"] == 325, f"Expected 325 theorems, got {d['total_theorems']}")
     require(d["rh_equivalent_imports_found"] == [], "Forbidden RH-equivalent imports detected")
     by_name = {r["theorem"]: r for r in d["theorems"]}
 
@@ -55,6 +55,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
     require(by_name["PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg"]["class"] == "F", "Hybrid-PTATG RH composition must stay Class F (conditional)")
     require(by_name["PTATGLittlewoodPerron.hadamard_three_circles"]["class"] == "A", "hadamard_three_circles must be Class A")
     require(by_name["PTATGLittlewoodPerron.littlewood_inv_zeta_of_log_disk"]["class"] == "A", "littlewood_inv_zeta_of_log_disk must be Class A")
+    require(by_name["PTATGPerronAndZetaLog.exists_holomorphic_log_zeta_on_disk"]["class"] == "A", "exists_holomorphic_log_zeta_on_disk must be Class A")
+    require(by_name["PTATGPerronAndZetaLog.invZetaCont_differentiableOn"]["class"] == "A", "invZetaCont_differentiableOn must be Class A")
 
     # Portal regression locks: tests.html 66/67 banner & Boonserm 2018 citations
     tests_html = (root / "tests.html").read_text(encoding="utf-8")

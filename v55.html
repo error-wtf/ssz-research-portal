@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="SSZ V51-V55 Post-V50 Open-Problems Research Push: V51 phantom/V33/DBI action theorems, V52 PSR J0737-3039A/B EOS/Lense-Thirring control, V53 Sgr A* vs M87* +11.47% shadow swing, V54 real GWOSC GW150914-v3 & NICER PSR J0030+0451 diagnostics, V55 PTATG Haar-vs-pointwise barrier, and V51V55PostClosure.lean dual-Nanoda verification.">
+  <title>SSZ V51–V55 — Post-V50 Open-Problems Research Push &amp; Dual-Nanoda Verification</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v55.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/v55.js?v=20261228.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>V51–V55 · POST-V50 FRONTIERS</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="grand-audit.html">Grand Audit</a>
+      <a href="v37-master.html">V37–V47</a>
+      <a href="v50.html">V50</a>
+      <a aria-current="page" href="v55.html">V51–V55</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="provenance.html">Provenance</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v55-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Post-V50 Open-Problems Push · SSZ V51–V55 · 2026-12-28</span>
+      <h1>SSZ V51–V55<br><span class="gradient-text">Five Open Frontiers</span></h1>
+      <p class="lead">Direct mathematical, numerical, raw-data, and Lean 4.35.0-rc4 attack on the five frontiers remaining <code>OPEN</code> after V50 — with zero target-value fitting and zero fake closures. Human research originators: <strong>Carmen Casu &amp; Lino Casu</strong> (AI tools: symbolic/numerical verification &amp; formalization assistance only).</p>
+      <div class="v55-badges">
+        <span class="v55-pill ok">V51V55PostClosure.lean: 8 Theorems · Dual Nanoda</span>
+        <span class="v55-pill bad">V51: M1 W4=0 σ = −1 (Phantom) &amp; V33 c_r² &gt; 1 Proved</span>
+        <span class="v55-pill info">V52: LT EOS Span 6.09× Test-Mass M1–GR</span>
+        <span class="v55-pill warn">V53: +11.47% M87*/Sgr A* Swing at Fixed ℓ₀</span>
+        <span class="v55-pill warn">All 5 Frontiers &amp; Standalone PTATG RH: OPEN</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v55-toc" aria-label="On this page">
+    <a href="#v51">V51 · Covariant Action</a>
+    <a href="#v52">V52 · PSR J0737-3039A/B</a>
+    <a href="#v53">V53 · Universal Scale ℓ</a>
+    <a href="#v54">V54 · Raw Data</a>
+    <a href="#v55">V55 · PTATG Barrier</a>
+    <a href="#lean">Lean &amp; Nanoda</a>
+  </nav>
+
+  <section class="v55-kpis" aria-label="Key results">
+    <div class="v55-kpi"><small>V51 Exact Sign Theorem</small><strong>σ = −1</strong><small><code>R<sub>ab</sub> = −2∂<sub>a</sub>y∂<sub>b</sub>y</code> (phantom/NEC violation); exact V33 Lagrangian found</small></div>
+    <div class="v55-kpi"><small>V52 LT EOS Uncertainty</small><strong>6.09×</strong><small>AP4→MPA1 shifts ω̇<sub>LT</sub> by <code>1.51×10⁻⁴ deg/yr</code> vs <code>2.47×10⁻⁵</code> M1–GR</small></div>
+    <div class="v55-kpi"><small>V53 Fixed-ℓ₀ Shadow Swing</small><strong>+11.47%</strong><small>M87* (<code>+4.63%</code>) vs Sgr A* (<code>−6.14%</code>) if Sgr A* sits on <code>L*</code></small></div>
+    <div class="v55-kpi"><small>V54 GW150914-v3 GR SNR</small><strong>ρ<sub>net</sub> = 19.75</strong><small>vs max off-event control <code>6.56</code> at <code>Δt = 7.080 ms</code></small></div>
+    <div class="v55-kpi"><small>V55 PTATG Barrier Ratio</small><strong>L¹/L² → 71.05</strong><small>at <code>X=50,000</code> (exact <code>0.3178 √X</code> scaling; <code>{1}</code> has Haar measure 0)</small></div>
+  </section>
+
+  <section id="v51" class="v55-card">
+    <h2>V51 — Unified Covariant Action No-Go &amp; DBI Replacement Candidate (V45+)</h2>
+    <p>Exact SymPy tensor and Euler–Lagrange calculations (<a href="data/v55/V51_COVARIANT_ACTION_RESULTS.json"><code>V51_COVARIANT_ACTION_RESULTS.json</code></a>) establish three sharp facts about the V45+ problem:</p>
+    <div class="v55-table-wrap">
+      <table class="v55-table">
+        <thead><tr><th>Theorem / Candidate</th><th>Exact Expression</th><th>Status &amp; Implication</th></tr></thead>
+        <tbody>
+          <tr><td>M1 <code>W4=0</code> sign theorem</td><td class="v55-mono">R<sub>ab</sub> = −2 ∂<sub>a</sub>y ∂<sub>b</sub>y, ρ<sub>eff</sub> = −e<sup>−2y</sup>y'² &lt; 0</td><td><span class="v55-pill bad">NO-GO (σ = −1)</span> Exact phantom/NEC-violating sign (reproducing Boonserm–Visser 2018); canonical scalar (JNW, <code>σ=+1</code>) gives <code>B₂ &lt; 3/2</code>, not M1's <code>2</code>.</td></tr>
+          <tr><td>Exact V33 curved action</td><td class="v55-mono">L<sub>V33</sub> = √(−g)[½(∇Y)² + ½ℓ²(∇Y)⁴]</td><td><span class="v55-pill bad">CAUSALITY OBSTRUCTION</span> <code>EL_curved ≡ EL_V33</code> identically! Matches Einstein equations at <code>ℓ=0</code> (<code>σ=−1</code>), fails at <code>O(ℓ²X²)</code> (<code>res_tt = −7.62×10⁻⁶</code> at <code>r=10, ℓ=L*</code>); static radial speed <code>c_r² = (1+6ℓ²s)/(1+2ℓ²s) ∈ (1,3)</code>.</td></tr>
+          <tr><td>Quadratic K-essence</td><td class="v55-mono">P(X) = X + a X²</td><td><span class="v55-pill bad">NO-GO</span> No nonzero real <code>a</code> is globally causal on both static (<code>X&lt;0</code>) and FLRW (<code>X&gt;0</code>) branches.</td></tr>
+          <tr><td>DBI replacement candidate</td><td class="v55-mono">P<sub>DBI</sub>(X) = Λ⁴(1 − √(1 − 2X/Λ⁴))</td><td><span class="v55-pill ok">CAUSAL CANDIDATE</span> <code>0 &lt; c² &lt; 1</code> on both static (<code>X&lt;0</code>) and FLRW (<code>0&lt;X&lt;Λ⁴/2</code>); matches M1 at 2PN/3PN as <code>Λ→∞</code>, opposite quartic sign (no <code>L*=2.7125</code> soliton).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v55-note"><strong>Frontier 1 Status:</strong> <code>PARTIALLY_OBSTRUCTED_OPEN</code> — unifying exact M1 with non-phantom matter, dynamic causality, luminal tensor GWs, and viable cosmology remains open.</p>
+  </section>
+
+  <section id="v52" class="v55-card">
+    <h2>V52 — Comparable-Mass 2PN &amp; Lense–Thirring Control (PSR J0737-3039A/B)</h2>
+    <p>50-dps <code>mpmath</code> orbit quadrature confirms exact test-mass 2PN periastron coefficients in frequency variable <code>x = (GMn/c³)<sup>2/3</sup></code>: GR <code>(13/2, −7/4)</code>, M1 <code>(41/6, −5/3)</code>, exact difference <code>(+1/3, +1/12)</code> → <strong><code>+2.472×10⁻⁵ deg/yr</code> (<code>1.90× σ<sub>stat</sub></code>)</strong> for Kramer et al. (2021) parameters (<code>m<sub>A</sub> = 1.338185, m<sub>B</sub> = 1.248868 M<sub>☉</sub>, ν = 0.24968</code>). Source: <a href="data/v55/V52_PSR_J0737_TWOBODY_RESULTS.json"><code>V52_PSR_J0737_TWOBODY_RESULTS.json</code></a>.</p>
+    <div class="v55-table-wrap">
+      <table class="v55-table">
+        <thead><tr><th>NS EOS Model</th><th>I<sub>A</sub> [10⁴⁵ g cm²]</th><th>ω̇<sub>LT,A</sub> [deg/yr]</th><th>ω̇<sub>LT</sub> / σ<sub>stat</sub></th><th>|ω̇<sub>LT</sub>| / (M1−GR)</th></tr></thead>
+        <tbody id="v55-lt-tbody"><tr><td colspan="5">Loading V52 data…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="v55-control">
+      <label for="v55-cnu-slider"><span>Unconstrained 2-body M1 coefficient <code>c<sub>ν</sub></code> in <code>(1 + c<sub>ν</sub>ν)</code></span><span id="v55-cnu-val">+0.0</span></label>
+      <input id="v55-cnu-slider" type="range" min="-5" max="5" step="0.5" value="0">
+      <p id="v55-cnu-out" class="v55-note"></p>
+    </div>
+    <p class="v55-note"><strong>Frontier 2 Status:</strong> <code>OPEN</code> — realistic EOS spread (<code>AP4 → MPA1</code>: <code>1.507×10⁻⁴ deg/yr</code>) is <strong>6.09× larger</strong> than the test-mass M1–GR signal and <strong>11.6× σ<sub>stat</sub></strong>. Both comparable-mass M1 2PN derivation and <code>&lt;2.5%</code> precision on <code>I<sub>A</sub></code> are required.</p>
+  </section>
+
+  <section id="v53" class="v55-card">
+    <h2>V53 — Universal Scale ℓ Falsification Sweep (Sgr A* vs. M87*)</h2>
+    <p>Solving the exact V33 vacuum ODE across <code>L = ℓ₀/μ</code> (<a href="data/v55/V53_UNIVERSAL_SCALE_RESULTS.json"><code>V53_UNIVERSAL_SCALE_RESULTS.json</code></a>) quantifies the fixed-<code>ℓ₀</code> tension across the <code>1,536×</code> Sgr A*/M87* mass ratio, plus V42 coupled-star mass ratios (H1) and local curvature scaling <code>K<sup>−1/4</sup></code> (H2, violates 1PN Cassini).</p>
+    <div class="v55-grid-2">
+      <div>
+        <svg id="v55-v53-svg" class="v55-chart" viewBox="0 0 540 225" role="img" aria-label="Critical impact parameter b_crit over mu vs L"></svg>
+        <p class="v55-note">If <code>ℓ₀</code> places Sgr A* at <code>L* = 2.7125</code> (<code>−6.14%</code> vs GR), then M87* lies at <code>L = 0.001766</code> (<code>+4.63%</code> vs GR) — a <strong>+11.47% shadow swing</strong>. If M87* sits at <code>L*</code>, Sgr A* lies at <code>L = 4166.36</code> with <strong>no vacuum photon ring</strong>.</p>
+      </div>
+      <div class="v55-table-wrap">
+        <table class="v55-table">
+          <thead><tr><th>L = ℓ₀/μ</th><th>b<sub>crit</sub>/μ</th><th>Δ vs GR</th><th>R<sub>ISCO</sub>/μ</th></tr></thead>
+          <tbody id="v55-v53-tbody"><tr><td colspan="4">Loading V53 sweep…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="v55-note"><strong>Frontier 3 Status:</strong> <code>PARTIALLY_OBSTRUCTED_OPEN</code> — no fixed local <code>ℓ₀</code> accommodates both Sgr A* and M87* on <code>L*</code>, and <code>ℓ<sub>eff</sub> = αK<sup>−1/4</sup></code> violates 1PN.</p>
+  </section>
+
+  <section id="v54" class="v55-card">
+    <h2>V54 — Real Public Raw-Data Forward-Model Diagnostics</h2>
+    <p>SHA-256-verified public data only (<a href="data/v55/V54_RAW_DATA_LIKELIHOOD_RESULTS.json"><code>V54_RAW_DATA_LIKELIHOOD_RESULTS.json</code></a>): <strong>GWOSC <code>GW150914-v3</code></strong> (H1/L1 4096 Hz strain) and <strong>NICER <code>PSR J0030+0451</code></strong> (Bogdanov et al. Zenodo 3524232, <strong>1,581,519 real photons</strong>). Public EHT Sgr A* Zenodo 6515984 endpoint returned <code>HTTP 200</code>; ESO TAP timed out.</p>
+    <div class="v55-grid-2">
+      <div>
+        <h3>GW150914-v3 · 2PN SPA Matched Filter</h3>
+        <svg id="v55-gw-svg" class="v55-chart" viewBox="0 0 540 205" role="img" aria-label="GW150914 network SNR vs fixed-Mc 2PN phase shift"></svg>
+        <p class="v55-note">GR achieves <strong>ρ<sub>net</sub> = 19.75</strong> vs max off-event control <code>6.56</code> at exact <code>Δt = 7.080 ms</code>. <strong>Honest degeneracy note:</strong> <code>ρ<sub>net</sub></code> climbs for <code>δφ₂ &gt; 0</code> because <code>(M<sub>c</sub>, η)</code> are held fixed (standard 2PN–<code>M<sub>c</sub></code> degeneracy) and 3.5PN/NR merger-ringdown are missing — NOT a preference for M1.</p>
+      </div>
+      <div>
+        <h3>NICER J0030+0451 · Exact Ray-Traced 2-Spot Scan</h3>
+        <div class="v55-table-wrap">
+          <table class="v55-table">
+            <thead><tr><th>w=μ/R</th><th>ψ<sub>max</sub> GR</th><th>ψ<sub>max</sub> M1</th><th>χ² GR</th><th>χ² M1</th><th>Δχ²</th></tr></thead>
+            <tbody id="v55-nicer-tbody"><tr><td colspan="6">Loading NICER scan…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="v55-note">Best GR: <code>w=0.18, χ²=742.67</code>; best M1 (<code>W4=0</code>): <code>w=0.16, χ²=746.79</code> (<code>Δχ²=+4.12</code>, 48 dof). Large reduced χ² reflects missing elongated/crescent spot shape, NS rotation/Doppler, and RMF/ARF response (identical for both models).</p>
+      </div>
+    </div>
+    <p class="v55-note"><strong>Frontier 4 Status:</strong> <code>OPEN</code> — full Bayesian raw-data likelihoods (EHT visibilities, ESO GRAVITY/XSHOOTER spectra, NICER RMF/ARF, profiled GW waveforms) remain open.</p>
+  </section>
+
+  <section id="v55" class="v55-card">
+    <h2>V55 — PTATG Post-B13 Haar-vs-Pointwise Barrier (Standalone RH Remains OPEN)</h2>
+    <p>Deterministic evaluation of the unit-integral 4-fold B-spline window <code>W(v) = φ'(log v)</code> (<code>R = 5/4</code>, <a href="data/v55/V55_PTATG_BARRIER_RESULTS.json"><code>V55_PTATG_BARRIER_RESULTS.json</code></a>): <code>C<sub>W</sub> = 2089.865</code> matches <code>X·L² = 2089.05</code> at <code>X = 50,000</code>, while <code>C<sub>L1</sub> = 14.5300</code> stays <code>O(1)</code> and <code>L⁴/L² ≈ 1.189</code> stays bounded.</p>
+    <svg id="v55-ptatg-svg" class="v55-chart" viewBox="0 0 540 205" role="img" aria-label="PTATG L1 over L2 barrier ratio vs X"></svg>
+    <p class="v55-note"><strong>Frontier 5 Status:</strong> <strong>Standalone Casu–Casu PTATG RH remains OPEN</strong> — distinct from the hybrid proof <code>55e7c15</code> (external <code>eventually_primeError_le_rpow</code>). Because <code>L¹/L² ~ 0.3178 √X</code> and the arithmetic origin <code>{1}</code> has Haar measure 0, no finite Haar <code>L<sup>2k</sup></code> Markov bound rules out a spike at <code>z = 1</code>.</p>
+  </section>
+
+  <section id="lean" class="v55-card">
+    <h2>Formal Verification — V51V55PostClosure.lean (Lean 4.35.0-rc4 + Dual Nanoda)</h2>
+    <p>All <strong>8 theorems</strong> in <a href="data/v55/lean/V51V55PostClosure.lean"><code>V51V55PostClosure.lean</code></a> (<a href="data/v55/lean/v51_v55_names.txt">names</a>, <a href="data/v55/V51_V55_NANODA_REPORT.json">Nanoda JSON receipt</a>, <a href="data/v55/V51_V55_POST_V50_REPORT.md">full report</a>) compile with <code>-DwarningAsError=true</code>, pass <code>leanchecker</code>, and replay cleanly through both <code>nanoda_bin</code> binaries under <code>[Classical.choice, Quot.sound, propext]</code>, including the formal honesty invariant <code>v55_post_v50_five_frontiers_not_closed</code>.</p>
+  </section>
+</main>
+</body>
+</html>

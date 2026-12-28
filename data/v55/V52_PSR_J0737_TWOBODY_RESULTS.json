@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "module": "SSZ V52 \u2014 Comparable-Mass 2PN & Lense-Thirring Control for PSR J0737-3039A/B",
+  "human_originators": [
+    "Carmen Casu",
+    "Lino Casu"
+  ],
+  "source_parameters": "Kramer et al. (2021), Phys. Rev. X 11, 041050 (Table 1)",
+  "system": {
+    "mA_Msun": 1.338185,
+    "mB_Msun": 1.248868,
+    "M_tot_Msun": 2.587053,
+    "nu_sym": 0.24970201279855814,
+    "Pb_days": 0.1022515592973,
+    "ecc": 0.0877775,
+    "P_spin_A_ms": 22.699378599624,
+    "x_PN": 4.346776979739784e-06,
+    "beta_O": 0.0020848925583204004,
+    "omdot_obs_deg_yr": 16.899323,
+    "omdot_obs_sigma_deg_yr": 1.3e-05
+  },
+  "exact_testmass_2PN_quadrature_verification": {
+    "GR_c0_num": 6.5000052500036745,
+    "GR_c1_num": -1.7500029759644375,
+    "GR_c0_exact": "13/2",
+    "GR_c1_exact": "-7/4",
+    "M1_c0_num": 6.833339024199225,
+    "M1_c1_num": -1.6666694194757035,
+    "M1_c0_exact": "41/6",
+    "M1_c1_exact": "-5/3",
+    "delta_c0_M1_minus_GR": "1/3",
+    "delta_c1_M1_minus_GR": "1/12",
+    "cross_check_e0p3_err": 4.976415774910218e-06
+  },
+  "periastron_budget_deg_yr": {
+    "omdot_1PN_GR": 16.899371280732584,
+    "omdot_2PN_GR_testmass_limit": 0.0004801849872474397,
+    "omdot_obs_minus_1PN": -4.8280732584382905e-05,
+    "omdot_2PN_M1_minus_GR_testmass": 2.4723590570043583e-05,
+    "M1_minus_GR_over_sigma_stat": 1.9018146592341216
+  },
+  "lense_thirring_spin_orbit_control": {
+    "barker_oconnell_g_s_A": 2.2665884512729306,
+    "eos_models": [
+      {
+        "eos_model": "Soft (e.g. AP4)",
+        "I_A_1e45_gcm2": 1.14,
+        "chi_A_eff": 0.005356279827341785,
+        "omdot_LT_A_deg_yr": -0.00042940760368728465,
+        "ratio_to_sigma_stat": -33.031354129791126,
+        "ratio_to_M1_testmass_2PN": 17.368335010675096
+      },
+      {
+        "eos_model": "Moderate (e.g. SLy)",
+        "I_A_1e45_gcm2": 1.27,
+        "chi_A_eff": 0.0059670836673018125,
+        "omdot_LT_A_deg_yr": -0.0004783751374410978,
+        "ratio_to_sigma_stat": -36.79808749546906,
+        "ratio_to_M1_testmass_2PN": 19.348934617155592
+      },
+      {
+        "eos_model": "Kramer+2021 fiducial (1.30)",
+        "I_A_1e45_gcm2": 1.3,
+        "chi_A_eff": 0.0061080383996002805,
+        "omdot_LT_A_deg_yr": -0.0004896753375381316,
+        "ratio_to_sigma_stat": -37.667333656779356,
+        "ratio_to_M1_testmass_2PN": 19.805996064804937
+      },
+      {
+        "eos_model": "Stiff (e.g. MPA1)",
+        "I_A_1e45_gcm2": 1.54,
+        "chi_A_eff": 0.007235676257988024,
+        "omdot_LT_A_deg_yr": -0.000580076938314402,
+        "ratio_to_sigma_stat": -44.6213029472617,
+        "ratio_to_M1_testmass_2PN": 23.462487645999694
+      },
+      {
+        "eos_model": "Very stiff (e.g. MS1b)",
+        "I_A_1e45_gcm2": 1.8,
+        "chi_A_eff": 0.00845728393790808,
+        "omdot_LT_A_deg_yr": -0.0006780120058220284,
+        "ratio_to_sigma_stat": -52.15476967861757,
+        "ratio_to_M1_testmass_2PN": 27.42368685896068
+      }
+    ],
+    "LT_span_AP4_to_MPA1_deg_yr": 0.00015066933462711733,
+    "LT_span_AP4_to_MPA1_over_sigma_stat": 11.589948817470564,
+    "LT_span_AP4_to_M1_testmass_ratio": 6.094152635324592,
+    "LT_span_AP4_to_MS1b_deg_yr": 0.0002486044021347437
+  },
+  "unconstrained_2body_M1_nu_sensitivity": [
+    {
+      "c_nu": -5,
+      "delta_omdot_2PN_deg_yr": -6.144061074693086e-06,
+      "sigma_stat_multiple": -0.4726200826686989
+    },
+    {
+      "c_nu": -3,
+      "delta_omdot_2PN_deg_yr": 6.202999583201579e-06,
+      "sigma_stat_multiple": 0.4771538140924292
+    },
+    {
+      "c_nu": -2,
+      "delta_omdot_2PN_deg_yr": 1.2376529912148915e-05,
+      "sigma_stat_multiple": 0.9520407624729935
+    },
+    {
+      "c_nu": -1,
+      "delta_omdot_2PN_deg_yr": 1.855006024109625e-05,
+      "sigma_stat_multiple": 1.4269277108535579
+    },
+    {
+      "c_nu": 0,
+      "delta_omdot_2PN_deg_yr": 2.4723590570043583e-05,
+      "sigma_stat_multiple": 1.9018146592341219
+    },
+    {
+      "c_nu": 1,
+      "delta_omdot_2PN_deg_yr": 3.089712089899092e-05,
+      "sigma_stat_multiple": 2.3767016076146863
+    },
+    {
+      "c_nu": 2,
+      "delta_omdot_2PN_deg_yr": 3.707065122793825e-05,
+      "sigma_stat_multiple": 2.8515885559952503
+    },
+    {
+      "c_nu": 3,
+      "delta_omdot_2PN_deg_yr": 4.324418155688559e-05,
+      "sigma_stat_multiple": 3.3264755043758147
+    },
+    {
+      "c_nu": 5,
+      "delta_omdot_2PN_deg_yr": 5.559124221478025e-05,
+      "sigma_stat_multiple": 4.276249401136943
+    }
+  ],
+  "scientific_verdict": "HONEST RESULT: Even using the static test-mass shift (+2.47e-5 deg/yr, 1.90 sigma_stat), PSR J0737-3039A/B CANNOT currently discriminate M1 from GR until BOTH (a) the NS EOS / moment of inertia I_A is pinned down to better than ~2.5% (since realistic EOS variation AP4->MPA1 shifts omdot_LT by much more than the M1-GR test-mass signal!) AND (b) a covariant V45+ action supplies the comparable-mass nu=0.24968 2PN Fokker term (which is O(1) uncertain and can amplify, cancel, or flip the test-mass shift!)."
+}

@@ -6,8 +6,8 @@
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 72,
-  "total_theorems": 280,
+  "total_modules": 73,
+  "total_theorems": 298,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,12 +18,12 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 93,
-    "B": 119,
+    "A": 104,
+    "B": 124,
     "C": 32,
     "D": 8,
     "E": 16,
-    "F": 12
+    "F": 14
   },
   "class_counts_by_suite": {
     "V37-V50": {
@@ -77,6 +77,11 @@
     "PTATG Coupled Prime-Pair & Plateaus": {
       "A": 8,
       "B": 4
+    },
+    "PTATG Kernel Bound & Hybrid-Mertens Bridge": {
+      "A": 11,
+      "B": 5,
+      "F": 2
     }
   },
   "ptatg_xi_xxxii_abstraction_audit": {
@@ -808,6 +813,23 @@
         "Mathlib"
       ],
       "local_deps": []
+    },
+    "PTATGKernelAndHybridBridge": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "sha256": "418476f653232b72bc916317a03ed8ca1fb4f62851646783c3935e98036341c0",
+      "imports": [
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Tactic",
+        "PTATGCoupledPairAndPlateaus"
+      ],
+      "local_deps": [
+        "PTATGCoupledPairAndPlateaus"
+      ]
     },
     "PTATGLiouvilleParityTensor": {
       "suite": "PTATG Unified A11 Bridge",
@@ -3983,6 +4005,204 @@
       "semantic_note": "Exact cross-sector decomposition S_X = S_PP + S_rest using \u03bc(p)\u03bc(q) = 1 for distinct primes p, q.",
       "statement_preview": "theorem core_sum_eq_prime_pair_add_rest (D H : \u2115) (K : \u2115 \u2192 \u211d) : let S := coreSet D H",
       "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.psiSaw_pos_and_le",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 62,
+      "class": "B",
+      "semantic_note": "Helper lemma: right-continuous sawtooth weight \u03c8_y(t) \u2208 (0, y] for all y > 0, t > 0.",
+      "statement_preview": "theorem psiSaw_pos_and_le {y t : \u211d} (hy : 0 < y) (ht : 0 < t) : 0 < psiSaw y t \u2227 psiSaw y t \u2264 y := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.cellQuad_bounds",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 89,
+      "class": "B",
+      "semantic_note": "Helper lemma: elementary cell quadrature bounds 0 \u2264 \u222b_u^v (t - my)/t\u00b2 dt \u2264 y(1/u - 1/v).",
+      "statement_preview": "theorem cellQuad_bounds {y a b : \u211d} {m : \u2115} (hy : 0 < y) (ha : 0 < a) (hab : a \u2264 b) (hm_lo : Nat.ceil (a / y) - 1 \u2264 m) (hm_hi : m < Nat.ceil (b / y)) : 0 \u2264 cellQuad y a b m \u2227 cellQuad y a b m \u2264 y * (1 / max a ((m : \u211d) * y) - 1 / min b (((m ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.JQuad_exact",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 136,
+      "class": "A",
+      "semantic_note": "Exact telescoping quadrature identity linking JQuad y a b to log(b/a), \u03c8_y boundary terms, and harmonic sum on [\u2308a/y\u2309, \u2308b/y\u2309).",
+      "statement_preview": "theorem JQuad_exact {y a b : \u211d} (hy : 0 < y) (ha : 0 < a) (hab : a \u2264 b) : JQuad y a b = Real.log (b / a) + psiSaw y a / a - psiSaw y b / b - \u2211 m \u2208 Finset.Ico (Nat.ceil (a / y)) (Nat.ceil (b / y)), (1 : \u211d) / (m : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.JQuad_bounds",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 245,
+      "class": "B",
+      "semantic_note": "Helper inequality: 0 \u2264 JQuad y a b \u2264 y(1/a - 1/b) for 0 < a \u2264 b.",
+      "statement_preview": "theorem JQuad_bounds {y a b : \u211d} (hy : 0 < y) (ha : 0 < a) (hab : a \u2264 b) : 0 \u2264 JQuad y a b \u2227 JQuad y a b \u2264 y * (1 / a - 1 / b) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.elemKStar_eq_harmonic_diff",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 304,
+      "class": "A",
+      "semantic_note": "Exact finite harmonic-difference representation of K_*(y) for all 0 < y < 6/5.",
+      "statement_preview": "theorem elemKStar_eq_harmonic_diff {y : \u211d} (hy : 0 < y) (hy_hi : y < 6 / 5) : elemKStar y = (\u2211 m \u2208 Finset.Ico (Nat.ceil (eA / y)) (Nat.ceil (eB / y)), (1 : \u211d) / (m : \u211d)) - (\u2211 m \u2208 Finset.Ico (Nat.ceil (eB / y)) (Nat.ceil (eC / y)), (1 : \u211d) /",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.elemKStar_abs_le_three_halves_mul",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 363,
+      "class": "A",
+      "semantic_note": "Unconditional sharpened global kernel bound |K_*(y)| \u2264 (3/2)y for ALL y > 0 (Jordan variation 3/2 decomposition, zero external assumptions).",
+      "statement_preview": "theorem elemKStar_abs_le_three_halves_mul {y : \u211d} (hy : 0 < y) : |elemKStar y| \u2264 (3 / 2) * y := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.elemTerm_abs_le_three_halves_div_X",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 432,
+      "class": "A",
+      "semantic_note": "Unconditional per-pair amplitude bound |\u03bc(d)\u03bc(e)/(de)\u00b7K_*(de/X)| \u2264 3/(2X).",
+      "statement_preview": "theorem elemTerm_abs_le_three_halves_div_X {d e : \u2115} {X : \u211d} (hd : 1 \u2264 d) (he : 1 \u2264 e) (hX : 0 < X) : |((moebius d : \u211d) * (moebius e : \u211d) / ((d : \u211d) * (e : \u211d))) * elemKStar (((d : \u211d) * (e : \u211d)) / X)| \u2264 3 / (2 * X) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.coarse_global_bound_half",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 450,
+      "class": "B",
+      "semantic_note": "Exact halved global coarse constant (3/2)\u00b7(15/8) = 45/16 = 2.8125.",
+      "statement_preview": "theorem coarse_global_bound_half : (3 / 2 : \u211d) * eC = 45 / 16 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.rational_direction_sum_exact",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 454,
+      "class": "A",
+      "semantic_note": "Exact rational-direction harmonic identity \u2211_{q=1}^D (2q - 1)/q = 2D - H_D.",
+      "statement_preview": "theorem rational_direction_sum_exact (D : \u2115) : \u2211 q \u2208 Finset.Icc 1 D, ((2 * q - 1 : \u2115) : \u211d) / (q : \u211d) = 2 * (D : \u211d) - \u2211 q \u2208 Finset.Icc 1 D, (1 : \u211d) / (q : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.rational_direction_card_le",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 472,
+      "class": "A",
+      "semantic_note": "Exact finite cardinality bound #badSet(D, H) \u2264 H(2D - H_D).",
+      "statement_preview": "theorem rational_direction_card_le (D H : \u2115) : ((badSet D H).card : \u211d) \u2264 (H : \u211d) * (2 * (D : \u211d) - \u2211 q \u2208 Finset.Icc 1 D, (1 : \u211d) / (q : \u211d)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.rational_direction_rem_bound",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 559,
+      "class": "A",
+      "semantic_note": "Unconditional rational-direction remainder bound |R_X(a)| \u2264 3\u221aC X^{-1/2+\u03b5} for any outer weight |a(d)| \u2264 1.",
+      "statement_preview": "theorem rational_direction_rem_bound (D H : \u2115) {X \u03b5 : \u211d} (hX : 0 < X) (hH : (H : \u211d) \u2264 Real.sqrt (eC * X)) (hD : (D : \u211d) \u2264 X ^ \u03b5) (a : \u2115 \u2192 \u211d) (ha : \u2200 d : \u2115, |a d| \u2264 1) : |\u2211 x \u2208 badSet D H, (a x.1 * (moebius x.2 : \u211d) / ((x.1 : \u211d) * (x.2 : \u211d))",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.a11_vaughan_remainder_bound_half",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 608,
+      "class": "A",
+      "semantic_note": "Halved total Vaughan localization remainder bound 3(D+Q)H/X \u2264 6\u221aC X^{-1/2+\u03b5}.",
+      "statement_preview": "theorem a11_vaughan_remainder_bound_half {X H D Q \u03b5 : \u211d} (hX : 0 < X) (hH0 : 0 \u2264 H) (hH : H \u2264 Real.sqrt (eC * X)) (hD : D \u2264 X ^ \u03b5) (hQ : Q \u2264 X ^ \u03b5) : 3 * (D + Q) * H / X \u2264 6 * Real.sqrt eC * X ^ (-1 / 2 + \u03b5) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.mertensHarm_sub_eq_abel",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 637,
+      "class": "A",
+      "semantic_note": "Exact discrete Abel summation identity for mertensHarm T - mertensHarm N using mertensSum.",
+      "statement_preview": "theorem mertensHarm_sub_eq_abel {N T : \u2115} (hN : 1 \u2264 N) (hNT : N \u2264 T) : mertensHarm T - mertensHarm N = mertensSum (T - 1) / (T : \u211d) - mertensSum (N - 1) / (N : \u211d) + \u2211 n \u2208 Finset.Ico N T, mertensSum n * (1 / (n : \u211d) - 1 / ((n + 1 : \u2115) : \u211d)) ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.mertensHarm_interval_abs_le_five_mul",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 678,
+      "class": "A",
+      "semantic_note": "Purely finite Abel transfer (NO \u2211\u03bc(n)/n=0 needed!): |M(n)| \u2264 K n^{1/2+\u03b5/2} implies |M\u2081(T) - M\u2081(N)| \u2264 5K N^{-1/2+\u03b5} for all 1 \u2264 N \u2264 T.",
+      "statement_preview": "theorem mertensHarm_interval_abs_le_five_mul {\u03b5 K : \u211d} (h\u03b50 : 0 < \u03b5) (h\u03b51 : \u03b5 < 1 / 2) (hK : 0 \u2264 K) (hM : \u2200 n : \u2115, |mertensSum n| \u2264 K * (n : \u211d) ^ ((1 : \u211d) / 2 + \u03b5 / 2)) : \u2200 N T : \u2115, 1 \u2264 N \u2192 N \u2264 T \u2192 |mertensHarm T - mertensHarm N| \u2264 5 * K * ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.elemT_abs_le_ten_mul",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 810,
+      "class": "A",
+      "semantic_note": "Halved two-sided bound |T_*(X)| \u2264 10K X^{-1/2+\u03b5} from finite two-interval Abel estimate (NO \u2211\u03bc(n)/n=0).",
+      "statement_preview": "theorem elemT_abs_le_ten_mul {\u03b5 K : \u211d} (h\u03b50 : 0 < \u03b5) (h\u03b51 : \u03b5 < 1 / 2) (hK : 0 \u2264 K) (hInt : \u2200 N T : \u2115, 1 \u2264 N \u2192 N \u2264 T \u2192 |mertensHarm T - mertensHarm N| \u2264 5 * K * (N : \u211d) ^ (-1 / 2 + \u03b5)) : \u2200 X : \u211d, 1 \u2264 X \u2192 |2 * mertensHarm (Nat.ceil (eB * X))",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.core_sum_abs_le_of_mertens_bound",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 843,
+      "class": "B",
+      "semantic_note": "Triangle-inequality combination yielding |S_X| \u2264 (10K + 6\u221aC) X^{-1/2+\u03b5} from T_*(X) and halved remainder.",
+      "statement_preview": "theorem core_sum_abs_le_of_mertens_bound {\u03b5 K X T_star S_X rem : \u211d} (hsplit : T_star = -S_X + rem) (hT : |T_star| \u2264 10 * K * X ^ (-1 / 2 + \u03b5)) (hrem : |rem| \u2264 6 * Real.sqrt eC * X ^ (-1 / 2 + \u03b5)) : |S_X| \u2264 (10 * K + 6 * Real.sqrt eC) * X ^ ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.ptatg_producer_of_hybrid_zero_free",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 857,
+      "class": "F",
+      "semantic_note": "Conditional Hybrid\u2192Littlewood\u2192Mertens\u2192PTATG bridge: takes exact HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re signature, and Titchmarsh 14.25 explicitly \u2014 NO \u2211\u03bc(n)/n=0 needed (NOT an independent RH proof).",
+      "statement_preview": "theorem ptatg_producer_of_hybrid_zero_free (h_zf : \u2200 s : \u2102, 1 / 2 < s.re \u2192 s \u2260 1 \u2192 riemannZeta s \u2260 0) (h_littlewood : (\u2200 s : \u2102, 1 / 2 < s.re \u2192 s \u2260 1 \u2192 riemannZeta s \u2260 0) \u2192 \u2200 \u03b4 : \u211d, 0 < \u03b4 \u2192 \u03b4 < 1 / 2 \u2192 \u2203 K : \u211d, 0 \u2264 K \u2227 \u2200 n : \u2115, |mertensSum n",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg",
+      "suite": "PTATG Kernel Bound & Hybrid-Mertens Bridge",
+      "module": "PTATGKernelAndHybridBridge",
+      "file": "data/ptatg-unified/PTATGKernelAndHybridBridge.lean",
+      "line": 885,
+      "class": "F",
+      "semantic_note": "Conditional composition of the parameterized Hybrid\u2192Littlewood\u2192PTATG bridge with any A11-DIRECT consumer (external deps explicit).",
+      "statement_preview": "theorem riemannHypothesis_of_hybrid_zero_free_via_ptatg (RH_target : Prop) (elemT : \u211d \u2192 \u211d) (helemT : \u2200 X : \u211d, 1 \u2264 X \u2192 elemT X = 2 * mertensHarm (Nat.ceil (eB * X)) - mertensHarm (Nat.ceil (eA * X)) - mertensHarm (Nat.ceil (eC * X))) (h_a11 ",
+      "has_open_hypothesis": true
     }
   ]
 }

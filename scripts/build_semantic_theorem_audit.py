@@ -374,6 +374,24 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
     "PTATGCoupledPairAndPlateaus.mellin_compensation_fraction_exact": ("B", "Exact cancellation ratio -I_lower / I_top = 1 - γ + L for L ≠ 0."),
     "PTATGCoupledPairAndPlateaus.prime_pair_isolated_lower_bound_LD": ("A", "Exact finite isolated prime-pair lower bound ∑_{p,q∈I_H prime, p≠q} 1/(pq) ≤ L_D(X) over primeSetMajorant; PNT asymptotic c/(ln X)² is external."),
     "PTATGCoupledPairAndPlateaus.core_sum_eq_prime_pair_add_rest": ("A", "Exact cross-sector decomposition S_X = S_PP + S_rest using μ(p)μ(q) = 1 for distinct primes p, q."),
+    "PTATGKernelAndHybridBridge.psiSaw_pos_and_le": ("B", "Helper lemma: right-continuous sawtooth weight ψ_y(t) ∈ (0, y] for all y > 0, t > 0."),
+    "PTATGKernelAndHybridBridge.cellQuad_bounds": ("B", "Helper lemma: elementary cell quadrature bounds 0 ≤ ∫_u^v (t - my)/t² dt ≤ y(1/u - 1/v)."),
+    "PTATGKernelAndHybridBridge.JQuad_exact": ("A", "Exact telescoping quadrature identity linking JQuad y a b to log(b/a), ψ_y boundary terms, and harmonic sum on [⌈a/y⌉, ⌈b/y⌉)."),
+    "PTATGKernelAndHybridBridge.JQuad_bounds": ("B", "Helper inequality: 0 ≤ JQuad y a b ≤ y(1/a - 1/b) for 0 < a ≤ b."),
+    "PTATGKernelAndHybridBridge.elemKStar_eq_harmonic_diff": ("A", "Exact finite harmonic-difference representation of K_*(y) for all 0 < y < 6/5."),
+    "PTATGKernelAndHybridBridge.elemKStar_abs_le_three_halves_mul": ("A", "Unconditional sharpened global kernel bound |K_*(y)| ≤ (3/2)y for ALL y > 0 (Jordan variation 3/2 decomposition, zero external assumptions)."),
+    "PTATGKernelAndHybridBridge.elemTerm_abs_le_three_halves_div_X": ("A", "Unconditional per-pair amplitude bound |μ(d)μ(e)/(de)·K_*(de/X)| ≤ 3/(2X)."),
+    "PTATGKernelAndHybridBridge.coarse_global_bound_half": ("B", "Exact halved global coarse constant (3/2)·(15/8) = 45/16 = 2.8125."),
+    "PTATGKernelAndHybridBridge.rational_direction_sum_exact": ("A", "Exact rational-direction harmonic identity ∑_{q=1}^D (2q - 1)/q = 2D - H_D."),
+    "PTATGKernelAndHybridBridge.rational_direction_card_le": ("A", "Exact finite cardinality bound #badSet(D, H) ≤ H(2D - H_D)."),
+    "PTATGKernelAndHybridBridge.rational_direction_rem_bound": ("A", "Unconditional rational-direction remainder bound |R_X(a)| ≤ 3√C X^{-1/2+ε} for any outer weight |a(d)| ≤ 1."),
+    "PTATGKernelAndHybridBridge.a11_vaughan_remainder_bound_half": ("A", "Halved total Vaughan localization remainder bound 3(D+Q)H/X ≤ 6√C X^{-1/2+ε}."),
+    "PTATGKernelAndHybridBridge.mertensHarm_sub_eq_abel": ("A", "Exact discrete Abel summation identity for mertensHarm T - mertensHarm N using mertensSum."),
+    "PTATGKernelAndHybridBridge.mertensHarm_interval_abs_le_five_mul": ("A", "Purely finite Abel transfer (NO ∑μ(n)/n=0 needed!): |M(n)| ≤ K n^{1/2+ε/2} implies |M₁(T) - M₁(N)| ≤ 5K N^{-1/2+ε} for all 1 ≤ N ≤ T."),
+    "PTATGKernelAndHybridBridge.elemT_abs_le_ten_mul": ("A", "Halved two-sided bound |T_*(X)| ≤ 10K X^{-1/2+ε} from finite two-interval Abel estimate (NO ∑μ(n)/n=0)."),
+    "PTATGKernelAndHybridBridge.core_sum_abs_le_of_mertens_bound": ("B", "Triangle-inequality combination yielding |S_X| ≤ (10K + 6√C) X^{-1/2+ε} from T_*(X) and halved remainder."),
+    "PTATGKernelAndHybridBridge.ptatg_producer_of_hybrid_zero_free": ("F", "Conditional Hybrid→Littlewood→Mertens→PTATG bridge: takes exact HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re signature, and Titchmarsh 14.25 explicitly — NO ∑μ(n)/n=0 needed (NOT an independent RH proof)."),
+    "PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg": ("F", "Conditional composition of the parameterized Hybrid→Littlewood→PTATG bridge with any A11-DIRECT consumer (external deps explicit)."),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -442,6 +460,7 @@ def main() -> None:
         ("PTATG Unified A11 Bridge", ROOT / "data/ptatg-unified/PTATG_UNIFIED_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Liouville & Prime-Tensor Lattice", ROOT / "data/ptatg-unified/PTATG_LIOUVILLE_PARITY_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Coupled Prime-Pair & Plateaus", ROOT / "data/ptatg-unified/PTATG_COUPLED_PAIR_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
+        ("PTATG Kernel Bound & Hybrid-Mertens Bridge", ROOT / "data/ptatg-unified/PTATG_KERNEL_BRIDGE_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
     ]
 
     all_records = []
@@ -527,8 +546,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 280, f"Expected 280 theorems, got {len(all_records)}"
-    assert len(module_dag) == 72, f"Expected 72 modules, got {len(module_dag)}"
+    assert len(all_records) == 298, f"Expected 298 theorems, got {len(all_records)}"
+    assert len(module_dag) == 73, f"Expected 73 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -575,11 +594,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 280 Dual-Nanoda Theorems (72 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 298 Dual-Nanoda Theorems (73 Lean 4.35.0-rc4 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 280 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 72 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 298 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 73 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -614,7 +633,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 280-Theorem Classification Table",
+        "## Full 298-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

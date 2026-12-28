@@ -91,10 +91,16 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
     require(cm["k_star_plateaus"]["exact_failures"] == 0, "K_* plateau failures detected")
     require(all(r["violations"] == 0 for r in cm["multiplicity_dominance_D2_le_D1"]), "D_2 <= D_1 violation")
 
+    krep = json.loads((ddir / "PTATG_KERNEL_BRIDGE_NANODA_REPORT.json").read_text(encoding="utf-8"))
+    require(krep["status"] == "PASS_BOTH_NANODA_BINARIES", "Kernel-bridge Nanoda status failed")
+    require(krep["nanoda_stdout_identical"] is True, "Kernel-bridge Dual Nanoda stdout mismatch")
+    require(set(krep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Kernel-bridge unpermitted axiom")
+    require(krep["module_count"] == 1 and krep["theorem_count"] == 18, "Unexpected kernel-bridge module/theorem count")
+
     return {
         "files": checked,
-        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"],
-        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"],
+        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"] + krep["module_count"],
+        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"] + krep["theorem_count"],
     }
 
 

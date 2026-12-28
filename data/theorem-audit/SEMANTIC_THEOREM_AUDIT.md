@@ -1,19 +1,19 @@
-# Semantic Theorem Audit — All 280 Dual-Nanoda Theorems (72 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 298 Dual-Nanoda Theorems (73 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 280 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 72 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 298 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 73 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 93 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 119 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 104 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 124 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
 | **E** | 16 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
-| **F** | 12 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
+| **F** | 14 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
 
 ## Breakdown by Suite
 
@@ -28,6 +28,7 @@
 | PTATG Unified A11 Bridge | 24 | 8 | 0 | 0 | 1 | 3 | **36** |
 | PTATG Liouville & Prime-Tensor Lattice | 15 | 4 | 0 | 0 | 0 | 0 | **19** |
 | PTATG Coupled Prime-Pair & Plateaus | 8 | 4 | 0 | 0 | 0 | 0 | **12** |
+| PTATG Kernel Bound & Hybrid-Mertens Bridge | 11 | 5 | 0 | 0 | 0 | 2 | **18** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -52,7 +53,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 280-Theorem Classification Table
+## Full 298-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -336,3 +337,21 @@
 | **B** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:324` | `PTATGCoupledPairAndPlateaus.mellin_compensation_fraction_exact` | Exact cancellation ratio -I_lower / I_top = 1 - γ + L for L ≠ 0. |
 | **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:334` | `PTATGCoupledPairAndPlateaus.prime_pair_isolated_lower_bound_LD` | Exact finite isolated prime-pair lower bound ∑_{p,q∈I_H prime, p≠q} 1/(pq) ≤ L_D(X) over primeSetMajorant; PNT asymptotic c/(ln X)² is external. |
 | **A** | PTATG Coupled Prime-Pair & Plateaus | `PTATGCoupledPairAndPlateaus:579` | `PTATGCoupledPairAndPlateaus.core_sum_eq_prime_pair_add_rest` | Exact cross-sector decomposition S_X = S_PP + S_rest using μ(p)μ(q) = 1 for distinct primes p, q. |
+| **B** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:62` | `PTATGKernelAndHybridBridge.psiSaw_pos_and_le` | Helper lemma: right-continuous sawtooth weight ψ_y(t) ∈ (0, y] for all y > 0, t > 0. |
+| **B** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:89` | `PTATGKernelAndHybridBridge.cellQuad_bounds` | Helper lemma: elementary cell quadrature bounds 0 ≤ ∫_u^v (t - my)/t² dt ≤ y(1/u - 1/v). |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:136` | `PTATGKernelAndHybridBridge.JQuad_exact` | Exact telescoping quadrature identity linking JQuad y a b to log(b/a), ψ_y boundary terms, and harmonic sum on [⌈a/y⌉, ⌈b/y⌉). |
+| **B** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:245` | `PTATGKernelAndHybridBridge.JQuad_bounds` | Helper inequality: 0 ≤ JQuad y a b ≤ y(1/a - 1/b) for 0 < a ≤ b. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:304` | `PTATGKernelAndHybridBridge.elemKStar_eq_harmonic_diff` | Exact finite harmonic-difference representation of K_*(y) for all 0 < y < 6/5. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:363` | `PTATGKernelAndHybridBridge.elemKStar_abs_le_three_halves_mul` | Unconditional sharpened global kernel bound |K_*(y)| ≤ (3/2)y for ALL y > 0 (Jordan variation 3/2 decomposition, zero external assumptions). |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:432` | `PTATGKernelAndHybridBridge.elemTerm_abs_le_three_halves_div_X` | Unconditional per-pair amplitude bound |μ(d)μ(e)/(de)·K_*(de/X)| ≤ 3/(2X). |
+| **B** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:450` | `PTATGKernelAndHybridBridge.coarse_global_bound_half` | Exact halved global coarse constant (3/2)·(15/8) = 45/16 = 2.8125. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:454` | `PTATGKernelAndHybridBridge.rational_direction_sum_exact` | Exact rational-direction harmonic identity ∑_{q=1}^D (2q - 1)/q = 2D - H_D. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:472` | `PTATGKernelAndHybridBridge.rational_direction_card_le` | Exact finite cardinality bound #badSet(D, H) ≤ H(2D - H_D). |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:559` | `PTATGKernelAndHybridBridge.rational_direction_rem_bound` | Unconditional rational-direction remainder bound |R_X(a)| ≤ 3√C X^{-1/2+ε} for any outer weight |a(d)| ≤ 1. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:608` | `PTATGKernelAndHybridBridge.a11_vaughan_remainder_bound_half` | Halved total Vaughan localization remainder bound 3(D+Q)H/X ≤ 6√C X^{-1/2+ε}. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:637` | `PTATGKernelAndHybridBridge.mertensHarm_sub_eq_abel` | Exact discrete Abel summation identity for mertensHarm T - mertensHarm N using mertensSum. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:678` | `PTATGKernelAndHybridBridge.mertensHarm_interval_abs_le_five_mul` | Purely finite Abel transfer (NO ∑μ(n)/n=0 needed!): |M(n)| ≤ K n^{1/2+ε/2} implies |M₁(T) - M₁(N)| ≤ 5K N^{-1/2+ε} for all 1 ≤ N ≤ T. |
+| **A** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:810` | `PTATGKernelAndHybridBridge.elemT_abs_le_ten_mul` | Halved two-sided bound |T_*(X)| ≤ 10K X^{-1/2+ε} from finite two-interval Abel estimate (NO ∑μ(n)/n=0). |
+| **B** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:843` | `PTATGKernelAndHybridBridge.core_sum_abs_le_of_mertens_bound` | Triangle-inequality combination yielding |S_X| ≤ (10K + 6√C) X^{-1/2+ε} from T_*(X) and halved remainder. |
+| **F** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:857` | `PTATGKernelAndHybridBridge.ptatg_producer_of_hybrid_zero_free` | Conditional Hybrid→Littlewood→Mertens→PTATG bridge: takes exact HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re signature, and Titchmarsh 14.25 explicitly — NO ∑μ(n)/n=0 needed (NOT an independent RH proof). |
+| **F** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:885` | `PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg` | Conditional composition of the parameterized Hybrid→Littlewood→PTATG bridge with any A11-DIRECT consumer (external deps explicit). |

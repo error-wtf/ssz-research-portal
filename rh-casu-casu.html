@@ -39,7 +39,7 @@
       <h1>The Casu–Casu Approach to the Riemann Hypothesis<br><span class="gradient-text">Prime Torus Arithmetic Tensor Geometry</span></h1>
       <p class="lead"><strong>Independent Arithmetic Proof Programme by Carmen Casu &amp; Lino Philipp Casu.</strong> Complete self-contained presentation of B1–B14, PTATG I–XXXVIII, the compiled <code>A11-DIRECT</code> consumer, exact Mertens/Volterra response dynamics, Liouville product grouping, coupled prime-tensor parity triads \(\bigotimes_{p \in P}(1, -p^{-1}, p^{-2})\), and complete lattice monotonicity \(|S_X| \le L_Q(X) \le L_P(X) \le L_0(X)\). Strictly separated from the external hybrid proof.</p>
       <div class="v56-badges">
-        <span class="v56-pill ok">72 Lean Modules · 280 Dual-Nanoda Theorems</span>
+        <span class="v56-pill ok">73 Lean Modules · 298 Dual-Nanoda Theorems</span>
         <span class="v56-pill info">PTATG I–XXXVIII Frozen · No XXXIX+</span>
         <span class="v56-pill ok">0 Hybrid / grh-compact Imports</span>
         <span class="v56-pill bad">Single Open Hypothesis: hprod (STRICTLY OPEN)</span>
@@ -57,6 +57,7 @@
     <a href="#cc-liouville">7. Liouville &amp; Triads</a>
     <a href="#cc-tensor">8. Tensor Lattice</a>
     <a href="#cc-prime-pair">8b. Prime-Pair Sector</a>
+    <a href="#cc-kernel-hybrid-bridge">8c. Kernel 3/2 &amp; Hybrid Bridge</a>
     <a href="#cc-labs">9. Interactive Labs</a>
     <a href="#cc-dag">10. Proof Graph</a>
     <a href="#cc-open">11. Exact Open Step</a>
@@ -70,7 +71,7 @@
   </div>
 
   <section class="v56-kpis">
-    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>72 / 280</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
+    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>73 / 298</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
     <div class="v56-kpi"><small>Liouville &amp; Tensor Lattice</small><strong>19 / 19</strong><small><code>PTATGLiouvilleParityTensor.lean</code> · <code>A=15, B=4</code></small></div>
     <div class="v56-kpi"><small>A11 Vaughan Tightening</small><strong>\(|K_*(h)| \le 3h\)</strong><small><code>Var(G_*) = 3</code> · remainder \(\le 12\sqrt{C} X^{-1/2+\varepsilon}\)</small></div>
     <div class="v56-kpi"><small>Monotone Majorant (200k)</small><strong>−81.96%</strong><small><code>L<sub>D</sub> = 0.0481</code> vs <code>L<sub>0</sub> = 0.2667</code> · <code>|S<sub>X</sub>| = 0.001489</code></small></div>
@@ -212,6 +213,30 @@
     <p class="rh-note">Analytical limits (zero fitted parameters): <code>I_C = 0.017630</code>, <code>I_top = 0.049793</code>, <code>I_lower = −0.032163</code>. The logarithmic cross-sector cancellation does <strong>not</strong> prove \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\); standalone Casu–Casu PTATG RH remains <strong>STRICTLY OPEN</strong>. Artifacts: <a href="data/ptatg-unified/PTATGCoupledPairAndPlateaus.lean"><code>PTATGCoupledPairAndPlateaus.lean</code></a> · <a href="data/ptatg-unified/PTATG_COUPLED_PAIR_NANODA_REPORT.json"><code>NANODA_REPORT.json</code></a> · <a href="data/ptatg-unified/PTATG_COUPLED_PAIR_MELLIN_RESULTS.json"><code>MELLIN_RESULTS.json</code></a> · <a href="data/ptatg-unified/PTATG_CORE_SUM_DIAGNOSTIC.json"><code>CORE_SUM_DIAGNOSTIC.json</code></a>.</p>
   </section>
 
+  <section id="cc-kernel-hybrid-bridge" class="v56-card">
+    <h2>8c. Sharpened Global Kernel Bound (\(\tfrac{3}{2}y\)) &amp; Consolidated Hybrid–Littlewood–PTATG Bridge</h2>
+    <p class="rh-section-lead">Formalized in <a href="data/ptatg-unified/PTATGKernelAndHybridBridge.lean"><code>PTATGKernelAndHybridBridge.lean</code></a> (<strong>18/18 Dual-Nanoda theorems</strong>, <code>A=11, B=5, F=2</code>, <code>0 sorry</code>, <code>0</code> custom axioms, Export SHA-256 <code>757cadf5…7c27</code>; within B1–B14 × PTATG I–XXXVIII × A11-DIRECT, no new PTATG version, no new proof obligation).</p>
+    <ul>
+      <li><strong>Unconditional sharpened kernel bound (Part A, Class A):</strong> via exact right-continuous cell quadrature \(\psi_y(t) = t - (\lceil t/y \rceil - 1)y \in (0, y]\) matching Jordan variations \(\operatorname{Var}^+(G) = \operatorname{Var}^-(G) = \tfrac32\) of \(G(v) = W_*(v)/v\), <code>elemKStar_abs_le_three_halves_mul</code> proves unconditionally for all \(y &gt; 0\):
+        \[|K_*(y)| \le \tfrac{3}{2}\,y, \qquad |A_X(d,e)| \le \frac{3}{2X}, \qquad \frac{3}{2}C = \frac{45}{16} = 2.8125.\]
+        Together with the exact finite count \(\#\{(d,e) \in (D,H]^2 : \max(d,e)/\gcd(d,e) \le D\} \le H\bigl(2D - H_D\bigr)\) (<code>rational_direction_card_le</code>), this halves both remainders to <strong>\(|R_X(a)| \le 3\sqrt{C}\,X^{-1/2+\varepsilon}\)</strong> (every \(|a(d)|\le 1\)) and <strong>\(6\sqrt{C}\,X^{-1/2+\varepsilon}\)</strong> total (<code>a11_vaughan_remainder_bound_half</code>).</li>
+      <li><strong>Purely finite Abel Littlewood–Mertens transfer (Part B, Class A/B — NO \(\sum \mu(n)/n = 0\) needed):</strong> exact finite Abel summation (<code>mertensHarm_sub_eq_abel</code>) cancels the upper boundary term \(K T^{\alpha-1} - \tfrac{K}{1-\alpha}T^{\alpha-1} = -\tfrac{\alpha}{1-\alpha} K T^{\alpha-1} \le 0\) identically, halving the transfer constant from \(20K\) to \(10K\) for all \(0 &lt; \varepsilon &lt; \tfrac12\) and \(1 \le N \le T\):
+        \[|M_1(T) - M_1(N)| \le 5K\,N^{-1/2+\varepsilon}, \qquad |T_*(X)| \le 10K\,X^{-1/2+\varepsilon}, \qquad |S_X| \le \Bigl(10K + 6\sqrt{\tfrac{15}{8}}\Bigr)X^{-1/2+\varepsilon}.\]</li>
+      <li><strong>Shortened Hybrid-to-PTATG bridge (Class F — NOT an independent second RH proof):</strong> <code>ptatg_producer_of_hybrid_zero_free</code> and <code>riemannHypothesis_of_hybrid_zero_free_via_ptatg</code> take only <strong>two</strong> explicit external inputs (no infinite Möbius series, no hidden axioms, no <code>.olean</code> mixing between <code>grh-compact</code> Lean <code>v4.35.0</code> and <code>ptatg_unified</code> Lean <code>v4.35.0-rc4</code>): (1) <code>h_zf</code> matching the exact type of <code>HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re</code> (<code>grh-compact@72fead1</code>, <code>leanchecker</code>: <code>NOT RUN</code>), and (2) classical Littlewood–Mertens (Titchmarsh Theorem 14.25, not yet in Mathlib/<code>grh-compact</code>).</li>
+    </ul>
+    <div class="v56-table-wrap rh-mt-sm">
+      <table class="v56-table">
+        <thead><tr><th>Track</th><th>Dependencies</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Formal Hybrid RH Proof</strong> (<a href="rh-proof-candidate.html"><code>rh-proof-candidate.html</code></a>)</td><td><code>HybridB4.hybrid_riemannHypothesis</code> · <code>grh-compact@72fead1</code> (<code>v4.35.0</code>)</td><td><span class="v56-pill ok">COMPILED</span> · <code>leanchecker NOT RUN</code></td></tr>
+          <tr><td><strong>2. Consolidated Hybrid → Littlewood–Mertens → PTATG → A11-DIRECT</strong></td><td><code>HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re</code> + Titchmarsh 14.25 (no \(\sum \mu(n)/n=0\))</td><td><span class="v56-pill ok">PARAM. BRIDGE VERIFIED (F)</span> · not independent</td></tr>
+          <tr><td><strong>3. Independent Casu–Casu PTATG Proof</strong> (this page)</td><td>No Hybrid, no <code>grh-compact</code>, no external RH input</td><td><span class="v56-pill warn">STRICTLY OPEN</span> · awaits \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rh-note">Artifacts: <a href="data/ptatg-unified/PTATGKernelAndHybridBridge.lean"><code>PTATGKernelAndHybridBridge.lean</code></a> · <a href="data/ptatg-unified/PTATG_KERNEL_BRIDGE_NANODA_REPORT.json"><code>PTATG_KERNEL_BRIDGE_NANODA_REPORT.json</code></a> · <a href="data/ptatg-unified/verify_ptatg_kernel_bridge_lean.sh"><code>verify_ptatg_kernel_bridge_lean.sh</code></a>.</p>
+  </section>
+
   <section id="cc-labs" class="v56-card">
     <h2>9. Interactive Mathematical Labs</h2>
     <div class="rh-lab-box">
@@ -280,7 +305,7 @@
       <a class="button" href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII →</a>
       <a class="button" href="sektoren.html">B11–B13 Sectors →</a>
       <a class="button" href="ptatg-scale.html">B14 Scale →</a>
-      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (280 Thm.) →</a>
+      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (298 Thm.) →</a>
     </div>
   </section>
 
@@ -288,7 +313,7 @@
     <div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to read the Casu–Casu PTATG Programme</h2><p class="lead">This page documents the independent arithmetic route strictly separated from the external hybrid proof, distinguishing verified structural identities from the single open asymptotic bound.</p></div>
     <div class="reading-compass-grid">
       <article><span>1 · Reading path</span><p>Start with the Prime Torus and B11–B14 sectors (Sections 2–3), follow PTATG I–XXXVIII and <code>A11-DIRECT</code> (Sections 4–6), then inspect the Liouville tensor lattice and interactive labs (Sections 7–9).</p></article>
-      <article><span>2 · What is proved</span><p>All 72 Lean 4.35.0-rc4 modules / 280 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
+      <article><span>2 · What is proved</span><p>All 73 Lean 4.35.0-rc4 modules / 298 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
       <article><span>3 · What remains open</span><p>Exactly one unconditional power-saving inequality: \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\) (<code>hprod</code>). Numerical reductions do not replace this proof.</p></article>
     </div>
   </section>
@@ -297,7 +322,7 @@
     <div class="section-head"><span class="section-kicker">Foundational synthesis</span><h2 id="foundational-synthesis-title">Independent authorship, transparent boundaries</h2><p class="lead">Carmen Casu &amp; Lino Philipp Casu originate this programme; AI tools assist strictly with formalization, computation, and exposition.</p></div>
     <div class="foundation-grid">
       <article><span>01</span><div><h3>Independent path</h3><p>Zero imports from <code>grh-compact@72fead1</code> or <code>HybridAdapter18480.lean</code> (<code>55e7c15</code>).</p></div></article>
-      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 280 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
+      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 298 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
       <article><span>03</span><div><h3>Cross-links</h3><p><a href="rh-proof-candidate.html">Formal Hybrid RH Proof</a> · <a href="rh-historical-research.html">Historical Green/Weyl/Volterra Archive</a>.</p></div></article>
     </div>
   </section>

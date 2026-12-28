@@ -67,8 +67,38 @@
 </nav>
 
 <main id="main" class="page">
-<p class="notice notice-bar" aria-label="Documents and current revisions"><a href="forschungsarchiv.html">82 Research PDFs (1,514 pp.)</a><a href="ssz-v36.html">V36 · Mass</a><a href="ssz-v35.html">V35 · ISCO</a><a href="ssz-v34.html">V34 · Light Orbit</a><a href="ssz-v33.html">V33 · Vacuum Flux</a><a href="ssz-v32.html">V32 · Metric</a><a href="ssz-v31.html">V31 · Plateau</a><a href="ssz-v30.html">V30</a><a href="ssz-v29.html">V29</a><a href="ssz-v28.html">V28</a><a href="ssz-v27.html">V27</a><a href="provenance.html#gespraechsrueckblick">Provenance &amp; 6 Screenshots</a></p>
+<p class="notice notice-bar" aria-label="Grand Audit and V37-V50"><a href="grand-audit.html"><strong>Grand Audit (2026-12-28)</strong></a><span>Gen 1 retired as <code>CONTAMINATED</code>; clean Gen 3 benchmark (<code>n=8</code>: GR &amp; M1 <code>χ²=3.74</code>); standalone RH remains <code>OPEN</code>. · <a href="v37-master.html"><strong>V37–V47 Master →</strong></a> · <a href="v50.html"><strong>V50 Consolidated →</strong></a></span></p>
+<p class="notice notice-bar" aria-label="Documents and current revisions"><a href="forschungsarchiv.html">82 Research PDFs (1,514 pp.)</a><a href="v50.html"><strong>V50 · Consolidated</strong></a><a href="v37-master.html"><strong>V37–V47 · Master</strong></a><a href="ssz-v36.html">V36 · Mass</a><a href="ssz-v35.html">V35 · ISCO</a><a href="ssz-v34.html">V34 · Light Orbit</a><a href="ssz-v33.html">V33 · Vacuum Flux</a><a href="ssz-v32.html">V32 · Metric</a><a href="ssz-v31.html">V31 · Plateau</a><a href="ssz-v30.html">V30</a><a href="ssz-v29.html">V29</a><a href="ssz-v28.html">V28</a><a href="ssz-v27.html">V27</a><a href="provenance.html#gespraechsrueckblick">Provenance &amp; 6 Screenshots</a></p>
 <p class="notice"><a href="sektoren.html">B11–B13 · Prime-Factor Sectors and Signed Moments</a> · 58 Lean theorems · <a href="sektoren.html#register">Registry and Verification Evidence</a> · RH open</p>
+
+<section id="v37-v50-nanoda" class="callout info" aria-labelledby="v37-v50-nanoda-title" style="display:block;margin-bottom:1rem">
+  <h2 id="v37-v50-nanoda-title" style="margin:0 0 .45rem;font-size:1.15rem">SSZ V37–V50 &amp; V32–V36 Dual-Nanoda Verification (2026-12-28)</h2>
+  <p style="margin:0 0 .55rem"><strong>13 new Lean 4.35.0-rc4 modules · 46 theorems</strong> compiled with <code>-DwarningAsError=true</code>, checked with <code>leanchecker</code>, and independently replayed by <strong>both</strong> <code>nanoda_bin</code> binaries under the hard allowlist <code>[Classical.choice, Quot.sound, propext]</code> (export SHA-256: <code>c92fafc6…bdd6</code>). Includes the formal honesty invariant <code>v50_not_yet_fully_closed</code>. Human research originators: <strong>Carmen Casu &amp; Lino Casu</strong>.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .65rem">
+    <a class="button primary" href="v50.html">Open V50 Consolidated →</a>
+    <a class="button" href="v37-master.html">Open V37–V47 Master →</a>
+    <a class="button" href="grand-audit.html">Open Grand Audit →</a>
+    <a class="button" href="data/v50/V37_V50_NANODA_REPORT.json">Nanoda JSON Receipt</a>
+    <a class="button" href="data/v37-master/V33_V36_INTERVAL_CERT.json">160-bit Arb Cert</a>
+  </div>
+  <p style="margin:.35rem 0 0;font-size:.86rem;line-height:1.55"><strong>V37–V50 Lean modules:</strong>
+    <a href="data/v50/lean/V37Geometry.lean">V37Geometry</a> ·
+    <a href="data/v50/lean/V39Action.lean">V39Action</a> ·
+    <a href="data/v50/lean/V40Stability.lean">V40Stability</a> ·
+    <a href="data/v50/lean/V41Polytrope.lean">V41Polytrope</a> ·
+    <a href="data/v50/lean/V42ExteriorBound.lean">V42ExteriorBound</a> ·
+    <a href="data/v50/lean/V43Rotation.lean">V43Rotation</a> ·
+    <a href="data/v50/lean/V44WaveSector.lean">V44WaveSector</a> ·
+    <a href="data/v50/lean/V45Constraints.lean">V45Constraints</a> ·
+    <a href="data/v50/lean/V46Hyperbolicity.lean">V46Hyperbolicity</a> ·
+    <a href="data/v50/lean/V47Cosmology.lean">V47Cosmology</a> ·
+    <a href="data/v50/lean/V48Fisher.lean">V48Fisher</a> ·
+    <a href="data/v50/lean/V49ProofGraph.lean">V49ProofGraph</a> ·
+    <a href="data/v50/lean/V50Consolidated.lean"><strong>V50Consolidated</strong></a>
+    (<a href="data/v50/lean/v37_v50_names.txt">all 46 theorem names</a>).
+    <strong>Also verified by Nanoda:</strong> V32–V36 (34 theorems, dual Nanoda) · PTATG B11 (17), B12 (22), B13 (19) (<code>NANODA_OK</code>). <em>Note:</em> these modules are registered separately from the <code>beweise</code> commit-pinned index below; standalone Casu–Casu PTATG RH remains <strong>OPEN</strong>.
+  </p>
+</section>
 
 <div class="callout"><strong><a href="green-v5.html">Green Lab · Revision 5</a></strong> · 6 Lean modules + CheckV5.lean (4,121 lines, 0 sorry, 7 detail pages) · <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/README.md">Report</a></div>
 <div class="callout"><strong><a href="arithmetic-curvature.html">Arithmetic Curvature · Revision 7</a></strong> · 6 Lean modules + CheckV7.lean (85 audited theorems, 0 sorry, leanchecker 6/6 PASS, kernel exports V5+V6+V7) · <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/README.md">Report</a></div>

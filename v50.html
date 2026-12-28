@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="SSZ V50 Consolidated Theory (V31–V50): 40 relativistic polytropic stars with real V43 slow-rotation BVP, V47 bounce cosmology vs Lambda-CDM, V48 equicorrelated Fisher engine, V49 formal proof-graph DAG, and V50 Lean 4.35.0-rc4 + dual Nanoda verification.">
+  <title>SSZ V50 — Consolidated Theory, V42–V43 Rotation, V47 Bounce, V48 Fisher &amp; V49 Proof Graph</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v50.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/v50.js?v=20261228.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>V31–V50 · CONSOLIDATED LEDGER</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="grand-audit.html">Grand Audit</a>
+      <a href="v37-master.html">V37–V47</a>
+      <a aria-current="page" href="v50.html">V50</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="provenance.html">Provenance</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v50-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Consolidated Research Status · SSZ V31–V50 · 2026-12-28</span>
+      <h1>SSZ V50<br><span class="gradient-text">Consolidated Theory</span></h1>
+      <p class="lead">Machine-checked proof-graph consolidation from V31 through V50: 40 relativistic polytropic stars with solved V43 frame-dragging BVPs, quantitative V47 bounce cosmology vs. ΛCDM, V48 equicorrelated Fisher power analysis, and 13 Lean 4.35.0-rc4 modules verified with <code>leanchecker</code> and dual <code>nanoda_bin</code> binaries. Human research originators: <strong>Carmen Casu &amp; Lino Casu</strong> (AI tools: formalization &amp; verification assistance only).</p>
+      <div class="v50-badges">
+        <span class="v50-pill ok">V50 Lean Graph: 13 Modules · 46 Theorems · Dual Nanoda</span>
+        <span class="v50-pill ok">V42/V43 BVP: 40 Stars Solved (λ = 0, 0.5, 1, 2)</span>
+        <span class="v50-pill bad">V38 / V45 / V46 / V47: Obstructions Proved</span>
+        <span class="v50-pill warn">v50_not_yet_fully_closed: Proved in Lean</span>
+        <span class="v50-pill warn">Standalone PTATG RH: OPEN</span>
+      </div>
+    </div>
+    <div class="hero-orbit"><span class="orbit-core">V50</span></div>
+  </header>
+
+  <div id="v50-error" class="v50-card" hidden></div>
+
+  <nav class="v50-toc" aria-label="Sections">
+    <a href="#v42-v43">V42–V43 Stars &amp; Rotation</a>
+    <a href="#v47-cosmo">V47 Bounce Cosmology</a>
+    <a href="#v48-fisher">V48 Fisher &amp; Programs</a>
+    <a href="#v49-dag">V49–V50 Proof Graph</a>
+    <a href="#nanoda">Nanoda Receipts</a>
+    <a href="#open">Open Frontiers</a>
+    <a href="#artifacts">Artifacts</a>
+  </nav>
+
+  <div class="v50-kpis">
+    <div class="v50-kpi">
+      <small>V42 Turning Point (λ = 1.0)</small>
+      <strong>μ⋆/a₀ = 0.43593</strong>
+      <small>δ⋆ = 1.29847 · C⋆ = 0.38917 · peak binding +10.78%.</small>
+    </div>
+    <div class="v50-kpi">
+      <small>V43 Frame-Dragging (δ⋆, λ = 1.0)</small>
+      <strong>ω_c/Ω = 0.9687</strong>
+      <small>I/(μR_s²) = 0.3900 (weak-field 0.26165 → exact 0.26138).</small>
+    </div>
+    <div class="v50-kpi">
+      <small>V47 Dust Bounce (Ω_m = 0.3)</small>
+      <strong>z_max = 3.33</strong>
+      <small>a_min = 0.2308; Δμ = +0.526 mag at z = 3.0 vs flat ΛCDM.</small>
+    </div>
+    <div class="v50-kpi">
+      <small>V50 Lean Proof Graph</small>
+      <strong>13 Modules · 46 Thm</strong>
+      <small>Only propext, Quot.sound, Classical.choice. Includes <code>v50_not_yet_fully_closed</code>.</small>
+    </div>
+  </div>
+
+  <section id="v42-v43" class="section">
+    <div class="section-head"><span class="badge">V42–V43 · Coupled BVP</span><h2>Relativistic Polytropes &amp; Solved Slow-Rotation Frame-Dragging</h2></div>
+    <div class="v50-card">
+      <div class="v50-tabs" role="tablist" aria-label="Select quartic scale lambda = ell / a0">
+        <button class="v50-tab" data-lam="lambda_0p0" type="button">λ = 0.0</button>
+        <button class="v50-tab" data-lam="lambda_0p5" type="button">λ = 0.5</button>
+        <button class="v50-tab active" data-lam="lambda_1p0" type="button">λ = 1.0</button>
+        <button class="v50-tab" data-lam="lambda_2p0" type="button">λ = 2.0</button>
+      </div>
+      <div class="v50-grid-2">
+        <div>
+          <svg id="v50-rot-svg" class="v50-chart" viewBox="0 0 540 225" role="img" aria-label="V42 mass and V43 moment of inertia versus central enthalpy"></svg>
+          <p class="v50-note">Solid blue: gravitational mass <code>μ/a₀</code>. Dashed green: dimensionless moment of inertia <code>I/(μR_s²)</code> (converges to exact Lane-Emden n=1 value <code>2/3(1−6/π²) = 0.261382</code>). Note at λ = 2.0, δ = 2.0: <code>F_s/(2r_s) = 1.4178 &gt; 1</code> still extends smoothly to infinity — confirming V42's exterior bound is sufficient, not necessary. Frame-dragging is conditional on the added ADM-like <code>S_rot</code> ansatz.</p>
+        </div>
+        <div class="v50-table-wrap">
+          <table class="v50-table">
+            <thead><tr><th>δ</th><th>μ/a₀</th><th>μ/R_s</th><th>Binding</th><th>I/μR_s²</th><th>ω_c/Ω</th><th>F_s/2r_s</th></tr></thead>
+            <tbody id="v50-rot-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v47-cosmo" class="section">
+    <div class="section-head"><span class="badge">V47 · Quantitative Obstruction</span><h2>Homogeneous V39 Dust Bounce vs. GR EdS &amp; Flat ΛCDM</h2></div>
+    <div class="v50-grid-2">
+      <div class="v50-card">
+        <svg id="v50-cosmo-svg" class="v50-chart" viewBox="0 0 540 220" role="img" aria-label="V39 dust bounce scale factor compared to GR Einstein-de Sitter"></svg>
+        <p class="v50-note">For naive V39 dust (<code>a''/a = +4πG(ε+3p)</code>, opposite sign to GR), <code>H² = C₀/a² − 8πGε</code> produces a bounce at <code>a_min = 0.2308</code> (<code>z = 3.33</code> for illustrative <code>Ω_m = 0.3</code>), ruling out standard CMB/BBN cosmology without modifying the fundamental action. Cosmic gradient-stability limit: <code>|ℓH₀|/c &lt; 1/√6</code>.</p>
+      </div>
+      <div class="v50-card v50-table-wrap">
+        <table class="v50-table">
+          <thead><tr><th>z</th><th>H/H₀ (ΛCDM)</th><th>H/H₀ (V39)</th><th>D_L H₀/c (ΛCDM)</th><th>D_L H₀/c (V39)</th><th>Δμ (mag)</th></tr></thead>
+          <tbody id="v50-cosmo-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="v48-fisher" class="section">
+    <div class="section-head"><span class="badge">V48 · Anti-Circular Forward Models</span><h2>Equicorrelated Fisher Power &amp; 8-Program Ledger</h2></div>
+    <div class="v50-card">
+      <div class="v50-controls">
+        <div class="v50-control">
+          <label for="v50-f-delta"><span>Per-obs difference δ</span><span id="v50-fv-delta" class="v50-mono">2.00 σ</span></label>
+          <input id="v50-f-delta" type="range" min="0.1" max="5" step="0.05" value="2.00">
+        </div>
+        <div class="v50-control">
+          <label for="v50-f-n"><span>Observations N</span><span id="v50-fv-n" class="v50-mono">20</span></label>
+          <input id="v50-f-n" type="range" min="1" max="60" step="1" value="20">
+        </div>
+        <div class="v50-control">
+          <label for="v50-f-rho"><span>Shared correlation ρ</span><span id="v50-fv-rho" class="v50-mono">0.20</span></label>
+          <input id="v50-f-rho" type="range" min="0" max="0.95" step="0.05" value="0.20">
+        </div>
+      </div>
+      <div class="v50-badges" style="margin-bottom:0.9rem">
+        <span class="v50-pill info">N_eff = <strong id="v50-fo-neff" style="margin-left:0.3rem">4.17</strong></span>
+        <span class="v50-pill info">Expected separation D = <strong id="v50-fo-D" style="margin-left:0.3rem">4.08 σ</strong></span>
+        <span class="v50-pill ok">Two-sided α = 0.05 power = <strong id="v50-fo-pwr" style="margin-left:0.3rem">98.31%</strong></span>
+      </div>
+      <p class="v50-note">Illustrative equicorrelated Fisher engine (not real SSZ empirical data). Formally proved in <code>V48Fisher.lean</code>: <code>N_eff(20, 1/5) = 25/6</code> and positive correlation strictly reduces effective sample size.</p>
+      <div class="v50-table-wrap" style="margin-top:0.85rem">
+        <table class="v50-table">
+          <thead><tr><th>Program</th><th>Observable</th><th>Leading M1 − GR</th><th>Forward-Model Status</th></tr></thead>
+          <tbody id="v50-prog-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="v49-dag" class="section">
+    <div class="section-head"><span class="badge">V49–V50 · Formal Proof Graph</span><h2>Dependency DAG: Verified vs. Obstructed vs. Open</h2></div>
+    <div class="v50-card">
+      <svg class="v50-chart" viewBox="0 0 820 265" role="img" aria-label="SSZ V32 through V50 formal proof graph DAG">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.6"/></marker></defs>
+        <g stroke="currentColor" opacity="0.45" stroke-width="1.5" marker-end="url(#arr)">
+          <line x1="115" y1="132" x2="155" y2="132"/><line x1="255" y1="132" x2="295" y2="70"/>
+          <line x1="255" y1="132" x2="295" y2="132"/><line x1="255" y1="132" x2="295" y2="194"/>
+          <line x1="395" y1="70" x2="445" y2="44"/><line x1="395" y1="70" x2="445" y2="96"/>
+          <line x1="395" y1="194" x2="445" y2="148"/><line x1="395" y1="194" x2="445" y2="200"/>
+          <line x1="555" y1="44" x2="600" y2="100"/><line x1="555" y1="96" x2="600" y2="100"/>
+          <line x1="555" y1="148" x2="600" y2="160"/><line x1="555" y1="200" x2="600" y2="160"/>
+          <line x1="700" y1="100" x2="722" y2="132"/><line x1="700" y1="160" x2="722" y2="132"/>
+        </g>
+        <g font-size="11" font-weight="600" text-anchor="middle">
+          <rect x="15" y="108" width="100" height="48" rx="8" fill="#16a34a" opacity="0.88"/><text x="65" y="129" fill="#fff">V32–V36</text><text x="65" y="145" fill="#fff" font-size="9">34 thm · Arb</text>
+          <rect x="155" y="108" width="100" height="48" rx="8" fill="#16a34a" opacity="0.88"/><text x="205" y="129" fill="#fff">V37 Geom</text><text x="205" y="145" fill="#fff" font-size="9">5 thm · 60 dps</text>
+          <rect x="295" y="46" width="100" height="48" rx="8" fill="#2563eb" opacity="0.88"/><text x="345" y="67" fill="#fff">V39 Action</text><text x="345" y="83" fill="#fff" font-size="9">static causal</text>
+          <rect x="295" y="108" width="100" height="48" rx="8" fill="#16a34a" opacity="0.88"/><text x="345" y="129" fill="#fff">V40 Stab</text><text x="345" y="145" fill="#fff" font-size="9">δ²W ≥ 0 id.</text>
+          <rect x="295" y="170" width="100" height="48" rx="8" fill="#16a34a" opacity="0.88"/><text x="345" y="191" fill="#fff">V41–V42</text><text x="345" y="207" fill="#fff" font-size="9">40 stars · TP</text>
+          <rect x="445" y="20" width="110" height="44" rx="8" fill="#dc2626" opacity="0.88"/><text x="500" y="39" fill="#fff">V46 Dyn V39</text><text x="500" y="54" fill="#fff" font-size="9">0&lt;d&lt;4b OBSTR</text>
+          <rect x="445" y="74" width="110" height="44" rx="8" fill="#dc2626" opacity="0.88"/><text x="500" y="93" fill="#fff">V47 Bounce</text><text x="500" y="108" fill="#fff" font-size="9">z_max=3.33 OBSTR</text>
+          <rect x="445" y="126" width="110" height="44" rx="8" fill="#2563eb" opacity="0.88"/><text x="500" y="145" fill="#fff">V43 Rot BVP</text><text x="500" y="160" fill="#fff" font-size="9">cond. on S_rot</text>
+          <rect x="445" y="178" width="110" height="44" rx="8" fill="#d97706" opacity="0.9"/><text x="500" y="197" fill="#fff">V44 / V45</text><text x="500" y="212" fill="#fff" font-size="9">GW · Action OPEN</text>
+          <rect x="600" y="76" width="100" height="44" rx="8" fill="#16a34a" opacity="0.88"/><text x="650" y="95" fill="#fff">V48 Fisher</text><text x="650" y="110" fill="#fff" font-size="9">3 thm · 8 prog</text>
+          <rect x="600" y="138" width="100" height="44" rx="8" fill="#16a34a" opacity="0.88"/><text x="650" y="157" fill="#fff">V49 Graph</text><text x="650" y="172" fill="#fff" font-size="9">M=(F,A,B,E,O)</text>
+          <rect x="722" y="102" width="84" height="60" rx="8" fill="#0f766e" opacity="0.92"/><text x="764" y="128" fill="#fff">V50 Root</text><text x="764" y="145" fill="#fff" font-size="9">not closed</text>
+        </g>
+        <text x="410" y="250" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">Green = formally verified · Blue = conditional · Red = obstructed · Amber = open physical problem · Teal = V50 honesty root</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="nanoda" class="section">
+    <div class="section-head"><span class="badge">Lean 4.35.0-rc4 · Dual nanoda_bin</span><h2>Machine-Checked Formal Replay Receipts</h2></div>
+    <div class="v50-card v50-table-wrap">
+      <table class="v50-table">
+        <thead><tr><th>Suite</th><th>Status</th><th>Export / Receipt SHA-256</th></tr></thead>
+        <tbody id="v50-nanoda-tbody"></tbody>
+      </table>
+      <p class="v50-note">Every listed suite built with <code>-DwarningAsError=true</code>, passed <code>leanchecker</code>, and passed independent Nanoda replay under the hard allowlist <code>[Classical.choice, Quot.sound, propext]</code>.</p>
+    </div>
+  </section>
+
+  <section id="open" class="section">
+    <div class="section-head"><span class="badge">Explicit Honesty Ledger</span><h2>What Remains OPEN After V50</h2></div>
+    <div class="v50-card">
+      <ul>
+        <li><strong>Unified covariant background-independent action (V45+):</strong> reconciling static M1, V43 rotation, V44 luminal tensor GWs, V46 dynamic causality, and V47 cosmology without Hamiltonian obstruction.</li>
+        <li><strong>Two-body M1 EOM for <code>PSR J0737-3039A/B</code>:</strong> static test-mass 2PN shift is <code>+2.472×10⁻⁵ deg/yr</code> (<code>1.90× σ_stat</code>), requiring comparable-mass dynamics + NS EOS/Lense-Thirring control.</li>
+        <li><strong>Universal scale ℓ:</strong> one fixed <code>ℓ₀</code> cannot place both Sgr A* and M87* (mass ratio <code>1,536×</code>) on the critical vacuum branch.</li>
+        <li><strong>Raw-data forward likelihoods:</strong> ESO GRAVITY/XSHOOTER, EHT visibilities, NICER spot geometry, GWOSC waveforms.</li>
+        <li><strong>Standalone Casu–Casu PTATG RH remains OPEN</strong> (distinct from the hybrid proof <code>55e7c15</code> using external <code>eventually_primeError_le_rpow</code>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="artifacts" class="section">
+    <div class="section-head"><span class="badge">SHA-256 Pinned · Zero PDFs</span><h2>Downloadable V50 Artifacts</h2></div>
+    <div class="v50-card">
+      <ul>
+        <li><a href="data/v50/V42_V50_RESULTS.json">V42_V50_RESULTS.json</a> (40 V42/V43 stars, V46 grid, V47 curves, V48 programs)</li>
+        <li><a href="data/v50/V50_CONSOLIDATED_THEORY_REPORT.md">V50_CONSOLIDATED_THEORY_REPORT.md</a> &amp; <a href="data/v50/V37_V50_NANODA_REPORT.json">V37_V50_NANODA_REPORT.json</a></li>
+        <li>Lean 4.35.0-rc4 root module: <a href="data/v50/lean/V50Consolidated.lean">V50Consolidated.lean</a> (imports all 12 V37–V49 modules)</li>
+        <li>Checksum manifest: <a href="data/v50/V50_SHA256SUMS">V50_SHA256SUMS</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

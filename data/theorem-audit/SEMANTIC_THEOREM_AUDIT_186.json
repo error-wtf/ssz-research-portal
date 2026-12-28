@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-28T10:40:00Z",
+  "generated_utc": "2026-12-28T11:10:00Z",
   "human_authors": [
     "Carmen Casu",
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 56,
-  "total_theorems": 194,
+  "total_modules": 60,
+  "total_theorems": 213,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,12 +18,12 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 36,
-    "B": 99,
+    "A": 46,
+    "B": 103,
     "C": 32,
     "D": 8,
-    "E": 13,
-    "F": 6
+    "E": 15,
+    "F": 9
   },
   "class_counts_by_suite": {
     "V37-V50": {
@@ -57,6 +57,12 @@
       "A": 6,
       "E": 1,
       "F": 1
+    },
+    "PTATG XXXIV-XXXVIII": {
+      "A": 10,
+      "B": 4,
+      "E": 2,
+      "F": 3
     }
   },
   "ptatg_xi_xxxii_abstraction_audit": {
@@ -689,6 +695,48 @@
       "local_deps": [
         "PTATGEtaCausalVolterra"
       ]
+    },
+    "PTATGBoundaryClosure": {
+      "suite": "PTATG XXXIV-XXXVIII",
+      "path": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "sha256": "61a9e67b461518d85993db348365d76d67393d44c88ebf55abb70c2fc0d817cd",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGContinuousPairAndBand": {
+      "suite": "PTATG XXXIV-XXXVIII",
+      "path": "data/ptatg-xxxiv-xxxviii/PTATGContinuousPairAndBand.lean",
+      "sha256": "45df1a28a8cdb89fca116fd2efa8a5d2224a6829a3602f487eafb16bff64e518",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGFinalClosureConsolidated": {
+      "suite": "PTATG XXXIV-XXXVIII",
+      "path": "data/ptatg-xxxiv-xxxviii/PTATGFinalClosureConsolidated.lean",
+      "sha256": "0c641bf5170e88816be198824fba0076703e2a35b1e9b4a1f5aeae260f042ccf",
+      "imports": [
+        "PTATGRenewalAndPair",
+        "PTATGContinuousPairAndBand",
+        "PTATGBoundaryClosure"
+      ],
+      "local_deps": [
+        "PTATGRenewalAndPair",
+        "PTATGContinuousPairAndBand",
+        "PTATGBoundaryClosure"
+      ]
+    },
+    "PTATGRenewalAndPair": {
+      "suite": "PTATG XXXIV-XXXVIII",
+      "path": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "sha256": "862746d92aeebf00638e6507dba1e391b47838d95447e10e73e7429e9ac9aab9",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
     }
   },
   "theorems": [
@@ -2824,6 +2872,215 @@
       "class": "E",
       "semantic_note": "Honesty ledger invariant (decide) asserting unconditional_delay_stability_producer and standalone_casu_casu_ptatg_rh remain openUnconditional.",
       "statement_preview": "theorem ptatg_xxxiii_stability_and_rh_remain_open : currentXxxiiiLedger.unconditional_delay_stability_producer = .openUnconditional \u2227 currentXxxiiiLedger.standalone_casu_casu_ptatg_rh = .openUnconditional \u2227 currentXxxiiiLedger.standalone_ca",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.ln2_div_ln3_irrational",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 15,
+      "class": "A",
+      "semantic_note": "Unconditional irrationality proof ln 2 / ln 3 \u2209 \u211a via Real.exp and unique parity of 2^q = 3^p (Nat.Prime.dvd_of_dvd_pow).",
+      "statement_preview": "theorem ln2_div_ln3_irrational : \u00ac \u2203 (p : \u2124) (q : \u2115), 0 < q \u2227 Real.log 2 / Real.log 3 = (p : \u211d) / (q : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.majorant_dominates_signed",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 47,
+      "class": "A",
+      "semantic_note": "Unconditional pointwise dominance |g(t)| \u2264 G(t) for ALL causal delay solutions with minimum lag ln 2, proved by induction on t < k * ln 2.",
+      "statement_preview": "theorem majorant_dominates_signed (b g G : \u211d \u2192 \u211d) (hg0 : \u2200 t < 0, g t = 0) (hG0 : \u2200 t < 0, G t = 0) (hg_eq : \u2200 t : \u211d, 0 \u2264 t \u2192 g t = b t + \u2211 n \u2208 Finset.Icc 2 (Nat.floor (Real.exp t)), (((-1 : \u211d) ^ n) / (n : \u211d)) * g (t - Real.log (n : \u211d))) (h",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.pair_diff_split_exact",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 91,
+      "class": "B",
+      "semantic_note": "Exact algebraic split of consecutive signed terms (2m, 2m+1) into weight-difference and lag-difference terms (ring).",
+      "statement_preview": "theorem pair_diff_split_exact (f : \u211d \u2192 \u211d) (t \u03c3 : \u211d) (m : \u2115) : ((2 * m : \u2115) : \u211d) ^ (-\u03c3) * f (t - Real.log ((2 * m : \u2115) : \u211d)) - ((2 * m + 1 : \u2115) : \u211d) ^ (-\u03c3) * f (t - Real.log ((2 * m + 1 : \u2115) : \u211d)) = (((2 * m : \u2115) : \u211d) ^ (-\u03c3) - ((2 * m + 1 : ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.pair_weight_diff_mvt_bound",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 102,
+      "class": "A",
+      "semantic_note": "Genuine Mean Value Theorem proof (exists_hasDerivAt_eq_slope) yielding 0 \u2264 (2m)^{-\u03c3} - (2m+1)^{-\u03c3} \u2264 \u03c3(2m)^{-\u03c3-1} for all m \u2265 1, \u03c3 > 0.",
+      "statement_preview": "theorem pair_weight_diff_mvt_bound {m : \u2115} (hm : 1 \u2264 m) {\u03c3 : \u211d} (h\u03c3 : 0 < \u03c3) : let a : \u211d := ((2 * m : \u2115) : \u211d)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.pair_delay_le_inv_two_m",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 132,
+      "class": "A",
+      "semantic_note": "Exact logarithmic lag bound ln((2m+1)/(2m)) \u2264 1/(2m) for all m \u2265 1 via Real.log_le_sub_one_of_pos.",
+      "statement_preview": "theorem pair_delay_le_inv_two_m {m : \u2115} (hm : 1 \u2264 m) : Real.log (((2 * m + 1 : \u2115) : \u211d) / ((2 * m : \u2115) : \u211d)) \u2264 1 / ((2 * m : \u2115) : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.pair_tail_sum_bound",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 143,
+      "class": "A",
+      "semantic_note": "Unconditional finite telescoping bound \u2211_{k<K} [(2(M+k))^{-\u03c3} - (2(M+k)+1)^{-\u03c3}] \u2264 (2M)^{-\u03c3} - (2(M+K))^{-\u03c3} for ALL M \u2265 1, K : \u2115, \u03c3 > 0.",
+      "statement_preview": "theorem pair_tail_sum_bound (M : \u2115) (hM : 1 \u2264 M) {\u03c3 : \u211d} (h\u03c3 : 0 < \u03c3) (K : \u2115) : \u2211 k \u2208 Finset.range K, (((2 * (M + k) : \u2115) : \u211d) ^ (-\u03c3) - ((2 * (M + k) + 1 : \u2115) : \u211d) ^ (-\u03c3)) \u2264 ((2 * M : \u2115) : \u211d) ^ (-\u03c3) - ((2 * (M + K) : \u2115) : \u211d) ^ (-\u03c3) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.RenewalAndPair.renewal_mean_delay_term_pos",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGRenewalAndPair",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGRenewalAndPair.lean",
+      "line": 160,
+      "class": "B",
+      "semantic_note": "Positivity of each renewal mean-delay summand (ln n) * n^{-(1+r)} > 0 for all n \u2265 2, r : \u211d.",
+      "statement_preview": "theorem renewal_mean_delay_term_pos {n : \u2115} (hn : 2 \u2264 n) (r : \u211d) : 0 < Real.log (n : \u211d) * (n : \u211d) ^ (-(1 + r)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ContinuousPairAndBand.evenKernel_bounds",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGContinuousPairAndBand",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGContinuousPairAndBand.lean",
+      "line": 18,
+      "class": "B",
+      "semantic_note": "Unconditional pointwise bound 0 \u2264 K_\u03c3^{even}(u) \u2264 e^{-\u03c3u} for ALL \u03c3, u : \u211d.",
+      "statement_preview": "theorem evenKernel_bounds (\u03c3 u : \u211d) : 0 \u2264 evenKernel \u03c3 u \u2227 evenKernel \u03c3 u \u2264 Real.exp (-\u03c3 * u) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ContinuousPairAndBand.continuous_pair_ftc_exact",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGContinuousPairAndBand",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGContinuousPairAndBand.lean",
+      "line": 29,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral FTC proof \u222b_{ln(2m)}^{ln(2m+1)} e^{-\u03c3u}(\u03c3f(t-u)+f'(t-u)) du = (2m)^{-\u03c3}f(t-ln(2m)) - (2m+1)^{-\u03c3}f(t-ln(2m+1)) for ALL C\u00b9 f, t, \u03c3 : \u211d, m \u2265 1.",
+      "statement_preview": "theorem continuous_pair_ftc_exact {f f' : \u211d \u2192 \u211d} (hf : \u2200 x : \u211d, HasDerivAt f (f' x) x) (hf'_cont : Continuous f') (t \u03c3 : \u211d) {m : \u2115} (hm : 1 \u2264 m) : \u222b u in Real.log ((2 * m : \u2115) : \u211d)..Real.log ((2 * m + 1 : \u2115) : \u211d), Real.exp (-\u03c3 * u) * (\u03c3 * f",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ContinuousPairAndBand.even_kernel_interval_integral_exact",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGContinuousPairAndBand",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGContinuousPairAndBand.lean",
+      "line": 74,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral block evaluation \u222b_{ln(2m)}^{ln(2m+1)} e^{-\u03c3u} du = ((2m)^{-\u03c3} - (2m+1)^{-\u03c3})/\u03c3 for all \u03c3 > 0, m \u2265 1.",
+      "statement_preview": "theorem even_kernel_interval_integral_exact {\u03c3 : \u211d} (h\u03c3 : 0 < \u03c3) {m : \u2115} (hm : 1 \u2264 m) : \u222b u in Real.log ((2 * m : \u2115) : \u211d)..Real.log ((2 * m + 1 : \u2115) : \u211d), Real.exp (-\u03c3 * u) = (((2 * m : \u2115) : \u211d) ^ (-\u03c3) - ((2 * m + 1 : \u2115) : \u211d) ^ (-\u03c3)) / \u03c3 := ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ContinuousPairAndBand.low_band_contraction_threshold",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGContinuousPairAndBand",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGContinuousPairAndBand.lean",
+      "line": 104,
+      "class": "A",
+      "semantic_note": "Exact unconditional low-band contraction q_\u03c3(T) = (1-\u03b7)\u221a(1+T\u00b2/\u03c3\u00b2) < 1 for 0 \u2264 T < T_crit(\u03c3) = \u03c3\u221a(1/(1-\u03b7)\u00b2 - 1). Applies on low band |\u03be| < T_crit only (not uniform on \u211d).",
+      "statement_preview": "theorem low_band_contraction_threshold {\u03c3 \u03b7 T : \u211d} (h\u03c3 : 0 < \u03c3) (h\u03b70 : 0 < \u03b7) (h\u03b71 : \u03b7 < 1) (hT0 : 0 \u2264 T) (hTlt : T < \u03c3 * Real.sqrt (1 / (1 - \u03b7) ^ 2 - 1)) : 0 < \u03c3 * Real.sqrt (1 / (1 - \u03b7) ^ 2 - 1) \u2227 (1 - \u03b7) * Real.sqrt (1 + T ^ 2 / \u03c3 ^ 2) <",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.truncation_commutator_exact",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 18,
+      "class": "B",
+      "semantic_note": "Exact algebraic commutator identity \u03c7*f - P(\u03c7*f) = \u03c7*b + (\u03c7*(Pf) - P(\u03c7*f)) for any operator P and f - Pf = b.",
+      "statement_preview": "theorem truncation_commutator_exact (P : (\u211d \u2192 \u211d) \u2192 (\u211d \u2192 \u211d)) (\u03c7 f b : \u211d \u2192 \u211d) (heq : \u2200 t : \u211d, f t - P f t = b t) (t : \u211d) : \u03c7 t * f t - P (fun s => \u03c7 s * f s) t = \u03c7 t * b t + (\u03c7 t * P f t - P (fun s => \u03c7 s * f s) t) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.causal_boundary_support_zero",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 28,
+      "class": "A",
+      "semantic_note": "General operator causality theorem: R_U(t) = 0 for all t \u2264 U whenever P is causal and \u03c7(s) = 1 for s \u2264 U.",
+      "statement_preview": "theorem causal_boundary_support_zero (P : (\u211d \u2192 \u211d) \u2192 (\u211d \u2192 \u211d)) (\u03c7 f : \u211d \u2192 \u211d) (U : \u211d) (hcausal : \u2200 (g\u2081 g\u2082 : \u211d \u2192 \u211d) (t : \u211d), (\u2200 s \u2264 t, g\u2081 s = g\u2082 s) \u2192 P g\u2081 t = P g\u2082 t) (h\u03c7_one : \u2200 s \u2264 U, \u03c7 s = 1) {t : \u211d} (ht : t \u2264 U) : \u03c7 t * P f t - P (fun s => ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.boundary_exterior_kernel_bound",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 42,
+      "class": "A",
+      "semantic_note": "Genuine Mathlib intervalIntegral Cauchy-Schwarz proof (\u222b_0^{U+1} e^{-\u03c3(t-v)}|h(v)|dv)\u00b2 \u2264 (e^{-2\u03c3(t-U-1)}/(2\u03c3)) \u222b_0^{U+1} h(v)\u00b2 dv for any ContinuousOn h (Set.Icc 0 (U+1)).",
+      "statement_preview": "theorem boundary_exterior_kernel_bound {h : \u211d \u2192 \u211d} {\u03c3 U t : \u211d} (h\u03c3 : 0 < \u03c3) (hU : 0 \u2264 U + 1) (ht : U + 1 \u2264 t) (hh : ContinuousOn h (Set.Icc 0 (U + 1))) : (\u222b v in (0 : \u211d)..(U + 1), Real.exp (-\u03c3 * (t - v)) * |h v|) ^ 2 \u2264 (Real.exp (-2 * \u03c3 * (",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.quantitative_boundary_instability_integral",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 133,
+      "class": "F",
+      "semantic_note": "Genuine MeasureTheory.integral over Set.Ioi U proving 2(\u03b2-\u03c3) b_abs\u00b2 e^{2(\u03b2-\u03c3)U} \u2264 normSq_R. Conditional on tail Cauchy-Schwarz hypothesis hcs (no off-axis zero claimed).",
+      "statement_preview": "theorem quantitative_boundary_instability_integral {\u03b2 \u03c3 U b_abs normSq_R : \u211d} (h\u03b2\u03c3 : \u03c3 < \u03b2) (hb : 0 \u2264 b_abs) (hR : 0 \u2264 normSq_R) (hcs : b_abs \u2264 Real.sqrt normSq_R * Real.sqrt (\u222b t in Set.Ioi U, Real.exp (-2 * (\u03b2 - \u03c3) * t))) : 2 * (\u03b2 - \u03c3) * ",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.subexp_boundary_excludes_off_axis_zero",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 165,
+      "class": "F",
+      "semantic_note": "Conditional contradiction excluding any \u03b2 > \u03c3 from an exponential lower bound plus the unproved subexponential boundary producer \u2200 \u03b4 > 0, R_U \u2264 C e^{\u03b4U}.",
+      "statement_preview": "theorem subexp_boundary_excludes_off_axis_zero {\u03b2 \u03c3 c U0 : \u211d} (h\u03b2\u03c3 : \u03c3 < \u03b2) (hc : 0 < c) (Rnorm : \u211d \u2192 \u211d) (hlower : \u2200 U > U0, c * Real.exp ((\u03b2 - \u03c3) * U) \u2264 Rnorm U) (hprod : \u2200 \u03b4 > 0, \u2203 C > 0, \u2200 U > U0, Rnorm U \u2264 C * Real.exp (\u03b4 * U)) : False ",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.ptatg_xxxviii_final_rh_reduction",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 198,
+      "class": "F",
+      "semantic_note": "Conditional final RH reduction: strip + symmetry (s \u21a6 1-s) + unproved hno_right \u21d2 Re \u03c1 = 1/2.",
+      "statement_preview": "theorem ptatg_xxxviii_final_rh_reduction (isZero : \u2102 \u2192 Prop) (hstrip : \u2200 \u03c1, isZero \u03c1 \u2192 0 < \u03c1.re \u2227 \u03c1.re < 1) (hsym : \u2200 \u03c1, isZero \u03c1 \u2192 isZero (1 - \u03c1)) (hno_right : \u2200 \u03c1, isZero \u03c1 \u2192 \u00ac((1 : \u211d) / 2 < \u03c1.re \u2227 \u03c1.re < 1)) : \u2200 \u03c1, isZero \u03c1 \u2192 \u03c1.re = (1 :",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.BoundaryClosure.ptatg_i_xxxviii_standalone_rh_remains_open",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGBoundaryClosure",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGBoundaryClosure.lean",
+      "line": 240,
+      "class": "E",
+      "semantic_note": "Honesty ledger invariant (decide) asserting unconditional_boundary_producer and standalone_casu_casu_ptatg_rh remain openUnconditional.",
+      "statement_preview": "theorem ptatg_i_xxxviii_standalone_rh_remains_open : currentFinalLedger.unconditional_boundary_producer = .openUnconditional \u2227 currentFinalLedger.standalone_casu_casu_ptatg_rh = .openUnconditional \u2227 currentFinalLedger.standalone_casu_casu_p",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.FinalClosureRoot.ptatg_final_consolidated_honesty",
+      "suite": "PTATG XXXIV-XXXVIII",
+      "module": "PTATGFinalClosureConsolidated",
+      "file": "data/ptatg-xxxiv-xxxviii/PTATGFinalClosureConsolidated.lean",
+      "line": 12,
+      "class": "E",
+      "semantic_note": "Consolidated PTATG I-XXXVIII honesty invariant (decide) binding openUnconditional status.",
+      "statement_preview": "theorem ptatg_final_consolidated_honesty : PTATG.BoundaryClosure.currentFinalLedger.unconditional_boundary_producer = .openUnconditional \u2227 PTATG.BoundaryClosure.currentFinalLedger.standalone_casu_casu_ptatg_rh = .openUnconditional := by",
       "has_open_hypothesis": true
     }
   ]

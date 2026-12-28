@@ -224,6 +224,83 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
         "E",
         "Honesty ledger invariant (decide) asserting unconditional_delay_stability_producer and standalone_casu_casu_ptatg_rh remain openUnconditional.",
     ),
+    # PTATG XXXIV-XXXVIII — complete PTATG I-XXXVIII formulation (4 modules, 19 theorems)
+    "PTATG.RenewalAndPair.ln2_div_ln3_irrational": (
+        "A",
+        "Unconditional irrationality proof ln 2 / ln 3 ∉ ℚ via Real.exp and unique parity of 2^q = 3^p (Nat.Prime.dvd_of_dvd_pow).",
+    ),
+    "PTATG.RenewalAndPair.majorant_dominates_signed": (
+        "A",
+        "Unconditional pointwise dominance |g(t)| ≤ G(t) for ALL causal delay solutions with minimum lag ln 2, proved by induction on t < k * ln 2.",
+    ),
+    "PTATG.RenewalAndPair.pair_diff_split_exact": (
+        "B",
+        "Exact algebraic split of consecutive signed terms (2m, 2m+1) into weight-difference and lag-difference terms (ring).",
+    ),
+    "PTATG.RenewalAndPair.pair_weight_diff_mvt_bound": (
+        "A",
+        "Genuine Mean Value Theorem proof (exists_hasDerivAt_eq_slope) yielding 0 ≤ (2m)^{-σ} - (2m+1)^{-σ} ≤ σ(2m)^{-σ-1} for all m ≥ 1, σ > 0.",
+    ),
+    "PTATG.RenewalAndPair.pair_delay_le_inv_two_m": (
+        "A",
+        "Exact logarithmic lag bound ln((2m+1)/(2m)) ≤ 1/(2m) for all m ≥ 1 via Real.log_le_sub_one_of_pos.",
+    ),
+    "PTATG.RenewalAndPair.pair_tail_sum_bound": (
+        "A",
+        "Unconditional finite telescoping bound ∑_{k<K} [(2(M+k))^{-σ} - (2(M+k)+1)^{-σ}] ≤ (2M)^{-σ} - (2(M+K))^{-σ} for ALL M ≥ 1, K : ℕ, σ > 0.",
+    ),
+    "PTATG.RenewalAndPair.renewal_mean_delay_term_pos": (
+        "B",
+        "Positivity of each renewal mean-delay summand (ln n) * n^{-(1+r)} > 0 for all n ≥ 2, r : ℝ.",
+    ),
+    "PTATG.ContinuousPairAndBand.evenKernel_bounds": (
+        "B",
+        "Unconditional pointwise bound 0 ≤ K_σ^{even}(u) ≤ e^{-σu} for ALL σ, u : ℝ.",
+    ),
+    "PTATG.ContinuousPairAndBand.continuous_pair_ftc_exact": (
+        "A",
+        "Genuine Mathlib intervalIntegral FTC proof ∫_{ln(2m)}^{ln(2m+1)} e^{-σu}(σf(t-u)+f'(t-u)) du = (2m)^{-σ}f(t-ln(2m)) - (2m+1)^{-σ}f(t-ln(2m+1)) for ALL C¹ f, t, σ : ℝ, m ≥ 1.",
+    ),
+    "PTATG.ContinuousPairAndBand.even_kernel_interval_integral_exact": (
+        "A",
+        "Genuine Mathlib intervalIntegral block evaluation ∫_{ln(2m)}^{ln(2m+1)} e^{-σu} du = ((2m)^{-σ} - (2m+1)^{-σ})/σ for all σ > 0, m ≥ 1.",
+    ),
+    "PTATG.ContinuousPairAndBand.low_band_contraction_threshold": (
+        "A",
+        "Exact unconditional low-band contraction q_σ(T) = (1-η)√(1+T²/σ²) < 1 for 0 ≤ T < T_crit(σ) = σ√(1/(1-η)² - 1). Applies on low band |ξ| < T_crit only (not uniform on ℝ).",
+    ),
+    "PTATG.BoundaryClosure.truncation_commutator_exact": (
+        "B",
+        "Exact algebraic commutator identity χ*f - P(χ*f) = χ*b + (χ*(Pf) - P(χ*f)) for any operator P and f - Pf = b.",
+    ),
+    "PTATG.BoundaryClosure.causal_boundary_support_zero": (
+        "A",
+        "General operator causality theorem: R_U(t) = 0 for all t ≤ U whenever P is causal and χ(s) = 1 for s ≤ U.",
+    ),
+    "PTATG.BoundaryClosure.boundary_exterior_kernel_bound": (
+        "A",
+        "Genuine Mathlib intervalIntegral Cauchy-Schwarz proof (∫_0^{U+1} e^{-σ(t-v)}|h(v)|dv)² ≤ (e^{-2σ(t-U-1)}/(2σ)) ∫_0^{U+1} h(v)² dv for any ContinuousOn h (Set.Icc 0 (U+1)).",
+    ),
+    "PTATG.BoundaryClosure.quantitative_boundary_instability_integral": (
+        "F",
+        "Genuine MeasureTheory.integral over Set.Ioi U proving 2(β-σ) b_abs² e^{2(β-σ)U} ≤ normSq_R. Conditional on tail Cauchy-Schwarz hypothesis hcs (no off-axis zero claimed).",
+    ),
+    "PTATG.BoundaryClosure.subexp_boundary_excludes_off_axis_zero": (
+        "F",
+        "Conditional contradiction excluding any β > σ from an exponential lower bound plus the unproved subexponential boundary producer ∀ δ > 0, R_U ≤ C e^{δU}.",
+    ),
+    "PTATG.BoundaryClosure.ptatg_xxxviii_final_rh_reduction": (
+        "F",
+        "Conditional final RH reduction: strip + symmetry (s ↦ 1-s) + unproved hno_right ⇒ Re ρ = 1/2.",
+    ),
+    "PTATG.BoundaryClosure.ptatg_i_xxxviii_standalone_rh_remains_open": (
+        "E",
+        "Honesty ledger invariant (decide) asserting unconditional_boundary_producer and standalone_casu_casu_ptatg_rh remain openUnconditional.",
+    ),
+    "PTATG.FinalClosureRoot.ptatg_final_consolidated_honesty": (
+        "E",
+        "Consolidated PTATG I-XXXVIII honesty invariant (decide) binding openUnconditional status.",
+    ),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -288,6 +365,7 @@ def main() -> None:
         ("V56-V70 & PTATG IX-X", ROOT / "data/v56-v60/V56_V60_NANODA_REPORT.json", ROOT / "data/v56-v60/formal", "theorems"),
         ("PTATG XI-XXXII", ROOT / "data/ptatg-xi-xxxii/PTATG_XI_XXXII_NANODA_REPORT.json", ROOT / "data/ptatg-xi-xxxii", "theorems"),
         ("PTATG XXXIII", ROOT / "data/ptatg-xxxiii/PTATG_XXXIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiii", "theorems"),
+        ("PTATG XXXIV-XXXVIII", ROOT / "data/ptatg-xxxiv-xxxviii/PTATG_XXXIV_XXXVIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiv-xxxviii", "theorems"),
     ]
 
     all_records = []
@@ -357,8 +435,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 194, f"Expected 194 theorems, got {len(all_records)}"
-    assert len(module_dag) == 56, f"Expected 56 modules, got {len(module_dag)}"
+    assert len(all_records) == 213, f"Expected 213 theorems, got {len(all_records)}"
+    assert len(module_dag) == 60, f"Expected 60 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -388,7 +466,7 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_json = {
         "schema_version": "1.0.0",
-        "generated_utc": "2026-12-28T10:40:00Z",
+        "generated_utc": "2026-12-28T11:10:00Z",
         "human_authors": ["Carmen Casu", "Lino Philipp Casu"],
         "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
         "total_modules": len(module_dag),
@@ -405,11 +483,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 186 Dual-Nanoda Theorems (55 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 213 Dual-Nanoda Theorems (60 Lean 4.35.0-rc4 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 186 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 55 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 213 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 60 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -444,7 +522,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 186-Theorem Classification Table",
+        "## Full 213-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

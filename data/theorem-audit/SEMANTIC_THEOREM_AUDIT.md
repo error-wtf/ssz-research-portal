@@ -1,19 +1,19 @@
-# Semantic Theorem Audit — All 186 Dual-Nanoda Theorems (55 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 213 Dual-Nanoda Theorems (60 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 186 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 55 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 213 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 60 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 36 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 99 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 46 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 103 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
-| **E** | 13 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
-| **F** | 6 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
+| **E** | 15 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
+| **F** | 9 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
 
 ## Breakdown by Suite
 
@@ -24,6 +24,7 @@
 | V56-V70 & PTATG IX-X | 12 | 60 | 11 | 7 | 5 | 3 | **98** |
 | PTATG XI-XXXII | 13 | 14 | 3 | 0 | 2 | 2 | **34** |
 | PTATG XXXIII | 6 | 0 | 0 | 0 | 1 | 1 | **8** |
+| PTATG XXXIV-XXXVIII | 10 | 4 | 0 | 0 | 2 | 3 | **19** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -48,7 +49,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 186-Theorem Classification Table
+## Full 213-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -246,3 +247,22 @@
 | **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:280` | `PTATG.DelayAndIntegrals.integral_cauchy_schwarz_weighted` | Genuine Mathlib intervalIntegral weighted Cauchy-Schwarz inequality proved via nonnegative quadratic discriminant for any ContinuousOn g (Set.Icc 0 U). |
 | **F** | PTATG XXXIII | `PTATGDelayAndIntegrals:361` | `PTATG.DelayAndIntegrals.ptatg_xxxii_integral_off_axis_lower_bound` | Genuine integral derivation of PTATG XXXII off-axis lower bound directly on J_σ(U) = ∫_0^U g(u)^2 exp(2(1-σ)u) du. Still conditional on the tail hypothesis h_abs/2 ≤ (∫_{Ioi U} e^{-βt})(∫_0^U |g|e^u); full Volterra integral k*g=h and ĥ(z_ρ) limit remain to be formalized. |
 | **E** | PTATG XXXIII | `PTATGDelayAndIntegrals:423` | `PTATG.DelayAndIntegrals.ptatg_xxxiii_stability_and_rh_remain_open` | Honesty ledger invariant (decide) asserting unconditional_delay_stability_producer and standalone_casu_casu_ptatg_rh remain openUnconditional. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:15` | `PTATG.RenewalAndPair.ln2_div_ln3_irrational` | Unconditional irrationality proof ln 2 / ln 3 ∉ ℚ via Real.exp and unique parity of 2^q = 3^p (Nat.Prime.dvd_of_dvd_pow). |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:47` | `PTATG.RenewalAndPair.majorant_dominates_signed` | Unconditional pointwise dominance |g(t)| ≤ G(t) for ALL causal delay solutions with minimum lag ln 2, proved by induction on t < k * ln 2. |
+| **B** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:91` | `PTATG.RenewalAndPair.pair_diff_split_exact` | Exact algebraic split of consecutive signed terms (2m, 2m+1) into weight-difference and lag-difference terms (ring). |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:102` | `PTATG.RenewalAndPair.pair_weight_diff_mvt_bound` | Genuine Mean Value Theorem proof (exists_hasDerivAt_eq_slope) yielding 0 ≤ (2m)^{-σ} - (2m+1)^{-σ} ≤ σ(2m)^{-σ-1} for all m ≥ 1, σ > 0. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:132` | `PTATG.RenewalAndPair.pair_delay_le_inv_two_m` | Exact logarithmic lag bound ln((2m+1)/(2m)) ≤ 1/(2m) for all m ≥ 1 via Real.log_le_sub_one_of_pos. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:143` | `PTATG.RenewalAndPair.pair_tail_sum_bound` | Unconditional finite telescoping bound ∑_{k<K} [(2(M+k))^{-σ} - (2(M+k)+1)^{-σ}] ≤ (2M)^{-σ} - (2(M+K))^{-σ} for ALL M ≥ 1, K : ℕ, σ > 0. |
+| **B** | PTATG XXXIV-XXXVIII | `PTATGRenewalAndPair:160` | `PTATG.RenewalAndPair.renewal_mean_delay_term_pos` | Positivity of each renewal mean-delay summand (ln n) * n^{-(1+r)} > 0 for all n ≥ 2, r : ℝ. |
+| **B** | PTATG XXXIV-XXXVIII | `PTATGContinuousPairAndBand:18` | `PTATG.ContinuousPairAndBand.evenKernel_bounds` | Unconditional pointwise bound 0 ≤ K_σ^{even}(u) ≤ e^{-σu} for ALL σ, u : ℝ. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGContinuousPairAndBand:29` | `PTATG.ContinuousPairAndBand.continuous_pair_ftc_exact` | Genuine Mathlib intervalIntegral FTC proof ∫_{ln(2m)}^{ln(2m+1)} e^{-σu}(σf(t-u)+f'(t-u)) du = (2m)^{-σ}f(t-ln(2m)) - (2m+1)^{-σ}f(t-ln(2m+1)) for ALL C¹ f, t, σ : ℝ, m ≥ 1. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGContinuousPairAndBand:74` | `PTATG.ContinuousPairAndBand.even_kernel_interval_integral_exact` | Genuine Mathlib intervalIntegral block evaluation ∫_{ln(2m)}^{ln(2m+1)} e^{-σu} du = ((2m)^{-σ} - (2m+1)^{-σ})/σ for all σ > 0, m ≥ 1. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGContinuousPairAndBand:104` | `PTATG.ContinuousPairAndBand.low_band_contraction_threshold` | Exact unconditional low-band contraction q_σ(T) = (1-η)√(1+T²/σ²) < 1 for 0 ≤ T < T_crit(σ) = σ√(1/(1-η)² - 1). Applies on low band |ξ| < T_crit only (not uniform on ℝ). |
+| **B** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:18` | `PTATG.BoundaryClosure.truncation_commutator_exact` | Exact algebraic commutator identity χ*f - P(χ*f) = χ*b + (χ*(Pf) - P(χ*f)) for any operator P and f - Pf = b. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:28` | `PTATG.BoundaryClosure.causal_boundary_support_zero` | General operator causality theorem: R_U(t) = 0 for all t ≤ U whenever P is causal and χ(s) = 1 for s ≤ U. |
+| **A** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:42` | `PTATG.BoundaryClosure.boundary_exterior_kernel_bound` | Genuine Mathlib intervalIntegral Cauchy-Schwarz proof (∫_0^{U+1} e^{-σ(t-v)}|h(v)|dv)² ≤ (e^{-2σ(t-U-1)}/(2σ)) ∫_0^{U+1} h(v)² dv for any ContinuousOn h (Set.Icc 0 (U+1)). |
+| **F** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:133` | `PTATG.BoundaryClosure.quantitative_boundary_instability_integral` | Genuine MeasureTheory.integral over Set.Ioi U proving 2(β-σ) b_abs² e^{2(β-σ)U} ≤ normSq_R. Conditional on tail Cauchy-Schwarz hypothesis hcs (no off-axis zero claimed). |
+| **F** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:165` | `PTATG.BoundaryClosure.subexp_boundary_excludes_off_axis_zero` | Conditional contradiction excluding any β > σ from an exponential lower bound plus the unproved subexponential boundary producer ∀ δ > 0, R_U ≤ C e^{δU}. |
+| **F** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:198` | `PTATG.BoundaryClosure.ptatg_xxxviii_final_rh_reduction` | Conditional final RH reduction: strip + symmetry (s ↦ 1-s) + unproved hno_right ⇒ Re ρ = 1/2. |
+| **E** | PTATG XXXIV-XXXVIII | `PTATGBoundaryClosure:240` | `PTATG.BoundaryClosure.ptatg_i_xxxviii_standalone_rh_remains_open` | Honesty ledger invariant (decide) asserting unconditional_boundary_producer and standalone_casu_casu_ptatg_rh remain openUnconditional. |
+| **E** | PTATG XXXIV-XXXVIII | `PTATGFinalClosureConsolidated:12` | `PTATG.FinalClosureRoot.ptatg_final_consolidated_honesty` | Consolidated PTATG I-XXXVIII honesty invariant (decide) binding openUnconditional status. |

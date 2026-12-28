@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T01:58:00.438500+00:00",
+  "note": "Initial Phase 1 skeleton with verified evidence links; downstream phases will expand, independently re-verify, and update statuses.",
+  "allowed_status_classes": [
+    "ANALYTICALLY_DERIVED",
+    "FORMALLY_VERIFIED",
+    "NUMERICALLY_REPRODUCED",
+    "REFERENCE_COMPATIBLE",
+    "EMPIRICALLY_VALIDATED",
+    "DATASET_CONDITIONAL",
+    "HISTORICAL",
+    "SUPERSEDED",
+    "CONTAMINATED",
+    "UNVERIFIED",
+    "OPEN",
+    "FALSIFIED_WITHIN_SCOPE"
+  ],
+  "claim_count": 22,
+  "status_counts": {
+    "ANALYTICALLY_DERIVED": 1,
+    "CONTAMINATED": 1,
+    "DATASET_CONDITIONAL": 3,
+    "FALSIFIED_WITHIN_SCOPE": 3,
+    "FORMALLY_VERIFIED": 4,
+    "HISTORICAL": 1,
+    "NUMERICALLY_REPRODUCED": 1,
+    "OPEN": 2,
+    "REFERENCE_COMPATIBLE": 1,
+    "SUPERSEDED": 2,
+    "UNVERIFIED": 3
+  },
+  "claims": [
+    {
+      "id": "CLM-SSZ-P0-CENTRE",
+      "domain": "Static Metric / P0",
+      "statement": "The canonical static areal metric A=D^2, B=D^-2 with Xi_strong=1-exp(-phi/x) is NOT regular at r=0 (A->1/4, R~3/(2r^2), K~9/(4r^4)).",
+      "status": "ANALYTICALLY_DERIVED",
+      "evidence": [
+        "ssz-research-portal/CANONICAL_LOCK.json",
+        "ssz-research-portal/CONFLICT_REPORT.md"
+      ],
+      "notes": "Supersedes legacy flat-centre / globally singularity-free claims; to be symbolically re-checked in Phase 2."
+    },
+    {
+      "id": "CLM-SSZ-LEGACY-FLAT-CENTRE",
+      "domain": "Static Metric / Legacy",
+      "statement": "Legacy claim that the φ-based static SSZ metric is globally singularity-free with a regular/flat centre.",
+      "status": "SUPERSEDED",
+      "evidence": [
+        "ssz-full-metric/README.md",
+        "ssz-research-portal/CANONICAL_LOCK.json"
+      ],
+      "notes": "Explicitly overridden by P0-2026.08."
+    },
+    {
+      "id": "CLM-SSZ-PPN-AREAL-CONFLICT",
+      "domain": "Static Metric / PPN",
+      "statement": "The areal portal weak-field metric A=(1+m/r)^-2, B=1/A gives PPN (β,γ)=(5/2, 1) and perihelion factor 1/2 (NOT β=γ=1).",
+      "status": "FORMALLY_VERIFIED",
+      "evidence": [
+        "ssz-v36-arbeit/test-v32/V32Metric.lean",
+        "ssz-v36-arbeit/beweise/docs/ssz-v32/README.md"
+      ],
+      "notes": "Directly conflicts with ssz-research-portal/data/provenance.json claiming β=γ=1 for the weak branch. Isotropic M1 coupling gives (1,1) only conditionally on V31 y=-w+O(w^5)."
+    },
+    {
+      "id": "CLM-SSZ-BLEND-SPEC",
+      "domain": "Static Metric / Blend",
+      "statement": "Operational blend zone [1.8, 2.2] r_s matches C2 continuity across endpoints (note: segcalc xi.py uses zero-slope quintic smoothstep while P0 lock specifies derivative-matched quintic Hermite; other repos use [80,120] or [90,110] r_s).",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "ssz-research-portal/CANONICAL_LOCK.json",
+        "segmented-calculation-suite/segcalc/methods/xi.py:73-132",
+        "ssz-trajectories/README.md"
+      ],
+      "notes": "Pending Phase 2 algebraic re-verification of both blend formulas and endpoint derivatives."
+    },
+    {
+      "id": "CLM-SSZ-P5-VELOCITY-BRANCHES",
+      "domain": "P5 Horndeski",
+      "statement": "Historical P5 fast velocity branches (15.7x, 31.6x) and TRUE_FULL_CLOSURE_PASS as a current physical certification.",
+      "status": "CONTAMINATED",
+      "evidence": [
+        "SSZ-FORENSIC-V1/ERRATA_STATUS_20261123.md",
+        "SSZ_FULL_CLOSURE/README.md"
+      ],
+      "notes": "C6 used G4,phi instead of G4,phi_phi (off-shell max|E_tt|≈1.91e-3); c2 fix moves root 15.70->0.64. Withdrawn as physical discovery."
+    },
+    {
+      "id": "CLM-SSZ-DMIN-RMIN",
+      "domain": "P5 / Metric Interpretation",
+      "statement": "D_min ≈ 0.555 acts as a physical minimum spatial radius r_min > 0.",
+      "status": "SUPERSEDED",
+      "evidence": [
+        "SSZ-FORENSIC-V1/ERRATA_STATUS_20261123.md §1"
+      ],
+      "notes": "Clarified 2026-11-22: D(r_s)≈0.555 is a clock ratio, not a derived spatial inner boundary."
+    },
+    {
+      "id": "CLM-SSZ-M0-T06",
+      "domain": "Variational Field Theory M0",
+      "statement": "M0 quartic positive infimum target T06 under Mathlib ContDiff ℝ ⊤ (analytic) compactly supported test functions.",
+      "status": "FALSIFIED_WITHIN_SCOPE",
+      "evidence": [
+        "ssz-v36-arbeit/beweise/docs/ssz-v27/README.md",
+        "beweise-repo/forschung/abdeckung/ANALYTIC_TARGETS_STATUS.md"
+      ],
+      "notes": "Analytic compact-support test functions vanish identically on ℝ³; formal refutation B02_widerlegung.lean."
+    },
+    {
+      "id": "CLM-SSZ-M1-T01-T08",
+      "domain": "Variational Field Theory M1",
+      "statement": "Corrected C^∞ quartic model M1 targets T01–T08 are proved with standard axioms and Nanoda verification.",
+      "status": "FORMALLY_VERIFIED",
+      "evidence": [
+        "beweise-repo/forschung/belege/quittung.json",
+        "beweise-repo/forschung/abdeckung/ANALYTIC_TARGETS_STATUS.json"
+      ],
+      "notes": "STRENG_NANODA in 2026-12-21 replay (Lean v4.35.0-rc4, propext/Classical.choice/Quot.sound). Physical coupling to spacetime remains an analytic assumption."
+    },
+    {
+      "id": "CLM-SSZ-M1-T09",
+      "domain": "Variational Field Theory M1",
+      "statement": "M1 FinitePlateauTarget (T09).",
+      "status": "OPEN",
+      "evidence": [
+        "beweise-repo/README.md:72",
+        "beweise-repo/forschung/abdeckung/ANALYTIC_TARGETS_STATUS.json"
+      ],
+      "notes": "Reduced in T09_Vorarbeiten outside central replay to a single gravitational field bound; still OPEN."
+    },
+    {
+      "id": "CLM-SSZ-V33-BARRIER",
+      "domain": "Critical Vacuum Branch V33",
+      "statement": "Under the V33 radial flow ODE and finite quadratic energy assumption, q < 2/3 holds globally.",
+      "status": "FORMALLY_VERIFIED",
+      "evidence": [
+        "ssz-v36-arbeit/test-v33/V33Flow.lean",
+        "ssz-v36-arbeit/beweise/docs/ssz-v33/README.md"
+      ],
+      "notes": "Conditional on ODE and finite-energy premise; existence of critical branch remains OPEN."
+    },
+    {
+      "id": "CLM-SSZ-V34-V35-ORBITS",
+      "domain": "Critical Vacuum Branch V34–V35",
+      "statement": "On an assumed critical branch, F>0, unique photon ring q=1/2, and unique ISCO exist (Lean); numerically R_ph/μ≈2.367885, R_ISCO/μ≈5.895111, Λ/Ω≈0.530687, L*≈2.712474.",
+      "status": "NUMERICALLY_REPRODUCED",
+      "evidence": [
+        "ssz-v36-arbeit/test-v34/V34Orbit.lean",
+        "ssz-v36-arbeit/test-v35/V35Stability.lean",
+        "ssz-v36-arbeit/beweise/docs/ssz-v35/README.md"
+      ],
+      "notes": "Algebraic/ODE uniqueness is FORMALLY_VERIFIED conditionally; floating-point orbit values are non-interval-certified and NOT empirical measurements."
+    },
+    {
+      "id": "CLM-SSZ-SPEC-LEAVER",
+      "domain": "Spectroscopy Bridge",
+      "statement": "Leaver CF reproduces Berti Schwarzschild QNM fundamental mode (l=2,n=0) to ~2.1e-5 (0.37365-0.08895i vs 0.37367-0.08896i).",
+      "status": "REFERENCE_COMPATIBLE",
+      "evidence": [
+        "SSZ-Spectroscopy-Bridge/README.md"
+      ],
+      "notes": "Standard GR reference check only; G182/G183 NOT PASS, G161/G190 BLOCKED."
+    },
+    {
+      "id": "CLM-SSZ-LIGO-GW240925",
+      "domain": "Gravitational Waves",
+      "statement": "Extreme L1 SSZ-SNR metric in 20–100 Hz for GW240925 indicates physical SSZ signature.",
+      "status": "FALSIFIED_WITHIN_SCOPE",
+      "evidence": [
+        "ssz-ligo-tests/README.md"
+      ],
+      "notes": "Off-source background mean equals trigger value; explicitly DQ-blocked (READY_FOR_REAL_LIGO_SSZ_CLAIM: NO)."
+    },
+    {
+      "id": "CLM-SSZ-G79-FIT",
+      "domain": "Astrophysics / G79.29+0.46",
+      "statement": "Empirical SSZ validation on G79.29+0.46 temperature profile.",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "g79-cygnus-tests/data/DATA_SOURCES.md",
+        "ssz-paper-plots/data/DATA_README.md"
+      ],
+      "notes": "Primary citation Di Francesco 2010 ApJ 719, 451 is a Taurus Molecular Cloud paper; DATA_SOURCES.md warns 'Verification needed!'."
+    },
+    {
+      "id": "CLM-SSZ-JIF-BURST",
+      "domain": "JIF Bounded Physical Fusion",
+      "statement": "Target-blind burst-to-radio forward model results in ssz-jif-forward-lab / bounded-physical-fusion.",
+      "status": "DATASET_CONDITIONAL",
+      "evidence": [
+        "ssz-jif-forward-lab/README.md",
+        "ssz-jif-bounded-physical-fusion/README.md"
+      ],
+      "notes": "Explicitly documented as retrospective development snapshots, not prospective empirical confirmation."
+    },
+    {
+      "id": "CLM-SSZ-LENSING-FALLBACK",
+      "domain": "Gravitational Lensing",
+      "statement": "SSZ-Lensing tests on B1938+666 and Q2237+0305.",
+      "status": "DATASET_CONDITIONAL",
+      "evidence": [
+        "ssz-lensing/data/fallback/B1938+666/provenance.md",
+        "ssz-lensing/data/fallback/Q2237+0305/provenance.md"
+      ],
+      "notes": "Uses literature-compiled fallback CSVs, not raw telescope imaging."
+    },
+    {
+      "id": "CLM-SSZ-SCHUMANN",
+      "domain": "Schumann Resonances",
+      "statement": "SSZ analysis of Sierra Nevada ELF Schumann resonance data.",
+      "status": "DATASET_CONDITIONAL",
+      "evidence": [
+        "ssz-schumann/data/schumann/DATA_SOURCES.md"
+      ],
+      "notes": "Raw 26.5 GB Zenodo dataset not bundled; local repo contains sample/realistic CSVs."
+    },
+    {
+      "id": "CLM-SSZ-METRIK-V3-DEC",
+      "domain": "SSZ_METRIK_UPGRADE V3",
+      "statement": "Constructive anisotropic effective mass density benchmark V3 exhibits regularity/PPN/NEC/WEC while violating DEC in transition.",
+      "status": "HISTORICAL",
+      "evidence": [
+        "/home/error/SSZ_METRIK_UPGRADE/README.md"
+      ],
+      "notes": "Explicitly NOT derived from SSZ segment postulates."
+    },
+    {
+      "id": "CLM-RH-STANDALONE",
+      "domain": "Riemann Hypothesis (Standalone)",
+      "statement": "Unconditional standalone proof of the Riemann Hypothesis by Carmen & Lino Casu (PTATG / Green V4–V11 / Volterra).",
+      "status": "OPEN",
+      "evidence": [
+        "beweise-repo/README.md:15",
+        "beweise-repo/PRIORITY_AND_ORIGINALITY.md"
+      ],
+      "notes": "792 standalone Mathlib-only supporting theorems documented across V6–V9+B1–B10, plus untracked v10/v11-b11; full standalone RH proof remains strictly OPEN."
+    },
+    {
+      "id": "CLM-RH-HYBRID-55E7C15",
+      "domain": "Riemann Hypothesis (Hybrid)",
+      "statement": "HybridB4.hybrid_riemannHypothesis : RiemannHypothesis compiles in Lean v4.35.0 on top of external grh-compact@72fead1.",
+      "status": "FORMALLY_VERIFIED",
+      "evidence": [
+        "beweise-repo/docs/rh-green-v11-b4/hybrid/README.md",
+        "beweise-repo/docs/rh-green-v11-b4/hybrid/HybridAdapter18480.lean:184"
+      ],
+      "notes": "Strictly labeled HYBRID (external dependency on Alpöge/Sernau grh-compact@72fead1). NOT a standalone original proof."
+    },
+    {
+      "id": "CLM-RH-SCALAR-GREEN",
+      "domain": "Riemann Hypothesis (Countermodel)",
+      "statement": "Equality of positive scalar Green energies forces state matching / yields a contradiction proving RH.",
+      "status": "FALSIFIED_WITHIN_SCOPE",
+      "evidence": [
+        "beweise-repo/README.md:7,29",
+        "beweise-repo/docs/rh-green-v4/README.md"
+      ],
+      "notes": "Disproved by explicit Green V4/audit countermodels; disproves that proof step, not RH."
+    },
+    {
+      "id": "CLM-RH-PRIORITY-OPENAI-MATH",
+      "domain": "Provenance / Priority",
+      "statement": "Priority claim relative to external openai/math (2026-11-24 / 2026-12-11).",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "beweise-repo/RESEARCH_CHRONOLOGY.md §2",
+        "beweise-repo/OPENAI_MATH_COMPARISON.md"
+      ],
+      "notes": "Pre-2026-11-24 raw ChatGPT exports (conversations.json) are absent from repo; chronology relies only on verifiable commit/release timestamps."
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "buggy_expression": "df['source'].str.contains('S2', case=False, na=False) & df['source'].str.contains('S2[0-9]', case=False, na=False) == False",
+  "python_ast_precedence": "(contains('S2') & contains('S2[0-9]')) == False",
+  "fixed_regex_expression": "df['source'].str.contains('S2', case=False, na=False) & ~df['source'].str.contains('S2[0-9]', case=False, na=False)",
+  "exact_expression": "df['source'].str.strip().str.upper() == 'S2'",
+  "synthetic_edge_case_tests": [
+    {
+      "source": "S2",
+      "expected_is_S2": true,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": true,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "s2",
+      "expected_is_S2": true,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": true,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": " S2 ",
+      "expected_is_S2": true,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": true,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S20",
+      "expected_is_S2": false,
+      "buggy_match": false,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S21",
+      "expected_is_S2": false,
+      "buggy_match": false,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S29",
+      "expected_is_S2": false,
+      "buggy_match": false,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S200",
+      "expected_is_S2": false,
+      "buggy_match": false,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S2-star",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S2_alt",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S2A",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S2b",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "SS2",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "PSR_S2",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S1",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S8",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "3C279",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "3C273",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "PKS 1510-089",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "PSR_B1937+21",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S2 (pericenter)",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "M87",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "Sgr A*",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "S23",
+      "expected_is_S2": false,
+      "buggy_match": false,
+      "fixed_regex_match": false,
+      "exact_match": false,
+      "fixed_regex_false_positive": false,
+      "buggy_false_positive": false,
+      "buggy_false_negative": false
+    },
+    {
+      "source": "NGC 1277 S2",
+      "expected_is_S2": false,
+      "buggy_match": true,
+      "fixed_regex_match": true,
+      "exact_match": false,
+      "fixed_regex_false_positive": true,
+      "buggy_false_positive": true,
+      "buggy_false_negative": false
+    }
+  ],
+  "real_csv_source_tests": {
+    "total_unique_sources": 124,
+    "total_rows": 177,
+    "buggy_matches_unique": 120,
+    "buggy_matches_rows": 173,
+    "buggy_non_matches_sources": [
+      "S21 shorter period orbit",
+      "S23 long period orbit",
+      "S24 moderate eccentricity",
+      "S27 orbital parameters"
+    ],
+    "fixed_regex_matches_unique": 2,
+    "fixed_regex_matches_sources": [
+      "S2: z measured (2018 pericenter ~200 km/s/c); others: synthetic pericenter GR\u00d7SR",
+      "S2"
+    ],
+    "exact_matches_unique": 1,
+    "exact_matches_sources": [
+      "S2"
+    ],
+    "fixed_regex_extra_vs_exact_on_real_csv": [
+      "S2: z measured (2018 pericenter ~200 km/s/c); others: synthetic pericenter GR\u00d7SR"
+    ],
+    "summary": "On actual real_data_full.csv parent rows, fixed_regex matches S2 vs S20..S29 cleanly ONLY if no S2-star/SS2/S2A/PSR_S2 strings exist, whereas on synthetic edge cases fixed_regex produces false positives for S2-star, S2_alt, S2A, S2b, SS2, PSR_S2, 'S2 (pericenter)', 'NGC 1277 S2'. Exact match (== 'S2') or canonical ID whitelist is required."
+  },
+  "assertion_results": {
+    "buggy_mask_fails_real_csv": true,
+    "fixed_regex_fails_synthetic_edge_cases": true,
+    "exact_mask_passes_all_synthetic": true
+  }
+}

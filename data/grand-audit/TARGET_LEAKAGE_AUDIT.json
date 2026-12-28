@@ -1,0 +1,144 @@
+{
+  "verdict": "CONFIRMED_SEVERE_TARGET_LEAKAGE_AND_DATA_FABRICATION",
+  "summary": "Both headline paired-test results (66/67 = 98.5% and 46/47 = 97.9%) depend 100% on z_geom_hint. Removing z_geom_hint collapses both scores to 0/67 (0.0%) and 0/47 (0.0%). Furthermore, 47/47 rows of the advertised 'ESO Spectroscopy' dataset (data/real_data_emission_lines_clean.csv) are copied directly from real_data_full.csv (NOT ESO spectroscopy), with 43/47 corrupted by commit 37075636, 47/47 placed at bogus r_emit_m = 3*r_s, 22/47 containing keyboard-sequence dummy redshifts, and all 47 having z_geom_hint \u2248 0.620*z_obs (target leakage).",
+  "z_geom_hint_origins_427_rows_HEAD": {
+    "rows_0_to_8_in_b9c4a22_DELETED_in_a45ce0c": {
+      "count": 9,
+      "objects": [
+        "S2_SgrA*",
+        "S29_SgrA*",
+        "S38_SgrA*",
+        "S62_SgrA*",
+        "S4711_SgrA*",
+        "S4712_SgrA*",
+        "S4713_SgrA*",
+        "S4714_SgrA*",
+        "S4715_SgrA*"
+      ],
+      "formula": "Exact GR Schwarzschild pericenter redshift 1/sqrt(1 - r_s/r_p) - 1, where r_p = a*(1-e)",
+      "evidence": "zh / z_gr_p in [0.99859, 1.00005] across all 9 rows",
+      "leakage_type": "MODEL_COMPARISON_ASYMMETRY (SEG gets true GR pericenter redshift via z_geom_hint while GR baseline is evaluated at bogus r_emit = 3*r_s giving z_gr = 0.224745)"
+    },
+    "rows_9_to_55_and_66_in_b9c4a22_SOURCE_OF_ESO_47": {
+      "count": 48,
+      "in_HEAD_427": 48,
+      "in_clean_47": 47,
+      "formula": "Hand-typed / LLM-generated ~0.620 * z_obs (NOT 1/phi = 0.618034!)",
+      "evidence": "On the 47 clean rows: median(zh/z_obs) = 0.620253; 38/47 within 0.2% of 0.62 vs only 2/47 within 0.2% of 1/phi (0/47 within 0.01% of 1/phi). S12_SgrA* and S33_SgrA* share identical dummy z=0.0003456789012345 yet differ in zh (0.0002145 vs 0.0002144). Fails z_gr(r_p) by up to 9.32e6x (Cyg_X-1).",
+      "leakage_type": "DIRECT_TARGET_LEAKAGE (z_obs flows directly into z_geom_hint, which is then plugged verbatim into z_seg as z_grav_corrected)"
+    },
+    "rows_56_to_65_in_b9c4a22_nearby_stars": {
+      "count": 10,
+      "objects": [
+        "Vega",
+        "Sirius_A",
+        "Proxima_Cen",
+        "Alpha_Cen_A",
+        "Betelgeuse",
+        "Rigel",
+        "Spica",
+        "Antares",
+        "Polaris",
+        "Aldebaran"
+      ],
+      "formula": "Hardcoded 0.0 (or -0.0)",
+      "leakage_type": "BASELINE_SABOTAGE (z_geom_hint=0 trivially beats GR evaluated at bogus r_emit=3*r_s = 1-165 km for main-sequence stars/supergiants where z_gr=0.224745)"
+    },
+    "ned_continuum_added_in_2ca9129_zgeom_in_8ce7b98": {
+      "count": 284,
+      "m87_count": 278,
+      "m87_detail": "M_solar=6.5e9, r_emit_m=1.2e13 m = 0.6251*r_s (INSIDE EVENT HORIZON r_s=1.920e13 m!). calculate_z_geom_for_continuum.py used Newtonian GM/(r*c^2) = 0.799863 where exact GR is imaginary/undefined. z=0.0042 (cosmological).",
+      "sgra_count": 6,
+      "sgra_detail": "M_solar=4.15e6, r_emit_m=3.8e10 m = 3.1004*r_s, z=0.0, z_geom_hint = GM/(r*c^2) = 0.161268.",
+      "leakage_type": "UNPHYSICAL_RADIUS_INSIDE_HORIZON (M87) AND COSMOLOGICAL_VS_GRAVITATIONAL_CONFUSION"
+    },
+    "missing_z_geom_hint_in_HEAD": {
+      "count": 85,
+      "note": "No z_geom_hint; falls back to delta(M) formula."
+    }
+  },
+  "code_level_leakage_locations": [
+    {
+      "file": "perfect_paired_test.py",
+      "lines": "199-203, 245, 338-346",
+      "mechanism": "Reads z_geom_hint from CSV and sets z_grav_corrected = z_geom_hint verbatim, then combines with z_sr. Baseline compute_z_grsr_classical evaluates GR at bogus r_emit_m = 3*r_s.",
+      "severity": "CRITICAL"
+    },
+    {
+      "file": "find_failing_object.py",
+      "lines": "58-63",
+      "mechanism": "Sets z_seg = z_geom_hint directly (ignoring even z_sr) and compares against z_gr = 0.224745.",
+      "severity": "CRITICAL"
+    },
+    {
+      "file": "scripts/tests/test_horizon_hawking_predictions.py",
+      "lines": "147-153, 172-176",
+      "mechanism": "Fallback 1 sets z_grav = z_obs*0.85, z_SR = z_obs*0.15, z_geom_hint = z_seg. Fallback 2 sets z_grav = z_obs*0.9, z_SR = z_obs*0.1, z_geom_hint = z_obs*0.5. Also duplicated 4x in ssz-all-tests/aggregated/Unified-Results/.",
+      "severity": "CRITICAL"
+    },
+    {
+      "file": "scripts/process_eso_fits_to_csv.py",
+      "lines": "99-109, 165",
+      "mechanism": "Writes model prediction seg_prediction(...) into z_geom_hint column, AND multiplies M_kg by delta_M (1.96x mass error).",
+      "severity": "HIGH"
+    },
+    {
+      "file": "segspace_enhanced_test.py / segspace_all_in_one*.py / segspace_final_test.py",
+      "lines": "hint / hybrid modes",
+      "mechanism": "Uses CSV column z_geom_hint directly as gravitational redshift component in (1+z_geom_hint)*(1+z_sr)-1.",
+      "severity": "CRITICAL"
+    }
+  ],
+  "counterfactual_ablation_results": {
+    "b9c4a22_67_rows_with_z_geom_hint": "66/67 (98.51%, p=9.22e-19)",
+    "b9c4a22_67_rows_WITHOUT_z_geom_hint_deltaM_only": "0/67 (0.0%)",
+    "b9c4a22_67_rows_with_z_geom_hint_vs_SR_only": "3/67 (4.48% \u2014 pure SR beats SEG in 64/67 pairs!)",
+    "clean_47_rows_with_z_geom_hint": "46/47 (97.87%, p=6.82e-13)",
+    "clean_47_rows_WITHOUT_z_geom_hint_deltaM_only": "0/47 (0.0%)",
+    "best_26_rows_with_z_geom_hint": "26/26 (100.0%)",
+    "best_26_rows_WITHOUT_z_geom_hint_deltaM_only": "0/26 (0.0%)",
+    "emission_143_rows_with_z_geom_hint": "73/143 (51.05% \u2014 cited as '51% catalog result'!)",
+    "emission_143_rows_WITHOUT_z_geom_hint_deltaM_only": "16/143 (11.19%)"
+  },
+  "dummy_data_evidence": {
+    "keyboard_sequence_z_rows_in_47_clean": 22,
+    "examples": [
+      {
+        "case": "S1_SgrA*",
+        "z": "0.000234123456789",
+        "z_geom_hint": "0.0001456"
+      },
+      {
+        "case": "S8_SgrA*",
+        "z": "0.0001987654321098",
+        "z_geom_hint": "0.0001234"
+      },
+      {
+        "case": "S12_SgrA*",
+        "z": "0.0003456789012345",
+        "z_geom_hint": "0.0002145"
+      },
+      {
+        "case": "S33_SgrA*",
+        "z": "0.0003456789012345",
+        "z_geom_hint": "0.0002144"
+      },
+      {
+        "case": "S14_SgrA*",
+        "z": "0.0004567890123456",
+        "z_geom_hint": "0.0002834"
+      },
+      {
+        "case": "G2_SgrA*",
+        "z": "0.01234",
+        "z_geom_hint": "0.007654"
+      },
+      {
+        "case": "G1_SgrA*",
+        "z": "0.00876",
+        "z_geom_hint": "0.005432"
+      }
+    ],
+    "summary_json_smoking_gun": "summary_full_pipeline_enriched.json records med.seg = 0.00013127890123455202 \u2014 literally containing keyboard sequence '789012345' (0.0003456789012345 - 0.0002144)."
+  }
+}

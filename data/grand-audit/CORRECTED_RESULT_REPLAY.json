@@ -1,0 +1,62 @@
+{
+  "audit_type": "GENERATION_2_CORRECTED_HISTORICAL_REPLAY",
+  "generated_utc": "2026-12-28T02:03:51.199437+00:00",
+  "replays_after_removing_target_leakage": {
+    "110_of_111_combined": {
+      "corrected_empirical_wins": 0,
+      "corrected_note": "46/47 collapses to 0/47 without leaked z_geom_hint; 64/64 is a loop completion count ('Processed: 64/64 stellar systems / Failed: 0') in segmented-energy/full_output.md, not a statistical comparison against GR; also overlaps 3-5 objects.",
+      "decomposition": "46/47 ('ESO Spectroscopy' = leaked subset of corrupted real_data_full.csv) + 64/64 ('Energy Framework' = segmented-energy/full_output.md loop 'Processed: 64/64 stellar systems, Failed: 0')",
+      "is_64_of_64_empirical_win_vs_gr": false,
+      "original_claimed": "110/111 (99.1%, p < 0.0001) \u2014 'Combined Validation vs GR\u00d7SR baseline'",
+      "verdict": "SUPERSEDED_INVALID_COMPOSITE_STATISTIC"
+    },
+    "46_of_47_eso_clean": {
+      "corrected_without_z_geom_hint_deltaM_only": "0/47",
+      "corrupted_orbital_rows_in_47": 43,
+      "keyboard_sequence_dummy_z_rows_in_47": 22,
+      "original_claimed": "46/47 (97.9%, p < 0.0001) \u2014 advertised as 'ESO Spectroscopy'",
+      "original_replayed_with_hint": "46/47",
+      "real_eso_spectroscopy_rows_verified": 0,
+      "replayed_no_rapidity": "46/47",
+      "replayed_synthetic_0p62_z_obs": "46/47",
+      "replayed_synthetic_z_obs_over_phi": "46/47",
+      "verdict": "CONTAMINATED_ZERO_REAL_ESO_ROWS_ZERO_WINS_WITHOUT_LEAKED_HINT"
+    },
+    "66_of_67_generation_1": {
+      "corrected_without_z_geom_hint_deltaM_only": "0/67",
+      "median_abs_dz_grsr": 0.22689061357273255,
+      "median_abs_dz_seg": 0.0017799922010116533,
+      "original_claimed": "66/67 (98.5%, p\u22489.22e-19)",
+      "original_replayed_with_hint": "66/67",
+      "replayed_losers_original": [
+        "3C279_jet"
+      ],
+      "verdict": "FALSIFIED_AS_EMPIRICAL_VALIDATION_DUE_TO_TARGET_LEAKAGE_AND_3RS_DEFAULT"
+    }
+  },
+  "restoration_summary": {
+    "actions_breakdown": {
+      "KEEP_INTENDED_S2_FIX": 20,
+      "RESTORE_FROM_37075636_PARENT": 516
+    },
+    "columns_in_restoration_diff": [
+      "row_idx_head",
+      "row_idx_parent",
+      "case",
+      "source",
+      "column",
+      "current_head_value",
+      "proposed_restored_value",
+      "restoration_source",
+      "status",
+      "note"
+    ],
+    "total_diff_rows": 536
+  },
+  "schema_version": "1.0.0",
+  "status": "CONTAMINATED_NON_VALIDATING_AFTER_LEAKAGE_REMOVAL",
+  "why_restoring_37075636_alone_is_insufficient": [
+    "Restoring the 516 corrupted orbital cells from 37075636^ recovers pre-corruption archival parameters, but does NOT turn keyboard-sequence dummy redshifts (22/47), leaked z_geom_hint (~0.620*z_obs), or forced r_emit=3*r_s defaults into valid astronomical observations.",
+    "Therefore Generation 2 (corrected historical replay) yields 0/67 and 0/47 empirical validation wins, and genuine empirical testing MUST use Generation 3 (SSZ_GR_BLIND_COMPARISON.json) anchored on peer-reviewed primary literature."
+  ]
+}

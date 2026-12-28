@@ -1,0 +1,158 @@
+{
+  "audit_scope": "Segmented-Spacetime-Mass-Projection-Unified-Results (commit a1a7545, full history via b68ee72), Linos-Scripte, /mnt/Volume/*.py, segmented-energy",
+  "allowed_classifications": [
+    "analytically_derived",
+    "independently_measured",
+    "conventional",
+    "empirically_calibrated",
+    "unexplained"
+  ],
+  "constants": [
+    {
+      "symbol": "A (delta_M pre-exponential)",
+      "value": 98.01,
+      "units": "percent (but used inconsistently as dimensionless multiplier in process_eso_fits_to_csv.py:103-104!)",
+      "formula": "Delta_M(%) = A * exp(-alpha * r_s) + B",
+      "earliest_source_found": "/mnt/Volume/Linos-Scripte/Segmented-Spacetime-Mass-Projection-Unified-Results/segmented_mass.py:58 \u2014 comment literally reads '# Fit-Parameter aus dem Paper'",
+      "other_locations": [
+        "perfect_paired_test.py:62 (falsely labeled 'NOT arbitrary fitting!')",
+        "scripts/process_eso_fits_to_csv.py:103 (bug: multiplies M_kg directly by delta_M without /100)",
+        "segspace_all_in_one.py:53",
+        "segspace_deltaM_tuner.py:71"
+      ],
+      "classification": "empirically_calibrated",
+      "notes": "98.01 = 9.9^2. Original source explicitly calls it a fit parameter from the paper; later docs/code rebranded it as emergent from phi-spiral geometry without derivation. For any star/BH (r_s >= 3 km), exp(-27177 * r_s) = 0 in float64."
+    },
+    {
+      "symbol": "alpha (delta_M exponential decay)",
+      "value": "2.7177e4 (27176.81 in segmented_mass.py:58)",
+      "units": "1/m",
+      "formula": "Delta_M(%) = A * exp(-alpha * r_s) + B",
+      "earliest_source_found": "/mnt/Volume/Linos-Scripte/Segmented-Spacetime-Mass-Projection-Unified-Results/segmented_mass.py:58 \u2014 '# Fit-Parameter aus dem Paper'",
+      "other_locations": [
+        "perfect_paired_test.py:63",
+        "scripts/process_eso_fits_to_csv.py:103",
+        "segspace_deltaM_tuner.py:71"
+      ],
+      "classification": "empirically_calibrated",
+      "notes": "1/alpha = 3.6796e-5 m (~37 micrometers, corresponding to M ~ 2.5e22 kg, ~1/3 lunar mass). Completely vanishes for all astrophysical stars and black holes (exp(-2.7e4 * 3e3) underflows to 0.0). Claim in PHI_FUNDAMENTAL_GEOMETRY.md:92 that it is 'Related to phi-spiral pitch' has no derivation."
+    },
+    {
+      "symbol": "B (delta_M constant offset)",
+      "value": 1.96,
+      "units": "percent (in perfect_paired_test.py) vs dimensionless factor 1.96x mass (in process_eso_fits_to_csv.py:104!)",
+      "formula": "Delta_M(%) = A * exp(-alpha * r_s) + B",
+      "earliest_source_found": "/mnt/Volume/Linos-Scripte/Segmented-Spacetime-Mass-Projection-Unified-Results/segmented_mass.py:58 \u2014 '# Fit-Parameter aus dem Paper'",
+      "other_locations": [
+        "perfect_paired_test.py:64",
+        "scripts/process_eso_fits_to_csv.py:103 (makes every BH 1.96x heavier!)",
+        "segspace_deltaM_tuner.py:71"
+      ],
+      "classification": "empirically_calibrated",
+      "notes": "1.96 = 1.4^2. Asymptotic +1.96% offset on z_grav in perfect_paired_test.py (where r_s > 1 mm), which actually degrades predictions when r_emit=3*r_s and no z_geom_hint is supplied (0/47 and 0/67 wins)."
+    },
+    {
+      "symbol": "phi (golden ratio)",
+      "value": "(1 + sqrt(5)) / 2 \u2248 1.618033988749895",
+      "units": "dimensionless",
+      "formula": "PHI = (1 + 5**0.5) / 2",
+      "earliest_source_found": "Pure mathematical constant used as SSZ ansatz across repo",
+      "other_locations": [
+        "perfect_paired_test.py:53",
+        "scripts/process_eso_fits_to_csv.py:106",
+        "scripts/data_generators/fill_missing_columns.py:54"
+      ],
+      "classification": "conventional",
+      "notes": "Mathematically well-defined algebraic constant (positive root of x^2 - x - 1 = 0); its physical appearance in spacetime metrics or redshift scaling is an unproven postulate, NOT derived from GR or experiment. Furthermore, claimed phi scaling in z_geom_hint is actually ~0.620, NOT 1/phi=0.618034."
+    },
+    {
+      "symbol": "phi/2",
+      "value": "0.8090169943749475",
+      "units": "dimensionless (or r_phi = (phi/2)*r_s)",
+      "formula": "r_phi = (PHI / 2) * r_s",
+      "earliest_source_found": "PHI_FUNDAMENTAL_GEOMETRY.md, TECHNICAL_BRIEFING.md:11, perfect_paired_test.py:144-146",
+      "other_locations": [
+        "scripts/process_eso_fits_to_csv.py:106: (1 - beta * PHI / 2)**(-0.5) - 1"
+      ],
+      "classification": "unexplained",
+      "notes": "Bug in perfect_paired_test.py:145: checks abs(x - phi_half_boundary * 2) < 0.5 with comment '# Near \u03c6/2 \u2248 1.618 r_s' (confusing phi with phi/2!). In process_eso_fits_to_csv.py:106, multiplying beta = 2GM_eff/(rc^2) by phi/2 is an unmotivated rescaling of the metric potential (and with delta_M=1.96 gives 1.586*r_s/r!)."
+    },
+    {
+      "symbol": "1/phi (vs actual ~0.620 in CSVs)",
+      "value": "1/phi = 0.6180339887498949 (actual median in 47-row CSV = 0.620253164556962)",
+      "units": "dimensionless",
+      "formula": "z_geom_hint / z_obs \u2248 0.620 (in rows 9-55, 66 of b9c4a22)",
+      "earliest_source_found": "real_data_full.csv (2025-09-25 Linos-Scripte and commit b9c4a22)",
+      "other_locations": [
+        "data/real_data_emission_lines.csv",
+        "data/real_data_emission_lines_clean.csv",
+        "data/real_data_emission_lines_best.csv"
+      ],
+      "classification": "unexplained",
+      "notes": "Empirically across the 47 rows of real_data_emission_lines_clean.csv, 38/47 lie within 0.2% of 0.62 vs only 2/47 within 0.2% of 1/phi (0/47 within 0.01% of 1/phi). Not generated by a 1/phi formula in code; S12 and S33 share identical dummy z=0.0003456789012345 yet have different z_geom_hint (0.0002145 vs 0.0002144), proving manual/LLM-generated ~0.62*z_obs entries mimicking pericenter rows 1-8."
+    },
+    {
+      "symbol": "r_emit_m / r_s = 3.0",
+      "value": 3.0,
+      "units": "dimensionless (r_s = 2GM/c^2)",
+      "formula": "r_emit_m = 3 * r_s (exact match to 16 digits across all 143 original rows in real_data_full.csv)",
+      "earliest_source_found": "segspace_kappa_sweep.py:4,38 (--kappas 2.5,3,4,6) and scripts/data_generators/generate_thermal_spectrum.py:147",
+      "other_locations": [
+        "real_data_full.csv (all 143 original rows)",
+        "data/real_data_emission_lines_clean.csv (47/47 rows)"
+      ],
+      "classification": "conventional",
+      "notes": "Schwarzschild ISCO is 3*r_s = 6*GM/c^2. Physically valid ONLY for an equatorial circular orbit in a non-spinning BH accretion disk \u2014 completely unphysical when applied globally to S-stars at 1000+ AU, isolated/binary pulsars (12.4 km), main-sequence stars like Vega (18.6 km), red supergiants like Betelgeuse (102.8 km), and red dwarfs like Proxima Cen (1.09 km). Forces baseline z_gr = 1/sqrt(2/3) - 1 = 0.22474487 everywhere."
+    },
+    {
+      "symbol": "N0 (baseline segment density)",
+      "value": 1.0000000028,
+      "units": "dimensionless",
+      "formula": "constant column across all 127 rows in b9c4a22 and 143 rows in HEAD",
+      "earliest_source_found": "carmen_qed_incompleteness_demo.py:61 ('# Earth baseline'), bound_energy.py:129, real_data_full.csv",
+      "other_locations": [
+        "segspacetime_quick_tests.py:20,52",
+        "segspace_final_test.py:63",
+        "segspace_final_explain.py:64"
+      ],
+      "classification": "unexplained",
+      "notes": "N0 - 1 = 2.8e-9. Note GM_Earth/(R_Earth*c^2) = 6.953e-10 (so 4 * GM_Earth/(R_Earth*c^2) = 2.78e-9, ~0.7% off); no exact derivation documented in code."
+    },
+    {
+      "symbol": "equilibrium_factor coefficient 0.15",
+      "value": 0.15,
+      "units": "dimensionless",
+      "formula": "equilibrium_factor = 1.0 + 0.15 * (1.0 / x) * exp(-abs(chi_eff)) for x < 2.0",
+      "earliest_source_found": "perfect_paired_test.py:237",
+      "other_locations": [
+        "perfect_paired_test.py:234 ('# AGGRESSIVE correction for very close regime')"
+      ],
+      "classification": "unexplained",
+      "notes": "Explicitly ad-hoc tuning knob added to boost win rate in r < 2*r_s regime; has no effect on the 47-row dataset (all x = 3.0)."
+    },
+    {
+      "symbol": "Universal Power Law (0.32, 0.98)",
+      "value": "0.32, exponent 0.98 (claimed R^2 = 0.997)",
+      "units": "dimensionless",
+      "formula": "E/E_rest = 1 + 0.32*(r_s/R)^0.98",
+      "earliest_source_found": "final_validation_findings.py:90, run_full_suite.py:654, README.md:81",
+      "other_locations": [
+        "full-output.md:6164,6320"
+      ],
+      "classification": "empirically_calibrated",
+      "notes": "Hardcoded summary string in final_validation_findings.py and run_full_suite.py; in Newtonian/weak-field gravity, |E_bind|/mc^2 ~ O(r_s/R)^1, so exponent ~0.98-1.0 is trivial scaling rather than a novel discovery."
+    },
+    {
+      "symbol": "test_horizon_hawking_predictions fallback fractions (0.85/0.15, 0.9/0.1, 0.5)",
+      "value": "0.85, 0.15, 0.9, 0.1, 0.5",
+      "units": "dimensionless",
+      "formula": "z_grav = z_obs*0.85; z_SR = z_obs*0.15; z_geom_hint = z_seg (or z_obs*0.5)",
+      "earliest_source_found": "scripts/tests/test_horizon_hawking_predictions.py:147-153,172-176",
+      "other_locations": [
+        "4 duplicate copies in ssz-all-tests/aggregated/Unified-Results/"
+      ],
+      "classification": "unexplained",
+      "notes": "Arbitrary hardcoded synthetic splits derived directly from the target variable z_obs or model output z_seg."
+    }
+  ]
+}

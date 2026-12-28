@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0.0",
+  "audit_phase": "Phase 10 & Phase 11 — Theoretical Reconstruction V32-V36 & Physics Consistency Audit",
+  "generated_by": "Agent 3",
+  "status_legend": {
+    "PROVEN_CONDITIONAL_LEAN": "Formally checked in Lean 4 under explicit stated hypotheses (not unconditional global physical theory)",
+    "CANONICAL_EFFECTIVE_ANSATZ": "Current portal canonical effective metric lock; not derived from a covariant variational action",
+    "SUPERSEDED_CONFLICT": "Superseded by newer canonical lock or mathematical counterproof; retained for provenance",
+    "BUG_INVALIDATED": "Contains verified algebraic, sign, coordinate, or implementation error",
+    "INDEPENDENT_REFERENCE": "SSZ-independent mathematical/kinematic reference benchmark (must not be conflated with gravitational segmentation)",
+    "OPEN_RESEARCH": "Incomplete derivation, blocked gate, or missing physical closure",
+    "LEGACY_HEURISTIC": "Early exploratory script/doc with un-derived assumptions or over-broad claims"
+  },
+  "models": [
+    {
+      "id": "HIST-AREAL-WEAK",
+      "name": "Historical Areal Weak-Field Metric (Xi = r_s/(2r))",
+      "equations": {
+        "Xi": "Xi(r) = GM/(r*c^2) = r_s/(2r)",
+        "D_and_s": "D(r) = 1/(1+Xi), s(r) = 1+Xi",
+        "metric": "ds^2 = -D^2 c^2 dt^2 + D^-2 dr^2 + r^2 dOmega^2",
+        "isotropic_transform": "rho = r * exp(-GM/(r*c^2)), w = GM/(rho*c^2)",
+        "isotropic_expansion": "A(w) = 1 - 2w + 5w^2 - (26/3)w^3 + O(w^4), h_ij(w) = (1 + 2w + 3w^2 + O(w^3)) delta_ij",
+        "shapiro_radial_integrand_minus_1": "2u + u^2 (exact, u = GM/(r*c^2))"
+      },
+      "parameters": {"G": "Newton", "M": "mass", "c": "light speed", "free_params": []},
+      "ppn": {"gamma": "1 (exact)", "beta": "5/2 (exact)", "perihelion_factor_vs_GR": "1/2", "light_deflection_factor_vs_GR": "1", "shapiro_factor_vs_GR": "1"},
+      "singularity_and_horizon": "No Killing horizon for r>0; weak branch alone is valid only for r > 2.2 r_s (minimum of r/A is at r = r_s/2 inside strong zone).",
+      "status": "CANONICAL_EFFECTIVE_ANSATZ",
+      "epistemic_note": "Reproduces 1PN light bending, Shapiro delay, and gravitational redshift, but fails Solar System perihelion/2PN bound (|beta-1| ~ 1.5 vs Cassini/MESSENGER ~ 1e-5..1e-4).",
+      "validity_bounds": "r > 2.2 r_s; static, spherically symmetric, 1PN test observables only (not a dynamical theory).",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v32/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v32/V32Metric.lean",
+        "/mnt/Volume/ssz-audit-clones/SSZ-METRIC_COMPLETE/docs/forensic/symbolic_reference_case.py",
+        "/mnt/Volume/ssz-audit-clones/SSZ-METRIC_COMPLETE/docs/forensic/PPN_PROFILE_SURVEY_V1.md"
+      ]
+    },
+    {
+      "id": "P0-CANONICAL-AREAL",
+      "name": "Canonical P0 Areal Metric Lock (3-zone quintic C^2 Hermite)",
+      "equations": {
+        "Xi_strong": "Xi(r) = 1 - exp(-phi * r_s / r) for r < 1.8 r_s, phi = (1+sqrt(5))/2",
+        "Xi_blend": "Endpoint-derivative-matched quintic Hermite C^2 spline on 1.8 <= r/r_s <= 2.2",
+        "Xi_weak": "Xi(r) = r_s / (2r) for r > 2.2 r_s",
+        "D_and_metric": "D = 1/(1+Xi), ds^2 = -D^2 c^2 dt^2 + D^-2 dr^2 + r^2 dOmega^2"
+      },
+      "parameters": {"phi": "1.6180339887498948482...", "Xi_max": "1 - exp(-phi) = 0.801711847131...", "D(r_s)": "1/(1+Xi_max) = 0.555027709973...", "blend_zone": "[1.8, 2.2] r_s"},
+      "ppn": {"gamma": "1 (from weak branch)", "beta": "5/2 (from weak branch)", "perihelion_factor_vs_GR": "1/2"},
+      "strong_field_orbits_blend_dependent": {
+        "stable_photon_ring_r_over_rs": 1.88488501261,
+        "unstable_photon_ring_r_over_rs": 2.13053951683,
+        "outer_ISCO_r_over_rs": 2.19986689698,
+        "note": "All three lie inside the quintic blend [1.8, 2.2] r_s; inner family extends arbitrarily close to r=0."
+      },
+      "singularity_and_horizon": "No static Killing horizon (A -> 1/4 > 0 as r -> 0), BUT centrally SINGULAR: R ~ 3/(2 r^2), K ~ 9/(4 r^4) -> +inf. Infalling radial null geodesics hit r=0 in finite affine time (naked timelike singularity; not globally hyperbolic).",
+      "status": "CANONICAL_EFFECTIVE_ANSATZ",
+      "validity_bounds": "Phenomenological static metric ansatz only; no covariant action or dynamic field equation; central regularity explicitly disproved.",
+      "known_drifts": [
+        "segmented-calculation-suite/segcalc/methods/xi.py uses zero-slope quintic smoothstep (not derivative-matched P0)",
+        "ssz-trajectories uses blend zone [80, 120] r_s instead of [1.8, 2.2] r_s",
+        "SSZ-METRIC_COMPLETE/docs/SEGMENTATION_PRINCIPLE.md line 58 has typo r_s/r < 1.8 instead of r/r_s < 1.8"
+      ],
+      "sources": [
+        "/home/error/ssz-v36-arbeit/portal/CANONICAL_STATUS.md",
+        "/home/error/ssz-v36-arbeit/portal/CONFLICT_REPORT.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v27/METRIK.md"
+      ]
+    },
+    {
+      "id": "LEGACY-K2-GLOBAL",
+      "name": "Legacy Global Decay Metric K2 (Xi = 1 - exp(-phi*r_s/r) everywhere)",
+      "equations": {
+        "Xi": "Xi(r) = 1 - exp(-phi * r_s / r)",
+        "metric": "ds^2 = -(1+Xi)^-2 c^2 dt^2 + (1+Xi)^2 dr^2 + r^2 dOmega^2"
+      },
+      "parameters": {"phi": "(1+sqrt(5))/2", "G_eff_over_G": "2*phi = 3.2360679775"},
+      "ppn": {"gamma": "1", "beta": "3 (exact, in u_eff = 2*phi*u units; survey numeric 2.99789)"},
+      "status": "SUPERSEDED_CONFLICT",
+      "validity_bounds": "Fails Solar System Newtonian coefficient (G_eff = 2*phi*G) and 2PN (beta = 3). Allowed only inside strong branch r < 1.8 r_s.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/SSZ-METRIC_COMPLETE/docs/forensic/PPN_PROFILE_SURVEY_V1.md"
+      ]
+    },
+    {
+      "id": "LEGACY-XIMAX-REDSHIFT",
+      "name": "Legacy Xi_max-Prefactor Metric & Redshift Formula",
+      "equations": {
+        "Xi": "Xi(r) = Xi_max * (1 - exp(-phi * r_s / r)) with Xi_max = 0.8 (or 1 - exp(-phi))",
+        "redshift": "z_SSZ = 1/D_SSZ - 1 = Xi(r)"
+      },
+      "parameters": {"Xi_max": "0.8 (freq-curvature doc) or 0.801711847 (ssz-metric-pure)", "G_eff_over_G": "2*phi*Xi_max ~ 2.588854 (for 0.8) or 2.594394 (for 1-e^-phi)"},
+      "ppn": {"gamma": "1", "beta": "5/2 + 1/(2*Xi_max) ~ 3.1237 (exact for 1-e^-phi) or 3.125 (for 0.8)"},
+      "status": "SUPERSEDED_CONFLICT",
+      "epistemic_note": "Produces +19% to +50% neutron-star redshift excess over GR (PSR J0030+0451, PSR J0740+6620) and falsely claims Xi_max=0.8 prevents singularities.",
+      "validity_bounds": "Legacy only; fails weak-field G normalization by factor ~2.6 and 2PN beta.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/frequency-curvature-validation/docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md",
+        "/mnt/Volume/ssz-audit-clones/ssz-metric-pure/src/ssz_metric_pure/metric_static.py"
+      ]
+    },
+    {
+      "id": "LEGACY-K1-K4-INVERTED",
+      "name": "Legacy Inverted-Exponent Profile (Xi = min(1 - exp(-phi*r/r_s), Xi_max))",
+      "equations": {
+        "Xi": "Xi(r) = min(1 - exp(-phi * r / r_s), Xi_max)",
+        "asymptotics": "Xi(0) = 0 (flat center), Xi(inf) = Xi_max => A(inf) = 1/(1+Xi_max)^2 ~ 0.308 (or 0.25 for N_max=1)"
+      },
+      "parameters": {"Xi_max": "0.801711847 or 1.0"},
+      "ppn": {"gamma": "UNDEFINED (not asymptotically flat)", "beta": "UNDEFINED (not asymptotically flat)"},
+      "status": "BUG_INVALIDATED",
+      "epistemic_note": "Confuses r/r_s with r_s/r. Still appears in ssz-ligo-tests formula_authorization_matrix.csv row F002 and stale docstrings in ssz-metric-pure/segmentation.py lines 119-121 and metric_static.py lines 96-98.",
+      "validity_bounds": "Invalid globally; non-flat at infinity.",
+      "sources": [
+        "/home/error/physics/clones/ssz-ligo-tests/data_manifest/formula_authorization_matrix.csv",
+        "/mnt/Volume/ssz-audit-clones/ssz-metric-pure/src/ssz_metric_pure/segmentation.py",
+        "/mnt/Volume/ssz-audit-clones/SSZ-METRIC_COMPLETE/docs/forensic/SSZ_GLOBAL_CODE_AUDIT.md"
+      ]
+    },
+    {
+      "id": "LEGACY-PHI-SPIRAL-2PN",
+      "name": "Legacy Phi-Spiral Metric & 2PN Calibration",
+      "equations": {
+        "metric": "ds^2 = -(c^2/gamma^2) dT^2 + gamma^2 dr^2 + r^2 dOmega^2, gamma = cosh(phi_G)",
+        "1PN": "phi_G^2 = 2U = r_g/r",
+        "2PN": "phi_G^2 = 2U(1 + U/3), giving g_TT = -c^2(1 - 2U + 2U^2 + O(U^3)) in AREAL r"
+      },
+      "parameters": {"r_g": "2GM/c^2", "U": "GM/(r*c^2)"},
+      "ppn": {"gamma": "1", "beta_1PN": "5/2 (areal)", "beta_2PN": "2 (coordinate error: matched isotropic Schwarzschild 1-2w+2w^2 inside areal r where Schwarzschild is 1-2U+0*U^2!)"},
+      "status": "BUG_INVALIDATED",
+      "validity_bounds": "Coordinate mismatch in calibration_2pn.py; superseded by V32.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/ssz-metric-pure/src/ssz_metric_pure/einstein_ricci_4d.py",
+        "/mnt/Volume/ssz-audit-clones/ssz-metric-pure/src/ssz_metric_pure/calibration_2pn.py"
+      ]
+    },
+    {
+      "id": "LEGACY-KERR-HYBRID",
+      "name": "Legacy Hybrid Rotating SSZ-Kerr (metric_kerr_ssz.py)",
+      "equations": {
+        "A_coeff": "A(r,theta) = D_SSZ(r)^2 * Delta(r) / (r^2 + a^2)",
+        "g_tt": "-(1 - r_s*r/Sigma) * A(r,theta)",
+        "g_rr": "(Sigma/Delta) / A(r,theta)",
+        "g_tph": "-r_s*r*a*sin^2(theta)/Sigma"
+      },
+      "parameters": {"r_s": "2GM/c^2", "a": "Kerr spin parameter"},
+      "ppn": {"weak_field_a0": "g_tt = -(1 - 3*r_s/r + O(r_s^2/r^2)), g_rr = 1 + 3*r_s/r + O(r_s^2/r^2) — TRIPLE-COUNTS Newtonian gravity!"},
+      "singularity_and_horizon": "Retains Kerr horizons Delta=0 and ring singularity Sigma=0 (contradicting ssz-lagrange README claims).",
+      "status": "BUG_INVALIDATED",
+      "validity_bounds": "Un-derived hybrid ansatz with 3x Newtonian weak-field error at a=0.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/ssz-metric-pure/src/ssz_metric_pure/metric_kerr_ssz.py"
+      ]
+    },
+    {
+      "id": "LEGACY-LAGRANGE-COSMO",
+      "name": "Legacy ssz-lagrange Paper & Cosmology Scaffold",
+      "equations": {
+        "metric_claim": "ds^2 = -D^2 c^2 dt^2 + s^2 dr^2 + r^2 dOmega^2 (same areal form)",
+        "cosmo_ansatz": "Xi_cosmo(z) ~ |Phi(z)|/c^2, H_SSZ = H_GR / D(z) or H_GR * D(z)"
+      },
+      "parameters": {"Phi0": "1e-5", "coupling_mode": "divide or multiply (two opposite sign conventions)"},
+      "ppn": {"claimed": "beta = 1, gamma = 1 (exact), full GR perihelion", "actual_for_stated_metric": "beta = 5/2, gamma = 1, perihelion = 1/2 GR"},
+      "status": "SUPERSEDED_CONFLICT",
+      "epistemic_note": "README overclaims exact GR beta=1, horizonless/singularity-free rotating metric, T_SSZ ~ 0.7 T_H, S_SSZ ~ 2 S_BH, and reproduced CMB/BBN/Growth. ssz_cosmo.py is a heuristic scaffold without covariant Friedmann equations.",
+      "validity_bounds": "Exploratory historical scaffold only.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/ssz-lagrange/README.md",
+        "/mnt/Volume/ssz-audit-clones/ssz-lagrange/ssz_cosmo.py"
+      ]
+    },
+    {
+      "id": "LEGACY-LENSING-OPTICAL",
+      "name": "Legacy ssz-lensing Refractive Index Analogy",
+      "equations": {
+        "claimed_index": "n_eff = s = 1 + Xi",
+        "deflection_in_test": "alpha = int grad_perp(Xi) dl ~ r_s / b (HALF of GR!)",
+        "metric_null_index": "dt/dr = sqrt(B/A) = (1+Xi)^2 = 1 + 2*Xi + Xi^2 => alpha = 2*r_s/b (GR)"
+      },
+      "parameters": {"gamma_ppn_in_code": "1 (in deflection_angle_ppn)"},
+      "ppn": {"deflection_factor": "1/2 GR for n_eff=1+Xi vs 1 GR for metric null geodesic"},
+      "status": "BUG_INVALIDATED",
+      "validity_bounds": "Multipole lens inversion code is empirical parametrization; optical index derivation drops factor of 2 relative to metric null geodesic.",
+      "sources": [
+        "/home/error/physics/clones/ssz-lensing/docs/MATH_REPORT.md",
+        "/home/error/physics/clones/ssz-lensing/tests/test_radial_scaling_gauge.py"
+      ]
+    },
+    {
+      "id": "LEGACY-LIGO-GW",
+      "name": "Legacy GW Inspiral/Ringdown Formulas (ssz-ligo-tests)",
+      "equations": {
+        "P_GW_SSZ": "P_GW_GR * D^2 / s^2 = P_GW_GR * D^4",
+        "rdot_SSZ": "rdot_GR * D^2 / s^4 = rdot_GR / s^6",
+        "h_SSZ_V0": "h_GR * (1 + D^2 - 1) * exp(i * deltaPsi_V0)"
+      },
+      "parameters": {"epsilon_220_conflict": "3% / 31% / 39% (three incompatible definitions, BLOCKED_CONFLICT)"},
+      "ppn": {"matrix_row_F021_claim": "beta = 1, gamma = 1 (conflicts with areal metric beta = 5/2)"},
+      "status": "OPEN_RESEARCH",
+      "epistemic_note": "Book-authorized ansatz, not derived from covariant perturbation theory/quadrupole formula of an action. Weak-field inspiral delta_lnL ~ 6e-6 (indistinguishable from 0PN TaylorF2). No full IMR waveform.",
+      "validity_bounds": "Blocked for empirical claims; QNM epsilon_220 unresolved.",
+      "sources": [
+        "/home/error/physics/clones/ssz-ligo-tests/data_manifest/formula_authorization_matrix.csv"
+      ]
+    },
+    {
+      "id": "M0-VARIATIONAL",
+      "name": "Historical Variational Model M0 (analytic test class)",
+      "equations": {
+        "test_class": "ContDiff R infinity (analytic in Mathlib version!) with compact support => identically 0",
+        "consequence": "Weak gradient constraint vacuous (0=0); inf E_4 = 0 (collapse)"
+      },
+      "parameters": {"m": ">0", "lambda": ">0", "b": ">0", "G": ">0", "ell": ">0"},
+      "status": "BUG_INVALIDATED",
+      "epistemic_note": "Formally refuted in Lean (V27History.lean, B02_widerlegung.lean). Preserved as audit trail.",
+      "validity_bounds": "Refuted; superseded by M1.",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v27/README.md"
+      ]
+    },
+    {
+      "id": "M1-V27-V31",
+      "name": "Corrected Static Variational Model M1 (V27-V31)",
+      "equations": {
+        "energy_functional": "E_4(Q,f,y) = Q^2/(4J) + T + U + W_2 + W_4",
+        "matter_terms": "J = int exp(-4y)|f|^2, T = int |grad f|^2, U = int exp(-2y) V(|f|^2), V(s) = (m^2-lambda)s + (lambda/b)log(1+bs)",
+        "field_terms": "W_2 = int |grad y|^2 / (8*pi*G), W_4 = ell^2 int exp(2y)|grad y|^4 / (8*pi*G)",
+        "far_field_V31": "y(rho) = -GE/rho + O(rho^-5) (conditional on classical radial outer assumptions and E = e(Q))",
+        "plateau_V31": "E_* = (ell/G) * K_univ (independent of m, lambda, b); radial class bounds 0.283194 <= K <= 0.393958"
+      },
+      "parameters": {"G": "Newton", "ell": "free fundamental length > 0", "m": "scalar mass", "lambda": "self-coupling (m^2-lambda>0)", "b": "saturation parameter"},
+      "status": "PROVEN_CONDITIONAL_LEAN",
+      "epistemic_note": "8 of 9 M1 analytic targets formally checked in Lean 4 + Nanoda. T09 (FinitePlateauTarget: deficit bound / saturation at finite Q_* and existence of minimizers for e(Q)<E_*) remains OPEN. Euclidean coordinate rho is NOT derived covariantly.",
+      "validity_bounds": "Static 3D Euclidean variational problem; no Lorentz-covariant 4D dynamical action yet.",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v27/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v28/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v29/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v30/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v31/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v31/FERNFELD.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v31/INTERVALL.md"
+      ]
+    },
+    {
+      "id": "V32-M1-METRIC",
+      "name": "V32 Static Isotropic M1 Metric Reconstruction",
+      "equations": {
+        "matching": "V/N = D^-4, N*V*h^ij = delta^ij, N*V = D^-2, D = exp(y), V = sqrt(det h)",
+        "reconstructed_metric": "N = D = exp(y), h_ij = D^-2 delta_ij, ds^2 = -exp(2y) c^2 dt^2 + exp(-2y) (drho^2 + rho^2 dOmega^2)",
+        "weak_field_expansion": "y = -w + O(w^5) => A = 1 - 2w + 2w^2 - (4/3)w^3 + O(w^4), h_ij = (1 + 2w + 2w^2 + O(w^3)) delta_ij",
+        "schwarzschild_isotropic_diff": "A_M1 - A_Schw = +(1/6)w^3 + O(w^4), B_M1 - B_Schw = +(1/2)w^2 + O(w^3), (-g00*grhorho)_M1 = 1 vs (1-w^2/4)^2 in Schw"
+      },
+      "parameters": {"c": "1", "mu": "GM/c^2", "w": "mu/rho"},
+      "ppn": {"gamma": "1 (exact under V31 far-field assumption)", "beta": "1 (exact under V31 far-field assumption)", "perihelion_factor_vs_GR": "1", "light_deflection_factor_vs_GR": "1", "shapiro_factor_vs_GR": "1"},
+      "energy_conditions_weak_field": "At W_4 -> 0 (harmonic y), G^t_t = +q^2/R^2, G^r_r = -q^2/R^2, G^th_th = +q^2/R^2 => effective PHANTOM scalar stress tensor (rho_eff = -q^2/(8*pi*G*R^2) < 0, violates WEC/NEC/DEC in vacuum weak field!).",
+      "status": "PROVEN_CONDITIONAL_LEAN",
+      "epistemic_note": "Lean verifies scalar algebra, Taylor polynomials, and perihelion factors. Minimal coupling to complex scalar, no-shift static coordinates, and V31 far-field assumption are analytic inputs. Not a full covariant dynamical PPN test.",
+      "validity_bounds": "Static spherically symmetric isotropic minimal-coupling sector; differs from Schwarzschild at O(w^2) in g_rr and O(w^3) in g_tt.",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/test-v32/V32Metric.lean",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v32/README.md"
+      ]
+    },
+    {
+      "id": "V33-VACUUM-FLOW",
+      "name": "V33 Critical Vacuum Flow ODE & No-Throat Barrier",
+      "equations": {
+        "vacuum_EL": "[rho^2*(1 + 2*ell^2*exp(2y)*y'^2)*y']' = ell^2*rho^2*exp(2y)*y'^4",
+        "variables": "u = -log(rho/rho_0), q = rho*y', b = ell*exp(y)*y', t = log(b)",
+        "flow_ODE": "dq/du = q*[1 + b^2*(3q-2)]/(1 + 6*b^2), d(log b)/du = [2 - q + b^2*(4-3q)]/(1 + 6*b^2)",
+        "energy_barrier": "Finite inward quadratic energy int q^2*exp(-u) du <= M forces q < 2/3 globally",
+        "no_throat": "R = rho*exp(-y), ds = d(rho)/D => dR/ds = (1 - q) > 1/3 (no throat for rho > 0)",
+        "inner_asymptotics": "On assumed singular branch (q>0, y -> -inf): q = 2/3 - (1/9)*b^-2 + O(b^-4), D ~ C_D*rho^(2/3), R ~ rho^(1/3)/C_D, s ~ 3R, A ~ C_D^6*R^4, B -> 9",
+        "curvature_limit": "R^4 * Kretschmann -> 304/81, R^2 * Ricci_scalar -> 4/9, R^2*G^t_t -> -8/9 (rho_eff > 0 near center, WEC/NEC/SEC satisfied at q=2/3!)"
+      },
+      "parameters": {"ell": "free length scale > 0", "L_star_ell_over_mu": "2.71247442543533060501", "K_star_mu_over_ell": "0.36866707041468527070"},
+      "singularity_and_horizon": "TRUE CURVATURE SINGULARITY at R=0 (K ~ (304/81)*R^-4 -> +inf, R_scalar ~ (4/9)*R^-2 -> +inf). Radial null geodesics hit rho=0 in finite affine parameter (|d(rho)/dlambda| = E_gamma) but infinite coordinate time (|dt/d(rho)| = D^-2 ~ rho^(-4/3)).",
+      "status": "PROVEN_CONDITIONAL_LEAN",
+      "epistemic_note": "Barrier theorem proven in Lean (V33Flow.lean) assuming bounded primitive and ODE. Existence of the global singular minimizer and equivalence with the V31 plateau remain open (note K_star = 0.368667 lies inside V31 radial bounds [0.283194, 0.393958]).",
+      "validity_bounds": "Vacuum exterior rho > 0; static spherically symmetric M1 sector.",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/test-v33/V33Flow.lean",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v33/README.md"
+      ]
+    },
+    {
+      "id": "V34-PHOTON-RING",
+      "name": "V34 Unique Unstable Photon Ring (Critical Vacuum Branch)",
+      "equations": {
+        "null_potential": "C(rho) = D^4 / rho^2, d(log C)/d(log rho) = 4q - 2",
+        "condition": "q_ph = 1/2 (unique by strict monotonicity dq/du = q*F > 0)",
+        "instability": "C''/C = -4*(dq/du)/rho^2 < 0; Lyapunov ratio Lambda/Omega = sqrt(F(1/2, b_ph^2))"
+      },
+      "parameters": {"b_ph_field": "0.572763146045", "D_ph": "0.485524281034", "rho_ph_over_mu": "1.149665620360", "R_ph_over_mu": "2.367884913832 (Schw: 3)", "impact_b_crit_over_mu": "4.876964976476 (Schw: 3*sqrt(3)=5.196152422707)", "Lambda_over_Omega": "0.530686956945 (Schw: 1)"},
+      "status": "PROVEN_CONDITIONAL_LEAN",
+      "epistemic_note": "Uniqueness and sign proven in Lean (V34Orbit.lean) conditional on existence of critical branch (0 < q < 2/3, q -> 0 outer, q -> 2/3 inner). Does not by itself predict observed EHT emission/brightness.",
+      "validity_bounds": "M1 critical vacuum branch only (do NOT mix with P0 areal blend rings 1.885/2.131 r_s!).",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/test-v34/V34Orbit.lean",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v34/README.md"
+      ]
+    },
+    {
+      "id": "V35-ISCO",
+      "name": "V35 Unique Marginally Stable Circular Orbit (ISCO)",
+      "equations": {
+        "timelike_potential": "V_eff(rho) = D^2 + J * D^4 / rho^2, J = L^2",
+        "circular_orbit": "J = (rho/D)^2 * q/(1-2q), E^2 = D^2*(1-q)/(1-2q) (for 0 < q < 1/2)",
+        "stability_criterion": "S = 2*(1-q)*(1-2q) - F, d(log J)/d(log rho) = S/(1-2q) > 0 <=> stable",
+        "drift_identity": "dS/du = [4*(1-q)/(8-3q)]*P(q) + correction(q, S)*S",
+        "quintic_P": "P(q) = 192*q^5 - 732*q^4 + 1008*q^3 - 640*q^2 + 190*q - 21 (unique root q_c in (0, 1/2))"
+      },
+      "parameters": {"q_c": "0.281697942723", "q_ISCO": "0.205125089451", "R_ISCO_over_mu": "5.895111285054 (Schw: 6)", "E_ISCO": "0.942893670346 (Schw: 2*sqrt(2)/3=0.942809041582)", "L_ISCO_over_mu": "3.476702186609 (Schw: 2*sqrt(3)=3.464101615138)", "binding_energy": "0.057106329654 (Schw: 0.057190958418)"},
+      "status": "PROVEN_CONDITIONAL_LEAN",
+      "epistemic_note": "Integrating-factor uniqueness proven in Lean (V35Polynomial.lean, V35Stability.lean), ruling out second crossings and tangential touches.",
+      "validity_bounds": "M1 critical vacuum branch, q < 1/2; does not construct global matter solutions.",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/test-v35/V35Polynomial.lean",
+        "/home/error/ssz-v36-arbeit/test-v35/V35Stability.lean",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v35/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v35/DERIVATION.md"
+      ]
+    },
+    {
+      "id": "V36-MASS-FAMILY",
+      "name": "V36 Critical Mass Scale & Open Continuous Mass Family",
+      "equations": {
+        "mass_scale": "M_* = (ell * c^2) / (L_star * G), L_star = ell / mu",
+        "scaling_symmetry": "(rho, ell, mu) -> (lambda*rho, lambda*ell, lambda*mu) leaves vacuum ODE invariant at FIXED L_star"
+      },
+      "parameters": {"L_star": "2.71247442543533060501", "K_star_mu_over_ell": "0.36866707041468527070", "ell": "UNMEASURED free scale"},
+      "status": "OPEN_RESEARCH",
+      "epistemic_note": "Single critical vacuum branch yields M_* proportional to ell (not a continuous mass family at fixed universal ell). Existence of limiting minimizer, T09 deficit bound, regular coupled matter solutions below M_*, and independent determination of ell all remain OPEN.",
+      "validity_bounds": "Conditional upper bound M_grav <= E_*/c^2 only if M_grav c^2 = e(Q) and critical branch = plateau minimizer.",
+      "sources": [
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v34/README.md",
+        "/home/error/ssz-v36-arbeit/beweise/docs/ssz-v33/README.md",
+        "/home/error/ssz-v36-arbeit/portal/weak-field.html"
+      ]
+    },
+    {
+      "id": "SSZ-FULL-CLOSURE-P5",
+      "name": "SSZ_FULL_CLOSURE P5 Horndeski Carrier & Perturbation Audit",
+      "equations": {
+        "framework": "Maxwell-Horndeski perturbations (Kase & Tsujikawa PRD 107, 104045, 2023)",
+        "C6_bug_discovered": "Archived generator used G_{4,phi} instead of G_{4,phi_phi}, adding spurious h*(phi')^2; archived carrier off-shell (max |E_tt| ~ 1.91e-3, R85 = 0.07097)",
+        "corrected_c2": "Node-2000 root moved from 15.70 to 0.64; 15.7x/31.6x superluminal branch claims retracted",
+        "K_scalar_pocket": "min K = -0.05586576 at x ~ 0.294-0.324 (stencil/route-robust on archived inputs)"
+      },
+      "parameters": {"physical_qnm_claim_allowed": false},
+      "status": "OPEN_RESEARCH",
+      "epistemic_note": "Einstein-frame minimal action has F>0, Z_E>0 (no ghost in declared minimal action). Discrepancy 56 vs 1751 negative kinetic directions is GRID_SAMPLING_DIFFERENCE: VERIFIED; NUMERICAL_ARTIFACT classification NOT YET PROVEN. Global QNM claims remain blocked.",
+      "validity_bounds": "Perturbative research benchmark; no global QNM claim permitted.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/SSZ-METRIC_COMPLETE/ERRATA_STATUS_20261123.md",
+        "/home/error/physics/clones/SSZ_FULL_CLOSURE/docs/P1_KSCALAR_ACTION_LEVEL_VERIFICATION_2026-10-05.md",
+        "/home/error/physics/clones/SSZ_FULL_CLOSURE/docs/FROZEN_CARRIER_ONSHELL_CONTRADICTION.md",
+        "/home/error/physics/clones/SSZ_FULL_CLOSURE/docs/BRANCH_STATUS_2026-10-05.md"
+      ]
+    },
+    {
+      "id": "BRIDGE-FK-ACTION-PROBE",
+      "name": "SSZ-FK-Action-Probe (1D Frenkel-Kontorova Material Lattice)",
+      "equations": {
+        "radial_action": "L_pp = -m*c^2*D*sqrt(1 - s^2*rdot^2/(D^2*c^2)) => quadratic kinetic term (m*s^2/(2D))*rdot^2 (NOT legacy m/(2D^2)*rdot^2)",
+        "phase_variants": "proper_integral (Q*int s dr), literal_sr (Q*(r-R)), frozen_local"
+      },
+      "parameters": {"R": 12, "r_s": 4.4, "dr": 0.05, "kappa": 25, "V0": 0.0003},
+      "status": "LEGACY_HEURISTIC",
+      "epistemic_note": "Effective finite Dirichlet material model with external support force; NOT derived from NS EOS or covariant SSZ field equations, NOT the outgoing 3-DOF QNM resolvent. High headline residuals dominated by low-MAC mode ambiguity.",
+      "validity_bounds": "Synthetic model units only.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/SSZ-FK-Action-Probe/docs/DERIVATION_AND_FINDINGS.md",
+        "/mnt/Volume/ssz-audit-clones/SSZ-FK-Action-Probe/docs/FULL_PIPELINE_REPORT_2026-10-11.md"
+      ]
+    },
+    {
+      "id": "REF-SAGNAC-TRANSPORT",
+      "name": "Sagnac-Reference-Transport (Flat-Spacetime Kinematic Benchmark)",
+      "equations": {
+        "times": "t_pm = L / (c -/+ v), Delta_t_axle = 2*L*v/(c^2 - v^2)",
+        "proper_time_and_phase": "Delta_tau_det = Delta_t_axle * sqrt(1 - v^2/c^2), Delta_phi = omega_det * Delta_tau_det"
+      },
+      "parameters": {"|v|": "< c", "spacetime": "flat Minkowski, uniform circular closure"},
+      "status": "INDEPENDENT_REFERENCE",
+      "epistemic_note": "Intentionally SSZ-INDEPENDENT kinematic validation harness (SAG-S1..S10 PASS, 74/74 tests). Gravitational segmentation MUST NOT be equated with this kinematic Sagnac effect.",
+      "validity_bounds": "Flat spacetime only; geometric correction series is mathematical convergence geometry, not physical light bouncing.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/Sagnac-Reference-Transport/README.md"
+      ]
+    },
+    {
+      "id": "BRIDGE-TRANSPORT",
+      "name": "SSZ-Transport-Bridge (Frozen 3-DOF Operator Harness)",
+      "equations": {
+        "phase_contract": "phi_full(omega) = omega*t_geom + phi_extra (residue, excludes double counting)"
+      },
+      "parameters": {"ladder_nodes": "438..3500", "max_rel_shift_finest": 1.14e-5},
+      "status": "OPEN_RESEARCH",
+      "epistemic_note": "B6 Step-0 analytic controls PASS (8/8, ~1e-13). B3/B4 box modes only (1.14e-5 > strict 1e-6). B4_REVERSAL, B8_INVERSE, and B6 Step-1 physical 3-DOF QNM pole scan remain OPEN (min sigma_min = 2.56e-3 on 2745 grid points).",
+      "validity_bounds": "Box modes and transport contracts only; no certified QNM pole.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/SSZ-Transport-Bridge/README.md"
+      ]
+    },
+    {
+      "id": "BRIDGE-SPECTROSCOPY",
+      "name": "SSZ-Spectroscopy-Bridge (RW Control & Empirical Gates)",
+      "equations": {
+        "RW_control": "M*omega(l=2,n=0) = 0.37367168 - 0.08896232 i (Leaver CF, <= 4e-15 vs Berti)",
+        "SSZ_channel": "SYMBOLIC_TEST_ONLY (isospectral FailClosed)"
+      },
+      "parameters": {"G182_H1_SNR": 6.1, "G183_H1_vs_L1_Msun": "110 vs 62"},
+      "status": "OPEN_RESEARCH",
+      "epistemic_note": "RW/PT/NICER infrastructure certified, but G182/G183 NOT_PASS (simplified single-damped-sinusoid template leaks merger power on real GW150914) and G161/G190 BLOCKED.",
+      "validity_bounds": "No empirical SSZ ringdown confirmation.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/SSZ-Spectroscopy-Bridge/README.md",
+        "/mnt/Volume/ssz-audit-clones/SSZ-Spectroscopy-Bridge/artifacts/G190_EMPIRICAL_SPECTROSCOPY_VERDICT_V1.json"
+      ]
+    },
+    {
+      "id": "AUX-RADIAL-SCALING-QM",
+      "name": "ssz-radial-scaling (Radial TISE Log-Transform & Langer Correction)",
+      "equations": {
+        "transform": "r = exp(x), u(x) = sqrt(r)*R(r), l(l+1) -> (l+1/2)^2",
+        "quantization": "int p_r dr = pi*hbar*(n_r + 1/2) => E_n = -1/(2*n^2) (a.u.)"
+      },
+      "parameters": {"Langer_shift": "+1/4 (standard exact mathematical transform of radial TISE)"},
+      "status": "INDEPENDENT_REFERENCE",
+      "epistemic_note": "Standard semiclassical WKB+Langer transformation of the Coulomb TISE (no novel SSZ gravity physics; analogy only).",
+      "validity_bounds": "Non-relativistic 1D radial Coulomb/TISE semiclassical approximation.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/ssz-radial-scaling/README.md",
+        "/mnt/Volume/ssz-audit-clones/ssz-radial-scaling/FINDINGS.md"
+      ]
+    },
+    {
+      "id": "AUX-FREQ-CURVATURE",
+      "name": "frequency-curvature-validation (Clock Comparisons & NSR/NGR)",
+      "equations": {
+        "freq_ratio": "delta_AB = ln(nu_A/nu_B), I_ABC = delta_AB + delta_BC + delta_CA = 0",
+        "shapiro_claim_legacy": "Delta_t_SSZ = Delta_t_GR * [1 + (r_s/(4d))^2] (un-derived second-order formula)"
+      },
+      "parameters": {"GPA": "4.2520788e-10", "GPS_net": "38.509137 us/day"},
+      "status": "LEGACY_HEURISTIC",
+      "epistemic_note": "Leading weak-field clock comparisons match GR (1PN). Preserves NSR (kinematic/removable) vs NGR (gravitational/non-removable) separation. Docs conflate legacy Xi_max=0.8 decay form and Shapiro formula with canonical/M1 metrics.",
+      "validity_bounds": "1PN redshift checks reproducible; strong-field NS claims (+19%..+50%) belong to superseded Xi_max=0.8 model.",
+      "sources": [
+        "/mnt/Volume/ssz-audit-clones/frequency-curvature-validation/README.md",
+        "/mnt/Volume/ssz-audit-clones/frequency-curvature-validation/docs/SHAPIRO_DELAY_VALIDATION_REPORT.md",
+        "/mnt/Volume/ssz-audit-clones/frequency-curvature-validation/docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md"
+      ]
+    },
+    {
+      "id": "AUX-SEGMENTED-ENERGY",
+      "name": "segmented-energy (Discrete Segment Energy Decomposition)",
+      "equations": {
+        "energy": "E_tot = E_rest + E_GR + E_SR summed over N radial segments (linear/log/phi-spiral)"
+      },
+      "parameters": {"N_segments": 1000},
+      "status": "LEGACY_HEURISTIC",
+      "epistemic_note": "Weak-field matches GR (<0.01%). Claims 'singularity-free' (conflating finite D at R~2r_s with central regularity), +11-14% NS energy difference, and reports a 'telescopic difference ~1.2-1.3' dismissed as a feature rather than diagnosing a potential Jacobian/double-counting error.",
+      "validity_bounds": "Exploratory discretization; not a covariant stress-energy theorem.",
+      "sources": [
+        "/mnt/Volume/github/segmented-energy/META_ANALYSIS_LESSONS_LEARNED.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "66_of_67": {
+    "claimed": "66/67 (98.5%, p\u22489.22e-19)",
+    "claim_source": "commands.md:538 ('[ECHO 2025-08-19 22:59:33] [PAIRED] Seg better in 66/67 pairs (p\u22489.22e-19)')",
+    "exact_binom_p_two_sided_66_67": 9.215718466126788e-19,
+    "dataset": "real_data_full.csv at initial commit b9c4a22 (first 67 rows with non-null z_geom_hint)",
+    "replayed_wins_hint_only_vs_grsr": "66/67",
+    "replayed_pct": 98.51,
+    "replayed_p_two_sided": 9.215718466126788e-19,
+    "replayed_losers": [
+      "3C279_jet"
+    ],
+    "matches_66_of_67_exactly": true,
+    "replayed_wins_no_hint_deltaM_only": "0/67",
+    "median_abs_dz_seg": 0.0017799922010116533,
+    "median_abs_dz_grsr": 0.22689061357273255,
+    "median_abs_dz_sr": 0.0017404209638439629,
+    "why_it_wins": "All 67 rows use z_geom_hint (56/57 nonzero rows \u2248 0.62*z_obs, 10 nearby stars = 0.0) directly as the gravitational redshift term in SEG, vs classical GR evaluated at bogus r_emit_m = 3*r_s (giving z_gr = 0.2247 even for main-sequence stars, pulsars, and distant S-stars). Removing z_geom_hint collapses the score.",
+    "synthetic_or_dummy_rows_note": "Rows 0..8 include 8 synthetic S-star pericenter rows (S29, S38, S62, S4711-S4715) explicitly labeled synthetic; rows 9..30 (S1..S53) contain hand-typed keyboard-sequence dummy redshifts (e.g. 0.000234123456789, 0.0003456789012345, 0.0001987654321098); rows 33..34 have 0.01234/0.007654 and 0.00876/0.005432.",
+    "summary_full_pipeline_enriched_json_match": {
+      "N_pairs": 67,
+      "N_Seg_better": 66,
+      "binom_two_sided_p": 9.215718466126788e-19,
+      "med_seg_in_json": 0.00013127890123455202,
+      "note": "Exact 16-digit match; med_seg literally contains '789012345' from dummy S12/S33 z values! Loser in redshift_debug.csv is 3C279_jet (NOT PSR_J1745-2900 as erroneously stated in commands.md)."
+    },
+    "exact_origin_correction": "Rows 0-8 (S2, S29, S38, S62, S4711-S4715) use exact GR Schwarzschild pericenter redshift 1/sqrt(1-r_s/r_p)-1 (ratio to z_gr_p = 0.9986-1.0001). Rows 9-55 and 66 (48 rows) use ~0.620*z_obs target leakage (NOT 1/phi). Rows 56-65 (10 nearby stars) use hardcoded 0.0."
+  },
+  "46_of_47": {
+    "claimed": "46/47 (97.9%, p < 0.0001) \u2014 advertised as 'ESO Spectroscopy'",
+    "claim_source": "README.md, FAQ.md, FINAL_ANALYSIS_97_9_PERCENT.md, final_validation_findings.py, full-output.md",
+    "script": "perfect_paired_test.py (DEFAULT_CSV = data/real_data_emission_lines_clean.csv)",
+    "replayed_wins_hybrid_rapidity": "46/47",
+    "replayed_pct": 97.87,
+    "replayed_p_two_sided": 6.821210263296962e-13,
+    "replayed_losers": [
+      "3C279_jet"
+    ],
+    "matches_46_of_47_exactly": true,
+    "replayed_no_rapidity": "46/47",
+    "replayed_NO_z_geom_hint_deltaM_only": "0/47",
+    "replayed_with_synthetic_0p62_z_obs": "46/47",
+    "replayed_with_synthetic_z_obs_over_phi": "46/47",
+    "is_actually_ESO_data": false,
+    "provenance_finding": "data/real_data_emission_lines_clean.csv is NOT ESO spectroscopy; it is a 47-row subset of the corrupted real_data_full.csv (post commit 37075636 and post remove_synthetic_data.py).",
+    "corrupted_37075636_rows_in_47": "43/47",
+    "r_emit_equals_3rs_rows_in_47": "47/47",
+    "keyboard_dummy_z_rows_in_47": 22,
+    "keyboard_dummy_z_cases": [
+      [
+        "S14_SgrA*",
+        "0.0004567890123456"
+      ],
+      [
+        "S21_SgrA*",
+        "0.0003789012345678"
+      ],
+      [
+        "S12_SgrA*",
+        "0.0003456789012345"
+      ],
+      [
+        "S33_SgrA*",
+        "0.0003456789012345"
+      ],
+      [
+        "S41_SgrA*",
+        "0.0003012345678901"
+      ],
+      [
+        "S51_SgrA*",
+        "0.0002789012345678"
+      ],
+      [
+        "S27_SgrA*",
+        "0.0002678901234567"
+      ],
+      [
+        "S19_SgrA*",
+        "0.0002345678901234"
+      ],
+      [
+        "S1_SgrA*",
+        "0.000234123456789"
+      ],
+      [
+        "S8_SgrA*",
+        "0.0001987654321098"
+      ],
+      [
+        "S47_SgrA*",
+        "0.0001890123456789"
+      ],
+      [
+        "S39_SgrA*",
+        "0.0001567890123456"
+      ],
+      [
+        "S24_SgrA*",
+        "0.0001234567890123"
+      ],
+      [
+        "S13_SgrA*",
+        "9.87654321098e-05"
+      ],
+      [
+        "S43_SgrA*",
+        "9.0123456789e-05"
+      ],
+      [
+        "S31_SgrA*",
+        "7.89012345678e-05"
+      ],
+      [
+        "S45_SgrA*",
+        "6.78901234567e-05"
+      ],
+      [
+        "S17_SgrA*",
+        "5.67890123456e-05"
+      ],
+      [
+        "S49_SgrA*",
+        "5.67890123456e-05"
+      ],
+      [
+        "S23_SgrA*",
+        "4.56789012345e-05"
+      ],
+      [
+        "S53_SgrA*",
+        "4.0123456789e-05"
+      ],
+      [
+        "S35_SgrA*",
+        "3.45678901234e-05"
+      ]
+    ],
+    "overlap_with_67_row_dataset": "47/47",
+    "not_in_b9c4a22_67": [],
+    "exact_byte_lineage_from_b9c4a22_67": {
+      "z_exact_match_1e12": "47/47",
+      "z_geom_hint_exact_match_1e12": "47/47",
+      "r_emit_m_exact_match_1e6": "47/47",
+      "excluded_20_rows_from_67": [
+        "Aldebaran",
+        "Alpha_Cen_A",
+        "Antares",
+        "Betelgeuse",
+        "EHT_M87",
+        "Polaris",
+        "Proxima_Cen",
+        "Rigel",
+        "S29_SgrA*",
+        "S2_SgrA*",
+        "S38_SgrA*",
+        "S4711_SgrA*",
+        "S4712_SgrA*",
+        "S4713_SgrA*",
+        "S4714_SgrA*",
+        "S4715_SgrA*",
+        "S62_SgrA*",
+        "Sirius_A",
+        "Spica",
+        "Vega"
+      ],
+      "note": "Even S2_SgrA* (the one real GRAVITY 2018 measurement) was excluded because remove_synthetic_data.py matched substring 'synthetic' inside its source description! Meanwhile 100% of the 47 'ESO' rows come from rows 9-55 of b9c4a22 (all with z_geom_hint \u2248 0.620*z_obs)."
+    }
+  },
+  "110_of_111": {
+    "claimed": "110/111 (99.1%, p < 0.0001) \u2014 'Combined Validation vs GR\u00d7SR baseline'",
+    "claim_source": "final_validation_findings.py:39-70 (HARDCODED dict literals!), full-output.md:6148-6214, README.md:67-75",
+    "decomposition": "46/47 ('ESO Spectroscopy' = leaked subset of corrupted real_data_full.csv) + 64/64 ('Energy Framework' = segmented-energy/full_output.md loop 'Processed: 64/64 stellar systems, Failed: 0')",
+    "is_64_of_64_empirical_win_vs_gr": false,
+    "energy_framework_actual_count_in_full_output": 64,
+    "energy_framework_object_list_note": "64 hardcoded (M, R) entries in segmented-energy/fetch_real_data.py; '64/64' means the script ran without crashing (Failed: 0), NOT that SSZ beat GR on 64 independent observations.",
+    "overlap_between_47_and_64_objects": [
+      {
+        "clean_47": "A0620-00",
+        "energy_64": "A0620-00"
+      },
+      {
+        "clean_47": "Cyg_X-1",
+        "energy_64": "Cygnus X-1"
+      },
+      {
+        "clean_47": "GRS_1915+105",
+        "energy_64": "GRS 1915+105"
+      }
+    ],
+    "overlap_count_47_vs_64": 3,
+    "overlap_between_67_and_64_objects": [
+      {
+        "b9_67": "A0620-00",
+        "energy_64": "A0620-00"
+      },
+      {
+        "b9_67": "Aldebaran",
+        "energy_64": "Aldebaran"
+      },
+      {
+        "b9_67": "Antares",
+        "energy_64": "Antares"
+      },
+      {
+        "b9_67": "Betelgeuse",
+        "energy_64": "Betelgeuse"
+      },
+      {
+        "b9_67": "Cyg_X-1",
+        "energy_64": "Cygnus X-1"
+      },
+      {
+        "b9_67": "GRS_1915+105",
+        "energy_64": "GRS 1915+105"
+      },
+      {
+        "b9_67": "Polaris",
+        "energy_64": "Polaris"
+      },
+      {
+        "b9_67": "Rigel",
+        "energy_64": "Rigel"
+      },
+      {
+        "b9_67": "Sirius_A",
+        "energy_64": "Sirius A"
+      },
+      {
+        "b9_67": "Spica",
+        "energy_64": "Spica"
+      },
+      {
+        "b9_67": "Vega",
+        "energy_64": "Vega"
+      }
+    ],
+    "math_check": "46 + 64 = 110; 47 + 64 = 111; 110/111 = 99.099% \u2248 99.1% (apples-to-oranges sum of a leaked paired test + a crash-free execution count, hardcoded in final_validation_findings.py)",
+    "additional_physical_overlap_note": "Strict normalized name match gives 3 overlaps (A0620-00, Cyg_X-1/Cygnus X-1, GRS_1915+105); including V404_Cyg/V404 Cygni and M87*_jet/M87* yields 5 physical objects shared between the 47-row set and the 64 hardcoded stellar systems."
+  },
+  "error_formulas_compared": {
+    "perfect_paired_test_seg": "z_seg = ((1 + z_geom_hint) * (1 + z_sr) - 1) * equilibrium_factor, where z_sr = gamma(v_tot)*(1 + v_los/c) - 1 and equilibrium_factor = 1 + 0.15*(1/x)*exp(-|chi_eff|) for x < 2; fallback (when no hint): z_grav * (1 + (98.01*exp(-2.7177e4*r_s) + 1.96)/100)",
+    "perfect_paired_test_grsr": "z_grsr = (1 + z_gr) * (1 + z_sr) - 1, where z_gr = 1/sqrt(1 - r_s/r_emit) - 1 evaluated at bogus r_emit = 3*r_s (giving z_gr = 0.224745 for all 47 rows!)",
+    "note_on_z_sr_formula": "Uses v_tot for Lorentz factor gamma AND v_los for Doppler factor (1 + v_los/c), which is correct for general 3D motion in SR (transverse + longitudinal Doppler), EXCEPT z_sr is treated as 0 if v_tot <= 0 or NaN.",
+    "exact_error_metric": "abs(z_pred - z_obs) \u2014 winner declared if err_seg < err_grsr (strict inequality; no measurement uncertainties, no reduced chi2, no sigma weighting)."
+  }
+}

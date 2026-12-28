@@ -1,32 +1,41 @@
 {
-  "count": 3,
+  "count": 4,
   "chains": [
     {
-      "claim": "Asymptotisches Fernfeld",
-      "formula": "Ξ_weak=r_s/(2r)",
+      "claim": "Asymptotic far field",
+      "formula": "Ξ_weak = r_s / (2r)",
       "implementation": "weak branch",
-      "input": "r/r_s→∞",
+      "input": "r/r_s → ∞",
       "test": "asymptotic and PPN tests",
-      "result": "Ξ→0, D→1",
-      "status": "mathematical/model result"
+      "result": "Ξ → 0, D → 1",
+      "status": "ANALYTICALLY_DERIVED"
     },
     {
-      "claim": "Zentrale Nichtregularität",
-      "formula": "A→1/4; R~3/(2r²); K~9/(4r⁴)",
-      "implementation": "symbolic diagonal continuation",
-      "input": "r→0",
-      "test": "curvature asymptotics",
-      "result": "R and K diverge",
-      "status": "P0 correction"
+      "claim": "Central curvature singularity (not singularity-free)",
+      "formula": "P0: A → 1/4, R ~ 3/(2r²), K ~ 9/(4r⁴); V33 M1 crit: R⁴K → 304/81, R²R_scalar → 4/9",
+      "implementation": "symbolic diagonal continuation & 80-dps V33 ODE",
+      "input": "r → 0 / ρ → 0",
+      "test": "curvature invariants (Phase 10–11 audit)",
+      "result": "K diverges in both P0 areal and V33 M1 critical branches",
+      "status": "ANALYTICALLY_DERIVED"
     },
     {
-      "claim": "PPN compatibility",
-      "formula": "β=γ=1 standard PPN formulas",
-      "implementation": "observable-specific PPN paths",
-      "input": "weak field",
-      "test": "lensing, Shapiro, perihelion tests",
-      "result": "reference-limit agreement",
-      "status": "compatibility, not global confirmation"
+      "claim": "Historical areal metric PPN (superseded)",
+      "formula": "A = 1 - 2w + 5w² + O(w³) ⇒ γ = 1, β = 5/2, f_SP = 1/2",
+      "implementation": "V32 historical areal metric",
+      "input": "Mercury MESSENGER (Park 2017) & S2 precession (GRAVITY 2020)",
+      "test": "Gen 3 blind benchmark",
+      "result": "β - 1 = +1.5 (+38,462σ vs Mercury MESSENGER); f_SP = 0.5 (-3.158σ vs S2)",
+      "status": "FALSIFIED_WITHIN_SCOPE"
+    },
+    {
+      "claim": "Conditional isotropic M1 PPN compatibility",
+      "formula": "A = 1 - 2w + 2w² + O(w³) (isotropic) ⇒ A_M1(w_areal) = 1 - 2w - w³/3 + O(w⁴); β = γ = 1",
+      "implementation": "V32–V36 M1 branch (conditional on y = -w + O(w⁵))",
+      "input": "Gen 3 peer-reviewed weak-field benchmarks (n = 8, k = 0 fit params)",
+      "test": "grand-audit.html / SSZ_GR_BLIND_COMPARISON.json",
+      "result": "χ² = 3.74 (matches GR χ² = 3.74; weak-field indistinguishable; V36 mass family OPEN)",
+      "status": "REFERENCE_COMPATIBLE"
     }
   ]
 }

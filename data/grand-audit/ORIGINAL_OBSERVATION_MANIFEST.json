@@ -1,0 +1,611 @@
+{
+  "archive_pending_forward_model": [
+    {
+      "archive_url": "https://heasarc.gsfc.nasa.gov/docs/nicer/",
+      "blocker": "Mass, radius, and compactness are jointly inferred via GR ray-tracing pulse-profile modeling (not independent direct observables); testing SSZ requires an SSZ oblate-Schwarzschild ray-tracing forward model + raw NICER/HEASARC event files.",
+      "instrument": "X-ray Timing Instrument (XTI)",
+      "object": "PSR J0030+0451",
+      "obs_id": "NICER_PSR_J0030_0451",
+      "observatory": "NASA NICER (ISS)",
+      "sources": [
+        {
+          "compactness_GM_Rc2": "0.156 (+0.008/-0.010)",
+          "doi": "10.3847/2041-8213/ab481c",
+          "mass_msun": "1.34 (+0.15/-0.16)",
+          "paper": "Riley et al. (2019), ApJL 887, L21",
+          "radius_km": "12.71 (+1.14/-1.19)"
+        },
+        {
+          "doi": "10.3847/2041-8213/ab50c5",
+          "mass_msun": "1.44 (+0.15/-0.14)",
+          "paper": "Miller et al. (2019), ApJL 887, L24",
+          "radius_km": "13.02 (+1.24/-1.06)"
+        }
+      ],
+      "status": "DATASET_CONDITIONAL"
+    },
+    {
+      "archive_url": "https://heasarc.gsfc.nasa.gov/docs/nicer/",
+      "blocker": "Radio-timing mass prior is independent, but radius inference uses GR pulse-profile modeling; raw NICER+XMM event files not in local pipeline.",
+      "instrument": "XTI + EPIC",
+      "object": "PSR J0740+6620",
+      "obs_id": "NICER_PSR_J0740_6620",
+      "observatory": "NASA NICER + ESA XMM-Newton",
+      "sources": [
+        {
+          "doi": "10.3847/2041-8213/ac0a81",
+          "mass_msun": "2.072 (+0.067/-0.066)",
+          "paper": "Riley et al. (2021), ApJL 918, L27",
+          "radius_km": "12.39 (+1.30/-0.98)"
+        },
+        {
+          "arxiv": "2406.14466",
+          "doi": "10.3847/1538-4357/ad5f1f",
+          "mass_msun": "2.073 (+0.069/-0.069)",
+          "paper": "Salmi et al. (2024), ApJ 974, 294",
+          "radius_km": "12.49 (+1.28/-0.88)"
+        },
+        {
+          "doi": "10.3847/1538-4357/ad5f1e",
+          "paper": "Dittmann et al. (2024), ApJ 974, 295",
+          "radius_km": "12.76 (+1.49/-1.02)"
+        }
+      ],
+      "status": "DATASET_CONDITIONAL"
+    },
+    {
+      "archive_url": "https://heasarc.gsfc.nasa.gov/docs/nicer/",
+      "blocker": "Corona geometry & iron-K line profile depend on Kerr spin + accretion-disk relativistic reflection modeling; cannot be compared to static 1D redshift formula.",
+      "instrument": "XTI (X-ray reverberation) + radio parallax + optical spectroscopy",
+      "object": "MAXI J1820+070",
+      "obs_id": "NICER_MAXI_J1820_070",
+      "observatory": "NASA NICER + VLBA + GTC",
+      "sources": [
+        {
+          "arxiv": "1901.03877",
+          "doi": "10.1038/s41586-018-0803-x",
+          "paper": "Kara et al. (2019), Nature 565, 198"
+        },
+        {
+          "arxiv": "2003.02360",
+          "doi": "10.1093/mnras/staa678",
+          "mass_msun": "8.48 (+0.79/-0.72)",
+          "paper": "Torres et al. (2020), MNRAS 493, 2116"
+        },
+        {
+          "arxiv": "1912.04525",
+          "distance_kpc": "2.96 +/- 0.33",
+          "doi": "10.1093/mnrasl/slaa010",
+          "paper": "Atri et al. (2020), MNRAS 493, L81"
+        }
+      ],
+      "status": "DATASET_CONDITIONAL"
+    },
+    {
+      "archive_url": "https://archive.eso.org/cms.html",
+      "blocker": "Long-period outer S-stars have much weaker relativistic signals than S2; full epoch-by-epoch RV+astrometry tables are required for unbiased orbital comparison (historical dataset corrupted S1/S8 semi-major axes and paired z_obs with ~z_obs/phi!).",
+      "instrument": "NACO + SINFONI",
+      "object": "S1 and S8 orbiting Sgr A*",
+      "obs_id": "ESO_GILLESSEN_2017_S1_S8",
+      "observatory": "ESO VLT",
+      "sources": [
+        {
+          "M_msun": "(4.28 +/- 0.10_stat +/- 0.21_sys)e6",
+          "R0_kpc": "8.32 +/- 0.07_stat +/- 0.14_sys",
+          "S1_a_arcsec": 0.595,
+          "S1_e": 0.556,
+          "S8_a_arcsec": 0.404,
+          "S8_e": 0.803,
+          "arxiv": "1611.09144",
+          "doi": "10.3847/1538-4357/aa5c41",
+          "paper": "Gillessen et al. (2017), ApJ 837, 30"
+        }
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "checksums": {
+    "model_inputs_sha256": "6992b5d15c8b89e53aec34e8a26dc64cb472d89421cc93acfefde452b484164c",
+    "observed_targets_sha256": "63db6a46e2d7e36165f3d68052b2c05f7f6d0dfb30dcf7f572947b9d91b3bf3f",
+    "raw_immutable_sha256": "f75f2cc0abcac9ef741520a8a9667ca1a6a382c1b38e4b2e842452e14c87360d"
+  },
+  "constants": {
+    "AU_m": 149597870700.0,
+    "GM_earth_m3_s2": 398600441800000.0,
+    "GM_sun_m3_s2": 1.3271244e+20,
+    "G_m3_kg_s2": 6.6743e-11,
+    "M_sun_kg_derived": 1.988409870698051e+30,
+    "R_earth_m": 6378137.0,
+    "R_sun_m": 695700000.0,
+    "c_m_s": 299792458.0,
+    "pc_m": 3.085677581491367e+16
+  },
+  "empirical_cases": [
+    {
+      "archive_url": "https://archive.eso.org/cms.html",
+      "arxiv": "2009.10558",
+      "data_format": "HARPS-LFC 1D optical spectra (476-585 nm, 97 weak Fe I lines)",
+      "doi": "10.1051/0004-6361/202038937",
+      "emission_radius_basis": "photospheric Fe I line formation surface (~1 R_sun; NOT 3 r_s)",
+      "input_independence_note": "GM_sun and R_sun come from planetary ephemerides / IAU 2015, independent of HARPS-LFC Fe I line shifts.",
+      "inputs": {
+        "GM_obs_m3_s2": 398600441800000.0,
+        "GM_source_m3_s2": 1.3271244e+20,
+        "GM_source_sigma": 0.0,
+        "is_surface_potential_test": true,
+        "r_emit_m": 695700000.0,
+        "r_emit_sigma_m": 0.0,
+        "r_obs_local_m": 6378137.0,
+        "r_obs_m": 149597870700.0,
+        "v_emit_m_s": 0.0,
+        "v_obs_m_s": 0.0
+      },
+      "instrument": "HARPS + Laser Frequency Comb (LFC)",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "Schwarzschild exact static transfer",
+        "ssz_historical": "A(w)=1-2w+5w^2 (leading O(w) identical to GR; O(w^2) ~ 1e-12)",
+        "ssz_m1": "A(w)=1-2w+2w^2 (leading O(w) identical to GR; O(w^2) ~ 1e-12)"
+      },
+      "object": "Sun (disk-integrated Moon-reflected photosphere)",
+      "obs_id": "SOLAR_GRS_HARPS_LFC_2020",
+      "observable_type": "differential_gravitational_redshift_velocity",
+      "observation_epoch": "2010-2019 (5 HARPS-LFC Moon spectra)",
+      "observatory": "ESO La Silla 3.6m",
+      "quality_flags": "PRIMARY_BENCHMARK_WEAK_FIELD; convective blueshift modeled via CO5BOLD 3D",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY_RAW_FITS_ON_ESO_ARCHIVE",
+      "redshift_component": "local_gravitational_minus_earth_potential",
+      "source_paper": "Gonzalez Hernandez et al. (2020), A&A 643, A146",
+      "target": {
+        "measurement_method": "Core shift of 97 weak Fe I lines (EW < 180 mA) vs laboratory wavelengths",
+        "reported_gr_ref": 633.1,
+        "sigma": 6.0,
+        "target_unit": "m/s",
+        "value": 638.0
+      },
+      "units": "m/s"
+    },
+    {
+      "archive_url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.121.231101",
+      "arxiv": null,
+      "data_format": "GNSS clock offset time series & precise orbit determination",
+      "doi": "10.1103/PhysRevLett.121.231101",
+      "emission_radius_basis": "eccentric orbital radius variation (~17180-25900 km altitude)",
+      "input_independence_note": "Orbital ephemerides and GM_earth from satellite laser ranging; PHM fractional deviation alpha tests coefficient of delta(U)/c^2.",
+      "inputs": {
+        "GM_source_m3_s2": 398600441800000.0,
+        "nominal_order": "O(w)",
+        "r_emit_m": 23500000.0,
+        "r_obs_m": 32000000.0,
+        "w_char": 1.8872459740926258e-10
+      },
+      "instrument": "Onboard Passive Hydrogen Maser (PHM) clocks + laser/microwave ranging",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "GR exact static coefficient alpha = 0",
+        "ssz_historical": "A(w)=1-2w+5w^2 gives alpha = 0 at O(w)",
+        "ssz_m1": "A(w)=1-2w+2w^2 gives alpha = 0 at O(w)"
+      },
+      "object": "Galileo GSAT-0201 & GSAT-0202 (Earth gravity field)",
+      "obs_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+      "observable_type": "fractional_gravitational_redshift_deviation_alpha",
+      "observation_epoch": "2014-2017 (~1008 days)",
+      "observatory": "ESA Galileo / GNSS tracking network",
+      "quality_flags": "PRIMARY_BENCHMARK_WEAK_FIELD; Doppler subtracted via precise orbits",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "differential_gravitational_redshift_after_doppler_subtraction",
+      "source_paper": "Delva et al. (2018), PRL 121, 231101",
+      "target": {
+        "measurement_method": "Linear fit of clock-frequency variation vs modeled gravitational potential difference",
+        "reported_gr_ref": 0.0,
+        "sigma": 2.48e-05,
+        "target_unit": "dimensionless",
+        "value": 1.9e-06
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://mast.stsci.edu/",
+      "arxiv": "1809.01240",
+      "data_format": "HST STIS 1D optical spectra (H-alpha)",
+      "doi": "10.1093/mnras/sty2404",
+      "emission_radius_basis": "photospheric H-alpha surface of Sirius B; note radius uses Holberg/Barstow UV+parallax literature value 0.008098 +/- 0.000046 R_sun OR conservative 0.0084 +/- 0.00025 R_sun; NOT 3 r_s",
+      "input_independence_note": "Mass 1.018 +/- 0.011 M_sun from Bond et al. (2017) visual binary astrometry (independent of H-alpha redshift). Radius 0.008098 R_sun carries photometric/MRR sensitivity noted explicitly.",
+      "inputs": {
+        "mass_solar": 1.018,
+        "mass_solar_sigma": 0.011,
+        "r_emit_solar": 0.008098,
+        "r_emit_solar_alt_holberg": 0.0084,
+        "r_emit_solar_alt_sigma": 0.00025,
+        "r_emit_solar_sigma": 4.6e-05,
+        "r_obs_m": Infinity,
+        "radius_provenance": "Barstow/Holberg photometric+parallax radius range (0.008098-0.0084 R_sun); using 0.008098 R_sun for primary and checking 0.0084 R_sun in sensitivity note",
+        "v_emit_m_s": 0.0,
+        "v_obs_m_s": 0.0
+      },
+      "instrument": "STIS (H-alpha differential vs Sirius A)",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "Schwarzschild surface redshift v_g = c*(1/sqrt(1-2w)-1)",
+        "ssz_historical": "A(w)=1-2w+5w^2 (differs at O(w^2) ~ 1e-8 km/s, below uncertainty)",
+        "ssz_m1": "A(w)=1-2w+2w^2 (differs at O(w^2) ~ 1e-8 km/s, below uncertainty)"
+      },
+      "object": "Sirius B (DA white dwarf)",
+      "obs_id": "SIRIUS_B_HST_STIS_2018",
+      "observable_type": "differential_gravitational_redshift_velocity",
+      "observation_epoch": "2014-2017 HST STIS; astrometry 1862-2016 (Bond et al. 2017)",
+      "observatory": "HST (NASA/ESA)",
+      "quality_flags": "RADIUS_MODEL_SENSITIVITY_FLAGGED; dynamic mass independent of redshift",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY_RAW_FITS_ON_MAST",
+      "redshift_component": "local_gravitational_redshift_sirius_b_minus_a_diff",
+      "secondary_doi": "10.3847/1538-4357/aa6af8",
+      "source_paper": "Joyce et al. (2018), MNRAS 481, 2361 (target); Bond et al. (2017), ApJ 840, 70 (dynamical mass)",
+      "target": {
+        "measurement_method": "Differential H-alpha line shift Sirius B minus Sirius A in same HST orbit",
+        "sigma": 0.77,
+        "target_unit": "km/s",
+        "value": 80.65
+      },
+      "units": "km/s"
+    },
+    {
+      "archive_url": "https://archive.eso.org/cms.html",
+      "arxiv": "1807.09409",
+      "data_format": "VLTI interferometric astrometry + AO astrometry + Br-gamma/He I RV",
+      "doi": "10.1051/0004-6361/201833718",
+      "emission_radius_basis": "S2 orbital pericenter r_p = a*(1-e) ~ 120 AU (~1400 r_s), NOT 3 r_s",
+      "input_independence_note": "WARNING: In GRAVITY 2018, M_BH, R_0, orbital elements, and f are jointly fit via 13-14 parameter posterior — flagged as JOINTLY_FIT_SYSTEM_PARAMETERIZATION, NOT strictly blind zero-prior separation.",
+      "inputs": {
+        "R0_pc": 8122.0,
+        "a_mas": 125.4,
+        "eccentricity": 0.88466,
+        "mass_solar": 4100000.0,
+        "mass_solar_sigma": 34000.0,
+        "note_exact_r_p": "a*(1-e) from 125.4 mas at 8122 pc = 1.758e13 m (~117.5 AU)",
+        "r_peri_m": 17951744484000.0,
+        "v_peri_m_s": 7650000.0
+      },
+      "instrument": "GRAVITY + SINFONI + NACO",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "f = 1 (Schwarzschild + SR transverse Doppler)",
+        "ssz_historical": "f = 1 at O(w) (O(w^2) shift ~ 3w/2 ~ 5e-4, negligible vs sigma=0.175)",
+        "ssz_m1": "f = 1 at O(w)"
+      },
+      "object": "S2 (S0-2) orbiting Sgr A*",
+      "obs_id": "S2_PERICENTER_REDSHIFT_GRAVITY_2018",
+      "observable_type": "combined_relativistic_redshift_factor_f",
+      "observation_epoch": "1992-2018 (pericenter 2018-05-19)",
+      "observatory": "ESO VLT / VLTI",
+      "quality_flags": "PRIMARY_BENCHMARK; combines stat (0.09) and sys (0.15) in quadrature => 0.175; partially shares Sgr A* astrometric data with GRAVITY 2020/2022",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY_RAW_DATA_ON_ESO_ARCHIVE",
+      "redshift_component": "gravitational_redshift_plus_transverse_doppler_combined_1PN",
+      "source_paper": "GRAVITY Collaboration (2018), A&A 615, L15",
+      "target": {
+        "measurement_method": "Posterior fit of dimensionless relativistic shift parameter f multiplying (z_grav + z_TD)",
+        "reported_gr_ref": 1.0,
+        "reported_newton_ref": 0.0,
+        "sigma": 0.17492855684535902,
+        "sigma_stat": 0.09,
+        "sigma_sys": 0.15,
+        "target_unit": "dimensionless",
+        "value": 0.9
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://koa.ipac.caltech.edu/",
+      "arxiv": "1907.10731",
+      "data_format": "AO astrometry + integral-field spectroscopy RV",
+      "doi": "10.1126/science.aav8137",
+      "emission_radius_basis": "S0-2 pericenter (~120 AU, ~1400 r_s), NOT 3 r_s",
+      "input_independence_note": "Independent Keck dataset from GRAVITY, same star S2; Upsilon jointly estimated with orbital elements.",
+      "inputs": {
+        "eccentricity": 0.884,
+        "mass_solar": 3964000.0,
+        "r_peri_m": 17951744484000.0,
+        "v_peri_m_s": 7650000.0
+      },
+      "instrument": "NIRC2 + OSIRIS + NIFS + IRCS",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "Upsilon = 1",
+        "ssz_historical": "Upsilon = 1 at leading O(w)",
+        "ssz_m1": "Upsilon = 1 at leading O(w)"
+      },
+      "object": "S0-2 (S2) orbiting Sgr A* (independent Keck/UCLA team)",
+      "obs_id": "S2_PERICENTER_REDSHIFT_KECK_2019",
+      "observable_type": "combined_relativistic_redshift_factor_upsilon",
+      "observation_epoch": "1995-2018 (pericenter 2018 May)",
+      "observatory": "W. M. Keck Observatory / Gemini / Subaru",
+      "quality_flags": "INDEPENDENT_INSTRUMENT_FROM_GRAVITY; SAME_PHYSICAL_SYSTEM_S2_SGRA (cluster-dependent with GRAVITY 2018)",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "gravitational_redshift_plus_transverse_doppler_combined_1PN",
+      "source_paper": "Do et al. (2019), Science 365, 664",
+      "target": {
+        "measurement_method": "Bayesian orbital fit of Upsilon (0 = Newton, 1 = GR)",
+        "reported_gr_ref": 1.0,
+        "sigma": 0.17,
+        "target_unit": "dimensionless",
+        "value": 0.88
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://archive.eso.org/cms.html",
+      "arxiv": "2004.07187",
+      "data_format": "118 NACO positions + 75 flare separations + 2017-2019 GRAVITY astrometry + RV",
+      "doi": "10.1051/0004-6361/202037813",
+      "emission_radius_basis": "full elliptical orbit (a ~ 125 mas, e = 0.884)",
+      "input_independence_note": "f_SP = (2 + 2*gamma - beta)/3 is a pure PPN ratio independent of overall mass scale at leading 1PN.",
+      "inputs": {
+        "R0_pc": 8246.0,
+        "a_m": 154691438840814.2,
+        "eccentricity": 0.88466,
+        "mass_solar": 4261000.0
+      },
+      "instrument": "GRAVITY + NACO + SINFONI",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": true,
+        "gr_baseline": "f_SP = (2+2*1-1)/3 = 1.0",
+        "ssz_historical": "A=1-2w+5w^2 => beta=5/2, gamma=1 => f_SP = 0.5 (DISFAVORED >3 sigma)",
+        "ssz_m1": "A=1-2w+2w^2 => beta=1, gamma=1 => f_SP = 1.0"
+      },
+      "object": "S2 orbiting Sgr A* (in-plane orbital precession)",
+      "obs_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+      "observable_type": "ppn_perihelion_precession_factor_f_sp",
+      "observation_epoch": "1992-2019",
+      "observatory": "ESO VLT / VLTI",
+      "quality_flags": "DISCRIMINATES_HISTORICAL_BETA_5_2_VS_M1_BETA_1",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "not_a_redshift_orbital_1PN_precession",
+      "source_paper": "GRAVITY Collaboration (2020), A&A 636, L5",
+      "target": {
+        "measurement_method": "MCMC Bayesian 14-parameter orbital fit with f_SP (0=Newton, 1=GR)",
+        "reported_gr_ref": 1.0,
+        "sigma": 0.19,
+        "target_unit": "dimensionless",
+        "value": 1.1
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://pds-geosciences.wustl.edu/",
+      "arxiv": null,
+      "data_format": "DSN radiometric range/Doppler residuals",
+      "doi": "10.3847/1538-3881/aa5be2",
+      "emission_radius_basis": "Mercury orbit (a = 0.387098 AU, e = 0.20563)",
+      "input_independence_note": "Uses Cassini Shapiro-delay gamma prior (independent of Mercury perihelion) to break J2-beta degeneracy.",
+      "inputs": {
+        "GM_source_m3_s2": 1.3271244e+20,
+        "a_m": 57909036552.2286,
+        "eccentricity": 0.20563,
+        "gamma_prior": 1.0
+      },
+      "instrument": "Deep Space Network radiometric ranging",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": true,
+        "gr_baseline": "beta - 1 = 0",
+        "ssz_historical": "A=1-2w+5w^2 => beta - 1 = +1.5 (FALSIFIED within scope at ~38,460 sigma)",
+        "ssz_m1": "A=1-2w+2w^2 => beta - 1 = 0"
+      },
+      "object": "Mercury orbit (Sun gravitational field)",
+      "obs_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+      "observable_type": "ppn_beta_minus_1",
+      "observation_epoch": "2011-2015 MESSENGER + historical ranging",
+      "observatory": "NASA MESSENGER spacecraft + planetary ranging",
+      "quality_flags": "STRONGEST_DISCRIMINATOR_HISTORICAL_BETA_5_2_VS_M1_BETA_1; uses Cassini gamma prior",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "not_a_redshift_orbital_1PN_precession_ppn_beta",
+      "source_paper": "Park et al. (2017), AJ 153, 121",
+      "target": {
+        "measurement_method": "Simultaneous ephemeris fit of beta and solar J2 = (2.25 +/- 0.09)e-7",
+        "reported_gr_ref": 0.0,
+        "sigma": 3.9e-05,
+        "target_unit": "dimensionless",
+        "value": -2.7e-05
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://pds.nasa.gov/",
+      "arxiv": null,
+      "data_format": "Two-way Doppler frequency shift residuals",
+      "doi": "10.1038/nature01997",
+      "emission_radius_basis": "radio ray impact parameter ~1.6 R_sun at superior conjunction",
+      "input_independence_note": "Spacecraft trajectory determined outside conjunction; plasma noise cancelled by dual X/Ka band.",
+      "inputs": {
+        "GM_source_m3_s2": 1.3271244e+20,
+        "impact_parameter_m": 1113120000.0
+      },
+      "instrument": "Multi-frequency X/Ka-band coherent radio transponder",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "gamma - 1 = 0",
+        "ssz_historical": "gamma - 1 = 0",
+        "ssz_m1": "gamma - 1 = 0"
+      },
+      "object": "Cassini spacecraft radio link near solar conjunction",
+      "obs_id": "CASSINI_SHAPIRO_GAMMA_2003",
+      "observable_type": "ppn_gamma_minus_1",
+      "observation_epoch": "2002 June solar conjunction",
+      "observatory": "NASA/ESA Cassini + DSN (Goldstone)",
+      "quality_flags": "PRIMARY_BENCHMARK_WEAK_FIELD_PPN_GAMMA",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "shapiro_time_delay_frequency_shift",
+      "source_paper": "Bertotti, Iess & Tortora (2003), Nature 425, 374",
+      "target": {
+        "measurement_method": "Fit to solar-conjunction Doppler Shapiro residual",
+        "reported_gr_ref": 0.0,
+        "sigma": 2.3e-05,
+        "target_unit": "dimensionless",
+        "value": 2.1e-05
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://eventhorizontelescope.org/for-astronomers/data",
+      "arxiv": null,
+      "data_format": "1.3 mm VLBI visibility amplitudes and closure phases",
+      "doi": "10.3847/2041-8213/ac6756",
+      "emission_radius_basis": "critical photon-capture impact parameter b_ph (Schwarzschild 3*sqrt(3)*mu)",
+      "input_independence_note": "M/D prior from GRAVITY stellar orbits (independent of EHT 1.3mm VLBI image!). CRITICAL CAVEAT: V34 b_ph/mu is proven ONLY on the single critical vacuum branch ell/mu ~ 2.712474425, NOT for arbitrary Sgr A* mass.",
+      "inputs": {
+        "critical_branch_flag": "V34_M1_CRITICAL_VACUUM_BRANCH_ONLY",
+        "distance_pc": 8277.0,
+        "distance_pc_sigma": 9.0,
+        "mass_solar": 4297000.0,
+        "mass_solar_sigma": 12000.0,
+        "prior_source": "GRAVITY Collaboration (2022), A&A 657, L12, DOI 10.1051/0004-6361/202142465"
+      },
+      "instrument": "1.3 mm (230 GHz) global VLBI",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "Schwarzschild delta = 0 (Kerr range [-0.08, 0])",
+        "ssz_historical": "NOT_MODELED_V34_HISTORICAL_TRANSITION_POLYNOMIAL_SUPERSEDED",
+        "ssz_m1": "V34 critical branch predicts b_ph/mu ~ 4.877 vs 3*sqrt(3) ~ 5.196 => delta ~ -0.061 (CONDITIONAL on V36 critical-branch restriction)"
+      },
+      "object": "Sgr A* shadow angular diameter (VLTI mass-to-distance prior)",
+      "obs_id": "EHT_SGRA_SHADOW_DELTA_VLTI_2022",
+      "observable_type": "shadow_deviation_delta_from_schwarzschild",
+      "observation_epoch": "2017 April 6-7",
+      "observatory": "Event Horizon Telescope (EHT) VLBI array",
+      "quality_flags": "STRONG_FIELD_TEST; CONDITIONAL_ON_V34_CRITICAL_BRANCH_M_STAR (V36 restriction: NOT derived for arbitrary mass M!); shares EHT image with Keck prior entry",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "null_geodesic_critical_impact_parameter_not_redshift",
+      "source_paper": "EHT Collaboration (2022), ApJL 930, L17 (Paper VI)",
+      "target": {
+        "measurement_method": "Fractional deviation delta = (d_sh / d_Schw) - 1 using VLTI M/D prior",
+        "reported_gr_ref": 0.0,
+        "sigma": 0.09,
+        "target_unit": "dimensionless",
+        "value": -0.08
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://eventhorizontelescope.org/for-astronomers/data",
+      "arxiv": null,
+      "data_format": "1.3 mm VLBI visibility amplitudes and closure phases",
+      "doi": "10.3847/2041-8213/ac6756",
+      "emission_radius_basis": "critical photon-capture impact parameter b_ph",
+      "input_independence_note": "M/D prior from Keck stellar orbits (independent of EHT image). Same EHT image as VLTI entry (cluster-dependent). Same V36 critical-branch restriction applies.",
+      "inputs": {
+        "critical_branch_flag": "V34_M1_CRITICAL_VACUUM_BRANCH_ONLY",
+        "distance_pc": 7935.0,
+        "mass_solar": 3964000.0,
+        "prior_source": "Do et al. (2019) / Keck Galactic Center Group"
+      },
+      "instrument": "1.3 mm (230 GHz) global VLBI",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "Schwarzschild delta = 0",
+        "ssz_historical": "NOT_MODELED",
+        "ssz_m1": "V34 critical branch delta ~ -0.061 (CONDITIONAL on V36 critical-branch restriction)"
+      },
+      "object": "Sgr A* shadow angular diameter (Keck mass-to-distance prior)",
+      "obs_id": "EHT_SGRA_SHADOW_DELTA_KECK_2022",
+      "observable_type": "shadow_deviation_delta_from_schwarzschild",
+      "observation_epoch": "2017 April 6-7",
+      "observatory": "Event Horizon Telescope (EHT) VLBI array",
+      "quality_flags": "STRONG_FIELD_TEST_CLUSTER_DEPENDENT_WITH_EHT_VLTI; CONDITIONAL_ON_V34_CRITICAL_BRANCH_M_STAR",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "null_geodesic_critical_impact_parameter_not_redshift",
+      "source_paper": "EHT Collaboration (2022), ApJL 930, L17 (Paper VI)",
+      "target": {
+        "measurement_method": "Fractional deviation delta = (d_sh / d_Schw) - 1 using Keck M/D prior",
+        "reported_gr_ref": 0.0,
+        "sigma": 0.095,
+        "sigma_minus": 0.1,
+        "sigma_plus": 0.09,
+        "target_unit": "dimensionless",
+        "value": -0.04
+      },
+      "units": "dimensionless"
+    },
+    {
+      "archive_url": "https://eventhorizontelescope.org/for-astronomers/data",
+      "arxiv": "1906.11238",
+      "data_format": "1.3 mm VLBI visibility amplitudes and closure phases",
+      "doi": "10.3847/2041-8213/ab0ec7",
+      "emission_radius_basis": "critical impact parameter b_ph (ring factor ~1.0-1.1x shadow diameter in GRMHD; not modeled here)",
+      "input_independence_note": "WARNING (ANTI-CIRCULARITY FLAG): M87* M = 6.5e9 M_sun in EHT Paper I was inferred FROM the 42 muas ring assuming GR! Therefore excluded from the independent blind scoring headline and reported strictly as a secondary consistency check.",
+      "inputs": {
+        "critical_branch_flag": "V34_M1_CRITICAL_VACUUM_BRANCH_ONLY",
+        "distance_mpc": 16.8,
+        "distance_mpc_sigma_minus": 0.7,
+        "distance_mpc_sigma_plus": 0.8,
+        "mass_solar_eht_paper_I": 6500000000.0,
+        "mass_solar_sigma": 700000000.0
+      },
+      "instrument": "1.3 mm (230 GHz) global VLBI",
+      "local_raw_file_sha256": null,
+      "model_scope": {
+        "discriminates_hist_vs_m1": false,
+        "gr_baseline": "2*3*sqrt(3)*theta_g ~ 39.8 muas (ring ~42 muas with GRMHD alpha~1.05)",
+        "ssz_m1": "V34 critical branch 2*b_ph/mu*theta_g ~ 37.3 muas (CONDITIONAL + circular mass caveat)"
+      },
+      "object": "M87* shadow/ring angular diameter",
+      "obs_id": "EHT_M87_SHADOW_DIAMETER_2019",
+      "observable_type": "ring_angular_diameter_muas",
+      "observation_epoch": "2017 April 5-11",
+      "observatory": "Event Horizon Telescope (EHT) VLBI array",
+      "quality_flags": "NOTE_MASS_IN_PAPER_I_DERIVED_FROM_EHT_RING_ITSELF_CIRCULAR_IF_REUSED; kept informational with Gebhardt stellar-dynamics note",
+      "redistribution_status": "REFERENCE_PUBLISHED_SUMMARY",
+      "redshift_component": "null_geodesic_critical_impact_parameter_plus_emission_ring_alpha_factor",
+      "source_paper": "EHT Collaboration (2019), ApJL 875, L1 (Paper I)",
+      "target": {
+        "measurement_method": "Asymmetric ring diameter from EHT imaging & geometric modeling",
+        "sigma": 3.0,
+        "target_unit": "muas",
+        "value": 42.0
+      },
+      "units": "muas"
+    }
+  ],
+  "generated_utc": "2026-12-28T01:58:53.654721+00:00",
+  "human_authors_note": "Audit for Carmen Casu & Lino Casu SSZ research corpus; AI-assisted verification.",
+  "manifest_evidence_note": "This manifest records peer-reviewed published summary measurements with DOIs and explicit input-independence caveats. Raw ESO/MAST/HEASARC/EHT FITS/UVFITS files are referenced by archive URL rather than redistributed locally.",
+  "quarantined_cosmological": [
+    {
+      "archive_url": "https://ned.ipac.caltech.edu/",
+      "classification": "COSMOLOGICAL_QUASAR_REDSHIFT",
+      "historical_corruption_note": "Historical dataset paired z_obs=0.158 with z_geom_hint=0.098 (~1/phi ratio).",
+      "object": "3C 273",
+      "obs_id": "NED_3C273_COSMO_Z",
+      "reason_quarantined": "Cosmological Hubble-Lemaitre expansion redshift, NOT local gravitational redshift at r_emit = 3 r_s. Cannot be fed into static Schwarzschild/SSZ local redshift formulas.",
+      "z_ned_approx": 0.1583
+    },
+    {
+      "archive_url": "https://ned.ipac.caltech.edu/",
+      "classification": "COSMOLOGICAL_BLAZAR_REDSHIFT",
+      "historical_corruption_note": "Historical dataset paired z_obs=0.536 with z_geom_hint=0.332 (~1/phi ratio) and corrupted a_m from 1.8e17 m to 1.45112e14 m.",
+      "object": "3C 279",
+      "obs_id": "NED_3C279_COSMO_Z",
+      "reason_quarantined": "Cosmological blazar redshift; also historically overwritten with S2 orbital semi-major axis a_m = 1.45112e14 m by commit 37075636 operator-precedence bug!",
+      "z_ned_approx": 0.5362
+    },
+    {
+      "archive_url": "https://ned.ipac.caltech.edu/",
+      "classification": "COSMOLOGICAL_FSRQ_REDSHIFT",
+      "historical_corruption_note": "Historical dataset paired z_obs=0.361 with z_geom_hint=0.224 (~1/phi ratio).",
+      "object": "PKS 1510-089",
+      "obs_id": "NED_PKS1510_089_COSMO_Z",
+      "reason_quarantined": "Cosmological FSRQ redshift (often cited 0.360-0.361), NOT local gravitational redshift at r_emit = 3 r_s.",
+      "z_ned_approx": 0.36
+    }
+  ],
+  "raw_fits_files_locally_verified": 0,
+  "schema_version": "1.0.0",
+  "synthetic_controls_in_empirical_manifest": 0
+}

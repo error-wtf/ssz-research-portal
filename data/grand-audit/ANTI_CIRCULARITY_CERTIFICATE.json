@@ -1,0 +1,110 @@
+{
+  "caveat_on_indirect_contamination": "Producer-target isolation is verified strictly. For individual published summary rows, S2 GRAVITY 2018 / Do 2019 jointly fit M_BH with f/Upsilon (flagged in manifest), EHT M87* Paper I infers M from the ring (excluded from headline), and Sirius B radius carries white-dwarf model sensitivity.",
+  "checks": {
+    "hash_commitment_verified_by_validator": {
+      "passed": true
+    },
+    "hash_committed_hidden_target_run": {
+      "committed_sha256_before_validator": {
+        "GR_SCHWARZSCHILD_1PN": "0c6febc9e9d469d4bbb31a905cc2d9619827967e69d0d43d64266614e01f6283",
+        "SSZ_HISTORICAL_AREAL": "40c32808e894793251641a9225ed68d4cb35d3dac58f89de0bcced0985a3e7fe",
+        "SSZ_M1_V32_V36": "9e6aa4d00891c983f3aeb252e1e853ce724595c237ec3edf213a680fba3bdd25"
+      },
+      "passed": true,
+      "v34_b_ph_over_mu_source": "theory/V32_V36_VERIFICATION.json:dps80_x8_m50"
+    },
+    "independent_mpmath_60dps_resolve": {
+      "gr_float64_minus_mp60_m_s": 1.7706724975141697e-09,
+      "hist_float64_minus_mp60_m_s": 1.5353407434304245e-08,
+      "m1_float64_minus_mp60_m_s": 1.2928467185702175e-09,
+      "note": "Exact floating-point cancellation residual at w~2e-6 is ~1e-8 m/s; tolerance 1e-5 m/s.",
+      "passed": true
+    },
+    "input_mutation_test": {
+      "passed": true,
+      "relative_shift": 0.05001662968945646,
+      "solar_grs_base_m_s": 633.1446814572607,
+      "solar_grs_plus5pct_GM_m_s": 664.8124445295574
+    },
+    "negative_control_rejects_cosmological_input": {
+      "passed": true
+    },
+    "static_leakage_scan": {
+      "passed": true,
+      "reports": [
+        {
+          "forbidden_token_hits": [],
+          "imports": [
+            "__future__",
+            "argparse",
+            "hashlib",
+            "json",
+            "math",
+            "pathlib"
+          ],
+          "passed": true,
+          "script": "producer_gr.py"
+        },
+        {
+          "forbidden_token_hits": [],
+          "imports": [
+            "__future__",
+            "argparse",
+            "hashlib",
+            "json",
+            "math",
+            "pathlib"
+          ],
+          "passed": true,
+          "script": "producer_ssz_hist.py"
+        },
+        {
+          "forbidden_token_hits": [],
+          "imports": [
+            "__future__",
+            "argparse",
+            "hashlib",
+            "json",
+            "math",
+            "pathlib"
+          ],
+          "passed": true,
+          "script": "producer_ssz_m1.py"
+        }
+      ]
+    },
+    "synthetic_injection_recovery": {
+      "injected_hist_chi2": 0.0,
+      "label": "SYNTHETIC_CONTROL_NOT_EMPIRICAL",
+      "passed": true,
+      "rival_gr_chi2": 1479289947.758424
+    },
+    "target_deletion_test": {
+      "hashes_identical": true,
+      "passed": true
+    },
+    "target_permutation_test": {
+      "hashes_identical": true,
+      "passed": true
+    },
+    "target_replacement_test": {
+      "frozen_hashes_unchanged": true,
+      "passed": true,
+      "validator_chi2_under_999_targets": 4165388680066208.0
+    }
+  },
+  "generated_utc": "2026-12-28T02:14:25.438440+00:00",
+  "isolation_mechanism": "Separate OS subprocesses, isolated chmod-0444 temp input dirs, minimal env, zero target file access, SHA-256 hash commitment prior to validation",
+  "overall_anti_circularity_passed": true,
+  "schema_version": "1.0.0",
+  "sirius_b_radius_sensitivity": {
+    "0.008098_Rsun": {
+      "diff_vs_80_65_km_s": -0.6273750157842244,
+      "v_gr_km_s": 80.02262498421578
+    },
+    "0.0084_Rsun_Holberg": {
+      "diff_vs_80_65_km_s": -3.505489504636614,
+      "v_gr_km_s": 77.14451049536339
+    }
+  }
+}

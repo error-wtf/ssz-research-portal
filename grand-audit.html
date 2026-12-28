@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="SSZ Grand Audit &amp; Reconstruction (2026-12-28): forensic audit of commit 37075636 data corruption, z_geom_hint target leakage, Generation 1/2/3 replays, anti-circular SSZ vs GR benchmark, V32-V36 80-dps verification, Lean kernel replay, and point-by-point response to Claude.">
+  <title>SSZ Grand Audit &amp; Reconstruction — Empirical Integrity &amp; V32–V36</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/grand-audit.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/grand-audit.js?v=20261228.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">∂</span><span><strong>Segmented Spacetime</strong><small>GRAND AUDIT · FORENSICS · V32–V36</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="index.html">Overview</a><a href="proofs.html">Proofs</a><a href="proof-atlas.html">Proof Atlas</a><a href="theory.html">Theory</a><a href="evidence.html">Evidence</a><a href="tests.html">Tests</a></div></div></nav>
+
+<main id="main" class="page ga-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Grand Audit &amp; Reconstruction · 2026-12-28</span>
+      <h1>Empirical integrity,<br><span class="gradient-text">forensics &amp; V32–V36</span></h1>
+      <p class="lead">Open-ended, anti-circular audit across the SSZ &amp; RH research corpus. Historical errors and contaminated comparisons are preserved, transparently labeled, and separated from clean Generation 3 benchmarks and verified M1 theory. Human research originators: <strong>Carmen Casu &amp; Lino Casu</strong> (AI tools: research/verification assistance only).</p>
+      <div class="ga-badges">
+        <span class="ga-status st-bad">Gen 1 (66/67 · 46/47 · 110/111): CONTAMINATED</span>
+        <span class="ga-status st-ok">Gen 3 Anti-Circularity: 10/10 PASS</span>
+        <span class="ga-status st-info">V32–V35 ODE: NUMERICALLY_REPRODUCED</span>
+        <span class="ga-status st-warn">V36 Mass Family &amp; Standalone RH: OPEN</span>
+      </div>
+    </div>
+    <div class="hero-orbit"><span class="orbit-core">Σ</span></div>
+  </header>
+
+  <div id="ga-load-error" class="ga-callout bad" hidden></div>
+
+  <nav class="toc" aria-label="Audit sections">
+    <a href="#taxonomy">Status Taxonomy</a>
+    <a href="#generations">3 Generations</a>
+    <a href="#corruption">37075636 Forensics</a>
+    <a href="#geom-hint">z_geom_hint &amp; 0.62</a>
+    <a href="#blind">Gen 3 Blind Benchmark</a>
+    <a href="#anti-circ">Isolation Gate</a>
+    <a href="#v32-v36">V32–V36 &amp; Phase 11</a>
+    <a href="#lean">Lean &amp; RH</a>
+    <a href="#claude">Claude Response</a>
+    <a href="#downloads">Artifacts</a>
+  </nav>
+
+  <div class="ga-kpis">
+    <div class="ga-kpi kpi-bad">
+      <small>Commit 37075636 corruption</small>
+      <strong>173 / 177</strong>
+      <small>rows matched by <code>(A &amp; B) == False</code>; 129/143 original rows (516 cells) remain corrupted in <code>a1a7545</code>.</small>
+    </div>
+    <div class="ga-kpi kpi-bad">
+      <small>Gen 2 without z_geom_hint</small>
+      <strong>0 / 67 · 0 / 47</strong>
+      <small>0 real ESO spectroscopy rows in <code>_clean.csv</code>; 22/47 keyboard dummy redshifts; all 47 at <code>r_emit = 3 r_s</code>.</small>
+    </div>
+    <div class="ga-kpi kpi-ok">
+      <small>Gen 3 Weak-Field (n = 8, k = 0)</small>
+      <strong>χ² = 3.74</strong>
+      <small>Both GR and SSZ M1 match all 8 benchmarks. Historical <code>β = 5/2</code> is falsified (χ² = 1.48 × 10⁹, Mercury +38,462σ).</small>
+    </div>
+    <div class="ga-kpi kpi-info">
+      <small>V32–V35 M1 Critical Branch</small>
+      <strong>4.876965 μ</strong>
+      <small><code>b_crit/μ</code> (vs 5.196152 Schw); <code>R_ph = 2.367885 μ</code>; <code>R_ISCO = 5.895111 μ</code>; <code>ℓ/μ = 2.712474</code>.</small>
+    </div>
+  </div>
+
+  <section id="taxonomy" class="section">
+    <div class="section-head"><span class="badge">12-class taxonomy</span><h2>Unified Evidence Status Classes</h2></div>
+    <div class="ga-badges">
+      <span class="ga-status st-ok">ANALYTICALLY_DERIVED</span>
+      <span class="ga-status st-ok">FORMALLY_VERIFIED</span>
+      <span class="ga-status st-info">NUMERICALLY_REPRODUCED</span>
+      <span class="ga-status st-info">REFERENCE_COMPATIBLE</span>
+      <span class="ga-status st-ok">EMPIRICALLY_VALIDATED</span>
+      <span class="ga-status st-warn">DATASET_CONDITIONAL</span>
+      <span class="ga-status">HISTORICAL</span>
+      <span class="ga-status st-warn">SUPERSEDED</span>
+      <span class="ga-status st-bad">CONTAMINATED</span>
+      <span class="ga-status st-warn">UNVERIFIED</span>
+      <span class="ga-status st-warn">OPEN</span>
+      <span class="ga-status st-bad">FALSIFIED_WITHIN_SCOPE</span>
+    </div>
+    <p class="ga-meta">We do not fit to a target success rate, delete historical artifacts, or promote conditional/numerical results to empirical validation. Cosmological redshifts (<code>3C 273</code>, <code>3C 279</code>, <code>PKS 1510-089</code>) are quarantined from local gravitational tests.</p>
+  </section>
+
+  <section id="generations" class="section">
+    <div class="section-head"><span class="badge">Phase 9 Replay</span><h2>Three Strictly Separated Empirical Generations</h2></div>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>Generation</th><th>Dataset / Pipeline</th><th>Reported Result</th><th>Status</th><th>Audit Finding</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Gen 1</strong> (Historical)</td><td><code>b9c4a22</code> / <code>_clean.csv</code> / <code>final_validation_findings.py</code></td><td class="ga-num">66/67 · 46/47 · 110/111</td><td><span class="ga-status st-bad">CONTAMINATED</span></td><td>Sole loser <code>3C279_jet</code>; <code>110/111</code> sums <code>46/47</code> + loop counter <code>64/64</code> from <code>segmented-energy/full_output.md</code>.</td></tr>
+        <tr><td><strong>Gen 2</strong> (Corrected)</td><td>Restoring 516 cells from <code>37075636^</code> &amp; removing <code>z_geom_hint</code></td><td class="ga-num">0/67 · 0/47 · 0 valid</td><td><span class="ga-status st-bad">CONTAMINATED</span></td><td>Restoring orbital rows cannot redeem dummy redshifts, <code>3 r_s</code> defaults, or leaked hints.</td></tr>
+        <tr><td><strong>Gen 3</strong> (Blind Lit.)</td><td>Peer-reviewed manifest (<code>k = 0</code> fit params, OS-isolated producers)</td><td class="ga-num">GR χ²=3.74 · M1 χ²=3.74 · Hist χ²=1.48e9</td><td><span class="ga-status st-info">REFERENCE_COMPATIBLE</span></td><td>M1 matches GR at weak-field precision (<code>sign_p = 1.0</code>). Historical <code>β=5/2</code> is <span class="ga-status st-bad">FALSIFIED_WITHIN_SCOPE</span>.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="corruption" class="section">
+    <div class="section-head"><span class="badge">Phase 2 Forensics</span><h2>Commit <code>37075636</code> Operator-Precedence Corruption</h2></div>
+    <p>In <code>scripts/data_generators/fix_scientific_errors.py:73</code>, Python parsed <code>A &amp; B == False</code> as <code>(A &amp; B) == False</code> (because <code>&amp;</code> binds tighter than <code>==</code>), overwriting <strong>173 of 177 rows</strong> (672 cells) with S2's orbital parameters (<code>a_m = 1.45112 × 10¹⁴ m</code>, <code>e = 0.884</code>, <code>P_year = 16.05</code>). Even <code>contains('S2') &amp; ~contains('S2[0-9]')</code> still over-matches 11 rows (hits description text on row 0); exact <code>str.strip().str.upper() == 'S2'</code> is required. A separate bug in commit <code>a45ce0c</code> (<code>remove_synthetic_data.py</code>) deleted <code>S2_SgrA*</code> and <code>PSR_J1748-2446ad</code> via naive substring filters.</p>
+    <div class="ga-plot-box" id="ga-corruption-chart">Loading chart…</div>
+    <p class="ga-meta">Source: <code>data/grand-audit/corrupted-examples.json</code> (derived from <code>RESTORATION_DIFF.csv</code>, comparing <code>git:37075636^</code> vs <code>HEAD a1a7545</code>). Log₁₀ vertical axis in meters.</p>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>Object / Case</th><th>Pre-37075636 <code>a_m</code> (m)</th><th>Post-37075636 <code>a_m</code> (m)</th><th>Ratio</th><th>Description</th></tr></thead>
+      <tbody id="ga-corrupted-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="geom-hint" class="section">
+    <div class="section-head"><span class="badge">Phase 3 Provenance</span><h2>Origin of <code>z_geom_hint</code>: <code>0.620 × z_obs</code> vs <code>1/φ</code></h2></div>
+    <p>Four distinct origins explain <code>z_geom_hint</code> across history: (1) deleted rows 0–8 of <code>b9c4a22</code> were genuine GR Schwarzschild pericenter redshifts; (2) all 47 rows of <code>real_data_emission_lines_clean.csv</code> leak <strong><code>~0.620 × z_obs</code></strong> (median <code>0.620253</code>; <strong>38/47</strong> within 0.2% of <code>0.620</code> vs <strong>2/47</strong> within 0.2% of <code>1/φ = 0.618034</code>; 0/47 within 0.01% of <code>1/φ</code>); (3) rows 56–65 (<code>Vega–Aldebaran</code>) are hardcoded <code>0.0</code>; (4) 284 NED continuum rows place 278 <code>M87</code> entries <em>inside the event horizon</em> (<code>0.6251 r_s</code>). Constants <code>A = 98.01</code>, <code>α = 2.7177×10⁴</code>, <code>B = 1.96</code> trace to <code>segmented_mass.py:58</code> (<code># Fit-Parameter aus dem Paper</code>).</p>
+    <div class="ga-controls">
+      <button type="button" class="active" data-geom-filter="clean">_clean.csv (47 rows)</button>
+      <button type="button" data-geom-filter="all">All b9c4a22 + _clean (104 rows)</button>
+    </div>
+    <div class="ga-plot-box" id="ga-geom-chart">Loading chart…</div>
+    <p class="ga-meta">Source: <code>data/grand-audit/geom-hint-scatter.json</code> (from <code>GEOM_HINT_REPRODUCTION.csv</code>). Notice identical dummy <code>z = 0.0003456789012345</code> yields <code>0.0002145</code> (<code>S12</code>) vs <code>0.0002144</code> (<code>S33</code>).</p>
+  </section>
+
+  <section id="blind" class="section">
+    <div class="section-head"><span class="badge">Generation 3 · k = 0 fit params</span><h2>Anti-Circular SSZ vs GR Benchmark (Peer-Reviewed Literature)</h2></div>
+    <p>Normalized residuals <code>z = (predicted − observed) / σ</code> using identical, target-free physical inputs. Invariant frequency transfer separates static gravitational redshift, 1PN combined shift, orbital precession (PPN <code>β</code>), Shapiro delay (PPN <code>γ</code>), and photon-capture shadow deviation. <code>M1</code> is evaluated in matching areal coordinates (<code>A_M1(w) = 1 − 2w − w³/3 + O(w⁴)</code>, verified with SymPy) so isotropic vs areal coordinates are never mixed.</p>
+    <div class="ga-controls">
+      <button type="button" class="active" data-res-mode="headline">Headline non-conditional (n = 8)</button>
+      <button type="button" data-res-mode="cond">+ V36-conditional EHT Sgr A* (n = 10)</button>
+      <button type="button" data-res-mode="all">All incl. excluded M87* (n = 11)</button>
+    </div>
+    <div class="ga-plot-box" id="ga-residual-chart">Loading chart…</div>
+    <p class="ga-meta" id="ga-sirius-note"></p>
+    <p class="ga-meta">Source: <code>data/grand-audit/SSZ_GR_BLIND_COMPARISON.json</code> &amp; <code>ORIGINAL_OBSERVATION_MANIFEST.json</code>. Note: raw ESO/MAST/HEASARC/EHT FITS/UVFITS event files are not locally reduced; these are peer-reviewed summary measurements with explicit independence &amp; cluster-dependence caveats. EHT Sgr A* V34 delta (<code>−0.061428</code>) is strictly conditional on V36 critical branch <code>M_*</code> (GR Kerr also spans <code>[−0.08, 0]</code>).</p>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>Observation ID</th><th>Observed ± σ</th><th>GR</th><th>SSZ M1</th><th>SSZ Hist (β=5/2)</th><th>Scope</th></tr></thead>
+      <tbody id="ga-blind-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="anti-circ" class="section">
+    <div class="section-head"><span class="badge">Phase 7 Isolation</span><h2>Producer–Validator Architecture &amp; 10/10 Checks</h2></div>
+    <div class="ga-plot-box">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Anti-circular producer-validator isolation diagram">
+        <defs><marker id="gaArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker></defs>
+        <rect x="12" y="54" width="132" height="62" rx="10" fill="var(--surface-2, #f1f5f9)" stroke="var(--line, #cbd5e1)"/>
+        <text x="78" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text, #0f172a)">RAW / LITERATURE</text>
+        <text x="78" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted, #475569)">chmod 0444 · SHA-256</text>
+        <line x1="144" y1="70" x2="188" y2="42" stroke="#64748b" stroke-width="1.5" marker-end="url(#gaArr)"/>
+        <line x1="144" y1="98" x2="188" y2="128" stroke="#64748b" stroke-width="1.5" marker-end="url(#gaArr)"/>
+        <rect x="190" y="14" width="150" height="54" rx="10" fill="var(--surface-2, #f1f5f9)" stroke="#2563eb"/>
+        <text x="265" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">model_inputs.json</text>
+        <text x="265" y="53" text-anchor="middle" font-size="9.5" fill="var(--muted, #475569)">NO target keys (AST verified)</text>
+        <rect x="190" y="102" width="150" height="54" rx="10" fill="var(--surface-2, #f1f5f9)" stroke="#dc2626"/>
+        <text x="265" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">observed_targets.json</text>
+        <text x="265" y="141" text-anchor="middle" font-size="9.5" fill="var(--muted, #475569)">Unreachable by producers</text>
+        <line x1="340" y1="41" x2="386" y2="41" stroke="#2563eb" stroke-width="1.5" marker-end="url(#gaArr)"/>
+        <rect x="388" y="10" width="166" height="62" rx="10" fill="var(--surface-2, #f1f5f9)" stroke="#2563eb"/>
+        <text x="471" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text, #0f172a)">Isolated OS Subprocesses</text>
+        <text x="471" y="48" text-anchor="middle" font-size="9.5" fill="var(--muted, #475569)">GR · SSZ Hist · SSZ M1</text>
+        <text x="471" y="61" text-anchor="middle" font-size="9" fill="#059669">SHA-256 frozen pre-validation</text>
+        <line x1="554" y1="41" x2="594" y2="70" stroke="#2563eb" stroke-width="1.5" marker-end="url(#gaArr)"/>
+        <line x1="340" y1="129" x2="594" y2="100" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#gaArr)"/>
+        <rect x="596" y="54" width="150" height="62" rx="10" fill="var(--surface-2, #f1f5f9)" stroke="#10b981"/>
+        <text x="671" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">validator.py</text>
+        <text x="671" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted, #475569)">χ², z, sign test, bootstrap</text>
+      </svg>
+    </div>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+      <tbody id="ga-ac-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="v32-v36" class="section">
+    <div class="section-head"><span class="badge">Phases 10–11 · 80 dps</span><h2>V32–V36 Independent Numerical Verification &amp; Physics Consistency</h2></div>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>Observable (M1 Critical Vacuum Branch)</th><th>Computed (SymPy + mpmath 80 dps)</th><th>Published Ref</th><th>Schwarzschild</th><th>Status</th></tr></thead>
+      <tbody id="ga-v32-tbody"></tbody>
+    </table></div>
+    <p class="ga-meta" id="ga-conv-note"></p>
+    <div class="ga-callout">
+      <strong>Phase 11 physical consistency disclosures:</strong> (1) Neither P0 areal (<code>K ~ 9/(4r⁴) → +∞</code>) nor V33 M1 critical branch (<code>R⁴K → 304/81</code>, <code>R²R_scalar → 4/9</code>) is singularity-free. (2) Weak-field M1 effective stress-energy (<code>W₄ → 0</code>) yields <code>G^t_t = +q²/R²</code> (<code>ρ_eff &lt; 0</code>, phantom/ghost-like, violating WEC/NEC/DEC). (3) Reported external AI cross-checks (Claude) agree with V34–V35 floating-point numbers; this is numerical reproduction, not empirical proof or peer review. (4) Cross-repo bugs catalogued in <code>PHASE11_CONSISTENCY.md</code> (incl. <code>metric_kerr_ssz.py</code> triple-counting gravity, <code>calibration_2pn.py</code> <code>β=2</code>, <code>ssz-lensing</code> half GR, <code>frequency-curvature-validation</code> <code>G_eff ≈ 2.589 G</code>).
+    </div>
+    <h3>Interactive V36 Critical-Branch Mass Calculator (<code>M_* = ℓ c² / (L_* G)</code>)</h3>
+    <div class="ga-calc-grid">
+      <label>Preset scale <code>ℓ</code> (illustrative only, NOT measured!)
+        <select id="ga-ell-preset">
+          <option value="">— choose preset —</option>
+          <option value="1.616255e-35">Planck length (1.616e-35 m)</option>
+          <option value="2.103089e-16">Proton reduced Compton (2.103e-16 m)</option>
+          <option value="1">1 meter</option>
+          <option value="1476.625">GM☉/c² (1476.6 m)</option>
+          <option value="6.345e9">GM_SgrA*/c² (~6.345e9 m)</option>
+        </select>
+      </label>
+      <label>Length scale <code>ℓ</code> (meters)
+        <input id="ga-ell-input" type="number" step="any" value="1476.625">
+      </label>
+      <div class="ga-kpi kpi-info"><small>Selected critical mass <code>M_*</code> (kg)</small><strong id="ga-mstar-kg">—</strong></div>
+      <div class="ga-kpi kpi-info"><small>Selected critical mass <code>M_*</code> (solar)</small><strong id="ga-mstar-msun">—</strong></div>
+    </div>
+  </section>
+
+  <section id="lean" class="section">
+    <div class="section-head"><span class="badge">Phases 12–13</span><h2>Lean Kernel Verification &amp; RH Provenance Separation</h2></div>
+    <p id="ga-lean-summary">Loading Lean summary…</p>
+    <div class="ga-callout ok">
+      <strong>Strict separation:</strong> Active own Lean modules show <strong>0</strong> <code>sorry</code>/<code>admit</code>/<code>axiom</code>/<code>unsafe</code>/<code>native_decide</code> hits after comment/string stripping. <code>HybridB4.hybrid_riemannHypothesis</code> (<code>55e7c15</code>) compiles cleanly against external <code>lsernau/grh-lean@72fead1</code> (Lean <code>v4.35.0</code>) and delegates the arithmetic producer; a standalone own RH proof remains <strong>OPEN</strong>. Local checkout <code>beweise-repo@53fd8b2</code> held an outdated failing untracked B11 draft (11 errors), whereas <code>origin/main@876028e</code> commits B11–B13 with archived <code>nanoda.txt</code> receipts (17+22+19).
+    </div>
+  </section>
+
+  <section id="claude" class="section">
+    <div class="section-head"><span class="badge">Phase 17</span><h2>Point-by-Point Response to Claude's Critique</h2></div>
+    <div class="ga-controls">
+      <label>Filter verdict:
+        <select id="ga-claude-filter">
+          <option value="ALL">All (10)</option>
+          <option value="CONFIRMED">CONFIRMED</option>
+          <option value="PARTIALLY_CONFIRMED">PARTIALLY_CONFIRMED</option>
+          <option value="REFUTED">REFUTED_AS_CRITIQUE</option>
+          <option value="INSUFFICIENT_EVIDENCE">INSUFFICIENT_EVIDENCE</option>
+          <option value="OUTSIDE_REVIEW_SCOPE">OUTSIDE_REVIEW_SCOPE</option>
+        </select>
+      </label>
+    </div>
+    <div class="ga-table-wrap"><table class="ga-table">
+      <thead><tr><th>#</th><th>Claim / Criticism</th><th>Scope</th><th>Verdict</th><th>Evidence Summary</th></tr></thead>
+      <tbody id="ga-claude-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="downloads" class="section">
+    <div class="section-head"><span class="badge">Audit Bundle · No PDFs</span><h2>Downloadable Data, Checksums &amp; Reports</h2></div>
+    <p class="ga-meta">All files below are verified JSON, CSV, or Markdown under <code>data/grand-audit/</code> (checksummed via <code>AUDIT_SHA256SUMS</code>). Zero private PDFs are included.</p>
+    <div class="ga-links-grid">
+      <a href="data/grand-audit/grand-audit-summary.json">grand-audit-summary.json</a>
+      <a href="data/grand-audit/SSZ_GR_BLIND_COMPARISON.json">SSZ_GR_BLIND_COMPARISON.json</a>
+      <a href="data/grand-audit/SSZ_GR_BLIND_COMPARISON.csv">SSZ_GR_BLIND_COMPARISON.csv</a>
+      <a href="data/grand-audit/ANTI_CIRCULARITY_CERTIFICATE.json">ANTI_CIRCULARITY_CERTIFICATE.json</a>
+      <a href="data/grand-audit/ORIGINAL_OBSERVATION_MANIFEST.json">ORIGINAL_OBSERVATION_MANIFEST.json</a>
+      <a href="data/grand-audit/HISTORICAL_RESULT_REPLAY.json">HISTORICAL_RESULT_REPLAY.json</a>
+      <a href="data/grand-audit/CORRECTED_RESULT_REPLAY.json">CORRECTED_RESULT_REPLAY.json</a>
+      <a href="data/grand-audit/CORRUPTED_ROWS.csv">CORRUPTED_ROWS.csv</a>
+      <a href="data/grand-audit/RESTORATION_DIFF.csv">RESTORATION_DIFF.csv</a>
+      <a href="data/grand-audit/CONSTANT_PROVENANCE_LEDGER.json">CONSTANT_PROVENANCE_LEDGER.json</a>
+      <a href="data/grand-audit/TARGET_LEAKAGE_AUDIT.json">TARGET_LEAKAGE_AUDIT.json</a>
+      <a href="data/grand-audit/MODEL_VERSION_MATRIX.json">MODEL_VERSION_MATRIX.json</a>
+      <a href="data/grand-audit/V32_V36_VERIFICATION.json">V32_V36_VERIFICATION.json</a>
+      <a href="data/grand-audit/LEAN_VERIFICATION_MATRIX.json">LEAN_VERIFICATION_MATRIX.json</a>
+      <a href="data/grand-audit/DATA_CORRUPTION_FORENSICS.md">DATA_CORRUPTION_FORENSICS.md</a>
+      <a href="data/grand-audit/GEOM_HINT_PROVENANCE.md">GEOM_HINT_PROVENANCE.md</a>
+      <a href="data/grand-audit/EMPIRICAL_RECONSTRUCTION_REPORT.md">EMPIRICAL_RECONSTRUCTION_REPORT.md</a>
+      <a href="data/grand-audit/CLAUDE_POINT_BY_POINT_RESPONSE.md">CLAUDE_POINT_BY_POINT_RESPONSE.md</a>
+      <a href="data/grand-audit/OPEN_PROBLEMS_AND_FALSIFIERS.md">OPEN_PROBLEMS_AND_FALSIFIERS.md</a>
+      <a href="data/grand-audit/AUDIT_SHA256SUMS">AUDIT_SHA256SUMS</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-inner"><strong>Grand Audit &amp; Reconstruction (2026-12-28) · Carmen Casu &amp; Lino Casu</strong><a href="observations.html">Observations</a><a href="provenance.html">Provenance</a><a href="evidence.html">Evidence</a></div></footer>
+</body>
+</html>

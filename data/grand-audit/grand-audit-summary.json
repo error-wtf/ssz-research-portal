@@ -1,0 +1,105 @@
+{
+  "anti_circularity": {
+    "checks_passed": 10,
+    "checks_total": 10,
+    "overall_passed": true
+  },
+  "audit_date": "2026-12-28",
+  "claude_verdicts": {
+    "CONFIRMED": 5,
+    "INSUFFICIENT_EVIDENCE": 1,
+    "OUTSIDE_REVIEW_SCOPE": 1,
+    "PARTIALLY_CONFIRMED": 2,
+    "REFUTED_AS_CRITIQUE": 1
+  },
+  "corruption_37075636": {
+    "bug_file": "scripts/data_generators/fix_scientific_errors.py:73",
+    "cells_changed_in_commit": 672,
+    "commit": "37075636f3309cc53395022db6e70535935bd46b",
+    "rows_matched_buggy": 173,
+    "rows_total_in_commit": 177,
+    "status": "CONTAMINATED",
+    "surviving_corrupted_cells_in_head": 516,
+    "surviving_corrupted_rows_in_head": 129
+  },
+  "evidence_status_taxonomy": [
+    "ANALYTICALLY_DERIVED",
+    "FORMALLY_VERIFIED",
+    "NUMERICALLY_REPRODUCED",
+    "REFERENCE_COMPATIBLE",
+    "EMPIRICALLY_VALIDATED",
+    "DATASET_CONDITIONAL",
+    "HISTORICAL",
+    "SUPERSEDED",
+    "CONTAMINATED",
+    "UNVERIFIED",
+    "OPEN",
+    "FALSIFIED_WITHIN_SCOPE"
+  ],
+  "generated_utc": "2026-12-28T02:16:02.723493+00:00",
+  "generations": {
+    "gen1_historical": {
+      "110_of_111": "110/111 (99.1%, p < 0.0001) \u2014 'Combined Validation vs GR\u00d7SR baseline'",
+      "46_of_47": "46/47",
+      "66_of_67": "66/67",
+      "status": "CONTAMINATED"
+    },
+    "gen2_corrected_no_leakage": {
+      "46_of_47_no_hint": "0/47",
+      "66_of_67_no_hint": "0/67",
+      "real_eso_rows_in_47": 0,
+      "status": "CONTAMINATED"
+    },
+    "gen3_anti_circular_blind": {
+      "gr_headline_chi2": 3.7395747088578184,
+      "gr_headline_n": 8,
+      "gr_incl_cond_chi2": 4.706983484207499,
+      "hist_falsified": [
+        "MERCURY_MESSENGER_PPN_BETA_2017"
+      ],
+      "hist_headline_chi2": 1479343208.8161898,
+      "hist_max_abs_z": 38462.23076923077,
+      "m1_headline_chi2": 3.7395726987011515,
+      "m1_headline_n": 8,
+      "m1_incl_cond_chi2": 3.8330316213328928,
+      "status": "REFERENCE_COMPATIBLE"
+    }
+  },
+  "human_authors": [
+    "Carmen Casu",
+    "Lino Casu"
+  ],
+  "lean_verification": {
+    "b11_b13_origin_main_receipts": {
+      "b11": 17,
+      "b12": 22,
+      "b13": 19,
+      "cumulative_v6_v9_b1_b13": 850
+    },
+    "hybrid_55e7c15_status": "HYBRID_DELEGATED_EXTERNAL_PASS",
+    "live_leanchecker_oleans_passed": 69,
+    "live_leanchecker_oleans_total": 69,
+    "live_strict_warning_as_error_passed": 5,
+    "nanoda_installed_on_audit_host": false,
+    "standalone_rh_status": "OPEN"
+  },
+  "schema_version": "1.0.0",
+  "source_repo_refs": {
+    "beweise_hybrid_commit": "55e7c15",
+    "beweise_origin_main": "876028e",
+    "grh_compact_external": "72fead1",
+    "unified_results_head": "a1a7545"
+  },
+  "v32_v36_reference": {
+    "L_star_ell_over_mu": 2.712474425435331,
+    "Lambda_over_Omega": 0.530686956944521,
+    "R_ISCO_over_mu": 5.895111285053783,
+    "R_ph_over_mu": 2.367884913831835,
+    "b_crit_over_mu": 4.876964976475622,
+    "schwarzschild_R_ISCO_over_mu": 6.0,
+    "schwarzschild_R_ph_over_mu": 3.0,
+    "schwarzschild_b_crit_over_mu": 5.196152422706632,
+    "status": "NUMERICALLY_REPRODUCED",
+    "v36_restriction": "Critical vacuum branch ONLY at fixed ell/mu ~ 2.712474425; continuous mass family OPEN."
+  }
+}

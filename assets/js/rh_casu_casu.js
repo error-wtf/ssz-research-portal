@@ -560,11 +560,104 @@
     }
   }
 
+
+  function initArctanRectLab() {
+    const svg = el("cc-arctan-svg");
+    if (!svg) return;
+    const aIn = el("cc-ar-a");
+    const bIn = el("cc-ar-b");
+    const TIn = el("cc-ar-T");
+    const btnIn = el("cc-ar-inside");
+    const btnOut = el("cc-ar-outside");
+    const playBtn = el("cc-ar-play");
+    let animOn = true;
+    let phase = 0.0;
+    let rafId = null;
+
+    function getState() {
+      let a = parseFloat(aIn.value);
+      let b = parseFloat(bIn.value);
+      if (Math.abs(a) < 0.15) a = a < 0 ? -0.2 : 0.2;
+      if (Math.abs(b) < 0.15) b = b < 0 ? -0.2 : 0.2;
+      if (b <= a + 0.3) b = a + 0.4;
+      const T = parseFloat(TIn.value);
+      return { a, b, T };
+    }
+
+    function draw(st) {
+      const { a, b, T } = st;
+      const V = 2 * (Math.atan(T / b) - Math.atan(T / a));
+      const H = 2 * (Math.atan(b / T) - Math.atan(a / T));
+      const tot = V + H;
+      const inside = a < 0 && 0 < b;
+      const W = 560, Ht = 185;
+      const ox = 250, oy = 95, sx = 54, sy = 17.5;
+      const px = (re) => ox + re * sx;
+      const py = (im) => oy - im * sy;
+      const xL = px(a), xR = px(b), yT = py(T), yB = py(-T);
+      const col = inside ? "#3b82f6" : "#f59e0b";
+
+      let out = "";
+      out += `<rect x="${xL.toFixed(1)}" y="${yT.toFixed(1)}" width="${(xR - xL).toFixed(1)}" height="${(yB - yT).toFixed(1)}" fill="${col}" fill-opacity="0.10" stroke="${col}" stroke-width="2.0"/>`;
+      out += `<line x1="28" y1="${oy}" x2="${W - 24}" y2="${oy}" stroke="currentColor" opacity="0.28"/>`;
+      out += `<line x1="${ox}" y1="16" x2="${ox}" y2="${Ht - 18}" stroke="currentColor" opacity="0.28"/>`;
+      out += `<circle cx="${ox}" cy="${oy}" r="6" fill="none" stroke="${inside ? "#ef4444" : "#94a3b8"}" stroke-width="2"/>`;
+      out += `<text x="${ox}" y="${oy - 12}" font-size="9.5" text-anchor="middle" fill="${inside ? "#ef4444" : "currentColor"}" font-weight="700">${inside ? "pole s=0 inside" : "s=0 outside"}</text>`;
+      out += `<text x="${(xL - 6).toFixed(1)}" y="${(oy + 14).toFixed(1)}" font-size="9" text-anchor="end" fill="currentColor" opacity="0.8">a=${a.toFixed(1)}</text>`;
+      out += `<text x="${(xR + 6).toFixed(1)}" y="${(oy + 14).toFixed(1)}" font-size="9" text-anchor="start" fill="currentColor" opacity="0.8">b=${b.toFixed(1)}</text>`;
+      out += `<text x="${(xR + 8).toFixed(1)}" y="${(yT + 4).toFixed(1)}" font-size="9" fill="currentColor" opacity="0.8">+${T.toFixed(1)}i</text>`;
+      out += `<text x="${(xR + 8).toFixed(1)}" y="${(yB + 3).toFixed(1)}" font-size="9" fill="currentColor" opacity="0.8">−${T.toFixed(1)}i</text>`;
+      out += `<text x="34" y="24" font-size="10.5" fill="${col}" font-weight="700">${inside ? "a < 0 < b  ⇒  ∮ ds/s = 2πi" : (a > 0 ? "0 < a < b" : "a < b < 0") + "  ⇒  ∮ ds/s = 0"}</text>`;
+      out += `<text x="${W / 2}" y="${Ht - 5}" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.72">arctan(x) + arctan(1/x) = (π/2)·sgn(x)  ·  zero residue theory required</text>`;
+
+      const u = phase % 1;
+      let dx, dy;
+      if (u < 0.25) { const q = u / 0.25; dx = xL + q * (xR - xL); dy = yB; }
+      else if (u < 0.5) { const q = (u - 0.25) / 0.25; dx = xR; dy = yB - q * (yB - yT); }
+      else if (u < 0.75) { const q = (u - 0.5) / 0.25; dx = xR - q * (xR - xL); dy = yT; }
+      else { const q = (u - 0.75) / 0.25; dx = xL; dy = yT + q * (yB - yT); }
+      out += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.8" fill="${col}" stroke="#fff" stroke-width="1.3"/>`;
+      svg.innerHTML = out;
+
+      el("cc-ar-a-val").textContent = a.toFixed(1);
+      el("cc-ar-b-val").textContent = b.toFixed(1);
+      el("cc-ar-T-val").textContent = T.toFixed(1);
+      el("cc-ar-vert").textContent = `${V >= 0 ? "" : "−"}${Math.abs(V).toFixed(6)}i`;
+      el("cc-ar-horiz").textContent = `${H >= 0 ? "" : "−"}${Math.abs(H).toFixed(6)}i`;
+      el("cc-ar-total").textContent = Math.abs(tot) < 1e-9 ? "0 (exact)" : `${tot.toFixed(6)}i (2πi)`;
+      el("cc-ar-sgn").textContent = `sgn(b)−sgn(a) = ${(b > 0 ? 1 : -1) - (a > 0 ? 1 : -1)}`;
+    }
+
+    function tick() {
+      if (animOn) phase += 0.0045;
+      draw(getState());
+      rafId = animOn ? requestAnimationFrame(tick) : null;
+    }
+
+    [aIn, bIn, TIn].forEach((inp) => inp.addEventListener("input", () => draw(getState())));
+    btnIn.addEventListener("click", () => { aIn.value = "-2.0"; bIn.value = "2.0"; TIn.value = "2.0"; draw(getState()); });
+    btnOut.addEventListener("click", () => { aIn.value = "0.8"; bIn.value = "3.0"; TIn.value = "2.0"; draw(getState()); });
+    playBtn.addEventListener("click", () => {
+      animOn = !animOn;
+      playBtn.textContent = animOn ? "Pause animation" : "Play animation";
+      if (animOn && !rafId) rafId = requestAnimationFrame(tick);
+    });
+
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      animOn = false;
+      playBtn.textContent = "Play animation";
+      draw(getState());
+    }
+  }
+
   function init() {
     initPrimeTensorLab();
     initVolterraCompressionLab();
     initScaleParityLab();
     initLittlewoodPerronLab();
+    initArctanRectLab();
     initStandaloneDag();
     initDataPanels();
   }

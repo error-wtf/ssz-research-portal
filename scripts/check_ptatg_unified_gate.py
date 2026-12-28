@@ -109,10 +109,16 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
     require(set(ptzrep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Perron-ZetaLog unpermitted axiom")
     require(ptzrep["module_count"] == 1 and ptzrep["theorem_count"] == 14, "Unexpected Perron-ZetaLog module/theorem count")
 
+    pcreps = json.loads((ddir / "PTATG_PERRON_CLOSURE_NANODA_REPORT.json").read_text(encoding="utf-8"))
+    require(pcreps["status"] == "PASS_BOTH_NANODA_BINARIES", "Perron-Closure Nanoda status failed")
+    require(pcreps["nanoda_stdout_identical"] is True, "Perron-Closure Dual Nanoda stdout mismatch")
+    require(set(pcreps["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Perron-Closure unpermitted axiom")
+    require(pcreps["module_count"] == 1 and pcreps["theorem_count"] == 7, "Unexpected Perron-Closure module/theorem count")
+
     return {
         "files": checked,
-        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"] + krep["module_count"] + lprep["module_count"] + ptzrep["module_count"],
-        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"] + krep["theorem_count"] + lprep["theorem_count"] + ptzrep["theorem_count"],
+        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"] + krep["module_count"] + lprep["module_count"] + ptzrep["module_count"] + pcreps["module_count"],
+        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"] + krep["theorem_count"] + lprep["theorem_count"] + ptzrep["theorem_count"] + pcreps["theorem_count"],
     }
 
 

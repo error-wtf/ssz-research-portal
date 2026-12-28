@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class TestPTATGUnifiedGate(unittest.TestCase):
     def test_real_tree_passes(self) -> None:
         info = gate.verify_ptatg_unified(ROOT)
-        self.assertEqual(info["modules"], 15)
-        self.assertEqual(info["theorems"], 112)
+        self.assertEqual(info["modules"], 16)
+        self.assertEqual(info["theorems"], 119)
 
     def test_mutation_rejects_closed_core_pair_producer(self) -> None:
         with tempfile.TemporaryDirectory() as td:

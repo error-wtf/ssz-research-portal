@@ -1,14 +1,14 @@
-# Semantic Theorem Audit — All 325 Dual-Nanoda Theorems (75 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 332 Dual-Nanoda Theorems (75 Lean 4.35.0-rc4 + 1 Lean 4.35.0 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 325 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 75 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 332 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 76 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 122 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **A** | 129 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
 | **B** | 132 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
@@ -31,6 +31,7 @@
 | PTATG Kernel Bound & Hybrid-Mertens Bridge | 11 | 5 | 0 | 0 | 0 | 2 | **18** |
 | PTATG Littlewood-Perron Building Blocks | 8 | 4 | 0 | 0 | 0 | 1 | **13** |
 | PTATG Perron Rectangle & Zeta Log | 10 | 4 | 0 | 0 | 0 | 0 | **14** |
+| PTATG Perron Closure (v4.35.0) | 7 | 0 | 0 | 0 | 0 | 0 | **7** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -55,7 +56,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 325-Theorem Classification Table
+## Full 332-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -384,3 +385,10 @@
 | **A** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:316` | `PTATGPerronAndZetaLog.perron_near_sum_48` | Simplified half-integer Perron near-range bound sum_{near} <= 48*x^2 (no harmonic sum needed). |
 | **B** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:348` | `PTATGPerronAndZetaLog.perron_error_const_lt_16198` | Analytical constant bound (48 + 2/log 2)/pi < 16.198. |
 | **B** | PTATG Perron Rectangle & Zeta Log | `PTATGPerronAndZetaLog:365` | `PTATGPerronAndZetaLog.perron_error_at_x4_16198` | Combined simplified Perron error bound |E(x, x^4)| <= 16.198*x^-2. |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:261` | `PTATGPerronClosure.integral_boundary_rect_inv_eq` | Exact rectangle contour integral of 1/s = i*pi*(sgn b - sgn a) via elementary arctan FTC (zero residue theory; Lean 4.35.0). |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:305` | `PTATGPerronClosure.integral_boundary_rect_exp_div_eq` | Exact rectangle contour integral of exp(u*s)/s via entire perronRem + Cauchy rectangle theorem + arctan (Lean 4.35.0). |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:397` | `PTATGPerronClosure.truncated_perron_kernel_bound` | Unconditional truncated Perron kernel bound |P_T(y) - 1_{y>1}| <= y^2/(pi*T*|ln y|) for all y>0, y!=1, T>0 (Lean 4.35.0). |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:925` | `PTATGPerronClosure.riemannZeta_EM_bound` | Unconditional Euler-Maclaurin bound ||zeta(s)|| <= ||s||/||s-1|| + ||s||/Re(s) for Re(s)>0, s!=1; eliminates hEM (Lean 4.35.0). |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:1252` | `PTATGPerronClosure.littlewood_inv_zeta_global` | Global Littlewood bound ||invZetaCont s|| <= C_L*(1+|t|)^eta for Re(s) >= 1/2+a via explicit Euler log (C0=2, C1=3); eliminates hlog (Lean 4.35.0). |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:1402` | `PTATGPerronClosure.LSeries_moebius_eq_invZetaCont` | Exact identity LSeries moebius s = invZetaCont s for Re(s) > 1 (Lean 4.35.0). |
+| **A** | PTATG Perron Closure (v4.35.0) | `PTATGPerronClosure:1506` | `PTATGPerronClosure.mertens_bound_of_zero_free` | Unconditional Littlewood-Mertens transfer |M(n)| <= K*n^(1/2+delta) from zero-free half-plane via Perron sum-integral swap and Cauchy rectangle shift; eliminates hcontour and h_littlewood (Lean 4.35.0). |

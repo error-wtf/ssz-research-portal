@@ -1,0 +1,19 @@
+# PTATGHybridDirectClosure — Zero-Parameter Hybrid → Littlewood–Perron → PTATG → A11-DIRECT RH Bridge
+
+**Human Research Authors:** Carmen Casu & Lino Philipp Casu  
+**Toolchain:** Lean `v4.35.0` (matching pinned `grh-compact@72fead1`; zero `.olean` mixing with `v4.35.0-rc4`).
+
+> **Provenance Warning:** This is **NOT** an independent proof of the Riemann Hypothesis. It connects the external zero-free half-plane `HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re` (from `docs/rh-green-v11-b4/hybrid/HybridAdapter18480.lean` / `lsernau/grh-lean@72fead1`) through our unconditional analytic closure (`docs/ptatg-bridge/PTATGPerronClosure.lean`, **7/7 Dual-Nanoda PASS**) and finite Abel summation straight into `RH.A11.Closure.riemannHypothesis_of_elem_producer`.
+
+## Central Formal Theorem
+```lean
+PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis : RiemannHypothesis
+```
+
+- **Eliminated hypotheses:** `hEM`, `hlog`, `hcontour`, `h_littlewood`, `h_a11`, `helemT`, `RH_target`.
+- **Compile (`-DwarningAsError=true`):** `PASS`
+- **Leanchecker:** `PASS`
+- **Transitive axiom & constant audit (`hybrid_direct_compile_audit.txt`):**
+  `HYBRID_PTATG_AUDIT axioms=[propext, Classical.choice, Quot.sound] extra=[] visited=208162 forbiddenHits=[] BAD=0`
+  (zero occurrences of `HybridB4.hybrid_riemannHypothesis`, `New.grh`, `New.zeros_on_line`, `New.zeta_zeros_on_line`, `riemannHypothesis`, or `Challenge`).
+- **Dual-Nanoda replay (`4.9 GiB` export, SHA-256 `f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171`):** Running (receipt will be published upon completion). No `.export`/`.olean`/`.pdf` files are uploaded to git.

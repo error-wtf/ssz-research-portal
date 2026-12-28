@@ -419,6 +419,13 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
     "PTATGPerronAndZetaLog.perron_near_sum_48": ("A", "Simplified half-integer Perron near-range bound sum_{near} <= 48*x^2 (no harmonic sum needed)."),
     "PTATGPerronAndZetaLog.perron_error_const_lt_16198": ("B", "Analytical constant bound (48 + 2/log 2)/pi < 16.198."),
     "PTATGPerronAndZetaLog.perron_error_at_x4_16198": ("B", "Combined simplified Perron error bound |E(x, x^4)| <= 16.198*x^-2."),
+    "PTATGPerronClosure.integral_boundary_rect_inv_eq": ("A", "Exact rectangle contour integral of 1/s = i*pi*(sgn b - sgn a) via elementary arctan FTC (zero residue theory; Lean 4.35.0)."),
+    "PTATGPerronClosure.integral_boundary_rect_exp_div_eq": ("A", "Exact rectangle contour integral of exp(u*s)/s via entire perronRem + Cauchy rectangle theorem + arctan (Lean 4.35.0)."),
+    "PTATGPerronClosure.truncated_perron_kernel_bound": ("A", "Unconditional truncated Perron kernel bound |P_T(y) - 1_{y>1}| <= y^2/(pi*T*|ln y|) for all y>0, y!=1, T>0 (Lean 4.35.0)."),
+    "PTATGPerronClosure.riemannZeta_EM_bound": ("A", "Unconditional Euler-Maclaurin bound ||zeta(s)|| <= ||s||/||s-1|| + ||s||/Re(s) for Re(s)>0, s!=1; eliminates hEM (Lean 4.35.0)."),
+    "PTATGPerronClosure.littlewood_inv_zeta_global": ("A", "Global Littlewood bound ||invZetaCont s|| <= C_L*(1+|t|)^eta for Re(s) >= 1/2+a via explicit Euler log (C0=2, C1=3); eliminates hlog (Lean 4.35.0)."),
+    "PTATGPerronClosure.LSeries_moebius_eq_invZetaCont": ("A", "Exact identity LSeries moebius s = invZetaCont s for Re(s) > 1 (Lean 4.35.0)."),
+    "PTATGPerronClosure.mertens_bound_of_zero_free": ("A", "Unconditional Littlewood-Mertens transfer |M(n)| <= K*n^(1/2+delta) from zero-free half-plane via Perron sum-integral swap and Cauchy rectangle shift; eliminates hcontour and h_littlewood (Lean 4.35.0)."),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -490,6 +497,7 @@ def main() -> None:
         ("PTATG Kernel Bound & Hybrid-Mertens Bridge", ROOT / "data/ptatg-unified/PTATG_KERNEL_BRIDGE_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Littlewood-Perron Building Blocks", ROOT / "data/ptatg-unified/PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Perron Rectangle & Zeta Log", ROOT / "data/ptatg-unified/PTATG_PERRON_ZETALOG_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
+        ("PTATG Perron Closure (v4.35.0)", ROOT / "data/ptatg-unified/PTATG_PERRON_CLOSURE_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
     ]
 
     all_records = []
@@ -575,8 +583,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 325, f"Expected 325 theorems, got {len(all_records)}"
-    assert len(module_dag) == 75, f"Expected 75 modules, got {len(module_dag)}"
+    assert len(all_records) == 332, f"Expected 332 theorems, got {len(all_records)}"
+    assert len(module_dag) == 76, f"Expected 76 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -623,11 +631,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 325 Dual-Nanoda Theorems (75 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 332 Dual-Nanoda Theorems (75 Lean 4.35.0-rc4 + 1 Lean 4.35.0 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 325 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 75 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 332 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 76 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -662,7 +670,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 325-Theorem Classification Table",
+        "## Full 332-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

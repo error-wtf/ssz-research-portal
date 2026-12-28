@@ -6,8 +6,8 @@
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 75,
-  "total_theorems": 325,
+  "total_modules": 76,
+  "total_theorems": 332,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,7 +18,7 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 122,
+    "A": 129,
     "B": 132,
     "C": 32,
     "D": 8,
@@ -91,6 +91,9 @@
     "PTATG Perron Rectangle & Zeta Log": {
       "A": 10,
       "B": 4
+    },
+    "PTATG Perron Closure (v4.35.0)": {
+      "A": 7
     }
   },
   "ptatg_xi_xxxii_abstraction_audit": {
@@ -905,6 +908,33 @@
       ],
       "local_deps": [
         "PTATGLittlewoodPerron"
+      ]
+    },
+    "PTATGPerronClosure": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "sha256": "14385ff6a1555a1c7e0443293ffc179999d380297ae9ff4ad73467e2af1099b7",
+      "imports": [
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Analytic.Uniqueness",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.NumberTheory.LSeries.Dirichlet",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+        "Mathlib.Tactic",
+        "PTATGPerronAndZetaLog"
+      ],
+      "local_deps": [
+        "PTATGPerronAndZetaLog"
       ]
     },
     "PTATGQuantitativeZeroObstruction": {
@@ -4551,6 +4581,83 @@
       "class": "B",
       "semantic_note": "Combined simplified Perron error bound |E(x, x^4)| <= 16.198*x^-2.",
       "statement_preview": "theorem perron_error_at_x4_16198 {x E : \u211d} (hx : 0 < x) (hE : |E| \u2264 ((48 + 2 / Real.log 2) / Real.pi) * (x ^ 2 / x ^ 4)) : |E| \u2264 16.198 * x ^ (-2 : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.integral_boundary_rect_inv_eq",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 261,
+      "class": "A",
+      "semantic_note": "Exact rectangle contour integral of 1/s = i*pi*(sgn b - sgn a) via elementary arctan FTC (zero residue theory; Lean 4.35.0).",
+      "statement_preview": "theorem integral_boundary_rect_inv_eq {a b T : \u211d} (ha : a \u2260 0) (hb : b \u2260 0) (hT : 0 < T) : (\u222b \u03c3 in a..b, ((\u03c3 : \u2102) - (T : \u2102) * I)\u207b\u00b9) - (\u222b \u03c3 in a..b, ((\u03c3 : \u2102) + (T : \u2102) * I)\u207b\u00b9) + I * (\u222b t in (-T)..T, ((b : \u2102) + (t : \u2102) * I)\u207b\u00b9) - I * (\u222b t in (",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.integral_boundary_rect_exp_div_eq",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 305,
+      "class": "A",
+      "semantic_note": "Exact rectangle contour integral of exp(u*s)/s via entire perronRem + Cauchy rectangle theorem + arctan (Lean 4.35.0).",
+      "statement_preview": "theorem integral_boundary_rect_exp_div_eq {u a b T : \u211d} (ha : a \u2260 0) (hb : b \u2260 0) (hT : 0 < T) : (\u222b \u03c3 in a..b, Complex.exp ((u : \u2102) * ((\u03c3 : \u2102) - (T : \u2102) * I)) / ((\u03c3 : \u2102) - (T : \u2102) * I)) - (\u222b \u03c3 in a..b, Complex.exp ((u : \u2102) * ((\u03c3 : \u2102) + (T :",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.truncated_perron_kernel_bound",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 397,
+      "class": "A",
+      "semantic_note": "Unconditional truncated Perron kernel bound |P_T(y) - 1_{y>1}| <= y^2/(pi*T*|ln y|) for all y>0, y!=1, T>0 (Lean 4.35.0).",
+      "statement_preview": "theorem truncated_perron_kernel_bound {y T : \u211d} (hy0 : 0 < y) (hy1 : y \u2260 1) (hT : 0 < T) : \u2016perronKernel y T - (if 1 < y then (1 : \u2102) else 0)\u2016 \u2264 y ^ 2 / (Real.pi * T * |Real.log y|) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.riemannZeta_EM_bound",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 925,
+      "class": "A",
+      "semantic_note": "Unconditional Euler-Maclaurin bound ||zeta(s)|| <= ||s||/||s-1|| + ||s||/Re(s) for Re(s)>0, s!=1; eliminates hEM (Lean 4.35.0).",
+      "statement_preview": "theorem riemannZeta_EM_bound {s : \u2102} (hs : 0 < s.re) (hs1 : s \u2260 1) : \u2016riemannZeta s\u2016 \u2264 \u2016s\u2016 / \u2016s - 1\u2016 + \u2016s\u2016 / s.re := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.littlewood_inv_zeta_global",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 1252,
+      "class": "A",
+      "semantic_note": "Global Littlewood bound ||invZetaCont s|| <= C_L*(1+|t|)^eta for Re(s) >= 1/2+a via explicit Euler log (C0=2, C1=3); eliminates hlog (Lean 4.35.0).",
+      "statement_preview": "theorem littlewood_inv_zeta_global (h_zf : \u2200 s : \u2102, 1 / 2 < s.re \u2192 s \u2260 1 \u2192 riemannZeta s \u2260 0) {a \u03b7 : \u211d} (ha0 : 0 < a) (ha1 : a < 1 / 2) (h\u03b7 : 0 < \u03b7) : \u2203 C_L : \u211d, 0 \u2264 C_L \u2227 \u2200 s : \u2102, 1 / 2 + a \u2264 s.re \u2192 \u2016invZetaCont s\u2016 \u2264 C_L * (1 + |s.im|) ^ \u03b7",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.LSeries_moebius_eq_invZetaCont",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 1402,
+      "class": "A",
+      "semantic_note": "Exact identity LSeries moebius s = invZetaCont s for Re(s) > 1 (Lean 4.35.0).",
+      "statement_preview": "theorem LSeries_moebius_eq_invZetaCont {s : \u2102} (hs : 1 < s.re) : LSeries (fun n => ((ArithmeticFunction.moebius n : \u2124) : \u2102)) s = invZetaCont s := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGPerronClosure.mertens_bound_of_zero_free",
+      "suite": "PTATG Perron Closure (v4.35.0)",
+      "module": "PTATGPerronClosure",
+      "file": "data/ptatg-unified/PTATGPerronClosure.lean",
+      "line": 1506,
+      "class": "A",
+      "semantic_note": "Unconditional Littlewood-Mertens transfer |M(n)| <= K*n^(1/2+delta) from zero-free half-plane via Perron sum-integral swap and Cauchy rectangle shift; eliminates hcontour and h_littlewood (Lean 4.35.0).",
+      "statement_preview": "theorem mertens_bound_of_zero_free (h_zf : \u2200 s : \u2102, 1 / 2 < s.re \u2192 s \u2260 1 \u2192 riemannZeta s \u2260 0) : \u2200 \u03b4 : \u211d, 0 < \u03b4 \u2192 \u03b4 < 1 / 2 \u2192 \u2203 K : \u211d, 0 \u2264 K \u2227 \u2200 n : \u2115, |mertensSum n| \u2264 K * (n : \u211d) ^ ((1 : \u211d) / 2 + \u03b4) := by",
       "has_open_hypothesis": false
     }
   ]

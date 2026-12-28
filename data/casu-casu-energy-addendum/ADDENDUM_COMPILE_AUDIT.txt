@@ -1,0 +1,53 @@
+# Casu-Casu Energy Addendum — Compile, Leanchecker, Transitive Audit & Dual-Nanoda Log
+Human research authors: Carmen Casu & Lino Philipp Casu
+AI role: Formalization and verification assistance only
+Toolchain: Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib pin: 56a00585 (pure Mathlib; ZERO HybridB4, grh-compact, PTATGHybrid*, PTATGPerron*, PTATGLittlewood* imports)
+
+## 1. Compiler Gate (-DwarningAsError=true)
+- CasuCasuEnergyCore.lean: EXIT=0
+- DyadicEnergy.lean: EXIT=0
+- GramArithmeticEnergy.lean: EXIT=0
+- PrimeAllocation.lean: EXIT=0
+- KernelLocalization.lean: EXIT=0
+- MertensTailEnergy.lean: EXIT=0
+- CollectiveEnergy.lean: EXIT=0
+- EnergyToA11.lean (using only pure-Mathlib + 15 copied standalone pure-Mathlib deps): EXIT=0
+
+## 2. Source Text Verification
+grep -En '\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|extern)\b' <8 .lean files>
+-> Only prose comment occurrences ("0 sorry", "NO axiom"); 0 code tokens.
+
+## 3. Transitive Constant & Axiom Audit
+- Unconditional 7 modules (76 exported theorems):
+  UNCOND_AUDIT theorems=76 missing=[] axioms=[Quot.sound, Classical.choice, propext] extra=[] visited=55008 forbiddenHits=[] BAD=0
+  (RiemannHypothesis explicitly forbidden and verified absent across all 7 unconditional modules.)
+- Conditional transfer module EnergyToA11.lean (13 exported theorems):
+  COND_AUDIT theorems=13 missing=[] missingBudgetHyp=[] axioms=[Quot.sound, Classical.choice, propext] extra=[] visited=61130 forbiddenHits=[] BAD=0
+  (All 6 conditional endpoints explicitly contain CasuCasu.EnergyToA11.CollectiveEnergyBudget in their type.)
+
+## 4. Leanchecker (all 8 modules)
+LEANCHECKER CasuCasuEnergyCore: exit=0 elapsed=3.24s maxrss=6257976KiB stdout='' stderr=''
+LEANCHECKER DyadicEnergy: exit=0 elapsed=3.61s maxrss=6267084KiB stdout='' stderr=''
+LEANCHECKER GramArithmeticEnergy: exit=0 elapsed=3.76s maxrss=6265940KiB stdout='' stderr=''
+LEANCHECKER PrimeAllocation: exit=0 elapsed=4.27s maxrss=6267984KiB stdout='' stderr=''
+LEANCHECKER KernelLocalization: exit=0 elapsed=3.61s maxrss=6268604KiB stdout='' stderr=''
+LEANCHECKER MertensTailEnergy: exit=0 elapsed=3.40s maxrss=6269512KiB stdout='' stderr=''
+LEANCHECKER CollectiveEnergy: exit=0 elapsed=3.34s maxrss=6270484KiB stdout='' stderr=''
+LEANCHECKER EnergyToA11: exit=0 elapsed=4.00s maxrss=6278276KiB stdout='' stderr=''
+LEANCHECKER_SUMMARY total=8 failed=[]
+
+## 5. Dual-Nanoda Replay (byte-identical stdout, local .export archives kept off Git)
+- energy_addendum_uncond.export (76 theorems, 379878205 bytes, sha256=6137b0e8242d6aa9e88fc76729416535a9383ecfedc743a3eccfc9a788297a8d)
+  export: exit=0 elapsed=18.96s maxrss=6832608KiB
+  N1: exit=0 elapsed=41.41s maxrss=378188KiB stdout_sha256=1f63db23ad21dbb8d4776c4d5e179d9f6364e32a696f51a5b0bc297d1e0c2ab3
+  N2: exit=0 elapsed=37.36s maxrss=383640KiB stdout_sha256=1f63db23ad21dbb8d4776c4d5e179d9f6364e32a696f51a5b0bc297d1e0c2ab3
+  diff -u N1 N2: EMPTY (byte-identical, 889 lines)
+- energy_addendum_cond.export (13 theorems, 442078514 bytes, sha256=6257d47c84bc0e49f5ff14c0346b8f3d7a89dea3bd24c417e6cd477cc0fb63c5)
+  export: exit=0 elapsed=25.41s maxrss=6896360KiB
+  N1: exit=0 elapsed=45.80s maxrss=547700KiB stdout_sha256=7c80ffa3598047450eb30855dfa7c65efc6f92976623748220c1d110db607157
+  N2: exit=0 elapsed=40.28s maxrss=547848KiB stdout_sha256=7c80ffa3598047450eb30855dfa7c65efc6f92976623748220c1d110db607157
+  diff -u N1 N2: EMPTY (byte-identical, 140 lines)
+
+## 6. Open Boundary
+OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH remain STRICTLY OPEN.

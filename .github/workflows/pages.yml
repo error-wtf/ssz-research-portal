@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
       - name: Verify scientific integrity and evidence rules
         run: |
-          python3 -m unittest scripts.test_kernel_graph scripts.test_check_links scripts.test_page_head scripts.test_proof_queue_evidence scripts.test_reproduce_a4_projekte_excerpt scripts.test_source_coverage scripts.test_grand_audit_gate scripts.test_v37_master_gate scripts.test_v50_gate scripts.test_v55_gate scripts.test_v56_v60_gates scripts.test_ptatg_xi_xxxii_gate scripts.test_theorem_audit_gate -v
+          python3 -m unittest scripts.test_kernel_graph scripts.test_check_links scripts.test_page_head scripts.test_proof_queue_evidence scripts.test_reproduce_a4_projekte_excerpt scripts.test_source_coverage scripts.test_grand_audit_gate scripts.test_v37_master_gate scripts.test_v50_gate scripts.test_v55_gate scripts.test_v56_v60_gates scripts.test_ptatg_xi_xxxii_gate scripts.test_ptatg_xxxiii_gate scripts.test_theorem_audit_gate -v
           python3 scripts/check_scientific_integrity.py
           python3 scripts/check_grand_audit_gate.py
           python3 scripts/check_v37_master_gate.py
@@ -28,6 +28,7 @@ jobs:
           python3 scripts/check_v55_gate.py
           python3 scripts/check_v56_v60_master_gate.py
           python3 scripts/check_ptatg_xi_xxxii_gate.py
+          python3 scripts/check_ptatg_xxxiii_gate.py
           python3 scripts/check_theorem_audit_gate.py
           python3 scripts/check_links.py
       - name: Write public deployment metadata

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="PTATG XXXIII: exact signed arithmetic delay equation g(t)=w(t)-w(t-ln 2)+sum (-1)^n/n g(t-ln n) proved unconditionally in Lean 4.35.0-rc4 over ArithmeticFunction.moebius, plus genuine Mathlib MeasureTheory/intervalIntegral tail and weighted Cauchy-Schwarz bounds.">
+  <title>PTATG XXXIII — Signed Arithmetic Delay Equation &amp; Integral Tail Bounds</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.2">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/ptatg_xxxiii.js?v=20261228.2"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>PTATG XXXIII · Delay Dynamics</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="v60.html">V60 / IX–X</a>
+      <a href="ptatg-xi-xxxii.html">PTATG XI–XXXII</a>
+      <a aria-current="page" href="ptatg-xxxiii.html">PTATG XXXIII</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="provenance.html">Provenance</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">PTATG XXXIII · Differentiated Volterra &amp; Measure-Theory Upgrade · 2026-12-28</span>
+      <h1>PTATG XXXIII<br><span class="gradient-text">Signed Delay Equation &amp; Integrals</span></h1>
+      <p class="lead">Differentiating <code>k * g = h</code> yields the exact pointwise causal delay recursion <code>g(t) = w(t) − w(t − ln 2) + ∑<sub>n=2</sub><sup>⌊eᵗ⌋</sup> ((−1)ⁿ / n) g(t − ln n)</code> — proved unconditionally in Lean 4.35.0-rc4 over Mathlib's <code>ArithmeticFunction.moebius</code>, alongside genuine <code>MeasureTheory.integral</code> and <code>intervalIntegral</code> Cauchy–Schwarz bounds for PTATG XXXII. Human research authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong>.</p>
+      <div class="v56-badges">
+        <span class="v56-pill bad">Unconditional Delay Stability &amp; RH: OPEN</span>
+        <span class="v56-pill ok">max |g(t) − RHS| = 8.11×10⁻¹⁴</span>
+        <span class="v56-pill ok">MeasureTheory + intervalIntegral (Dual Nanoda)</span>
+        <span class="v56-pill info">56 Lean Modules · 194 Theorems Total</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v56-toc" aria-label="PTATG series">
+    <a href="v60.html">V60 · PTATG IX–X</a>
+    <a href="ptatg-xi-xxxii.html">PTATG XI–XXXII · Volterra</a>
+    <a aria-current="page" href="ptatg-xxxiii.html">PTATG XXXIII · Delay Equation</a>
+    <a href="proofs.html#semantic-audit">A–F Audit (194 Thm.)</a>
+  </nav>
+
+  <div class="v56-alert warn">
+    <strong>Strict Anti-Circularity Declaration:</strong> This module genuinely upgrades the formalization depth from abstract scalar hypotheses to real Mathlib integrals and exact Möbius delay recursion. It does <em>not</em> prove unconditional stability (<code>sup<sub>U</sub> J<sub>σ</sub>(U) &lt; ∞</code>) or standalone Casu–Casu PTATG RH, which remain <strong>STRICTLY OPEN</strong> (and strictly separate from hybrid RH <code>55e7c15</code>). No claim is made that arithmetic delay equations generate physical gravity.
+  </div>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>Pointwise Delay Residual</small><strong>8.11 × 10⁻¹⁴</strong><small><code>t ∈ [0.05, 6.00]</code> across 11 checkpoints</small></div>
+    <div class="v56-kpi"><small>50-dps Characteristic Eq.</small><strong>1.34 × 10⁻⁵¹</strong><small><code>1 − ∑ (-1)ⁿ n<sup>−(1+z)</sup> = η(1+z)</code></small></div>
+    <div class="v56-kpi"><small>Spurious Pole Cancel</small><strong>1.08 × 10⁻⁵⁰</strong><small><code>|1 − 2<sup>−z</sup>|</code> at <code>z = 2πi / ln 2</code></small></div>
+    <div class="v56-kpi"><small>Unsigned Majorant Blowup</small><strong>15.5× at U=7.0</strong><small><code>G<sub>abs</sub> = 3313.3</code> vs <code>max|g| = 213.98</code></small></div>
+  </section>
+
+  <section class="v56-card">
+    <h2>1. Signed Delay State <code>g(t)</code> vs. Unsigned Majorant <code>G<sub>abs</sub>(t)</code></h2>
+    <p>Taking absolute values inside the delay recursion produces <code>G<sub>abs</sub>(t) = |w(t)−w(t−ln 2)| + ∑<sub>n=2</sub><sup>⌊eᵗ⌋</sup> (1/n) G<sub>abs</sub>(t−ln n)</code>, which explodes exponentially because <code>∑ 1/n</code> diverges — proving triangle-inequality bounds destroy the exact sign cancellations governing <code>g(t)</code>:</p>
+    <svg id="px33-svg" class="v56-chart" viewBox="0 0 560 225" role="img" aria-label="Signed delay response versus log10 unsigned majorant"></svg>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>U</code></th><th><code>N ≈ e<sup>U</sup></code></th><th><code>max|g|</code></th><th><code>G<sub>abs</sub></code></th><th>Ratio</th><th><code>J<sub>0.55</sub></code></th><th><code>J<sub>0.75</sub></code></th><th><code>J<sub>1.05</sub></code></th></tr></thead>
+        <tbody id="px33-energy-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v56-card">
+    <h2>2. Exact Pointwise Delay Verification &amp; Kernel Jump Law</h2>
+    <p>Distributionally, <code>k′ + k = ∑<sub>n≥1</sub> ((−1)<sup>n−1</sup>/n) δ(t − ln n)</code> and <code>h′ + h = w(t) − w(t − ln 2)</code> (finite-difference max error <code>5.18×10⁻⁸</code>). Directly in Lean (<code>ptatg_xxxiii_exact_delay_equation</code>), reindexing <code>gArith</code> via <code>eta_dirichlet_conv_eq</code> proves the identity pointwisely for <em>every</em> causal function <code>w : ℝ → ℝ</code> without distributions.</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th><code>t</code></th><th><code>⌊eᵗ⌋</code></th><th><code>g(t)</code> LHS</th><th><code>w(t)−w(t−ln 2)</code></th><th>Feedback Sum</th><th><code>|LHS−RHS|</code></th></tr></thead>
+        <tbody id="px33-delay-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v56-card">
+    <h2>3. Genuine Measure-Theory Formalization &amp; Dual-Nanoda Receipt</h2>
+    <div id="px33-nanoda-box" class="v56-alert ok">Loading dual-Nanoda receipt…</div>
+    <p class="v56-note">
+      New Class-A theorems in <a href="data/ptatg-xxxiii/PTATGDelayAndIntegrals.lean"><code>PTATGDelayAndIntegrals.lean</code></a>:
+      <code>eta_delay_conv_identity</code>, <code>ptatg_xxxiii_exact_delay_equation</code>,
+      <code>exp_tail_integral_exact</code> (<code>∫<sub>Ioi U</sub> e<sup>−βt</sup> = e<sup>−βU</sup>/β</code>),
+      <code>exp_weight_interval_integral_exact</code> (<code>∫<sub>0</sub><sup>U</sup> e<sup>2σu</sup> = (e<sup>2σU</sup>−1)/(2σ)</code>),
+      <code>integral_cauchy_schwarz_weighted</code> (genuine <code>intervalIntegral</code> Cauchy–Schwarz via nonnegative quadratic discriminant), and
+      <code>ptatg_xxxii_integral_off_axis_lower_bound</code> (Class F: directly over <code>J<sub>σ</sub>(U) = ∫<sub>0</sub><sup>U</sup> g(u)² e<sup>2(1−σ)u</sup> du</code>).<br>
+      Artifacts: <a href="data/ptatg-xxxiii/PTATG_XXXIII_DELAY_RESULTS.json"><code>PTATG_XXXIII_DELAY_RESULTS.json</code></a> ·
+      <a href="data/ptatg-xxxiii/PTATG_XXXIII_NANODA_REPORT.json"><code>PTATG_XXXIII_NANODA_REPORT.json</code></a> ·
+      <a href="data/ptatg-xxxiii/PTATG_XXXIII_SHA256SUMS"><code>PTATG_XXXIII_SHA256SUMS</code></a>.
+    </p>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p><strong>Human Research Authors:</strong> Carmen Casu &amp; Lino Philipp Casu · AI tools: symbolic/formal assistance only · Zero PDFs uploaded · <a href="ptatg-xi-xxxii.html">Back to PTATG XI–XXXII</a></p></div></footer>
+</body>
+</html>

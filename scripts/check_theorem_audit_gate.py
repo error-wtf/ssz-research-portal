@@ -27,8 +27,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
 
     d = json.loads((adir / "SEMANTIC_THEOREM_AUDIT_186.json").read_text(encoding="utf-8"))
-    require(d["total_modules"] == 55, f"Expected 55 modules, got {d['total_modules']}")
-    require(d["total_theorems"] == 186, f"Expected 186 theorems, got {d['total_theorems']}")
+    require(d["total_modules"] == 56, f"Expected 56 modules, got {d['total_modules']}")
+    require(d["total_theorems"] == 194, f"Expected 194 theorems, got {d['total_theorems']}")
     require(d["rh_equivalent_imports_found"] == [], "Forbidden RH-equivalent imports detected")
     by_name = {r["theorem"]: r for r in d["theorems"]}
 

@@ -8,12 +8,12 @@
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 30 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **A** | 36 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
 | **B** | 99 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
-| **E** | 12 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
-| **F** | 5 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
+| **E** | 13 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
+| **F** | 6 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
 
 ## Breakdown by Suite
 
@@ -23,6 +23,7 @@
 | V51-V55 | 0 | 1 | 5 | 1 | 1 | 0 | **8** |
 | V56-V70 & PTATG IX-X | 12 | 60 | 11 | 7 | 5 | 3 | **98** |
 | PTATG XI-XXXII | 13 | 14 | 3 | 0 | 2 | 2 | **34** |
+| PTATG XXXIII | 6 | 0 | 0 | 0 | 1 | 1 | **8** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -237,3 +238,11 @@
 | **A** | PTATG XI-XXXII | `PTATGEtaCausalVolterra:223` | `PTATG.EtaCausalVolterra.ssz_discrete_compression_law` | Exact identity ln((n+1)/n) = ln(1 + e^{-ln n}) and tight squeeze 1/(n+1) < ln(1+1/n) < 1/n proved unconditionally for ALL n ≥ 1. |
 | **E** | PTATG XI-XXXII | `PTATGEtaCausalVolterra:277` | `PTATG.EtaCausalVolterra.ptatg_xi_xxxii_standalone_rh_remains_open` | Status ledger invariant (decide) asserting low_frequency_producer, unconditional_volterra_stability, and standalone_casu_casu_ptatg_rh remain openUnconditional. |
 | **E** | PTATG XI-XXXII | `PTATGXiXxxiiConsolidated:14` | `PTATG.XiXxxiiConsolidated.consolidated_honesty_gate` | Consolidated honesty invariant (decide) binding PTATG XI-XXXII open status. |
+| **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:37` | `PTATG.DelayAndIntegrals.gArith_zero_of_neg` | Proves causal vanishing gArith w t = 0 for all t < 0 using Nat.floor_eq_zero and Real.exp_lt_one_iff. |
+| **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:46` | `PTATG.DelayAndIntegrals.eta_delay_conv_identity` | Unconditional pointwise reindexing theorem over ArithmeticFunction.moebius for ALL causal w : ℝ → ℝ and ALL t : ℝ via fiberwise divisorAntidiagonal bijection and eta_dirichlet_conv_div_n. |
+| **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:208` | `PTATG.DelayAndIntegrals.ptatg_xxxiii_exact_delay_equation` | Unconditional pointwise signed delay equation g(t) = w(t) - w(t - ln 2) + ∑_{n=2}^{⌊e^t⌋} ((-1)^n / n) g(t - ln n) for ALL causal w : ℝ → ℝ and ALL t : ℝ. |
+| **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:251` | `PTATG.DelayAndIntegrals.exp_tail_integral_exact` | Genuine Mathlib MeasureTheory.integral proof ∫ t in Set.Ioi U, exp(-β*t) = exp(-β*U)/β for all β > 0, U : ℝ. |
+| **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:260` | `PTATG.DelayAndIntegrals.exp_weight_interval_integral_exact` | Genuine Mathlib intervalIntegral FTC proof ∫ u in 0..U, exp(2*σ*u) = (exp(2*σ*U) - 1)/(2*σ) for all σ > 0. |
+| **A** | PTATG XXXIII | `PTATGDelayAndIntegrals:280` | `PTATG.DelayAndIntegrals.integral_cauchy_schwarz_weighted` | Genuine Mathlib intervalIntegral weighted Cauchy-Schwarz inequality proved via nonnegative quadratic discriminant for any ContinuousOn g (Set.Icc 0 U). |
+| **F** | PTATG XXXIII | `PTATGDelayAndIntegrals:361` | `PTATG.DelayAndIntegrals.ptatg_xxxii_integral_off_axis_lower_bound` | Genuine integral derivation of PTATG XXXII off-axis lower bound directly on J_σ(U) = ∫_0^U g(u)^2 exp(2(1-σ)u) du. Still conditional on the tail hypothesis h_abs/2 ≤ (∫_{Ioi U} e^{-βt})(∫_0^U |g|e^u); full Volterra integral k*g=h and ĥ(z_ρ) limit remain to be formalized. |
+| **E** | PTATG XXXIII | `PTATGDelayAndIntegrals:423` | `PTATG.DelayAndIntegrals.ptatg_xxxiii_stability_and_rh_remain_open` | Honesty ledger invariant (decide) asserting unconditional_delay_stability_producer and standalone_casu_casu_ptatg_rh remain openUnconditional. |

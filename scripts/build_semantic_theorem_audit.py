@@ -191,6 +191,39 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
         "E",
         "Consolidated honesty invariant (decide) binding PTATG XI-XXXII open status.",
     ),
+    # PTATG XXXIII — exact signed delay equation + genuine Mathlib MeasureTheory/intervalIntegral bounds
+    "PTATG.DelayAndIntegrals.gArith_zero_of_neg": (
+        "A",
+        "Proves causal vanishing gArith w t = 0 for all t < 0 using Nat.floor_eq_zero and Real.exp_lt_one_iff.",
+    ),
+    "PTATG.DelayAndIntegrals.eta_delay_conv_identity": (
+        "A",
+        "Unconditional pointwise reindexing theorem over ArithmeticFunction.moebius for ALL causal w : ℝ → ℝ and ALL t : ℝ via fiberwise divisorAntidiagonal bijection and eta_dirichlet_conv_div_n.",
+    ),
+    "PTATG.DelayAndIntegrals.ptatg_xxxiii_exact_delay_equation": (
+        "A",
+        "Unconditional pointwise signed delay equation g(t) = w(t) - w(t - ln 2) + ∑_{n=2}^{⌊e^t⌋} ((-1)^n / n) g(t - ln n) for ALL causal w : ℝ → ℝ and ALL t : ℝ.",
+    ),
+    "PTATG.DelayAndIntegrals.exp_tail_integral_exact": (
+        "A",
+        "Genuine Mathlib MeasureTheory.integral proof ∫ t in Set.Ioi U, exp(-β*t) = exp(-β*U)/β for all β > 0, U : ℝ.",
+    ),
+    "PTATG.DelayAndIntegrals.exp_weight_interval_integral_exact": (
+        "A",
+        "Genuine Mathlib intervalIntegral FTC proof ∫ u in 0..U, exp(2*σ*u) = (exp(2*σ*U) - 1)/(2*σ) for all σ > 0.",
+    ),
+    "PTATG.DelayAndIntegrals.integral_cauchy_schwarz_weighted": (
+        "A",
+        "Genuine Mathlib intervalIntegral weighted Cauchy-Schwarz inequality proved via nonnegative quadratic discriminant for any ContinuousOn g (Set.Icc 0 U).",
+    ),
+    "PTATG.DelayAndIntegrals.ptatg_xxxii_integral_off_axis_lower_bound": (
+        "F",
+        "Genuine integral derivation of PTATG XXXII off-axis lower bound directly on J_σ(U) = ∫_0^U g(u)^2 exp(2(1-σ)u) du. Still conditional on the tail hypothesis h_abs/2 ≤ (∫_{Ioi U} e^{-βt})(∫_0^U |g|e^u); full Volterra integral k*g=h and ĥ(z_ρ) limit remain to be formalized.",
+    ),
+    "PTATG.DelayAndIntegrals.ptatg_xxxiii_stability_and_rh_remain_open": (
+        "E",
+        "Honesty ledger invariant (decide) asserting unconditional_delay_stability_producer and standalone_casu_casu_ptatg_rh remain openUnconditional.",
+    ),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -254,6 +287,7 @@ def main() -> None:
         ("V51-V55", ROOT / "data/v55/V51_V55_NANODA_REPORT.json", ROOT / "data/v55/lean", "theorems"),
         ("V56-V70 & PTATG IX-X", ROOT / "data/v56-v60/V56_V60_NANODA_REPORT.json", ROOT / "data/v56-v60/formal", "theorems"),
         ("PTATG XI-XXXII", ROOT / "data/ptatg-xi-xxxii/PTATG_XI_XXXII_NANODA_REPORT.json", ROOT / "data/ptatg-xi-xxxii", "theorems"),
+        ("PTATG XXXIII", ROOT / "data/ptatg-xxxiii/PTATG_XXXIII_NANODA_REPORT.json", ROOT / "data/ptatg-xxxiii", "theorems"),
     ]
 
     all_records = []
@@ -323,8 +357,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 186, f"Expected 186 theorems, got {len(all_records)}"
-    assert len(module_dag) == 55, f"Expected 55 modules, got {len(module_dag)}"
+    assert len(all_records) == 194, f"Expected 194 theorems, got {len(all_records)}"
+    assert len(module_dag) == 56, f"Expected 56 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))

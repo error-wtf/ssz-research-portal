@@ -72,6 +72,8 @@ def main() -> int:
 
 if __name__ == "__main__":
     try:
+        import runpy
+        runpy.run_path(str(Path(__file__).with_name("check_scale.py")))
         sys.exit(main())
     except Exception as error:
         print(f"SCIENTIFIC_INTEGRITY_FAILED {error}", file=sys.stderr)

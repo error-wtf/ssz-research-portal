@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="PTATG and openai/math compared with a source-by-source timeline and a two-prime tensor example.">
+  <title>PTATG and openai/math · Dates, formulas and provenance</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <style>
+    .hero > div, .hero .button { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+    #gespraechsrueckblick { scroll-margin-top: 6rem; }
+    .prov-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .prov-kpi-card { padding: 1.15rem 1.25rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 6px 18px rgba(15,23,42,.05); min-width: 0; overflow-wrap: anywhere; }
+    .prov-kpi-card code { overflow-wrap: anywhere; word-break: break-word; }
+    .prov-kpi-card.highlight { border: 2px solid var(--gold); background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 12%, var(--surface)), var(--surface) 70%); }
+    .prov-kpi-card .kpi-label { font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .prov-kpi-card strong { display: block; font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.2; margin: .25rem 0; color: var(--text); }
+    .prov-kpi-card small { display: block; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+    .prov-quote { margin: 1.25rem 0; padding: 1.1rem 1.35rem; border-left: 5px solid var(--gold); border-radius: 0 .9rem .9rem 0; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .prov-quote p { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 650; line-height: 1.45; }
+    .prov-quote cite { display: block; margin-top: .45rem; font-style: normal; font-size: .88rem; color: var(--muted); }
+    .prov-formula-box { margin: 1.2rem 0; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
+    .prov-formulas { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: .7rem 0; font-size: 1.15rem; font-family: ui-serif, Georgia, Cambria, serif; }
+    .prov-formulas span { padding: .5rem .85rem; border-radius: .65rem; background: var(--surface-2); border: 1px solid var(--line); max-width: 100%; overflow-wrap: anywhere; }
+    .prov-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+    .prov-tags code { padding: .28rem .6rem; border-radius: .5rem; background: var(--surface-2); border: 1px solid var(--line); font-size: .86rem; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    .prov-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .9rem; margin: 1.2rem 0; }
+    .prov-finding { padding: 1rem 1.15rem; border-radius: .95rem; border: 1px solid var(--line); background: var(--surface); }
+    .prov-finding.doc { border-left: 4px solid var(--ok); }
+    .prov-finding.open { border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 7%, var(--surface)); }
+    .prov-finding .status-tag { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4rem; }
+    .prov-finding.doc .status-tag { background: color-mix(in srgb, var(--ok) 15%, var(--surface)); color: var(--ok); }
+    .prov-finding.open .status-tag { background: color-mix(in srgb, var(--gold) 20%, var(--surface)); color: var(--gold); }
+    .prov-finding strong { display: block; margin-bottom: .25rem; }
+    .prov-finding p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .prov-gallery-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; margin-top: 1.1rem; }
+    .prov-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .prov-figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 6px 20px rgba(15,23,42,.06); }
+    .prov-figure a { display: block; background: #090c12; }
+    .prov-figure img { display: block; width: 100%; height: auto; }
+    .prov-figure figcaption { padding: .95rem 1.1rem; font-size: .9rem; line-height: 1.5; }
+    .prov-hash { display: block; margin-top: .4rem; word-break: break-all; font-size: .76rem; opacity: .88; padding: .35rem .5rem; border-radius: .45rem; background: var(--surface-2); }
+    .prov-table-wrap { overflow-x: auto; margin-top: .8rem; }
+    .prov-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .prov-table th, .prov-table td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .prov-table tr.row-key { background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+    .ev-badge { display: inline-block; padding: .18rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .ev-chat { background: color-mix(in srgb, var(--gold) 18%, var(--surface)); color: var(--gold); }
+    .ev-git { background: color-mix(in srgb, var(--ok) 15%, var(--surface)); color: var(--ok); }
+    .ev-ext { background: color-mix(in srgb, var(--blue) 15%, var(--surface)); color: var(--blue); }
+    .prov-note { border-left: 4px solid var(--blue); padding: .85rem 1.1rem; margin: 1rem 0; background: var(--surface); border-radius: 0 10px 10px 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .prov-note.warn { border-left-color: var(--gold); }
+    .prov-note.shield { border-left-color: var(--ok); }
+    .prov-pdf-bar { margin: 1rem 0 0; }
+    @media (max-width: 640px) {
+      .prov-formulas { flex-direction: column; gap: .6rem; }
+      .prov-gallery-hero, .prov-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+<style>main {overflow-wrap:anywhere} main h1 {font-size:clamp(1.7rem,4vw,3rem)} main h2 {margin-top:2rem} .prov-table {min-width:44rem} mjx-container[display] {overflow:auto;max-width:100%}</style>
+<script defer src="assets/js/mathjax-config.js?v=20260803.5"></script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · PROVENANCE &amp; AUTHORSHIP</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <details class="nav-group"><summary>Research</summary><div class="nav-submenu">
+        <a href="evidence.html">Evidence</a>
+        <a href="reproducibility.html">Reproduce</a>
+        <a href="rh-proof-candidate.html">Riemann-Zeta candidate</a>
+        <a href="provenance.html">Provenance &amp; Authorship</a>
+      </div></details>
+      <a href="strong-field.html">Strong field</a>
+      <a href="tests.html">Tests</a>
+      <a href="repositories.html">Repositories</a>
+      <a href="glossary.html">Glossary</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<p class="notice notice-bar" aria-label="Latest research generation"><a href="v56-v60.html"><strong>SSZ V56–V60 &amp; PTATG IX–X (2026-12-28)</strong></a><span>36 Lean 4.35.0-rc4 modules dual-Nanoda verified · Human authors: Carmen Casu &amp; Lino Philipp Casu · Standalone RH remains <code>OPEN</code>. · <a href="v59.html"><strong>V59 Erratum (Zenodo 6515984) →</strong></a></span></p>
+
+<main id="main" class="page"><article class="section">
+<nav class="actions"><a class="button" href="provenance.html#gespraechsrueckblick">Screenshots 4–6</a><a class="button" href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/OPENAI_MATH_COMPARISON.md">Source · 4db0b5a</a></nav>
+<h1>Comparison: PTATG (<code>error-wtf/beweise</code>) vs. <code>openai/math</code> (as of December 28, 2026)</h1>
+<p>This comparison strictly and factually documents commonalities, mathematical differences, verifiable Git/archive timestamps, and the <strong>retrospective ChatGPT conversation chronology (Excerpts 4–6)</strong>. <strong>Restricting attention to the December commits (<code>2026-12-18/19</code>) underestimated the reported age of the human idea development by Carmen Casu and Lino Casu.</strong> At the same time, <strong>a possible transmission path into OpenAI's research is explicitly marked as not yet proven and therefore open</strong>.</p>
+<h3>What the three overlapping screenshots establish</h3>
+<p>Carmen Casu and Lino Casu’s geometric work on zeta zeros is traced to <strong>13 February 2025</strong> in the retrospective. Excerpt 4 dates the prime-phase torus to <strong>4 October 2026</strong>. Excerpt 5 supplies the formulas and software name under an October heading. Excerpt 6 records gaps in the original messages. The three views of one account do not independently authenticate conversation dates or establish transmission.</p>
+<h3>Which date is being compared?</h3>
+<p>Measured from the reported 4 October date, the <a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md">OpenAI history</a> lists Euclidean tensor geometry on <strong>24 November (+51 days)</strong>. For <a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, the title page reads <strong>9 December (+66)</strong>, the directory name says <strong>11 December (+68)</strong> and the history entry is <strong>12 December (+69)</strong>. The screenshot's 68 days match the directory date. The two gaps measured against history entries are <strong>51 and 69 days</strong>.</p>
+<h2>1. Corrected Finding from Excerpt 6 (4 Points)</h2>
+<div class="prov-table-wrap" tabindex="0"><table class="prov-table">
+<thead>
+<tr>
+<th>Statement (Excerpt 6)</th>
+<th>Status</th>
+<th>Evidence Class &amp; Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Geometric zeta research since 2025</strong></td>
+<td>Documented <em>(per retrospective)</em></td>
+<td>Conversation dates <code>2025-02-13</code>–<code>2025-05-26</code>, including verbatim quote from <code>2025-02-19</code> (<em>"wenn man das auf die riemann zeta überträgt sind die nullpunkte mittelpunkte von euler"</em> <em>(English: "when you transfer that to the Riemann zeta, the zeros are midpoints of Euler [spirals]")</em>) and reference to several months of prior work (<code>2025-02-14</code>).</td>
+</tr>
+<tr>
+<td><strong>Prime-torus research prior to the OpenAI publications</strong></td>
+<td>Documented <em>(per retrospective)</em></td>
+<td>Reported date <code>2026-10-04</code>: <code>51</code> days before <code>2026-11-24</code>, <code>68</code> days before the folder date and <code>69</code> before the history entry.</td>
+</tr>
+<tr>
+<td><strong>Work on tensors and torus geometry prior to these publications</strong></td>
+<td>Documented <em>(per retrospective)</em></td>
+<td>Reported dates <code>2026-03-06</code> (discrete spiral motion on a 3D torus) and <code>2026-04-09</code> (tensors, Levi-Civita structures, torus, Klein bottle).</td>
+</tr>
+<tr>
+<td><strong>Concrete transmission path into OpenAI's research</strong></td>
+<td><strong>Not yet proven</strong></td>
+<td>No embedded server timestamps in the screenshots; missing October original messages; no sentence-by-sentence comparison with original PDFs/TeX sources of <code>openai/math</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Combined Timestamp Overview (2025–2026)</h2>
+<p>The following table brings together <strong>all milestones</strong>, while explicitly distinguishing in every row between <strong>ChatGPT conversation retrospective</strong> (screenshots without server timestamps), <strong>verifiable Git/archive evidence</strong>, and <strong>external reference</strong>.</p>
+<div class="prov-table-wrap" tabindex="0"><table class="prov-table">
+<thead>
+<tr>
+<th>Date</th>
+<th>Source / Evidence</th>
+<th>Evidence Class</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2025-02-13</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Geometric interpretation of zeta zeros, axis reflection, and scaling.</td>
+</tr>
+<tr>
+<td><code>2025-02-14</code></td>
+<td>ChatGPT Excerpts 4 &amp; 6</td>
+<td>Conversation retrospective</td>
+<td><em>"Spiral Structure of the Riemann Zeta Function's Zeros"</em> — joint research by Carmen and Lino; reference to several months of prior work on geometric spiral structures.</td>
+</tr>
+<tr>
+<td><code>2025-02-19</code></td>
+<td>ChatGPT Excerpts 4 &amp; 6</td>
+<td>Conversation retrospective</td>
+<td>Carmen connects segmented Euler spirals with zeta zeros. Verbatim quote per Excerpt 6: <em>"wenn man das auf die riemann zeta überträgt sind die nullpunkte mittelpunkte von euler"</em> <em>(English: "when you transfer that to the Riemann zeta, the zeros are midpoints of Euler [spirals]")</em>.</td>
+</tr>
+<tr>
+<td><code>2025-03-07</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Investigation of the angular evolution of zeta zeros.</td>
+</tr>
+<tr>
+<td><code>2025-05-26</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Recurring inner and outer spiral structures of the zeta function.</td>
+</tr>
+<tr>
+<td><code>2025-10-10</code></td>
+<td><code>error-wtf/Riemann-Zeta-Zero-Finding-Suite</code> <em>(per B6 audit note)</em></td>
+<td>Archive note <em>(external repo not cloned locally)</em></td>
+<td>Creation of the suite (<code>prime_shift_kernel.py</code>, sieve architecture).</td>
+</tr>
+<tr>
+<td><code>2025-10-14</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Joint Riemann zeta project with prime sieve and zero computation.</td>
+</tr>
+<tr>
+<td><code>2026-03-06</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Discrete spiral motion on a three-dimensional torus.</td>
+</tr>
+<tr>
+<td><code>2026-04-09</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Carmen connects tensors, Levi-Civita structures, torus, and Klein bottle.</td>
+</tr>
+<tr>
+<td><code>2026-08-06</code></td>
+<td><code>quellen/riemann-suite/CITATION.cff</code></td>
+<td>Git/archive evidence</td>
+<td><code>rh-candidate-v1</code> (Weyl–Volterra / Certified Lyapunov, Carmen Wrede &amp; Lino Casu).</td>
+</tr>
+<tr>
+<td><code>2026-09-21</code></td>
+<td>ChatGPT Excerpt 4</td>
+<td>Conversation retrospective</td>
+<td>Transfer of Euler and unit-circle geometry to three-dimensional structures.</td>
+</tr>
+<tr>
+<td><strong><code>2026-10-04</code></strong></td>
+<td><strong>ChatGPT Excerpts 4–6</strong></td>
+<td><strong>Conversation retrospective</strong></td>
+<td><strong>Prime phase torus, logarithmic prime frequencies, zeta phasors, <code>generate_prime_phase_torus_animation.py</code>, recurrence/pair correlation, phase coherence, alternating zeta/eta phasors — <code>51</code> days before <code>2026-11-24</code>, <code>68</code> days before the folder date and <code>69</code> before the history entry.</strong></td>
+</tr>
+<tr>
+<td><code>2026-11-20</code> / <code>2026-11-25</code></td>
+<td>Levent Alpöge / <code>lsernau/grh-lean@72fead1</code></td>
+<td>External reference</td>
+<td>RH/GRH formalization (basis of the separate hybrid closure <code>55e7c15</code>).</td>
+</tr>
+<tr>
+<td><code>2026-11-24</code></td>
+<td><code>openai/math</code></td>
+<td>External reference</td>
+<td>Preprint on Euclidean tensor geometry (<code>+51</code> days after reported <code>2026-10-04</code>).</td>
+</tr>
+<tr>
+<td><code>2026-12-03</code></td>
+<td><code>error-wtf/beweise@7b90f3a</code></td>
+<td>Git commit</td>
+<td>Initial setup of <code>error-wtf/beweise</code>.</td>
+</tr>
+<tr>
+<td><code>2026-12-12</code></td>
+<td><code>openai/math</code></td>
+<td>External reference</td>
+<td>History entry for arithmetic tensor geometry and the separate ERH paper (+69 days).</td>
+</tr>
+<tr>
+<td><code>2026-12-14</code></td>
+<td><code>error-wtf/beweise@87d69e4</code>, <code>cf0e4ba</code></td>
+<td>Git commit</td>
+<td><code>SignedNearFrequencyProducer</code>, <code>ChebyshevRamp</code>, <code>VaughanKernelMellin</code>.</td>
+</tr>
+<tr>
+<td><code>2026-12-19</code></td>
+<td><a href="https://github.com/error-wtf/beweise/tree/1d796a026e63306875150c675d08e3e527a11964/forschung/riemann/ptatg">beweise@1d796a0</a></td>
+<td>Git commit</td>
+<td>Explicit PTATG Lean formalization (<code>forschung/riemann/ptatg/</code>: <code>PrimeTorusTensor</code>, <code>MoebiusProducerReduction</code>).</td>
+</tr>
+<tr>
+<td><code>2026-12-19</code></td>
+<td><code>openai/math</code></td>
+<td>External reference</td>
+<td>Preprint on the BSD rank version.</td>
+</tr>
+<tr>
+<td><code>2026-12-25</code></td>
+<td><code>openai/math</code></td>
+<td>External reference</td>
+<td>Additional preprints.</td>
+</tr>
+<tr>
+<td><code>2026-12-26/27</code></td>
+<td><code>error-wtf/beweise</code> (<code>2a26d12</code>–<code>6c9ab1d</code>, <code>1b0bd14</code>)</td>
+<td>Git commits</td>
+<td>Revision 11: B1–B10 (<code>792</code> theorems incl. <code>QuantitativePrimeTorus.lean</code>), B11–B13 (<code>58</code> theorems: <code>e224539</code>, <code>c0cec40</code>, <code>6c9ab1d</code>; cumulative <strong><code>850</code></strong> standalone theorems), separate hybrid closure <code>55e7c15</code>, and SSZ V27–V36 (<code>fb54f42</code>–<code>1b0bd14</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Prior History per Conversation Retrospective — Mathematical Contents (October 2026)</h3>
+<p>Under <strong>October 2026</strong>, <strong>Excerpt 5</strong> explicitly gives, for \(s=\sigma+it\) and positive integers \(n\):</p>
+<p>\[
+n^{-s} = n^{-\sigma} e^{-it\log n}
+\qquad\text{and}\qquad
+\log n = \sum_p v_p(n)\log p,
+\]</p>
+<p>where \(v_p(n)\) denotes the exponent of the prime \(p\) in \(n\). The second identity decomposes the phase of the first additively into prime contributions. In addition, Excerpts 5 and 6 document the terms:</p>
+<ul>
+<li><code>generate_prime_phase_torus_animation.py</code></li>
+<li><code>Prime-Phase-Torus</code></li>
+<li>Recurrence and pair correlation</li>
+<li>Phase coherence</li>
+<li>Alternating zeta and eta phasors</li>
+</ul>
+<p>Excerpt 6 explicitly states that not all original conversations could be retrieved without gaps — in particular, the full user messages immediately preceding the October 2026 write-ups are missing there.</p>
+<h2>3. Comparison of Concrete Mathematical Objects</h2>
+<p>Take two primes and write their phases with amplitudes as z₂ and z₃. The <a href="https://github.com/error-wtf/beweise/blob/1d796a026e63306875150c675d08e3e527a11964/forschung/riemann/ptatg/PrimeTorusTensor.lean">PTATG product</a> gives the rows (1, z₃) and (z₂, z₂z₃). Its determinant vanishes. The two-site shared index of size two in the OpenAI manuscript gives the identity matrix, with determinant one. Separate invertible changes of basis preserve rank. This distinguishes these particular tensors, while leaving comparisons of broader constructions open.</p>
+<div class="prov-table-wrap" tabindex="0"><table class="prov-table">
+<thead>
+<tr>
+<th>Feature</th>
+<th>PTATG (<code>error-wtf/beweise</code>)</th>
+<th><code>openai/math</code> (public descriptions)</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Base tensor</strong></td>
+<td><code>T_P^±(s) = ⊗_{p∈P} (1, ±p^{-s})</code> (rank-1 factors per prime, Möbius sign <code>(-1)^∣S∣</code> via subsets <code>S ⊆ P</code>)</td>
+<td><code>D_I(d) = ∑_{j=1}^d ⊗_{x∈I} e_j</code> (diagonal tensor with shared index of size <code>d</code>)</td>
+<td><strong>Mathematically distinct objects</strong></td>
+</tr>
+<tr>
+<td><strong>Arithmetic target object</strong></td>
+<td>Signed Möbius contraction <code>T_W(X) = ∑ (μ(n)/n) W(n/X)</code> or directed square <code>M_H(t)^2</code></td>
+<td>Approximation of products of shared indices by wire constructions. ERH and BSD are separate manuscripts.</td>
+<td><strong>Different operators and target functionals</strong></td>
+</tr>
+<tr>
+<td><strong>Geometry / phases</strong></td>
+<td>Prime torus <code>∏_{p∈P} S¹</code>, orbit <code>θ_p(t) = -t log p</code>, <code>M_H(t)^2</code> ≠ <code>∣M_H(t)∣^2</code>, Haar averages &amp; moments (B10), prime-factor sectors &amp; Vaughan localization (B11–B13)</td>
+<td>Euclidean / arithmetic tensor geometry</td>
+<td><strong>Conceptually related (tensor + arithmetic), but not identical</strong></td>
+</tr>
+<tr>
+<td><strong>Window &amp; closure</strong></td>
+<td>Explicit 4-fold B-spline window <code>W(v) = ϕ'(log v)</code>, Mellin <code>Ŵ(z) = -z((e^{az}-1)/z)^4</code>, direct Landau contradiction without twists</td>
+<td>No corresponding window identified in the shared-index definition</td>
+<td><strong>Different analytic closure routes</strong></td>
+</tr>
+<tr>
+<td><strong>BSD rank version</strong></td>
+<td>Not part of this archive</td>
+<td>Preprint 2026-12-19</td>
+<td><strong>No direct overlap in <code>beweise</code></strong></td>
+</tr>
+<tr>
+<td><strong>RH closure status</strong></td>
+<td>Standalone <code>(PT)</code> <strong>strictly open</strong>; separate hybrid proof <code>55e7c15</code> uses <code>grh-compact@72fead1</code></td>
+<td>Separate external preprints (not formally verified/reproduced here)</td>
+<td><strong>Must be kept strictly separate</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Open Provenance Question, Methodological Boundary &amp; Evidence Protection</h2>
+<ul>
+<li>Thematic or terminological similarity ("arithmetic tensor geometry") neither <strong>proves</strong> appropriation nor rules it out without an equation-by-equation comparison of earlier, timestamped primary sources.</li>
+<li>A definitive clarification would require (a) an unaltered, timestamped raw export of earlier ChatGPT conversations prior to 2026-11-24 (<code>conversations.json</code> + SHA-256) and (b) a complete sentence-by-sentence comparison with the original PDFs/TeX sources of <code>openai/math</code>.</li>
+<li>All <strong>six deduplicated ChatGPT excerpts (Excerpts 1–6)</strong> are available in <a href="provenance.html#gespraechsrueckblick">provenance.html#gespraechsrueckblick</a> with full SHA-256 checksums: Excerpts 1–3 document the authorship and methodology discussion (<em>"weder nachgewiesen noch ausgeschlossen"</em> <em>(English: "neither proven nor ruled out")</em>, open <code>(PT)</code>), and Excerpts 4–6 document the corrected conversation retrospective since February 2025 including <code>2026-10-04</code> and the explicit note <em>"Der konkrete Übertragungsweg in OpenAIs Forschung: bislang nicht nachgewiesen"</em> <em>(English: "The concrete transmission path into OpenAI's research: not yet proven")</em>.</li>
+<li><strong>No additional PDF proof documents published:</strong> The full conversation printouts as PDFs are withheld from public upload <strong>only</strong> because they also contain private data. Likewise, additional private proof PDFs are withheld.</li>
+</ul>
+</article></main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div><strong>Scientific Provenance</strong><p>Carmen Casu &amp; Lino Casu — human originators of their documented research ideas. AI systems serve strictly as assisting tools.</p></div>
+    <div><strong>Documentation</strong><p><a href="https://github.com/error-wtf/beweise/tree/4db0b5a2d411caa31fa600fc7255669efae5cb5d" target="_blank" rel="noopener">beweise @ 4db0b5a</a><br><a href="data/provenance/EVIDENCE_SHA256SUMS">EVIDENCE_SHA256SUMS</a></p></div>
+    <div><strong>Navigation</strong><p><a href="index.html">Overview</a><br><a href="forschungsarchiv.html">82 Research PDFs</a><br><a href="proof-atlas.html">Proof Atlas</a><br><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a></p></div>
+  </div>
+</footer>
+</body>
+</html>

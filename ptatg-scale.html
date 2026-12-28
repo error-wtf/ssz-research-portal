@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="Conditional scale transfer, a finite arithmetic check and independent V37 controls">
+  <title>PTATG XI–XVIII · Critical energy and V37 checks</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <style>
+    .hero > div, .hero .button { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+    #gespraechsrueckblick { scroll-margin-top: 6rem; }
+    .prov-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .prov-kpi-card { padding: 1.15rem 1.25rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 6px 18px rgba(15,23,42,.05); min-width: 0; overflow-wrap: anywhere; }
+    .prov-kpi-card code { overflow-wrap: anywhere; word-break: break-word; }
+    .prov-kpi-card.highlight { border: 2px solid var(--gold); background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 12%, var(--surface)), var(--surface) 70%); }
+    .prov-kpi-card .kpi-label { font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .prov-kpi-card strong { display: block; font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.2; margin: .25rem 0; color: var(--text); }
+    .prov-kpi-card small { display: block; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+    .prov-quote { margin: 1.25rem 0; padding: 1.1rem 1.35rem; border-left: 5px solid var(--gold); border-radius: 0 .9rem .9rem 0; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .prov-quote p { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 650; line-height: 1.45; }
+    .prov-quote cite { display: block; margin-top: .45rem; font-style: normal; font-size: .88rem; color: var(--muted); }
+    .prov-formula-box { margin: 1.2rem 0; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
+    .prov-formulas { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: .7rem 0; font-size: 1.15rem; font-family: ui-serif, Georgia, Cambria, serif; }
+    .prov-formulas span { padding: .5rem .85rem; border-radius: .65rem; background: var(--surface-2); border: 1px solid var(--line); max-width: 100%; overflow-wrap: anywhere; }
+    .prov-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+    .prov-tags code { padding: .28rem .6rem; border-radius: .5rem; background: var(--surface-2); border: 1px solid var(--line); font-size: .86rem; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    .prov-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .9rem; margin: 1.2rem 0; }
+    .prov-finding { padding: 1rem 1.15rem; border-radius: .95rem; border: 1px solid var(--line); background: var(--surface); }
+    .prov-finding.doc { border-left: 4px solid var(--ok); }
+    .prov-finding.open { border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 7%, var(--surface)); }
+    .prov-finding .status-tag { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4rem; }
+    .prov-finding.doc .status-tag { background: color-mix(in srgb, var(--ok) 15%, var(--surface)); color: var(--ok); }
+    .prov-finding.open .status-tag { background: color-mix(in srgb, var(--gold) 20%, var(--surface)); color: var(--gold); }
+    .prov-finding strong { display: block; margin-bottom: .25rem; }
+    .prov-finding p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .prov-gallery-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; margin-top: 1.1rem; }
+    .prov-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .prov-figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 6px 20px rgba(15,23,42,.06); }
+    .prov-figure a { display: block; background: #090c12; }
+    .prov-figure img { display: block; width: 100%; height: auto; }
+    .prov-figure figcaption { padding: .95rem 1.1rem; font-size: .9rem; line-height: 1.5; }
+    .prov-hash { display: block; margin-top: .4rem; word-break: break-all; font-size: .76rem; opacity: .88; padding: .35rem .5rem; border-radius: .45rem; background: var(--surface-2); }
+    .prov-table-wrap { overflow-x: auto; margin-top: .8rem; }
+    .prov-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .prov-table th, .prov-table td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .prov-table tr.row-key { background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+    .ev-badge { display: inline-block; padding: .18rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .ev-chat { background: color-mix(in srgb, var(--gold) 18%, var(--surface)); color: var(--gold); }
+    .ev-git { background: color-mix(in srgb, var(--ok) 15%, var(--surface)); color: var(--ok); }
+    .ev-ext { background: color-mix(in srgb, var(--blue) 15%, var(--surface)); color: var(--blue); }
+    .prov-note { border-left: 4px solid var(--blue); padding: .85rem 1.1rem; margin: 1rem 0; background: var(--surface); border-radius: 0 10px 10px 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .prov-note.warn { border-left-color: var(--gold); }
+    .prov-note.shield { border-left-color: var(--ok); }
+    .prov-pdf-bar { margin: 1rem 0 0; }
+    @media (max-width: 640px) {
+      .prov-formulas { flex-direction: column; gap: .6rem; }
+      .prov-gallery-hero, .prov-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+<style>main {overflow-wrap:anywhere} main h1 {font-size:clamp(1.7rem,4vw,3rem)} main h2 {margin-top:2rem} pre {white-space:pre-wrap} input[type=range] {width:min(24rem,100%)} output {display:block;margin:1rem 0} </style><script defer src="assets/js/scale-transfer.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>SSZ · PROVENANCE &amp; AUTHORSHIP</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="euler-controller.html">Euler Controller</a>
+      <a href="theory.html">Theory</a>
+      <details class="nav-group"><summary>Research</summary><div class="nav-submenu">
+        <a href="evidence.html">Evidence</a>
+        <a href="reproducibility.html">Reproduce</a>
+        <a href="rh-proof-candidate.html">Riemann-Zeta candidate</a>
+        <a href="provenance.html">Provenance &amp; Authorship</a>
+      </div></details>
+      <a href="strong-field.html">Strong field</a>
+      <a href="tests.html">Tests</a>
+      <a href="repositories.html">Repositories</a>
+      <a href="glossary.html">Glossary</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+<p class="notice notice-bar" aria-label="Latest research generation"><a href="v56-v60.html"><strong>SSZ V56–V60 &amp; PTATG IX–X (2026-12-28)</strong></a><span>36 Lean 4.35.0-rc4 modules dual-Nanoda verified · Human authors: Carmen Casu &amp; Lino Philipp Casu · Standalone RH remains <code>OPEN</code>. · <a href="v59.html"><strong>V59 Erratum (Zenodo 6515984) →</strong></a></span></p>
+
+<main class="page" id="main"><article class="section"><p class="eyebrow">PTATG XI–XVIII · Conditional transfer · RH open</p><h1>B14 · What cancellation is still needed at the critical weight?</h1>
+<p>Carmen Casu and Lino Casu · PTATG XI–XVIII working drafts, AI-assisted checks. <a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b13/README.md">B13</a> remains open. This note gives a reformulation and a quantitative obstruction. <strong>No unconditional RH conclusion follows.</strong></p>
+<h2>Keep both cutoffs</h2>
+<p>Use a real log-window W supported on [0,L], L&gt;0. Put Vₛ(t)=exp(−(1−s)t)W(t) for real s. Define</p>
+<pre><code>F(y,N,s,x) = Σ_{n≤N, P⁺(n)≤y} μ(n) n^(−s) Vₛ(log n−x),
+E_s(N) = ∫ |F(N,N,s,x)|² dx.
+</code></pre>
+<p>Include n=1. At prime p the added squarefree integers are exactly pm with largest prime factor of m below p and m≤N/p. Thus with f=F(p⁻,N,s,x), g=F(p⁻,N/p,s,x−log p), the update is f−p^(−s)g. The energy increment integrates p^(−2s)g²−2p^(−s)fg. Omitting N/p changes the arithmetic cutoff. A prime-by-prime absolute majorant loses the sign of the cross term.</p>
+<h2>An equivalent subpower test</h2>
+<p>For the <strong>same W</strong> at every weight, the two statements below are equivalent.</p>
+<ol>
+<li>For each δ&gt;0, sup_N E_{1/2+δ}(N) is finite.</li>
+<li>For each η&gt;0 there exists Cη independent of N such that E_{1/2}(N) ≤ Cη N^η for N≥1.</li>
+</ol>
+<p>The exact finite-sum identity F(y,N,s+δ,x)=exp(−δx)F(y,N,s,x) follows termwise. Since x≤log N on the support, (1) gives (2) by choosing δ=η/2.</p>
+<p>Conversely, fix δ&gt;0 and 0&lt;η&lt;2δ. Partition the support into shells [j−L,j+1−L) for integers j≥0. There n≤exp(x+L)&lt;exp(j+1), so both diagonal cutoffs can be reduced to M=min(N, floor(exp(j+1))). No omitted term contributes on that shell. Its tilted energy is at most</p>
+<pre><code>exp(2δL−2δj) E_{1/2}(M) ≤ Cη exp(2δL+η) exp(−(2δ−η)j).
+</code></pre>
+<p>Summing gives a uniform bound Cη exp(2δL+η)/(1−exp(−(2δ−η))). In particular a <strong>single</strong> critical estimate O(N^η) covers only δ&gt;η/2 via this argument. At equality the geometric majorant has ratio one. The proof uses the shell-local cutoff before bounding the energy, so the resulting constant has no hidden dependence on the final N.</p>
+<section class="card"><h3>How much decay is left?</h3>
+<p>Fix δ = 0.125. Change the hypothetical exponent η of the critical bound. The meter shows the ratio of successive shell majorants, capped at one.</p>
+<label for="eta">Critical exponent η</label><br><input id="eta" type="range" min="0.01" max="0.40" step="0.01" value="0.15">
+<output id="bound" for="eta"></output><meter id="ratio" aria-label="Shell ratio capped at one" min="0" max="1"></meter>
+<p>This tests the implication only. A divergent majorant does not prove divergence of the energy.</p></section>
+<h2>Why fixed logarithmic orders do not close this</h2>
+<p>The comparison function exp(−√x) decays faster than each fixed inverse power of x, yet exp(ax−√x) ≥ exp(ax/2) for x≥(2/a)² and a&gt;0. Set x=log X. This example does not model Möbius correlations. It rules out a purely rate-based inference from arbitrarily many fixed log savings to a power saving without uniform control of the constants. The actual subpower test above remains unproved.</p>
+<h2>Verification boundary</h2>
+<p><a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b14/ScaleTransfer.lean">ScaleTransfer.lean</a> checks the tilt factor, pointwise update of the square, conditional finite geometric bound and quantitative obstruction. Support localisation and integration are the paper argument above. <a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b14/check.py">check.py</a> uses the derivative of the unit-integral fourfold box spline with a=log(5/4)/4. It independently rebuilds each prime cutoff, rejects the wrong sign, and compares 8- and 12-point Gauss quadrature on every interval between knots. <a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b14/results.txt">Results</a> list N, critical energy and energy at s=5/8. These are finite floating-point checks. Run with Python 3 and NumPy.</p>
+<p>The separate hybrid proof is not used in this argument.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b14/kernel.jsonl">Kernel dependencies</a> · <a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b14/nanoda.txt">Two Nanoda runs</a> · <a href="openai-math-comparison.html">Provenance and comparison</a></p>
+<section id="controls"><h2>Independent V37 checks</h2>
+<p>The following tests concern SSZ. They are separate from the arithmetic argument above. <a href="v56-v60.html">Latest SSZ research hub</a></p>
+<h3>V36 vacuum initial value problem</h3>
+<p>The enclosure uses 160-bit Arb intervals with 384 steps, strict tubes and tenth-order Taylor remainders. Each row concerns a fixed rational L on 0 ≤ w ≤ 1.5. The decimal 2.7124744254 does not certify the exact critical selector. Radii are in units of μ. A first marginal orbit need not be an ISCO without further hypotheses.</p>
+<div class="prov-table-wrap" tabindex="0"><table class="prov-table"><thead><tr><th>L</th><th>First light radius</th><th>First marginal radius</th></tr></thead><tbody><tr><th>0</th><td>[3.2974425414002562936973015756283271433075522014 +/- 2.30e-47]</td><td>[6.3379402648563467226497860806531470864513971956 +/- 4.11e-47]</td></tr><tr><th>0.1</th><td>[3.29644935551 +/- 5.70e-12]</td><td>[6.3374355195 +/- 3.78e-11]</td></tr><tr><th>0.5</th><td>[3.27247557373 +/- 6.73e-12]</td><td>[6.3252617094 +/- 2.68e-11]</td></tr><tr><th>1</th><td>[3.19577507006 +/- 6.61e-12]</td><td>[6.2864522568 +/- 2.47e-11]</td></tr><tr><th>2</th><td>[2.85535471916 +/- 7.38e-12]</td><td>[6.1178265226 +/- 2.79e-11]</td></tr><tr><th>2.7124744254</th><td>[2.36788491387 +/- 6.44e-12]</td><td>[5.8951112851 +/- 4.52e-11]</td></tr><tr><th>3</th><td>[2.03760137665 +/- 1.38e-12]</td><td>[5.7670957766 +/- 2.27e-11]</td></tr><tr><th>4</th><td>Excluded on [0, 1.5]</td><td>[4.7907382477 +/- 3.52e-11]</td></tr><tr><th>5</th><td>Excluded on [0, 1.5]</td><td>Excluded on [0, 1.5]</td></tr><tr><th>10</th><td>Excluded on [0, 1.5]</td><td>Excluded on [0, 1.5]</td></tr></tbody></table></div>
+<p><a href="data/v37/formal/README.md">Enclosure method</a> · <a href="data/v37/formal/validated_family.py">Producer</a> · <a href="data/v37/formal/check_family.py">Checks</a> · <a href="data/v37/formal/replay.log">V32–36 Nanoda log</a></p>
+<h3>Static matter and lensing</h3>
+<p>Seven fixed-parameter polytrope calculations use enthalpy to continue directly through the surface. The two solvers agree within 10⁻⁶ relatively. These samples do not settle T09. For the exponential metric, the quadratic bending coefficient is 4π against 15π/4 for Schwarzschild, using the asymptotic impact parameter.</p>
+<p><a href="data/v37/theory/README.md">Derivation and scope</a> · <a href="data/v37/theory/check.py">Symbolic and ODE checks</a> · <a href="data/v37/theory/stars.json">Samples</a></p>
+<h3>Data controls and reproducibility</h3>
+<p>GW150914 detector correlations depend strongly on whitening. NICER profiles use phase-tagged events with background. The shared-image power calculation is a sensitivity test. None establishes a preference for a gravity theory.</p>
+<p><a href="data/v37/empirical/README.md">Sources and methods</a> · <a href="data/v37/empirical/results.json">Results</a> · <a href="data/v37/empirical/run.py">Reproduce</a> · <a href="data/v37/patch-tests.json">Nine local patch checks</a> · <a href="data/v37/RECOVERY_CHECKPOINT.json">Checkpoint</a></p></section></article></main></body></html>

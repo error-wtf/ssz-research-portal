@@ -1,0 +1,9 @@
+# Static checks · Carmen Casu and Lino Casu
+
+Run python3 -B check.py with NumPy, SymPy and SciPy. Compare stdout to stars.json. No observational targets enter this calculation.
+
+For a rest-density polytrope with G=c=K=ℓ=1 and index one, pressure is the square of rest density and total energy density is rest density plus pressure. The assumed static hydrostatic relation integrates to h+y=h_c with h=log(1+2ρ₀). This gives a continuous density down to zero at y=h_c. The same differential equation then continues into vacuum without a surface layer. The code integrates the V37 scalar source 4πr² exp(−2y)(ρ+3p) in logarithmic radius. It uses two numerical solvers and two small initial radii. The central expansion is q=4π(ρ_c+3p_c)r²/3+O(r⁴), y=q/2+O(r⁴). The far-field estimate uses y∞≈y+q, μ≈rq exp(−y∞). Neither truncation is interval-certified. The seven sampled equilibria do not establish dynamical stability, continuous global existence or the T09 energy minimisation claim.
+
+For exponential M1 let u=μ/r and R=r exp(u). The areal variable is w=μ/R=u exp(−u), fixing the sign in the interrupted scratch calculation. Therefore exp(−2u)=1−2w−w³/3+O(w⁴). In isotropic optics set x=μ/b with b the asymptotic impact parameter and solve u=x n(u) sin(t). Transforming the bending integral gives twice the integral from 0 to π/2 of 1/(1−u n′/n)−1. For n=exp(2u) the series is 4x+4πx²+48x³. The isotropic Schwarzschild index gives 4x+15πx²/4+128x³/3. These are formal small-x coefficients for the specified metrics.
+
+The conformal check uses G₄=M²Ω²/2 and the scalar kinetic coefficient K. The Einstein-frame factor is M²/(2G₄) times (K+3G₄′²/G₄). A factor 2 in the inner denominator would halve the conformal contribution. Testing a negative K shows that the sign requires dynamical input. Effective static energy density alone does not determine it. No general ADM, JNW, periastron or waveform closure is inferred from this restricted check.

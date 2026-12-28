@@ -1,0 +1,567 @@
+{
+  "schema_version": "1.0.0",
+  "module": "SSZ V57 \u2014 Relational Two-Body Dynamics, Compact Binaries and Mass-Ratio Closure",
+  "human_authors": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "sympy_version": "1.14.0",
+  "mpmath_version": "1.4.1",
+  "mpmath_dps_primary": 50,
+  "mpmath_dps_3pn_4pm": 60,
+  "zero_c_nu_fitting": true,
+  "section_1_adm_2pn_and_ds88": {
+    "H_ADM_0PN": "p2/2 - z",
+    "H_ADM_1PN": "p2**2*(3*nu/8 - 1/8) + z**2/2 - z*(nu*pr2/2 + p2*(nu + 3)/2)",
+    "H_ADM_2PN": "p2**3*(5*nu**2/16 - 5*nu/16 + 1/16) - z**3*(3*nu/4 + 1/4) + z**2*(3*nu*pr2/2 + p2*(8*nu + 5)/2) + z*(-nu**2*p2*pr2/4 - 3*nu**2*pr2**2/8 + p2**2*(-3*nu**2 - 20*nu + 5)/8)",
+    "H_ADM_nu0_matches_Schwarzschild_isotropic_0_1_2PN": true,
+    "E_circ_over_mu_xphi_nu": {
+      "0PN": "-xp/2",
+      "1PN": "xp**2*(nu + 9)/24",
+      "2PN": "xp**3*(nu**2 - 57*nu + 81)/48",
+      "matches_Blanchet2014_Eq232": true
+    },
+    "J_circ_over_muGM_xphi_nu": {
+      "0PN": "x**(-1/2)",
+      "1PN": "xp*(nu + 9)/6",
+      "2PN": "xp**2*(nu**2 - 57*nu + 81)/24",
+      "matches_Blanchet2014_Eq233": true
+    },
+    "I_r_ADM_b_j_nu": {
+      "0PN": "-(sqrt(b)*j - 1)/sqrt(b)",
+      "1PN": "(sqrt(b)*j*nu - 15*sqrt(b)*j + 24)/(8*j)",
+      "2PN": "b**(3/2)*(3*nu**2/128 + 15*nu/64 + 35/128) + b*(3*nu/(2*j) - 15/(4*j)) + (35/4 - 5*nu/2)/j**3"
+    },
+    "k_GR_b_j_nu_DS88_Eq312": {
+      "1PN": "3/j**2",
+      "2PN": "b*(3*nu/(2*j**2) - 15/(4*j**2)) + (105/4 - 15*nu/2)/j**4"
+    },
+    "inv_n_GR_b_j_nu": {
+      "0PN": "b**(-3/2)",
+      "1PN": "-(nu - 15)/(8*sqrt(b))",
+      "2PN": "sqrt(b)*(-9*nu**2/128 - 45*nu/64 - 105/128) + (15/2 - 3*nu)/j"
+    },
+    "e_t_sq_1PN_b_j_nu": "-b*j**2 + eta**2*(-7*b**2*j**2*nu/4 + 17*b**2*j**2/4 + 2*b*nu - 2*b) + 1",
+    "e_r_sq_1PN_b_j_nu": "-b*j**2 + eta**2*(5*b**2*j**2*nu/4 - 15*b**2*j**2/4 - b*nu + 6*b) + 1",
+    "k_GR_xr_et_nu_MGS2004_Eq25b": {
+      "formula": "k_GR = (3*xr/(1-e_t^2)) * [1 + (xr/(1-e_t^2)) * f_2(e_t, nu)]",
+      "f_2_et_nu": "-13*e_t**2*nu/6 + 17*e_t**2/4 - 7*nu/3 + 13/2",
+      "f_2_nu0_time_et": "13/2 + (17/4)*e_t^2",
+      "f_2_nu0_areal_eR_V52": "13/2 - (7/4)*e_R^2",
+      "f_2_M1_nu0_time_et": "41/6 + (13/3)*e_t^2",
+      "f_2_M1_nu0_areal_eR_V52": "41/6 - (5/3)*e_R^2",
+      "delta_f2_M1_minus_GR_nu0": "1/3 + (1/12)*e^2 (identical in e_t and e_R because gamma=beta=1 at 1PN!)",
+      "v52_reconciliation_note": "V52 reported exact test-mass coefficients (13/2, -7/4) for GR and (41/6, -5/3) for M1 using AREAL eccentricity e_R (from R1,2 = p/(1 +- e_R)) and ANOMALISTIC mean motion n = Omega_r = 2*pi/P_b (NOT azimuthal Omega_phi, which gives 9/2 instead of 13/2 at e=0). In Damour-Deruelle time eccentricity e_t, the exact coefficient of e_t^2 is +17/4 (GR) and +13/3 (M1); e_R/e_t = 1 + 3*x/(1-e^2) shifts e^2 coeff by -6: 17/4 - 6 = -7/4 exactly! Also M1 - GR = +1/3 + (1/12)*e^2 is identical in both."
+    },
+    "schwarzschild_50dps_quadrature_verification": [
+      {
+        "e_R": 0.0,
+        "e_t": 2.121320343559557e-07,
+        "f2_areal_eR_num": 6.5000052500036745,
+        "f2_areal_eR_exact": 6.5,
+        "f2_areal_eR_err": 5.250003674585773e-06,
+        "f2_time_et_num": 6.5000048000029995,
+        "f2_time_et_exact": 6.500000000000191,
+        "f2_time_et_err": 4.8000028083353215e-06
+      },
+      {
+        "e_R": 0.3,
+        "e_t": 0.2999999181000452,
+        "f2_areal_eR_num": 6.342504976415775,
+        "f2_areal_eR_exact": 6.3425,
+        "f2_areal_eR_err": 4.976415774910218e-06,
+        "f2_time_et_num": 6.882505416875784,
+        "f2_time_et_exact": 6.882499791155144,
+        "f2_time_et_err": 5.625720639473911e-06
+      },
+      {
+        "e_R": 0.5,
+        "e_t": 0.49999988750000096,
+        "f2_areal_eR_num": 6.062504506012565,
+        "f2_areal_eR_exact": 6.0625,
+        "f2_areal_eR_err": 4.506012565197304e-06,
+        "f2_time_et_num": 7.562506593513866,
+        "f2_time_et_exact": 7.562499521875058,
+        "f2_time_et_err": 7.07163880821495e-06
+      }
+    ]
+  },
+  "section_2_einstein_scalar_and_m1_twobody": {
+    "exponential_metric_ricci_proof": {
+      "metric": "ds^2 = -exp(-2*U(x,y,z)) dt^2 + exp(2*U(x,y,z)) (dx^2 + dy^2 + dz^2)",
+      "identity_proven_mod_lapU0": "R_{mu nu} + 2 * d_mu U * d_nu U = 0",
+      "action_identification": "S = (1/(16 pi G_*)) int sqrt(-g) (R - 2 sigma (d phi)^2) with sigma = -1 (phantom), phi = U",
+      "is_harmonic_all_orders": true
+    },
+    "buchdahl_jnw_parameter_mapping": {
+      "parameter": "lam = s^2 - 1 = sigma * alpha^2  (lam=0: GR/Schw; lam=-1: M1/W4=0 exp metric; lam>0: canonical JNW)",
+      "A_iso_u": "u**4*(lam_r/3 + 1) + u**3*(-lam_r/6 - 3/2) + 2*u**2 - 2*u + 1",
+      "B_iso_u": "u**4*(lam_r**2/16 - 13*lam_r/24 + 1/16) + u**3*(1/2 - 5*lam_r/6) + u**2*(3/2 - lam_r/2) + 2*u + 1",
+      "B2_iso_vs_GR": "B2 = 3/2 - lam/2  (GR: 3/2; M1 exp: 2; delta B2 = +1/2)",
+      "A3_iso_vs_GR": "A3 = 3/4 + lam/12  (GR: 3/4; M1 exp: 2/3; delta A3 = -1/12; -g00 coeff of u^3 is -2*A3 = -3/2 vs -4/3)",
+      "harmonic_map": "r_iso = r_h * (1 - (1 + lam) * mu^2 / (4 r_h^2))",
+      "h_ij_phi_1body_harm": "(-lam * u_h^2) delta_ij + (+lam * u_h^2) n_i n_j"
+    },
+    "def_1992_1996_parameter_mapping": {
+      "G_AB": "G_* * (1 + sigma * alpha_A * alpha_B)",
+      "gamma_AB_minus_1": "-2 * sigma * alpha_A * alpha_B / (1 + sigma * alpha_A * alpha_B)",
+      "beta_ABB_minus_1": "+(1/2) * beta_A * alpha_B^2 / (1 + sigma * alpha_A * alpha_B)^2",
+      "k_1PN_DEF_exact": "-bbar12/3 + 2*gbar/3 + 1  (times 3*xr/(1-e_t^2), bbar12 = X_2*bbar_1 + X_1*bbar_2)",
+      "brans_dicke_mapping": "alpha_A = alpha_B = alpha_0, beta_A = 0 => s = sigma * alpha_0^2 = 1/(2*omega_BD + 3), gamma = (1-s)/(1+s)",
+      "exponential_metric_no_go_theorem": "Three mutually exclusive cases for S = (1/(16 pi G_*)) int sqrt(-g)[R - 2 sigma (d phi)^2] - sum m_A(phi) dtau_A: (1) Minimal coupling (alpha_A = 0): Box phi = 0 => phi = 0 => exact GR (lam = 0), NOT exponential metric. (2) Universal phantom coupling (sigma = -1, alpha_A = alpha_B = alpha_0 -> 1): omega_BD -> -2, G_AB = G_*(1 - alpha_0^2) -> 0 (antigravity cancellation!), and gamma_AB = (1+alpha_0^2)/(1-alpha_0^2) -> infinity (violates Cassini |gamma-1| < 2.3e-5 and contradicts M1's gamma=beta=1!). (3) Neutral test body orbiting charged source (alpha_test = 0, alpha_source = 1, sigma = -1): reproduces exact exponential metric geodesics (gamma=1, beta=1, B2=2, A3=2/3), but violates WEP for comparable-mass binaries (G_AB = G_*(1 - alpha_A alpha_B)). Hence realizing M1 with gamma=beta=1 and universal coupling requires a covariant action beyond minimal Einstein-phantom-scalar (or non-geodesic / bimetric / relational coupling)."
+    },
+    "exact_3d_static_fokker_potential_gamma_delta": {
+      "L_G1_over_G": "m1*m2*(a1*a2*sig + 1)",
+      "L_G2_over_G2": "m1*(-a1**2*a2**2/2 - a1**2*b2/2 - a1*a2*sig - 1/2) + m2*(-a1**2*a2**2/2 - a1*a2*sig - a2**2*b1/2 - 1/2)",
+      "L_G3_over_G3": "m1**2*(a1**3*a2**3*sig/6 + a1**3*a2*b2*sig/2 + a1**3*bp2*sig/6 + a1**2*a2**2/2 + a1**2*b2/2 + a1*a2*sig/2 + 1/6) + m1*(a1**3*a2**3*m2*sig + a1**3*a2*b2*m2*sig + 3*a1**2*a2**2*m2 + a1**2*b2*m2 + a1*a2**3*b1*m2*sig + a1*a2*b1*b2*m2*sig + 3*a1*a2*m2*sig + a2**2*b1*m2 + m2) + m2**2*(a1**3*a2**3*sig/6 + a1**2*a2**2/2 + a1*a2**3*b1*sig/2 + a1*a2*sig/2 + a2**3*bp1*sig/6 + a2**2*b1/2 + 1/6)",
+      "L_G3_GR_gamma_delta": "m1*m2*(m1**2 + 6*m1*m2 + m2**2)/6",
+      "L_G3_GR_ADM_full": "m1*m2*(m1**2 + 5*m1*m2 + m2**2)/4",
+      "L_G3_GR_h_ij_difference": "m1*m2*(m1**2 + 3*m1*m2 + m2**2)/12",
+      "Delta_H2_static_M1_minus_GR_over_mu": "+(1 + nu) / (12 * q^3)"
+    },
+    "fock_2body_h_ij_hadamard_verification": {
+      "identity": "lap_x(2 d_{1i} d_{2j} ln(r1+r2+r12)) = 2 d_i(1/r1) d_j(1/r2)",
+      "PF_Fxx_at_x1": 0.9999999999333333,
+      "PF_Fyy_at_x1": -0.9999999999666667,
+      "exact_tensor_PF_at_x1": "F_ij(x1) = (2 n_i n_j - delta_ij) / r12^2",
+      "h_ij_phi_12_at_x1": "+4 * sigma * alpha_1 * alpha_2 * (G^2 m1 m2 / r12^2) * (delta_ij - 2 n_i n_j)"
+    },
+    "poincare_invariance_2pn_theorem": {
+      "constraint_k1": "d1/2 - k3/2",
+      "constraint_k2": "d2/2 - k3/2",
+      "constraint_k4": "c2*s_p + c2 + d2 - k6/2",
+      "constraint_k5": "d1/2 - d2/2 - k6/2 + s_p**2/4 + 3*s_p/2 + 5/4",
+      "CoM_combination_k1_nu_free_of_k3": "(d2 - 3 d1) / 2",
+      "CoM_combination_k4_nu_free_of_k6": "-3 c2 (1 + s) + (d1 - 7 d2) / 2 + (5 + 6 s + s^2) / 4",
+      "pure_scalar_s2_verified_exact": true,
+      "mixed_5diagram_s1_k5_identity_check": "7/4 == 7/4 (EXACT)",
+      "what_is_fixed_by_symmetry": "100% FIXED by Lorentz invariance + energy-momentum conservation + (1 <-> 2) exchange symmetry: (a) all O(p^6) terms ((1 - 5 nu + 5 nu^2)/16), (b) all O(G p^4/r) terms (identical to GR when gamma = 1), (c) the 1-body-sum G^2 (v1 - v2)_perp^2 / r^2 term forced by delta B2 = -lam/2 (k1 = k2 = -k3/2, k4 = k5 = -k6/2 => zero extra nu term in CoM from 1-body delta B2 alone!).",
+      "what_remains_action_dependent": "Remaining free 2-body nu coefficients in M1 (with gamma=beta=1): (c_p2, c_pr2, c_q3) in delta H_2 / mu = (-1/4 + c_p2*nu)*p^2/q^2 + c_pr2*nu*p_r^2/q^2 + (1/12 + c_q3*nu)/q^3. Specifically, c_q3 = -d4 (from G^3 m1^2 m2^2 / r^3) and (c_p2, c_pr2) depend on the 2-body G^2/r^2 boost-generator terms (d1, d2, c2) determined only by the covariant field action."
+    },
+    "delta_f2_master_formula_gamma_beta_1": {
+      "general_Ap2_Apr2_Aq3": "Ap2*(-et_s**2/3 - 5/3) + Apr2*(-et_s**2/6 - 1/3) - Aq3",
+      "pure_delta_B2_plus_half": "et_s**2/12 + 5/12",
+      "pure_delta_A3_minus_1_12": "-1/12",
+      "combined_M1_1body_exact": "et_s**2/12 + 1/3",
+      "M1_with_3D_static_gamma_delta_2body": "et_s**2/12 - nu_s/12 + 1/3",
+      "c_nu_M1_static_gamma_delta_at_e0": "-1/4 (gives delta f2 = 1/3 - nu/12 + e_t^2/12)",
+      "c_nu_general_formula_at_e0": "-5*cp2 - cpr2 - 3*cq3",
+      "delta_f2_general_with_free_nu": "-cp2*et_s**2*nu_s/3 - 5*cp2*nu_s/3 - cpr2*et_s**2*nu_s/6 - cpr2*nu_s/3 - cq3*nu_s + et_s**2/12 + 1/3",
+      "c_nu_illustrative_noncovariant_fock_U_cross": "-25/4"
+    },
+    "brans_dicke_testmass_2pn_exact": {
+      "k_1PN_b_j_gamma": "(2*g_bd + 1)/j_s**2",
+      "k_2PN_b_j_gamma": "b_s*(8*(1 - g_bd)**3/(j_s**2*(g_bd + 1)**3*(16*(1 - g_bd)**4/(g_bd + 1)**4 + 64*(1 - g_bd)**3/(g_bd + 1)**3 + 96*(1 - g_bd)**2/(g_bd + 1)**2 + 64*(1 - g_bd)/(g_bd + 1) + 16)) - 104*(1 - g_bd)**2/(j_s**2*(g_bd + 1)**2*(16*(1 - g_bd)**4/(g_bd + 1)**4 + 64*(1 - g_bd)**3/(g_bd + 1)**3 + 96*(1 - g_bd)**2/(g_bd + 1)**2 + 64*(1 - g_bd)/(g_bd + 1) + 16)) - 232*(1 - g_bd)/(j_s**2*(g_bd + 1)*(16*(1 - g_bd)**4/(g_bd + 1)**4 + 64*(1 - g_bd)**3/(g_bd + 1)**3 + 96*(1 - g_bd)**2/(g_bd + 1)**2 + 64*(1 - g_bd)/(g_bd + 1) + 16)) - (1 - g_bd)/(j_s**2*(g_bd + 1)*(4*(1 - g_bd)**2/(g_bd + 1)**2 + 8*(1 - g_bd)/(g_bd + 1) + 4)) - 120/(j_s**2*(16*(1 - g_bd)**4/(g_bd + 1)**4 + 64*(1 - g_bd)**3/(g_bd + 1)**3 + 96*(1 - g_bd)**2/(g_bd + 1)**2 + 64*(1 - g_bd)/(g_bd + 1) + 16)) + 15/(j_s**2*(4*(1 - g_bd)**2/(g_bd + 1)**2 + 8*(1 - g_bd)/(g_bd + 1) + 4))) + (24*(1 - g_bd)**8/((g_bd + 1)**8*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) - 288*(1 - g_bd)**6/((g_bd + 1)**6*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) + 288*(1 - g_bd)**6/((g_bd + 1)**6*(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144)) - 384*(1 - g_bd)**5/((g_bd + 1)**5*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) - 180*(1 - g_bd)**5/((g_bd + 1)**5*(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144)) + 720*(1 - g_bd)**4/((g_bd + 1)**4*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) - 1764*(1 - g_bd)**4/((g_bd + 1)**4*(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144)) + 2304*(1 - g_bd)**3/((g_bd + 1)**3*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) + 504*(1 - g_bd)**3/((g_bd + 1)**3*(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144)) + 2400*(1 - g_bd)**2/((g_bd + 1)**2*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) + 5976*(1 - g_bd)**2/((g_bd + 1)**2*(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144)) + 1152*(1 - g_bd)/((g_bd + 1)*(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16)) + 6012*(1 - g_bd)/((g_bd + 1)*(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144)) + 216/(16*(1 - g_bd)**8/(g_bd + 1)**8 + 128*(1 - g_bd)**7/(g_bd + 1)**7 + 448*(1 - g_bd)**6/(g_bd + 1)**6 + 896*(1 - g_bd)**5/(g_bd + 1)**5 + 1120*(1 - g_bd)**4/(g_bd + 1)**4 + 896*(1 - g_bd)**3/(g_bd + 1)**3 + 448*(1 - g_bd)**2/(g_bd + 1)**2 + 128*(1 - g_bd)/(g_bd + 1) + 16) + 1836/(144*(1 - g_bd)**6/(g_bd + 1)**6 + 864*(1 - g_bd)**5/(g_bd + 1)**5 + 2160*(1 - g_bd)**4/(g_bd + 1)**4 + 2880*(1 - g_bd)**3/(g_bd + 1)**3 + 2160*(1 - g_bd)**2/(g_bd + 1)**2 + 864*(1 - g_bd)/(g_bd + 1) + 144))/j_s**4",
+      "f_1_series_in_s_sig_a0sq": "4*s_bd**2/3 - 4*s_bd/3 + 1",
+      "f_2_series_in_s_sig_a0sq": "509*et_s**2*s_bd**2/36 - 37*et_s**2*s_bd/4 + 17*et_s**2/4 + 253*s_bd**2/9 - 17*s_bd + 13/2",
+      "note": "Exact for canonical (s = +alpha_0^2 > 0) AND phantom (s = -alpha_0^2 < 0) Brans-Dicke with beta_A = 0!"
+    }
+  },
+  "section_3_testmass_3pn_and_4pm": {
+    "circular_3pn_general_lam": {
+      "E_bind_over_mu_xphi": "xp**4*(675/128 - 35*lam_r/36) + xp**3*(27/16 - lam_r/6) + 3*xp**2/8 - xp/2",
+      "J_times_sqrt_xphi_over_muGM": "xp**3*(135/16 - 14*lam_r/9) + xp**2*(27/8 - lam_r/3) + 3*xp/2 + 1",
+      "Omega_r_over_Omega_phi_sq_xphi": "2*lam_r*xp**2 - 6*xp + 1",
+      "Omega_r_over_Omega_phi_xphi": "3*lam_r*xp**3 + lam_r*xp**2 - 27*xp**3/2 - 9*xp**2/2 - 3*xp + 1",
+      "k_circ_xphi": "xp**3*(135/2 - 9*lam_r) + xp**2*(27/2 - lam_r) + 3*xp",
+      "k_circ_xr": "xr**3*(315/2 - 15*lam_r) + xr**2*(39/2 - lam_r) + 3*xr",
+      "k_circ_xr_GR": "3*xr + (39/2)*xr^2 + (315/2)*xr^3",
+      "k_circ_xr_M1": "3*xr + (41/2)*xr^2 + (345/2)*xr^3",
+      "M1_exact_all_orders_epicyclic_u": "(Omega_r/Omega_phi)^2 = 1 - 6u + 4u^2; u_ISCO = (3 - sqrt(5))/4",
+      "circ_3pn_60dps_GR_num": 52.50000472458369,
+      "circ_3pn_60dps_M1_num": 57.500005380139264
+    },
+    "eccentric_3pn_k_xr_et": {
+      "f_2_general_lam": "-e_t**2*lam_r/12 + 17*e_t**2/4 - lam_r/3 + 13/2",
+      "f_3_GR_exact": "13*e_t**4/2 + 291*e_t**2/4 + sqrt(1 - e_t**2)*(10*e_t**2 + 5) + 95/2",
+      "f_3_M1_minus_GR_exact": "e_t**4/6 + 19*e_t**2/4 + sqrt(1 - e_t**2)*(2*e_t**2/3 + 1/3) + 14/3",
+      "f_3_M1_exact": "20*e_t**4/3 + 155*e_t**2/2 + 16*sqrt(1 - e_t**2)*(2*e_t**2 + 1)/3 + 313/6",
+      "f_3_general_lam_om2": "2*lam_r*om2**(3/2)/3 - lam_r*sqrt(om2) - lam_r*om2**2/6 + 61*lam_r*om2/12 - 115*lam_r/12 - 10*om2**(3/2) + 15*sqrt(om2) + 13*om2**2/2 - 343*om2/4 + 507/4",
+      "f_3_circular_GR": "105/2",
+      "f_3_circular_M1": "115/2",
+      "f_3_circular_M1_minus_GR": "5",
+      "quadrature_60dps_checks_eps1e-4": [
+        {
+          "e_R": 0.02,
+          "e_t_GR": 0.01999400169661812,
+          "f3_GR_num_eps1e-4": 52.580424053767736,
+          "f3_GR_exact": 52.53208088806579,
+          "f3_GR_rel_err": 0.0009202598656800259,
+          "f3_M1_num_eps1e-4": 57.589103252228135,
+          "f3_M1_exact": 57.534179595015246,
+          "f3_M1_rel_err": 0.0009546265819639124,
+          "delta_f3_num": 5.0086791984604,
+          "delta_f3_exact": 5.002098706949456
+        },
+        {
+          "e_R": 0.3,
+          "e_t_GR": 0.2999180925727613,
+          "f3_GR_num_eps1e-4": 59.78338440901559,
+          "f3_GR_exact": 59.72444223836419,
+          "f3_GR_rel_err": 0.0009869019858930756,
+          "f3_M1_num_eps1e-4": 65.26163142733057,
+          "f3_M1_exact": 65.19491893743324,
+          "f3_M1_rel_err": 0.001023277442239942,
+          "delta_f3_num": 5.478247018314989,
+          "delta_f3_exact": 5.47047669906905
+        },
+        {
+          "e_R": 0.5,
+          "e_t_GR": 0.4998874868819521,
+          "f3_GR_num_eps1e-4": 72.65843355435508,
+          "f3_GR_exact": 72.57990334316554,
+          "f3_GR_rel_err": 0.0010819828571311941,
+          "f3_M1_num_eps1e-4": 78.96536177852468,
+          "f3_M1_exact": 78.87692303393251,
+          "f3_M1_rel_err": 0.0011212245760920492,
+          "delta_f3_num": 6.306928224169592,
+          "delta_f3_exact": 6.29701969076697
+        }
+      ]
+    },
+    "scattering_angle_4pm": {
+      "coefficients": {
+        "chi_1PM": {
+          "general_lam": "2*(v**2 + 1)/v**2",
+          "GR": "2*(v**2 + 1)/v**2",
+          "M1_W4_0": "2*(v**2 + 1)/v**2",
+          "M1_minus_GR": "0",
+          "null_v1_GR": "4",
+          "null_v1_M1": "4"
+        },
+        "chi_2PM": {
+          "general_lam": "-pi*(lam_r*v**2 - 3*v**2 - 12)/(4*v**2)",
+          "GR": "3*pi*(v**2 + 4)/(4*v**2)",
+          "M1_W4_0": "pi*(v**2 + 3)/v**2",
+          "M1_minus_GR": "pi/4",
+          "null_v1_GR": "15*pi/4",
+          "null_v1_M1": "4*pi"
+        },
+        "chi_3PM": {
+          "general_lam": "-2*(4*lam_r*v**6 + 4*lam_r*v**4 - 5*v**6 - 45*v**4 - 15*v**2 + 1)/(3*v**6)",
+          "GR": "2*(5*v**6 + 45*v**4 + 15*v**2 - 1)/(3*v**6)",
+          "M1_W4_0": "2*(9*v**6 + 49*v**4 + 15*v**2 - 1)/(3*v**6)",
+          "M1_minus_GR": "8*(v**2 + 1)/(3*v**2)",
+          "null_v1_GR": "128/3",
+          "null_v1_M1": "48"
+        },
+        "chi_4PM": {
+          "general_lam": "pi*(9*lam_r**2*v**4 - 142*lam_r*v**4 - 400*lam_r*v**2 - 80*lam_r + 105*v**4 + 1680*v**2 + 1680)/(64*v**4)",
+          "GR": "105*pi*(v**4 + 16*v**2 + 16)/(64*v**4)",
+          "M1_W4_0": "pi*(8*v**4 + 65*v**2 + 55)/(2*v**4)",
+          "M1_minus_GR": "pi*(151*v**4 + 400*v**2 + 80)/(64*v**4)",
+          "null_v1_GR": "3465*pi/64",
+          "null_v1_M1": "64*pi"
+        }
+      },
+      "quadrature_60dps_v0p5_h1e-3": {
+        "chi_GR_num": "0.010040297639396249194",
+        "chi_GR_sym": "0.010040297627490255112",
+        "GR_rel_err": 1.1858208301169295e-09,
+        "chi_M1_num": "0.010041096521152982637",
+        "chi_M1_sym": "0.010041096507770850473",
+        "M1_rel_err": 1.3327361345186383e-09,
+        "diff_num": "7.988817567334428e-7",
+        "diff_sym": "7.988802805953602e-7",
+        "diff_rel_err": 1.8477554032474857e-06
+      }
+    }
+  },
+  "section_4_psr_j0737_pk_budget_and_covariance": {
+    "model_independent_timing_observables_Kramer2021": {
+      "Pb_days": 0.1022515592973,
+      "ecc_T": 0.0877775,
+      "x_A_lt_s": 1.4150286,
+      "R_mass_ratio_xB_over_xA": 1.0714,
+      "R_sigma": 0.0011,
+      "P_spin_A_ms": 22.699378599624,
+      "omdot_obs_deg_yr": 16.899323,
+      "omdot_sigma_deg_yr": 1.3e-05,
+      "gamma_E_obs_ms": 0.384045,
+      "gamma_E_sigma_ms": 9.4e-05,
+      "r_obs_us": 6.162,
+      "r_sigma_us": 0.021,
+      "z_s_obs": 9.65,
+      "z_s_sigma": 0.15,
+      "s_obs_from_zs": 0.9999355744329657,
+      "Pbdot_obs_intrinsic": -1.24792e-12,
+      "Pbdot_sigma": 7.8e-17,
+      "note": "Directly measured DD timing parameters (zero assumption on GR field equations; R = x_B/x_A assumes 1PN Lorentz-invariant momentum conservation)."
+    },
+    "gr_inferred_fiducial_masses_Kramer2021": {
+      "mA_Msun": 1.338185,
+      "mB_Msun": 1.248868,
+      "M_tot_Msun": 2.587053,
+      "nu_sym": 0.24970201279855814,
+      "x_PN": 4.346776979739784e-06,
+      "note": "THEORY-DEPENDENT: inferred within GR using omdot + fiducial I_A = 1.30e45 g cm^2 (and cross-checked against gamma_E, r, s, Pbdot, R)."
+    },
+    "fiducial_omdot_decomposition_deg_yr": {
+      "omdot_1PN_GR": 16.899371280732584,
+      "omdot_2PN_GR_et_nu": 0.00044016704261013974,
+      "omdot_2PN_GR_fO_DS88": 0.0004391979077625464,
+      "omdot_2PN_GR_testmass_nu0": 0.00048360726079127995,
+      "omdot_2PN_GR_nu_shift_minus_tm": -4.344021818114021e-05,
+      "omdot_3PN_GR_testmass": 1.722535931600601e-08,
+      "omdot_LT_A_I1p30": -0.0004896753375381316,
+      "omdot_total_GR_et": 16.899321772437656,
+      "omdot_total_GR_fO": 16.89932080330281,
+      "residual_obs_minus_GR_et": 1.227562343608958e-06,
+      "residual_over_sigma_stat": 0.09442787258530447,
+      "M1_minus_GR_2PN_testmass": 2.4723590570043583e-05,
+      "M1_minus_GR_2PN_static_gamma_delta_2body": 2.3183175170418706e-05,
+      "M1_minus_GR_3PN_testmass": 1.6345261029739117e-09,
+      "M1_2PN_testmass_over_sigma_stat": 1.9018146592341216,
+      "M1_3PN_testmass_over_sigma_stat": 0.00012573277715183936,
+      "GR_nu_shift_over_M1_testmass_2PN": -1.757035170845075,
+      "BD_1PN_at_Cassini_s_1p15e-5_deg_yr": -0.00025912369297123296,
+      "BD_2PN_at_Cassini_s_1p15e-5_deg_yr": -5.273882528731371e-09
+    },
+    "eos_table_at_fiducial_masses": [
+      {
+        "eos_model": "Soft (AP4)",
+        "I_A_1e45_gcm2": 1.14,
+        "chi_A_eff": 0.005356279827341785,
+        "omdot_1PN_deg_yr": 16.899371280732584,
+        "omdot_2PN_GR_et_deg_yr": 0.00044016704261013974,
+        "omdot_2PN_GR_fO_deg_yr": 0.0004391979077625464,
+        "omdot_3PN_GR_tm_deg_yr": 1.722535931600601e-08,
+        "omdot_LT_A_deg_yr": -0.00042940760368728465,
+        "omdot_total_GR_et_deg_yr": 16.899382040171506,
+        "omdot_residual_obs_minus_GR_deg_yr": -5.904017150723801e-05,
+        "omdot_residual_sigma_stat": -4.541551654402924,
+        "omdot_LT_over_M1_tm_2PN": 17.368335010675096
+      },
+      {
+        "eos_model": "Moderate (SLy)",
+        "I_A_1e45_gcm2": 1.27,
+        "chi_A_eff": 0.0059670836673018125,
+        "omdot_1PN_deg_yr": 16.899371280732584,
+        "omdot_2PN_GR_et_deg_yr": 0.00044016704261013974,
+        "omdot_2PN_GR_fO_deg_yr": 0.0004391979077625464,
+        "omdot_3PN_GR_tm_deg_yr": 1.722535931600601e-08,
+        "omdot_LT_A_deg_yr": -0.0004783751374410978,
+        "omdot_total_GR_et_deg_yr": 16.899333072637752,
+        "omdot_residual_obs_minus_GR_deg_yr": -1.0072637753424848e-05,
+        "omdot_residual_sigma_stat": -0.7748182887249883,
+        "omdot_LT_over_M1_tm_2PN": 19.348934617155592
+      },
+      {
+        "eos_model": "Kramer+2021 fiducial (1.30)",
+        "I_A_1e45_gcm2": 1.3,
+        "chi_A_eff": 0.0061080383996002805,
+        "omdot_1PN_deg_yr": 16.899371280732584,
+        "omdot_2PN_GR_et_deg_yr": 0.00044016704261013974,
+        "omdot_2PN_GR_fO_deg_yr": 0.0004391979077625464,
+        "omdot_3PN_GR_tm_deg_yr": 1.722535931600601e-08,
+        "omdot_LT_A_deg_yr": -0.0004896753375381316,
+        "omdot_total_GR_et_deg_yr": 16.899321772437656,
+        "omdot_residual_obs_minus_GR_deg_yr": 1.227562343608958e-06,
+        "omdot_residual_sigma_stat": 0.09442787258530447,
+        "omdot_LT_over_M1_tm_2PN": 19.805996064804937
+      },
+      {
+        "eos_model": "Stiff (MPA1)",
+        "I_A_1e45_gcm2": 1.54,
+        "chi_A_eff": 0.007235676257988024,
+        "omdot_1PN_deg_yr": 16.899371280732584,
+        "omdot_2PN_GR_et_deg_yr": 0.00044016704261013974,
+        "omdot_2PN_GR_fO_deg_yr": 0.0004391979077625464,
+        "omdot_3PN_GR_tm_deg_yr": 1.722535931600601e-08,
+        "omdot_LT_A_deg_yr": -0.000580076938314402,
+        "omdot_total_GR_et_deg_yr": 16.89923137083688,
+        "omdot_residual_obs_minus_GR_deg_yr": 9.16291631198794e-05,
+        "omdot_residual_sigma_stat": 7.048397163067647,
+        "omdot_LT_over_M1_tm_2PN": 23.462487645999694
+      },
+      {
+        "eos_model": "Very stiff (MS1b)",
+        "I_A_1e45_gcm2": 1.8,
+        "chi_A_eff": 0.00845728393790808,
+        "omdot_1PN_deg_yr": 16.899371280732584,
+        "omdot_2PN_GR_et_deg_yr": 0.00044016704261013974,
+        "omdot_2PN_GR_fO_deg_yr": 0.0004391979077625464,
+        "omdot_3PN_GR_tm_deg_yr": 1.722535931600601e-08,
+        "omdot_LT_A_deg_yr": -0.0006780120058220284,
+        "omdot_total_GR_et_deg_yr": 16.89913343576937,
+        "omdot_residual_obs_minus_GR_deg_yr": 0.00018956423062750573,
+        "omdot_residual_sigma_stat": 14.581863894423517,
+        "omdot_LT_over_M1_tm_2PN": 27.42368685896068
+      }
+    ],
+    "eos_conditioned_mass_inversion_fixed_omdot_and_R": [
+      {
+        "eos_model": "Soft (AP4)",
+        "I_A_1e45_gcm2": 1.14,
+        "M_tot_inferred_Msun": 2.587039443920912,
+        "delta_M_tot_vs_fid_Msun": -1.3556079087932767e-05,
+        "mA_inferred_Msun": 1.3381779879512734,
+        "mB_inferred_Msun": 1.2488614559696387,
+        "gamma_E_pred_ms": 0.38399750491961737,
+        "gamma_E_res_sigma": 0.5052668125812603,
+        "r_pred_us": 6.151255796236548,
+        "r_res_sigma": 0.5116287506405737,
+        "s_pred": 0.08925502319248681,
+        "Pbdot_GR_pred": -1.2478001606953574e-12,
+        "Pbdot_res_sigma": -1.5364013415729139
+      },
+      {
+        "eos_model": "Moderate (SLy)",
+        "I_A_1e45_gcm2": 1.27,
+        "M_tot_inferred_Msun": 2.587050687253001,
+        "delta_M_tot_vs_fid_Msun": -2.3127469994058777e-06,
+        "mA_inferred_Msun": 1.3381838037031544,
+        "mB_inferred_Msun": 1.2488668835498462,
+        "gamma_E_pred_ms": 0.3839986174933876,
+        "gamma_E_res_sigma": 0.49343092140877487,
+        "r_pred_us": 6.151282529733728,
+        "r_res_sigma": 0.5103557269653364,
+        "s_pred": 0.08925489389140984,
+        "Pbdot_GR_pred": -1.247809198988108e-12,
+        "Pbdot_res_sigma": -1.4205257934884863
+      },
+      {
+        "eos_model": "Kramer+2021 fiducial (1.30)",
+        "I_A_1e45_gcm2": 1.3,
+        "M_tot_inferred_Msun": 2.587053281856533,
+        "delta_M_tot_vs_fid_Msun": 2.81856532871024e-07,
+        "mA_inferred_Msun": 1.3381851457937601,
+        "mB_inferred_Msun": 1.2488681360627727,
+        "gamma_E_pred_ms": 0.3839988742398074,
+        "gamma_E_res_sigma": 0.49069957651698654,
+        "r_pred_us": 6.15128869897481,
+        "r_res_sigma": 0.5100619535805039,
+        "s_pred": 0.08925486405293917,
+        "Pbdot_GR_pred": -1.2478112847423954e-12,
+        "Pbdot_res_sigma": -1.393785353906044
+      },
+      {
+        "eos_model": "Stiff (MPA1)",
+        "I_A_1e45_gcm2": 1.54,
+        "M_tot_inferred_Msun": 2.5870740385286664,
+        "delta_M_tot_vs_fid_Msun": 2.1038528666279015e-05,
+        "mA_inferred_Msun": 1.3381958824378486,
+        "mB_inferred_Msun": 1.2488781560908178,
+        "gamma_E_pred_ms": 0.38400092819262693,
+        "gamma_E_res_sigma": 0.46884901460683104,
+        "r_pred_us": 6.15133805253224,
+        "r_res_sigma": 0.5077117841790388,
+        "s_pred": 0.08925462534840571,
+        "Pbdot_GR_pred": -1.2478279707013924e-12,
+        "Pbdot_res_sigma": -1.1798628026620737
+      },
+      {
+        "eos_model": "Very stiff (MS1b)",
+        "I_A_1e45_gcm2": 1.8,
+        "M_tot_inferred_Msun": 2.587096524610274,
+        "delta_M_tot_vs_fid_Msun": 4.35246102739884e-05,
+        "mA_inferred_Msun": 1.3382075136402694,
+        "mB_inferred_Msun": 1.2488890109700048,
+        "gamma_E_pred_ms": 0.3840031532709901,
+        "gamma_E_res_sigma": 0.44517796819037864,
+        "r_pred_us": 6.151391518141414,
+        "r_res_sigma": 0.5051658027898436,
+        "s_pred": 0.08925436675831123,
+        "Pbdot_GR_pred": -1.2478460470059076e-12,
+        "Pbdot_res_sigma": -0.9481153088772591
+      }
+    ],
+    "eos_degeneracy_and_jacobian": {
+      "LT_span_AP4_to_MPA1_deg_yr": 0.00015066933462711733,
+      "LT_span_AP4_to_MPA1_over_sigma_stat": 11.589948817470564,
+      "LT_span_AP4_to_MPA1_over_M1_tm_2PN": 6.094152635324592,
+      "LT_span_AP4_to_MS1b_deg_yr": 0.0002486044021347437,
+      "M_tot_shift_AP4_to_MS1b_Msun": 5.7080689362276615e-05,
+      "dM_tot_dI45_at_fixed_omdot_R": 8.648671212821008e-05,
+      "dgamma_ms_dI45_at_fixed_omdot_R": 8.558205411242603e-06,
+      "dr_us_dI45_at_fixed_omdot_R": 0.0002056411975187332,
+      "ds_dI45_at_fixed_omdot_R": -9.946141925935236e-07,
+      "dPbdot_dI45_at_fixed_omdot_R": -6.952510805163046e-17,
+      "dPK_dMtot_fixed_R_IA": {
+        "domdot_deg_yr_per_Msun": 4.35527377492017,
+        "dgamma_ms_per_Msun": 0.09895399549201422,
+        "dr_us_per_Msun": 2.3777201428802788,
+        "ds_per_Msun": -0.011500198268716882,
+        "dPbdot_per_Msun": -8.038819061446426e-13
+      },
+      "dPK_dR_fixed_Mtot_IA": {
+        "domdot_deg_yr_per_R": 0.00018956356333454347,
+        "dgamma_ms_per_R": -0.24572221100755332,
+        "dr_us_per_R": -2.969458606318506,
+        "ds_per_R": 0.04308668883403394,
+        "dPbdot_per_R": 4.020480725768248e-14
+      },
+      "I_A_precision_needed_to_match_M1_tm_2PN_pct": 5.048976061229207
+    },
+    "m1_c_nu_sensitivity_table": [
+      {
+        "c_nu": -5,
+        "delta_omdot_2PN_deg_yr": -6.144061074693086e-06,
+        "sigma_stat_multiple": -0.4726200826686989,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": -3,
+        "delta_omdot_2PN_deg_yr": 6.202999583201579e-06,
+        "sigma_stat_multiple": 0.4771538140924292,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": -2,
+        "delta_omdot_2PN_deg_yr": 1.2376529912148915e-05,
+        "sigma_stat_multiple": 0.9520407624729935,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": -1,
+        "delta_omdot_2PN_deg_yr": 1.855006024109625e-05,
+        "sigma_stat_multiple": 1.4269277108535579,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": -0.25,
+        "delta_omdot_2PN_deg_yr": 2.3180207987806748e-05,
+        "sigma_stat_multiple": 1.7830929221389806,
+        "label": "M1 static gamma=delta 2-body (c_q3=1/12, c_p2=c_pr2=0)"
+      },
+      {
+        "c_nu": 0,
+        "delta_omdot_2PN_deg_yr": 2.4723590570043583e-05,
+        "sigma_stat_multiple": 1.9018146592341219,
+        "label": "M1 test-mass limit"
+      },
+      {
+        "c_nu": 1,
+        "delta_omdot_2PN_deg_yr": 3.089712089899092e-05,
+        "sigma_stat_multiple": 2.3767016076146863,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": 2,
+        "delta_omdot_2PN_deg_yr": 3.707065122793825e-05,
+        "sigma_stat_multiple": 2.8515885559952503,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": 3,
+        "delta_omdot_2PN_deg_yr": 4.324418155688559e-05,
+        "sigma_stat_multiple": 3.3264755043758147,
+        "label": "unconstrained sensitivity point"
+      },
+      {
+        "c_nu": 5,
+        "delta_omdot_2PN_deg_yr": 5.559124221478025e-05,
+        "sigma_stat_multiple": 4.276249401136943,
+        "label": "unconstrained sensitivity point"
+      }
+    ]
+  },
+  "honest_status_summary": {
+    "GR_2PN_ADM_and_DS88": "DERIVED_AND_VERIFIED (exact SymPy + 50-dps quadrature + 0.09 sigma PSR J0737 match)",
+    "V52_areal_vs_time_eccentricity_reconciliation": "RESOLVED (V52 used areal e_R giving 13/2 - 7/4 e_R^2; DD time e_t gives 13/2 + 17/4 e_t^2; M1-GR = +1/3 + 1/12 e^2 identical in both)",
+    "Einstein_scalar_DEF_1992_1996_mapping": "DERIVED_AND_VERIFIED (canonical sigma=+1 & phantom sigma=-1; universal sigma=-1 alpha=1 NO-GO proven)",
+    "M1_2PN_comparable_mass_c_nu": "PARTIALLY_OPEN (1-body + static gamma=delta 2-body gives c_nu=-1/4, Lorentz invariance fixes G^2(v1-v2)_perp^2; remaining c_p2, c_pr2, c_q3 require covariant V45+ action)",
+    "Test_mass_3PN_and_4PM_GR_vs_M1": "DERIVED_AND_VERIFIED (exact SymPy + 60-dps quadrature + exact V37 null limits)",
+    "PSR_J0737_discriminability_M1_vs_GR": "NOT_CURRENTLY_DISCRIMINABLE (EOS LT span AP4->MPA1 is 6.09x M1-GR 2PN test-mass shift; I_A needed to < 5.05%; GR nu-shift alone is -1.76x M1-GR test-mass shift; 3PN M1-GR shift is ~1e-10 deg/yr ~ 1e-5 sigma)"
+  }
+}

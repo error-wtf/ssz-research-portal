@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "SSZ-V59-BLIND-PREDICTION-PROTOCOL",
+  "human_authors": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "canonicalization_rule": "json.dumps(payload, sort_keys=True, separators=(',', ':'), ensure_ascii=True) -> UTF-8 -> SHA-256",
+  "created_utc": "2026-12-28T06:35:51Z",
+  "merkle_root_sha256": "3b451e949ccaedec8d9501297663161e7d777d06fb830ee6dad984a105f68061",
+  "anti_circularity_statement": "All predictions are derived strictly forward from fixed metric/ODE equations with zero parameter tuning to target observational residuals. Commitments are locked via SHA-256 prior to future discriminating data (S2 2034, BepiColombo MORE, ngEHT/BHEX, independent I_A + SKA double-pulsar).",
+  "commitments": [
+    {
+      "commitment_id": "SSZ-V59-BLIND-01-S2-2034",
+      "sha256_canonical_json": "c459246af40b104018d40776fcccac8fef6521d48e6e589cff986b3ec7974aaf",
+      "payload": {
+        "commitment_id": "SSZ-V59-BLIND-01-S2-2034",
+        "target": "S2 star 2034 pericenter passage around Sgr A* (ESO GRAVITY+ / ELT)",
+        "epoch": "~2034.3 (16.05 yr orbital period after 2018.38 pericenter)",
+        "model_sector": "Static spherically symmetric M1 (W4=0) exponential metric vs Schwarzschild GR",
+        "input_parameters": {
+          "M_SgrA_Msun": 4297000.0,
+          "D_SgrA_pc": 8277.0,
+          "a_arcsec": 0.1254,
+          "ecc": 0.884649,
+          "r_peri_over_mu": 2822.810250016128,
+          "w_peri": 0.0003542568970033627,
+          "mu_over_p": 0.0001879696946239659
+        },
+        "predictions_M1_minus_GR": {
+          "formula_redshift": "Delta_z = +(1/6) * w_peri^3  (exact match through 2PN O(w^2))",
+          "delta_z_perihelion": 7.409752336566848e-12,
+          "delta_v_redshift_mm_s": 2.221387866150619,
+          "formula_precession": "Delta_phi_2PN = +(2 + e^2/2) * pi * (mu/p)^2  per orbit",
+          "GR_1PN_plus_2PN_arcmin_per_orbit": 12.191187152796422,
+          "delta_phi_2PN_arcsec_per_orbit": 0.054750122012500915,
+          "delta_phi_rel_vs_GR": 7.484931714237294e-05
+        },
+        "falsification_and_detectability": "If future GRAVITY+/ELT astrometry & spectroscopy measure S2 pericenter redshift or precession deviating from GR by >5 sigma with Kerr spin, extended mass M_ext, and stellar perturbations removed, M1 (W4=0) predicts +2.221 mm/s and +0.05475 arcsec/orbit (both far below 2026 GRAVITY uncertainty of ~10 km/s RV and ~1.2 arcmin precession, so non-detection does NOT falsify M1 in 2034!).",
+        "epistemic_status": "PRE_REGISTERED_STATIC_PREDICTION_BELOW_CURRENT_PRECISION"
+      }
+    },
+    {
+      "commitment_id": "SSZ-V59-BLIND-02-BEPICOLOMBO-MORE",
+      "sha256_canonical_json": "7d46fb96dfa23f94c424699f1f643038b3631531ee28332133c6dbec2fe84d7e",
+      "payload": {
+        "commitment_id": "SSZ-V59-BLIND-02-BEPICOLOMBO-MORE",
+        "target": "BepiColombo MORE radio science (Mercury perihelion advance & superior-conjunction Shapiro delay)",
+        "epoch": "2026-2029 nominal science operations (Mercury orbit insertion late 2026 / revised schedule)",
+        "model_sector": "Static spherically symmetric M1 (W4=0) vs Schwarzschild GR (beta=gamma=1 identically!)",
+        "input_parameters": {
+          "a_Mercury_m": 57909050000.0,
+          "ecc_Mercury": 0.20563069,
+          "mu_sun_m": 1476.6250380501249,
+          "R_sun_m": 695700000.0,
+          "impact_param_b_Rsun": 1.6,
+          "mu_over_p": 2.6624841805042802e-08
+        },
+        "predictions_M1_minus_GR": {
+          "PPN_beta_minus_1": 0.0,
+          "PPN_gamma_minus_1": 0.0,
+          "GR_precession_arcsec_per_cy": 42.980616954965505,
+          "delta_precession_2PN_arcsec_per_cy": 3.8548297634431744e-07,
+          "delta_precession_rel_vs_GR": 8.96876321594502e-09,
+          "formula_shapiro_one_way_2leg": "Delta_t_2leg = +(pi/2) * mu_sun^2 / (c * b)",
+          "delta_shapiro_one_way_2leg_ps": 10.263550993629813,
+          "delta_shapiro_roundtrip_4leg_ps": 20.527101987259627
+        },
+        "falsification_and_detectability": "MORE target sensitivity is ~1e-6 on beta/gamma (~4e-5 arcsec/cy precession, ~100 ps Shapiro). M1 (W4=0) predicts exact beta=gamma=1 and 2PN shifts of +3.855e-7 arcsec/cy and +10.264 ps asymptotic one-way (+20.527 ps round-trip; V37 finite-distance R_e=1 AU, R_r=0.387 AU gives +10.177 ps) \u2014 below MORE sensitivity by ~10x (Shapiro) to ~100x (precession). Any confirmed >5 sigma violation of beta=gamma=1 would falsify pure M1 (W4=0)!",
+        "epistemic_status": "PRE_REGISTERED_STATIC_PREDICTION_BELOW_MORE_PRECISION"
+      }
+    },
+    {
+      "commitment_id": "SSZ-V59-BLIND-03-EHT-SGRA-M87-RATIO",
+      "sha256_canonical_json": "53bcadf736213d89d5f60be851ece50c0de0f57b3919256b2e95f00ffd79b510",
+      "payload": {
+        "commitment_id": "SSZ-V59-BLIND-03-EHT-SGRA-M87-RATIO",
+        "target": "EHT / ngEHT / BHEX mass-normalized shadow diameter ratio (b_crit/mu)_M87 / (b_crit/mu)_SgrA",
+        "epoch": "Ongoing / ngEHT & BHEX (2026-2035+)",
+        "model_sector": "Exact V33 vacuum ODE with universal fixed length scale ell_0 vs W4=0 vs GR (zero spin a*=0)",
+        "input_parameters": {
+          "L_star": 2.712474425435331,
+          "M_SgrA_Msun": 4297000.0,
+          "M_M87_Msun": 6500000000.0,
+          "mass_ratio_nominal": 1512.6832673958577,
+          "mass_ratio_v53_ref": 1536.0
+        },
+        "predictions": {
+          "GR_Schwarzschild": {
+            "b_crit_over_mu_both": 5.196152422706632,
+            "ratio_M87_over_SgrA": 1.0
+          },
+          "M1_W4_0_ell0_zero": {
+            "b_crit_over_mu_both": 5.43656365691809,
+            "shift_vs_GR_pct": 4.62671635960652,
+            "ratio_M87_over_SgrA": 1.0
+          },
+          "M1_V33_fixed_ell0_SgrA_on_Lstar": {
+            "ell0_meters": 17210806979.21927,
+            "SgrA_L": 2.712474425435331,
+            "SgrA_b_crit_over_mu": 4.876964976469165,
+            "SgrA_shift_vs_GR_pct": -6.142765266905026,
+            "M87_L_nominal": 0.001793154247091633,
+            "M87_b_crit_over_mu_nominal": 5.4365634559547855,
+            "M87_shift_vs_GR_pct_nominal": 4.626712492065921,
+            "M87_b_crit_over_mu_ratio1536": 5.436563462010004,
+            "ratio_M87_over_SgrA_nominal": 1.1147431819144946,
+            "swing_M87_minus_SgrA_pct": 11.474318191449463
+          },
+          "M1_V33_fixed_ell0_M87_on_Lstar": {
+            "ell0_meters": 26034499735844.836,
+            "SgrA_L_nominal": 4103.114676595218,
+            "SgrA_outcome": {
+              "L": 4103.114676595218,
+              "reaches_photon_ring": false,
+              "z_end": 10.0,
+              "F_end": 0.985833542088339,
+              "note": "No vacuum photon ring (super-critical / F hits 0 or z*p < 1/2)."
+            }
+          }
+        },
+        "falsification_and_detectability": "DECISIVE STRONG-FIELD DISCRIMINATOR (under a*=0): Fixed ell_0 tuned to put Sgr A* on L* predicts (b_crit/mu)_M87 / (b_crit/mu)_SgrA = 1.11474 (+11.47% swing!), whereas GR and W4=0 both predict exactly 1.00000. Conversely tuning ell_0 to M87* destroys Sgr A*'s vacuum photon ring! Caveat: Kerr spin a* in [0, 1] shifts b_crit by ~4-6%, so independent spin constraints are required to isolate the M1 vs GR ratio.",
+        "epistemic_status": "PRE_REGISTERED_FALSIFIABLE_FIXED_ELL0_TEST_SPIN_OPEN"
+      }
+    },
+    {
+      "commitment_id": "SSZ-V59-BLIND-04-PSR-J0737-3039AB",
+      "sha256_canonical_json": "1c7f8bccb7b1b64976d63a949d374795e7f936199be6726a8b4a4f8649e4f1a2",
+      "payload": {
+        "commitment_id": "SSZ-V59-BLIND-04-PSR-J0737-3039AB",
+        "target": "PSR J0737-3039A/B Double Pulsar 2PN periastron advance (Kramer et al. 2021 + future SKA/MeerKAT)",
+        "epoch": "Pending independent I_A EOS measurement (<2.5%) AND covariant V45+ 2-body EOM",
+        "model_sector": "Static M1 2PN test-mass baseline + explicit unknown comparable-mass c_nu parameterization",
+        "input_parameters": {
+          "mA_Msun": 1.338185,
+          "mB_Msun": 1.248868,
+          "M_tot_Msun": 2.587053,
+          "nu_sym": 0.2497020127985581,
+          "Pb_days": 0.1022515592973,
+          "ecc": 0.0877775,
+          "x_PN": 4.346776979739787e-06,
+          "omdot_obs_deg_yr": 16.899323,
+          "omdot_obs_sigma_deg_yr": 1.3e-05
+        },
+        "predictions_conditional": {
+          "omdot_1PN_GR_deg_yr": 16.8993712807326,
+          "delta_omdot_2PN_testmass_M1_minus_GR_deg_yr": 2.4723590570043616e-05,
+          "testmass_over_sigma_stat": 1.9018146592341245,
+          "two_body_formula": "Delta_omdot_2PN(c_nu) = Delta_omdot_2PN_tm * (1 + c_nu * nu_sym)",
+          "example_c_nu_grid_deg_yr": {
+            "-3": 6.202999583201591e-06,
+            "-1": 1.8550060241096274e-05,
+            "0": 2.4723590570043616e-05,
+            "1": 3.089712089899096e-05,
+            "3": 4.324418155688564e-05
+          },
+          "LT_control_AP4_to_MPA1_span_deg_yr": 0.00015066933462711733,
+          "required_I_A_fractional_precision": "< 0.025 (2.5%) to reduce LT uncertainty below test-mass M1-GR signal"
+        },
+        "falsification_and_detectability": "NOT YET DISCRIMINATING: Realistic NS EOS uncertainty in I_A (AP4 -> MPA1) shifts Lense-Thirring omdot_LT,A by 1.507e-4 deg/yr (6.09x larger than the test-mass M1-GR shift and 11.6x sigma_stat!), and the comparable-mass 2PN Fokker coefficient c_nu at nu=0.24970 is UNKNOWN pending a covariant V45+ action. Once both I_A (<2.5%) and c_nu are independently established, a >5 sigma residual against GR vs M1 discriminates them.",
+        "epistemic_status": "PRE_REGISTERED_CONDITIONAL_ON_I_A_AND_COVARIANT_C_NU"
+      }
+    }
+  ]
+}

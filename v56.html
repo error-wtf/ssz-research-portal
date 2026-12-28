@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="SSZ V56 Covariant Causal Segmentation Action Classification: conformal-frame kinetic criterion, K-essence concavity no-go, causal DBI sign mismatch, Einstein-aether/Khronometric GW170817 limits, 7 counterexamples, and Lean 4.35.0-rc4 formalizations.">
+  <title>SSZ V56 — Covariant Causal Segmentation Action &amp; Obstructions</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.2">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/v56_v60.js?v=20261228.2"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>V56 · COVARIANT ACTION</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="v56-v60.html">V56–V60 Hub</a>
+      <a aria-current="page" href="v56.html">V56</a>
+      <a href="v57.html">V57</a>
+      <a href="v58.html">V58</a>
+      <a href="v59.html">V59</a>
+      <a href="v60.html">V60 / PTATG</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="provenance.html">Provenance</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">SSZ V56 · Covariant Causal Action Program · 2026-12-28</span>
+      <h1>SSZ V56<br><span class="gradient-text">Covariant Action &amp; Causality</span></h1>
+      <p class="lead">Systematic classification of single-scalar conformal, K-essence, DBI, Cuscuton, luminal Horndeski, and Einstein–aether/khronometric actions against M1, V33, V43, V44 (<code>c_T = 1</code>), V46, and V47. Human research authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong> (AI tools: symbolic verification &amp; Lean 4.35.0-rc4 formalization assistance only).</p>
+      <div class="v56-badges">
+        <span class="v56-pill warn">Unified Action Status: PARTIALLY_OBSTRUCTED / OPEN</span>
+        <span class="v56-pill ok">Effective NEC ≠ Dynamical Ghost Proved</span>
+        <span class="v56-pill bad">7 Explicit Counterexamples Cataloged</span>
+        <span class="v56-pill info">3 Lean 4.35.0-rc4 Modules · Dual Nanoda</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v56-toc" aria-label="V56–V60 series">
+    <a href="v56-v60.html">Hub</a>
+    <a aria-current="page" href="v56.html">V56 · Action</a>
+    <a href="v57.html">V57 · Two-Body</a>
+    <a href="v58.html">V58 · Scale &amp; H₄</a>
+    <a href="v59.html">V59 · Raw Data</a>
+    <a href="v60.html">V60 · PTATG IX–X</a>
+  </nav>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>Conformal Kinetic Coefficient</small><strong>K<sub>E</sub> = P<sub>X</sub>/F + 3/2(F<sub>Y</sub>/F)²</strong><small>Exact σ = −1 requires <code>P<sub>X</sub> &lt; 0</code> (Einstein-frame ghost)</small></div>
+    <div class="v56-kpi"><small>V33 Static Speed</small><strong>c<sub>r</sub>² ∈ (1, 3)</strong><small>Strictly superluminal for all <code>s = (∇Y)² &gt; 0</code></small></div>
+    <div class="v56-kpi"><small>DBI Static &amp; FLRW Speed</small><strong>0 &lt; c² &lt; 1</strong><small>Strictly causal, opposite <code>X²</code> sign vs V33</small></div>
+    <div class="v56-kpi"><small>Khronometric BBN Point</small><strong>s<sub>0</sub>² = −1/3</strong><small>Exact <code>G<sub>cosmo</sub>=G<sub>N</sub></code> + <code>c<sub>T</sub>=1</code> triggers gradient instability</small></div>
+  </section>
+
+  <section class="v56-card">
+    <h2>1. Interactive Static Causality Comparison: V33 vs. Causal DBI</h2>
+    <p>Move the slider to inspect the exact static radial characteristic speed squared <code>c<sub>r</sub>²</code> for V33 quartic K-essence <code>P(X) = X − 2ℓ²X²</code> versus causal DBI <code>P<sub>DBI</sub>(X) = −Λ⁴(√(1 − 2X/Λ⁴) − 1)</code> (with <code>X = −½(∇Y)² &lt; 0</code>).</p>
+    <div class="v56-control">
+      <label for="v56-s-slider"><span>Dimensionless gradient <code>ℓ²s = ℓ²(∇Y)²</code> (or <code>2|X|/Λ⁴</code>)</span><span id="v56-s-val">1.00</span></label>
+      <input id="v56-s-slider" type="range" min="0" max="5" step="0.05" value="1">
+      <p id="v56-s-out" class="v56-note"></p>
+    </div>
+    <svg id="v56-causal-svg" class="v56-chart" viewBox="0 0 540 220" role="img" aria-label="Static characteristic speed squared comparing V33 and DBI"></svg>
+    <p class="v56-note"><strong>Why exact DBI cannot match V33's static soliton:</strong> Standard causal DBI has <code>P<sub>XX</sub> &gt; 0</code> (negative quartic sign relative to V33). Flipping to Anti-DBI restores V33's sign but produces <code>c<sub>r</sub>² = Λ⁴/(Λ⁴+2X) &gt; 1</code> (strictly superluminal).</p>
+  </section>
+
+  <section class="v56-card">
+    <h2>2. Effective NEC Violation vs. Propagating Ghost</h2>
+    <p>SymPy verifies identically on the static isotropic M1 (<code>W4=0</code>) metric <code>ds² = −e<sup>−2y</sup>dt² + e<sup>2y</sup>dΩ<sub>flat</sub>²</code> (modulo <code>y'' + 2y'/r = 0</code>): <code>R<sub>rr</sub> = −2(y')²</code>, <code>ρ<sub>eff</sub> = p<sub>r</sub><sup>eff</sup> = −e<sup>−2y</sup>(y')²</code>, <code>p<sub>t</sub><sup>eff</sup> = +e<sup>−2y</sup>(y')²</code>, hence <code>ρ<sub>eff</sub> + p<sub>r</sub><sup>eff</sup> = −2e<sup>−2y</sup>(y')² &lt; 0</code>.</p>
+    <div class="v56-alert warn"><strong>Epistemic separation (Lean theorem <code>SSZ.V56.Constraints.nec_violation_does_not_imply_ghost</code>):</strong> Effective Einstein-frame NEC violation does <em>not</em> by itself prove a dynamical ghost (<code>Q<sub>S</sub> &lt; 0</code>) in non-minimally coupled theories. However, for the restricted single-scalar family <code>F(Y)R + P(Y)X</code>, Einstein-frame transformation forces <code>P<sub>X</sub> = −2F − (3/2)F<sub>Y</sub>²/F &lt; 0</code> to reproduce <code>σ = −1</code> exactly.</div>
+  </section>
+
+  <section class="v56-card">
+    <h2>3. Verified Counterexample Catalog (7 Excluded Ansätze)</h2>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>ID</th><th>Candidate Action / Mechanism</th><th>Exact Failure</th><th>Status</th></tr></thead>
+        <tbody id="v56-ce-tbody"><tr><td colspan="4">Loading counterexamples…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="v56-note">Artifacts: <a href="data/v56-v60/V56_COVARIANT_ACTION_RESULTS.json"><code>V56_COVARIANT_ACTION_RESULTS.json</code></a> · <a href="data/v56-v60/V56_COUNTEREXAMPLES.json"><code>V56_COUNTEREXAMPLES.json</code></a> · <a href="data/v56-v60/V56_ACTION_ANALYSIS.md"><code>V56_ACTION_ANALYSIS.md</code></a> · Lean modules: <code>V56CovariantSegmentationAction.lean</code>, <code>V56CausalCharacteristics.lean</code>, <code>V56ConstraintPropagation.lean</code>.</p>
+  </section>
+
+  <section class="v56-card">
+    <h2>4. Unexcluded Open Viable Routes</h2>
+    <ul>
+      <li><strong>Luminal Horndeski with kinetic gravity braiding:</strong> <code>S = ∫√(−g)[F(Y)R + K(Y,X) − G<sub>3</sub>(Y,X)□Y + L<sub>m</sub>]</code> (<code>G<sub>4,X</sub> = 0, G<sub>5</sub> = const</code>, keeping GW170817 <code>c<sub>T</sub> = 1</code> exact).</li>
+      <li><strong>Kinetic-density / bimetric formulations</strong> built on <code>C<sup>μν</sup> = √(−g)g<sup>μν</sup></code> (exact identity <code>det C = det g</code> verified in Lean).</li>
+      <li><strong>Non-endpoint-factorized 4-channel relational traversal dynamics</strong> (<code>V61–V67</code>, Hadamard–Lorentz bridge <code>J = I<sub>4</sub> − ½𝟏𝟏ᵀ</code>).</li>
+      <li><strong>Higher-derivative / non-local EFT</strong> strictly below a physical UV cutoff <code>Λ</code>.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p><strong>Human Research Authors:</strong> Carmen Casu &amp; Lino Philipp Casu · AI tools: symbolic/formal assistance only · Zero PDFs uploaded · <a href="v56-v60.html">Back to V56–V60 Hub</a></p></div></footer>
+</body>
+</html>

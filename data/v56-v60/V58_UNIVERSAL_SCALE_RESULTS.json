@@ -1,0 +1,1520 @@
+{
+  "schema_version": "1.0.0",
+  "module": "SSZ V58 \u2014 Universal Gravitational Segmentation Scale and Geometric Universality",
+  "human_originators": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "epistemic_policy": "Zero numerology; zero object-specific parameter fitting; exact SymPy + mpmath (50 dps) + SciPy DOP853 verification.",
+  "read_only_inputs_verified": [
+    "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V53_UNIVERSAL_SCALE_RESULTS.json",
+    "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v50/V42_V50_RESULTS.json"
+  ],
+  "module_1_tetrahedral_isotropy": {
+    "embedding_cube_diagonal": [
+      [
+        "sqrt(3)/3",
+        "sqrt(3)/3",
+        "sqrt(3)/3"
+      ],
+      [
+        "sqrt(3)/3",
+        "-sqrt(3)/3",
+        "-sqrt(3)/3"
+      ],
+      [
+        "-sqrt(3)/3",
+        "sqrt(3)/3",
+        "-sqrt(3)/3"
+      ],
+      [
+        "-sqrt(3)/3",
+        "-sqrt(3)/3",
+        "sqrt(3)/3"
+      ]
+    ],
+    "embedding_vertex_up": [
+      [
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "2*sqrt(2)/3",
+        "0",
+        "-1/3"
+      ],
+      [
+        "-sqrt(2)/3",
+        "sqrt(6)/3",
+        "-1/3"
+      ],
+      [
+        "-sqrt(2)/3",
+        "-sqrt(6)/3",
+        "-1/3"
+      ]
+    ],
+    "edge_length": "2*sqrt(6)/3",
+    "pairwise_dot": "-1/3",
+    "tetrahedral_angle_deg": 109.47122063449069,
+    "symmetry_group_order": {
+      "total_Td": 24,
+      "proper_T": 12,
+      "improper_reflections_rotoreflections": 12
+    },
+    "moments": {
+      "T1": [
+        "0",
+        "0",
+        "0"
+      ],
+      "T2_diag": "4/3",
+      "M2_diag": "1/3",
+      "T2_is_isotropic": true,
+      "T3_nonzero_components": {
+        "(0,1,2)": "4*sqrt(3)/9",
+        "(0,2,1)": "4*sqrt(3)/9",
+        "(1,0,2)": "4*sqrt(3)/9",
+        "(1,2,0)": "4*sqrt(3)/9",
+        "(2,0,1)": "4*sqrt(3)/9",
+        "(2,1,0)": "4*sqrt(3)/9"
+      },
+      "T3_formula": "(4*sqrt(3)/9) * |epsilon_{ijk}|",
+      "T3_frobenius_sq": "32/9",
+      "M3_frobenius_sq": "2/9",
+      "T3_is_zero": false,
+      "g3_polynomial": "2*sqrt(3)*u_x*u_y*u_z/3",
+      "g3_S2_average": "0",
+      "g3_extrema": {
+        "min_at_minus_vertex": "-2/9",
+        "max_at_vertex": "2/9",
+        "on_axes": "0"
+      },
+      "g3_breaks_O3_to_Td": true,
+      "g3_flips_sign_under_Rz_pi_over_2_and_parity": true,
+      "T4_distinct_nonzero_components": {
+        "(0,0,0,0)": "4/9",
+        "(0,0,1,1)": "4/9",
+        "(0,0,2,2)": "4/9",
+        "(1,1,1,1)": "4/9",
+        "(1,1,2,2)": "4/9",
+        "(2,2,2,2)": "4/9"
+      },
+      "T4_ratio_0000_over_0011": "1 (isotropic requires 3!)",
+      "T4_exact_formula_cube_diag": "(4/9)*(delta_ij*delta_kl + delta_ik*delta_jl + delta_il*delta_jk) - (8/9)*delta_ijkl",
+      "T4_isotropic_target": "(4/15)*(delta_ij*delta_kl + delta_ik*delta_jl + delta_il*delta_jk)",
+      "T4_is_isotropic": false,
+      "T4_anisotropic_residual_D4_is_traceless": true,
+      "D4_frobenius_sq_cube_diag": "128/135",
+      "D4_frobenius_sq_vertex_up": "128/135",
+      "M4_minus_M4_iso_frobenius_sq": "8/135",
+      "g4_polynomial": "(1/9)*(3*|u|^4 - 2*(u_x^4 + u_y^4 + u_z^4))",
+      "g4_S2_average": "1/5",
+      "g4_extrema": {
+        "min_at_axes": "1/9",
+        "saddle_at_edge_midpoints": "2/9",
+        "max_at_vertices": "7/27",
+        "max_over_min_ratio": "7/3",
+        "relative_to_spherical_mean_pct_range": [
+          -44.44444444444444,
+          29.629629629629626
+        ]
+      },
+      "g4_symmetry_group": "O_h (larger than T_d because k=4 is even)",
+      "V33_link_squared_2nd_moment_is_isotropic": true,
+      "V33_link_direct_4th_power_is_anisotropic": true,
+      "SO3_Haar_average_restores_exact_isotropy": "YES (kills odd k and all l>=1 traceless even harmonics by Schur's lemma)"
+    },
+    "spherical_design_comparison": {
+      "triangle_R2_N3": {
+        "dim": 2,
+        "N": 3,
+        "t_design": 2,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "1/4",
+          "err4_sq": "0"
+        }
+      },
+      "tetrahedron_R3_N4": {
+        "dim": 3,
+        "N": 4,
+        "t_design": 2,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "2/9",
+          "err4_sq": "8/135",
+          "err5_sq": "20/81",
+          "err6_sq": "184/1701"
+        }
+      },
+      "octahedron_R3_N6": {
+        "dim": 3,
+        "N": 6,
+        "t_design": 3,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "0",
+          "err4_sq": "2/15",
+          "err5_sq": "0",
+          "err6_sq": "4/21"
+        }
+      },
+      "cube_R3_N8": {
+        "dim": 3,
+        "N": 8,
+        "t_design": 3,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "0",
+          "err4_sq": "8/135",
+          "err5_sq": "0",
+          "err6_sq": "184/1701"
+        }
+      },
+      "cuboctahedron_tet_edges_R3_N12": {
+        "dim": 3,
+        "N": 12,
+        "t_design": 3,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "0",
+          "err4_sq": "1/120",
+          "err5_sq": "0",
+          "err6_sq": "23/672"
+        }
+      },
+      "icosahedron_R3_N12": {
+        "dim": 3,
+        "N": 12,
+        "t_design": 5,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "0",
+          "err4_sq": "0",
+          "err5_sq": "0",
+          "err6_sq": "16/525"
+        }
+      },
+      "pentachoron_4simplex_R4_N5": {
+        "dim": 4,
+        "N": 5,
+        "t_design": 2,
+        "errors": {
+          "err1_sq": "0",
+          "err2_sq": "0",
+          "err3_sq": "3/16",
+          "err4_sq": "5/64"
+        }
+      }
+    },
+    "recursive_fixed_points": {
+      "golden_ratio_map": "x = 1 + 1/x => x^2 - x - 1 = 0",
+      "phi_50dps": "1.61803398874989484820458683437",
+      "f_prime_at_phi": -0.38196601125010515,
+      "phi_is_attracting_fixed_point": true,
+      "L_star_ref": 2.712474425435331,
+      "L_star_continued_fraction_first10": [
+        2,
+        1,
+        2,
+        2,
+        10,
+        1,
+        5,
+        5,
+        13,
+        1
+      ],
+      "candidate_comparisons_vs_L_star": {
+        "phi": {
+          "value": 1.618033988749895,
+          "L_star_minus_val": 1.094440436685436,
+          "rel_diff_pct": 67.64013885338767,
+          "exact_match": false
+        },
+        "phi_squared": {
+          "value": 2.618033988749895,
+          "L_star_minus_val": 0.09444043668543589,
+          "rel_diff_pct": 3.6073036901454136,
+          "exact_match": false
+        },
+        "phi_cubed": {
+          "value": 4.23606797749979,
+          "L_star_minus_val": -1.523593552064459,
+          "rel_diff_pct": -35.96716483675774,
+          "exact_match": false
+        },
+        "silver_ratio_1_plus_sqrt2": {
+          "value": 2.414213562373095,
+          "L_star_minus_val": 0.29826086306223587,
+          "rel_diff_pct": 12.354369460548265,
+          "exact_match": false
+        },
+        "supergolden_x3_x2_1": {
+          "value": 1.465571231876768,
+          "L_star_minus_val": 1.2469031935585628,
+          "rel_diff_pct": 85.0796717646958,
+          "exact_match": false
+        },
+        "euler_e": {
+          "value": 2.718281828459045,
+          "L_star_minus_val": -0.005807403023714297,
+          "rel_diff_pct": -0.2136424179021379,
+          "exact_match": false
+        },
+        "sqrt_7": {
+          "value": 2.6457513110645907,
+          "L_star_minus_val": 0.06672311437074008,
+          "rel_diff_pct": 2.5218966760671258,
+          "exact_match": false
+        }
+      },
+      "numerology_verdict": "NO exact match between L_star and phi, phi^2, phi^3, e, silver ratio, supergolden ratio, or sqrt(7). Golden ratio appears rigorously only as (i) fixed point of x=1+1/x, (ii) coordinate generator of H_3 icosahedron (minimal Platonic 5-design in R^3!), and (iii) algebraic W4=0 ISCO root q_ISCO = (3-sqrt(5))/4 = 1/(2*phi^2).",
+      "W4_0_ISCO_exact_check": {
+        "q_ISCO": "3/4 - sqrt(5)/4",
+        "equals_1_over_2_phi2": true,
+        "R_ISCO_over_mu_exact": "6.3379402648563467226",
+        "R_ISCO_over_mu_V53_match_err": 8.881784197001252e-16
+      }
+    }
+  },
+  "module_2_scaling_classification_theorem": {
+    "curvature_invariants_sympy": {
+      "schwarzschild": {
+        "Ricci_tensor": "0 (vacuum)",
+        "Ricci_scalar": "0 (vacuum)",
+        "Kretschmann_K": "48*mu**2/r**6",
+        "Weyl_sq_C2": "48*mu**2/r**6",
+        "cubic_Kretschmann_I3": "96*mu**3/r**9",
+        "algebraic_ratio_I3sq_over_K3": "1/12 (constant \u2014 Petrov type D vacuum has 1 algebraic invariant mu/r^3)",
+        "cov_deriv_invariant_I2": "720*mu**2*(-2*mu + r)/r**9",
+        "gradK_sq": "82944*mu**4*(-2*mu + r)/r**15",
+        "ell_gradK_covariant": "r**(3/2)/(6*sqrt(-2*mu + r))",
+        "ell_gradK_far_field": "r/6",
+        "prompt_literal_sqrt_K_over_dKdr2_dim_L3_flag": "sqrt(3)*r**4/(72*mu)",
+        "cartan_ell_K_over_I2_sqrt": "sqrt(15)*r**(3/2)*sqrt(-1/(2*mu - r))/15",
+        "cartan_dimless_W_K32_over_I2": "4*sqrt(3)*mu/(15*(-2*mu + r))"
+      },
+      "FLRW": {
+        "Ricci_scalar": "12*H**2 + 6*Hdot",
+        "Kretschmann_K": "12*H**4 + 12*(H**2 + Hdot)**2",
+        "de_Sitter_Hdot_0": {
+          "R": "12*H^2",
+          "K": "24*H^4"
+        },
+        "Einstein_de_Sitter_Hdot_m32H2": {
+          "R": "3*H^2",
+          "K": "15*H^4"
+        },
+        "Radiation_Hdot_m2H2": {
+          "R": "0",
+          "K": "24*H^4"
+        }
+      }
+    },
+    "kretschmann_family_theorem": {
+      "parametrization": "ell_eff = alpha * L_0^(1 - 4*p) * K^(-p)",
+      "eps4_exact": "L_0**(2 - 8*p_r)*alpha**2*mu**(2 - 4*p_r)*r**(12*p_r - 4)/48**(2*p_r)",
+      "horizon_ratio_r_2mu": "(4/3)**p_r*alpha*(L_0/mu)**(1 - 4*p_r)",
+      "unique_mass_universal_p": "1/4",
+      "at_p_1_4": {
+        "eps4_exact": "(alpha^2 / sqrt(48)) * (mu / r) = c_K * (mu / r)",
+        "isotropic_A_of_z": "z**3*(-8*c_K**2 - 19*c_K/3 - 4/3) + z**2*(2*c_K + 2) - 2*z + 1",
+        "isotropic_B_of_z": "z**3*(8*c_K**2 - 5*c_K/3 + 4/3) + z**2*(2 - 2*c_K) + 2*z + 1",
+        "areal_A_of_U": "U**3*(-8*c_K**2 - c_K/3 - 1/3) + 2*U**2*c_K - 2*U + 1",
+        "gamma_PPN": "1",
+        "beta_PPN": "c_K + 1",
+        "refinement_note_vs_V53": "Refines V53 shorthand 'Cassini': in the isotropic M1 ansatz (A=e^{2Y}, B=e^{-2Y}), p=1/4 preserves gamma_PPN = 1 at O(U) while shifting beta_PPN = 1 + c_K = 1 + L_H^2/8. This catastrophically violates 1PN perihelion/MESSENGER (|beta-1| <= 1.8e-5) and LLR Nordtvedt!",
+        "for_L_H_equals_L_star": {
+          "alpha": 2.5242418805002944,
+          "c_K": 0.9196896885800909,
+          "beta_minus_1": 0.9196896885800909,
+          "MESSENGER_violation_factor": 51093.87158778283,
+          "Nordtvedt_eta_4cK": 3.6787587543203637,
+          "LLR_violation_factor": 8360.815350728099,
+          "Mercury_perihelion_ratio_to_GR": 0.6934367704733031,
+          "Mercury_perihelion_shift_pct": -30.65632295266969
+        },
+        "max_allowed_by_MESSENGER": {
+          "alpha_max": 0.011167258309225195,
+          "L_H_max": 0.012,
+          "status": "Destroys L_star = 2.7125 branch (reduces effectively to W4=0, b_crit/mu = 5.4366, +4.63% vs GR)"
+        }
+      },
+      "exponent_scan_table": [
+        {
+          "p": -1.0,
+          "L0_exponent_1_minus_4p": 5.0,
+          "eps4_r_exponent_12p_minus_4": -16.0,
+          "eps4_u_exponent_4_minus_12p": 16.0,
+          "PN_order_label": "16.000PN-equiv (u^16.000)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": -44.064566783214275,
+          "ell_over_mu_log10_span_Earth_to_M87": -76.67643625424134,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 3.0,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": -8.0,
+          "vanishes_both_zero_g_limits": true
+        },
+        {
+          "p": -0.5,
+          "L0_exponent_1_minus_4p": 3.0,
+          "eps4_r_exponent_12p_minus_4": -10.0,
+          "eps4_u_exponent_4_minus_12p": 10.0,
+          "PN_order_label": "10.000PN-equiv (u^10.000)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": -26.438740069928567,
+          "ell_over_mu_log10_span_Earth_to_M87": -46.0058617525448,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 2.0,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": -5.0,
+          "vanishes_both_zero_g_limits": true
+        },
+        {
+          "p": 0.0,
+          "L0_exponent_1_minus_4p": 1.0,
+          "eps4_r_exponent_12p_minus_4": -4.0,
+          "eps4_u_exponent_4_minus_12p": 4.0,
+          "PN_order_label": "4PN",
+          "ell_over_mu_log10_span_BHs_10_to_M87": -8.812913356642856,
+          "ell_over_mu_log10_span_Earth_to_M87": -15.335287250848268,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 1.0,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": -2.0,
+          "vanishes_both_zero_g_limits": true
+        },
+        {
+          "p": 0.125,
+          "L0_exponent_1_minus_4p": 0.5,
+          "eps4_r_exponent_12p_minus_4": -2.5,
+          "eps4_u_exponent_4_minus_12p": 2.5,
+          "PN_order_label": "2.500PN-equiv (u^2.500)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": -4.406456678321428,
+          "ell_over_mu_log10_span_Earth_to_M87": -7.667643625424134,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 0.75,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": -1.25,
+          "vanishes_both_zero_g_limits": true
+        },
+        {
+          "p": 0.25,
+          "L0_exponent_1_minus_4p": 0.0,
+          "eps4_r_exponent_12p_minus_4": -1.0,
+          "eps4_u_exponent_4_minus_12p": 1.0,
+          "PN_order_label": "1PN (beta violated)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": 0.0,
+          "ell_over_mu_log10_span_Earth_to_M87": 0.0,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 0.5,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": -0.5,
+          "vanishes_both_zero_g_limits": true
+        },
+        {
+          "p": 0.3333333333333333,
+          "L0_exponent_1_minus_4p": -0.33333333333333326,
+          "eps4_r_exponent_12p_minus_4": 0.0,
+          "eps4_u_exponent_4_minus_12p": 0.0,
+          "PN_order_label": "0PN (Newtonian violation)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": 2.937637785547618,
+          "ell_over_mu_log10_span_Earth_to_M87": 5.111762416949421,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 0.33333333333333337,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": 0.0,
+          "vanishes_both_zero_g_limits": false
+        },
+        {
+          "p": 0.5,
+          "L0_exponent_1_minus_4p": -1.0,
+          "eps4_r_exponent_12p_minus_4": 2.0,
+          "eps4_u_exponent_4_minus_12p": -2.0,
+          "PN_order_label": "-2.000PN-equiv (u^-2.000)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": 8.812913356642856,
+          "ell_over_mu_log10_span_Earth_to_M87": 15.335287250848268,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": 0.0,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": 1.0,
+          "vanishes_both_zero_g_limits": false
+        },
+        {
+          "p": 1.0,
+          "L0_exponent_1_minus_4p": -3.0,
+          "eps4_r_exponent_12p_minus_4": 8.0,
+          "eps4_u_exponent_4_minus_12p": -8.0,
+          "PN_order_label": "-8.000PN-equiv (u^-8.000)",
+          "ell_over_mu_log10_span_BHs_10_to_M87": 26.438740069928567,
+          "ell_over_mu_log10_span_Earth_to_M87": 46.0058617525448,
+          "zero_g_mu0_fixed_r_exponent_1_minus_2p": -1.0,
+          "zero_g_rinf_fixed_mu_exponent_6p_minus_2": 4.0,
+          "vanishes_both_zero_g_limits": false
+        }
+      ],
+      "mass_spans_checked": {
+        "BHs_10Msun_to_M87": 650000000.0,
+        "Earth_to_M87": 2164149461150221.8,
+        "Earth_to_c_over_H0": 2.979729730556527e+28
+      }
+    },
+    "general_derivative_curvature_theorem": {
+      "invariant_form": "I = c * mu^m / r^(2m + s), [I] = L^(-(2m+s))",
+      "universal_p": "1 / (2*m + s)",
+      "weak_field_PN_exponent": "2*(m + s)/(2*m + s)",
+      "algebraic_Riemann_s_0": "N_PN = 1 identically for ALL m >= 1 (K, C^2, I_3, R^m, any algebraic f(Riem))",
+      "first_derivative_nablaR_sq_m2_s2": "N_PN = 4/3 (still < 2; violates 1PN Solar System bounds!)",
+      "ratio_of_I1_I2_m_eff_0": "N_PN = 2 (exact 2PN; e.g., ell_eff = alpha * (K/I_2)^(1/2) ~ alpha * r)",
+      "cartan_karlhede_family": "ell_eff = alpha * (K/I_2)^(1/2) * (K^(3/2)/I_2)^n => N_PN = 2 + 2*n (4PN at n=1; diverges at r=2*mu, nabla R = 0 saddles, and de Sitter!)"
+    },
+    "arbitrary_function_tidal_overlap_nogo": {
+      "statement": "For ANY smooth function ell_eff = L_0 * g(L_0^2 * mu / r^3) built from algebraic curvature invariants, the Solar-System tidal curvature mu/r^3 at Earth GPS, Cassini grazing (1.6 R_sun), Sun limb, and Earth surface lies STRICTLY BETWEEN M87* horizon (1.36e-27 m^-2) and Sgr A* horizon (3.11e-21 m^-2).",
+      "mu_over_r3_values_m2": {
+        "M87_horizon_2mu_m2": 1.356884381204147e-27,
+        "Sun_1AU_m2": 4.41056261548205e-31,
+        "Earth_GPS_m2": 2.367075562634535e-25,
+        "Cassini_1p6_Rsun_m2": 1.070641984899175e-24,
+        "Sun_limb_Rsun_m2": 4.3853495701470214e-24,
+        "Earth_surface_m2": 1.7150370979357404e-23,
+        "SgrA_horizon_2mu_m2": 3.1048373155803865e-21
+      }
+    },
+    "scale_invariant_2PN_candidates": {
+      "F5_r_proportional_ODE": {
+        "areal_A_of_U": "U**3*(4*a2/3 - 1/3) - 2*U + 1",
+        "gamma_PPN": 1,
+        "beta_PPN": 1,
+        "U3_coeff_vs_GR_0_and_M1_m1_3": "4*a2/3 - 1/3",
+        "alpha_canceling_2PN_U3_term": 0.5,
+        "sweep": [
+          {
+            "alpha": 0.0,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5,
+            "Y_ph": -0.5000000000000001,
+            "F_ph": 1.0,
+            "R_ph_over_mu": 3.297442541400257,
+            "b_crit_over_mu": 5.436563656918092,
+            "delta_b_crit_vs_GR_pct": 4.626716359606542,
+            "delta_R_ph_vs_GR_pct": 9.914751380008568
+          },
+          {
+            "alpha": 0.25,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5063408992964084,
+            "Y_ph": -0.5036283912692495,
+            "F_ph": 0.998747198036488,
+            "R_ph_over_mu": 3.267984760649096,
+            "b_crit_over_mu": 5.4075812548247475,
+            "delta_b_crit_vs_GR_pct": 4.068949771261399,
+            "delta_R_ph_vs_GR_pct": 8.932825354969864
+          },
+          {
+            "alpha": 0.5,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5249770674292054,
+            "Y_ph": -0.5139002979595325,
+            "F_ph": 0.9950188238918268,
+            "R_ph_over_mu": 3.1845181694141393,
+            "b_crit_over_mu": 5.323874322170358,
+            "delta_b_crit_vs_GR_pct": 2.4580091012264216,
+            "delta_R_ph_vs_GR_pct": 6.1506056471379855
+          },
+          {
+            "alpha": 0.75,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5549257758336678,
+            "Y_ph": -0.5292898124122376,
+            "F_ph": 0.988942346110367,
+            "R_ph_over_mu": 3.0593752358516895,
+            "b_crit_over_mu": 5.193981421094591,
+            "delta_b_crit_vs_GR_pct": -0.04178094550409961,
+            "delta_R_ph_vs_GR_pct": 1.979174528389649
+          },
+          {
+            "alpha": 1.0,
+            "reaches_photon_ring": true,
+            "z_ph": 0.594979846105227,
+            "Y_ph": -0.548003304480769,
+            "F_ph": 0.9807907953073148,
+            "R_ph_over_mu": 2.907318127527085,
+            "b_crit_over_mu": 5.029066372546057,
+            "delta_b_crit_vs_GR_pct": -3.2155725346013075,
+            "delta_R_ph_vs_GR_pct": -3.089395749097168
+          },
+          {
+            "alpha": 1.5,
+            "reaches_photon_ring": true,
+            "z_ph": 0.7011068996224588,
+            "Y_ph": -0.5895552201122273,
+            "F_ph": 0.959907989154479,
+            "R_ph_over_mu": 2.5719133801396192,
+            "b_crit_over_mu": 4.63763875593514,
+            "delta_b_crit_vs_GR_pct": -10.74860052855352,
+            "delta_R_ph_vs_GR_pct": -14.26955399534603
+          },
+          {
+            "alpha": 2.0,
+            "reaches_photon_ring": true,
+            "z_ph": 0.8369453986761947,
+            "Y_ph": -0.6308055365843385,
+            "F_ph": 0.9357807669051452,
+            "R_ph_over_mu": 2.2452165644180844,
+            "b_crit_over_mu": 4.2190395963594645,
+            "delta_b_crit_vs_GR_pct": -18.804545110672443,
+            "delta_R_ph_vs_GR_pct": -25.159447852730523
+          },
+          {
+            "alpha": 3.0,
+            "reaches_photon_ring": true,
+            "z_ph": 1.1856692626159557,
+            "Y_ph": -0.7026162647383571,
+            "F_ph": 0.8872183425819554,
+            "R_ph_over_mu": 1.702859456050344,
+            "b_crit_over_mu": 3.4381211186704417,
+            "delta_b_crit_vs_GR_pct": -33.83332822096944,
+            "delta_R_ph_vs_GR_pct": -43.238018131655195
+          }
+        ],
+        "caveat": "Plain r is non-covariant; covariant realization |K|/|nabla K| = r/(6*sqrt(1-2mu/r)) uses 6th-order metric derivatives, diverges at r=2mu, at multi-body saddle points nabla K=0, and in de Sitter."
+      },
+      "F5_sigma_model_Y_over_gradY": {
+        "action": "L = sqrt(-g) * (1/2) * (1 + alpha^2 * Y^2) * (nabla Y)^2",
+        "areal_A_of_U": "U**3*(a2/3 - 1/3) - 2*U + 1",
+        "gamma_PPN": 1,
+        "beta_PPN": 1,
+        "U3_coeff_vs_GR_0_and_M1_m1_3": "a2/3 - 1/3",
+        "alpha_canceling_2PN_U3_term": 1.0,
+        "sweep": [
+          {
+            "alpha": 0.0,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5,
+            "Y_ph": -0.5,
+            "R_ph_over_mu": 3.2974425414002564,
+            "b_crit_over_mu": 5.43656365691809,
+            "delta_b_crit_vs_GR_pct": 4.62671635960652
+          },
+          {
+            "alpha": 0.5,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5160337367909311,
+            "Y_ph": -0.5105419474466247,
+            "R_ph_over_mu": 3.228846916514645,
+            "b_crit_over_mu": 5.379885165015972,
+            "delta_b_crit_vs_GR_pct": 3.5359382743748613
+          },
+          {
+            "alpha": 1.0,
+            "reaches_photon_ring": true,
+            "z_ph": 0.5690485747772528,
+            "Y_ph": -0.5433830341702717,
+            "R_ph_over_mu": 3.0257909064683237,
+            "b_crit_over_mu": 5.209873358931205,
+            "delta_b_crit_vs_GR_pct": 0.26405954075969795
+          },
+          {
+            "alpha": 1.5,
+            "reaches_photon_ring": true,
+            "z_ph": 0.6723542402266545,
+            "Y_ph": -0.5993481264036558,
+            "R_ph_over_mu": 2.70829168222694,
+            "b_crit_over_mu": 4.931613354548136,
+            "delta_b_crit_vs_GR_pct": -5.091056740416011
+          },
+          {
+            "alpha": 2.0,
+            "reaches_photon_ring": true,
+            "z_ph": 0.8362134729170209,
+            "Y_ph": -0.6702633603949608,
+            "R_ph_over_mu": 2.33762325104292,
+            "b_crit_over_mu": 4.569473858762129,
+            "delta_b_crit_vs_GR_pct": -12.060434586290892
+          },
+          {
+            "alpha": 3.0,
+            "reaches_photon_ring": true,
+            "z_ph": 1.2905524125838055,
+            "Y_ph": -0.7931724009391039,
+            "R_ph_over_mu": 1.712753051298414,
+            "b_crit_over_mu": 3.7858652040325356,
+            "delta_b_crit_vs_GR_pct": -27.140990177872602
+          }
+        ],
+        "caveat": "Breaks Y shift symmetry (depends on Y(infinity)=0 boundary condition); canonical field redefinition dY_tilde = sqrt(1+alpha^2 Y^2) dY removes quartic self-interaction so no L* soliton branch."
+      }
+    },
+    "V53_L_star_reproduction_check": {
+      "L_star": 2.712474425435331,
+      "our_R_ph_over_mu": 2.367884913831838,
+      "v53_R_ph_over_mu": 2.367884913831838,
+      "our_b_crit_over_mu": 4.876964976475624,
+      "v53_b_crit_over_mu": 4.876964976475624
+    }
+  },
+  "module_3_eight_astrophysical_regimes": {
+    "constants_used": {
+      "G_SI": 6.6743e-11,
+      "C_SI": 299792458.0,
+      "ELL_PLANCK_m": 1.61625502392855e-35,
+      "GM_SUN_OVER_C2_m": 1476.625038,
+      "R_SUN_m": 695700000.0,
+      "AU_m": 149597870700.0,
+      "H0_km_s_Mpc": 70.0,
+      "C_OVER_H0_m": 1.3215183810725604e+26,
+      "L_STAR": 2.712474425435331,
+      "alpha_K_crit": 2.5242418805002944
+    },
+    "regimes_8_total_10_rows": [
+      {
+        "name": "Earth_surface",
+        "category": "Earth",
+        "mu_m": 0.004435027672210188,
+        "r_m": 6371000.0,
+        "compactness_u_mu_over_r": 6.961274010689355e-10,
+        "mu_over_r3_m2": 1.7150370979357404e-23,
+        "K_m4": 1.4118490787020063e-44,
+        "I2_m6": 5.217522409485044e-57,
+        "rho_mean_kg_m3": 5514.0,
+        "R_Ricci_matter_m2": 1.0291316607182529e-22,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 3880653797602.589,
+            "eps4": 3.5364271450142045e-12,
+            "ell_gradY": 1.8805390570297136e-06
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 5870200066189628.0,
+            "eps4": 8.092090317914522e-06,
+            "ell_gradY": 0.0028446599652532326
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 3.6442952409428646e-33,
+            "eps4": 3.118760486500867e-102,
+            "ell_gradY": 1.7660012702432767e-51
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 231570855076.0817,
+            "L_eff": 52214072197813.09,
+            "eps4": 6.402211927011575e-10,
+            "ell_gradY": 2.53025926082913e-05
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 5.016765497083083e-127,
+            "L_eff": 1.13116892787796e-124,
+            "eps4": 3.0047604162797e-285,
+            "ell_gradY": 5.481569498127065e-143
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 4.345108272526271e-127,
+            "L_eff": 9.797251773089602e-125,
+            "eps4": 2.2540495207123168e-285,
+            "ell_gradY": 4.747683140977625e-143
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": 98574488082.54128,
+            "L_eff": 22226352430720.43,
+            "eps4": 1.1600889986122662e-10,
+            "ell_gradY": 1.0770742772029542e-05
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": 6371000.004435027,
+            "L_eff": 1436518659.0279043,
+            "eps4": 4.84593359193668e-19,
+            "ell_gradY": 6.961274015535288e-10
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 6371000.0,
+            "L_eff": 1436518658.0279045,
+            "eps4": 4.845933585189905e-19,
+            "ell_gradY": 6.961274010689355e-10
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 0.012029899136968123,
+            "L_eff": 2.712474425435331,
+            "eps4": 1.7277711569274233e-36,
+            "ell_gradY": 1.3144470917185763e-18
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": 0.012029899162091148,
+            "L_eff": 2.7124744311000137,
+            "eps4": 1.7277711641439154e-36,
+            "ell_gradY": 1.3144470944636439e-18
+          }
+        }
+      },
+      {
+        "name": "Earth_GPS",
+        "category": "Earth",
+        "mu_m": 0.004435027672210188,
+        "r_m": 26560000.0,
+        "compactness_u_mu_over_r": 1.6698146356213057e-10,
+        "mu_over_r3_m2": 2.367075562634535e-25,
+        "K_m4": 2.6894624252263687e-48,
+        "I2_m6": 5.7187432474045495e-62,
+        "rho_mean_kg_m3": 0.0,
+        "R_Ricci_matter_m2": 0.0,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 3880653797602.589,
+            "eps4": 1.1708003754359537e-14,
+            "ell_gradY": 1.0820352930639341e-07
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 5870200066189628.0,
+            "eps4": 2.679037908538029e-08,
+            "ell_gradY": 0.00016367766825495862
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 3.6442952409428646e-33,
+            "eps4": 1.0325240132934693e-104,
+            "ell_gradY": 1.016131887745616e-52
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 1971126958559.62,
+            "L_eff": 444445244594677.5,
+            "eps4": 1.5357113022210364e-10,
+            "ell_gradY": 1.2392381943036764e-05
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 6.924085214195407e-129,
+            "L_eff": 1.5612270601109466e-126,
+            "eps4": 1.894982454542018e-291,
+            "ell_gradY": 4.353139619334553e-146
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 0.0,
+            "L_eff": 0.0,
+            "eps4": 0.0,
+            "ell_gradY": 0.0
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES (R = 0 in vacuum!)"
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": 26560000.00443503,
+            "L_eff": 5988688677.380653,
+            "eps4": 2.788280918266296e-20,
+            "ell_gradY": 1.6698146359001338e-10
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 26560000.0,
+            "L_eff": 5988688676.380653,
+            "eps4": 2.788280917335114e-20,
+            "ell_gradY": 1.6698146356213057e-10
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 0.012029899136968123,
+            "L_eff": 2.712474425435331,
+            "eps4": 5.7201096933382845e-39,
+            "ell_gradY": 7.56314067920086e-20
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": 0.012029899142994432,
+            "L_eff": 2.7124744267941296,
+            "eps4": 5.720109699069199e-39,
+            "ell_gradY": 7.563140682989573e-20
+          }
+        }
+      },
+      {
+        "name": "Sun_1AU",
+        "category": "Sun",
+        "mu_m": 1476.625038,
+        "r_m": 149597870700.0,
+        "compactness_u_mu_over_r": 9.870628713433953e-09,
+        "mu_over_r3_m2": 4.41056261548205e-31,
+        "K_m4": 9.337470040842176e-60,
+        "I2_m6": 6.258491227046759e-81,
+        "rho_mean_kg_m3": 0.0,
+        "R_Ricci_matter_m2": 0.0,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 11655502.606095616,
+            "eps4": 1.2895591758879895e-18,
+            "ell_gradY": 1.1355875905838305e-09
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 17631083765.32965,
+            "eps4": 2.9507830625870618e-12,
+            "ell_gradY": 1.7177843469385386e-06
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 1.0945602182918898e-38,
+            "eps4": 1.137256908695041e-108,
+            "ell_gradY": 1.0664224813342229e-54
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 1444021510465813.0,
+            "L_eff": 977920239265.1106,
+            "eps4": 9.07791544754777e-09,
+            "ell_gradY": 9.527809531863958e-05
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 1.2901620832987908e-134,
+            "L_eff": 8.737235588570529e-138,
+            "eps4": 7.246484315722988e-307,
+            "ell_gradY": 8.512628451731573e-154
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 0.0,
+            "L_eff": 0.0,
+            "eps4": 0.0,
+            "ell_gradY": 0.0
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES (R = 0 in vacuum!)"
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": 149597872176.62506,
+            "L_eff": 101310670.1612255,
+            "eps4": 9.742931312184393e-17,
+            "ell_gradY": 9.870628810863264e-09
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 149597870700.0,
+            "L_eff": 101310669.16122548,
+            "eps4": 9.742931119846677e-17,
+            "ell_gradY": 9.870628713433951e-09
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 4005.3076515324733,
+            "L_eff": 2.712474425435331,
+            "eps4": 6.984101923282984e-32,
+            "ell_gradY": 2.642745149136213e-16
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": 4005.30777013719,
+            "L_eff": 2.7124745057568163,
+            "eps4": 6.984102336907862e-32,
+            "ell_gradY": 2.642745227392883e-16
+          }
+        }
+      },
+      {
+        "name": "Sun_limb",
+        "category": "Sun",
+        "mu_m": 1476.625038,
+        "r_m": 695700000.0,
+        "compactness_u_mu_over_r": 2.122502570073307e-06,
+        "mu_over_r3_m2": 4.3853495701470214e-24,
+        "K_m4": 9.231019609146559e-46,
+        "I2_m6": 2.86084996569541e-62,
+        "rho_mean_kg_m3": 1408.0,
+        "R_Ricci_matter_m2": 2.6278878822838233e-23,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 11655502.606095616,
+            "eps4": 2.7571151889787773e-09,
+            "ell_gradY": 5.250823924851011e-05
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 17631083765.32965,
+            "eps4": 0.0063088603868355995,
+            "ell_gradY": 0.07942833491163968
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 1.0945602182918898e-38,
+            "eps4": 2.4314884926277314e-99,
+            "ell_gradY": 4.931012566023059e-50
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 457950512728.0446,
+            "L_eff": 310133243.6759376,
+            "eps4": 1.952043727681163e-06,
+            "ell_gradY": 0.0013971555846365726
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 1.2827868529865477e-127,
+            "L_eff": 8.687289054261234e-131,
+            "eps4": 1.5316567297304341e-283,
+            "ell_gradY": 3.913638626304726e-142
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 1.1095234761909666e-127,
+            "L_eff": 7.513914823588185e-131,
+            "eps4": 1.1458438404122018e-283,
+            "ell_gradY": 3.3850315218801164e-142
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": 195072739874.70743,
+            "L_eff": 132107159.81013146,
+            "eps4": 3.541975970914588e-07,
+            "ell_gradY": 0.00059514502189925
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": 695701476.6297393,
+            "L_eff": 471142.9501236314,
+            "eps4": 4.505036283869978e-12,
+            "ell_gradY": 2.1225070751048105e-06
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 695700000.0,
+            "L_eff": 471141.9501204476,
+            "eps4": 4.5050171599677955e-12,
+            "ell_gradY": 2.1225025700733075e-06
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 4005.3076515324733,
+            "L_eff": 2.712474425435331,
+            "eps4": 1.4932213933338699e-22,
+            "ell_gradY": 1.2219743832559952e-11
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": 4005.3331554951583,
+            "L_eff": 2.7124916972287982,
+            "eps4": 1.4932404096927896e-22,
+            "ell_gradY": 1.2219821642285904e-11
+          }
+        }
+      },
+      {
+        "name": "Sirius_B_WD",
+        "category": "Sirius_B",
+        "mu_m": 1503.204288684,
+        "r_m": 5650000.0,
+        "compactness_u_mu_over_r": 0.0002660538564042478,
+        "mu_over_r3_m2": 8.334367809671791e-18,
+        "K_m4": 3.334160965770883e-33,
+        "I2_m6": 1.5658486175919418e-45,
+        "rho_mean_kg_m3": 2679290076.6724133,
+        "R_Ricci_matter_m2": 5.000620685803076e-17,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 11449413.169052668,
+            "eps4": 0.6568174599194798,
+            "ell_gradY": 0.8104427554858392
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 17319335722.32775,
+            "eps4": 1502936.7183613458,
+            "ell_gradY": 1225.9431954056215
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 1.0752065012690469e-38,
+            "eps4": 5.792446039016343e-91,
+            "ell_gradY": 7.610812071662486e-46
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 332188296.3171691,
+            "L_eff": 220986.79388946376,
+            "eps4": 0.00024468698834195475,
+            "ell_gradY": 0.015642473856201735
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 2.4379396176261583e-121,
+            "L_eff": 1.6218285405242454e-124,
+            "eps4": 1.3179171540815195e-262,
+            "ell_gradY": 1.148005729115286e-131
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 2.111317641756774e-121,
+            "L_eff": 1.4045447166766368e-124,
+            "eps4": 9.884378655611402e-263,
+            "ell_gradY": 9.942021251039147e-132
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": 141412579.23165864,
+            "L_eff": 94074.09245449942,
+            "eps4": 4.434230940070795e-05,
+            "ell_gradY": 0.006659002132505136
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": 5651503.804454764,
+            "L_eff": 3759.6378928658114,
+            "eps4": 7.082233962072343e-08,
+            "ell_gradY": 0.0002661246693200828
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 5650000.0,
+            "L_eff": 3758.637493607983,
+            "eps4": 7.07846545075721e-08,
+            "ell_gradY": 0.0002660538564042478
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 4077.403189260058,
+            "L_eff": 2.712474425435331,
+            "eps4": 3.686460098743439e-14,
+            "ell_gradY": 1.92001565065065e-07
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": 4080.6597817643246,
+            "L_eff": 2.7146408591854088,
+            "eps4": 3.692351148531722e-14,
+            "ell_gradY": 1.9215491532957782e-07
+          }
+        }
+      },
+      {
+        "name": "Neutron_star_1p4_12km",
+        "category": "Neutron_star",
+        "mu_m": 2067.2750531999995,
+        "r_m": 12000.0,
+        "compactness_u_mu_over_r": 0.17227292109999998,
+        "mu_over_r3_m2": 1.1963397298611109e-09,
+        "K_m4": 6.869897996371947e-17,
+        "I2_m6": 4.690524172274878e-24,
+        "rho_mean_kg_m3": 3.84593197677948e+17,
+        "R_Ricci_matter_m2": 7.178038379166667e-09,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 8325359.004354012,
+            "eps4": 61048361379.40372,
+            "ell_gradY": 247079.6660581435
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 12593631260.949753,
+            "eps4": 1.3969151173926853e+17,
+            "ell_gradY": 373753276.55990994
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 7.8182872735135e-39,
+            "eps4": 5.383829764572885e-80,
+            "ell_gradY": 2.3203081184560135e-40
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 27726.3943446016,
+            "L_eff": 13.412049016739717,
+            "eps4": 0.1584376291572415,
+            "ell_gradY": 0.39804224544291966
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 3.4994904114790126e-113,
+            "L_eff": 1.6928034835335734e-116,
+            "eps4": 2.5239523947425847e-235,
+            "ell_gradY": 5.023895296224419e-118
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 3.030647596640884e-113,
+            "L_eff": 1.4660108203548677e-116,
+            "eps4": 1.892964296056939e-235,
+            "ell_gradY": 4.3508209524834955e-118
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": 11803.127866132281,
+            "L_eff": 5.70951013405877,
+            "eps4": 0.028712153516666655,
+            "ell_gradY": 0.1694466096346181
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": 14822.111798676211,
+            "L_eff": 7.169878906888854,
+            "eps4": 0.04527846683273693,
+            "ell_gradY": 0.21278737470239378
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 12000.0,
+            "L_eff": 5.804742809344517,
+            "eps4": 0.029677959344326807,
+            "ell_gradY": 0.17227292109999995
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 5607.430712145461,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.006480363621513992,
+            "ell_gradY": 0.08050070572059596
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": 10566.968964658863,
+            "L_eff": 5.111544759514183,
+            "eps4": 0.02301295600762048,
+            "ell_gradY": 0.15170021755956872
+          }
+        }
+      },
+      {
+        "name": "Stellar_BH_10Msun_2mu",
+        "category": "Stellar_BH",
+        "mu_m": 14766.25038,
+        "r_m": 29532.50076,
+        "compactness_u_mu_over_r": 0.5,
+        "mu_over_r3_m2": 5.732836510587521e-10,
+        "K_m4": 1.5775398939420144e-17,
+        "I2_m6": 0.0,
+        "rho_mean_kg_m3": 0.0,
+        "R_Ricci_matter_m2": 0.0,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 1165550.2606095616,
+            "eps4": 84906713125.43855,
+            "ell_gradY": 291387.5651523904
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 1763108376.5329652,
+            "eps4": 1.9428444671254432e+17,
+            "ell_gradY": 440777094.13324136
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 1.0945602182918898e-39,
+            "eps4": 7.487887946669936e-80,
+            "ell_gradY": 2.736400545729725e-40
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 40053.076515324734,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.45984484429004563,
+            "ell_gradY": 0.6781186063588328
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 1.6769489383844948e-113,
+            "L_eff": 1.1356633507012867e-117,
+            "eps4": 8.060820288287963e-236,
+            "ell_gradY": 2.839158376753217e-118
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 0.0,
+            "L_eff": 0.0,
+            "eps4": 0.0,
+            "ell_gradY": 0.0
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES (R = 0 in vacuum!)"
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES at Schwarzschild r=2mu (nabla K = 0)"
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 29532.50076,
+            "L_eff": 2.0,
+            "eps4": 0.2500000000000001,
+            "ell_gradY": 0.5000000000000001
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 40053.076515324734,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.45984484429004563,
+            "ell_gradY": 0.6781186063588328
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES at Schwarzschild r=2mu (I_2 = 0)"
+          }
+        }
+      },
+      {
+        "name": "SgrA_star_4p297e6_2mu",
+        "category": "Sgr_A*",
+        "mu_m": 6345057788.285999,
+        "r_m": 12690115576.571999,
+        "compactness_u_mu_over_r": 0.5,
+        "mu_over_r3_m2": 3.1048373155803865e-21,
+        "K_m4": 4.627207082985802e-40,
+        "I2_m6": 0.0,
+        "rho_mean_kg_m3": 0.0,
+        "R_Ricci_matter_m2": 0.0,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.4598448442900455,
+            "ell_gradY": 0.6781186063588327
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 4103.114676595218,
+            "eps4": 1052221.8780806926,
+            "ell_gradY": 1025.7786691488045
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 2.547266042103537e-45,
+            "eps4": 4.0553526807836364e-91,
+            "ell_gradY": 6.3681651052588425e-46
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.4598448442900455,
+            "ell_gradY": 0.6781186063588327
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 9.082159644014509e-125,
+            "L_eff": 1.4313754022511254e-134,
+            "eps4": 1.2805222138559819e-269,
+            "ell_gradY": 3.5784385056278135e-135
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 0.0,
+            "L_eff": 0.0,
+            "eps4": 0.0,
+            "ell_gradY": 0.0
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES (R = 0 in vacuum!)"
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES at Schwarzschild r=2mu (nabla K = 0)"
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 12690115576.571999,
+            "L_eff": 2.0,
+            "eps4": 0.25,
+            "ell_gradY": 0.5
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.4598448442900455,
+            "ell_gradY": 0.6781186063588327
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES at Schwarzschild r=2mu (I_2 = 0)"
+          }
+        }
+      },
+      {
+        "name": "M87_star_6p5e9_2mu",
+        "category": "M87*",
+        "mu_m": 9598062747000.0,
+        "r_m": 19196125494000.0,
+        "compactness_u_mu_over_r": 0.5,
+        "mu_over_r3_m2": 1.356884381204147e-27,
+        "K_m4": 8.83744907498765e-53,
+        "I2_m6": 0.0,
+        "rho_mean_kg_m3": 0.0,
+        "R_Ricci_matter_m2": 0.0,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "L_eff": 0.001793154247091633,
+            "eps4": 2.009626346164226e-07,
+            "ell_gradY": 0.0004482885617729083
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.4598448442900455,
+            "ell_gradY": 0.6781186063588327
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "L_eff": 1.683938797372138e-48,
+            "eps4": 1.7722811708094514e-97,
+            "ell_gradY": 4.209846993430345e-49
+          },
+          "F1_K_m1_4_alpha_crit": {
+            "ell_eff_m": 26034499734961.074,
+            "L_eff": 2.7124744254353303,
+            "eps4": 0.45984484429004535,
+            "ell_gradY": 0.6781186063588326
+          },
+          "F2_K_p1_2_L_Planck": {
+            "ell_eff_m": 3.9691099133360823e-131,
+            "L_eff": 4.1353239898089636e-144,
+            "eps4": 1.0688065312930953e-288,
+            "ell_gradY": 1.0338309974522409e-144
+          },
+          "F3_Ricci_matter_L_Planck": {
+            "ell_eff_m": 0.0,
+            "L_eff": 0.0,
+            "eps4": 0.0,
+            "ell_gradY": 0.0
+          },
+          "F3b_Ricci_m1_2_matter": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES (R = 0 in vacuum!)"
+          },
+          "F4_gradK_corrected_alpha6": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES at Schwarzschild r=2mu (nabla K = 0)"
+          },
+          "F5_r_2PN_alpha1": {
+            "ell_eff_m": 19196125494000.0,
+            "L_eff": 2.0,
+            "eps4": 0.25,
+            "ell_gradY": 0.5
+          },
+          "F6_MisnerSharp_nonlocal_Lstar": {
+            "ell_eff_m": 26034499734961.08,
+            "L_eff": 2.712474425435331,
+            "eps4": 0.4598448442900455,
+            "ell_gradY": 0.6781186063588327
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": null,
+            "L_eff": null,
+            "eps4": null,
+            "ell_gradY": null,
+            "note": "DIVERGES at Schwarzschild r=2mu (I_2 = 0)"
+          }
+        }
+      },
+      {
+        "name": "Cosmology_H0_70",
+        "category": "Cosmology",
+        "H0_km_s_Mpc": 70.0,
+        "H0_over_c_m_inv": 7.567053279942939e-27,
+        "Hubble_radius_c_over_H0_m": 1.3215183810725604e+26,
+        "V47_ell_max_cosmic_stability_m": 5.395076198894447e+25,
+        "rho_crit_kg_m3": 9.203873922972522e-27,
+        "K_dS_m4": 7.868979414228613e-104,
+        "K_EdS_m4": 4.918112133892883e-104,
+        "R_dS_m2": 6.871235440979423e-52,
+        "R_EdS_m2": 1.717808860244856e-52,
+        "families": {
+          "F0a_fixed_ell0_SgrA": {
+            "ell_eff_m": 17210806978.635036,
+            "ell_H0_over_c": 1.3023509339814508e-16,
+            "eps4_cosmo": 1.696117955242357e-32,
+            "below_V47_bound": true
+          },
+          "F0b_fixed_ell0_M87": {
+            "ell_eff_m": 26034499734961.08,
+            "ell_H0_over_c": 1.970044466111108e-13,
+            "eps4_cosmo": 3.881075198455e-26,
+            "below_V47_bound": true
+          },
+          "F0c_fixed_ell0_Planck": {
+            "ell_eff_m": 1.61625502392855e-35,
+            "ell_H0_over_c": 1.2230287880042788e-61,
+            "eps4_cosmo": 1.4957994162872151e-122,
+            "below_V47_bound": true
+          },
+          "F1_K_m1_4_alpha_crit_dS": {
+            "ell_eff_m": 1.507132259040436e+26,
+            "ell_H0_over_c": 1.1404550104079743,
+            "eps4_cosmo": 1.3006376307646528,
+            "below_V47_bound": false
+          },
+          "F1_K_m1_4_alpha_crit_EdS": {
+            "ell_eff_m": 1.6950455035718467e+26,
+            "ell_H0_over_c": 1.2826499637455873,
+            "eps4_cosmo": 1.6451909294965563,
+            "below_V47_bound": false
+          },
+          "F2_K_p1_2_L_Planck_dS": {
+            "ell_eff_m": 1.1843740085802527e-156,
+            "ell_H0_over_c": 8.962221226306369e-183,
+            "eps4_cosmo": 0.0
+          },
+          "F3_Ricci_matter_L_Planck_EdS": {
+            "ell_eff_m": 7.252779964090812e-157,
+            "ell_H0_over_c": 5.4882172415977804e-183,
+            "eps4_cosmo": 0.0
+          },
+          "F3b_Ricci_m1_2_EdS": {
+            "ell_eff_m": 7.629789930512811e+25,
+            "ell_H0_over_c": 0.5773502691896257,
+            "eps4_cosmo": 0.3333333333333333,
+            "below_V47_bound": false
+          },
+          "F4_gradK_corrected": {
+            "ell_eff_m": null,
+            "note": "DIVERGES in de Sitter (nabla K = 0 identically!)"
+          },
+          "F5_r_2PN_Hubble_radius": {
+            "ell_eff_m": 1.3215183810725604e+26,
+            "ell_H0_over_c": 1.0,
+            "eps4_cosmo": 1.0,
+            "below_V47_bound": false,
+            "note": "Violates V47 stability bound ell*H0/c <= 1/sqrt(6) = 0.4082!"
+          },
+          "F6_MisnerSharp_Hubble_sphere": {
+            "ell_eff_m": 1.792292405701011e+26,
+            "ell_H0_over_c": 1.3562372127176654,
+            "eps4_cosmo": 1.839379377160182,
+            "below_V47_bound": false,
+            "note": "M_MS(R=c/H0) = (1/2) c/H0 => ell*H0/c = 1.356 > 0.4082 (violates V47 stability bound!) and diverges as R^3 for R > c/H0!"
+          },
+          "F7_Cartan_4PN_n1": {
+            "ell_eff_m": null,
+            "note": "DIVERGES in de Sitter (nabla R = 0 identically!)"
+          }
+        }
+      }
+    ],
+    "zero_gravity_limit_check": {
+      "mu_1e-30_r_1m_ell_gradY": {
+        "F0a_SgrA": 1.721080697863504e-20,
+        "F0c_Planck": 1.61625502392855e-65,
+        "F1_K_m1_4": 9.590045300102033e-16,
+        "F1_bad_p_0p5": 0.14433756729740643,
+        "F2_K_p1_2": 2.925164419546015e-164,
+        "F4_gradK": 1e-30,
+        "F5_r_2PN": 1e-30,
+        "F6_MS": 2.7124744254353313e-60,
+        "F7_Cartan_4PN": 2.7124744254353313e-60
+      },
+      "mu_1m_r_1e30_ell_gradY": {
+        "F0a_SgrA": 1.7210806978635035e-50,
+        "F0c_Planck": 1.6162550239285497e-95,
+        "F1_K_m1_4": 9.590045300102031e-16,
+        "F1_bad_p_0p5": 1.4433756729740643e+29,
+        "F2_K_p1_2": 2.9251644195460143e-254,
+        "F4_gradK": 9.999999999999999e-31,
+        "F5_r_2PN": 9.999999999999999e-31,
+        "F6_MS": 2.71247442543533e-60,
+        "F7_Cartan_4PN": 2.7124744254353296e-60
+      },
+      "H0_to_0_Minkowski": "Fixed-ell_0 (F0*), K^{1/2} (F2), and L_P^3*R (F3) satisfy ell_eff*H_0/c -> 0 as H_0 -> 0. By contrast, K^{-1/4} (F1), R^{-1/2} (F3b), r=c/H_0 (F5), and M_MS(c/H_0) (F6) give constant O(1) ell_eff*H_0/c (1.1405, 0.5774, 1.0, 1.3562 \u2014 all exceeding V47's 0.4082 bound!) because ell_eff grows as c/H_0. For F4/F7, nabla K = nabla R = 0 in exact de Sitter/Minkowski.",
+      "summary": "All physically candidate families with p < 1/3 satisfy ell_eff * |nabla Y| -> 0 in both mu->0 and r->inf; p >= 1/2 fails mu->0 (diverges for p > 1/2), and p in [1/3, 1/2) fails r->inf."
+    }
+  },
+  "claim_statuses": {
+    "C1_tet_T1_zero_T2_isotropic": "PROVED",
+    "C2_tet_T3_nonzero_Td_anisotropy": "PROVED",
+    "C3_tet_T4_isotropic_in_R3": "DISPROVED (exact counterexample: T4_0000/T4_0011 = 1 != 3, ||D4||_F^2 = 128/135; spherical 2-design only!)",
+    "C4_V33_quartic_isotropic_via_squared_T2_vs_direct_T4": "PROVED ([(1/4) sum (n_a.grad Y)^2]^2 is isotropic; (1/4) sum (n_a.grad Y)^4 is anisotropic!)",
+    "C5_icosahedron_H3_is_minimal_Platonic_5_design": "PROVED (err2=err3=err4=err5=0)",
+    "C6_golden_ratio_L_star_match": "REJECTED (no match: L_star - phi^2 = +0.09444, +3.61%; L_star - e = -0.00581, -0.214%)",
+    "C7_K_minus_p_classification_and_1PN_nogo": "PROVED (unique mass-universal p=1/4 => beta_PPN = 1 + L_H^2/8 = 1.9197, violates MESSENGER 5.1e4x; gamma_PPN = 1 intact at O(U))",
+    "C8_general_algebraic_Riemann_nogo": "PROVED (N_PN = 1 identically for all algebraic invariants without derivatives; (nabla R)^2 gives N_PN = 4/3)",
+    "C9_arbitrary_function_tidal_overlap_nogo": "PROVED (Sun limb, Cassini, GPS, Earth lie strictly between M87* and Sgr A* mu/r^3)",
+    "C10_covariant_derivative_2PN_4PN_families": "CONDITIONAL / OBSTRUCTED (mass-universal & 1PN-clean in isolated Schwarzschild, but diverge at r=2mu, multi-body saddles, and de Sitter!)",
+    "C11_quasilocal_MisnerSharp_scale": "VIABLE_NONLOCAL_OPEN (universal L=L* and 4PN clean, but nonlocal and violates V47 cosmic bound at Hubble sphere)",
+    "C12_universal_local_covariant_scale_for_L_star": "OPEN (no known local covariant, ghost-free, non-singular invariant achieves universal L=L* across all 8 regimes while passing 1PN & V47)"
+  }
+}

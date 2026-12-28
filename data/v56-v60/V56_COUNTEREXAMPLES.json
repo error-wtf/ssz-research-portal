@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "human_authors": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "counterexamples": [
+    {
+      "id": "CE-V56-01",
+      "candidate": "Minimal Einstein + single phantom scalar (sigma = -1, alpha_A = 0)",
+      "failure": "Exact static M1 solution satisfies R_{ab} = -2 d_a y d_b y (sigma = -1 phantom kinetic term -> K_E < 0, true Einstein-frame ghost and effective NEC violation rho_eff + p_r = -2 e^{-2y} y'^2 < 0).",
+      "status": "DISPROVED_AS_GHOST_FREE_ACTION"
+    },
+    {
+      "id": "CE-V56-02",
+      "candidate": "Conformal non-minimal single scalar F(Y)R + P(Y)X",
+      "failure": "Einstein-frame kinetic coefficient K_E = P_X/F + (3/2)(F_Y/F)^2. Matching sigma = -1 forces P_X = -2F - (3/2)F_Y^2/F < 0 (still a true ghost!).",
+      "status": "DISPROVED_AS_GHOST_FREE_ACTION"
+    },
+    {
+      "id": "CE-V56-03",
+      "candidate": "V33 quartic k-essence L = (1/2)(dY)^2 + (1/2) ell^2 (dY)^4",
+      "failure": "Static radial sound speed c_r^2 = (1 + 6 ell^2 s)/(1 + 2 ell^2 s) in (1, 3) (strictly superluminal for all s > 0); FLRW c_s^2 diverges at X = 1/(12 ell^2).",
+      "status": "DISPROVED_BY_CAUSALITY"
+    },
+    {
+      "id": "CE-V56-04",
+      "candidate": "Causal DBI P_DBI = -Lam^4(sqrt(1 - 2X/Lam^4) - 1) reproducing V33 static ODE",
+      "failure": "DBI is strictly causal on both static (c_r^2 in (0,1)) and FLRW (c_s^2 in (0,1)) branches, BUT has P_XX > 0 (opposite sign to V33's P_XX < 0). Anti-DBI matches V33's sign but is strictly superluminal (c_r^2 = Lam^4/(Lam^4+2X) > 1).",
+      "status": "SIGN_INCOMPATIBLE_WITH_V33_STATIC_ODE"
+    },
+    {
+      "id": "CE-V56-05",
+      "candidate": "Static exponential lapse action S_stat = int sqrt(q)[R(q) + (alpha - 2)|d lambda|^2]",
+      "failure": "Forcing flat spatial slices q = delta requires alpha = 2, which annihilates the lapse gradient and degenerates G_N = G/(1 - alpha/2) -> inf.",
+      "status": "DISPROVED_BY_STRONG_COUPLING"
+    },
+    {
+      "id": "CE-V56-06",
+      "candidate": "Khronometric / Einstein-aether (c_13 = 0) reproducing exponential metric OR exact G_cosmo = G_N",
+      "failure": "Matching exponential metric forces alpha_K = c_{14} = 2 (same G_N -> inf strong coupling); enforcing c_T = 1 and G_cosmo = G_N forces lam_K = -alpha_K/3 and s_0^2 < 0 (gradient instability).",
+      "status": "DISPROVED_FOR_EXP_METRIC_AND_EXACT_BBN_POINT"
+    },
+    {
+      "id": "CE-V56-07",
+      "candidate": "Endpoint-factorized relational transport U_{ab} = G_b G_a^{-1}",
+      "failure": "Every closed triangle holonomy equals identity (zero curvature / trivial connection).",
+      "status": "DISPROVED_FOR_CURVATURE"
+    }
+  ]
+}

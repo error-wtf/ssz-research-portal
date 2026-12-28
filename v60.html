@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="SSZ V60 & PTATG IX-X: closed-form B-spline constants, RKHS/Sobolev No-Go, critical-line Euler-product barrier, exact arithmetic scale-energy correlation kernel, primitive GCD coprime reduction, weighted Plancherel identity, and honest OPEN standalone RH status.">
+  <title>SSZ V60 &amp; PTATG IX–X — Scale Energy, Primitive Correlation &amp; Honest RH Status</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.2">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/v56_v60.js?v=20261228.2"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>V60 · PTATG IX–X</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="v56-v60.html">V56–V60 Hub</a>
+      <a href="v56.html">V56</a>
+      <a href="v57.html">V57</a>
+      <a href="v58.html">V58</a>
+      <a href="v59.html">V59</a>
+      <a aria-current="page" href="v60.html">V60 / PTATG</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="provenance.html">Provenance</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">SSZ V60 · PTATG I–X Arithmetic Scale-Energy Program · 2026-12-28</span>
+      <h1>SSZ V60 &amp; PTATG IX–X<br><span class="gradient-text">Primitive Correlation &amp; Mellin</span></h1>
+      <p class="lead">Leaving translation-invariant Haar norms behind via the exact arithmetic scale-energy kernel <code>K<sub>ε</sub>(ln m/n)</code>, primitive coprime <code>d = gcd(n,m)</code> reduction, weighted Plancherel identity <code>|L<sub>W</sub>|² = O((1+|ξ|)⁻⁶)</code>, and conditional Mellin transfer to the Riemann Hypothesis. Human research authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong>.</p>
+      <div class="v56-badges">
+        <span class="v56-pill bad">Standalone Casu–Casu PTATG RH: OPEN</span>
+        <span class="v56-pill info">Strictly Separate from Hybrid RH <code>55e7c15</code></span>
+        <span class="v56-pill ok">GCD Reduction rel_err = 1.26×10⁻¹⁴ · Plancherel 2.30×10⁻⁶</span>
+        <span class="v56-pill info">20 PTATG Lean Modules · Dual Nanoda</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v56-toc" aria-label="V56–V60 series">
+    <a href="v56-v60.html">Hub</a>
+    <a href="v56.html">V56 · Action</a>
+    <a href="v57.html">V57 · Two-Body</a>
+    <a href="v58.html">V58 · Scale &amp; H₄</a>
+    <a href="v59.html">V59 · Raw Data</a>
+    <a aria-current="page" href="v60.html">V60 · PTATG IX–X</a>
+  </nav>
+
+  <div class="v56-alert warn">
+    <strong>Strict Anti-Circularity Declaration:</strong> Standalone Casu–Casu PTATG RH remains <strong>OPEN</strong>. None of the Lean modules in this suite assume RH or import <code>grh-compact</code> / <code>eventually_primeError_le_rpow</code> (hybrid proof <code>55e7c15</code>). The unconditional regime <code>ε &gt; 1/2</code> is closed; the primitive coprime off-diagonal bound <code>sup<sub>N</sub> O<sub>ε,N</sub> &lt; ∞</code> for <code>0 &lt; ε &lt; 1/2</code> is RH-equivalent and <strong>unproved</strong>.
+  </div>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>Exact Closed-Form C<sub>L¹</sub></small><strong>32 / (π² ln 5/4)</strong><small><code>14.530009303245954…</code> (50 dps <code>abs_err = 0.0</code>)</small></div>
+    <div class="v56-kpi"><small>Exact Closed-Form C<sub>W</sub></small><strong>2089.86517464…</strong><small>Ratio <code>C<sub>L¹</sub>/√C<sub>W</sub> = 0.317838687…</code></small></div>
+    <div class="v56-kpi"><small>IX.3 Coprime GCD Identity</small><strong>rel_err 1.26×10⁻¹⁴</strong><small><code>28,503</code> primitive pairs at <code>N=1000, ε=0.10</code></small></div>
+    <div class="v56-kpi"><small>IX.5 Weighted Plancherel</small><strong>rel_err 2.30×10⁻⁶</strong><small><code>E<sub>corr</sub>=11429.62</code> vs <code>E<sub>spec</sub>=11429.59</code> (<code>N=200</code>)</small></div>
+  </section>
+
+  <section class="v56-card">
+    <h2>1. Interactive Arithmetic Scale-Energy Explorer (<code>E<sub>ε,N</sub> = D<sub>ε,N</sub> + O<sub>ε,N</sub></code>)</h2>
+    <p>Exact identity verified to <code>rel_err = 7.02×10⁻⁸</code> at <code>N = 500</code>. Select <code>ε</code> to compare the unconditionally convergent diagonal <code>D<sub>ε,N</sub> → K<sub>ε</sub>(0)ζ(1+2ε)/ζ(2+4ε)</code> against the signed near-frequency off-diagonal <code>O<sub>ε,N</sub></code> up to <code>N = 40,000</code>:</p>
+    <div class="v56-control">
+      <label for="v60-eps-sel"><span>Scale-energy exponent <code>ε</code> (<code>σ = ½ + ε</code>)</span>
+        <select id="v60-eps-sel">
+          <option value="0.05">ε = 0.05 (σ = 0.55)</option>
+          <option value="0.1" selected>ε = 0.10 (σ = 0.60)</option>
+          <option value="0.25">ε = 0.25 (σ = 0.75)</option>
+        </select>
+      </label>
+    </div>
+    <svg id="v60-energy-svg" class="v56-chart" viewBox="0 0 540 225" role="img" aria-label="Scale energy D, O, E versus truncation N"></svg>
+    <p id="v60-energy-note" class="v56-note"></p>
+  </section>
+
+  <section class="v56-card">
+    <h2>2. Dyadic Scale Energies <code>A<sub>j</sub></code> &amp; Exact Liouville Convolution</h2>
+    <svg id="v60-dyadic-svg" class="v56-chart" viewBox="0 0 540 200" role="img" aria-label="Dyadic scale energies A_4 through A_13"></svg>
+    <p class="v56-note">Liouville convolution check (<code>N ≤ 2,000, H = 60</code>): <code>max_cH_err = 0</code>, <code>max_full_conv_err = 0</code> (exact integer arithmetic). Mellin window <code>L<sub>W</sub>(s) = −(s−1)[(e<sup>a(s−1)</sup>−1)/(a(s−1))]⁴</code> has all zeros on <code>Re(s) = 1</code> (first nonzero zero at <code>1 + 112.6304i</code>, <code>|L<sub>W</sub>| = 1.21×10⁻²⁰⁴</code>) and is nonvanishing throughout <code>½ &lt; Re(s) &lt; 1</code> (50-dps quadrature error <code>&lt; 5×10⁻⁵⁰</code>).</p>
+  </section>
+
+  <section class="v56-card">
+    <h2>3. Exact Barrier Theorems &amp; PTATG IX–X Status Ledger</h2>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>Component</th><th>Statement / Metric</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>RKHS / Weighted Sobolev No-Go</td><td class="v56-mono">B(w)² − ‖c‖₁² = SoS ≥ 0 → inf B(w) = C<sub>L¹</sub> = O(1)</td><td><span class="v56-pill bad">NO-GO PROVED</span></td></tr>
+          <tr><td>Euler Product at <code>Re(s)=½</code></td><td><code>s=½</code> collapses to <code>5.80×10⁻³²</code>; <code>½+10i</code> oscillates <code>156.5×</code></td><td><span class="v56-pill warn">BARRIER EXHIBITED</span></td></tr>
+          <tr><td>Unconditional <code>ε &gt; ½</code> (IX.7)</td><td><code>E<sub>0.75,N</sub> = 5276.43 → 5279.11 → 5279.25</code> (<code>N=100,500,2000</code>)</td><td><span class="v56-pill ok">CLOSED UNCONDITIONAL</span></td></tr>
+          <tr><td>Primitive GCD &amp; <code>G<sub>σ</sub>(L;q)</code> (IX.3)</td><td><code>μ(da)μ(db) = μ(d)²μ(ab)</code>; uniform bound <code>ζ(2σ)/ζ(4σ)</code></td><td><span class="v56-pill ok">PROVED UNCONDITIONAL</span></td></tr>
+          <tr><td>Weighted Plancherel (IX.5)</td><td><code>|L<sub>W</sub>(σ+iξ)|² = O((1+|ξ|)⁻⁶)</code></td><td><span class="v56-pill ok">PROVED UNCONDITIONAL</span></td></tr>
+          <tr><td>Mellin Transfer Chain (X.1–X.7)</td><td><code>RH ⇔ sup<sub>N</sub> O<sub>ε,N</sub> &lt; ∞ ∀ε &gt; 0</code></td><td><span class="v56-pill info">CONDITIONAL REDUCTION</span></td></tr>
+          <tr><td><strong>Primitive Off-Diagonal (<code>0 &lt; ε &lt; ½</code>)</strong></td><td><code>sup<sub>N</sub> O<sub>ε,N</sub> &lt; ∞</code> without assuming RH</td><td><span class="v56-pill bad">OPEN (RH-EQUIVALENT)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v56-note">Artifacts: <a href="data/v56-v60/V60_PTATG_RESULTS.json"><code>V60_PTATG_RESULTS.json</code></a> · <a href="data/v56-v60/V61_V70_RESULTS.json"><code>V61_V70_RESULTS.json</code></a> · <a href="data/v56-v60/PTATG_IX_X_RESULTS.json"><code>PTATG_IX_X_RESULTS.json</code></a> · <a href="data/v56-v60/V60_PTATG_ANALYSIS.md"><code>V60_PTATG_ANALYSIS.md</code></a>.</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p><strong>Human Research Authors:</strong> Carmen Casu &amp; Lino Philipp Casu · AI tools: symbolic/formal assistance only · Zero PDFs uploaded · <a href="v56-v60.html">Back to V56–V60 Hub</a></p></div></footer>
+</body>
+</html>

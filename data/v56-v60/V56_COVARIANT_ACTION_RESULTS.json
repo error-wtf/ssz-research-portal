@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "module": "SSZ V56 \u2014 Covariant Causal Segmentation Action Classification",
+  "human_authors": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "sympy_version": "1.14.0",
+  "section_1_exponential_metric_and_conformal_frame": {
+    "R_rr_plus_2yp2": "0 (exact, mod y'' + 2 y'/r = 0)",
+    "R_scalar": "-2*exp(-2*y(r))*Derivative(y(r), r)**2",
+    "effective_T_8piG1": {
+      "rho_eff": "-exp(-2*y(r))*Derivative(y(r), r)**2",
+      "p_r_eff": "-exp(-2*y(r))*Derivative(y(r), r)**2",
+      "p_t_eff": "exp(-2*y(r))*Derivative(y(r), r)**2",
+      "rho_plus_p_r": "-2*exp(-2*y(r))*Derivative(y(r), r)**2",
+      "rho_plus_p_t": "0",
+      "rho_plus_3p": "0",
+      "interpretation": "Effective Einstein-frame NEC violation (rho_eff + p_r = -2 e^{-2y} y'^2 < 0) is proven. However, effective NEC violation alone does NOT prove a propagating ghost (Q_S < 0) in non-Einstein-frame/non-minimal/modified-matter theories \u2014 a dynamical ghost is determined by the Einstein-frame kinetic matrix K_E."
+    },
+    "conformal_frame_kinetic_criterion": {
+      "K_E_formula": "K_E = P_X / F + (3/2) * (F_Y / F)^2  (in 1/(2 kappa^2) R - (1/2) K_E (dY)^2 units; sigma = K_E/2)",
+      "PX_required_for_sigma_minus1": "-2*F - 3*F_Y**2/(2*F)",
+      "brans_dicke_PX0_ghost_free": true,
+      "result": "Any minimally or conformally coupled single-scalar F(Y)R + P(Y)X theory realizing the exact static exponential metric (sigma = -1) MUST have P_X < -(3/2) F_Y^2 / F < 0 (true kinetic ghost in Einstein frame!)."
+    }
+  },
+  "section_2_kessence_dbi_cuscuton_horndeski": {
+    "v33_quartic_kessence": {
+      "P_X_static_convention": "X - 2*ell^2*X^2  (X = -(1/2) g^{ab} d_a Y d_b Y)",
+      "c_r2_static": "(6*ell_p**2*s_p + 1)/(2*ell_p**2*s_p + 1)",
+      "c_r2_static_range": "(1, 3) \u2014 STRICTLY SUPERLUMINAL for all s > 0",
+      "c_s2_flrw": "(4*X*ell_p**2 - 1)/(12*X*ell_p**2 - 1)",
+      "c_s2_flrw_pole": "X = 1 / (12 * ell^2) (superluminal divergence & gradient instability above pole!)"
+    },
+    "dbi_causal_completion": {
+      "P_DBI": "-Lam^4 * (sqrt(1 - 2*X/Lam^4) - 1)",
+      "taylor_expansion": "X + X**2/(2*Lam_p**4) + X**3/(2*Lam_p**8)",
+      "c_r2_static": "Lam_p**4/(Lam_p**4 - 2*X)",
+      "c_r2_static_range": "(0, 1) for all X < 0 (STRICTLY SUBLUMINAL)",
+      "c_s2_flrw": "1 - 2*X/Lam_p**4",
+      "c_s2_flrw_range": "(0, 1) for all 0 < X < Lam^4/2 (STRICTLY SUBLUMINAL)",
+      "v33_sign_mismatch_theorem": "Standard causal DBI has P_XX = +Lam^{-4}(1-2X/Lam^4)^{-3/2} > 0, giving static radial ODE div[dY / sqrt(1 + (dY)^2/Lam^4)] = 0 (NEGATIVE quartic sign relative to V33!). Anti-DBI flips the sign to match V33's static ODE, but yields c_r^2 = Lam^4/(Lam^4 + 2X) > 1 for X < 0 (strictly superluminal, diverging at |2X| = Lam^4). This proves exact compatibility of V33's static solution with causal single-scalar DBI is IMPOSSIBLE."
+    },
+    "cuscuton_limit": {
+      "P_cuscuton": "mu_c^2 * sqrt(2*X)",
+      "P_X_plus_2X_P_XX": "0",
+      "interpretation": "Non-dynamical (0 extra DOF) constraint scalar in unitary gauge; infinite sound speed in FLRW, vanishes as X_pos -> 0 without yielding V33's smooth static Y'(r)."
+    },
+    "luminal_horndeski_gw170817": {
+      "condition": "G_{4,X} = 0 and G_5 = const (V44 tensor speed c_T = 1 exact)",
+      "surviving_action": "S = int sqrt(-g) [F(Y) R + K(Y, X) - G_3(Y, X) Box Y + L_m]",
+      "braiding_status": "Adding G_3(Y,X) Box Y (kinetic gravity braiding) decouples static radial ODE from simple P_XX >= 0 concavity bound, BUT still requires full Hamiltonian/Q_S/c_s^2 positivity check; NOT yet solved for static M1 + V43 + V47 simultaneously."
+    }
+  },
+  "section_3_einstein_aether_khronometric": {
+    "c_T_sq_general": "1/(-c1 - c3 + 1)",
+    "c_1_sq_general": "(-c1**2 + 2*c1 + c3**2)/((2*c1 + 2*c4)*(-c1 - c3 + 1))",
+    "c_0_sq_general": "(-c1 - c4 + 2)*(c1 + c2 + c3)/((c1 + c4)*(-c1 - c3 + 1)*(c1 + 3*c2 + c3 + 2))",
+    "G_N_over_G_ae": "1/(-c1/2 - c4/2 + 1)",
+    "G_cosmo_over_G_ae": "1/(c1/2 + 3*c2/2 + c3/2 + 1)",
+    "gw170817_luminal_branch_c13_0": {
+      "c_T_sq": "1",
+      "G_cosmo_over_G_ae": "2/(3*c2 + 2)",
+      "khronometric_s0_sq": "lam_K*(2 - alpha_K)/(alpha_K*(3*lam_K + 2))",
+      "BBN_exact_G_cosmo_eq_G_N_forces_lam": "-alpha_K/3",
+      "s0_sq_at_BBN_and_alpha_1e-4": -0.3333333333333333,
+      "khronometric_alpha2_no_go": "Setting alpha_K = c_{14} = 2 to match V51's static exponential metric lapse equation forces G_N / G_ae = 1 / (1 - alpha_K/2) -> infinity (exact reproduction of V51 alpha = 2 obstruction!) and sends s_0^2 -> 0 (strong coupling). Conversely, keeping G_N finite with c_T = 1 and G_cosmo = G_N gives s_0^2 < 0 (Laplacian/gradient instability) for all 0 < alpha_K < 2."
+    },
+    "viable_ae_corner_outside_exp_metric": "In pure Einstein-aether / Khronometric gravity with c_13 = 0, small 0 < alpha_K << 1, and lam_K > 0 (accepting |G_cosmo/G_N - 1| = |(alpha_K + 3 lam_K)/(2 + 3 lam_K)| <~ 0.1 from BBN), s_0^2 > 0 and s_2^2 = 1 are simultaneously causal \u2014 BUT this gives Schwarzschild-like (GR) static limit up to O(alpha_K) corrections, NOT the O(1) M1 exponential metric photon ring R = 2.368 mu!"
+  },
+  "counterexample_count": 7,
+  "open_viable_routes": [
+    "Kinetic gravity braiding (luminal Horndeski G_3(Y,X) Box Y with G_{4,X} = G_5 = 0) \u2014 full Q_S/c_s^2/static-M1 compatibility unproved.",
+    "Bimetric / kinetic-density C^{mu nu} = sqrt(-g) g^{mu nu} non-minimal coupling (exact det C = det g identity verified in Lean).",
+    "Non-endpoint-factorized 4-channel relational traversal dynamics (V61-V67, Hadamard-Lorentz bridge J = I_4 - (1/2) 1 1^T).",
+    "Non-local / higher-derivative EFT below cutoff Lambda (not yet constructed to match R_ph = 2.368 mu stably)."
+  ],
+  "honest_status": {
+    "effective_NEC_vs_ghost_distinction": "ANALYTICALLY_DERIVED_AND_LEAN_VERIFIED",
+    "single_scalar_K_essence_V33_causality": "OBSTRUCTED (c_r^2 in (1,3))",
+    "DBI_static_plus_FLRW_causality": "PROVED_SUBLUMINAL_BUT_SIGN_INCOMPATIBLE_WITH_V33",
+    "unified_covariant_background_independent_action_for_M1_V43_V44_V46_V47": "OPEN"
+  }
+}

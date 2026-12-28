@@ -16,4 +16,4 @@ PTATGHybridDirectClosure.hybrid_ptatg_riemannHypothesis : RiemannHypothesis
 - **Transitive axiom & constant audit (`hybrid_direct_compile_audit.txt`):**
   `HYBRID_PTATG_AUDIT axioms=[propext, Classical.choice, Quot.sound] extra=[] visited=208162 forbiddenHits=[] BAD=0`
   (zero occurrences of `HybridB4.hybrid_riemannHypothesis`, `New.grh`, `New.zeros_on_line`, `New.zeta_zeros_on_line`, `riemannHypothesis`, or `Challenge`).
-- **Dual-Nanoda replay (`4.9 GiB` export, SHA-256 `f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171`):** Running (receipt will be published upon completion). No `.export`/`.olean`/`.pdf` files are uploaded to git.
+- **Dual-Nanoda replay (`4.9 GiB` export, SHA-256 `f6929dec7e3438f63546f1074e478765024c9845946df01ba24ea0a0bfaa0171`):** **`PASS_BOTH_NANODA_BINARIES`** (`nanoda_stdout_identical: true`, stdout SHA-256 `265f30f01d9b59433867bc66c502e6535417f5d0ee395efd80afb772c5b8fc30`; see `PTATG_HYBRID_DIRECT_CLOSURE_NANODA_REPORT.json`). No `.export`/`.olean`/`.pdf` files are uploaded to git.

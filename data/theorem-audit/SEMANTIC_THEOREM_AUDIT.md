@@ -1,19 +1,19 @@
-# Semantic Theorem Audit — All 298 Dual-Nanoda Theorems (73 Lean 4.35.0-rc4 Modules)
+# Semantic Theorem Audit — All 311 Dual-Nanoda Theorems (74 Lean 4.35.0-rc4 Modules)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu
-**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 298 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
-**RH-Equivalent External Imports Found:** `0` (checked across all 73 `.lean` files).
+**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 311 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.
+**RH-Equivalent External Imports Found:** `0` (checked across all 74 `.lean` files).
 
 ## Class Summary
 
 | Class | Count | Meaning |
 |---|---:|---|
-| **A** | 104 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
-| **B** | 124 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
+| **A** | 112 | Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction). |
+| **B** | 128 | General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity). |
 | **C** | 32 | Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof. |
 | **D** | 8 | Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence. |
 | **E** | 16 | Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl). |
-| **F** | 14 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
+| **F** | 15 | Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip). |
 
 ## Breakdown by Suite
 
@@ -29,6 +29,7 @@
 | PTATG Liouville & Prime-Tensor Lattice | 15 | 4 | 0 | 0 | 0 | 0 | **19** |
 | PTATG Coupled Prime-Pair & Plateaus | 8 | 4 | 0 | 0 | 0 | 0 | **12** |
 | PTATG Kernel Bound & Hybrid-Mertens Bridge | 11 | 5 | 0 | 0 | 0 | 2 | **18** |
+| PTATG Littlewood-Perron Building Blocks | 8 | 4 | 0 | 0 | 0 | 1 | **13** |
 
 ## PTATG XI–XXXII Abstraction Gap Audit
 
@@ -53,7 +54,7 @@
 - **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).
 - **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).
 
-## Full 298-Theorem Classification Table
+## Full 311-Theorem Classification Table
 
 | Class | Suite | Module:Line | Theorem | Semantic Note |
 |---|---|---|---|---|
@@ -355,3 +356,16 @@
 | **B** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:843` | `PTATGKernelAndHybridBridge.core_sum_abs_le_of_mertens_bound` | Triangle-inequality combination yielding |S_X| ≤ (10K + 6√C) X^{-1/2+ε} from T_*(X) and halved remainder. |
 | **F** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:857` | `PTATGKernelAndHybridBridge.ptatg_producer_of_hybrid_zero_free` | Conditional Hybrid→Littlewood→Mertens→PTATG bridge: takes exact HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re signature, and Titchmarsh 14.25 explicitly — NO ∑μ(n)/n=0 needed (NOT an independent RH proof). |
 | **F** | PTATG Kernel Bound & Hybrid-Mertens Bridge | `PTATGKernelAndHybridBridge:885` | `PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg` | Conditional composition of the parameterized Hybrid→Littlewood→PTATG bridge with any A11-DIRECT consumer (external deps explicit). |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:57` | `PTATGLittlewoodPerron.hadamard_three_circles` | Hadamard Three-Circles theorem on concentric disks derived directly from Mathlib's HadamardThreeLines and AbsMax. |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:147` | `PTATGLittlewoodPerron.borelCaratheodory_concentric` | Borel-Caratheodory bound on closedBall z0 r2 from Re(L) <= M on ball z0 r3 and ||L z0|| <= C0 via Mathlib's Complex.borelCaratheodory. |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:184` | `PTATGLittlewoodPerron.sublinear_log_pow_le_eta_log` | Unconditional sublinear dominance C*(log t)^theta <= eta*log t for theta in (0, 1) and all sufficiently large t. |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:209` | `PTATGLittlewoodPerron.littlewood_inv_zeta_of_log_disk` | Combines Borel-Caratheodory + Hadamard on r0=1/2, r1=3/2-a, r2=3/2-a/2, r3=3/2-a/4 around 2+it to prove ||(zeta(sigma+it))^-1|| <= (1+|t|)^eta. |
+| **B** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:290` | `PTATGLittlewoodPerron.abs_log_ge_log_two_of_far` | Elementary Perron far-range bound log 2 <= |log y| outside [1/2, 2]. |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:302` | `PTATGLittlewoodPerron.abs_log_div_ge_near` | Elementary Perron near-range bound |x - n|/(2x) <= |log(x/n)| on [x/2, 2x] via Real.log_le_sub_one_of_pos. |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:327` | `PTATGLittlewoodPerron.perron_near_term_le` | Near-range Perron term bound (x/n)^2 / |log(x/n)| <= 8x / |x - n| on [x/2, 2x]. |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:341` | `PTATGLittlewoodPerron.perron_far_sum_le` | Unconditional tsum bound sum' (x/n)^2 / log 2 <= (2/log 2)*x^2 for all x > 0. |
+| **B** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:388` | `PTATGLittlewoodPerron.perron_horizontal_at_x4` | Exact horizontal contour exponent x^2 * (x^4)^(-1+delta/8) <= x^(1/2+delta). |
+| **B** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:395` | `PTATGLittlewoodPerron.perron_vertical_at_x4` | Exact vertical contour exponent x^(1/2+delta/2) * (x^4)^(delta/8) = x^(1/2+delta). |
+| **B** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:402` | `PTATGLittlewoodPerron.perron_error_at_x4` | Exact Perron error decay (x^2 + x*log x)/x^4 <= 2*x^(1/2+delta). |
+| **A** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:418` | `PTATGLittlewoodPerron.perron_vertical_integral_bound` | Full intervalIntegral bound int_{-T}^T (1+|t|)^eta / sqrt(sigma0^2+t^2) dt <= (4/sigma0 + 4/eta)*T^eta. |
+| **F** | PTATG Littlewood-Perron Building Blocks | `PTATGLittlewoodPerron:495` | `PTATGLittlewoodPerron.mertens_and_elemT_from_perron_contour` | Conditional composition of the three contour bounds at sigma0=1/2+delta/2, T=x^4, eta=delta/8 with PTATGKernelAndHybridBridge finite Abel transfer. |

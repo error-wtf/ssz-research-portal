@@ -6,8 +6,8 @@
     "Lino Philipp Casu"
   ],
   "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
-  "total_modules": 73,
-  "total_theorems": 298,
+  "total_modules": 74,
+  "total_theorems": 311,
   "rh_equivalent_imports_found": [],
   "class_definitions": {
     "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
@@ -18,12 +18,12 @@
     "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
   },
   "class_counts_total": {
-    "A": 104,
-    "B": 124,
+    "A": 112,
+    "B": 128,
     "C": 32,
     "D": 8,
     "E": 16,
-    "F": 14
+    "F": 15
   },
   "class_counts_by_suite": {
     "V37-V50": {
@@ -82,6 +82,11 @@
       "A": 11,
       "B": 5,
       "F": 2
+    },
+    "PTATG Littlewood-Perron Building Blocks": {
+      "A": 8,
+      "B": 4,
+      "F": 1
     }
   },
   "ptatg_xi_xxxii_abstraction_audit": {
@@ -845,6 +850,28 @@
         "Mathlib.Tactic"
       ],
       "local_deps": []
+    },
+    "PTATGLittlewoodPerron": {
+      "suite": "PTATG Unified A11 Bridge",
+      "path": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "sha256": "c28c96029a023336d0badd1585d1a46f16416d0a9613602db5ebcea1a5fdd26a",
+      "imports": [
+        "Mathlib.Analysis.Complex.BorelCaratheodory",
+        "Mathlib.Analysis.Complex.Hadamard",
+        "Mathlib.Analysis.Complex.AbsMax",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.LSeries.SumCoeff",
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.Tactic",
+        "PTATGKernelAndHybridBridge"
+      ],
+      "local_deps": [
+        "PTATGKernelAndHybridBridge"
+      ]
     },
     "PTATGMertensConvolution": {
       "suite": "PTATG Unified A11 Bridge",
@@ -4202,6 +4229,149 @@
       "class": "F",
       "semantic_note": "Conditional composition of the parameterized Hybrid\u2192Littlewood\u2192PTATG bridge with any A11-DIRECT consumer (external deps explicit).",
       "statement_preview": "theorem riemannHypothesis_of_hybrid_zero_free_via_ptatg (RH_target : Prop) (elemT : \u211d \u2192 \u211d) (helemT : \u2200 X : \u211d, 1 \u2264 X \u2192 elemT X = 2 * mertensHarm (Nat.ceil (eB * X)) - mertensHarm (Nat.ceil (eA * X)) - mertensHarm (Nat.ceil (eC * X))) (h_a11 ",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.hadamard_three_circles",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 57,
+      "class": "A",
+      "semantic_note": "Hadamard Three-Circles theorem on concentric disks derived directly from Mathlib's HadamardThreeLines and AbsMax.",
+      "statement_preview": "theorem hadamard_three_circles {f : \u2102 \u2192 \u2102} {z\u2080 : \u2102} {r\u2080 r\u2081 r\u2082 R M\u2080 M\u2082 : \u211d} (hr\u2080 : 0 < r\u2080) (hr\u2080\u2081 : r\u2080 < r\u2081) (hr\u2081\u2082 : r\u2081 < r\u2082) (hr\u2082R : r\u2082 < R) (_hM\u2080 : 0 < M\u2080) (_hM\u2082 : 0 < M\u2082) (hf : DifferentiableOn \u2102 f (Metric.ball z\u2080 R)) (hb\u2080 : \u2200 z \u2208 Metric.s",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.borelCaratheodory_concentric",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 147,
+      "class": "A",
+      "semantic_note": "Borel-Caratheodory bound on closedBall z0 r2 from Re(L) <= M on ball z0 r3 and ||L z0|| <= C0 via Mathlib's Complex.borelCaratheodory.",
+      "statement_preview": "theorem borelCaratheodory_concentric {L : \u2102 \u2192 \u2102} {z\u2080 : \u2102} {r\u2082 r\u2083 M C\u2080 : \u211d} (hr\u2082 : 0 < r\u2082) (hr\u2082\u2083 : r\u2082 < r\u2083) (hM : 0 < M) (hL : DifferentiableOn \u2102 L (Metric.ball z\u2080 r\u2083)) (hre : \u2200 z \u2208 Metric.ball z\u2080 r\u2083, (L z).re \u2264 M) (h0 : \u2016L z\u2080\u2016 \u2264 C\u2080) : \u2200 z \u2208",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.sublinear_log_pow_le_eta_log",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 184,
+      "class": "A",
+      "semantic_note": "Unconditional sublinear dominance C*(log t)^theta <= eta*log t for theta in (0, 1) and all sufficiently large t.",
+      "statement_preview": "theorem sublinear_log_pow_le_eta_log {\u03b8 C \u03b7 : \u211d} (_h\u03b80 : 0 < \u03b8) (h\u03b81 : \u03b8 < 1) (hC : 0 \u2264 C) (h\u03b7 : 0 < \u03b7) : \u2203 T\u2080 : \u211d, 4 \u2264 T\u2080 \u2227 \u2200 t : \u211d, T\u2080 \u2264 t \u2192 C * (Real.log t) ^ \u03b8 \u2264 \u03b7 * Real.log t := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.littlewood_inv_zeta_of_log_disk",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 209,
+      "class": "A",
+      "semantic_note": "Combines Borel-Caratheodory + Hadamard on r0=1/2, r1=3/2-a, r2=3/2-a/2, r3=3/2-a/4 around 2+it to prove ||(zeta(sigma+it))^-1|| <= (1+|t|)^eta.",
+      "statement_preview": "theorem littlewood_inv_zeta_of_log_disk {a \u03b7 C\u2080 C\u2081 : \u211d} (ha0 : 0 < a) (ha1 : a < 1 / 2) (h\u03b7 : 0 < \u03b7) (hC\u2080 : 0 < C\u2080) (hC\u2081 : 0 < C\u2081) (hlog : \u2200 t : \u211d, 4 \u2264 |t| \u2192 \u2203 L : \u2102 \u2192 \u2102, DifferentiableOn \u2102 L (Metric.ball (2 + t * I) (3 / 2 - a / 4)) \u2227 (\u2200 s",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.abs_log_ge_log_two_of_far",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 290,
+      "class": "B",
+      "semantic_note": "Elementary Perron far-range bound log 2 <= |log y| outside [1/2, 2].",
+      "statement_preview": "theorem abs_log_ge_log_two_of_far {y : \u211d} (hy : 0 < y) (hfar : y < 1 / 2 \u2228 2 < y) : Real.log 2 \u2264 |Real.log y| := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.abs_log_div_ge_near",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 302,
+      "class": "A",
+      "semantic_note": "Elementary Perron near-range bound |x - n|/(2x) <= |log(x/n)| on [x/2, 2x] via Real.log_le_sub_one_of_pos.",
+      "statement_preview": "theorem abs_log_div_ge_near {x n : \u211d} (hx : 0 < x) (hlo : x / 2 \u2264 n) (hhi : n \u2264 2 * x) : |x - n| / (2 * x) \u2264 |Real.log (x / n)| := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.perron_near_term_le",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 327,
+      "class": "A",
+      "semantic_note": "Near-range Perron term bound (x/n)^2 / |log(x/n)| <= 8x / |x - n| on [x/2, 2x].",
+      "statement_preview": "theorem perron_near_term_le {x n : \u211d} (hx : 0 < x) (hlo : x / 2 \u2264 n) (hhi : n \u2264 2 * x) (hne : x \u2260 n) : (x / n) ^ 2 / |Real.log (x / n)| \u2264 8 * x / |x - n| := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.perron_far_sum_le",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 341,
+      "class": "A",
+      "semantic_note": "Unconditional tsum bound sum' (x/n)^2 / log 2 <= (2/log 2)*x^2 for all x > 0.",
+      "statement_preview": "theorem perron_far_sum_le {x : \u211d} (hx : 0 < x) : (\u2211' n : \u2115, if n = 0 then (0 : \u211d) else (x / (n : \u211d)) ^ 2 / Real.log 2) \u2264 (2 / Real.log 2) * x ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.perron_horizontal_at_x4",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 388,
+      "class": "B",
+      "semantic_note": "Exact horizontal contour exponent x^2 * (x^4)^(-1+delta/8) <= x^(1/2+delta).",
+      "statement_preview": "theorem perron_horizontal_at_x4 {x \u03b4 : \u211d} (hx : 1 \u2264 x) (h\u03b40 : 0 < \u03b4) (h\u03b41 : \u03b4 < 1 / 2) : x ^ (2 : \u211d) * (x ^ (4 : \u211d)) ^ (-1 + \u03b4 / 8) \u2264 x ^ ((1 : \u211d) / 2 + \u03b4) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.perron_vertical_at_x4",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 395,
+      "class": "B",
+      "semantic_note": "Exact vertical contour exponent x^(1/2+delta/2) * (x^4)^(delta/8) = x^(1/2+delta).",
+      "statement_preview": "theorem perron_vertical_at_x4 {x \u03b4 : \u211d} (hx : 1 \u2264 x) : x ^ ((1 : \u211d) / 2 + \u03b4 / 2) * (x ^ (4 : \u211d)) ^ (\u03b4 / 8) = x ^ ((1 : \u211d) / 2 + \u03b4) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.perron_error_at_x4",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 402,
+      "class": "B",
+      "semantic_note": "Exact Perron error decay (x^2 + x*log x)/x^4 <= 2*x^(1/2+delta).",
+      "statement_preview": "theorem perron_error_at_x4 {x \u03b4 : \u211d} (hx : 1 \u2264 x) (h\u03b40 : 0 < \u03b4) : (x ^ (2 : \u211d) + x * Real.log x) / x ^ (4 : \u211d) \u2264 2 * x ^ ((1 : \u211d) / 2 + \u03b4) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.perron_vertical_integral_bound",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 418,
+      "class": "A",
+      "semantic_note": "Full intervalIntegral bound int_{-T}^T (1+|t|)^eta / sqrt(sigma0^2+t^2) dt <= (4/sigma0 + 4/eta)*T^eta.",
+      "statement_preview": "theorem perron_vertical_integral_bound {\u03c3\u2080 \u03b7 T : \u211d} (h\u03c3 : 0 < \u03c3\u2080) (h\u03b70 : 0 < \u03b7) (h\u03b71 : \u03b7 < 1) (hT : 1 \u2264 T) : \u222b t in (-T)..T, (1 + |t|) ^ \u03b7 / Real.sqrt (\u03c3\u2080 ^ 2 + t ^ 2) \u2264 (4 / \u03c3\u2080 + 4 / \u03b7) * T ^ \u03b7 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATGLittlewoodPerron.mertens_and_elemT_from_perron_contour",
+      "suite": "PTATG Littlewood-Perron Building Blocks",
+      "module": "PTATGLittlewoodPerron",
+      "file": "data/ptatg-unified/PTATGLittlewoodPerron.lean",
+      "line": 495,
+      "class": "F",
+      "semantic_note": "Conditional composition of the three contour bounds at sigma0=1/2+delta/2, T=x^4, eta=delta/8 with PTATGKernelAndHybridBridge finite Abel transfer.",
+      "statement_preview": "theorem mertens_and_elemT_from_perron_contour {\u03b5 K_V K_H K_E : \u211d} (h\u03b50 : 0 < \u03b5) (h\u03b51 : \u03b5 < 1 / 2) (hKV : 0 \u2264 K_V) (hKH : 0 \u2264 K_H) (hKE : 0 \u2264 K_E) (hcontour : \u2200 n : \u2115, 1 \u2264 n \u2192 let x := (n : \u211d) + 1 / 2",
       "has_open_hypothesis": true
     }
   ]

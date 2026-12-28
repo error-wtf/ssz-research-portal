@@ -97,10 +97,16 @@ def verify_ptatg_unified(root: Path = ROOT) -> dict:
     require(set(krep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Kernel-bridge unpermitted axiom")
     require(krep["module_count"] == 1 and krep["theorem_count"] == 18, "Unexpected kernel-bridge module/theorem count")
 
+    lprep = json.loads((ddir / "PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json").read_text(encoding="utf-8"))
+    require(lprep["status"] == "PASS_BOTH_NANODA_BINARIES", "Littlewood-Perron Nanoda status failed")
+    require(lprep["nanoda_stdout_identical"] is True, "Littlewood-Perron Dual Nanoda stdout mismatch")
+    require(set(lprep["permitted_axioms"]) <= {"Classical.choice", "Quot.sound", "propext"}, "Littlewood-Perron unpermitted axiom")
+    require(lprep["module_count"] == 1 and lprep["theorem_count"] == 13, "Unexpected Littlewood-Perron module/theorem count")
+
     return {
         "files": checked,
-        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"] + krep["module_count"],
-        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"] + krep["theorem_count"],
+        "modules": rep["module_count"] + lrep["module_count"] + crep["module_count"] + krep["module_count"] + lprep["module_count"],
+        "theorems": rep["theorem_count"] + lrep["theorem_count"] + crep["theorem_count"] + krep["theorem_count"] + lprep["theorem_count"],
     }
 
 

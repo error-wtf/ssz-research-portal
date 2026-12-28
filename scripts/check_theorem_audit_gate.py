@@ -27,8 +27,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
         require(hashlib.sha256(fp.read_bytes()).hexdigest() == exp, f"SHA-256 mismatch for {name}")
 
     d = json.loads((adir / "SEMANTIC_THEOREM_AUDIT_186.json").read_text(encoding="utf-8"))
-    require(d["total_modules"] == 73, f"Expected 73 modules, got {d['total_modules']}")
-    require(d["total_theorems"] == 298, f"Expected 298 theorems, got {d['total_theorems']}")
+    require(d["total_modules"] == 74, f"Expected 74 modules, got {d['total_modules']}")
+    require(d["total_theorems"] == 311, f"Expected 311 theorems, got {d['total_theorems']}")
     require(d["rh_equivalent_imports_found"] == [], "Forbidden RH-equivalent imports detected")
     by_name = {r["theorem"]: r for r in d["theorems"]}
 
@@ -53,6 +53,8 @@ def verify_theorem_audit(root: Path = ROOT) -> dict:
     require(by_name["PTATGKernelAndHybridBridge.elemKStar_abs_le_three_halves_mul"]["class"] == "A", "elemKStar_abs_le_three_halves_mul must be Class A")
     require(by_name["PTATGKernelAndHybridBridge.ptatg_producer_of_hybrid_zero_free"]["class"] == "F", "Hybrid-PTATG bridge must stay Class F (conditional)")
     require(by_name["PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg"]["class"] == "F", "Hybrid-PTATG RH composition must stay Class F (conditional)")
+    require(by_name["PTATGLittlewoodPerron.hadamard_three_circles"]["class"] == "A", "hadamard_three_circles must be Class A")
+    require(by_name["PTATGLittlewoodPerron.littlewood_inv_zeta_of_log_disk"]["class"] == "A", "littlewood_inv_zeta_of_log_disk must be Class A")
 
     # Portal regression locks: tests.html 66/67 banner & Boonserm 2018 citations
     tests_html = (root / "tests.html").read_text(encoding="utf-8")

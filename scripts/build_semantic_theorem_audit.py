@@ -392,6 +392,19 @@ EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
     "PTATGKernelAndHybridBridge.core_sum_abs_le_of_mertens_bound": ("B", "Triangle-inequality combination yielding |S_X| ≤ (10K + 6√C) X^{-1/2+ε} from T_*(X) and halved remainder."),
     "PTATGKernelAndHybridBridge.ptatg_producer_of_hybrid_zero_free": ("F", "Conditional Hybrid→Littlewood→Mertens→PTATG bridge: takes exact HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re signature, and Titchmarsh 14.25 explicitly — NO ∑μ(n)/n=0 needed (NOT an independent RH proof)."),
     "PTATGKernelAndHybridBridge.riemannHypothesis_of_hybrid_zero_free_via_ptatg": ("F", "Conditional composition of the parameterized Hybrid→Littlewood→PTATG bridge with any A11-DIRECT consumer (external deps explicit)."),
+    "PTATGLittlewoodPerron.hadamard_three_circles": ("A", "Hadamard Three-Circles theorem on concentric disks derived directly from Mathlib's HadamardThreeLines and AbsMax."),
+    "PTATGLittlewoodPerron.borelCaratheodory_concentric": ("A", "Borel-Caratheodory bound on closedBall z0 r2 from Re(L) <= M on ball z0 r3 and ||L z0|| <= C0 via Mathlib's Complex.borelCaratheodory."),
+    "PTATGLittlewoodPerron.sublinear_log_pow_le_eta_log": ("A", "Unconditional sublinear dominance C*(log t)^theta <= eta*log t for theta in (0, 1) and all sufficiently large t."),
+    "PTATGLittlewoodPerron.littlewood_inv_zeta_of_log_disk": ("A", "Combines Borel-Caratheodory + Hadamard on r0=1/2, r1=3/2-a, r2=3/2-a/2, r3=3/2-a/4 around 2+it to prove ||(zeta(sigma+it))^-1|| <= (1+|t|)^eta."),
+    "PTATGLittlewoodPerron.abs_log_ge_log_two_of_far": ("B", "Elementary Perron far-range bound log 2 <= |log y| outside [1/2, 2]."),
+    "PTATGLittlewoodPerron.abs_log_div_ge_near": ("A", "Elementary Perron near-range bound |x - n|/(2x) <= |log(x/n)| on [x/2, 2x] via Real.log_le_sub_one_of_pos."),
+    "PTATGLittlewoodPerron.perron_near_term_le": ("A", "Near-range Perron term bound (x/n)^2 / |log(x/n)| <= 8x / |x - n| on [x/2, 2x]."),
+    "PTATGLittlewoodPerron.perron_far_sum_le": ("A", "Unconditional tsum bound sum' (x/n)^2 / log 2 <= (2/log 2)*x^2 for all x > 0."),
+    "PTATGLittlewoodPerron.perron_horizontal_at_x4": ("B", "Exact horizontal contour exponent x^2 * (x^4)^(-1+delta/8) <= x^(1/2+delta)."),
+    "PTATGLittlewoodPerron.perron_vertical_at_x4": ("B", "Exact vertical contour exponent x^(1/2+delta/2) * (x^4)^(delta/8) = x^(1/2+delta)."),
+    "PTATGLittlewoodPerron.perron_error_at_x4": ("B", "Exact Perron error decay (x^2 + x*log x)/x^4 <= 2*x^(1/2+delta)."),
+    "PTATGLittlewoodPerron.perron_vertical_integral_bound": ("A", "Full intervalIntegral bound int_{-T}^T (1+|t|)^eta / sqrt(sigma0^2+t^2) dt <= (4/sigma0 + 4/eta)*T^eta."),
+    "PTATGLittlewoodPerron.mertens_and_elemT_from_perron_contour": ("F", "Conditional composition of the three contour bounds at sigma0=1/2+delta/2, T=x^4, eta=delta/8 with PTATGKernelAndHybridBridge finite Abel transfer."),
 }
 
 RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
@@ -461,6 +474,7 @@ def main() -> None:
         ("PTATG Liouville & Prime-Tensor Lattice", ROOT / "data/ptatg-unified/PTATG_LIOUVILLE_PARITY_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Coupled Prime-Pair & Plateaus", ROOT / "data/ptatg-unified/PTATG_COUPLED_PAIR_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
         ("PTATG Kernel Bound & Hybrid-Mertens Bridge", ROOT / "data/ptatg-unified/PTATG_KERNEL_BRIDGE_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
+        ("PTATG Littlewood-Perron Building Blocks", ROOT / "data/ptatg-unified/PTATG_LITTLEWOOD_PERRON_NANODA_REPORT.json", ROOT / "data/ptatg-unified", "theorems"),
     ]
 
     all_records = []
@@ -546,8 +560,8 @@ def main() -> None:
                 }
             )
 
-    assert len(all_records) == 298, f"Expected 298 theorems, got {len(all_records)}"
-    assert len(module_dag) == 73, f"Expected 73 modules, got {len(module_dag)}"
+    assert len(all_records) == 311, f"Expected 311 theorems, got {len(all_records)}"
+    assert len(module_dag) == 74, f"Expected 74 modules, got {len(module_dag)}"
     assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
 
     counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
@@ -594,11 +608,11 @@ def main() -> None:
 
     # Markdown report
     md = [
-        "# Semantic Theorem Audit — All 298 Dual-Nanoda Theorems (73 Lean 4.35.0-rc4 Modules)",
+        "# Semantic Theorem Audit — All 311 Dual-Nanoda Theorems (74 Lean 4.35.0-rc4 Modules)",
         "",
         "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
-        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 298 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
-        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 73 `.lean` files).",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 311 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 74 `.lean` files).",
         "",
         "## Class Summary",
         "",
@@ -633,7 +647,7 @@ def main() -> None:
         "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
         "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
         "",
-        "## Full 298-Theorem Classification Table",
+        "## Full 311-Theorem Classification Table",
         "",
         "| Class | Suite | Module:Line | Theorem | Semantic Note |",
         "|---|---|---|---|---|",

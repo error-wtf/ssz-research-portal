@@ -82,5 +82,13 @@ assert.match(fs.readFileSync("repositories.html", "utf8"), /LIGO:[\s\S]*blocked 
 const jifNotice = fs.readFileSync("jif.html", "utf8");
 assert.match(jifNotice, /associated papers are in an advanced preparation stage/i);
 assert.doesNotMatch(jifNotice, /THE ASSOCIATED PAPERS ARE ALREADY/i);
-assert.match(fs.readFileSync("rh-proof-candidate.html", "utf8"), /CANDIDATE · INDEPENDENT REVIEW PENDING/);
+assert.match(fs.readFileSync("rh-historical-research.html", "utf8"), /CANDIDATE · INDEPENDENT REVIEW PENDING/);
+const hyb = fs.readFileSync("rh-proof-candidate.html", "utf8");
+assert.match(hyb, /Riemann Hypothesis<br><span class="gradient-text">Formal Hybrid Proof<\/span>/);
+assert.match(hyb, /HybridB4\.(?:<wbr>)?hybrid_riemannHypothesis/);
+assert.match(hyb, /NOT RUN/);
+const cc = fs.readFileSync("rh-casu-casu.html", "utf8");
+assert.match(cc, /The Casu–Casu Approach to the Riemann Hypothesis/);
+assert.match(cc, /STRICTLY OPEN/);
+assert.match(cc, /0 Hybrid \/ grh-compact Imports/);
 console.log("OK: P0 branch, central asymptotics, JIF guardrails and explanation-registry checks passed");

@@ -2,6 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Source-derived SSZ programming, data provenance, test semantics and reproducibility guidance."><title>Reproducibility and Programming Rules — SSZ</title>
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/site.css?v=20261228.1"><script defer src="assets/js/site.js?v=20261228.1"></script>
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.3">
 </head><body><a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">↻</span><span><strong>Segmented Spacetime</strong><small>CODE · PROVENANCE · REPRODUCTION</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="index.html">Overview</a><a href="proofs.html">Proofs</a><a href="theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="evidence.html">Evidence</a><a href="reproducibility.html">Reproduce</a><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a></div></details><a href="regimes.html">Regimes</a><a href="tests.html">Tests</a><a href="repositories.html">Repositories</a><a href="glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav>
 <main id="main" class="page">
@@ -14,6 +15,27 @@
 <div class="callout"><strong><a href="green-v6.html">Green Lab · Revision 6</a></strong> · <a href="research-audit/logs/replay-v6.json">replay-v6.json</a> · <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/verify.sh">verify.sh</a> · leanchecker 14/14 PASS (Rev 5 &amp; 6) · <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/README.md">Report</a></div>
 <div class="callout"><strong><a href="green-v4.html">Green Lab · Revision 4</a></strong> · <a href="assets/docs/RH_AUDIT_V4.pdf">PDF</a> · <a href="research-audit/logs/replay-v4.json">Verification log</a> · Lean sources and reproducible computation records · <a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/README.md">Report</a></div>
 <header class="hero"><div><span class="eyebrow">Static and auditable</span><h1>Programming and<br><span class="gradient-text">reproducibility</span></h1><p class="lead">A result is useful only when its chain from scientific statement to formula, code, input, test, output and version can be inspected.</p></div><div class="hero-orbit"><span class="orbit-core">{ }</span></div></header>
+
+  <section class="rh-dual-entry" aria-label="Riemann Hypothesis proof routes">
+    <article class="rh-entry-card hybrid">
+      <span class="v56-pill ok">Formal Hybrid RH Proof · External Dependencies</span>
+      <h3>Riemann Hypothesis — Formal Hybrid Proof</h3>
+      <p>Compiled Lean <code>v4.35.0</code> theorem <code>HybridB4.hybrid_riemannHypothesis : RiemannHypothesis</code> specializing pinned external <code>grh-compact@72fead1</code> to <code>Q = 18480</code>, <code>d ≡ 9239 [MOD 18480]</code> (<code>visited=207,729</code>, <code>BAD=0</code>; <code>leanchecker</code> on <code>grh-compact</code>: <code>NOT RUN</code>).</p>
+      <div class="rh-entry-actions">
+        <a class="button primary" href="rh-proof-candidate.html">Read Formal Hybrid Proof →</a>
+      </div>
+    </article>
+    <article class="rh-entry-card casu">
+      <span class="v56-pill info">Independent Casu–Casu RH Research · hprod OPEN</span>
+      <h3>Casu–Casu PTATG Programme</h3>
+      <p>Independent programme by <strong>Carmen Casu &amp; Lino Philipp Casu</strong>: Prime Torus, B1–B14, PTATG I–XXXVIII, <code>A11-DIRECT</code>, Liouville &amp; prime-tensor triads <code>⊗(1,−p⁻¹,p⁻²)</code>, complete lattice monotonicity (<strong>71 modules / 268 Dual-Nanoda theorems</strong>, 0 Hybrid imports).</p>
+      <div class="rh-entry-actions">
+        <a class="button primary" href="rh-casu-casu.html">Read Casu–Casu PTATG →</a>
+        <a class="button" href="rh-historical-research.html">Historical Archive</a>
+      </div>
+    </article>
+  </section>
+
 <nav class="toc"><a href="#start">Run portal</a><a href="#environment">Environment</a><a href="#rules">Code rules</a><a href="#precision">Precision</a><a href="#data">Data</a><a href="#tests">Test semantics</a><a href="#provenance">Provenance</a><a href="#release">Release</a><a href="#security">Security</a></nav>
 <section id="start" class="section"><div class="section-head"><h2>Run and regenerate the portal</h2></div><div class="grid grid-2"><article class="card"><h3>Local static server</h3><pre id="serve-command">cd ssz-research-portal
 python3 -m http.server 8000

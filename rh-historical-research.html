@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico">
+<meta name="description" content="Interactive, provenance-first exposition of the Riemann-Zeta proof candidate in the error-wtf research portal.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-JLEjeN9e5dGsz5475WyRaoA4eQOdNPxDIeUhclnJDCE=' 'sha256-mQyxHEuwZJqpxCw3SLmc4YOySNKXunyu2Oiz1r3/wAE=' 'sha256-OCf+kv5Asiwp++8PIevKBYSgnNLNUZvxAp4a7wMLuKA=' 'sha256-h5LOiLhk6wiJrGsG5ItM0KimwzWQH/yAcmoJDJL//bY='; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<title>Riemann-Zeta proof candidate — SSZ Research Portal</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+<link rel="stylesheet" href="assets/css/rh-proof-candidate.css?v=20260807.1">
+<link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.2">
+<script defer src="assets/js/site.js?v=20261228.1">
+</script>
+<script defer src="assets/js/mathjax-config.js?v=20260806.1">
+</script>
+<script defer src="assets/vendor/mathjax/tex-svg.js">
+</script>
+<script defer src="assets/js/rh-proof-candidate.js?v=20261226.3">
+</script>
+</head>
+<body class="rh-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav">
+<div class="nav-inner">
+<a class="brand" href="index.html">
+<span class="brand-mark">Ξ</span>
+<span>
+<strong>SSZ Research Portal</strong>
+<small>RIEMANN-ZETA PROOF CANDIDATE</small>
+</span>
+</a>
+<button class="nav-button menu-toggle" aria-expanded="false">Menu</button>
+<div class="nav-links">
+<a href="index.html">Overview</a>
+<a href="proofs.html">Proofs</a>
+<a href="proof-atlas.html">Proof Atlas</a>
+<a href="euler-controller.html">Euler Controller</a>
+<a href="theory.html">Theory</a>
+<details class="nav-group">
+<summary>Research</summary>
+<div class="nav-submenu">
+<a href="evidence.html">Evidence</a>
+<a href="reproducibility.html">Reproduce</a>
+<a aria-current="page" href="rh-proof-candidate.html">Riemann-Zeta candidate</a>
+<a href="provenance.html">Provenance &amp; Authorship</a>
+</div>
+</details>
+<a href="visual-lab.html">Visual lab</a>
+<a href="glossary.html">Glossary</a>
+<button class="nav-button" data-theme-toggle>◐ Theme</button>
+</div>
+</div>
+</nav>
+<main id="main" class="page">
+<div class="callout info"><strong>Preserved Historical Research Archive (Green, Weyl, Lyapunov &amp; Theta–Volterra)</strong> · Nothing here has been deleted or rewritten; all original manuscripts, SHA-256 locks, canvases, and negative controls remain intact. Active proof routes: <a href="rh-proof-candidate.html"><strong>Formal Hybrid RH Proof →</strong></a> · <a href="rh-casu-casu.html"><strong>Independent Casu–Casu PTATG RH Research →</strong></a></div>
+<div class="callout" lang="de"><strong><a href="green-v5.html">Green-Labor · Revision 5</a></strong> · Erweitertes No-Go-Theorem, Rouché-Vielfachheit-1, Trapez-Fortsetzung &amp; Möbius-Vorkonditionierung · RH &amp; A11-DIRECT bleiben offen · <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/README.md">Bericht</a></div>
+<div class="callout" lang="de"><strong><a href="arithmetic-curvature.html">Arithmetische Krümmung · Revision 7</a></strong> · Exakte Möbius-Naht, Haar-Auslöschung im A11-Fenster, J_H-Rand-Integral, RMS(K_H′)=Θ(√H), nullstellenfreies W(s) &amp; Theta-Möbius-Inversion · PNT klassisch bewiesen; RH, T_*, B_w &amp; Boundary-Layer bleiben offen · <a href="https://github.com/error-wtf/beweise/blob/059aa19c22c7f1c46940f4d70a3362d70453828e/docs/rh-green-v7/README.md">Bericht</a></div>
+<div class="callout" lang="de"><strong><a href="green-v6.html">Green-Labor · Revision 6</a></strong> · Exakte-Theta-Ränder-No-Go (θ̃_R = θ_R für |t| ≥ 2R), C<sup>∞</sup> vs C<sup>ω</sup>, Möbius-Rotations-No-Go &amp; gekoppelter Trapez-Kern · PNT klassisch bewiesen; RH, T_* &amp; A11-DIRECT bleiben offen · <a href="https://github.com/error-wtf/beweise/blob/be9a3409689816090059a0d6efdedb5aded143e8/docs/rh-green-v6/README.md">Bericht</a></div>
+<div class="callout" lang="de"><strong><a href="green-v4.html">Green-Labor · Revision 4</a></strong> · Arithmetic separation near 20π · RH remains open · <a href="https://github.com/error-wtf/beweise/blob/a068da608dca95c78b9f27b8c6115f35a7fe7d8f/docs/rh-green-v4/README.md">Bericht</a></div>
+<header class="hero">
+<div>
+<span class="eyebrow">Consolidated RH Status · Updated 28 December 2026 (Historical Green/Volterra Audit Archived Below)</span>
+<h1>Riemann–Zeta<br>
+<span class="gradient-text">proof candidate</span>
+</h1>
+<p class="lead"><strong>Riemann Hypothesis — Formal Hybrid Proof Available. Independent Casu–Casu PTATG Proof Pending Arithmetic Closure.</strong> Human research authors: <strong>Carmen Casu &amp; Lino Philipp Casu</strong>. Below, the compiled hybrid proof (<code>HybridB4.<wbr>hybrid_riemannHypothesis</code>, external arithmetic dependencies), the verified standalone route awaiting <code>hprod</code> (<code>A11-DIRECT × B1–B14 × PTATG I–XXXVIII</code>), and the archived Green/Volterra candidate (where reflection reverses the left derivative) are kept cleanly separated. See also <a href="provenance.html">Scientific Provenance &amp; Human Authorship</a>.</p>
+<div class="rh-status">
+<span class="proved">HYBRID RH (EXT. DEPS) · 71/268 NANODA</span>
+<span class="review">STANDALONE hprod: OPEN · REVIEW: PENDING</span>
+</div>
+<div class="actions">
+<a class="button primary" href="#rh-unified-overview">Unified RH Overview ↓</a>
+<a class="button" href="ptatg-unified-closure.html">Unified A11 Bridge →</a>
+<a class="button" href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII →</a>
+<a class="button" href="proofs.html#semantic-audit">A–F Audit (268 Thm.) →</a>
+<a class="button" href="assets/media/ssz-audit.html#green">Explore the counterexample (DE)</a>
+<a class="button" href="assets/docs/RH_AUDIT_V3.pdf">Revision 3 (PDF, DE)</a>
+<a class="button" href="assets/docs/RH_AUDIT_V4.pdf">Revision 4 (PDF, DE)</a>
+<a class="button" href="https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite" target="_blank" rel="noopener">Open source repository</a>
+<a class="button" href="#visuals">Explore visualisations</a>
+</div>
+</div>
+<div class="hero-orbit" aria-label="Animated conceptual Xi proof orbit">
+<span class="orbit-core">Ξ</span>
+</div>
+</header>
+<div class="callout warning">
+<strong>Archived Green / Volterra Audit finding.</strong> With the unscaled series below, the Fourier integral equals Ξ/2. Its zeros are unchanged. The original interval calculation uses N where the Schur complement needs T=N/P. The revised estimate T≥27t on [0, 1/2] and a separate far bound restore positivity. Neither gives a global contradiction. Historical diagrams and the archived manuscript below show the original proposal.</div>
+<div class="callout tested rh-closure-note">
+<strong>Original matching argument:</strong> the current candidate uses the full two-sided Volterra identity
+\(u_-^\alpha(x)-u_+^\alpha(x)=e^{-i\alpha x}\Xi(\alpha)/2\). Therefore
+\(\Xi(\alpha)=0\) gives state matching for every \(x\), followed by the common ODE and reflected-origin calculation. The historical one-sided sine/trace diagnostic is retained only as a negative-control audit and is not a dependency of the canonical route.</div>
+<section id="rh-unified-overview" class="section v56-wrap" aria-labelledby="rh-unified-overview-title">
+<div class="section-head">
+<span class="rh-kicker">Consolidated Overview · 28 December 2026 · PTATG I–XXXVIII Frozen (No XXXIX+)</span>
+<h2 id="rh-unified-overview-title">Everything Verified, Everything Separated, and the Single Open Step</h2>
+<p class="lead">This overview separates the active standalone route (<code>A11-DIRECT × B1–B14 × PTATG I–XXXVIII</code>), the archived Green/Theta Volterra candidate documented further down on this page, the pre-existing <code>beweise@4db0b5a</code> formal base, and the strictly isolated Hybrid B4 path (<code>55e7c15</code>). No theorem count is conflated with an unconditional RH proof.</p>
+</div>
+<div class="v56-kpis">
+<div class="v56-kpi"><small>Dual-Nanoda Verified (Portal Suite)</small><strong>71 / 268</strong><small>Lean 4.35.0-rc4 modules / theorems · <code>0 sorry</code> · 0 RH-equiv. imports</small></div>
+<div class="v56-kpi"><small>Semantic Audit (Anti-Inflation)</small><strong>A=85 · F=12</strong><small><code>B=115 · C=32 · D=8 · E=16</code> · <a href="proofs.html#semantic-audit">Inspect all 268</a></small></div>
+<div class="v56-kpi"><small>Direct A11 × B13 Vaughan Bridge</small><strong>|K<sub>*</sub>(h)| ≤ 3h</strong><small><code>Var(G<sub>*</sub>)=3</code> · residual <code>6.42×10⁻¹⁷</code> (<code>X=1024</code>) · rem <code>12√C X<sup>−1/2+ε</sup></code></small></div>
+<div class="v56-kpi"><small>Parity Gain &amp; Uncond. σ=1</small><strong>+1 Decay Rate</strong><small><code>bg_int = −1.08×10⁻¹³</code> · <code>7.39×</code> at <code>t=5.5</code> · <code>lim<sub>U→∞</sub>‖R<sub>U</sub>‖₂=0</code></small></div>
+</div>
+<div class="v56-card">
+<h3>Why <code>OPEN</code> Appears — Hybrid Proof Available vs. Standalone Producer Pending</h3>
+<p class="v56-note">The <code>OPEN</code> marker does <strong>not</strong> come from any failed Lean or Dual-Nanoda verification (all <strong>71 modules / 268 theorems</strong> pass Dual-Nanoda identically with <code>0 sorry</code>). In <a href="data/ptatg-unified/PTATGStandaloneRiemannHypothesis.lean"><code>PTATGStandaloneRiemannHypothesis.lean</code></a>, <code>unified_standalone_rh_remains_open</code> simply checks the status ledger via <code>decide</code> — recording that the standalone route still lacks an unconditional proof of <code>hprod</code>. It does <em>not</em> imply that RH is unsolvable or that existing verified theorems are flawed.</p>
+<div class="v56-grid-2">
+<div class="v56-alert ok">
+<strong>Formal Hybrid Proof (Compiled, External Dependencies):</strong>
+<span class="v56-callout-code">HybridB4.hybrid_riemannHypothesis : RiemannHypothesis</span>
+<small>Source: <a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/docs/rh-green-v11-b4/hybrid/HybridAdapter18480.lean"><code>HybridAdapter18480.lean</code></a> (<code>beweise@4db0b5a</code>, <code>grh-compact@72fead1</code>). Targets Mathlib’s actual <code>RiemannHypothesis</code> using external <code>eventually_primeError_le_rpow</code> &amp; <code>entireL_ne_zero_of_primeError_le</code> (not <code>New.grh</code>). Axioms: <code>[propext, Classical.choice, Quot.sound]</code> (<code>visited=207729</code>, <code>BAD=0</code>). External <code>leanchecker</code> replay on <code>grh-compact</code>: <code>NOT RUN</code>; peer review: <code>PENDING</code>.</small>
+</div>
+<div class="v56-alert warn">
+<strong>Independent Casu–Casu Route (Awaiting <code>hprod</code>):</strong>
+<span class="v56-callout-code">riemannHypothesis_of_elem_producer<br>  (hprod : ∀ ε ∈ (0, ½), ∃ C, ∀ X ≥ 1, −C·X<sup>−½+ε</sup> ≤ elemT X)<br>  : RiemannHypothesis</span>
+<small>Source: <a href="https://github.com/error-wtf/beweise/blob/4db0b5a2d411caa31fa600fc7255669efae5cb5d/forschung/abdeckung/dossiers/beweisversuche/RH_A11/A11DirectClosure.lean"><code>A11DirectClosure.lean</code></a> (<code>beweise@4db0b5a</code>). The entire analytic consumer is compiled; only the standalone arithmetic producer <code>hprod</code> (without external prime-error bounds) remains <code>OPEN</code>.</small>
+</div>
+</div>
+<div class="v56-table-wrap">
+<table class="v56-table">
+<thead><tr><th>Research Component</th><th>Accurate Status</th><th>Exact Basis</th></tr></thead>
+<tbody>
+<tr><td>71 Lean modules</td><td><span class="v56-pill ok">VERIFIED</span></td><td>Lean 4.35.0-rc4, <code>-DwarningAsError=true</code>, <code>leanchecker</code>, <code>0 sorry</code></td></tr>
+<tr><td>268 theorems</td><td><span class="v56-pill ok">DUAL-NANODA VERIFIED</span></td><td>Identical stdout across both <code>nanoda_bin</code> binaries; 0 RH-equiv. imports</td></tr>
+<tr><td><code>A11-DIRECT</code></td><td><span class="v56-pill ok">FORMALIZED</span></td><td><code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code></td></tr>
+<tr><td><code>PTATG I–XXXVIII</code></td><td><span class="v56-pill info">CONSOLIDATED</span></td><td>Frozen complete formulation (no XXXIX+)</td></tr>
+<tr><td><code>Unified A11 × B1–B14</code></td><td><span class="v56-pill info">VERIFIED WITH EXPLICIT HYPOTHESES</span></td><td>Vaughan, Volterra <code>k*g=h</code>, Mertens, parity <code>+1</code>, source nonvanishing</td></tr>
+<tr><td>Casu–Casu Hybrid-RH</td><td><span class="v56-pill ok">FORMAL PROOF WITH EXTERNAL DEPENDENCIES</span></td><td><code>HybridB4.<wbr>hybrid_riemannHypothesis</code> (<code>55e7c15</code> / <code>72fead1</code>)</td></tr>
+<tr><td>Independent arithmetic producer (<code>hprod</code>)</td><td><span class="v56-pill bad">OPEN</span></td><td>Unconditional core-pair / <code>elemT</code> bound without external prime-error input</td></tr>
+<tr><td>Fully independent Casu–Casu RH</td><td><span class="v56-pill bad">OPEN</span></td><td>Follows immediately from <code>A11-DIRECT</code> once <code>hprod</code> is proved</td></tr>
+<tr><td>Independent scientific peer review</td><td><span class="v56-pill warn">PENDING</span></td><td>External mathematical refereeing &amp; <code>grh-compact</code> <code>leanchecker</code> replay</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="v56-card">
+<h3>1. Strict Separation of the Four RH Research Routes</h3>
+<div class="v56-table-wrap">
+<table class="v56-table">
+<thead><tr><th>Route</th><th>Repository / Entry Page</th><th>Verification Scope</th><th>RH Status</th></tr></thead>
+<tbody>
+<tr><td><strong>Active Standalone Route:</strong><br><code>A11-DIRECT × B1–B14 × PTATG I–XXXVIII</code></td><td><a href="ptatg-unified-closure.html"><code>ptatg-unified-closure.html</code></a> · <a href="ptatg-xxxiv-xxxviii.html"><code>ptatg-xxxiv-xxxviii.html</code></a> · commit <code>43eb118</code></td><td>71 Lean modules / 268 Dual-Nanoda theorems (<code>A=85, B=115, C=32, D=8, E=16, F=12</code>); Vaughan, Volterra <code>k*g=h</code>, Mertens conv., parity <code>+1</code>, source nonvanishing, Liouville &amp; prime-tensor lattice <code>|S<sub>X</sub>|≤L<sub>Q</sub>≤L<sub>P</sub>≤L<sub>0</sub></code></td><td><span class="v56-pill bad">STANDALONE OPEN</span><br>Needs <code>hprod</code> / <code><b>C</b><sub>X</sub></code> bound</td></tr>
+<tr><td><strong>Existing <code>beweise@4db0b5a</code> Foundation</strong><br>(reused, not re-derived)</td><td><a href="sektoren.html"><code>sektoren.html</code> (B11–B13)</a> · <a href="ptatg-scale.html"><code>ptatg-scale.html</code> (B14)</a> · <code>RH_A11/</code></td><td><code>riemannHypothesis_of_elem_producer</code>, <code>elemT_eq_second_diff_mertensHarm</code>, <code>|K<sub>*</sub>(y)|≤4y</code>, B11–B13 (58 Lean thm.), B14 critical scale transfer</td><td><span class="v56-pill info">CONSUMER READY</span><br>Awaiting unconditional producer</td></tr>
+<tr><td><strong>Archived Green / Theta Volterra Candidate</strong><br>(full text &amp; labs below)</td><td>This page (<a href="#map">#map</a> … <a href="#canonical-manuscript">#canonical-manuscript</a>) · <a href="green-v4.html">V4</a>–<a href="arithmetic-curvature.html">V7</a></td><td>Canonical manuscript frozen; V3/V4 audit found reflection reverses the left derivative; equal positive energies yield no global contradiction</td><td><span class="v56-pill warn">ARCHIVED · OPEN</span><br>Historical audit record</td></tr>
+<tr><td><strong>Separate Hybrid B4 Path</strong><br>(strictly isolated)</td><td><code>beweise@4db0b5a</code> · <code>HybridAdapter18480.lean</code> (<code>55e7c15</code> / <code>72fead1</code>)</td><td>Connects to external <code>eventually_primeError_le_rpow</code>; <strong>not</strong> imported by any standalone PTATG module</td><td><span class="v56-pill info">SEPARATE HYBRID</span><br>Not a standalone Casu–Casu proof</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="v56-card">
+<h3>2. Complete PTATG I–XXXVIII &amp; Unified A11 Bridge Verification Matrix</h3>
+<div class="v56-table-wrap">
+<table class="v56-table">
+<thead><tr><th>Module / Stage</th><th>Page &amp; Lean Artifact</th><th>Verified Result (0 Fitted Params)</th><th>Dual-Nanoda Receipt</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>V37–V55</strong><br>SSZ + PTATG foundations</td><td><a href="v50.html"><code>v50.html</code></a> · <a href="v55.html"><code>v55.html</code></a></td><td>14 modules / 54 thm. (action obstructions, 2PN, scale, raw data, Haar barrier)</td><td class="v56-mono">c92fafc6…bdd6 / a00aa189…45cd</td><td><span class="v56-pill ok">Verified</span></td></tr>
+<tr><td><strong>V56–V70 &amp; PTATG IX–X</strong><br>Primitive correlation</td><td><a href="v56-v60.html"><code>v56-v60.html</code></a> · <a href="v60.html"><code>v60.html</code></a></td><td>36 modules / 98 thm. (coprime Euler factor, Mellin transfer, relational bridge)</td><td class="v56-mono">463200c8…18d09</td><td><span class="v56-pill ok">Verified</span></td></tr>
+<tr><td><strong>PTATG XI–XXXII</strong><br>Causal η-Volterra</td><td><a href="ptatg-xi-xxxii.html"><code>ptatg-xi-xxxii.html</code></a></td><td>5 modules / 34 thm. (<code>max|k*g−h|=4.04×10⁻¹⁴</code>, 50-dps Laplace <code>1.34×10⁻⁵¹</code>)</td><td class="v56-mono">ce15ff45…7b714</td><td><span class="v56-pill ok">Verified</span></td></tr>
+<tr><td><strong>PTATG XXXIII</strong><br>Signed delay equation</td><td><a href="ptatg-xxxiii.html"><code>ptatg-xxxiii.html</code></a></td><td>1 module / 8 thm. (<code>max_delay_err=8.11×10⁻¹⁴</code>, <code>MeasureTheory</code> CS)</td><td class="v56-mono">725382c9…9a00</td><td><span class="v56-pill ok">Verified</span></td></tr>
+<tr><td><strong>PTATG XXXIV–XXXVIII</strong><br>Final frozen architecture</td><td><a href="ptatg-xxxiv-xxxviii.html"><code>ptatg-xxxiv-xxxviii.html</code></a></td><td>4 modules / 19 thm. (<code>r=0.7286472</code>, <code>C<sub>r</sub>=19.44421</code>, <code>T<sub>crit</sub>(0.65)=1.6482</code>, FTC <code>1.37×10⁻¹²</code>, comm. <code>2.24×10⁻¹³</code>)</td><td class="v56-mono">19b59bb1…fb49<br>stdout d5f54254…ebe4</td><td><span class="v56-pill ok">Verified</span></td></tr>
+<tr><td><strong>Unified A11 × B1–B14 Bridge</strong><br>10 consolidated modules</td><td><a href="ptatg-unified-closure.html"><code>ptatg-unified-closure.html</code></a></td><td>10 modules / 36 thm. (<code>Var(G<sub>*</sub>)=3</code>, <code>12√C=16.4317</code>, <code>(1,2,3,4,3,2,1)</code> <code>1.94×10⁻¹⁶</code>, <code><b>a</b>*<b>m</b>=δ₀−δ<sub>ln 2</sub></code>, <code>k*g=h</code>, Mertens <code>1.50×10⁻¹⁵</code>, uncond. <code>σ=1</code>, parity IBP <code>1.02×10⁻¹³</code>, <code>1−2<sup>1−ρ</sup>≠0</code>)</td><td class="v56-mono">d9a633e5…899f<br>stdout 6599d2d8…6bf</td><td><span class="v56-pill ok">Verified</span></td></tr>
+<tr><td><strong>Single Open Step</strong><br>Core-pair / boundary producer</td><td><code>PTATGStandaloneRiemannHypothesis.lean</code></td><td>All weighted energies (B14), Sobolev norms, and boundary stability follow once this one bound holds</td><td class="v56-mono">decide: openUnconditional</td><td><span class="v56-pill bad">OPEN</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="v56-alert">
+<strong>Exact Single Remaining Mathematical Obligation (No XXXIX+ Reformulations):</strong><br>
+<span class="v56-callout-code">∑<sub>(d,e) ∈ <b>C</b><sub>X</sub></sub> (μ(d) μ(e) / (d·e)) · K<sub>*</sub>(d·e / X) ≤ C′<sub>ε</sub> · X<sup>−1/2 + ε</sup> &nbsp;&nbsp;(∀ ε ∈ (0, ½),&nbsp; <b>C</b><sub>X</sub> = { (d,e) : D &lt; d,e ≤ H,&nbsp; max(d,e)/gcd(d,e) &gt; Q },&nbsp; D = Q = ⌊X<sup>ε</sup>⌋)</span>
+<p class="v56-note">Once proved unconditionally without RH or an equivalent prime-counting bound, <code>elemT_producer_of_core_pair_bound</code> feeds <code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code> (<code>beweise@4db0b5a</code>) directly to Mathlib’s <code>RiemannHypothesis</code>, with Sobolev regularity <code>f<sub>σ</sub> ∈ H<sup>k</sup>(ℝ)</code> and uniform boundary stability <code>sup<sub>U</sub>‖R<sub>U</sub>‖₂ &lt; ∞</code> following automatically. Note: the illustrative hypothetical mode (<code>ρ = 0.70 + 14.1347i</code>, <code>|b̂<sub>σ</sub>| = 28.8888</code>) makes <strong>no</strong> claim that any off-axis zero exists.</p>
+</div>
+</div>
+<div class="v56-toc">
+<a href="ptatg-unified-closure.html"><strong>Unified A11 × B1–B14 Bridge →</strong></a>
+<a href="ptatg-xxxiv-xxxviii.html">PTATG XXXIV–XXXVIII →</a>
+<a href="ptatg-xxxiii.html">PTATG XXXIII →</a>
+<a href="ptatg-xi-xxxii.html">PTATG XI–XXXII →</a>
+<a href="ptatg-scale.html">B14 Critical Scale →</a>
+<a href="sektoren.html">B11–B13 Sectors →</a>
+<a href="proofs.html#semantic-audit">Full A–F Audit (268 Thm.) →</a>
+<a href="grand-audit.html">Grand Audit →</a>
+</div>
+</section>
+<section class="rh-review-call" id="reviewer-call">
+<span class="rh-kicker">Reviewer call · try to break the candidate</span>
+<h2>Independent mathematical review is invited</h2>
+<p>Readers with expertise in analytic number theory, Volterra integral equations, first-order Green identities, or computer-assisted proof are invited to re-derive the argument and report any gap. In particular, check the Mellin/Fourier normalization, the two improper tails, the reflected matrix signs, the outward normals, the endpoint quantifiers, and the exact scope of the Arb/Sturm certificates.</p>
+<p><strong>Important terminology:</strong> the old one-sided cosine/sine trace diagnostic is a deliberately retained negative control. The canonical route instead subtracts the two genuine Volterra tails and uses (u_-^\alpha-u_+^\alpha=e^{-i\alpha x}\Xi(\alpha)/2). It must not be quoted as an additional one-sided trace theorem.</p>
+<p><a class="button" href="assets/docs/RH_PROOF_CANDIDATE_REVIEW_GUIDE.md">Open the adversarial review guide</a> <a class="button" href="assets/docs/RH_TRACE_CLOSURE_EXPLANATION.md">Read the trace clarification</a> <a class="button" href="https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/issues" target="_blank" rel="noopener">Report a mathematical issue ↗</a></p>
+</section>
+<section class="section rh-hero-visual" id="zeta-grid-map">
+<div class="section-head"><span class="rh-kicker">00 · analytic continuation geometry</span><h2>The complete ζ-grid map</h2><p class="lead">This is the reference-style visualization: horizontal and vertical lines in the source (s)-plane are mapped through the analytically continued (w=zeta(s)). It is distinct from the finite Dirichlet-term construction below. The geometry is precomputed for the GIF; the embedded canvas provides the same map with density, quality, speed, pause, rebuild, download, and fullscreen controls.</p></div>
+<div class="rh-grid-embed"><iframe src="assets/media/zeta_grid_map_animated.html" title="Interactive analytic continuation zeta grid map" loading="eager"></iframe></div>
+<p class="rh-source">The mapped curves are split only at the pole and genuine viewport jumps; no artificial straight chords, rays, or cropped partial-sum path are used. This is a high-resolution explanatory visualization, not a zero certificate.</p>
+</section>
+<nav class="rh-toc" aria-label="Riemann proof sections">
+<a href="#map">Map</a>
+<a href="#definitions">Definitions</a>
+<a href="#volterra">Volterra</a>
+<a href="#residues">Matrices</a>
+<a href="#endpoints">Endpoints</a>
+<a href="#green">Green identity</a>
+<a href="#contradiction">Sign audit</a>
+<a href="#rh-bridge">RH bridge</a>
+</nav>
+<section id="map" class="section">
+<div class="section-head">
+<span class="rh-kicker">01 · the dependency map</span>
+<h2>What the candidate tries to prove</h2>
+<p class="lead">The argument is a chain of implications. A reviewer can click any step to isolate the exact mathematical obligation rather than treating a test result as a proof.</p>
+</div>
+<div class="rh-flow" aria-label="Animated proof dependency flow">
+<div class="node active">
+<strong>θ &gt; 0</strong>
+<small>source</small>
+</div>
+<span class="arrow">→</span>
+<div class="node">
+<strong>u±</strong>
+<small>Volterra</small>
+</div>
+<span class="arrow">→</span>
+<div class="node">
+<strong>H± &gt; 0</strong>
+<small>Lyapunov</small>
+</div>
+<span class="arrow">→</span>
+<div class="node">
+<strong>M∞ = 0</strong>
+<small>endpoints</small>
+</div>
+<span class="arrow">→</span>
+<div class="node">
+<strong>E₋ = E₊</strong>
+<small>open step</small>
+</div>
+</div>
+<div class="grid grid-3">
+<article class="card">
+<h3>Analytic layer</h3>
+<p>Weighted Gaussian tails, differentiation under the integral, convex-tail estimates, and the improper Green limit.</p>
+</article>
+<article class="card">
+<h3>Algebraic layer</h3>
+<p>Exact \(2\times2\) residual identities, reflection, Schur complements and symbolic formula matching.</p>
+</article>
+<article class="card">
+<h3>Computer-assisted layer</h3>
+<p>Outward-rounded Arb bounds, compact interval coverage, far-field majorants and exact Sturm certificates.</p>
+</article>
+</div>
+</section>
+<section id="definitions" class="section">
+<div class="section-head">
+<span class="rh-kicker">02 · notation and normalisation</span>
+<h2>The objects are fixed before the argument starts</h2>
+<p>Use \(\alpha=\xi+i\beta\), with \(\xi\in\mathbb R\), \(0<\beta<\tfrac12\), and \(s=\tfrac12+i\alpha=\tfrac12-\beta+i\xi\). The symbol \(\xi(s)\) denotes the completed zeta function; \(\Xi(\alpha):=\xi(\tfrac12+i\alpha)\) denotes its spectral reparametrisation.</p>
+</div>
+<div class="rh-equation">\[ \xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s),\qquad \Xi(\alpha)=\xi\!\left(\frac12+i\alpha\right). \]</div>
+<div class="grid grid-2">
+<article class="card">
+<h3>Positive profile</h3>
+<p>Let \(\theta:\mathbb R\to(0,\infty)\) be the canonical even theta profile in the Zeta repository and set \(\Phi=-\log\theta\). Define \(P=\Phi''\) and \(T=(2\Phi'\Phi''-\Phi''')/\Phi''\).</p>
+</article>
+<article class="card">
+<h3>What is and is not claimed</h3>
+<p>Certified \(P>0\), \(T\)-margins and matrix residues are internal repository claims. They do not replace independent review of the source transform or the functional-analytic domain assumptions.</p>
+</article>
+</div>
+</section>
+<section id="visuals" class="section">
+<div class="section-head">
+<span class="rh-kicker">V1 · interactive visual laboratory</span>
+<h2>Watch the proof’s quantitative backbone</h2>
+<p>These are explanatory canvases computed from the displayed formulas. They are not additional numerical evidence.</p>
+<div class="rh-animation-toolbar">
+<button class="button" id="rh-labs-play" type="button" aria-pressed="true">⏸ Pause visual labs</button>
+<span id="rh-labs-status" role="status">Animation is sweeping the displayed probe parameters.</span>
+</div>
+<p class="rh-source">Every canvas below is animated. Moving any slider pauses the shared sweep so the chosen value remains fixed; the button resumes it. Reduced-motion preferences start these sweeps paused.</p>
+</div>
+<div class="rh-visual">
+<div class="rh-visual-grid">
+<div class="rh-controls">
+<label>Source-shape β probe <output id="rh-beta-out">0.25</output>
+<input id="rh-beta" type="range" min=".01" max=".49" step=".01" value=".25">
+</label>
+<p class="rh-source">The gold curve illustrates the rapidly decaying positive Gaussian source; the dashed line shows a weighted-decay reference.</p>
+<div class="callout">Why this matters: absolute convergence lets both Volterra integrals be actual \(C^1\) functions, not formal symbols.</div>
+</div>
+<canvas id="rh-theta-canvas" class="rh-canvas" aria-label="Positive rapidly decaying theta source visualisation">
+</canvas>
+<div class="visual-explanation"><h3>What the positive-source plot means</h3><p>The gold curve is a schematic of the positive Gaussian theta source \(\theta(x)\); the dashed curve shows how multiplying by an admissible weight \(e^{|\beta|x}\) still leaves rapid decay. This is why the two Volterra integrals converge absolutely. It is not a sampled proof of the infinite theta series: the rigorous statement comes from the analytic majorant and its declared domain \(|\beta|<1/2\).</p></div>
+</div>
+</div>
+<div class="rh-visual rh-visual-wide audit-gap">
+<div class="rh-visual-grid">
+<div class="rh-controls">
+<label>β in endpoint bound <output id="rh-decay-beta-out">0.25</output>
+<input id="rh-decay-beta" type="range" min=".01" max=".49" step=".01" value=".25">
+</label>
+<label>fixed |α| <output id="rh-alpha-out">3.0</output>
+<input id="rh-alpha" type="range" min="0" max="30" step=".1" value="3">
+</label>
+<div class="result">
+<div>
+<small>certified-style Cα,β</small>
+<strong id="rh-C-out">—</strong>
+</div>
+<div>
+<small>decay exponent</small>
+<strong>2β</strong>
+</div>
+</div>
+<p class="rh-source">For every fixed finite \(|\alpha|\), the curve tends to zero because \(e^{-2\beta R}\to0\). Setting β=0 is deliberately excluded.</p>
+</div>
+<canvas id="rh-decay-canvas" class="rh-canvas" aria-label="Endpoint exponential decay bound visualisation">
+</canvas>
+<div class="visual-explanation"><h3>What the endpoint-flux plot means</h3><p>The envelope is \(C_{\alpha,\beta}e^{-2\beta R}\). The prefactor records a finite state-size bound; the slope \(2\beta\) comes from the imaginary part of \(\alpha\). Larger finite \(|\alpha|\) raises the prefactor but does not change the limit. At \(\beta=0\), the exponential no longer decays, so this argument deliberately does not cover the critical line.</p></div>
+</div>
+</div>
+<div class="rh-visual rh-visual-wide audit-gap">
+<div class="rh-visual-grid">
+<div class="rh-controls">
+<label>β matrix margin <output id="rh-matrix-beta-out">0.25</output>
+<input id="rh-matrix-beta" type="range" min=".02" max=".49" step=".01" value=".25">
+</label>
+<label>correction k <output id="rh-matrix-k-out">0.10</output>
+<input id="rh-matrix-k" type="range" min="-.2" max=".8" step=".01" value=".1">
+</label>
+<div class="result">
+<div>
+<small>illustrative Gβ</small>
+<strong id="rh-g-out">—</strong>
+</div>
+<div>
+<small>top-left 2β</small>
+<strong>positive</strong>
+</div>
+</div>
+<p class="rh-source">The green cells indicate the Schur-positivity mechanism; the exact repository value of \(G_\beta\) is supplied by certified profile and Sturm artefacts.</p>
+</div>
+<canvas id="rh-matrix-canvas" class="rh-canvas" aria-label="Lyapunov residual matrix positivity visualisation">
+</canvas>
+<div class="visual-explanation"><h3>What the Schur-margin plot means</h3><p>The cells show the Hermitian residual after its positive exponential factor is removed: the leading entry \(2\beta\), the conjugate correction entries \(\pm i k_\beta\), and the lower-right profile term. The decisive test is the Schur complement \(G_\beta=(1+k_\beta)(T-4\beta)+k_\beta'-\Phi''k_\beta^2/(2\beta)\), not the lower-right cell alone. Green indicates a positive illustrative toy margin; exact positivity is supplied by the symbolic identity and Sturm certificate.</p></div>
+</div>
+</div>
+<div class="rh-visual audit-gap"><div class="rh-visual-grid"><div class="rh-controls"><label>Candidate \(\alpha\) real part <output id="rh-plane-x-out">0.0</output><input id="rh-plane-x" type="range" min="-8" max="8" step=".1" value="0"></label><label>Candidate \(\beta\) <output id="rh-plane-beta-out">0.25</output><input id="rh-plane-beta" type="range" min="-.49" max=".49" step=".01" value=".25"></label><p class="rh-source">The complex-plane view separates the forbidden open half-strips from the critical line. It is a schematic map, not a zero computation.</p><div class="result"><div><small>mapped \(\Re s\)</small><strong id="rh-plane-s-out">0.25</strong></div><div><small>status</small><strong id="rh-plane-status-out">tested half-strip</strong></div></div></div><canvas id="rh-plane-canvas" class="rh-canvas" aria-label="Interactive alpha and s parameter map"></canvas><div class="visual-explanation"><h3>How to read the parameter map</h3><p>The horizontal coordinate is \(\xi=\Re\alpha\); the vertical coordinate is \(\beta=\Im\alpha\), and the mapped zeta parameter has \(\Re s=\tfrac12-\beta\). The shaded open half-strips are the regions addressed by the Weyl contradiction, while \(\beta=0\) is the critical line and is not excluded by endpoint decay. Moving either slider changes only the displayed parameter point; it does not locate or certify a zero.</p></div></div></div>
+</section>
+<section id="zeta-live" class="section">
+<div class="section-head"><span class="rh-kicker">V2 · live zeta explorer</span><h2>Watch a finite approximation to \(\zeta(\sigma+it)\)</h2><p>This live plot evaluates the alternating Dirichlet approximation \(\eta(s)=\sum_{n=1}^{N}(-1)^{n-1}n^{-s}\) and displays \(\zeta(s)\approx\eta(s)/(1-2^{1-s})\). It is an illustration: truncation and finite precision are not a proof or a zero certificate.</p></div>
+<div class="rh-visual"><div class="rh-visual-grid"><div class="rh-controls"><label>Centre \(t\) <output id="rh-zeta-t-out">14.1</output><input id="rh-zeta-t" type="range" min="0" max="60" step=".1" value="14.1"></label><label>Real part \(\sigma\) <output id="rh-zeta-sigma-out">0.50</output><input id="rh-zeta-sigma" type="range" min=".2" max="1.2" step=".01" value=".5"></label><label>Terms \(N\) <output id="rh-zeta-n-out">160</output><input id="rh-zeta-n" type="range" min="30" max="500" step="10" value="160"></label><button class="button" id="rh-zeta-play" type="button" aria-pressed="false">▶ Animate t</button><div class="result"><div><small>live \(|\zeta|\) proxy</small><strong id="rh-zeta-value-out">—</strong></div><div><small>interpretation</small><strong id="rh-zeta-status-out">finite sample</strong></div></div><p class="rh-source">Gold is \(\Re\zeta\), blue is \(\Im\zeta\), and the marker is the current sample. Use the zero guide only as visual orientation.</p></div><canvas id="rh-zeta-canvas" class="rh-canvas" aria-label="Animated finite approximation to the Riemann zeta function"></canvas><div class="visual-explanation"><h3>What the live zeta explorer means</h3><p>The plotted curves are the real and imaginary parts of a finite alternating eta approximation, converted with \(\zeta(s)\approx\eta(s)/(1-2^{1-s})\). Increasing \(N\) changes truncation error; changing \(\sigma\) changes both term amplitudes and the validity of the numerical proxy. This display can reveal oscillatory structure and near-zero samples, but it is neither the analytically continued function at arbitrary precision nor a zero certificate.</p></div></div></div>
+</section>
+<section id="dirichlet-series" class="section">
+<div class="section-head"><span class="rh-kicker">V3 · the classical Dirichlet series</span><h2>The familiar definition of \(\zeta(s)\)</h2><p>For \(\Re s=\sigma>1\), the Riemann zeta function is defined by the absolutely convergent Dirichlet series below. In the critical strip \(0<\sigma<1\), this series is not itself convergent; analytic continuation or the alternating eta relation is required.</p></div>
+<div class="grid grid-2">
+<article class="card"><h3>Dirichlet series</h3><div class="rh-equation">\[\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},\qquad s=\sigma+it,\qquad \sigma>1.\]</div><p>Writing \(n^{-s}=n^{-\sigma}e^{-it\log n}\) shows that each term has magnitude \(n^{-\sigma}\) and rotates by the phase \(-t\log n\). Absolute convergence follows from the \(p\)-series \(\sum n^{-\sigma}\).</p></article>
+<article class="card"><h3>Finite partial sum and continuation</h3><div class="rh-equation">\[S_N(s)=\sum_{n=1}^{N}n^{-s},\qquad \eta(s)=\sum_{n=1}^{\infty}(-1)^{n-1}n^{-s},\qquad \zeta(s)=\frac{\eta(s)}{1-2^{1-s}}.\]</div><p>The live explorer uses finite \(S_N\) or eta samples only as visual approximations. The last identity supplies continuation away from the zeros of its denominator; it does not turn a finite plot into a proof of a zero.</p></article>
+</div>
+<div class="callout"><strong>Domain warning:</strong> at \(\sigma\le1\), do not silently present the raw Dirichlet partial sums as the value of \(\zeta(s)\). The proof candidate uses the completed \(\xi(s)\), the theta transform, and rigorously bounded Volterra tails; this panel explains the classical series and its exact domain.</div>
+<div class="rh-visual rh-visual-wide audit-gap"><div class="section-head"><span class="rh-kicker">V4 · prime-frequency spectrum</span><h3>Watch prime and composite logarithmic frequencies assemble</h3><p>The animated spectrum draws \(\omega_n=\log n\) with amplitude \(n^{-\sigma}\). Prime indices are highlighted; composite frequencies are exact non-negative integer combinations of the prime-log generators through unique factorisation.</p></div><canvas id="rh-frequency-canvas" class="rh-canvas" aria-label="Animated prime and composite logarithmic Dirichlet frequencies"></canvas><div class="visual-explanation"><h3>How to read the frequency spectrum</h3><p>The upper band shows the magnitude \(n^{-\sigma}\); the lower band places the same term at frequency \(\omega_n=\log n\). Prime-labelled points are generators, while a composite \(n=\prod p^{v_p(n)}\) has \(\log n=\sum v_p(n)\log p\). The reveal animation is finite and pedagogical; it demonstrates the exact factorisation relation without asserting a common period or any RH consequence.</p></div><p class="rh-source">This is a native theme-aware canvas. It redraws its background, axes, text, prime bars and composite bars for the selected light or dark palette. The repository GIF remains a reproducible standalone companion, not a proof dependency.</p></div>
+<div class="rh-visual rh-visual-wide"><div class="section-head"><span class="rh-kicker">V5 · prime phase recurrence</span><h3>Watch the first prime phases move on a torus projection</h3><p>The two-dimensional projection tracks \((t\log 2,t\log 3)\bmod 2\pi\). The score also includes \(\log 5\), so near-returns are approximate recurrences, never a claim of a common exact period.</p></div><canvas id="rh-phase-canvas" class="rh-canvas" aria-label="Animated prime phase torus projection"></canvas><div class="visual-explanation"><h3>How to read the phase recurrence</h3><p>Each point is the pair of wrapped phases \((t\log 2,t\log 3)\bmod 2\pi\); crossing a boundary is a torus wrap, not a discontinuity in the underlying phase. The displayed return score also tests \(e^{-it\log 5}\), so a visually close point is only an approximate recurrence. There is no finite exact common period because unique factorisation makes the prime logarithms rationally independent.</p></div><p class="rh-source">This is a finite geometric visualisation of the logarithmic prime-frequency basis. It is follow-up research and is not a dependency of the proof candidate.</p></div>
+</section>
+<section id="volterra" class="section">
+<div class="section-head">
+<span class="rh-kicker">03 · Volterra solutions</span>
+<h2>From the positive source to two canonical tails</h2>
+</div>
+<div class="rh-equation">\[ u_-^\alpha(x)=e^{-i\alpha x}\int_{-\infty}^{x}e^{i\alpha y}\theta(y)\,dy,\qquad u_+^\alpha(x)=-e^{-i\alpha x}\int_{x}^{\infty}e^{i\alpha y}\theta(y)\,dy. \]</div>
+<div class="grid grid-2">
+<article class="card">
+<h3>Differentiation</h3>
+<p>Absolute convergence and continuity of \(\theta\) justify differentiating the variable-bound integrals. Both satisfy \(u'_\pm+i\alpha u_\pm=\theta\).</p>
+</article>
+<article class="card">
+<h3>Difference identity</h3>
+<p>Subtracting the two integrals gives \(u_-^\alpha-u_+^\alpha=e^{-i\alpha x}\int_\mathbb R e^{i\alpha y}\theta(y)dy\). With the unscaled series this is \(e^{-i\alpha x}\Xi(\alpha)/2\).</p>
+</article>
+</div>
+<p class="callout tested">
+<strong>Zero matching:</strong> if \(\Xi(\alpha)=0\), the two scalar solutions coincide everywhere; the ODE then also matches their derivatives and the \(F\)-components.</p>
+<div class="proof-detail"><h3>Differentiation written out</h3><p>For the right tail, (I_+(x)=\int_x^\infty e^{i\alpha y}\theta(y)\,dy) has (I_+'(x)=-e^{i\alpha x}\theta(x)). Differentiating the prefactor and the variable limit gives (u_+'+i\alpha u_+=\theta). For the left tail, (I_-(x)=\int_{-\infty}^x e^{i\alpha y}\theta(y)\,dy) has (I_-'(x)=e^{i\alpha x}\theta(x)), giving the same equation. Absolute convergence makes both identities equalities of finite complex numbers.</p><p>Subtracting the two expressions uses the two half-lines, which cover \(\mathbb R\) and overlap only at the single point \(x\); that point does not affect the integral, so no boundary contribution is omitted.</p></div>
+</section>
+<section id="source-transform" class="section">
+<div class="section-head">
+<span class="rh-kicker">04 · the analytic starting point</span>
+<h2>The completed zeta function, its Xi form, and the source transform</h2>
+<p>The proof candidate starts from the completed zeta function, not from a numerical list of zeros. The completion removes the pole at (s=1), incorporates the gamma factor, and gives the functional equation a symmetric form.</p>
+</div>
+<div class="rh-equation">\[\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s),\qquad \Xi(\alpha)=\xi\!\left(\frac12+i\alpha\right).\]</div>
+<div class="grid grid-2">
+<article class="card"><h3>Fourier normalisation</h3><p>The displayed series gives \(\int_{\mathbb R}e^{i\alpha x}\theta(x)\,dx=\Xi(\alpha)/2\). If a different Fourier convention is used, an explicit nonzero factor must be carried through every matching statement; it may never be silently absorbed.</p><div class="rh-equation">\[\Xi(-\alpha)=\Xi(\alpha),\qquad \Xi(\alpha)=0\Longleftrightarrow \xi\!\left(\tfrac12+i\alpha\right)=0.\]</div></article>
+<article class="card"><h3>Positive source</h3><p>Set \(\theta(x)>0\) and \(\Phi(x)=-\log\theta(x)\). The canonical profile is even, so \(\Phi\) is even, \(\Phi'\) is odd and \(\Phi''\) is even. The revised bounds give \(\Phi''>0\) and the required \(T\)-margins on the compact and far domains.</p><div class="rh-equation">\[P=\Phi'',\qquad T=\frac{2\Phi'\Phi''-\Phi'''}{\Phi''}.\]</div></article>
+</div>
+<div class="proof-detail"><h3>Why the source is integrable</h3><p>For (x\ge0), the positive Gaussian representation gives a bound of the form \(\theta(x)\le C_\theta e^{-(2\pi-9/2)x}\). Evenness then yields \(e^{|\beta||x|}\theta(x)\in L^1(\mathbb R)\) whenever \(|\beta|<1/2\), because \(2\pi-9/2-|\beta|>0\). This is the analytic fact that turns both Volterra expressions into actual functions.</p><div class="rh-equation">\[\int_{\mathbb R}|e^{i\alpha x}\theta(x)|\,dx\le\frac{2C_\theta}{2\pi-\frac92-|\beta|}<\infty.\]</div></div>
+</section>
+<section id="derivation" class="section">
+<div class="section-head"><span class="rh-kicker">05 · derivation notebook</span><h2>Every algebraic transition is exposed</h2><p>Use the controls to reveal the exact next implication. The display is explanatory; the underlying proof remains the written chain below.</p></div>
+<div class="derivation-panel" data-derivation-panel>
+<div class="derivation-tabs" role="tablist"><button class="derivation-tab is-active" data-derivation="0">Source</button><button class="derivation-tab" data-derivation="1">ODE</button><button class="derivation-tab" data-derivation="2">Residue</button><button class="derivation-tab" data-derivation="3">Green</button><button class="derivation-tab" data-derivation="4">Matching</button></div>
+<div class="derivation-body"><span class="derivation-index">Step 1 / 5</span><h3 data-derivation-title>Positive source → finite weighted tails</h3><div class="rh-equation" data-derivation-equation>\[\theta>0,\quad e^{|\beta||x|}\theta\in L^1(\mathbb R).\]</div><p data-derivation-text>The Gaussian majorant supplies absolute convergence before any differential equation is differentiated.</p></div>
+</div>
+</section>
+<section id="residues" class="section">
+<div class="section-head">
+<span class="rh-kicker">06 · matrix identity</span>
+<h2>The certified scalars must be the actual Hermitian residues</h2>
+</div>
+<div class="rh-proof-step is-active">
+<div class="num">A</div>
+<div>
+<h3>Right system</h3>
+<p>With \(F=-i(u'+\Phi'u)\) and \(Y=(u,F)^\mathsf T\), the exported system is \(Y'=A_\alpha Y\), \(A_\alpha=\begin{pmatrix}-\Phi'&i\\-i\Phi''&-i\alpha\end{pmatrix}\).</p>
+<div class="rh-equation">\[H_+=J_+'+A_\alpha^*J_++J_+A_\alpha= e^{2\Phi-2\beta x}\operatorname{diag}\!\left(2\beta,\frac{2\Phi'\Phi''-\Phi'''}{(\Phi'')^2}\right).\]</div>
+</div>
+</div>
+<div class="rh-proof-step">
+<div class="num">B</div>
+<div>
+<h3>Reflected left system</h3>
+<p>For \(t=-x\) and \(Z=P_0Y(-t)\), \(P_0=\operatorname{diag}(1,-1)\), parity gives \(A_- =\begin{pmatrix}-p&i\\-iq&i\alpha\end{pmatrix}\), where \(p=\Phi'\), \(q=\Phi''\).</p>
+<div class="rh-equation">\[H_-=e^{2\Phi-2\beta t}\begin{pmatrix}2\beta&ik_\beta\\-ik_\beta&\frac{(1+k_\beta)(T-4\beta)+k_\beta'}{\Phi''}\end{pmatrix}.\]</div>
+</div>
+</div>
+<div class="rh-proof-step">
+<div class="num">C</div>
+<div>
+<h3>Schur certificate</h3>
+<p>After removing the positive exponential factor, the upper-left entry is \(2\beta>0\). The Schur complement is \(e^{2\Phi-2\beta t}G_\beta/\Phi''\), with \(G_\beta=(1+k_\beta)(T-4\beta)+k_\beta'-\Phi''k_\beta^2/(2\beta)\). The revised compact, far-field and Sturm calculations prove the required strict inequalities in their declared domains.</p>
+</div>
+</div>
+<div class="proof-detail"><h3>Why this is the actual Lyapunov residue</h3><p>The derivative of \(Y^*JY\) contains the exported system matrix \(A_\alpha\), not an independent scalar surrogate. Reflection changes the lower-right entry from \(-i\alpha\) to \(+i\alpha\), producing the \(T-4\beta\) term. The correction creates the off-diagonal \(ik_\beta\) terms. Therefore the certified \(G_\beta\) is exactly the Schur complement of the matrix used in the Green identity.</p></div>
+</section>
+<section id="endpoints" class="section">
+<div class="section-head">
+<span class="rh-kicker">07 · endpoint decay</span>
+<h2>Why the boundary flux vanishes</h2>
+<p>For \(m=8-B_{DR}>\tfrac12\), \(p_0=\inf_{x\ge1/2}\Phi''(x)>0\), fixed \(0<\beta<\tfrac12\), and finite \(|\alpha|\), define</p>
+</div>
+<div class="rh-equation">\[C_{\alpha,\beta}=\frac{1}{(m-\beta)^2}+\frac{1}{p_0}\left(1+\frac{m}{m-\beta}+\frac{|\alpha|}{m-\beta}\right)^2.\]</div>
+<p>Convexity of \(\Phi(y)\pm\beta y\) gives the tail estimate \(\int_R^\infty e^{-\psi(y)}dy\le e^{-\psi(R)}/\psi'(R)\). Thus \(|u_\pm|\le\theta(R)/(m-\beta)\), \(|F_\pm|\le C_F\theta(R)\), and \(|M_\pm(\pm R)|\le C_{\alpha,\beta}e^{-2\beta R}\to0\).</p>
+<div class="callout warning">
+<strong>Quantifier discipline:</strong> the constant may depend on the particular finite \(|\alpha|\); no uniform bound in \(\xi=\Re\alpha\) is claimed, and β=0 is not covered.</div>
+<div class="proof-detail"><h3>Convex-tail lemma</h3><p>If \(\psi'>0\) and \(\psi''\ge0\) on \([R,\infty)\), convexity gives \(\psi(y)\ge\psi(R)+\psi'(R)(y-R)\). Integrating the exponential majorant gives \(\int_R^\infty e^{-\psi(y)}dy\le e^{-\psi(R)}/\psi'(R)\). Apply this to \(\psi_+=\Phi+\beta x\) and \(\psi_-=\Phi-\beta x\). The certified lower bound \(m>1/2\) makes both denominators positive for every fixed \(0<\beta<1/2\). Since \(\theta=e^{-\Phi}\), substitution into the flux matrix cancels \(e^{2\Phi}\theta^2=1\), leaving only \(e^{-2\beta R}\).</p></div>
+</section>
+<section id="green" class="section">
+<div class="section-head">
+<span class="rh-kicker">08 · global balance</span>
+<h2>Finite Green identities become improper identities</h2>
+</div>
+<div class="grid grid-2">
+<article class="card">
+<h3>Finite intervals</h3>
+<div class="rh-equation">\[M_-(-R)-M_-(0)=E_-(R),\qquad M_+(R)-M_+(0)=E_+(R).\]</div>
+<p>These follow from \(\frac d{dx}(Y^*JY)=Y^*(J'+A^*J+JA)Y\), with the left and right outward orientations fixed before taking limits.</p>
+</article>
+<article class="card">
+<h3>Limit</h3>
+<p>Endpoint decay gives \(E_-=\lim E_-(R)=-M_-(0)\) and \(E_+=\lim E_+(R)=-M_+(0)\). Therefore:</p>
+<div class="rh-equation">\[M_-(0)-M_+(0)=E_+-E_-.\]</div>
+</article>
+</div>
+</section>
+<section id="contradiction" class="section">
+<div class="section-head">
+<span class="rh-kicker">09 · failed inference</span>
+<h2>Equal energies are compatible with positivity</h2>
+</div>
+<div class="rh-flow">
+<div class="node active">
+<strong>Ξ(α)=0</strong>
+<small>assumption</small>
+</div>
+<span class="arrow">+</span>
+<div class="node">
+<strong>matching</strong>
+<small>M₋−M₊=0</small>
+</div>
+<span class="arrow">and</span>
+<div class="node">
+<strong>Green</strong>
+<small>M₋−M₊=E₊−E₋</small>
+</div>
+<span class="arrow">+</span>
+<div class="node">
+<strong>E₊ &gt; 0</strong>
+<small>nondegenerate</small>
+</div>
+</div>
+<div class="rh-equation">\[0=M_-(0)-M_+(0)=E_+-E_-.\]</div>
+<p class="callout">For t=−x the left integral runs from the origin to the outer endpoint. Both origin fluxes are negative. The profile exp(−10t²)(1+c cosh t), with c=exp(−1/40)/cosh(b/20), satisfies the revised bounds yet has a Fourier zero at 20π+ib for every chosen 0&lt;b&lt;1/2. This tests the inference, not the zeta function.</p>
+</section>
+<section id="rh-bridge" class="section">
+<div class="section-head">
+<span class="rh-kicker">10 · classical translation</span>
+<h2>From the candidate’s α-strip to RH</h2>
+</div>
+<div class="rh-equation">\[\Xi(-\alpha)=\xi\!\left(\frac12-i\alpha\right)=\xi\!\left(1-\left(\frac12+i\alpha\right)\right)=\xi\!\left(\frac12+i\alpha\right)=\Xi(\alpha).\]</div>
+<p>Symmetry would transfer a zero exclusion to the other half of the strip. The required exclusion remains open.</p>
+<div class="grid grid-3">
+<article class="card">
+<h3>Nontrivial zeros</h3>
+<p>The completed \(\xi(s)\) is entire and its zeros correspond to nontrivial zeta zeros; the pole and trivial zeros are treated by the completion and lie outside the open critical strip.</p>
+</article>
+<article class="card">
+<h3>What is excluded</h3>
+<p>Only the two open halves are targeted. No argument here excludes the critical line, and no endpoint-decay estimate is silently extended to β=0.</p>
+</article>
+<article class="card">
+<h3>Review status</h3>
+<p>
+<strong>Open.</strong> A new argument using additional properties of the zeta kernel is needed.</p>
+</article>
+</div>
+</section>
+<div class="callout warning"><strong>Historical source follows.</strong> Sections 4–7 contain the superseded bounds and sign argument. <a href="#contradiction">Return to the corrected balance</a>.</div>
+<!-- RH_MANUSCRIPT_START -->
+<section id="canonical-manuscript" class="section rh-canonical-manuscript" data-source-sha256="eb5520f016c2444b7d149cca131e55755cfd3541711a9ecc85de27f0034c1a02">
+<div class="section-head">
+<span class="rh-kicker">11 · complete canonical manuscript</span>
+<h2>The full proof-candidate text, synchronized from the source repository</h2>
+<p>This section contains the complete text of <code>docs/RH_PROOF_CANDIDATE_COMPLETE.md</code>, not a shortened portal summary. The reader-friendly derivation above and this canonical copy are kept together so omissions are mechanically detectable.</p>
+</div>
+<div class="rh-manuscript-provenance">
+<strong>Vendored source SHA-256</strong>
+<code>e53d60fc0b82aae7bb87f69428e1e42a5c404134b1287b1802d5257e26d300b7</code>
+<a href="assets/docs/RH_PROOF_CANDIDATE_COMPLETE.md">Open the exact Markdown source</a>
+</div>
+<article class="rh-manuscript-body">
+<h2>Complete RH proof candidate</h2>
+<p><strong>Frozen candidate:</strong> tag <code>rh-candidate-v1</code> (review-branch tip) <strong>Local tag:</strong> <code>rh-candidate-v1</code> <strong>Public status:</strong> <code>CANDIDATE_PROOF_COMPLETE_PENDING_INDEPENDENT_REVIEW</code></p>
+<p>This is the self-contained linear statement of the canonical two-component Weyl--Lyapunov candidate. The older scalar energy draft is not used. The matrix, certificate, Volterra, and finite Green calculations are written out linearly. The obsolete one-sided cosine/sine trace diagnostic is not used by the canonical matching route.</p>
+<h3>1. Definitions</h3>
+<p>Define the completed zeta function</p>
+<div class="rh-equation">\[
+\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+\]</div>
+<p>and</p>
+<div class="rh-equation">\[
+\Xi(\alpha)=\xi\left(\frac12+i\alpha\right).
+\]</div>
+<p>Write \(\alpha=\eta+i\beta\), where \(\eta\in\mathbb R\) and \(0&lt;\beta&lt;1/2\). Then</p>
+<div class="rh-equation">\[
+s=\frac12+i\alpha=\frac12-\beta+i\eta.
+\]</div>
+<p>Thus \(\operatorname{Re}s=1/2-\beta\). The source profile is</p>
+<div class="rh-equation">\[
+\theta(x)=\Theta_{00}(i e^{2x})>0,
+\qquad \Phi(x)=-\log\theta(x),
+\]</div>
+<p>with</p>
+<div class="rh-equation">\[
+P=\Phi'',
+\qquad T=\frac{2\Phi'\Phi''-\Phi'''}{\Phi''}.
+\]</div>
+<h3>2. Xi transform and Volterra states</h3>
+<p>The source Mellin formula, under \(t=e^x\), is exactly</p>
+<div class="rh-equation">\[
+\Xi(\alpha)=\int_{\mathbb R}e^{i\alpha x}\theta(x)\,dx.
+\]</div>
+<p>The normalization factor is one. The analytic Gaussian majorant proves absolute convergence for \(|\operatorname{Im}\alpha|&lt;1/2\). Define</p>
+<div class="rh-equation">\[
+u_-^\alpha(x)=e^{-i\alpha x}\int_{-\infty}^{x}e^{i\alpha y}\theta(y)\,dy,
+\]</div>
+<div class="rh-equation">\[
+u_+^\alpha(x)=-e^{-i\alpha x}\int_x^{\infty}e^{i\alpha y}\theta(y)\,dy.
+\]</div>
+<p>Differentiating the convergent integrals gives</p>
+<div class="rh-equation">\[
+(u_\pm^\alpha)'+i\alpha u_\pm^\alpha=\theta.
+\]</div>
+<p>Subtraction gives</p>
+<div class="rh-equation">\[
+u_-^\alpha-u_+^\alpha=e^{-i\alpha x}\Xi(\alpha).
+\]</div>
+<p>Consequently \(\Xi(\alpha)=0\) implies equality of the two states and, by the common differential equation, equality of their derivatives.</p>
+<h3>3. First-order system</h3>
+<p>Set</p>
+<div class="rh-equation">\[
+F=-i(u'+\Phi'u),
+\qquad Y=(u,F)^T.
+\]</div>
+<p>Solving the definition of \(F\) for \(u'\), differentiating \(F\), and using the Volterra equation yields</p>
+<div class="rh-equation">\[
+Y'=A_\alpha Y,
+\qquad A_\alpha=
+\begin{pmatrix}-\Phi'&i\\-i\Phi''&-i\alpha\end{pmatrix}.
+\]</div>
+<p>For locally absolutely continuous \(Y,J\), the product rule gives</p>
+<div class="rh-equation">\[
+\frac{d}{dx}(Y^*JY)=Y^*(J'+A_\alpha^*J+J A_\alpha)Y.
+\]</div>
+<h3>4. Right and reflected-left residuals</h3>
+<p>Let \(q=e^{2\Phi-2\beta x}\). On the right define</p>
+<div class="rh-equation">\[
+J_+=q\begin{pmatrix}-1&0\\0&1/P\end{pmatrix}.
+\]</div>
+<p>Using \(q'=2(\Phi'-\beta)q\) and \(P'=\Phi'''\), direct multiplication gives</p>
+<div class="rh-equation">\[
+H_+=J_+'+A_\alpha^*J_++J_+A_\alpha
+=q\operatorname{diag}\left(2\beta,\frac{2\Phi'P-\Phi'''}{P^2}\right)
+=q\operatorname{diag}(2\beta,T/P).
+\]</div>
+<p>For the left put \(t=-x\), \(P_0=\operatorname{diag}(1,-1)\), and \(Z(t)=P_0Y(-t)\). Evenness gives \(\Phi'(-t)=-\Phi'(t)\) and \(\Phi''(-t)=\Phi''(t)\), so</p>
+<div class="rh-equation">\[
+A_-=-P_0A_\alpha(-t)P_0
+=\begin{pmatrix}-\Phi'&i\\-i\Phi''&i\alpha\end{pmatrix}.
+\]</div>
+<p>Let \(k=k_\beta(t)\) be the compactly supported correction, with \(k(0)=0\) and \(k=0\) beyond its support. Define</p>
+<div class="rh-equation">\[
+J_-=q\begin{pmatrix}-1&0\\0&(1+k)/P\end{pmatrix}.
+\]</div>
+<p>The direct symbolic calculation is</p>
+<div class="rh-equation">\[
+H_-=q\begin{pmatrix}
+2\beta&ik\\
+-ik&((1+k)(T-4\beta)+k')/P
+\end{pmatrix}.
+\]</div>
+<p>Its Schur complement is</p>
+<div class="rh-equation">\[
+\operatorname{Schur}(H_-)=\frac{q}{P}G_\beta,
+\]</div>
+<p>where</p>
+<div class="rh-equation">\[
+G_\beta=(1+k_\beta)(T-4\beta)+k_\beta'
+-\frac{P k_\beta^2}{2\beta}.
+\]</div>
+<p>The compact Arb certificate proves \(0&lt;P&lt;40\) and \(T&gt;500x\) on \([0,1/2]\). The far certificate proves \(P&gt;0\), \(T&gt;2\) for \(x\ge1/2\). The exact rational Sturm certificate proves the two conservative correction polynomials positive on \([0,1/125]\) and \([1/125,1]\). Therefore \(H_+&gt;0\) and \(H_-&gt;0\) on the open half-lines.</p>
+<h3>5. Endpoint and global Green limits</h3>
+<p>For each fixed finite \(|\alpha|\) and \(0&lt;\beta&lt;1/2\), the far certificate gives \(m=8-B_{DR}&gt;1/2\) and \(p_0=\inf P&gt;0\). Convexity gives</p>
+<div class="rh-equation">\[
+|u_+(R)|\le\frac{\theta(R)}{\Phi'(R)+\beta},
+\qquad
+|u_-(-R)|\le\frac{\theta(R)}{\Phi'(R)-\beta}.
+\]</div>
+<p>Since \(m-\beta&gt;0\), the state and second-component bounds imply</p>
+<div class="rh-equation">\[
+|M_+(R)|,|M_-(-R)|\le C_{\alpha,\beta}e^{-2\beta R},
+\]</div>
+<p>with</p>
+<div class="rh-equation">\[
+C_{\alpha,\beta}=\frac1{(m-\beta)^2}
+ +\frac1{p_0}\left(1+\frac m{m-\beta}
+ +\frac{|\alpha|}{m-\beta}\right)^2<\infty.
+\]</div>
+<p>Hence both endpoint fluxes tend to zero. On finite intervals the oriented identities are</p>
+<div class="rh-equation">\[
+M_-(0)-M_-(-R)=E_-(R),
+\qquad M_+(R)-M_+(0)=E_+(R).
+\]</div>
+<p>Taking \(R\to\infty\) gives</p>
+<div class="rh-equation">\[
+E_-=M_-(0),\qquad E_+=-M_+(0),
+\]</div>
+<p>and therefore</p>
+<div class="rh-equation">\[
+M_-(0)-M_+(0)=E_-+E_+.
+\]</div>
+<h3>6. Strictness, matching, and contradiction</h3>
+<p>Since \(\theta&gt;0\), the equation \(u_+'+i\alpha u_+=\theta\) excludes \(u_+\equiv0\). Continuity gives an open interval on which \(Y_+\ne0\). Because \(H_+&gt;0\) there, \(E_+&gt;0\), hence \(E_-+E_+&gt;0\).</p>
+<p>If \(\Xi(\alpha)=0\), the full two-sided Volterra difference identity gives \(u_-=u_+\) for every \(x\). Both functions solve the same locally absolutely continuous first-order ODE, so their derivatives agree and the definition of \(F\) gives equality of the \(F\)-components. Reflection therefore gives \(Z_-(0)=P_0Y_+(0)\) directly; no one-sided sine-transform inequality is used. Since \(k_\beta(0)=0\), direct conjugation gives \(P_0^*J_-(0)P_0=J_+(0)\). Opposite outward normals then give</p>
+<div class="rh-equation">\[
+M_-(0)-M_+(0)=0.
+\]</div>
+<p>The global Green identity gives the same quantity as \(E_-+E_+&gt;0\), so</p>
+<div class="rh-equation">\[
+0=E_-+E_+>0.
+\]</div>
+<p>Therefore, on the declared analytic domain and using the stated certified identities, \(\Xi(\alpha)\ne0\) for \(0&lt;\operatorname{Im}\alpha&lt;1/2\). This is an internally assembled proof-candidate result, not a claim of independent community acceptance.</p>
+<h3>7. RH symmetry bridge</h3>
+<p>The completed-zeta functional equation \(\xi(s)=\xi(1-s)\) implies</p>
+<div class="rh-equation">\[
+\Xi(-\alpha)=\xi\left(\frac12-i\alpha\right)
+=\xi\left(1-\left(\frac12+i\alpha\right)\right)=\Xi(\alpha).
+\]</div>
+<p>Nontrivial zeta zeros are the zeros of \(\xi\) in \(0&lt;\operatorname{Re}s&lt;1\); the trivial zeros are separated by the completed factors. The Weyl contradiction excludes the left half of this strip, and evenness excludes the right half. Hence every nontrivial zero has \(\operatorname{Im}\alpha=0\), which is exactly \(\operatorname{Re}s=1/2\).</p>
+<h3>Appendices</h3>
+<p>The exact matrix calculations are implemented in <code>src/hedenmalm/residue_identification.py</code>. The three certificates are:</p>
+<ul>
+<li><code>compact_profile_m500_M40.json</code>, SHA-256 <code>51f36fe953984b8da3e9d5c0ec1c67df76ebf918d0b835c26cf7db0200572aab</code>;</li>
+<li><code>far_asymptotic_profile.json</code>, SHA-256 <code>acc733efee2765fe2ca3633ab405f02735ef2f2e65ccc88d8ab11b2d8a580de3</code>;</li>
+<li><code>correction_sturm_q_m500_M40.json</code>, SHA-256 <code>6bba83172c4291c688f0337a8aaa0cdc9f3758bdb5b002c76db58e2dc419e9fe</code>.</li>
+</ul>
+<p>Reproduction commands are <code>pytest -q</code> and the certificate commands listed in <code>docs/RIEMANN_ENERGY_PROOF_HANDOVER.md</code>. The manuscript remains a proof candidate pending independent review; it is not a public claim that RH has been accepted or independently validated by the mathematical community.</p>
+</article>
+</section>
+<!-- RH_MANUSCRIPT_END -->
+<section class="section">
+<div class="section-head">
+<span class="rh-kicker">12 · provenance and review</span>
+<h2>Read, reproduce, then try to break it</h2>
+</div>
+<div class="grid grid-3">
+<article class="card">
+<h3>Manuscript</h3>
+<p>
+<a href="https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/blob/main/docs/RH_PROOF_CANDIDATE_COMPLETE.md" target="_blank" rel="noopener">Complete linear manuscript →</a>
+</p>
+</article>
+<article class="card">
+<h3>Review guide</h3>
+<p>
+<a href="https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/blob/main/docs/RH_PROOF_CANDIDATE_REVIEW_GUIDE.md" target="_blank" rel="noopener">Adversarial checklist →</a>
+</p>
+</article>
+<article class="card">
+<h3>Certificates</h3>
+<p>
+<a href="https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/tree/main/artifacts/certificates" target="_blank" rel="noopener">Compact, far-field, Sturm artefacts →</a>
+</p>
+</article>
+</div>
+<p class="rh-source">Source project: <a href="https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite" target="_blank" rel="noopener">error-wtf/Riemann-Zeta-Zero-Finding-Suite</a>. This portal page is an explanatory layer; its formulas must be checked against the frozen source commit before publication.</p>
+</section>
+<section id="reading-compass" class="section reading-compass" data-static-foundation aria-labelledby="reading-compass-title"><div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to read Rh Proof Candidate</h2><p class="lead">This page separates the declared definition, its computation or visualisation, the evidence supporting it, and the conclusions that remain outside its scope.</p></div><div class="reading-compass-grid"><article><span>1 · Reading path</span><p>Start with the formula or control, identify its domain and inputs, then follow the linked implementation and evidence record.</p></article><article><span>2 · What a result means</span><p>A passing identity, numerical limit, plot or comparison supports only the stated relation under its recorded domain and provenance.</p></article><article><span>3 · What it does not mean</span><p>It is not automatically an independently verified theorem or a proof beyond the explicit claim boundary.</p></article></div></section><section id="foundational-synthesis" class="section foundational-synthesis" data-static-foundation aria-labelledby="foundational-synthesis-title"><div class="section-head"><span class="section-kicker">Foundational synthesis</span><h2 id="foundational-synthesis-title">Definitions, evidence and limitations stay linked</h2><p class="lead">The portal keeps the frozen canonical manuscript and proof-status composition map as the authoritative mathematical sources, while software verification remains separate from independent acceptance.</p></div><div class="foundation-grid"><article><span>01</span><div><h3>Canonical source</h3><p>Use the frozen canonical manuscript and proof-status composition map as the authoritative mathematical source for the formula and domain shown on this page.</p></div></article><article><span>02</span><div><h3>Evidence class</h3><p>Read tests, convergence, reference compatibility and independent replication as different evidence classes.</p></div></article><article><span>03</span><div><h3>Boundary</h3><p>Every result retains its domain, limits and explicit non-claim so a visual or passing assertion is not over-promoted.</p></div></article></div></section></main>
+<footer class="footer">
+<div class="footer-inner">
+<div>
+<strong>SSZ Research Portal</strong>
+<p>Provenance-first interactive research documentation.</p>
+</div>
+<div>
+<strong>Riemann–Zeta</strong>
+<p>
+<a href="#map">Proof candidate</a>
+<br>
+<a href="reproducibility.html">Reproduce</a>
+</p>
+</div>
+<div>
+<strong>Status</strong>
+<p>Candidate · independent review pending</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

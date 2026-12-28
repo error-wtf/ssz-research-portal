@@ -1,0 +1,355 @@
+/* Interactive explorers, data-driven charts & strictly standalone DAG for rh-casu-casu.html
+ * (Independent Casu–Casu PTATG Programme: B1–B14 × PTATG I–XXXVIII × A11-DIRECT).
+ * Zero import of Hybrid RH or grh-compact. Strictly CSP-safe.
+ * Human Research Authors: Carmen Casu & Lino Philipp Casu.
+ */
+(function () {
+  "use strict";
+  const el = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const loadJson = async (path) => {
+    const r = await fetch(path, { cache: "no-store" });
+    if (!r.ok) throw new Error(`HTTP ${r.status} for ${path}`);
+    return r.json();
+  };
+
+  function initPrimeTensorLab() {
+    const svg = el("cc-tensor-svg");
+    const out = el("cc-tensor-out");
+    const checks = document.querySelectorAll(".cc-prime-cb");
+    const tauIn = el("cc-tau-slider");
+    const tauVal = el("cc-tau-val");
+    if (!svg || !out || !checks.length || !tauIn) return;
+
+    const render = () => {
+      const primes = [...checks].filter((c) => c.checked).map((c) => Number(c.value));
+      const tau = Number(tauIn.value);
+      if (tauVal) tauVal.textContent = tau.toFixed(1);
+
+      // Draw prime-torus phase wheel z_p = -p^{i*tau} (B10 counterexample angle vs origin z=1)
+      const cx = 115, cy = 100, R = 68;
+      let inner =
+        `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.3"/>` +
+        `<line x1="${cx - R - 10}" y1="${cy}" x2="${cx + R + 10}" y2="${cy}" stroke="currentColor" stroke-opacity="0.2"/>` +
+        `<line x1="${cx}" y1="${cy - R - 10}" x2="${cx}" y2="${cy + R + 10}" stroke="currentColor" stroke-opacity="0.2"/>` +
+        `<circle cx="${cx + R}" cy="${cy}" r="5" fill="#ef4444"/>` +
+        `<text x="${cx + R + 8}" y="${cy + 4}" font-size="10" font-weight="700" fill="#ef4444">z=1</text>`;
+      const colors = { 2: "#38bdf8", 3: "#a78bfa", 5: "#f59e0b", 7: "#10b981" };
+      primes.forEach((p, idx) => {
+        const ang = Math.PI + tau * Math.log(p); // -p^{i*tau}
+        const px = cx + R * Math.cos(ang);
+        const py = cy - R * Math.sin(ang);
+        const col = colors[p] || "#3b82f6";
+        inner +=
+          `<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="1.6" stroke-opacity="0.8"/>` +
+          `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${col}"/>` +
+          `<text x="${(cx + (R + 15) * Math.cos(ang)).toFixed(1)}" y="${(cy - (R + 15) * Math.sin(ang) + 3.5).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="${col}">p=${p}</text>`;
+        // Right side: local triad bars (1, -1/p, 1/p^2)
+        const baseX = 270, rowY = 34 + idx * 40;
+        const triad = [
+          { j: 0, v: 1, label: "+1" },
+          { j: 1, v: -1 / p, label: `−1/${p}` },
+          { j: 2, v: 1 / (p * p), label: `+1/${p * p}` },
+        ];
+        inner += `<text x="${baseX - 10}" y="${rowY + 12}" font-size="11" font-weight="700" text-anchor="end" fill="${col}">p=${p}</text>`;
+        triad.forEach((tr, k) => {
+          const tx = baseX + k * 98;
+          const bw = Math.abs(tr.v) * 62;
+          const fill = tr.v >= 0 ? col : "#ef4444";
+          inner +=
+            `<rect x="${tx}" y="${rowY + 3}" width="${Math.max(4, bw).toFixed(1)}" height="12" rx="3" fill="${fill}" fill-opacity="0.85"/>` +
+            `<text x="${(tx + Math.max(4, bw) + 5).toFixed(1)}" y="${rowY + 12.5}" font-size="9.8" fill="currentColor" opacity="0.88">${tr.label}</text>`;
+        });
+      });
+      inner += `<text x="${cx}" y="190" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.72">B10 phases z*ₚ = −p^(iτ) vs. origin z=1</text>`;
+      inner += `<text x="415" y="190" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.72">Local triad weights (1, −p⁻¹, p⁻²) — coupled by D_Cₓ(n)</text>`;
+      svg.innerHTML = inner;
+
+      const dim = Math.pow(3, primes.length);
+      const qMax = primes.reduce((acc, p) => acc * p * p, 1);
+      out.innerHTML =
+        `Selected <code>P = {${primes.join(", ") || "∅"}}</code> · ` +
+        `Tensor dimension <code>3<sup>|P|</sup> = ${dim}</code> · ` +
+        `Max local factor <code>q_max = ${qMax.toLocaleString("en-US")}</code> · ` +
+        `Alternating sign <code>(−1)<sup>|j|</sup></code> (<code>D<sub><b>C</b><sub>X</sub></sub></code> remains coupled — not an uncoupled Euler product).`;
+    };
+
+    checks.forEach((c) => c.addEventListener("change", render));
+    tauIn.addEventListener("input", render);
+    render();
+  }
+
+  function initVolterraCompressionLab() {
+    const nIn = el("cc-n-slider");
+    const nVal = el("cc-n-val");
+    const out = el("cc-volterra-out");
+    const svg = el("cc-volterra-svg");
+    if (!nIn || !nVal || !out || !svg) return;
+
+    const render = () => {
+      const nMax = Number(nIn.value);
+      const dt = Math.log(1 + 1 / nMax);
+      const env = 1 / nMax;
+      nVal.textContent = String(nMax);
+      out.innerHTML =
+        `At <code>n = ${nMax}</code>: <code>t<sub>n</sub> = ln(${nMax}) = ${Math.log(nMax).toFixed(4)}</code> · ` +
+        `<code>Δt<sub>n</sub> = ln(1 + 1/n) = ${dt.toFixed(6)}</code> · ` +
+        `<code>e<sup>−t<sub>n</sub></sup> = 1/n = ${env.toFixed(6)}</code> · ` +
+        `Ratio <code>Δt<sub>n</sub> / (1/n) = ${(dt / env).toFixed(5)} → 1</code>.`;
+
+      // Draw causal kernel k(t) = e^{-t} * 1_{floor(e^t) odd} on [0, ln(nMax)]
+      const W = 580, H = 150, PL = 46, PR = 18, PT = 16, PB = 34;
+      const pw = W - PL - PR, ph = H - PT - PB;
+      const tMax = Math.max(Math.log(nMax), 0.7);
+      const sx = (t) => PL + (t / tMax) * pw;
+      const sy = (y) => PT + (1 - y) * ph;
+
+      let inner =
+        `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H - PB}" stroke="currentColor" stroke-opacity="0.38"/>` +
+        `<line x1="${PL}" y1="${H - PB}" x2="${W - PR}" y2="${H - PB}" stroke="currentColor" stroke-opacity="0.38"/>`;
+      // Odd parity active intervals [ln(2j+1), ln(2j+2)]
+      for (let n = 1; n < nMax; n += 2) {
+        const t0 = Math.log(n), t1 = Math.min(Math.log(n + 1), tMax);
+        const y0 = Math.exp(-t0), y1 = Math.exp(-t1);
+        const path =
+          `M${sx(t0).toFixed(1)},${sy(0).toFixed(1)} ` +
+          `L${sx(t0).toFixed(1)},${sy(y0).toFixed(1)} ` +
+          `L${sx(t1).toFixed(1)},${sy(y1).toFixed(1)} ` +
+          `L${sx(t1).toFixed(1)},${sy(0).toFixed(1)} Z`;
+        inner += `<path d="${path}" fill="#3b82f6" fill-opacity="0.36" stroke="#3b82f6" stroke-width="1"/>`;
+      }
+      // Envelope e^{-t}
+      const pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const t = (tMax * i) / 80;
+        pts.push(`${sx(t).toFixed(1)},${sy(Math.exp(-t)).toFixed(1)}`);
+      }
+      inner += `<polyline fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3" points="${pts.join(" ")}"/>`;
+      inner += `<text x="${PL - 6}" y="${sy(1) + 4}" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.72">1</text>`;
+      inner += `<text x="${PL - 6}" y="${sy(0) + 3}" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.72">0</text>`;
+      inner += `<text x="${(PL + W - PR) / 2}" y="${H - 9}" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.78">t ∈ [0, ln ${nMax}] · blue: k(t) = e⁻ᵗ·1_{⌊eᵗ⌋ odd} · dashed amber: envelope e⁻ᵗ</text>`;
+      svg.innerHTML = inner;
+    };
+    nIn.addEventListener("input", render);
+    render();
+  }
+
+  function initScaleParityLab() {
+    const sigIn = el("cc-sigma-slider");
+    const sigVal = el("cc-sigma-val");
+    const out = el("cc-scale-out");
+    const svg = el("cc-scale-svg");
+    if (!sigIn || !sigVal || !out || !svg) return;
+
+    const render = () => {
+      const sigma = Number(sigIn.value);
+      const beta = 0.70;
+      const upper = Math.max(0, 1 - sigma);
+      const lower = Math.max(0, beta - sigma);
+      sigVal.textContent = sigma.toFixed(2);
+      out.innerHTML =
+        `<code>σ = ${sigma.toFixed(2)}</code> · ` +
+        `Unconditional upper exponent <code>1 − σ = ${upper.toFixed(2)}</code> · ` +
+        `Illustrative off-axis lower exponent (<code>β = 0.70</code>, none claimed) <code>β − σ = ${lower.toFixed(2)}</code> · ` +
+        `Parity IBP exterior rate improves unconditionally from <code>e<sup>−${sigma.toFixed(2)}Δ</sup></code> to <code>e<sup>−${(sigma + 1).toFixed(2)}Δ</sup></code> (<code>+1</code> gain).`;
+
+      const bars = [
+        { label: "Uncond. upper (1 − σ)", val: upper, color: "#f59e0b" },
+        { label: "Hyp. lower (β − σ, β=0.70)", val: lower, color: "#ef4444" },
+        { label: "Target producer (δ → 0)", val: 0.008, color: "#10b981", disp: "0.000" },
+      ];
+      const W = 560, H = 136, PL = 195, PR = 62, rowH = 29;
+      let inner = `<line x1="${PL}" y1="12" x2="${PL}" y2="${12 + bars.length * rowH + 6}" stroke="currentColor" stroke-opacity="0.35"/>`;
+      bars.forEach((b, i) => {
+        const y = 18 + i * rowH;
+        const bw = (b.val / 0.55) * (W - PL - PR);
+        inner +=
+          `<text x="${PL - 8}" y="${y + 13}" font-size="10.5" text-anchor="end" fill="currentColor" opacity="0.88">${b.label}</text>` +
+          `<rect x="${PL}" y="${y}" width="${Math.max(3, bw).toFixed(1)}" height="17" rx="4" fill="${b.color}" fill-opacity="0.88"/>` +
+          `<text x="${(PL + Math.max(3, bw) + 8).toFixed(1)}" y="${y + 12.5}" font-size="10.5" font-weight="600" fill="${b.color}">${b.disp || b.val.toFixed(3)}</text>`;
+      });
+      inner += `<text x="${(PL + W - PR) / 2}" y="${H - 5}" font-size="9.8" text-anchor="middle" fill="currentColor" opacity="0.72">Exponent α in e^(α U) · σ = 1 closes unconditionally via M(x) = o(x)</text>`;
+      svg.innerHTML = inner;
+    };
+    sigIn.addEventListener("input", render);
+    render();
+  }
+
+  function initStandaloneDag() {
+    const svg = el("cc-dag-svg");
+    const detail = el("cc-dag-detail");
+    if (!svg || !detail) return;
+
+    const nodes = [
+      { id: "b10", x: 14, y: 18, w: 136, h: 46, label: "B10 Prime Torus", sub: "Parseval / z*ₚ=-p^{iτ}", kind: "casu",
+        src: "beweise@4db0b5a: docs/rh-green-v11-b10/",
+        desc: "Exact tensor energy ∫_{T^P} |F_X|² dz = ∑ (μ²/n²) W² and higher directed moments; explicit counterexample rules out Haar-only bounds at z=1." },
+      { id: "b13", x: 14, y: 78, w: 136, h: 46, label: "B11–B13 Sectors", sub: "|K|≤129h³/192 · D,Q", kind: "casu",
+        src: "beweise@4db0b5a: docs/rh-green-v11-b13/ (19 thm.)",
+        desc: "Cubic smooth-kernel bound and removal of short factors (≤D) and rational directions (≤Q). Exact (1,2,3,4,3,2,1) algebraic bridge to A11." },
+      { id: "b14", x: 14, y: 138, w: 136, h: 46, label: "B14 Scale Transfer", sub: "E_{1/2} ↔ E_{1/2+δ}", kind: "casu",
+        src: "beweise@4db0b5a: docs/rh-green-v11-b14/",
+        desc: "Proves equivalence of uniform E_{1/2+δ}(N) bounds and subpower critical bounds E_{1/2}(N) ≤ C_η N^η while keeping both cutoffs." },
+      { id: "ptatg", x: 180, y: 18, w: 150, h: 46, label: "PTATG I–XXXVIII", sub: "k*g=h · +1 parity", kind: "casu",
+        src: "ptatg-xxxiv-xxxviii.html (frozen, no XXXIX+)",
+        desc: "Coprime reduction, causal measure a*m = δ₀−δ_{ln 2}, exact Volterra k*g=h, renewal r=0.728647, parity +1 gain, source 1−2^{1−ρ}≠0, σ=1 decay." },
+      { id: "liouv", x: 180, y: 78, w: 150, h: 46, label: "Liouville Lattice", sub: "⊗(1,−p⁻¹,p⁻²) · 19 thm.", kind: "casu",
+        src: "data/ptatg-unified/PTATGLiouvilleParityTensor.lean (Dual-Nanoda)",
+        desc: "Exact μ(d)μ(e)=μ(d)²μ(e)²λ(de), D_{C_X}(p³m)=0, coupled prime-tensor triads, and complete monotonicity |S_X| ≤ L_Q ≤ L_P ≤ L_0." },
+      { id: "vaug", x: 180, y: 138, w: 150, h: 46, label: "A11 Vaughan", sub: "Var=3 · 12√C X^{-½+ε}", kind: "casu",
+        src: "PTATGUnconditionalArithmeticProducer.lean",
+        desc: "Exact Vaughan double-sum for A=6/5, B=3/2, C=15/8, R=5/4; tightens |K_*(h)| ≤ 3h; bounds short + rational remainders explicitly." },
+      { id: "open", x: 365, y: 78, w: 154, h: 46, label: "SINGLE OPEN STEP", sub: "S_X ≤ C′_ε X^{-½+ε}", kind: "open",
+        src: "hprod (STRICTLY OPEN — zero external prime-error import)",
+        desc: "Unconditional upper bound on the coupled signed core sum S_X (equivalently elemT X ≥ −C_ε X^{-1/2+ε}). Only remaining obligation." },
+      { id: "a11", x: 552, y: 46, w: 150, h: 46, label: "A11-DIRECT", sub: "elem_producer → RH", kind: "mathlib",
+        src: "beweise@4db0b5a: RH_A11/A11DirectClosure.lean",
+        desc: "Compiled Landau–Mellin–Zeta consumer reducing Mathlib's RiemannHypothesis exclusively to hprod. Zero Hybrid/grh-compact imports." },
+      { id: "nohyb", x: 552, y: 120, w: 150, h: 46, label: "NO HYBRID IMPORT", sub: "55e7c15 excluded", kind: "excl",
+        src: "Verified: 0 RH-equivalent imports across 71 Lean modules",
+        desc: "HybridB4.hybrid_riemannHypothesis and eventually_primeError_le_rpow are strictly excluded from the standalone Casu–Casu proof path." },
+    ];
+    const edges = [
+      ["b10", "liouv"], ["b13", "vaug"], ["b14", "ptatg"],
+      ["ptatg", "open"], ["liouv", "open"], ["vaug", "open"], ["open", "a11"],
+    ];
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    const colorMap = { casu: "#3b82f6", open: "#ef4444", mathlib: "#10b981", excl: "#64748b" };
+
+    let html = `<defs><marker id="ccArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"/></marker></defs>`;
+    edges.forEach(([a, b]) => {
+      const na = byId[a], nb = byId[b];
+      const x1 = na.x + na.w, y1 = na.y + na.h / 2;
+      const x2 = nb.x, y2 = nb.y + nb.h / 2;
+      const mx = (x1 + x2) / 2;
+      html += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="currentColor" stroke-opacity="0.44" stroke-width="1.5" marker-end="url(#ccArr)"/>`;
+    });
+    nodes.forEach((n) => {
+      const c = colorMap[n.kind];
+      const dash = n.kind === "excl" || n.kind === "open" ? ' stroke-dasharray="4 3"' : "";
+      html +=
+        `<g class="rh-dag-node" data-nid="${n.id}" tabindex="0" role="button" aria-label="${esc(n.label)}">` +
+        `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="${c}" fill-opacity="0.12" stroke="${c}" stroke-width="1.5"${dash}/>` +
+        `<text x="${n.x + n.w / 2}" y="${n.y + 19}" font-size="10.8" font-weight="700" text-anchor="middle" fill="currentColor">${esc(n.label)}</text>` +
+        `<text x="${n.x + n.w / 2}" y="${n.y + 34}" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.78">${esc(n.sub)}</text>` +
+        `</g>`;
+    });
+    svg.innerHTML = html;
+
+    const show = (id) => {
+      const n = byId[id];
+      if (!n) return;
+      svg.querySelectorAll(".rh-dag-node").forEach((g) => g.classList.toggle("selected", g.dataset.nid === id));
+      const pill = n.kind === "open" ? "bad" : n.kind === "mathlib" ? "ok" : n.kind === "excl" ? "" : "info";
+      const tag = n.kind === "open" ? "STRICTLY OPEN" : n.kind === "mathlib" ? "Formalized Consumer" : n.kind === "excl" ? "Excluded" : "Casu–Casu Verified";
+      detail.innerHTML =
+        `<strong>${esc(n.label)}</strong> · <span class="v56-pill ${pill}">${esc(tag)}</span><br>` +
+        `<code>${esc(n.src)}</code> — ${esc(n.desc)}`;
+    };
+    svg.querySelectorAll(".rh-dag-node").forEach((g) => {
+      g.addEventListener("click", () => show(g.dataset.nid));
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(g.dataset.nid); }
+      });
+    });
+    show("open");
+  }
+
+  async function initDataPanels() {
+    if (el("cc-tower-svg")) {
+      try {
+        const lt = await loadJson("data/ptatg-unified/PTATG_LIOUVILLE_PARITY_TENSOR_RESULTS.json");
+        const tower = lt.monotonicity_tower;
+        const rows = tower.rows;
+        if (el("cc-liouville-tbody")) {
+          el("cc-liouville-tbody").innerHTML = lt.X_checks
+            .map(
+              (r) =>
+                `<tr><td class="v56-num">${r.X.toLocaleString("en-US")}</td>` +
+                `<td class="v56-num">${r.core_pairs.toLocaleString("en-US")}</td>` +
+                `<td class="v56-num">${r.distinct_n.toLocaleString("en-US")}</td>` +
+                `<td class="v56-num">${r.group_p2.core_count.toLocaleString("en-US")}</td>` +
+                `<td class="v56-num">${r.abs_S_X.toFixed(6)}</td>` +
+                `<td class="v56-num">${r.L0_original.toFixed(6)}</td>` +
+                `<td class="v56-num">${r.group_p2.majorant_L.toFixed(6)} <small>(${r.group_p2.reduction_pct_vs_L0.toFixed(1)}%)</small></td>` +
+                `<td class="v56-num">${r.group_p2357.majorant_L.toFixed(6)} <small>(${r.group_p2357.reduction_pct_vs_L0.toFixed(1)}%)</small></td>` +
+                `<td class="v56-num"><strong>${tower.rows.find((t) => t.X === r.X).P_D.L.toFixed(6)}</strong> <small>(${tower.rows.find((t) => t.X === r.X).P_D.reduction_pct.toFixed(1)}%)</small></td></tr>`
+            )
+            .join("");
+        }
+        const W = 600, H = 220, PL = 52, PR = 20, PT = 36, PB = 42;
+        const pw = W - PL - PR, ph = H - PT - PB;
+        const logMinX = Math.log10(100), logMaxX = Math.log10(200000);
+        const logMinY = -3.0, logMaxY = -0.4;
+        const sx = (x) => PL + ((Math.log10(x) - logMinX) / (logMaxX - logMinX)) * pw;
+        const sy = (y) => PT + ((logMaxY - Math.log10(Math.max(y, 1e-3))) / (logMaxY - logMinY)) * ph;
+        const series = [
+          { name: "L0", color: "#94a3b8", get: (r) => r.L0, dash: "4 3" },
+          { name: "L2", color: "#38bdf8", get: (r) => r.levels.y_2.L, dash: "" },
+          { name: "L2,3", color: "#a78bfa", get: (r) => r.levels.y_3.L, dash: "" },
+          { name: "L2,3,5", color: "#f59e0b", get: (r) => r.levels.y_5.L, dash: "" },
+          { name: "LD", color: "#10b981", get: (r) => r.P_D.L, dash: "" },
+          { name: "|SX|", color: "#ef4444", get: (r) => r.abs_S_X, dash: "2 2" },
+        ];
+        let out = "";
+        [0.001, 0.003, 0.01, 0.03, 0.1, 0.3].forEach((yv) => {
+          const yy = sy(yv);
+          out += `<line x1="${PL}" y1="${yy.toFixed(1)}" x2="${W - PR}" y2="${yy.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14"/>`;
+          out += `<text x="${PL - 6}" y="${(yy + 3.5).toFixed(1)}" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.72">${yv}</text>`;
+        });
+        out += `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H - PB}" stroke="currentColor" stroke-opacity="0.4"/>`;
+        out += `<line x1="${PL}" y1="${H - PB}" x2="${W - PR}" y2="${H - PB}" stroke="currentColor" stroke-opacity="0.4"/>`;
+        rows.forEach((r) => {
+          const xx = sx(r.X);
+          out += `<text x="${xx.toFixed(1)}" y="${H - PB + 14}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.75">${r.X >= 1000 ? r.X / 1000 + "k" : r.X}</text>`;
+        });
+        out += `<text x="${(PL + W - PR) / 2}" y="${H - 10}" font-size="10.2" text-anchor="middle" fill="currentColor" opacity="0.82">X (log scale) · |SX| ≤ LD(X) ≤ L2,3,5(X) ≤ L2,3(X) ≤ L2(X) ≤ L0(X) (numerical illustration, not an asymptotic proof)</text>`;
+        series.forEach((s, i) => {
+          const lx = PL + i * 88;
+          out += `<line x1="${lx}" y1="16" x2="${lx + 16}" y2="16" stroke="${s.color}" stroke-width="2.2" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
+          out += `<text x="${lx + 20}" y="19.5" font-size="10" font-weight="600" fill="${s.color}">${s.name}</text>`;
+        });
+        series.forEach((s) => {
+          const pts = rows.map((r) => `${sx(r.X).toFixed(1)},${sy(s.get(r)).toFixed(1)}`).join(" ");
+          out += `<polyline fill="none" stroke="${s.color}" stroke-width="2" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+          rows.forEach((r) => {
+            out += `<circle cx="${sx(r.X).toFixed(1)}" cy="${sy(s.get(r)).toFixed(1)}" r="2.7" fill="${s.color}"/>`;
+          });
+        });
+        el("cc-tower-svg").innerHTML = out;
+      } catch (e) {
+        if (el("cc-liouville-tbody")) {
+          el("cc-liouville-tbody").innerHTML = `<tr><td colspan="9">Load error: ${esc(e.message)}</td></tr>`;
+        }
+      }
+    }
+
+    if (el("cc-audit-box")) {
+      try {
+        const audit = await loadJson("data/theorem-audit/SEMANTIC_THEOREM_AUDIT_186.json");
+        const c = audit.class_counts_total;
+        el("cc-audit-box").innerHTML =
+          `<strong>Portal Dual-Nanoda Verification &amp; A–F Anti-Inflation Audit:</strong> ` +
+          `<strong>${audit.total_modules}</strong> Lean 4.35.0-rc4 modules · <strong>${audit.total_theorems}</strong> theorems · ` +
+          `<code>A=${c.A} · B=${c.B} · C=${c.C} · D=${c.D} · E=${c.E} · F=${c.F}</code> · ` +
+          `RH-equivalent external imports: <strong>${audit.rh_equivalent_imports_found.length}</strong>.`;
+      } catch (e) {
+        el("cc-audit-box").textContent = "Audit load error: " + e.message;
+      }
+    }
+  }
+
+  function init() {
+    initPrimeTensorLab();
+    initVolterraCompressionLab();
+    initScaleParityLab();
+    initStandaloneDag();
+    initDataPanels();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

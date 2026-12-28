@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Independent arithmetic proof programme for the Riemann Hypothesis by Carmen Casu & Lino Philipp Casu: Prime Torus Arithmetic Tensor Geometry, B1-B14, PTATG I-XXXVIII, A11-DIRECT, Liouville product grouping, prime-tensor parity triads, and lattice monotonicity.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-JLEjeN9e5dGsz5475WyRaoA4eQOdNPxDIeUhclnJDCE=' 'sha256-mQyxHEuwZJqpxCw3SLmc4YOySNKXunyu2Oiz1r3/wAE=' 'sha256-OCf+kv5Asiwp++8PIevKBYSgnNLNUZvxAp4a7wMLuKA=' 'sha256-h5LOiLhk6wiJrGsG5ItM0KimwzWQH/yAcmoJDJL//bY='; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" href="favicon.ico">
+  <title>The Casu–Casu Approach to the Riemann Hypothesis — Prime Torus Arithmetic Tensor Geometry | SSZ</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.3">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/rh_casu_casu.js?v=20261228.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>Casu–Casu PTATG Programme</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="rh-proof-candidate.html">Formal Hybrid RH</a>
+      <a aria-current="page" href="rh-casu-casu.html">Casu–Casu PTATG</a>
+      <a href="rh-historical-research.html">Historical RH</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Independent Arithmetic Proof Programme · PTATG I–XXXVIII Frozen · Zero External RH Imports</span>
+      <h1>The Casu–Casu Approach to the Riemann Hypothesis<br><span class="gradient-text">Prime Torus Arithmetic Tensor Geometry</span></h1>
+      <p class="lead"><strong>Independent Arithmetic Proof Programme by Carmen Casu &amp; Lino Philipp Casu.</strong> Complete self-contained presentation of B1–B14, PTATG I–XXXVIII, the compiled <code>A11-DIRECT</code> consumer, exact Mertens/Volterra response dynamics, Liouville product grouping, coupled prime-tensor parity triads \(\bigotimes_{p \in P}(1, -p^{-1}, p^{-2})\), and complete lattice monotonicity \(|S_X| \le L_Q(X) \le L_P(X) \le L_0(X)\). Strictly separated from the external hybrid proof.</p>
+      <div class="v56-badges">
+        <span class="v56-pill ok">71 Lean Modules · 268 Dual-Nanoda Theorems</span>
+        <span class="v56-pill info">PTATG I–XXXVIII Frozen · No XXXIX+</span>
+        <span class="v56-pill ok">0 Hybrid / grh-compact Imports</span>
+        <span class="v56-pill bad">Single Open Hypothesis: hprod (STRICTLY OPEN)</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v56-toc" aria-label="Casu-Casu PTATG sections">
+    <a href="#cc-chrono">1. Foundations</a>
+    <a href="#cc-torus">2. Prime Torus</a>
+    <a href="#cc-b1-b14">3. B1–B14</a>
+    <a href="#cc-ptatg">4. PTATG I–XXXVIII</a>
+    <a href="#cc-a11">5. A11-DIRECT</a>
+    <a href="#cc-mertens">6. Mertens &amp; σ=1</a>
+    <a href="#cc-liouville">7. Liouville &amp; Triads</a>
+    <a href="#cc-tensor">8. Tensor Lattice</a>
+    <a href="#cc-labs">9. Interactive Labs</a>
+    <a href="#cc-dag">10. Proof Graph</a>
+    <a href="#cc-open">11. Exact Open Step</a>
+  </nav>
+
+  <div class="v56-alert warn">
+    <strong>Independence &amp; Exact Completion Status:</strong>
+    Neither <code>HybridB4.hybrid_riemannHypothesis</code> (<code>55e7c15</code>) nor its external arithmetic producer <code>eventually_primeError_le_rpow</code> (<code>grh-compact@72fead1</code>) is imported anywhere in this programme. Every analytic consumer, Vaughan reduction, causal convolution, parity gain, and prime-tensor lattice theorem is verified. <strong>Exactly one unconditional arithmetic estimate remains STRICTLY OPEN:</strong>
+    \[S_X = \sum_{(d,e) \in \mathbf{C}_X} A_X(d,e) \le C'_\varepsilon X^{-1/2+\varepsilon} \quad \bigl(\text{equivalently } h_{\mathrm{prod}}:\; \forall \varepsilon \in (0,\tfrac12),\; \exists C,\; \forall X \ge 1,\; -C X^{-1/2+\varepsilon} \le T_*(X)\bigr).\]
+    For the separate compiled hybrid proof, see <a href="rh-proof-candidate.html"><strong>Formal Hybrid RH Proof →</strong></a>.
+  </div>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>Portal Lean Corpus</small><strong>71 / 268</strong><small>Modules / Dual-Nanoda theorems · <code>0 sorry</code> · 3 std. axioms</small></div>
+    <div class="v56-kpi"><small>Liouville &amp; Tensor Lattice</small><strong>19 / 19</strong><small><code>PTATGLiouvilleParityTensor.lean</code> · <code>A=15, B=4</code></small></div>
+    <div class="v56-kpi"><small>A11 Vaughan Tightening</small><strong>\(|K_*(h)| \le 3h\)</strong><small><code>Var(G_*) = 3</code> · remainder \(\le 12\sqrt{C} X^{-1/2+\varepsilon}\)</small></div>
+    <div class="v56-kpi"><small>Monotone Majorant (200k)</small><strong>−81.96%</strong><small><code>L<sub>D</sub> = 0.0481</code> vs <code>L<sub>0</sub> = 0.2667</code> · <code>|S<sub>X</sub>| = 0.001489</code></small></div>
+  </section>
+
+  <section id="cc-chrono" class="v56-card">
+    <h2>1. Research Foundations &amp; Chronology</h2>
+    <p class="rh-section-lead">The independent programme originates directly from <strong>Carmen Casu</strong> and <strong>Lino Philipp Casu</strong> (2025–2026), evolving in a strictly anti-circular, failure-documented sequence (full provenance register in <code>beweise@4db0b5a</code> and <a href="provenance.html"><code>provenance.html</code></a>):</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>Phase</th><th>Core Contribution</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Foundations (2025–2026)</td><td>Relational phase geometry, Prime Torus Arithmetic Tensor Geometry (PTATG), Möbius sign symmetry</td><td>Human research origin</td></tr>
+          <tr><td>B1–B10</td><td>Fourier/Haar structure, Parseval tensor energy \(\int_{\mathbb{T}^P}|F_X|^2\), explicit counterexample \(z_p^*=-p^{i\tau}\), \(-B=S=I\)</td><td>Verified (792 thm. in <code>beweise</code>)</td></tr>
+          <tr><td>B11–B13</td><td>Prime-factor sectors, smooth 4-fold B-spline kernel \(|K(h)|\le 129h^3/192\), short-factor &amp; rational-direction bounds</td><td>Verified (<a href="sektoren.html"><code>sektoren.html</code></a>)</td></tr>
+          <tr><td>B14</td><td>Critical scale energy transfer \(E_{1/2}(N)\le C_\eta N^\eta \iff \sup_N E_{1/2+\delta}(N)&lt;\infty\)</td><td>Verified (<a href="ptatg-scale.html"><code>ptatg-scale.html</code></a>)</td></tr>
+          <tr><td>PTATG I–XXXVIII</td><td>Coprime reduction, causal \(\mathbf{a}*\mathbf{m}=\delta_0-\delta_{\ln 2}\), Volterra \(k*g=h\), renewal \(r=0.728647\ldots\), parity \(+1\) gain</td><td>Frozen complete (<a href="ptatg-xxxiv-xxxviii.html"><code>ptatg-xxxiv-xxxviii.html</code></a>)</td></tr>
+          <tr><td><code>A11-DIRECT</code> &amp; Bridge</td><td>Landau–Mellin–Zeta consumer, Vaughan exact identity, B13↔A11 <code>(1,2,3,4,3,2,1)</code>, Mertens &amp; \(\sigma=1\)</td><td>Verified (<a href="ptatg-unified-closure.html"><code>ptatg-unified-closure.html</code></a>)</td></tr>
+          <tr><td>Liouville &amp; Tensor Lattice</td><td>Exact \(\mu(d)\mu(e)=\mu(d)^2\mu(e)^2\lambda(de)\), \(D_{\mathbf{C}_X}(p^3m)=0\), \(\bigotimes_{p\in P}(1,-p^{-1},p^{-2})\), lattice monotonicity</td><td>19/19 Dual-Nanoda (no new PTATG version)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cc-torus" class="v56-card">
+    <h2>2. Prime Torus Arithmetic Tensor Geometry (\(\mathbb{T}^P\))</h2>
+    <p class="rh-section-lead">Assigning an independent phase coordinate \(z_p = e^{i\theta_p} \in S^1\) to each prime \(p \in P\) maps every squarefree integer \(n = \prod_{p \mid n} p\) to a monomial \(z^n = \prod_{p \mid n} z_p\) on the prime torus \(\mathbb{T}^P = (S^1)^P\). For the weighted Möbius polynomial \(F_X(z) = \sum_n \frac{\mu(n)}{n} W(n/X)\, z^n\), Haar orthogonality yields the exact quadratic Parseval energy (B10):</p>
+    <div class="rh-eq-box">
+      \[\int_{\mathbb{T}^P} |F_X(z)|^2\,dz = \sum_n \frac{\mu(n)^2}{n^2}\,W(n/X)^2,\]
+    </div>
+    <p class="rh-section-lead">and similarly exact higher directed moments. Crucially, the programme proved its own <strong>anti-circular Haar barrier</strong>: at the twisted point \(z_p^* = -p^{i\tau}\) one gets \(\mu(n)\prod_{p\mid n}(-1) = \mu(n)^2\), so \(\lim_{X\to\infty} |F_X(z^*)| = |\widehat{W}(i)|/\zeta(2) &gt; 0\). Therefore any translation-invariant Haar norm alone is blind to the Möbius sign cancellation at the distinguished arithmetic origin \(z = \mathbf{1}\); the exact PTATG cancellation identity \(-B = S = I\) and signed arithmetic couplings must be retained.</p>
+  </section>
+
+  <section id="cc-b1-b14" class="v56-card">
+    <h2>3. B11–B13 Sector Localization &amp; B14 Critical Scale Transfer</h2>
+    <div class="v56-grid-2">
+      <div class="rh-step-card">
+        <div class="rh-step-head"><h3>B11–B13 · Smooth Kernel &amp; Sectors</h3><span class="v56-pill ok">19 Lean Thm.</span></div>
+        <p class="rh-m-0">For the fourfold B-spline log-window \(W\) supported on \([0, L]\), \(L = \ln(5/4) = 4a\), set \(g(v) = W(v)/v\). Then \(\int g = 0\), \(\mathrm{Var}(g'') \le 129/4\), and three integrations by parts against periodic Bernoulli polynomials \(B_1, B_2, B_3\) give</p>
+        <div class="rh-eq-box">\[K(h) = \frac{h^3}{6}\!\int B_3(\{v/h\})\,dg''(v) \implies |K(h)| \le \frac{129}{192} h^3 &lt; h^3.\]</div>
+        <p class="rh-m-0">Removing short factors \(\min(d,e) \le D = \lfloor X^{1/3} \rfloor\) and rational directions \(q(d,e) = \max(d,e)/\gcd(d,e) \le Q = \lfloor X^\varepsilon \rfloor\) bounds the complement by \((2R^{3/2} + 2Q R^{5/2})/\sqrt{X}\), isolating the coupled core sector \(\mathbf{C}_X\).</p>
+      </div>
+      <div class="rh-step-card">
+        <div class="rh-step-head"><h3>B14 · Critical Scale Energy Transfer</h3><span class="v56-pill ok">Equivalence</span></div>
+        <p class="rh-m-0">With both cutoffs retained, define \(F(y, N, s, x) = \sum_{n \le N,\, P^+(n) \le y} \mu(n) n^{-s} V_s(\ln n - x)\) and \(E_s(N) = \int |F(N,N,s,x)|^2\,dx\). Splitting the support into shells \([j-L, j+1-L)\) proves the exact equivalence:</p>
+        <div class="rh-eq-box">\[\Bigl(\forall \delta &gt; 0:\; \sup_N E_{1/2+\delta}(N) &lt; \infty\Bigr) \iff \Bigl(\forall \eta &gt; 0,\; \exists C_\eta:\; E_{1/2}(N) \le C_\eta N^\eta\Bigr).\]</div>
+        <p class="rh-m-0">Each prime update \(p\) satisfies \(f \mapsto f - p^{-s} g\) (with \(N \mapsto N/p\)!), showing why discarding the cross-term sign \(-2p^{-s}fg\) destroys the cancellation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cc-ptatg" class="v56-card">
+    <h2>4. PTATG I–XXXVIII (Frozen Complete Formulation)</h2>
+    <p class="rh-section-lead">No artificial PTATG XXXIX+ versions are created. The frozen formulation connects multiplicative arithmetic directly to causal retarded system dynamics and spectral stability:</p>
+    <ul>
+      <li><strong>Coprime off-diagonal reduction (PTATG IX):</strong> Writing \(d = \gcd(n,m)\), \(n = da\), \(m = db\) (\(\gcd(a,b)=1\)) leaves \(\ln(m/n) = \ln(b/a)\) invariant and factors \(\mu(da)\mu(db) = \mu(d)^2 \mu(a)\mu(b)\). The common factor \(G_\sigma(L;q) = \sum_{d \le L,\,(d,q)=1} \mu(d)^2 d^{-2\sigma}\) is uniformly bounded by \(\zeta(2\sigma)/\zeta(4\sigma)\).</li>
+      <li><strong>Exact arithmetic measures &amp; causal Volterra equation (PTATG XI–XXXIII):</strong> Over Mathlib’s <code>ArithmeticFunction.moebius</code>, <code>altSign_mul_moebius_eq</code> proves \((\mathbf{a} * \mu)(n) = \delta_{n,1} - 2\delta_{n,2}\), i.e., \(\mathbf{a} * \mathbf{m} = \delta_0 - \delta_{\ln 2}\). Convolving with \(q(t) = e^{-t}\mathbf{1}_{t \ge 0}\) yields the exact causal kernel \(k(t) = e^{-t}\mathbf{1}_{\lfloor e^t \rfloor \text{ odd}}\) with Laplace transfer function \(K(s) = \eta(s+1)/(s+1)\) and exact Volterra equation \(k * g = h\) (<code>PTATGExactVolterraConvolution.lean</code>, genuine <code>intervalIntegral</code>; residual \(4.041 \times 10^{-14}\)).</li>
+      <li><strong>Exact signed delay equation &amp; discrete compression:</strong> Differentiating \(k * g = h\) yields
+        \[g(t) = w(t) - w(t - \ln 2) + \sum_{n=2}^{\lfloor e^t \rfloor} \frac{(-1)^n}{n}\,g(t - \ln n),\qquad \Delta t_n = \ln\!\left(1 + \frac{1}{n}\right) = \ln(1 + e^{-t_n}) \sim \frac{1}{n}.\]</li>
+      <li><strong>Unsigned majorant renewal exponent (PTATG XXXIV):</strong> Dropping the signs gives \(G(t) = |b(t)| + \sum_{n\ge 2} n^{-1} G(t - \ln n)\), whose unique positive root \(\zeta(1+r) = 2\) yields \(r = 0.728647238998\ldots\) and \(G(t) \sim C_r e^{rt}\) (\(C_r \approx 19.4442\), non-lattice via \(\ln 2 / \ln 3 \notin \mathbb{Q}\), Dual-Nanoda proved!). This proves quantitatively why sign preservation is non-negotiable.</li>
+      <li><strong>Parity compensation &amp; source nonvanishing (PTATG XXXV–XXXVIII):</strong> Splitting \(\mathbf{1}_{\lfloor x \rfloor \text{ even}} = \tfrac12 + p(x)\) with \(\int_1^3 p(x)\,dx = 0\) and bounded sawtooth antiderivative \(-\tfrac12 \le A(x) \le 0\) cancels the entire constant background and improves exterior decay unconditionally by \(+1\) (from \(e^{-\sigma \Delta}\) to \(e^{-(\sigma+1)\Delta}\)). Moreover, \(1 - 2^{1-\rho} \neq 0\) for all \(\operatorname{Re}\rho &lt; 1\), so \(\widehat{b}_\sigma(\rho - \sigma) \neq 0\) whenever \(L_W(\rho) \neq 0\).</li>
+    </ul>
+  </section>
+
+  <section id="cc-a11" class="v56-card">
+    <h2>5. <code>A11-DIRECT</code> Consumer &amp; Direct Vaughan Composition</h2>
+    <p class="rh-section-lead">All verified components target the single compiled analytic Landau–Mellin–Zeta consumer in <code>beweise@4db0b5a</code> (<code>RH_A11/A11DirectClosure.lean</code>, 750 lines, <code>0 sorry</code>, standard axioms only):</p>
+    <div class="rh-code-block">theorem RH.A11.Closure.riemannHypothesis_of_elem_producer
+  (hprod : ∀ ε : ℝ, 0 &lt; ε → ε &lt; 1 / 2 →
+    ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X → -C * X ^ (-1 / 2 + ε) ≤ elemT X) :
+  RiemannHypothesis</div>
+    <p class="rh-section-lead">For the exact constants \(A = 6/5\), \(B = 3/2\), \(C = 15/8\), \(R = 5/4\) (<code>ElemArithmeticReduction.lean</code>), \(H = \lfloor\sqrt{CX}\rfloor\) satisfies \(H &lt; AX\) and \((H+1)^2 &gt; CX\) for all \(X \ge 2\). Hence \(T_*(X) = 2M_1(\lceil BX\rceil) - M_1(\lceil AX\rceil) - M_1(\lceil CX\rceil) = -\sum_{d,e \le H} A_X(d,e)\) with zero remainder, where \(A_X(d,e) = \frac{\mu(d)\mu(e)}{de} K_*(de/X)\). Because \(\int G_* = \ln(B/A)-\ln(C/B) = 0\) and \(\mathrm{Var}(G_*) = 2/A + 2/B = 3\), we tighten <code>ElemVaughanKernel.lean</code>’s \(4y\) to \(|K_*(h)| \le 3h\). With \(D = Q = \lfloor X^\varepsilon \rfloor\), short factors and rational directions contribute at most \(12\sqrt{C}\,X^{-1/2+\varepsilon}\) (\(12\sqrt{C} = 16.4317\)), leaving only the coupled core sum \(S_X = \sum_{(d,e)\in\mathbf{C}_X} A_X(d,e)\). Additionally, \((1+z+z^2+z^3)^2 = 1+2z+3z^2+4z^3+3z^4+2z^5+z^6\) yields the exact algebraic bridge between B13 and A11.</p>
+  </section>
+
+  <section id="cc-mertens" class="v56-card">
+    <h2>6. Mertens Stieltjes Convolution, All-Order Regularity &amp; Unconditional \(\sigma = 1\)</h2>
+    <p class="rh-section-lead">Integrating by parts against \(M(x) = \sum_{n \le x} \mu(n)\) expresses \(g(t)\) and all its derivatives simultaneously as compactly supported convolutions (<code>PTATGMertensConvolution.lean</code>, <code>PTATGAllOrderRegularity.lean</code>):</p>
+    <div class="rh-eq-box">
+      \[f_\sigma^{(j)} = v_\sigma^{(j)} * m_\sigma,\qquad m_\sigma(t) = e^{-\sigma t} M(e^t),\qquad v_\sigma(u) = e^{(1-\sigma)u}[w(u) + w'(u)],\]
+    </div>
+    <p class="rh-section-lead">giving the unconditional local boundary bound \(\|R_U\|_2 \le C_{\sigma,w,\chi}\,e^{-\sigma U} \int_0^{U+1} |M(e^s)|\,ds\) (<code>PTATGExplicitBoundaryBound.lean</code>) and unconditional closure \(\lim_{U\to\infty} \|R_U\|_2 = 0\) at \(\sigma = 1\) directly from \(M(x) = o(x)\) (<code>PTATGUnconditionalSigmaOne.lean</code>).</p>
+  </section>
+
+  <section id="cc-liouville" class="v56-card">
+    <h2>7. Exact Liouville Product Grouping &amp; Prime-Tensor Parity Triads</h2>
+    <p class="rh-section-lead">Rather than bounding pairs \((d,e) \in \mathbf{C}_X\) individually (which only yields the crude \(O(1)\) upper bound \(|S_X| \le 3C = 5.625\), <em>not</em> a proof that \(S_X = \Theta(1)\)), <code>PTATGLiouvilleParityTensor.lean</code> (19/19 Dual-Nanoda theorems) regroups the exact sum over products \(n = de\) via Mathlib’s <code>ArithmeticFunction.moebius</code> and <code>cardFactors</code> (\(\lambda(n) = (-1)^{\Omega(n)}\)):</p>
+    <div class="rh-eq-box">
+      \[\mu(d)\mu(e) = \mu(d)^2 \mu(e)^2 \lambda(de) \quad (\forall d, e \in \mathbb{N},\text{ incl. }\gcd(d,e) &gt; 1),\]
+      \[S_X = \sum_{n \le H^2} \frac{\lambda(n)}{n}\,D_{\mathbf{C}_X}(n)\,K_*(n/X),\qquad D_{\mathbf{C}_X}(n) = \sum_{\substack{de=n\\(d,e)\in\mathbf{C}_X}} \mu(d)^2 \mu(e)^2 \ge 0.\]
+    </div>
+    <p class="rh-section-lead">Squarefree factors enforce \(v_p(de) \le 2\), hence <strong>\(D_{\mathbf{C}_X}(p^3 m) = 0\)</strong> for every prime \(p\). At \(p = 2\), writing \(n = 2^j m\) (\(m\) odd, \(j \in \{0,1,2\}\)) yields the exact triad:</p>
+    <div class="rh-eq-box">
+      \[S_X = \sum_{\substack{m \le H^2 \\ m \text{ odd}}} \frac{\lambda(m)}{m}\!\left[D(m)K_*(m/X) - \frac{D(2m)}{2}K_*(2m/X) + \frac{D(4m)}{4}K_*(4m/X)\right].\]
+    </div>
+    <p class="rh-section-lead">More generally, for any finite prime set \(P\), with \(q_{\mathbf{j}} = \prod_{p \in P} p^{j_p}\) and \(\mathbf{j} \in \{0,1,2\}^P\), this connects directly to the B10 tensor structure while preserving the full arithmetic coupling inside \(D_{\mathbf{C}_X}\):</p>
+    <div class="rh-eq-box">
+      \[\bigotimes_{p \in P}\!\left(1, -p^{-1}, p^{-2}\right) \;\Longrightarrow\; S_X = \sum_{\substack{m \ge 1\\(m,\prod_{p\in P}p)=1}} \frac{\lambda(m)}{m}\sum_{\mathbf{j}\in\{0,1,2\}^P} \frac{(-1)^{|\mathbf{j}|}}{q_{\mathbf{j}}}\,D_{\mathbf{C}_X}(mq_{\mathbf{j}})\,K_*(mq_{\mathbf{j}}/X).\]
+    </div>
+    <p class="rh-note"><strong>Non-factorization caveat:</strong> \(D_{\mathbf{C}_X}(n)\) couples prime directions through the factor cutoffs and rational-direction constraints and must <strong>never</strong> be replaced by an uncoupled Euler product.</p>
+  </section>
+
+  <section id="cc-tensor" class="v56-card">
+    <h2>8. Complete Lattice Monotonicity &amp; Numerical Tower (Up to \(X = 200{,}000\))</h2>
+    <p class="rh-section-lead">Defining the grouped majorant \(L_P(X) = \sum_{m \perp P} \left|\frac{\lambda(m)}{m}\sum_{\mathbf{j}\in\{0,1,2\}^P} \frac{(-1)^{|\mathbf{j}|}}{q_{\mathbf{j}}} D_{\mathbf{C}_X}(mq_{\mathbf{j}}) K_*(mq_{\mathbf{j}}/X)\right|\), <code>PTATGLiouvilleParityTensor.primeSetMajorant_tower_of_subset</code> proves unconditionally that for any finite prime sets \(P \subseteq Q\):</p>
+    <div class="rh-eq-box">
+      \[|S_X| \;\le\; L_Q(X) \;\le\; L_P(X) \;\le\; L_0(X),\qquad L_\emptyset = L_0,\qquad L_{\{p \le N \text{ prime}\}} = |S_X|.\]
+    </div>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>\(X\)</th><th>Pairs</th><th class="rh-nowrap">Distinct \(n\)</th><th class="rh-nowrap">Odd \(m\)</th><th>\(|S_X|\)</th><th>\(L_0\)</th><th>\(L_2\) (red.)</th><th>\(L_{2,3,5,7}\) (red.)</th><th>\(L_D\) (red.)</th></tr></thead>
+        <tbody id="cc-liouville-tbody"></tbody>
+      </table>
+    </div>
+    <svg id="cc-tower-svg" class="v56-chart rh-mt-sm" viewBox="0 0 600 220" role="img" aria-label="Monotonicity tower chart for Casu-Casu prime-tensor groupings"></svg>
+    <p class="rh-note">On \([10{,}000, 200{,}000]\), fixed prime sets give constant-factor reductions (effective slope \(\alpha \ge 0\)), while dynamic B13 cutoff \(P_D = \{p \le \lfloor X^{1/4} \rfloor\}\) bends \(\alpha\) negative to \(-0.087\) (81.96% reduction at \(X = 200{,}000\), 5,358 remaining coprime cores). Reaching the required \(\alpha \le -0.5 + \varepsilon\) still demands controlling cancellation across those coupled cores — this finite evaluation is an exact structural diagnostic, <strong>not</strong> an asymptotic proof.</p>
+  </section>
+
+  <section id="cc-labs" class="v56-card">
+    <h2>9. Interactive Mathematical Labs</h2>
+    <div class="rh-lab-box">
+      <h3 class="rh-m-0 rh-mb-sm">9a. Prime-Torus Phase Wheel &amp; Coupled Triad \(\bigotimes_{p \in P}(1, -p^{-1}, p^{-2})\)</h3>
+      <div class="rh-lab-controls">
+        <div class="rh-lab-checks">
+          <strong>\(P\):</strong>
+          <label><input type="checkbox" class="cc-prime-cb" value="2" checked> \(p=2\)</label>
+          <label><input type="checkbox" class="cc-prime-cb" value="3" checked> \(p=3\)</label>
+          <label><input type="checkbox" class="cc-prime-cb" value="5" checked> \(p=5\)</label>
+          <label><input type="checkbox" class="cc-prime-cb" value="7"> \(p=7\)</label>
+        </div>
+        <label for="cc-tau-slider">Counterexample twist \(\tau\): <span id="cc-tau-val">1.0</span>
+          <input id="cc-tau-slider" type="range" min="0" max="6" step="0.1" value="1.0">
+        </label>
+      </div>
+      <svg id="cc-tensor-svg" class="rh-dag-svg" viewBox="0 0 580 200" role="img" aria-label="Prime torus phase wheel and local (1, -1/p, 1/p^2) triad weights"></svg>
+      <p id="cc-tensor-out" class="rh-note rh-m-0 rh-mt-sm"></p>
+    </div>
+
+    <div class="rh-lab-box">
+      <h3 class="rh-m-0 rh-mb-sm">9b. Causal Memory Kernel \(k(t) = e^{-t}\mathbf{1}_{\lfloor e^t \rfloor \text{ odd}}\) &amp; Discrete Compression</h3>
+      <div class="v56-control">
+        <label for="cc-n-slider"><span>Structure index \(n\)</span><span id="cc-n-val">20</span></label>
+        <input id="cc-n-slider" type="range" min="4" max="80" step="2" value="20">
+      </div>
+      <svg id="cc-volterra-svg" class="rh-dag-svg" viewBox="0 0 580 150" role="img" aria-label="Causal eta memory kernel k(t) and exponential envelope"></svg>
+      <p id="cc-volterra-out" class="rh-note rh-m-0 rh-mt-sm"></p>
+    </div>
+
+    <div class="rh-lab-box">
+      <h3 class="rh-m-0 rh-mb-sm">9c. B14 Critical Scale Exponent Gap &amp; Parity \(+1\) Gain</h3>
+      <div class="v56-control">
+        <label for="cc-sigma-slider"><span>Weight \(\sigma\) (target \(\sigma \to \tfrac12^+\); \(\sigma = 1\) closes unconditionally)</span><span id="cc-sigma-val">0.55</span></label>
+        <input id="cc-sigma-slider" type="range" min="0.51" max="1.00" step="0.01" value="0.55">
+      </div>
+      <svg id="cc-scale-svg" class="rh-dag-svg" viewBox="0 0 560 136" role="img" aria-label="Scale exponent comparison"></svg>
+      <p id="cc-scale-out" class="rh-note rh-m-0 rh-mt-sm"></p>
+    </div>
+  </section>
+
+  <section id="cc-dag" class="v56-card">
+    <h2>10. Strictly Standalone Proof-Dependency Graph (Zero Hybrid Edges)</h2>
+    <p class="rh-section-lead">Click any node to inspect its verified source file, theorem count, and exact status. Notice that <code>HybridB4</code> / <code>grh-compact@72fead1</code> is structurally disconnected.</p>
+    <div class="rh-legend-row">
+      <span><span class="rh-swatch casu"></span>Casu–Casu Verified</span>
+      <span><span class="rh-swatch open"></span>Single Open Step</span>
+      <span><span class="rh-swatch mathlib"></span>Compiled Consumer (<code>A11-DIRECT</code>)</span>
+      <span><span class="rh-swatch excl"></span>Excluded External Hybrid</span>
+    </div>
+    <svg id="cc-dag-svg" class="rh-dag-svg" viewBox="0 0 720 198" role="img" aria-label="Interactive strictly standalone dependency graph for Casu-Casu PTATG"></svg>
+    <div id="cc-dag-detail" class="rh-dag-detail">Click a node above to inspect its exact source and verification artifact.</div>
+    <div id="cc-audit-box" class="v56-alert ok rh-mt-md">Loading 71-module / 268-theorem Dual-Nanoda audit…</div>
+  </section>
+
+  <section id="cc-open" class="v56-card">
+    <h2>11. Exact Single Remaining Obligation</h2>
+    <p class="rh-section-lead">No artificial list of extra subgoals is created. Everything else in the standalone pipeline — from B10–B14 and PTATG I–XXXVIII through the Liouville/prime-tensor lattice and the compiled <code>A11-DIRECT</code> consumer — connects directly to one single unconditional arithmetic inequality:</p>
+    <div class="rh-eq-box">
+      \[\boxed{S_X = \sum_{\substack{m \ge 1 \\ (m,\prod_{p\in P}p)=1}} \frac{\lambda(m)}{m}\sum_{\mathbf{j}\in\{0,1,2\}^P} \frac{(-1)^{|\mathbf{j}|}}{q_{\mathbf{j}}}\,D_{\mathbf{C}_X}(mq_{\mathbf{j}})\,K_*(mq_{\mathbf{j}}/X) \;\le\; C'_\varepsilon X^{-1/2+\varepsilon}.}\]
+    </div>
+    <p class="rh-section-lead">Once proved unconditionally without external prime-error inputs, <code>elemT_producer_of_core_pair_bound</code> feeds <code>RH.A11.Closure.riemannHypothesis_of_elem_producer</code> directly to Mathlib’s <code>RiemannHypothesis</code> (with Sobolev regularity \(f_\sigma \in H^k(\mathbb{R})\) and \(\sup_U \|R_U\|_2 &lt; \infty\) following immediately). Until then, the standalone Casu–Casu proof remains <strong>STRICTLY OPEN</strong>.</p>
+    <div class="rh-small-link-row">
+      <a class="button primary" href="rh-proof-candidate.html">Compare: Formal Hybrid RH Proof →</a>
+      <a class="button" href="ptatg-unified-closure.html">Unified Bridge Data &amp; Lean →</a>
+      <a class="button" href="ptatg-xxxiv-xxxviii.html">PTATG I–XXXVIII →</a>
+      <a class="button" href="sektoren.html">B11–B13 Sectors →</a>
+      <a class="button" href="ptatg-scale.html">B14 Scale →</a>
+      <a class="button" href="proofs.html#semantic-audit">Full A–F Audit (268 Thm.) →</a>
+    </div>
+  </section>
+
+  <section id="reading-compass" class="section reading-compass" data-static-foundation aria-labelledby="reading-compass-title">
+    <div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to read the Casu–Casu PTATG Programme</h2><p class="lead">This page documents the independent arithmetic route strictly separated from the external hybrid proof, distinguishing verified structural identities from the single open asymptotic bound.</p></div>
+    <div class="reading-compass-grid">
+      <article><span>1 · Reading path</span><p>Start with the Prime Torus and B11–B14 sectors (Sections 2–3), follow PTATG I–XXXVIII and <code>A11-DIRECT</code> (Sections 4–6), then inspect the Liouville tensor lattice and interactive labs (Sections 7–9).</p></article>
+      <article><span>2 · What is proved</span><p>All 71 Lean 4.35.0-rc4 modules / 268 theorems pass Dual-Nanoda identically with <code>0 sorry</code>, including exact Liouville grouping and complete lattice monotonicity \(|S_X| \le L_Q \le L_P \le L_0\).</p></article>
+      <article><span>3 · What remains open</span><p>Exactly one unconditional power-saving inequality: \(S_X \le C'_\varepsilon X^{-1/2+\varepsilon}\) (<code>hprod</code>). Numerical reductions do not replace this proof.</p></article>
+    </div>
+  </section>
+
+  <section id="foundational-synthesis" class="section foundational-synthesis" data-static-foundation aria-labelledby="foundational-synthesis-title">
+    <div class="section-head"><span class="section-kicker">Foundational synthesis</span><h2 id="foundational-synthesis-title">Independent authorship, transparent boundaries</h2><p class="lead">Carmen Casu &amp; Lino Philipp Casu originate this programme; AI tools assist strictly with formalization, computation, and exposition.</p></div>
+    <div class="foundation-grid">
+      <article><span>01</span><div><h3>Independent path</h3><p>Zero imports from <code>grh-compact@72fead1</code> or <code>HybridAdapter18480.lean</code> (<code>55e7c15</code>).</p></div></article>
+      <article><span>02</span><div><h3>Anti-inflation audit</h3><p>All 268 theorems carry conservative A–F classifications and verified SHA-256 receipts.</p></div></article>
+      <article><span>03</span><div><h3>Cross-links</h3><p><a href="rh-proof-candidate.html">Formal Hybrid RH Proof</a> · <a href="rh-historical-research.html">Historical Green/Weyl/Volterra Archive</a>.</p></div></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="footer-inner"><p><strong>Human Research Authors:</strong> Carmen Casu &amp; Lino Philipp Casu · AI tools: Lean/Python/exposition assistance only · Zero PDFs uploaded · <a href="rh-proof-candidate.html">Formal Hybrid RH →</a> · <a href="rh-historical-research.html">Historical RH →</a></p></div></footer>
+</body>
+</html>

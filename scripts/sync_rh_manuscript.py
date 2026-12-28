@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets/docs/RH_PROOF_CANDIDATE_COMPLETE.md"
-PAGE = ROOT / "rh-proof-candidate.html"
+PAGE = ROOT / "rh-historical-research.html"
 START = "<!-- RH_MANUSCRIPT_START -->"
 END = "<!-- RH_MANUSCRIPT_END -->"
 

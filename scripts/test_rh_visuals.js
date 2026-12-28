@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const page = fs.readFileSync("rh-proof-candidate.html", "utf8");
+const page = fs.readFileSync("rh-historical-research.html", "utf8");
 const script = fs.readFileSync("assets/js/rh-proof-candidate.js", "utf8");
 const siteScript = fs.readFileSync("assets/js/site.js", "utf8");
 const styles = fs.readFileSync("assets/css/rh-proof-candidate.css", "utf8");

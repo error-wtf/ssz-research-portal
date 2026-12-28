@@ -1,0 +1,232 @@
+{
+  "script": "v37_perturbation_and_ghost.py",
+  "sympy_version": "1.14.0",
+  "section_1_m1_action_lifts": {
+    "static_complex_scalar_match_verified": true,
+    "static_EH_density_verified": "sqrt(-g)*R/(16*pi*G) = [(r^2*y')' - r^2*y'^2]/(8*pi*G) => -W2 + bdy",
+    "static_X_identities": {
+      "X_static": "-1/2 * exp(2y) * y'^2",
+      "sqrt_neg_g_times_neg2X": "r^2 * y'^2  (exact W2 integrand)",
+      "sqrt_neg_g_times_neg2X_sq": "r^2 * exp(2y) * y'^4  (exact W4 integrand)"
+    },
+    "m1_R2_G_mixed": {
+      "t": "q**2 - 2*q + 2*qd",
+      "r": "-q**2",
+      "theta": "q**2",
+      "G_r_plus_G_theta": "0 (identically for all y(r))"
+    },
+    "lift_A_metric_only_EH_minus_4X2": {
+      "action": "S_A = int d^4x sqrt(-g) [R/(16*pi*G) - (ell^2/(2*pi*G))*X^2] + S_m[g,f]",
+      "reproduces_E4_on_restricted_ansatz": true,
+      "solves_full_4D_metric_variation": false,
+      "R2_residual_Gr_minus_8piGTr": "-q**2 - 3*ell**2*q**4/R**2",
+      "R2_residual_Gr_plus_Gth_minus_T": "-2*ell**2*q**4/R**2",
+      "reason": "G^r_r = -q^2/R^2 fails to match 8*pi*G T^r_r = -3*ell^2*q^4/R^4 and G^r_r+G^th_th=0 != -2*ell^2*q^4/R^4"
+    },
+    "lift_B_EH_plus_kessence_PX": {
+      "action": "S_B = int d^4x sqrt(-g) [R/(16*pi*G) + (c2*X + c4*ell^2*X^2)/(8*pi*G)]",
+      "exact_c2_matching_weak_M1_qd_eq_q": -2,
+      "exact_weak_M1_PX": "P(X) = -X/(4*pi*G) = +(1/(8*pi*G)) g^{mu nu} d_mu y d_nu y (PHANTOM scalar!)",
+      "solves_strong_field_M1_for_nonzero_c4": false,
+      "R2_residual_Gr_plus_Gth_minus_T": "c4*ell**2*q**4/(2*R**2)",
+      "reason": "Any nonzero c4*X^2 yields T^r_r + T^th_th = -(c4/2)*ell^2*q^4/R^2 != 0 = G^r_r + G^th_th"
+    },
+    "lift_C_fixed_minkowski_scalar": {
+      "action": "S_C = int d^4x [(2*X - 4*ell^2*exp(2y)*X^2)/(8*pi*G)], X=-(1/2)eta^{mu nu}d_mu y d_nu y",
+      "reproduces_W2_plus_W4_statically": true,
+      "is_4d_diffeo_covariant_gravity": false
+    },
+    "effective_energy_conditions": {
+      "weak_field_qd_eq_q": {
+        "rho_8piGR2": "-q**2",
+        "pr_8piGR2": "-q**2",
+        "pt_8piGR2": "q**2",
+        "rho_plus_pr": "-2*q**2",
+        "rho_plus_pt": "0",
+        "rho_plus_pr_plus_2pt": "0",
+        "WEC": "VIOLATED",
+        "NEC": "VIOLATED",
+        "DEC": "VIOLATED",
+        "SEC": "SATISFIED (rho+pr+2pt = 0)"
+      },
+      "critical_core_q_2_3_qd_0": {
+        "rho_8piGR2": "8/9",
+        "pr_8piGR2": "-4/9",
+        "pt_8piGR2": "4/9",
+        "rho_plus_pr": "4/9",
+        "rho_plus_pt": "4/3",
+        "rho_plus_pr_plus_2pt": "4/3",
+        "WEC": "SATISFIED",
+        "NEC": "SATISFIED",
+        "DEC": "SATISFIED (|p_i| <= rho: 4/9 <= 8/9)",
+        "SEC": "SATISFIED"
+      }
+    }
+  },
+  "section_2_quadratic_stability_and_jnw": {
+    "case_1_lift_B_EH_plus_kessence": {
+      "action": "S_B = int sqrt(-g) [ (M_Pl^2/2) R + c2*M_Pl^2*X ]",
+      "tensor_Q_T": "M_Pl**2/4",
+      "tensor_Q_T_sign": "POSITIVE (> 0)",
+      "tensor_c_T2": "1",
+      "tensor_c_T2_sign": "POSITIVE (+1, luminal)",
+      "scalar_Q_S_general": "M_Pl**2*c2",
+      "scalar_Q_S_at_weak_M1_c2_neg2": "-2*M_Pl**2",
+      "scalar_Q_S_sign": "NEGATIVE (< 0) \u2014 TRUE PROPAGATING PHANTOM GHOST!",
+      "scalar_grad_coeff_at_c2_neg2": "-2*M_Pl^2 (negative, matches wrong-sign kinetic)",
+      "scalar_c_S2_radial": "1",
+      "scalar_c_S2_angular": "1",
+      "scalar_c_S2_sign": "POSITIVE (+1, luminal \u2014 NO Laplacian/gradient instability; Lorentz-invariant phantom ghost)",
+      "cS2_radial_with_c4_X2": "(6*X*c4*ell**2 + c2)/(2*X*c4*ell**2 + c2)",
+      "ostrogradsky_ghost": false,
+      "propagating_DOF": "3 (2 healthy tensor + 1 wrong-sign phantom scalar; strictly 2nd-order EOM)"
+    },
+    "case_2_lift_C_fixed_minkowski_scalar": {
+      "action": "S_C = int d^4x [ 2*M_Pl^2*X - 4*M_Pl^2*ell^2*exp(2y)*X^2 ] (fixed eta_{mu nu})",
+      "scalar_Q_S_time": "M_Pl**2*(4*b**2 + 2)",
+      "scalar_Q_S_time_sign": "POSITIVE (> 0 for all real b \u2014 NO GHOST on fixed Minkowski!)",
+      "scalar_grad_radial": "M_Pl**2*(12*b**2 + 2)",
+      "scalar_grad_angular": "M_Pl**2*(4*b**2 + 2)",
+      "scalar_c_S2_radial": "(6*b**2 + 1)/(2*b**2 + 1)",
+      "scalar_c_S2_radial_range": "[1, 3) \u2014 SUPERLUMINAL for all b > 0, c_S,r^2 -> 3 at critical core!",
+      "scalar_c_S2_angular": "1",
+      "effective_mass_squared": "4*M_Pl**2*ell**2*yp0**4*exp(2*y0) (positive, tachyon-free)",
+      "tensor_Q_T": "N/A (no dynamical metric; 0 tensor DOF, no GWs)",
+      "v33_ode_denominator_connection": "Exact match: radial gradient coeff / (2*M_Pl^2) = 1 + 6*b^2 is the denominator of V33 flow ODE dq/du!",
+      "propagating_DOF": "1 (1 healthy superluminal scalar on fixed flat background, 0 tensor)"
+    },
+    "case_3_cuscuton_constraint_test": {
+      "cuscuton_radial_coeff": "0",
+      "m1_is_cuscuton": false,
+      "note": "M1 has P_X + 2*X*P_XX = 2*(1 + 6*b^2) != 0, so it is a genuine dynamical field, NOT a non-propagating cuscuton constraint."
+    },
+    "case_4_exact_JNW_equivalence": {
+      "metric": "ds^2 = -((1-m0)/(1+m0))^{2*gam} dt^2 + (1+m0)^{2(1+gam)}(1-m0)^{2(1-gam)} (drho^2+rho^2 dOmega^2), m0 = mu/(2*gam*rho)",
+      "G_t_t_over_grr_fprime2": "(2*gam*rho - mu)**(4 - 4*gam)*(-16*gam**4*rho**3*(2*gam*rho - mu)**(4*gam - 3) + 8*gam**3*mu*rho**2*(2*gam*rho - mu)**(4*gam - 3) + 12*gam**3*rho**3*(2*gam*rho - mu)**(4*gam - 3) + 8*gam**3*rho**2*(2*gam*rho - mu)**(4*gam - 2) + 4*gam**2*mu*rho*(2*gam*rho - mu)**(4*gam - 2) - 6*gam**2*rho**2*(2*gam*rho - mu)**(4*gam - 2) - 5*gam*mu**2*rho*(2*gam*rho - mu)**(4*gam - 3) - 3*gam*mu*rho*(2*gam*rho - mu)**(4*gam - 2) + mu**3*(2*gam*rho - mu)**(4*gam - 3) + mu**2*(2*gam*rho - mu)**(4*gam - 2) - 4*mu*rho*(2*gam*rho - mu)**(4*gam - 2))/(4*mu*rho*(4*gam**2*rho**2 - 4*gam*mu*rho + mu**2))",
+      "G_r_r_over_grr_fprime2": "(2*gam*rho - mu)**(4 - 4*gam)*(16*gam**4*rho**3*(2*gam*rho - mu)**(4*gam - 3) - 8*gam**3*mu*rho**2*(2*gam*rho - mu)**(4*gam - 3) - 12*gam**3*rho**3*(2*gam*rho - mu)**(4*gam - 3) - 8*gam**3*rho**2*(2*gam*rho - mu)**(4*gam - 2) - 4*gam**2*mu*rho*(2*gam*rho - mu)**(4*gam - 2) + 6*gam**2*rho**2*(2*gam*rho - mu)**(4*gam - 2) + 5*gam*mu**2*rho*(2*gam*rho - mu)**(4*gam - 3) + 3*gam*mu*rho*(2*gam*rho - mu)**(4*gam - 2) - mu**3*(2*gam*rho - mu)**(4*gam - 3) - mu**2*(2*gam*rho - mu)**(4*gam - 2) + 4*mu*rho*(2*gam*rho - mu)**(4*gam - 2))/(4*mu*rho*(4*gam**2*rho**2 - 4*gam*mu*rho + mu**2))",
+      "G_th_th_over_grr_fprime2": "(2*gam*rho - mu)**(4 - 4*gam)*(16*gam**4*rho**3*(2*gam*rho - mu)**(4*gam - 3) - 8*gam**3*mu*rho**2*(2*gam*rho - mu)**(4*gam - 3) - 12*gam**3*rho**3*(2*gam*rho - mu)**(4*gam - 3) - 8*gam**3*rho**2*(2*gam*rho - mu)**(4*gam - 2) + 4*gam**2*mu*rho*(2*gam*rho - mu)**(4*gam - 2) + 6*gam**2*rho**2*(2*gam*rho - mu)**(4*gam - 2) + 5*gam*mu**2*rho*(2*gam*rho - mu)**(4*gam - 3) + 3*gam*mu*rho*(2*gam*rho - mu)**(4*gam - 2) - mu**3*(2*gam*rho - mu)**(4*gam - 3) - mu**2*(2*gam*rho - mu)**(4*gam - 2) - 4*mu*rho*(2*gam*rho - mu)**(4*gam - 2))/(4*mu*rho*(4*gam**2*rho**2 - 4*gam*mu*rho + mu**2))",
+      "limit_gam_to_inf_A": "exp(-2*w)",
+      "limit_gam_to_inf_B": "exp(2*w)",
+      "theorem": "Healthy canonical scalar corresponds to 0 < gam_JNW < 1 (rho > 0); Schwarzschild is gam_JNW = 1; weak-field M1 (exp metric) is the exact gam_JNW -> oo PHANTOM limit (epsilon = -1, Q_S < 0)."
+    },
+    "case_5_horndeski_G4phi_R_plus_Kphi_X_theorem": {
+      "conformal_Z_E_verified": "K/Omega**2 + 6*M_Pl**2*dOmega_dphi**2/Omega**2",
+      "horndeski_Z_E_verified": "(K + 6*M_Pl**2*dOmega_dphi**2)/Omega**2",
+      "Z_E_equivalence_residual": "0 (exact)",
+      "general_PPN_gamma": "(-a1*tsig - 1)/(a1*tsig - 1)",
+      "general_PPN_beta": "(3*a1**2*tsig2 - 4*a1*tsig - a2*tsig2 + 2)/(2*(a1**2*tsig**2 - 2*a1*tsig + 1))",
+      "general_iso_B2": "(6*a1**2*tsig2 + 8*a1*tsig - 2*a2*tsig2 - tsig2 + 3)/(2*(a1**2*tsig**2 - 2*a1*tsig + 1))",
+      "general_rho2_Gtt_at_w2_gamma1_beta1": "w0_s**2*(8*B2 - 12)/4",
+      "counterexample_negative_rho_eff_without_ghost": {
+        "parameters": "a1 = 0, a2 = -2, tsig^2 = 1 (healthy Z_E > 0, Q_S > 0, Q_T > 0, c_T^2 = 1)",
+        "rho2_Gtt_leading": "3*w0_s**2",
+        "verdict": "PROVEN: Negative Jordan-frame rho_eff (G^t_t > 0) CAN occur without a ghost (here G^t_t = +3*w^2/rho^2 > 0, rho_eff < 0, while Z_E > 0), BUT it gives beta = 2 != 1 and B2 = 3 != 2!"
+      },
+      "brans_dicke_omega0_check": {
+        "a1": "1/sqrt(3) (omega_BD = 0 > -3/2, ghost-free)",
+        "gam_JNW": "4/5 (tsig = 3/4)",
+        "rho2_Gtt_coeff_of_w0_sq": "-3/8 + sqrt(3)/2",
+        "rho2_Gtt_coeff_of_w0_sq_num": 0.49102540378443865,
+        "verdict": "G^t_t > 0 (rho_eff < 0 in Jordan frame) even though ghost-free in Einstein frame, but gamma_PPN != 1!"
+      },
+      "no_go_for_weak_field_M1": {
+        "M1_requirements": "gamma_PPN = 1, beta_PPN = 1, B2_iso = 2",
+        "forced_from_gamma1": "a1 * tsig = 0",
+        "beta_when_a1_0": "-a2*tsig2/2 + 1",
+        "B2_when_a1_0": "-a2*tsig2 - tsig2/2 + 3/2",
+        "forced_tsig2_for_M1": "-1",
+        "proof_summary": "Imposing gamma=1 forces a1*tsig=0; imposing beta=1 then forces a2*tsig^2=0; then B2 = 3/2 - tsig^2/2 <= 3/2 for all ghost-free scalars (tsig^2 >= 0). Matching M1's B2 = 2 uniquely forces tsig^2 = -1 < 0, i.e., Z_E < 0 (TRUE PROPAGATING PHANTOM GHOST) in ALL massless G4(phi)R + K(phi)X theories!",
+        "scope_caveat": "Applies to all massless Horndeski models with G3 = G5 = G4_X = 0 and arbitrary positive smooth G4(phi) > 0, K(phi) (incl. Brans-Dicke, Damour-Esposito-Farese, and quartic c4*X^2 since X^2 = O(w^8)). Does NOT exclude G4(phi,X), G3(phi,X) kinetic braiding, massive/screened fields, Einstein-aether/Ho\u0159ava, or non-metric theories."
+      }
+    }
+  },
+  "section_3_ssz_full_closure_p5_check": {
+    "available": true,
+    "source_csv": "/home/error/physics/clones/SSZ_FULL_CLOSURE/data/generated/phase2_q2/ELECTRIC_PRODUCTION_MEMBER_CURRENT.csv",
+    "rows": 3809,
+    "u_range": [
+      0.61,
+      0.7099849962490622
+    ],
+    "f_range": [
+      0.2927168974869094,
+      0.3877061178917036
+    ],
+    "h_range": [
+      0.3268566655925778,
+      0.4269907184968781
+    ],
+    "X_range": [
+      -0.3175487397944234,
+      -0.1039309830769378
+    ],
+    "f4_range": [
+      -3.3438549658915457,
+      -0.8432335872625503
+    ],
+    "f4X_range": [
+      0.0928684506770828,
+      1.327085083607756
+    ],
+    "f4XX_max_abs": 1.35126891835857e-13,
+    "tf4_max_abs": 0.0,
+    "f2Y_max_abs": 0.0,
+    "f2F_range": [
+      0.9999999999990056,
+      16.859773952380323
+    ],
+    "A0prime_range": [
+      1.4084804682959815,
+      1.6070564288125888
+    ],
+    "phiprime_range": [
+      -1.3175708739094962,
+      -0.6977153826293326
+    ],
+    "note_on_model_identity": "SSZ_FULL_CLOSURE P5 electric U(1)-SVT is a 4D covariant luminal Horndeski/SVT action constructed on the P0 two-light-ring background (u_LR1=2/3, u_LR2=0.706135) over u in [0.61, 0.71] only, NOT the M1 V27-V35 variational model (which has no second/inner photon ring). In its MODEL_LOCK.json: G3=G5=0, G4=G4(phi), tensor_sector_H=1 => c_T^2=1 (luminal), G140=FAIL (clean tree), physical_qnm_claim_allowed=false. Note also: f4X is nonzero (0.0929..+) in the CSV despite MODEL_LOCK.json listing G4=G4(phi) because the SVT electric hybrid action uses f4(phi,X) with a nonzero f4X column (and archived P1/K_scalar negative pocket K_min = -0.05586576 at x~0.294-0.324 remains under provenance review in the quartic core)."
+  },
+  "adm_and_dof_summary": [
+    {
+      "model": "M1 static functional E4 (V27-V35)",
+      "action_type": "3D static Euclidean functional (no time derivatives of y)",
+      "adm_constraints": "None (not a 4D metric Hamiltonian)",
+      "dof_count": "0 tensor, 0 dynamical metric, static scalar + complex f (Noether Q=2*omega*J)",
+      "ghost_status": "Static E4 >= inf > 0 (T06 proven), NOT a dynamical 4D action"
+    },
+    {
+      "model": "Lift A: EH - (ell^2/(2*pi*G)) X^2 + S_m",
+      "action_type": "4D covariant metric + static restriction g(y)",
+      "adm_constraints": "4 first-class (H, H_i) when un-restricted",
+      "dof_count": "2 tensor + 1 scalar = 3 DOF (if y is separate); 2 tensor if y is metric",
+      "ghost_status": "OBSTRUCTED: does NOT solve full 4D Einstein equations for M1"
+    },
+    {
+      "model": "Lift B: EH + P(X) matching weak-field M1 (c2 = -2)",
+      "action_type": "4D covariant GR + k-essence scalar",
+      "adm_constraints": "4 first-class (H, H_i); 2nd-order EOM (no Ostrogradsky)",
+      "dof_count": "3 DOF (2 tensor + 1 scalar)",
+      "ghost_status": "PHANTOM GHOST: Q_T = M_Pl^2/4 > 0, c_T^2 = 1, Q_S = -2*M_Pl^2 < 0, c_S^2 = +1 (NO Ostrogradsky 4th DOF, but wrong-sign scalar kinetic energy!)"
+    },
+    {
+      "model": "Lift C: Fixed-Minkowski scalar [2*X - 4*ell^2*exp(2y)*X^2]/(8*pi*G)",
+      "action_type": "4D Lorentz-invariant scalar EFT on fixed eta_{mu nu}",
+      "adm_constraints": "None (fixed metric)",
+      "dof_count": "1 scalar DOF, 0 tensor DOF (no GWs)",
+      "ghost_status": "NO GHOST (Q_S = 2*M_Pl^2*(1+2b^2) > 0), SUPERLUMINAL (c_S,r^2 = (1+6b^2)/(1+2b^2) in [1,3), c_S,ang^2 = 1)"
+    },
+    {
+      "model": "Massless Horndeski G4(phi)R + K(phi)X (general conformal frame)",
+      "action_type": "4D covariant scalar-tensor (luminal, G3=G5=G4_X=0)",
+      "adm_constraints": "4 first-class (H, H_i); strictly 2nd-order EOM",
+      "dof_count": "3 DOF (2 tensor + 1 scalar)",
+      "ghost_status": "NO-GO for weak-field M1: imposing gamma=1, beta=1, B2=2 uniquely forces tsig^2 = -1 < 0 <=> Z_E < 0 (phantom ghost)!"
+    },
+    {
+      "model": "SSZ_FULL_CLOSURE P5 electric U(1)-SVT",
+      "action_type": "4D covariant luminal Horndeski/SVT (patched u in [0.61, 0.71])",
+      "adm_constraints": "4 first-class + U(1) Gauss constraint (3-DOF even-parity + odd + vector)",
+      "dof_count": "2 tensor + 1 scalar + vector (2) = 5 DOF (electric U(1)-SVT)",
+      "ghost_status": "OPEN/WARNING: models P0 (not M1); MODEL_LOCK c_T^2=1; archived quartic core K_scalar=-0.05586576 pocket; G140 FAIL; physical_qnm_claim_allowed=false"
+    }
+  ]
+}

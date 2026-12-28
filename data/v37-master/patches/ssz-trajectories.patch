@@ -1,0 +1,553 @@
+diff --git a/README.md b/README.md
+index 5185b52..fd81778 100644
+--- a/README.md
++++ b/README.md
+@@ -16,7 +16,7 @@ where $s(r) = 1 + \Xi(r)$ and $D(r) = 1/s(r)$.
+ 
+ ### Key features
+ 
+-- **Four Xi variants:** `Xi_strong`, `Xi_weak`, `Xi_hard` (auto-switch at 100 r_s), `Xi_blend` (C² Hermite in [80, 120] r_s)
++- **Four Xi variants:** `Xi_strong`, `Xi_weak`, `Xi_hard` (legacy auto-switch at 100 r_s), `Xi_blend` (C¹ cubic Hermite in canonical P0 **[1.8, 2.2] r_s**; legacy `[80, 120] r_s` drift preserved as `LEGACY_BLEND_LO/HI`)
+ - **Radial geodesics:** null outgoing, timelike freefall
+ - **Non-radial null geodesics:** 2nd-order geodesic equation with automatic turning-point handling (no sign-switching artifacts)
+ - **Phi-Euler embedding:** local embedding x(r), N-level counting, cumulative embedding along orbits
+@@ -114,13 +114,15 @@ The segment-density function $\Xi(r)$ encodes how densely spacetime is "segmente
+ 
+ | Regime | Formula | Range |
+ |--------|---------|-------|
+-| **Strong** | $\Xi = 1 - e^{-\varphi r_s / r}$ | $r/r_s < 80$ |
+-| **Blend** | C² Hermite interpolation | $80 \le r/r_s \le 120$ |
+-| **Weak** | $\Xi = r_s/(2r)$ | $r/r_s > 120$ |
++| **Strong** | $\Xi = 1 - e^{-\varphi r_s / r}$ | $r/r_s < 1.8$ |
++| **Blend** | C¹ cubic Hermite interpolation | $1.8 \le r/r_s \le 2.2$ |
++| **Weak** | $\Xi = r_s/(2r)$ | $r/r_s > 2.2$ |
++
++> **Grand Audit Alignment (2026-12-28):** Earlier revisions of `ssz-trajectories` drifted to `[80, 120] r_s` in `constants.py` and this README. Default `BLEND_LO`/`BLEND_HI` are now aligned to canonical P0 `[1.8, 2.2] r_s`. Legacy bounds remain exported as `LEGACY_BLEND_LO = 80.0`, `LEGACY_BLEND_HI = 120.0` solely for drift comparison and replay.
+ 
+ where $\varphi = (1+\sqrt{5})/2$ is the golden ratio.
+ 
+-**Key property:** $D(r_s) = 0.555 > 0$ — SSZ has **no event horizon**. The proper radial distance to $r_s$ is finite.
++**Key property:** $D(r_s) = 0.555 > 0$ — note that finite $D(r_s)$ rules out a static Killing horizon at $r_s$, NOT a central curvature singularity at $r = 0$ (Phase 11 audit: canonical P0 areal metric has $R \sim 3/(2r^2), K \sim 9/(4r^4)$ as $r \to 0$).
+ 
+ ### Bridge identity
+ 
+@@ -136,7 +138,7 @@ The local embedding level:
+ 
+ $$x(r) = \frac{\ln s(r)}{\ln \varphi}$$
+ 
+-maps the segment factor to a continuous real value. The integer part $N = \text{round}(x)$ counts phi-levels. For orbits penetrating the strong field ($b \lesssim 80\,r_s$), x_local crosses from $N=0$ to $N=1$ and back, yielding exactly **2 jumps**.
++maps the segment factor to a continuous real value. The integer part $N = \text{round}(x)$ counts phi-levels. (Under the canonical `[1.8, 2.2] r_s` blend and decay form `Xi_strong = 1 - exp(-phi * r_s / r)`, `x_local` only crosses $0.5$ in the inner strong-field region near $r \lesssim 2\,r_s$ rather than $b \lesssim 80\,r_s$.)
+ 
+ ### Non-radial null geodesics
+ 
+@@ -155,7 +157,7 @@ pytest tests/ -v
+ ```
+ 
+ Tests cover:
+-- Xi function values, monotonicity, C² smoothness
++- Xi function values, monotonicity, C¹ smoothness
+ - Embedding levels and jump counting
+ - RK4 integrator accuracy
+ - Radial geodesic monotonicity and speed bounds
+diff --git a/examples/nonradial_deflection.py b/examples/nonradial_deflection.py
+index 1fbac9f..26437bd 100644
+--- a/examples/nonradial_deflection.py
++++ b/examples/nonradial_deflection.py
+@@ -5,18 +5,18 @@ from ssz_trajectories import (
+     integrate_null_geodesic, analyze_orbit, deflection_angle,
+ )
+ 
+-print("SSZ Non-Radial Null Geodesic Deflection")
++print("Finite-endpoint sweep minus pi; not asymptotic deflection")
+ print("=" * 50)
+ 
+ b_values = [2, 5, 10, 50, 80, 120, 200]
+ 
+-print(f"\n{'b':>5} {'r_min':>8} {'r_max':>8} {'jumps':>6} {'defl(deg)':>10}")
++print(f"\n{'b':>5} {'r_min':>8} {'r_max':>8} {'jumps':>6} {'Δφ−π(deg)':>10}")
+ print("-" * 45)
+ 
+ for b in b_values:
+     r0 = max(300.0, b * 4)
+     lam_max = r0 / c_light * 12
+-    pts = integrate_null_geodesic(Xi_blend, float(b), r0, lam_max, 2e-9)
++    pts = integrate_null_geodesic(Xi_blend, float(b), r0, lam_max, .01 * b / c_light)
+     res = analyze_orbit(Xi_blend, pts)
+     defl = deflection_angle(res["phi_total"], float(b), r0, Xi_blend)
+     print(f"{b:5d} {res['r_min']:8.2f} {res['r_max']:8.1f} "
+diff --git a/reports/TEST_REPORT.md b/reports/TEST_REPORT.md
+index 4a959a2..001ddab 100644
+--- a/reports/TEST_REPORT.md
++++ b/reports/TEST_REPORT.md
+@@ -1,95 +1,82 @@
+-# SSZ-Trajectories Test Report
++# Trajectories regression run
+ 
+-**Date:** 2026-03-05 16:34:19
+-**Platform:** Windows, Python 3.12.9, pytest 8.4.2
+-**Duration:** 0.97s
++Run `PYTHONPATH=src python3 -m pytest -q --junitxml=reports/test_results.xml`.
+ 
+-## Summary
++Generated 2026-12-28T03:40:49.233423+01:00. Tests 72, failures 0, errors 0, skipped 0.
+ 
+-| Metric | Value |
+-|--------|-------|
+-| Total tests | 63 |
+-| Passed | 63 |
+-| Failed | 0 |
+-| Errors | 0 |
+-| Skipped | 0 |
+-| **Pass rate** | **100.0%** |
++The strong branch decreases for positive radius. Its asymptotic coefficient is tested out to r/r_s = 10²⁰ using expm1. The cubic blend has continuous first derivatives. On the outer weak branch, r/D = r + 1/2 in units of r_s. At b ≥ 3 the outer turning point is therefore b − 1/2, outside the blend. The new finite endpoint quadrature checks angular sweep independently of RK4. A separate b = 2 trajectory checks both crossings of the half-integer embedding threshold.
+ 
+-## Test Modules
+-
+-### tests
+-
+-| Test | Status | Time |
+-|------|--------|------|
+-| test_small_b_jumps | PASS | 0.31s |
+-| test_b50_jumps | PASS | 0.002s |
+-| test_b80_jumps | PASS | 0.002s |
+-| test_large_b_no_jumps | PASS | 0.004s |
+-| test_phi_total_positive | PASS | 0.025s |
+-| test_r_range | PASS | 0.025s |
+-| test_is_dphi_minus_pi | PASS | 0.001s |
+-| test_positive_deep_orbit | PASS | 0.081s |
+-| test_increases_below_barrier | PASS | 0.22s |
+-| test_exact_at_all_radii | PASS | 0.001s |
+-| test_components | PASS | 0.001s |
+-| test_finite_to_boundary | PASS | 0.012s |
+-| test_positive | PASS | 0.012s |
+-| test_finite_no_horizon | PASS | 0.014s |
+-| test_at_rs_strong | PASS | 0.001s |
+-| test_far_field_weak | PASS | 0.001s |
+-| test_monotone_decreasing_outward_blend | PASS | 0.001s |
+-| test_N1_at_rs | PASS | 0.001s |
+-| test_N0_far | PASS | 0.001s |
+-| test_range | PASS | 0.001s |
+-| test_no_jumps | PASS | 0.001s |
+-| test_one_jump | PASS | 0.001s |
+-| test_two_jumps | PASS | 0.001s |
+-| test_empty | PASS | 0.001s |
+-| test_single | PASS | 0.001s |
+-| test_exponential_decay | PASS | 0.001s |
+-| test_linear_growth | PASS | 0.001s |
+-| test_constant | PASS | 0.004s |
+-| test_linear | PASS | 0.004s |
+-| test_reversed_limits | PASS | 0.003s |
+-| test_outgoing_monotone | PASS | 0.005s |
+-| test_ingoing_monotone | PASS | 0.005s |
+-| test_speed_bounded | PASS | 0.002s |
+-| test_monotone_decrease | PASS | 0.001s |
+-| test_reaches_boundary | PASS | 0.001s |
+-| test_small_b_two_jumps | PASS | 0.02s |
+-| test_large_b_no_jumps | PASS | 0.03s |
+-| test_turning_point | PASS | 0.014s |
+-| test_phi_increases | PASS | 0.013s |
+-| test_exists_for_small_b | PASS | 0.001s |
+-| test_turning_point_condition | PASS | 0.001s |
+-| test_zero_radius | PASS | 0.001s |
+-| test_negative_radius | PASS | 0.001s |
+-| test_at_rs | PASS | 0.001s |
+-| test_monotone_increasing | PASS | 0.001s |
+-| test_asymptotic_to_one | PASS | 0.001s |
+-| test_positive | PASS | 0.001s |
+-| test_at_large_r | PASS | 0.001s |
+-| test_inversely_proportional | PASS | 0.001s |
+-| test_zero_radius | PASS | 0.001s |
+-| test_strong_regime | PASS | 0.001s |
+-| test_weak_regime | PASS | 0.001s |
+-| test_discontinuity_at_100 | PASS | 0.001s |
+-| test_pure_strong | PASS | 0.001s |
+-| test_pure_weak | PASS | 0.001s |
+-| test_smooth_in_blend | PASS | 0.001s |
+-| test_c2_continuity | PASS | 0.001s |
+-| test_monotone_decreasing_in_blend | PASS | 0.001s |
+-| test_D_at_rs | PASS | 0.001s |
+-| test_D_range | PASS | 0.001s |
+-| test_s_inverse_of_D | PASS | 0.001s |
+-| test_positive_in_strong | PASS | 0.001s |
+-| test_finite | PASS | 0.001s |
+-
+-## Module Coverage
+-
+-| Module | Tests | Passed | Failed |
+-|--------|-------|--------|--------|
+-| tests | 63 | 63 | 0 |
+-
+----
+-*Generated automatically by pytest + report builder*
+\ No newline at end of file
++| Test | Result |
++| --- | --- |
++| test_weak_field_no_level_crossings[3.0] | PASS |
++| test_weak_field_no_level_crossings[50.0] | PASS |
++| test_weak_field_no_level_crossings[80.0] | PASS |
++| test_deep_crossing_both_legs | PASS |
++| test_large_b_no_jumps | PASS |
++| test_phi_total_positive | PASS |
++| test_r_range | PASS |
++| test_is_dphi_minus_pi | PASS |
++| test_positive_deep_orbit | PASS |
++| test_weak_arc_vs_finite_endpoint_integral[5.0] | PASS |
++| test_weak_arc_vs_finite_endpoint_integral[50.0] | PASS |
++| test_weak_arc_vs_finite_endpoint_integral[80.0] | PASS |
++| test_exact_at_all_radii | PASS |
++| test_components | PASS |
++| test_finite_to_boundary | PASS |
++| test_positive | PASS |
++| test_finite_no_horizon | PASS |
++| test_blend_bounds_match_canonical_p0 | PASS |
++| test_xi_blend_matches_canonical_branches_and_continuity | PASS |
++| test_mutation_legacy_80_120_drift_fails_canonical_contract | PASS |
++| test_readme_documents_canonical_and_legacy_drift | PASS |
++| test_at_rs_strong | PASS |
++| test_far_field_weak | PASS |
++| test_monotone_decreasing_outward_blend | PASS |
++| test_N1_at_rs | PASS |
++| test_N0_far | PASS |
++| test_range | PASS |
++| test_no_jumps | PASS |
++| test_one_jump | PASS |
++| test_two_jumps | PASS |
++| test_empty | PASS |
++| test_single | PASS |
++| test_exponential_decay | PASS |
++| test_linear_growth | PASS |
++| test_constant | PASS |
++| test_linear | PASS |
++| test_reversed_limits | PASS |
++| test_outgoing_monotone | PASS |
++| test_ingoing_monotone | PASS |
++| test_speed_bounded | PASS |
++| test_monotone_decrease | PASS |
++| test_reaches_boundary | PASS |
++| test_small_b_two_jumps | PASS |
++| test_large_b_no_jumps | PASS |
++| test_turning_point | PASS |
++| test_phi_increases | PASS |
++| test_exists_for_small_b | PASS |
++| test_turning_point_condition | PASS |
++| test_zero_radius | PASS |
++| test_negative_radius | PASS |
++| test_at_rs | PASS |
++| test_monotone_decreasing | PASS |
++| test_asymptotic_limits | PASS |
++| test_positive | PASS |
++| test_at_large_r | PASS |
++| test_inversely_proportional | PASS |
++| test_zero_radius | PASS |
++| test_strong_regime | PASS |
++| test_weak_regime | PASS |
++| test_discontinuity_at_100 | PASS |
++| test_pure_strong | PASS |
++| test_pure_weak | PASS |
++| test_smooth_in_blend | PASS |
++| test_boundary_continuity | PASS |
++| test_monotone_decreasing_in_blend | PASS |
++| test_D_at_rs | PASS |
++| test_D_range | PASS |
++| test_s_inverse_of_D | PASS |
++| test_positive_in_strong | PASS |
++| test_finite | PASS |
++| test_cubic_blend_first_derivative[1.8] | PASS |
++| test_cubic_blend_first_derivative[2.2] | PASS |
+diff --git a/reports/test_results.xml b/reports/test_results.xml
+index 8efe602..3766b23 100644
+--- a/reports/test_results.xml
++++ b/reports/test_results.xml
+@@ -1 +1 @@
+-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="63" time="0.968" timestamp="2026-03-05T16:33:37.129954+01:00" hostname="ERROR"><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_small_b_jumps" time="0.310" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_b50_jumps" time="0.002" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_b80_jumps" time="0.002" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_large_b_no_jumps" time="0.004" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_phi_total_positive" time="0.025" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_r_range" time="0.025" /><testcase classname="tests.test_analysis.TestDeflection" name="test_is_dphi_minus_pi" time="0.001" /><testcase classname="tests.test_analysis.TestDeflection" name="test_positive_deep_orbit" time="0.081" /><testcase classname="tests.test_analysis.TestDeflection" name="test_increases_below_barrier" time="0.220" /><testcase classname="tests.test_analysis.TestBridgeIdentity" name="test_exact_at_all_radii" time="0.001" /><testcase classname="tests.test_analysis.TestBridgeIdentity" name="test_components" time="0.001" /><testcase classname="tests.test_analysis.TestProperLength" name="test_finite_to_boundary" time="0.012" /><testcase classname="tests.test_analysis.TestProperLength" name="test_positive" time="0.012" /><testcase classname="tests.test_analysis.TestTortoise" name="test_finite_no_horizon" time="0.014" /><testcase classname="tests.test_embedding.TestXLocal" name="test_at_rs_strong" time="0.001" /><testcase classname="tests.test_embedding.TestXLocal" name="test_far_field_weak" time="0.001" /><testcase classname="tests.test_embedding.TestXLocal" name="test_monotone_decreasing_outward_blend" time="0.001" /><testcase classname="tests.test_embedding.TestNLevel" name="test_N1_at_rs" time="0.001" /><testcase classname="tests.test_embedding.TestNLevel" name="test_N0_far" time="0.001" /><testcase classname="tests.test_embedding.TestEpsilon" name="test_range" time="0.001" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_no_jumps" time="0.001" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_one_jump" time="0.001" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_two_jumps" time="0.001" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_empty" time="0.001" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_single" time="0.001" /><testcase classname="tests.test_integrator.TestRK4Scalar" name="test_exponential_decay" time="0.001" /><testcase classname="tests.test_integrator.TestRK4Scalar" name="test_linear_growth" time="0.001" /><testcase classname="tests.test_integrator.TestTrapz" name="test_constant" time="0.004" /><testcase classname="tests.test_integrator.TestTrapz" name="test_linear" time="0.004" /><testcase classname="tests.test_integrator.TestTrapz" name="test_reversed_limits" time="0.003" /><testcase classname="tests.test_integrator.TestNullRadial" name="test_outgoing_monotone" time="0.005" /><testcase classname="tests.test_integrator.TestNullRadial" name="test_ingoing_monotone" time="0.005" /><testcase classname="tests.test_integrator.TestNullRadial" name="test_speed_bounded" time="0.002" /><testcase classname="tests.test_integrator.TestTimeLikeInfall" name="test_monotone_decrease" time="0.001" /><testcase classname="tests.test_integrator.TestTimeLikeInfall" name="test_reaches_boundary" time="0.001" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_small_b_two_jumps" time="0.020" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_large_b_no_jumps" time="0.030" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_turning_point" time="0.014" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_phi_increases" time="0.013" /><testcase classname="tests.test_integrator.TestTurningPoint" name="test_exists_for_small_b" time="0.001" /><testcase classname="tests.test_integrator.TestTurningPoint" name="test_turning_point_condition" time="0.001" /><testcase classname="tests.test_xi.TestXiStrong" name="test_zero_radius" time="0.001" /><testcase classname="tests.test_xi.TestXiStrong" name="test_negative_radius" time="0.001" /><testcase classname="tests.test_xi.TestXiStrong" name="test_at_rs" time="0.001" /><testcase classname="tests.test_xi.TestXiStrong" name="test_monotone_increasing" time="0.001" /><testcase classname="tests.test_xi.TestXiStrong" name="test_asymptotic_to_one" time="0.001" /><testcase classname="tests.test_xi.TestXiStrong" name="test_positive" time="0.001" /><testcase classname="tests.test_xi.TestXiWeak" name="test_at_large_r" time="0.001" /><testcase classname="tests.test_xi.TestXiWeak" name="test_inversely_proportional" time="0.001" /><testcase classname="tests.test_xi.TestXiWeak" name="test_zero_radius" time="0.001" /><testcase classname="tests.test_xi.TestXiHard" name="test_strong_regime" time="0.001" /><testcase classname="tests.test_xi.TestXiHard" name="test_weak_regime" time="0.001" /><testcase classname="tests.test_xi.TestXiHard" name="test_discontinuity_at_100" time="0.001" /><testcase classname="tests.test_xi.TestXiBlend" name="test_pure_strong" time="0.001" /><testcase classname="tests.test_xi.TestXiBlend" name="test_pure_weak" time="0.001" /><testcase classname="tests.test_xi.TestXiBlend" name="test_smooth_in_blend" time="0.001" /><testcase classname="tests.test_xi.TestXiBlend" name="test_c2_continuity" time="0.001" /><testcase classname="tests.test_xi.TestXiBlend" name="test_monotone_decreasing_in_blend" time="0.001" /><testcase classname="tests.test_xi.TestMetricD" name="test_D_at_rs" time="0.001" /><testcase classname="tests.test_xi.TestMetricD" name="test_D_range" time="0.001" /><testcase classname="tests.test_xi.TestMetricD" name="test_s_inverse_of_D" time="0.001" /><testcase classname="tests.test_xi.TestDDerivative" name="test_positive_in_strong" time="0.001" /><testcase classname="tests.test_xi.TestDDerivative" name="test_finite" time="0.001" /></testsuite></testsuites>
+\ No newline at end of file
++<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="72" time="1.449" timestamp="2026-12-28T03:40:49.233423+01:00" hostname="ERROR"><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_weak_field_no_level_crossings[3.0]" time="0.094" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_weak_field_no_level_crossings[50.0]" time="0.089" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_weak_field_no_level_crossings[80.0]" time="0.095" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_deep_crossing_both_legs" time="0.068" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_large_b_no_jumps" time="0.013" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_phi_total_positive" time="0.140" /><testcase classname="tests.test_analysis.TestAnalyzeOrbit" name="test_r_range" time="0.079" /><testcase classname="tests.test_analysis.TestDeflection" name="test_is_dphi_minus_pi" time="0.000" /><testcase classname="tests.test_analysis.TestDeflection" name="test_positive_deep_orbit" time="0.507" /><testcase classname="tests.test_analysis.TestDeflection" name="test_weak_arc_vs_finite_endpoint_integral[5.0]" time="0.060" /><testcase classname="tests.test_analysis.TestDeflection" name="test_weak_arc_vs_finite_endpoint_integral[50.0]" time="0.069" /><testcase classname="tests.test_analysis.TestDeflection" name="test_weak_arc_vs_finite_endpoint_integral[80.0]" time="0.061" /><testcase classname="tests.test_analysis.TestBridgeIdentity" name="test_exact_at_all_radii" time="0.000" /><testcase classname="tests.test_analysis.TestBridgeIdentity" name="test_components" time="0.000" /><testcase classname="tests.test_analysis.TestProperLength" name="test_finite_to_boundary" time="0.008" /><testcase classname="tests.test_analysis.TestProperLength" name="test_positive" time="0.007" /><testcase classname="tests.test_analysis.TestTortoise" name="test_finite_no_horizon" time="0.009" /><testcase classname="tests.test_blend_zone_canonical_regression" name="test_blend_bounds_match_canonical_p0" time="0.000" /><testcase classname="tests.test_blend_zone_canonical_regression" name="test_xi_blend_matches_canonical_branches_and_continuity" time="0.000" /><testcase classname="tests.test_blend_zone_canonical_regression" name="test_mutation_legacy_80_120_drift_fails_canonical_contract" time="0.000" /><testcase classname="tests.test_blend_zone_canonical_regression" name="test_readme_documents_canonical_and_legacy_drift" time="0.000" /><testcase classname="tests.test_embedding.TestXLocal" name="test_at_rs_strong" time="0.000" /><testcase classname="tests.test_embedding.TestXLocal" name="test_far_field_weak" time="0.000" /><testcase classname="tests.test_embedding.TestXLocal" name="test_monotone_decreasing_outward_blend" time="0.000" /><testcase classname="tests.test_embedding.TestNLevel" name="test_N1_at_rs" time="0.000" /><testcase classname="tests.test_embedding.TestNLevel" name="test_N0_far" time="0.000" /><testcase classname="tests.test_embedding.TestEpsilon" name="test_range" time="0.000" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_no_jumps" time="0.000" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_one_jump" time="0.000" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_two_jumps" time="0.000" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_empty" time="0.000" /><testcase classname="tests.test_embedding.TestCountJumps" name="test_single" time="0.000" /><testcase classname="tests.test_integrator.TestRK4Scalar" name="test_exponential_decay" time="0.001" /><testcase classname="tests.test_integrator.TestRK4Scalar" name="test_linear_growth" time="0.000" /><testcase classname="tests.test_integrator.TestTrapz" name="test_constant" time="0.001" /><testcase classname="tests.test_integrator.TestTrapz" name="test_linear" time="0.001" /><testcase classname="tests.test_integrator.TestTrapz" name="test_reversed_limits" time="0.001" /><testcase classname="tests.test_integrator.TestNullRadial" name="test_outgoing_monotone" time="0.002" /><testcase classname="tests.test_integrator.TestNullRadial" name="test_ingoing_monotone" time="0.002" /><testcase classname="tests.test_integrator.TestNullRadial" name="test_speed_bounded" time="0.001" /><testcase classname="tests.test_integrator.TestTimeLikeInfall" name="test_monotone_decrease" time="0.001" /><testcase classname="tests.test_integrator.TestTimeLikeInfall" name="test_reaches_boundary" time="0.000" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_small_b_two_jumps" time="0.006" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_large_b_no_jumps" time="0.020" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_turning_point" time="0.009" /><testcase classname="tests.test_integrator.TestNullGeodesic" name="test_phi_increases" time="0.008" /><testcase classname="tests.test_integrator.TestTurningPoint" name="test_exists_for_small_b" time="0.000" /><testcase classname="tests.test_integrator.TestTurningPoint" name="test_turning_point_condition" time="0.000" /><testcase classname="tests.test_xi.TestXiStrong" name="test_zero_radius" time="0.000" /><testcase classname="tests.test_xi.TestXiStrong" name="test_negative_radius" time="0.000" /><testcase classname="tests.test_xi.TestXiStrong" name="test_at_rs" time="0.000" /><testcase classname="tests.test_xi.TestXiStrong" name="test_monotone_decreasing" time="0.000" /><testcase classname="tests.test_xi.TestXiStrong" name="test_asymptotic_limits" time="0.000" /><testcase classname="tests.test_xi.TestXiStrong" name="test_positive" time="0.000" /><testcase classname="tests.test_xi.TestXiWeak" name="test_at_large_r" time="0.000" /><testcase classname="tests.test_xi.TestXiWeak" name="test_inversely_proportional" time="0.000" /><testcase classname="tests.test_xi.TestXiWeak" name="test_zero_radius" time="0.000" /><testcase classname="tests.test_xi.TestXiHard" name="test_strong_regime" time="0.000" /><testcase classname="tests.test_xi.TestXiHard" name="test_weak_regime" time="0.000" /><testcase classname="tests.test_xi.TestXiHard" name="test_discontinuity_at_100" time="0.000" /><testcase classname="tests.test_xi.TestXiBlend" name="test_pure_strong" time="0.000" /><testcase classname="tests.test_xi.TestXiBlend" name="test_pure_weak" time="0.000" /><testcase classname="tests.test_xi.TestXiBlend" name="test_smooth_in_blend" time="0.000" /><testcase classname="tests.test_xi.TestXiBlend" name="test_boundary_continuity" time="0.000" /><testcase classname="tests.test_xi.TestXiBlend" name="test_monotone_decreasing_in_blend" time="0.000" /><testcase classname="tests.test_xi.TestMetricD" name="test_D_at_rs" time="0.000" /><testcase classname="tests.test_xi.TestMetricD" name="test_D_range" time="0.000" /><testcase classname="tests.test_xi.TestMetricD" name="test_s_inverse_of_D" time="0.000" /><testcase classname="tests.test_xi.TestDDerivative" name="test_positive_in_strong" time="0.000" /><testcase classname="tests.test_xi.TestDDerivative" name="test_finite" time="0.000" /><testcase classname="tests.test_xi" name="test_cubic_blend_first_derivative[1.8]" time="0.000" /><testcase classname="tests.test_xi" name="test_cubic_blend_first_derivative[2.2]" time="0.000" /></testsuite></testsuites>
+\ No newline at end of file
+diff --git a/src/ssz_trajectories/constants.py b/src/ssz_trajectories/constants.py
+index e8f8553..4c8bb4a 100644
+--- a/src/ssz_trajectories/constants.py
++++ b/src/ssz_trajectories/constants.py
+@@ -16,8 +16,19 @@ c_light = 299_792_458.0
+ RS_DEFAULT = 1.0
+ """Default Schwarzschild radius (normalised units)."""
+ 
+-BLEND_LO = 80.0
+-"""Lower bound of C2 Hermite blend zone (r/r_s)."""
++# Canonical P0 blend zone (Grand Audit alignment 2026-12-28)
++BLEND_LO = 1.8
++"""Lower bound of canonical P0 C1 cubic Hermite blend zone (r/r_s)."""
+ 
+-BLEND_HI = 120.0
+-"""Upper bound of C2 Hermite blend zone (r/r_s)."""
++BLEND_HI = 2.2
++"""Upper bound of canonical P0 C1 cubic Hermite blend zone (r/r_s)."""
++
++CANONICAL_BLEND_LO = 1.8
++CANONICAL_BLEND_HI = 2.2
++
++# Preserved legacy constants documenting historical [80, 120] r_s config drift
++LEGACY_BLEND_LO = 80.0
++"""DEPRECATED legacy lower bound from pre-audit config drift (r/r_s)."""
++
++LEGACY_BLEND_HI = 120.0
++"""DEPRECATED legacy upper bound from pre-audit config drift (r/r_s)."""
+diff --git a/src/ssz_trajectories/xi.py b/src/ssz_trajectories/xi.py
+index ff44063..564b712 100644
+--- a/src/ssz_trajectories/xi.py
++++ b/src/ssz_trajectories/xi.py
+@@ -10,7 +10,7 @@ def Xi_strong(r, r_s=RS_DEFAULT):
+     """Strong-field: Xi = 1 - exp(-phi * r_s / r)."""
+     if r <= 0:
+         return 0.0
+-    return 1.0 - math.exp(-PHI * r_s / r)
++    return -math.expm1(-PHI * r_s / r)
+ 
+ 
+ def Xi_weak(r, r_s=RS_DEFAULT):
+@@ -30,13 +30,13 @@ def Xi_hard(r, r_s=RS_DEFAULT):
+ 
+ 
+ def _hermite(t):
+-    """C2 Hermite blend: h(t) = 3t^2 - 2t^3."""
++    """C1 cubic Hermite blend: h(t) = 3t^2 - 2t^3."""
+     t = max(0.0, min(1.0, t))
+     return t * t * (3.0 - 2.0 * t)
+ 
+ 
+ def Xi_blend(r, r_s=RS_DEFAULT, r_lo=BLEND_LO, r_hi=BLEND_HI):
+-    """C2 Hermite-blended Xi: smooth transition in [r_lo, r_hi] r_s."""
++    """C1 cubic Hermite-blended Xi: smooth transition in [r_lo, r_hi] r_s."""
+     if r <= 0:
+         return 0.0
+     ratio = r / r_s
+diff --git a/tests/test_analysis.py b/tests/test_analysis.py
+index ab5aa54..cee15df 100644
+--- a/tests/test_analysis.py
++++ b/tests/test_analysis.py
+@@ -1,5 +1,6 @@
+ """Tests for orbit analysis and bridge identity."""
+ import math
++import pytest
+ import sys, os
+ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+ 
+@@ -15,25 +16,24 @@ def _orbit(b, r0=None):
+     if r0 is None:
+         r0 = max(500.0, b * 10)
+     lam_max = r0 / c_light * 12
+-    dlam = 2e-9 if b < 20 else 5e-8
++    dlam = 0.01 * b / c_light
+     pts = integrate_null_geodesic(Xi_blend, b, r0, lam_max, dlam)
+     return pts
+ 
+ 
+ class TestAnalyzeOrbit:
+-    def test_small_b_jumps(self):
+-        """b=3: must have 2 N-level jumps (entry + exit)."""
+-        res = analyze_orbit(Xi_blend, _orbit(3.0))
+-        assert res["xl_jumps"] == 2
+-
+-    def test_b50_jumps(self):
+-        """b=50: entry + exit must both be counted."""
+-        res = analyze_orbit(Xi_blend, _orbit(50.0))
+-        assert res["xl_jumps"] == 2
++    @pytest.mark.parametrize("b", [3., 50., 80.])
++    def test_weak_field_no_level_crossings(self, b):
++        # For r_s=1 in the weak zone, r/D = r + 1/2 = b at closest approach.
++        res = analyze_orbit(Xi_blend, _orbit(b, r0=50*b))
++        assert res["r_min"] == pytest.approx(b - 0.5, rel=3.e-5)
++        assert res["xl_max"] < 0.5
++        assert res["xl_jumps"] == 0
+ 
+-    def test_b80_jumps(self):
+-        """b=80: entry + exit must both be counted."""
+-        res = analyze_orbit(Xi_blend, _orbit(80.0))
++    def test_deep_crossing_both_legs(self):
++        res = analyze_orbit(Xi_blend, _orbit(2., r0=100.))
++        assert res["r_min"] < 1.8
++        assert res["unique_N"] == [0, 1]
+         assert res["xl_jumps"] == 2
+ 
+     def test_large_b_no_jumps(self):
+@@ -62,15 +62,21 @@ class TestDeflection:
+         phi_total = abs(pts[-1][2] - pts[0][2])
+         assert deflection_angle(phi_total) > 0
+ 
+-    def test_increases_below_barrier(self):
+-        """In SSZ strong field, deflection increases with b
+-        (more strong-field path traversed) up to the blend-zone barrier."""
+-        defls = []
+-        for b in [5.0, 50.0, 80.0]:
+-            pts = _orbit(b, r0=5000.0)
+-            phi_total = abs(pts[-1][2] - pts[0][2])
+-            defls.append(deflection_angle(phi_total))
+-        assert defls[0] < defls[1] < defls[2]
++    @pytest.mark.parametrize("b", [5., 50., 80.])
++    def test_weak_arc_vs_finite_endpoint_integral(self, b):
++        # First integral for D=r/(r+1/2), b/(r+1/2)=sin(theta).
++        # Each leg contributes integral dtheta/(1-sin(theta)/(2b))².
++        # Both endpoints are finite, so phi-pi is not the asymptotic bending.
++        def leg(radius):
++            start = math.asin(b / (radius + .5))
++            h = (math.pi / 2 - start) / 4096
++            return h * math.fsum(
++                (1 - math.sin(start + (i+.5)*h) / (2*b))**-2
++                for i in range(4096))
++        pts = _orbit(b, r0=50*b)
++        expected = leg(pts[0][1]) + leg(pts[-1][1])
++        assert pts[-1][1] > pts[0][1]
++        assert pts[-1][2] == pytest.approx(expected, abs=1.e-7)
+ 
+ 
+ class TestBridgeIdentity:
+diff --git a/tests/test_blend_zone_canonical_regression.py b/tests/test_blend_zone_canonical_regression.py
+new file mode 100644
+index 0000000..8720c16
+--- /dev/null
++++ b/tests/test_blend_zone_canonical_regression.py
+@@ -0,0 +1,44 @@
++"""Grand Audit regression & mutation tests for canonical P0 blend zone [1.8, 2.2] r_s."""
++
++import math
++from pathlib import Path
++import sys
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(REPO_ROOT / "src"))
++
++from ssz_trajectories import constants as bounds  # noqa: E402
++from ssz_trajectories.xi import Xi_blend, Xi_strong, Xi_weak  # noqa: E402
++
++
++def test_blend_bounds_match_canonical_p0():
++    assert bounds.BLEND_LO == 1.8
++    assert bounds.BLEND_HI == 2.2
++    assert (bounds.BLEND_LO, bounds.BLEND_HI) == (bounds.CANONICAL_BLEND_LO, bounds.CANONICAL_BLEND_HI)
++
++
++def test_xi_blend_matches_canonical_branches_and_continuity():
++    assert math.isclose(Xi_blend(1.79), Xi_strong(1.79), rel_tol=1e-15)
++    assert math.isclose(Xi_blend(2.21), Xi_weak(2.21), rel_tol=1e-15)
++    mid = Xi_blend(2.0)
++    assert Xi_weak(2.0) < mid < Xi_strong(2.0)
++    assert math.isclose(Xi_blend(1.8), Xi_strong(1.8), rel_tol=1e-15)
++    assert math.isclose(Xi_blend(2.2), Xi_weak(2.2), rel_tol=1e-15)
++
++
++def test_mutation_legacy_80_120_drift_fails_canonical_contract():
++    # At r = 10 r_s (outside canonical [1.8, 2.2]), canonical Xi_blend equals Xi_weak,
++    # whereas legacy [80, 120] drift stayed on Xi_strong!
++    assert (bounds.LEGACY_BLEND_LO, bounds.LEGACY_BLEND_HI) == (80.0, 120.0)
++    assert (bounds.LEGACY_BLEND_LO, bounds.LEGACY_BLEND_HI) != (bounds.CANONICAL_BLEND_LO, bounds.CANONICAL_BLEND_HI)
++    canonical_val = Xi_blend(10.0)
++    legacy_val = Xi_blend(10.0, r_lo=bounds.LEGACY_BLEND_LO, r_hi=bounds.LEGACY_BLEND_HI)
++    assert math.isclose(canonical_val, Xi_weak(10.0), rel_tol=1e-15)
++    assert not math.isclose(legacy_val, Xi_weak(10.0), rel_tol=1e-2)
++    assert math.isclose(legacy_val, Xi_strong(10.0), rel_tol=1e-15)
++
++
++def test_readme_documents_canonical_and_legacy_drift():
++    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
++    assert "1.8" in readme and "2.2" in readme
++    assert "LEGACY_BLEND" in readme or "legacy" in readme.lower()
+diff --git a/tests/test_xi.py b/tests/test_xi.py
+index f018d1e..51bb13c 100644
+--- a/tests/test_xi.py
++++ b/tests/test_xi.py
+@@ -21,17 +21,19 @@ class TestXiStrong:
+         val = Xi_strong(1.0)
+         assert abs(val - 0.802) < 0.001
+ 
+-    def test_monotone_increasing(self):
+-        """Xi_strong must increase with r."""
+-        prev = 0.0
++    def test_monotone_decreasing(self):
++        """dXi/dr = -phi exp(-phi/r)/r² for positive r and rs=1."""
++        prev = 1.0
+         for r in [0.1, 0.5, 1, 2, 5, 10, 50, 100]:
+             cur = Xi_strong(float(r))
+-            assert cur >= prev
++            assert cur < prev
+             prev = cur
+ 
+-    def test_asymptotic_to_one(self):
+-        """Xi_strong -> 1 for large r."""
+-        assert Xi_strong(100.0) > 0.999
++    def test_asymptotic_limits(self):
++        assert Xi_strong(1.e-4) == 1.
++        # Avoid cancellation in the small exponent regime.
++        assert 1.e20 * Xi_strong(1.e20) == pytest.approx(PHI, rel=1e-14)
++        assert 0 < Xi_strong(100.) < PHI / 100
+ 
+     def test_positive(self):
+         for r in [0.01, 0.1, 1, 10, 100]:
+@@ -64,38 +66,38 @@ class TestXiHard:
+         """Hard switch has a jump at r/r_s = 100."""
+         below = Xi_hard(99.99)
+         above = Xi_hard(100.0)
+-        assert abs(below - above) > 0.5  # strong ~1.0, weak ~0.005
++        assert below - above == pytest.approx(1 - math.exp(-PHI / 99.99) - 0.005)
+ 
+ 
+ class TestXiBlend:
+     def test_pure_strong(self):
+-        """Below blend zone: matches Xi_strong."""
+-        assert Xi_blend(50.0) == pytest.approx(Xi_strong(50.0))
++        """Below canonical blend zone [1.8, 2.2]: matches Xi_strong."""
++        assert Xi_blend(1.5) == pytest.approx(Xi_strong(1.5))
+ 
+     def test_pure_weak(self):
+-        """Above blend zone: matches Xi_weak."""
+-        assert Xi_blend(200.0) == pytest.approx(Xi_weak(200.0))
++        """Above canonical blend zone [1.8, 2.2]: matches Xi_weak."""
++        assert Xi_blend(3.0) == pytest.approx(Xi_weak(3.0))
+ 
+     def test_smooth_in_blend(self):
+-        """In blend zone [80,120]: intermediate value."""
+-        val = Xi_blend(100.0)
+-        assert Xi_weak(100.0) < val < Xi_strong(100.0)
+-
+-    def test_c2_continuity(self):
+-        """No jump at blend boundaries."""
+-        lo_below = Xi_blend(79.99)
+-        lo_above = Xi_blend(80.01)
++        """In canonical blend zone [1.8, 2.2]: intermediate value."""
++        val = Xi_blend(2.0)
++        assert Xi_weak(2.0) < val < Xi_strong(2.0)
++
++    def test_boundary_continuity(self):
++        """No jump at canonical blend boundaries."""
++        lo_below = Xi_blend(1.799)
++        lo_above = Xi_blend(1.801)
+         assert abs(lo_below - lo_above) < 0.01
+ 
+-        hi_below = Xi_blend(119.99)
+-        hi_above = Xi_blend(120.01)
++        hi_below = Xi_blend(2.199)
++        hi_above = Xi_blend(2.201)
+         assert abs(hi_below - hi_above) < 0.01
+ 
+     def test_monotone_decreasing_in_blend(self):
+-        """Xi must decrease through the blend zone."""
+-        prev = Xi_blend(80.0)
+-        for r in range(85, 121, 5):
+-            cur = Xi_blend(float(r))
++        """Xi must decrease through the canonical blend zone [1.8, 2.2]."""
++        prev = Xi_blend(1.8)
++        for r in [1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2]:
++            cur = Xi_blend(r)
+             assert cur <= prev + 1e-10
+             prev = cur
+ 
+@@ -130,3 +132,11 @@ class TestDDerivative:
+         for r in [1, 10, 100, 200]:
+             val = dD_dr(Xi_blend, float(r))
+             assert math.isfinite(val)
++
++
++@pytest.mark.parametrize("r", [1.8, 2.2])
++def test_cubic_blend_first_derivative(r):
++    h = 1.e-6
++    left = (Xi_blend(r) - Xi_blend(r-h)) / h
++    right = (Xi_blend(r+h) - Xi_blend(r)) / h
++    assert left == pytest.approx(right, abs=1.e-5)

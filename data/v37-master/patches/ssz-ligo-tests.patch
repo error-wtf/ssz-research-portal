@@ -1,0 +1,80 @@
+diff --git a/data_manifest/formula_authorization_matrix.csv b/data_manifest/formula_authorization_matrix.csv
+index da44bf0..8123738 100644
+--- a/data_manifest/formula_authorization_matrix.csv
++++ b/data_manifest/formula_authorization_matrix.csv
+@@ -1,6 +1,6 @@
+ formula_id,formula_name,symbolic_form,primary_source,primary_source_line,status,observable_class,ligo_usable,restriction,authorization_level,supporting_sources,notes
+ F001,Xi_weak,Ξ_weak(r)=r_s/(2r),formula_compendium.md §B.1,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SEGMENT_DENSITY,NO,direct LIGO use not applicable. Only enters via D(r)/s(r) in P_GW_SSZ and rdot_SSZ,PRIMARY_AXIOM,"ssz-segmented-spacetime skill §2; V54 CANONICAL; 06_PAPERS Papers #3,#17; prime_directive.md §3","LOCKED across all sources. g1 branch for r/r_s > 2.2."
+-F002,Xi_strong,Ξ_strong(r)=min(1−exp(−φ·r/r_s),Ξ_max),formula_compendium.md §B.1,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SEGMENT_DENSITY,NO,direct LIGO use not applicable. Saturates at Xi_max for large r. Operative g2 branch for r/r_s < 1.8,PRIMARY_AXIOM,"ssz-segmented-spacetime skill §2; V54 CANONICAL; 06_PAPERS Papers #4,#16,#17","g2 saturation form. Xi_max = 1−e^(−φ) = 0.801711847."
++F002,Xi_strong,Ξ_strong(r)=1−exp(−φ·r_s/r),formula_compendium.md §B.1,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SEGMENT_DENSITY,NO,direct LIGO use not applicable. Decays as Ξ→0 for r→∞ (fixes prior inverted r/r_s typo). Operative g2 branch for r/r_s < 1.8,PRIMARY_AXIOM,"ssz-segmented-spacetime skill §2; V54 CANONICAL; 06_PAPERS Papers #4,#16,#17","Grand Audit fix 2026-12-28: replaced inverted min(1−exp(−φ·r/r_s),Ξ_max) with decay form Ξ(r)=1−exp(−φ·r_s/r). At r=r_s: Ξ(r_s)=1−e^(−φ)=0.801711847."
+ F003,D(r),D_SSZ(r)=1/(1+Ξ(r)),formula_compendium.md §B.1,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,TIMELIKE_CLOCK,YES,D_min=0.55503 at r=r_s; D→1 for r→∞. Always use through Ξ regime selection,PRIMARY_AXIOM,"ssz-segmented-spacetime skill §§2,4; V54 CANONICAL; 06_PAPERS Papers #3,#8,#17,#23","Core SSZ metric component. Finite at horizon."
+ F004,s(r),s(r)=1+Ξ(r)=1/D(r),formula_compendium.md §B.1,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SCALING_FACTOR,YES,Enters GW formulas via D²/s² and D²/s⁴,PRIMARY_AXIOM,"ssz-segmented-spacetime skill §2; V54 CANONICAL; RSG/phase documentation","Effective refractive index."
+ F005,Xi_sat,Xi_sat(r)=min(1−exp(−φ·r/r_s),Xi_max),"formula_compendium.md §B.1, GR_SSZ_INTERSECTION_PHI_DISCRETIZATION.md","ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SEGMENT_DENSITY_SATURATION,NO,"Saturation form — NOT the operative g2. Used in metric-pure/paper-local comparison. Does NOT decay for r→∞.",PRIMARY_AXIOM,"ssz-complete-documentation/06_STRONG_FIELD/GR_SSZ_INTERSECTION_PHI_DISCRETIZATION.md","Algebraic dual to Xi_strong. Xi_B in phi-discretization. For x<2 only."
+@@ -19,7 +19,7 @@ F017,rotor_twist_polarization,Rotor/Twist/Polarization in SSZ frame-dragging,"06
+ F018,blend_zone,C²-Hermite Blend: Ξ_blend=H₅(t) for 1.8≤r/r_s≤2.2,"formula_compendium.md §B.2","ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,REGIME_TRANSITION,YES,"C²-continuous transition between g1/g2. Mandatory for all Xi(r) evaluations. Blend zone 1.8-2.2 (NOT 0.8-2.2 — V55 error).",PRIMARY_AXIOM,"forbidden_formulas.md §7; prime_directive.md §3","V55 error corrected: 0.8 is a typo."
+ F019,no_retuning_theorem,Photon invariant phase rate: φ_rate=ν·D(r)=const,"06_PAPERS Paper #1; Ch.15 Z.11841-12214","E:\clone\book-full\06_PAPERS\markdown_pdf\ANo-GoTheoremforIn-FlightPhotonRetuning.md",LOCKED_FINAL,REDSHIFT_LAW,NO,"Photon does NOT retune during flight. z ≠ 0 → no retuning. Contrapositive proven. NOT directly LIGO-relevant.",PRIMARY_AXIOM,"ssz-segmented-spacetime skill §19; formula_compendium.md §B.1","Pound-Rebka confirmed at 9.9σ."
+ F020,SSZ_metric,SSZ Metric: ds²=−D²c²dt²+s²dr²+r²dΩ²,formula_compendium.md §B.1 (implied); 06_PAPERS Paper #14,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SSZ_METRIC,YES,"g_tt=−D² (finite: −0.308 at r_s). g_rr=+s² (finite: 3.248 at r_s). No coordinate singularity. Underpins all GW derivations.",PRIMARY_AXIOM,"ssz-segmented-spacetime skill §3; 06_PAPERS Paper #14","Finite at horizon."
+-F021,PPN_beta_gamma,PPN: β=1 γ=1 (exact in SSZ),formula_compendium.md §B.5,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,PPN_PARAMETERS,YES,"SSZ=GR in weak field. Cassini: γ=1.000021±0.000023. Confirmed for lensing/Shapiro.",PRIMARY_AXIOM,"method_assignment.md; prime_directive.md §2","SSZ matches GR exactly in PPN."
++F021,PPN_beta_gamma,"PPN: P0 areal γ=1, β=5/2; M1 isotropic (conditional) γ=1, β=1",formula_compendium.md §B.5,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",CONDITIONAL_MODEL_DEPENDENT,PPN_PARAMETERS,NO,"Grand Audit fix 2026-12-28: historical P0 areal metric (F020, A=(1+Ξ)^-2, B=(1+Ξ)^2, g_θθ=r^2) yields γ=1, β=5/2 (half GR perihelion; fails Solar System 2PN bound). β=1 holds ONLY conditionally for M1 isotropic metric (y=-w+O(w^5)).",CONDITIONAL_DERIVED,"method_assignment.md; PHASE11_CONSISTENCY.md","Do NOT claim unconditional β=1 for the F020 areal metric."
+ F022,D_min,D_min=0.55503 (at r=r_s),formula_compendium.md §B.7,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SPECIAL_VALUE,YES,"D(r_s)=1/(2−e^(−φ))=0.555027710. Finite! No singularity. Enters all GW formulas at r=r_s.",PRIMARY_AXIOM,"ssz-segmented-spacetime skill §5; V54 CANONICAL; 06_PAPERS Paper #8,#17","Derived from φ, not fitted."
+ F023,Xi_max,Xi_max=1−e^(−φ)=0.801711847 (at r=r_s),formula_compendium.md §B.7,"ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SPECIAL_VALUE,YES,"Saturation value. Enters all GW formulas. NOT 0.802 (V5x rounding error).",PRIMARY_AXIOM,"ssz-segmented-spacetime skill §5; V54 CANONICAL; 06_PAPERS Paper #8,#17","5 decimal places mandatory."
+ F024,r_star_operative,r*/r_s=1.386562 (operative g2, Xi_sat D_SSZ=D_GR intersection),"formula_compendium.md §B.7","ssz-complete-documentation/03_FORMULAS/formula_compendium.md",LOCKED_FINAL,SPECIAL_VALUE,YES,"Operative intersection radius. D_SSZ(r*)=D_GR(r*)=0.528007. Used in all pipelines.",PRIMARY_AXIOM,"ssz-segmented-spacetime skill §5; GR_SSZ_INTERSECTION_PHI_DISCRETIZATION.md","Xi_B (saturation) intersection. Confirmed by φ-Bracket Theorem."
+diff --git a/tests/test_formula_matrix_grand_audit_regression.py b/tests/test_formula_matrix_grand_audit_regression.py
+new file mode 100644
+index 0000000..ff8c321
+--- /dev/null
++++ b/tests/test_formula_matrix_grand_audit_regression.py
+@@ -0,0 +1,53 @@
++"""Grand Audit regression & mutation tests for formula_authorization_matrix.csv and claim gates."""
++
++import csv
++import json
++import math
++from pathlib import Path
++import sys
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++MATRIX_PATH = REPO_ROOT / "data_manifest" / "formula_authorization_matrix.csv"
++VERDICT_PATH = REPO_ROOT / "data_manifest" / "artifact_gate_verdict.json"
++
++sys.path.insert(0, str(REPO_ROOT / "src"))
++from ssz_ligo_tests.epsilon_220_registry import BRANCH_CONFLICT_SUMMARY  # noqa: E402
++
++
++def _load_matrix_by_id():
++    with MATRIX_PATH.open("r", encoding="utf-8", newline="") as f:
++        return {row["formula_id"]: row for row in csv.DictReader(f)}
++
++
++def test_f002_uses_decay_form_not_inverted_r_over_rs():
++    rows = _load_matrix_by_id()
++    f002 = rows["F002"]
++    expr = f002["symbolic_form"]
++    assert "r_s/r" in expr
++    assert "r/r_s" not in expr
++
++    # Numerical check: decay form -> 0 as r -> inf; inverted form -> 1 - exp(-phi) ~ 0.8017
++    phi = (1.0 + math.sqrt(5.0)) / 2.0
++    xi_decay_far = 1.0 - math.exp(-phi * (1.0 / 1e6))
++    xi_inverted_far = min(1.0 - math.exp(-phi * 1e6), 1.0 - math.exp(-phi))
++    assert xi_decay_far < 1e-5
++    assert xi_inverted_far > 0.8  # mutation guard
++
++
++def test_f021_distinguishes_p0_areal_beta_5_2_from_m1_beta_1():
++    rows = _load_matrix_by_id()
++    f021 = rows["F021"]
++    assert "5/2" in f021["symbolic_form"]
++    assert "5/2" in f021["restriction"]
++    assert "conditional" in f021["symbolic_form"].lower()
++    assert f021["symbolic_form"] != "PPN: β=1 γ=1 (exact in SSZ)"
++    assert f021["ligo_usable"] == "NO"
++
++
++def test_physical_qnm_and_claim_gates_remain_false():
++    assert BRANCH_CONFLICT_SUMMARY["ligo_claim_allowed"] is False
++    verdict = json.loads(VERDICT_PATH.read_text(encoding="utf-8"))
++    assert verdict["claim_allowed"] is False
++    # Explicitly verify physical_qnm_claim_allowed is never enabled anywhere in verdict/summary
++    assert verdict.get("physical_qnm_claim_allowed", False) is False
++    assert BRANCH_CONFLICT_SUMMARY.get("physical_qnm_claim_allowed", False) is False

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T04:51:00Z",
+  "toolchain": "Lean 4.35.0-rc4 (c29b6dda4f7c20e3eeaa717c4e565663c5cfa364)",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nanoda_binaries": [
+    {
+      "path": "/home/error/.elan/toolchains/leanprover--lean4---v4.35.0-rc4/bin/nanoda_bin",
+      "sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    {
+      "path": "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/formal/nanoda/target/release/nanoda_bin",
+      "sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+    }
+  ],
+  "replays": [
+    {
+      "suite": "SSZ V32-V36 (6 modules, 34 theorems)",
+      "status": "PASS_BOTH_NANODA_BINARIES",
+      "proofs_sha256": "397c70e2fb386a1ea9edcd1f84b070cc29f262621dfc62a7c679b916a66d8dd0",
+      "log": "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/codex-formal/replay.log",
+      "log_sha256": "033076f5dd28f454ea05693589103e9eb3f845efb5eefb4ee79bff605ac0eb77"
+    },
+    {
+      "suite": "PTATG B11 (17 theorems, 75 constants)",
+      "status": "NANODA_OK",
+      "stdout_sha256": "cb6ec7e617d7bc81e9848990f2d9d163faf654e53da719a0bc38a742717131f2",
+      "log": "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/codex-formal/b11.log",
+      "log_sha256": "ef0d7af5c05eda6daaa1d93a9790c5864e870f176e8c200f19dda9bd90487e77"
+    },
+    {
+      "suite": "PTATG B12 (22 theorems, 43 constants)",
+      "status": "NANODA_OK",
+      "stdout_sha256": "64d665e4937e26c140ff8817e7f58466405c501fcfe1790ca65179d0f61c50fc",
+      "log": "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/codex-formal/b12nano.log",
+      "log_sha256": "4a297b9d6829d3cc78c31020b2bf0e192e9ec448225f6ae0ad1af929b7b8a859"
+    },
+    {
+      "suite": "PTATG B13 (19 theorems, 36 constants)",
+      "status": "NANODA_OK",
+      "stdout_sha256": "1d1dcaa1e0fbe0b5b3aa5db37b9f6bcae6eacc0a0bb15e3a24ea24a1db945fbd",
+      "log": "/home/error/.gemini/antigravity/scratch/ssz-v37-closure/codex-formal/b13.log",
+      "log_sha256": "56a3f30ac509583216c7f1cf793cfe11cd6c8941a7444696a8d320f130709dde"
+    },
+    {
+      "suite": "SSZ V37-V47 (7 modules, 29 theorems \u2014 incl. V40 factorization, V43 Lane-Emden integrals, V46 0<d<4b obstruction, V47 dust bounce)",
+      "status": "PASS_BOTH_NANODA_BINARIES",
+      "proofs_sha256": "dc473d3b494e5dfec5382a9231cf2238b1995538887c739bb33656c3647bc925",
+      "stdout_sha256": "a3c3f66494717ae778ac9a0e0ada9708502b3706b73040f3760191b45295f6e0",
+      "theorems": [
+        "SSZ.V37.areal_redshift_leading",
+        "SSZ.V37.hessian_eigenvalues_pos",
+        "SSZ.V37.iso_A_diff_leading",
+        "SSZ.V37.iso_B_diff_leading",
+        "SSZ.V37.metric_product_one",
+        "SSZ.V39.hamiltonian_nonneg",
+        "SSZ.V39.kinetic_pos",
+        "SSZ.V39.static_recovery",
+        "SSZ.V39.v38_static_radial_superluminal",
+        "SSZ.V39.v39_static_transverse_bounds",
+        "SSZ.V40.factorized_density_pos",
+        "SSZ.V40.ground_state_factorization",
+        "SSZ.V40.jacobi_mode_lower_bound",
+        "SSZ.V40.scaling_invariant_gradient",
+        "SSZ.V40.second_variation_algebraic",
+        "SSZ.V42.exterior_factor_pos",
+        "SSZ.V42.flux_ratio_bound",
+        "SSZ.V42.mass_bracket_upper_ge_lower",
+        "SSZ.V43.frame_dragging_antiderivative",
+        "SSZ.V43.lane_emden_inertia_integral",
+        "SSZ.V43.lane_emden_mass_integral",
+        "SSZ.V43.lane_emden_moment_ratio",
+        "SSZ.V46.char_at_lightcone",
+        "SSZ.V46.spatial_pos_def_iff",
+        "SSZ.V46.v39_dynamic_superluminal_root",
+        "SSZ.V47.dust_bounce_bound",
+        "SSZ.V47.dust_first_integral_conserved",
+        "SSZ.V47.homogeneous_stability_iff",
+        "SSZ.V47.vacuum_Z_second_deriv"
+      ]
+    }
+  ],
+  "note": "Formal kernel and Nanoda checks verify the exact Lean statements and their stated assumptions; they do not by themselves prove unformalized analytic bridges or physical validity."
+}

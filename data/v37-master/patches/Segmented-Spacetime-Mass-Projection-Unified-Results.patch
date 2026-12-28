@@ -1,0 +1,535 @@
+diff --git a/GRAND_AUDIT_NOTICE.md b/GRAND_AUDIT_NOTICE.md
+new file mode 100644
+index 0000000..e619458
+--- /dev/null
++++ b/GRAND_AUDIT_NOTICE.md
+@@ -0,0 +1,24 @@
++# GRAND AUDIT NOTICE — Historical CSV Contamination Warning (2026-12-28)
++
++**STATUS:** `CONTAMINATED — FORENSIC ARCHIVE ONLY`
++
++Historical CSV files in this repository (including, without limitation, `real_data_full.csv`, `data/real_data_emission_lines.csv`, `data/real_data_emission_lines_clean.csv`, `data/real_data_emission_lines_best.csv`, `data/real_data_full_typed.csv`, `out/_enhanced_debug.csv`, `out/phi_step_debug_full.csv`, `out/phi_step_results.csv`, `out/phi_step_top50.csv`, and `segspace_pi_bridge_out/segspace_pi_bridge_debug.csv`) are **intentionally preserved unmodified** as forensic archives.
++
++## Root Causes Identified
++
++1. **Operator-precedence overwrite in commit `37075636f3309cc53395022db6e70535935bd46b`:**
++   - The legacy line in `scripts/data_generators/fix_scientific_errors.py:73`:
++     ```python
++     df['source'].str.contains('S2', case=False, na=False) & df['source'].str.contains('S2[0-9]', case=False, na=False) == False
++     ```
++     was parsed by Python as `(A & B) == False` (bitwise `&` binds tighter than `==`), matching **173 / 177 rows** instead of the 10 exact `S2` rows.
++   - `672` cells were overwritten in `37075636`; `516` corrupted cells across `129` surviving non-`S2` rows (e.g., `Aldebaran`, `3C279_jet`, `PSR_B1913+16`, `GW150914_remnant`) still carry S2's orbital parameters (`a_m = 1.45112e14`, `e = 0.884`, `P_year = 16.05`, `category = 'S-star orbital'`) in the archived CSVs.
++   - The legacy self-verification block inspected only `s2_data['a_m'].iloc[0]` and falsely printed `[OK]` / `SCIENTIFIC CORRECTNESS RESTORED`.
++
++2. **Downstream target leakage (`z_geom_hint`):**
++   - Headline summaries such as `66/67`, `46/47` ("ESO Spectroscopy"), `26/26`, and `110/111` depend on `z_geom_hint ≈ 0.620 * z_obs` target leakage and corrupted/synthetic rows (removing `z_geom_hint` drops the replay score to `0/67` and `0/47`).
++
++## Remediation Status
++
++- `scripts/data_generators/fix_scientific_errors.py` is fixed on branch `fix/grand-audit-remediation-20261228` to use exact identifier matching (`df['source'].astype(str).str.strip().str.upper() == 'S2'`), full-DataFrame verification covering untouched non-target rows, and safe dry-run mode by default (`--apply` required to write).
++- Historical CSV files were **NOT** overwritten destructively. Do **NOT** cite archived `real_data_full.csv` / `_clean.csv` / `_best.csv` outputs as validated empirical evidence.
+diff --git a/scripts/data_generators/fix_scientific_errors.py b/scripts/data_generators/fix_scientific_errors.py
+index bdbc7f8..ae61cbd 100644
+--- a/scripts/data_generators/fix_scientific_errors.py
++++ b/scripts/data_generators/fix_scientific_errors.py
+@@ -11,6 +11,7 @@ Corrects two critical scientific errors found in data review:
+ Licensed under the ANTI-CAPITALIST SOFTWARE LICENSE v1.4
+ """
+ 
++import argparse
+ import pandas as pd
+ import numpy as np
+ from pathlib import Path
+@@ -18,13 +19,14 @@ import sys
+ import io
+ from datetime import datetime
+ import shutil
++from typing import Dict, List, Optional, Tuple
+ 
+ # UTF-8 Setup
+ if sys.platform.startswith('win'):
+     try:
+         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+         sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+-    except:
++    except Exception:
+         if hasattr(sys.stdout, 'buffer'):
+             sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace', line_buffering=True)
+             sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace', line_buffering=True)
+@@ -42,154 +44,194 @@ CORRECT_S2_PARAMS = {
+     'category': 'S-star orbital'
+ }
+ 
+-def main():
+-    """Fix scientific errors"""
+-    
+-    print("="*80)
++
++def select_s2_mask(df: pd.DataFrame) -> pd.Series:
++    """
++    Exact identifier match for source == 'S2'.
++
++    Fixes commit 37075636 operator-precedence bug where:
++        contains('S2') & contains('S2[0-9]') == False
++    was parsed as:
++        (contains('S2') & contains('S2[0-9]')) == False
++    matching 173/177 rows, and also avoids substring false positives such as
++    'S2_SgrA*', 'S2-star', 'S2_alt', 'S2A', 'SS2', 'PSR_S2', and free-text notes.
++    """
++    return df['source'].astype(str).str.strip().str.upper() == 'S2'
++
++
++def select_psr_b1937_mask(df: pd.DataFrame) -> pd.Series:
++    """Match PSR_B1937+21 isolated pulsar rows (exact or legacy _synthetic suffix)."""
++    norm = df['source'].astype(str).str.strip().str.upper()
++    return norm.isin({'PSR_B1937+21', 'PSR_B1937+21_SYNTHETIC'})
++
++
++def apply_scientific_fixes(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series, pd.Series, List[str]]:
++    """Return a fixed copy of df without mutating the input DataFrame."""
++    fixed = df.copy()
++    changes: List[str] = []
++
++    # FIX 1: Correct S2 semi-major axis (exact identifier match only)
++    s2_mask = select_s2_mask(fixed)
++    s2_count = int(s2_mask.sum())
++    if s2_count > 0:
++        old_a = fixed.loc[s2_mask, 'a_m'].iloc[0] if 'a_m' in fixed.columns else None
++        for param, value in CORRECT_S2_PARAMS.items():
++            if param in fixed.columns:
++                fixed.loc[s2_mask, param] = value
++        new_a = fixed.loc[s2_mask, 'a_m'].iloc[0] if 'a_m' in fixed.columns else None
++        if old_a is not None and new_a is not None:
++            changes.append(f"S2 ({s2_count} rows) a_m: {old_a:.3e} -> {new_a:.3e} m")
++        else:
++            changes.append(f"S2 ({s2_count} rows): updated available CORRECT_S2_PARAMS columns")
++
++    # FIX 2: Remove PSR_B1937+21 orbital parameters (isolated pulsar)
++    psr_mask = select_psr_b1937_mask(fixed)
++    psr_count = int(psr_mask.sum())
++    if psr_count > 0:
++        for param in ['a_m', 'e', 'P_year']:
++            if param in fixed.columns:
++                fixed.loc[psr_mask, param] = np.nan
++        if 'category' in fixed.columns:
++            fixed.loc[psr_mask, 'category'] = 'millisecond pulsar (isolated)'
++        changes.append(f"PSR_B1937+21 ({psr_count} rows): removed unphysical orbital params")
++
++    return fixed, s2_mask, psr_mask, changes
++
++
++def verify_scientific_fixes(
++    df_before: pd.DataFrame,
++    df_after: pd.DataFrame,
++    s2_mask: pd.Series,
++    psr_mask: pd.Series,
++) -> Dict[str, object]:
++    """
++    Verify BOTH target rows AND untouched non-target rows.
++
++    Replaces the faulty self-check that inspected only s2_data['a_m'].iloc[0].
++    """
++    errors: List[str] = []
++
++    if len(df_before) != len(df_after) or list(df_before.columns) != list(df_after.columns):
++        errors.append("DataFrame shape or column order changed unexpectedly")
++        return {'ok': False, 'errors': errors, 's2_rows': int(s2_mask.sum()), 'psr_rows': int(psr_mask.sum()), 'untouched_rows': 0}
++
++    expected_s2_mask = select_s2_mask(df_after)
++    if not expected_s2_mask.equals(s2_mask):
++        errors.append("Exact S2 mask changed between before and after DataFrames")
++
++    if s2_mask.any():
++        expected_a = CORRECT_S2_PARAMS['a_m']
++        for col, expected_val in CORRECT_S2_PARAMS.items():
++            if col not in df_after.columns:
++                continue
++            vals = df_after.loc[s2_mask, col]
++            if col == 'a_m':
++                if not np.allclose(vals.to_numpy(dtype=float), expected_a, rtol=1e-12, atol=0.0):
++                    errors.append(f"Not all S2 rows have expected a_m={expected_a:.3e}")
++            elif col in ('e', 'P_year'):
++                if not np.allclose(vals.to_numpy(dtype=float), expected_val, rtol=1e-12, atol=0.0):
++                    errors.append(f"Not all S2 rows have expected {col}={expected_val}")
++            else:
++                if not (vals == expected_val).all():
++                    errors.append(f"Not all S2 rows have expected {col}={expected_val!r}")
++
++    if psr_mask.any():
++        for col in ['a_m', 'e', 'P_year']:
++            if col in df_after.columns and not df_after.loc[psr_mask, col].isna().all():
++                errors.append(f"PSR_B1937+21 rows still contain non-NaN {col}")
++        if 'category' in df_after.columns and not (df_after.loc[psr_mask, 'category'] == 'millisecond pulsar (isolated)').all():
++            errors.append("PSR_B1937+21 category was not updated consistently")
++
++    untouched_mask = ~(s2_mask | psr_mask)
++    if untouched_mask.any():
++        before_u = df_before.loc[untouched_mask]
++        after_u = df_after.loc[untouched_mask]
++        if not before_u.equals(after_u):
++            diff_rows = []
++            for idx in before_u.index:
++                if not before_u.loc[idx].equals(after_u.loc[idx]):
++                    diff_rows.append(idx)
++            errors.append(f"Non-target rows were unexpectedly modified: {len(diff_rows)} rows (sample indices: {diff_rows[:5]})")
++
++    return {
++        'ok': len(errors) == 0,
++        'errors': errors,
++        's2_rows': int(s2_mask.sum()),
++        'psr_rows': int(psr_mask.sum()),
++        'untouched_rows': int(untouched_mask.sum()),
++    }
++
++
++def main(argv: Optional[List[str]] = None) -> int:
++    """Fix scientific errors (defaults to safe --dry-run mode)."""
++    parser = argparse.ArgumentParser(
++        description="Fix S2 and PSR_B1937+21 orbital parameters safely (dry-run by default)."
++    )
++    parser.add_argument(
++        "--csv",
++        type=Path,
++        default=Path("real_data_full.csv"),
++        help="Target CSV path (default: real_data_full.csv)",
++    )
++    parser.add_argument(
++        "--apply",
++        action="store_true",
++        help="Write backup and updated CSV in place. Without this flag, runs in safe dry-run mode.",
++    )
++    args = parser.parse_args(argv)
++    dry_run = not args.apply
++
++    print("=" * 80)
+     print("FIX SCIENTIFIC ERRORS IN ORBITAL PARAMETERS")
+-    print("="*80)
+-    
+-    csv_path = Path("real_data_full.csv")
++    print("=" * 80)
++    print(f"Mode: {'DRY-RUN (no files modified)' if dry_run else 'APPLY (backup + write enabled)'}")
++
++    csv_path = args.csv
+     if not csv_path.exists():
+         print(f"ERROR: {csv_path} not found!")
+-        sys.exit(1)
+-    
+-    # Backup
++        return 1
++
++    df_before = pd.read_csv(csv_path)
++    print(f"Loaded {len(df_before)} rows from {csv_path}")
++
++    df_after, s2_mask, psr_mask, changes = apply_scientific_fixes(df_before)
++    report = verify_scientific_fixes(df_before, df_after, s2_mask, psr_mask)
++
++    print("\n" + "=" * 80)
++    print("PLANNED / APPLIED CHANGES")
++    print("=" * 80)
++    if changes:
++        for i, change in enumerate(changes, 1):
++            print(f"  {i}. {change}")
++    else:
++        print("  No matching rows found.")
++
++    print(
++        f"\nRow audit: s2_rows={report['s2_rows']}, psr_rows={report['psr_rows']}, "
++        f"untouched_rows={report['untouched_rows']}"
++    )
++
++    if not report['ok']:
++        print("\n[FAIL] Verification failed:")
++        for err in report['errors']:
++            print(f"  - {err}")
++        return 1
++
++    print("[OK] All target rows and untouched non-target rows verified.")
++
++    if dry_run:
++        print("\nDry-run complete: no backup created and CSV was NOT modified. Pass --apply to write.")
++        return 0
++
+     backup_path = csv_path.with_suffix(f'.backup_fix_{datetime.now():%Y%m%d_%H%M%S}.csv')
+     print(f"\nCreating backup: {backup_path}")
+     shutil.copy(csv_path, backup_path)
+-    
+-    # Load
+-    df = pd.read_csv(csv_path)
+-    print(f"Loaded {len(df)} rows")
+-    
+-    changes = []
+-    
+-    # FIX 1: Correct S2 semi-major axis
+-    print(f"\n" + "="*80)
+-    print("FIX 1: S2 SEMI-MAJOR AXIS")
+-    print("="*80)
+-    
+-    s2_mask = df['source'].str.contains('S2', case=False, na=False) & df['source'].str.contains('S2[0-9]', case=False, na=False) == False
+-    s2_count = s2_mask.sum()
+-    
+-    if s2_count > 0:
+-        # Show old values
+-        old_a = df.loc[s2_mask, 'a_m'].iloc[0] if 'a_m' in df.columns else None
+-        print(f"\nS2 rows found: {s2_count}")
+-        print(f"OLD a_m: {old_a:.3e} m" if old_a is not None else "OLD a_m: NaN")
+-        
+-        # Set correct values
+-        for param, value in CORRECT_S2_PARAMS.items():
+-            if param in df.columns:
+-                df.loc[s2_mask, param] = value
+-        
+-        new_a = df.loc[s2_mask, 'a_m'].iloc[0]
+-        print(f"NEW a_m: {new_a:.3e} m")
+-        print(f"\nVerification:")
+-        print(f"  970 AU × {AU_TO_M:.3e} m/AU = {970 * AU_TO_M:.3e} m")
+-        print(f"  Matches GRAVITY 2018 Table 1 ✓")
+-        
+-        if old_a is not None:
+-            factor = old_a / new_a
+-            print(f"\nCorrected by factor: {factor:.2f}")
+-        
+-        changes.append(f"S2 a_m: {old_a:.3e} → {new_a:.3e} m")
+-    else:
+-        print("\n  No S2 rows found (already correct?)")
+-    
+-    # FIX 2: Remove PSR_B1937+21 orbital parameters
+-    print(f"\n" + "="*80)
+-    print("FIX 2: PSR_B1937+21 ORBITAL PARAMETERS")
+-    print("="*80)
+-    
+-    psr_mask = df['source'].str.contains('PSR_B1937', case=False, na=False)
+-    psr_count = psr_mask.sum()
+-    
+-    if psr_count > 0:
+-        print(f"\nPSR_B1937+21 rows found: {psr_count}")
+-        print(f"\nScientific reasoning:")
+-        print(f"  PSR B1937+21 is an ISOLATED millisecond pulsar")
+-        print(f"  NOT a binary system")
+-        print(f"  Orbital parameters are unphysical for isolated pulsars")
+-        print(f"  Setting a_m, e, P_year to NaN (correct value)")
+-        
+-        # Show old values
+-        if 'a_m' in df.columns:
+-            old_a = df.loc[psr_mask, 'a_m'].iloc[0]
+-            print(f"\nOLD a_m: {old_a:.3e} m (INCORRECT - no orbit!)")
+-        
+-        # Remove orbital params (set to NaN)
+-        for param in ['a_m', 'e', 'P_year']:
+-            if param in df.columns:
+-                df.loc[psr_mask, param] = np.nan
+-        
+-        # Update category
+-        if 'category' in df.columns:
+-            df.loc[psr_mask, 'category'] = 'millisecond pulsar (isolated)'
+-        
+-        print(f"NEW a_m: NaN (CORRECT - isolated pulsar)")
+-        print(f"NEW category: millisecond pulsar (isolated)")
+-        
+-        changes.append(f"PSR_B1937+21: Removed unphysical orbital params")
+-    else:
+-        print("\n  No PSR_B1937+21 rows found")
+-    
+-    # Save
+-    print(f"\n" + "="*80)
+-    print("SAVING CORRECTED DATA")
+-    print("="*80)
+-    
+-    print(f"\nSaving to {csv_path}...")
+-    df.to_csv(csv_path, index=False)
+-    
+-    # Summary
+-    print(f"\n" + "="*80)
+-    print("SUMMARY OF CORRECTIONS")
+-    print("="*80)
+-    
+-    print(f"\nChanges made:")
+-    for i, change in enumerate(changes, 1):
+-        print(f"  {i}. {change}")
+-    
+-    print(f"\nBackup saved to: {backup_path}")
+-    
+-    # Verification
+-    print(f"\n" + "="*80)
+-    print("VERIFICATION")
+-    print("="*80)
+-    
+-    # Check S2
+-    s2_data = df[df['source'].str.contains('S2', case=False, na=False) & 
+-                  ~df['source'].str.contains('S2[0-9]', case=False, na=False)]
+-    if len(s2_data) > 0 and 'a_m' in df.columns:
+-        s2_a = s2_data['a_m'].iloc[0]
+-        expected_a = 970 * AU_TO_M
+-        diff_pct = abs(s2_a - expected_a) / expected_a * 100
+-        status = "OK" if diff_pct < 1 else "WRONG"
+-        print(f"\nS2 verification:")
+-        print(f"  [{status}] a_m = {s2_a:.3e} m")
+-        print(f"  Expected: {expected_a:.3e} m")
+-        print(f"  Difference: {diff_pct:.2f}%")
+-    
+-    # Check PSR
+-    psr_data = df[df['source'].str.contains('PSR_B1937', case=False, na=False)]
+-    if len(psr_data) > 0:
+-        has_orbital = False
+-        if 'a_m' in df.columns:
+-            has_orbital = not psr_data['a_m'].isna().all()
+-        status = "WRONG" if has_orbital else "OK"
+-        print(f"\nPSR_B1937+21 verification:")
+-        print(f"  [{status}] Has orbital params: {has_orbital}")
+-        print(f"  Expected: False (isolated pulsar)")
+-    
+-    print(f"\n" + "="*80)
+-    print("SCIENTIFIC CORRECTNESS RESTORED")
+-    print("="*80)
+-    print(f"\nAll values now match published literature!")
+-    print(f"  S2: GRAVITY Collaboration, A&A 615, L15 (2018)")
+-    print(f"  PSR_B1937+21: Correctly identified as isolated pulsar")
+-    print("="*80)
++
++    print(f"Saving to {csv_path}...")
++    df_after.to_csv(csv_path, index=False)
++    print("Done.")
++    return 0
++
+ 
+ if __name__ == '__main__':
+-    main()
++    sys.exit(main())
+diff --git a/tests/test_fix_scientific_errors_regression.py b/tests/test_fix_scientific_errors_regression.py
+new file mode 100644
+index 0000000..aa0d31c
+--- /dev/null
++++ b/tests/test_fix_scientific_errors_regression.py
+@@ -0,0 +1,133 @@
++#!/usr/bin/env python3
++"""Regression and mutation tests for scripts/data_generators/fix_scientific_errors.py."""
++
++import importlib.util
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++import pytest
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++SCRIPT_PATH = REPO_ROOT / "scripts" / "data_generators" / "fix_scientific_errors.py"
++
++
++def _load_module():
++    spec = importlib.util.spec_from_file_location("fix_scientific_errors", SCRIPT_PATH)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def _make_sample_df() -> pd.DataFrame:
++    return pd.DataFrame(
++        [
++            {"source": "S2", "a_m": 1.0235e15, "e": 0.880, "P_year": 16.05, "category": "S-star"},
++            {"source": " s2 ", "a_m": 1.0235e15, "e": 0.880, "P_year": 16.05, "category": "S-star"},
++            {"source": "S2_SgrA*", "a_m": 1.530889e14, "e": 0.8843, "P_year": 16.0518, "category": "S-star orbital"},
++            {"source": "S2-star", "a_m": 2.0e14, "e": 0.50, "P_year": 25.0, "category": "other"},
++            {"source": "S2_alt", "a_m": 3.0e14, "e": 0.40, "P_year": 30.0, "category": "other"},
++            {"source": "S2A", "a_m": 4.0e14, "e": 0.30, "P_year": 40.0, "category": "other"},
++            {"source": "S2b", "a_m": 5.0e14, "e": 0.20, "P_year": 50.0, "category": "other"},
++            {"source": "SS2", "a_m": 6.0e14, "e": 0.10, "P_year": 60.0, "category": "other"},
++            {"source": "PSR_S2", "a_m": 7.0e14, "e": 0.15, "P_year": 70.0, "category": "pulsar"},
++            {"source": "S2 (pericenter)", "a_m": 8.0e14, "e": 0.25, "P_year": 80.0, "category": "other"},
++            {"source": "NGC 1277 S2", "a_m": 9.0e14, "e": 0.35, "P_year": 90.0, "category": "galaxy"},
++            {"source": "S21 shorter period orbit", "a_m": 1.1e14, "e": 0.60, "P_year": 11.0, "category": "S-star orbital"},
++            {"source": "Aldebaran", "a_m": 1.0e15, "e": 0.2465, "P_year": 507439.8, "category": "nearby-stars"},
++            {"source": "3C279_jet", "a_m": np.nan, "e": np.nan, "P_year": np.nan, "category": "blazar"},
++            {"source": "PSR_B1913+16", "a_m": 1.95e9, "e": 0.617, "P_year": 8.8e-4, "category": "binary pulsar"},
++            {"source": "PSR_B1937+21_synthetic", "a_m": 1.0e9, "e": 0.1, "P_year": 0.01, "category": "millisecond pulsar"},
++            {"source": np.nan, "a_m": 1.2e12, "e": 0.05, "P_year": 2.0, "category": "unknown"},
++        ]
++    )
++
++
++def test_exact_s2_mask_matches_only_exact_identifier():
++    mod = _load_module()
++    df = _make_sample_df()
++    mask = mod.select_s2_mask(df)
++    assert list(df.index[mask]) == [0, 1]
++
++
++def test_apply_and_verify_updates_only_targets():
++    mod = _load_module()
++    df_before = _make_sample_df()
++    df_after, s2_mask, psr_mask, _ = mod.apply_scientific_fixes(df_before)
++
++    report = mod.verify_scientific_fixes(df_before, df_after, s2_mask, psr_mask)
++    assert report["ok"] is True
++    assert report["s2_rows"] == 2
++    assert report["psr_rows"] == 1
++    assert report["untouched_rows"] == len(df_before) - 3
++
++    expected_a = 970 * mod.AU_TO_M
++    assert np.allclose(df_after.loc[[0, 1], "a_m"], expected_a)
++    assert df_after.loc[15, ["a_m", "e", "P_year"]].isna().all()
++    assert df_after.loc[12, "category"] == "nearby-stars"
++    assert df_after.loc[12, "a_m"] == 1.0e15
++    assert df_after.loc[14, "a_m"] == 1.95e9
++
++
++def test_verify_catches_non_target_corruption():
++    mod = _load_module()
++    df_before = _make_sample_df()
++    df_after, s2_mask, psr_mask, _ = mod.apply_scientific_fixes(df_before)
++
++    # Simulate silent corruption of Aldebaran while S2 iloc[0] remains valid
++    df_after.loc[12, "a_m"] = 970 * mod.AU_TO_M
++    df_after.loc[12, "category"] = "S-star orbital"
++
++    report = mod.verify_scientific_fixes(df_before, df_after, s2_mask, psr_mask)
++    assert report["ok"] is False
++    assert any("Non-target rows" in err for err in report["errors"])
++
++
++def test_mutation_buggy_precedence_mask_and_regex_mask_fail():
++    mod = _load_module()
++    df = _make_sample_df()
++    exact_mask = mod.select_s2_mask(df)
++
++    # Mutant 1: exact commit 37075636 operator-precedence bug `(A & B) == False`
++    buggy_mask = (
++        df["source"].str.contains("S2", case=False, na=False)
++        & df["source"].str.contains("S2[0-9]", case=False, na=False) == False
++    )
++    assert int(buggy_mask.sum()) == len(df) - 1  # only 'S21 ...' escaped
++    assert not buggy_mask.equals(exact_mask)
++
++    # Mutant 2: parenthesized/negated regex `A & ~B` still over-matches edge cases
++    regex_mask = (
++        df["source"].str.contains("S2", case=False, na=False)
++        & ~df["source"].str.contains("S2[0-9]", case=False, na=False)
++    )
++    assert int(regex_mask.sum()) > int(exact_mask.sum())
++    assert not regex_mask.equals(exact_mask)
++
++
++def test_dry_run_default_and_apply_flag(tmp_path: Path):
++    mod = _load_module()
++    csv_path = tmp_path / "sample.csv"
++    df = _make_sample_df()
++    df.to_csv(csv_path, index=False)
++    original_bytes = csv_path.read_bytes()
++
++    rc = mod.main(["--csv", str(csv_path)])
++    assert rc == 0
++    assert csv_path.read_bytes() == original_bytes
++    assert list(tmp_path.glob("*.backup_fix_*.csv")) == []
++
++    rc_apply = mod.main(["--csv", str(csv_path), "--apply"])
++    assert rc_apply == 0
++    assert len(list(tmp_path.glob("*.backup_fix_*.csv"))) == 1
++    updated = pd.read_csv(csv_path)
++    assert updated.loc[12, "category"] == "nearby-stars"
++    assert np.isclose(updated.loc[0, "a_m"], 970 * mod.AU_TO_M)
++    assert np.isclose(updated.loc[1, "a_m"], 970 * mod.AU_TO_M)
++
++
++def test_grand_audit_notice_exists():
++    notice = (REPO_ROOT / "GRAND_AUDIT_NOTICE.md").read_text(encoding="utf-8")
++    assert "CONTAMINATED" in notice
++    assert "37075636" in notice
++    assert "real_data_full.csv" in notice

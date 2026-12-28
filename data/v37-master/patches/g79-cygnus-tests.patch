@@ -1,0 +1,154 @@
+diff --git a/data/DATA_SOURCES.md b/data/DATA_SOURCES.md
+index 5fbee19..b45671e 100644
+--- a/data/DATA_SOURCES.md
++++ b/data/DATA_SOURCES.md
+@@ -9,10 +9,11 @@
+ 
+ ### Primary Source
+ 
+-**Paper:** Di Francesco, J., et al. 2010, ApJ, 719, 451  
+-**Title:** "A Submillimeter Array Survey of Embedded Protostars in the Taurus Molecular Cloud: Discovery of an Extremely Young Class 0 Candidate"
++**Status:** `CITATION_ERROR_VERIFICATION_REQUIRED`
+ 
+-**Note:** While the primary paper is Di Francesco 2010, the G79.29+0.46 data may come from a different paper in the series or related work. **Verification needed!**
++> **Grand Audit Citation Correction (2026-12-28):** The previously listed reference (`Di Francesco, J., et al. 2010, ApJ, 719, 451`, *"A Submillimeter Array Survey of Embedded Protostars in the Taurus Molecular Cloud: Discovery of an Extremely Young Class 0 Candidate"*) concerns the **Taurus Molecular Cloud**, NOT **G79.29+0.46 (Cygnus X)**. It is retained below solely as an error record so provenance is not silently erased. **No replacement primary citation is asserted here pending direct primary-literature verification.**
++
++**Previously Claimed (ERRONEOUS) Reference:** `Di Francesco, J., et al. 2010, ApJ, 719, 451` — `CITATION_ERROR_VERIFICATION_REQUIRED`
+ 
+ ### Data Description
+ 
+@@ -93,21 +94,22 @@ This enables:
+ 
+ ## Verification Status
+ 
+-### ⚠️ CRITICAL: Manual Verification Required
++### ⚠️ CRITICAL: `CITATION_ERROR_VERIFICATION_REQUIRED`
+ 
+ **Action Required:**
+-1. Download Di Francesco et al. 2010 PDF
+-2. Locate Table 3 (or equivalent temperature table)
+-3. Compare line-by-line with G79_temperatures.csv
++1. Identify the actual primary G79.29+0.46 (Cygnus X) temperature-profile source (do **NOT** use Di Francesco et al. 2010, ApJ 719, 451, which is a Taurus Molecular Cloud paper)
++2. Locate the exact published temperature table once verified
++3. Compare line-by-line with `G79_temperatures.csv`
+ 4. Document any discrepancies
+ 
+ **Why Critical:**
+-Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This could indicate:
+-- Wrong data subset
+-- Transcription errors
+-- Different radial bins
++- Misattributed reference (`Di Francesco et al. 2010, ApJ 719, 451` targets Taurus, not Cygnus X / G79.29+0.46)
++- Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This could indicate:
++  - Wrong data subset
++  - Transcription errors
++  - Different radial bins
+ 
+-**Status:** ⚠️ PENDING VERIFICATION
++**Status:** `CITATION_ERROR_VERIFICATION_REQUIRED`
+ 
+ ---
+ 
+@@ -195,10 +197,11 @@ Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This coul
+ 
+ ### Step-by-Step Verification
+ 
+-1. **Obtain Paper:**
++1. **Obtain Verified Primary Paper:**
+    ```
+-   Download: Di Francesco et al. 2010, ApJ 719, 451
+-   Or search: "G79.29+0.46 temperature profile"
++   Status: CITATION_ERROR_VERIFICATION_REQUIRED
++   Do NOT use Di Francesco et al. 2010, ApJ 719, 451 (Taurus Molecular Cloud).
++   Search ADS/VizieR for: "G79.29+0.46 temperature profile"
+    ```
+ 
+ 2. **Locate Table:**
+@@ -243,9 +246,12 @@ Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This coul
+ 
+ **v1.0 (2025-11-05):**
+ - Initial CSV provided
+-- Source: Unknown/Di Francesco 2010 (unverified)
++- Source: Unknown / erroneously attributed to Di Francesco 2010 (`CITATION_ERROR_VERIFICATION_REQUIRED`)
+ - Status: Pending verification
+ 
++**v1.0.1 (2026-12-28, Grand Audit Remediation):**
++- Flagged `Di Francesco et al. 2010, ApJ 719, 451` (Taurus Molecular Cloud) as `CITATION_ERROR_VERIFICATION_REQUIRED`; removed active BibTeX citation entry without inventing a replacement source.
++
+ **Future versions:**
+ - v1.1: After verification, corrected if needed
+ - v2.0: With added velocity column v(r)
+@@ -271,16 +277,7 @@ Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This coul
+ **License:** CC-BY 4.0 (standard for observational data)
+ 
+ **Citation Required:**
+-```bibtex
+-@article{difrancesco2010,
+-  title={[Paper Title]},
+-  author={Di Francesco, J. and others},
+-  journal={ApJ},
+-  volume={719},
+-  pages={451},
+-  year={2010}
+-}
+-```
++`CITATION_ERROR_VERIFICATION_REQUIRED` — Do NOT cite `difrancesco2010` (ApJ 719, 451; Taurus Molecular Cloud) as the source of `G79_temperatures.csv`. Insert verified primary BibTeX entry only after direct source confirmation.
+ 
+ ---
+ 
+@@ -298,7 +295,7 @@ Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This coul
+ 
+ **CDS/VizieR:**
+ - URL: http://vizier.u-strasbg.fr/
+-- Search: "G79.29+0.46" or "Di Francesco 2010"
++- Search: "G79.29+0.46"
+ 
+ ---
+ 
+@@ -306,13 +303,13 @@ Parameter fits show 12× discrepancy in α (0.01 vs 0.12 paper value). This coul
+ 
+ ```
+ Data File: G79_temperatures.csv
+-Source: Di Francesco 2010 (claimed, unverified)
+-Verification: ⚠️ PENDING
++Source: CITATION_ERROR_VERIFICATION_REQUIRED (previous Di Francesco 2010 Taurus citation invalid)
++Verification: ⚠️ CITATION_ERROR_VERIFICATION_REQUIRED
+ Completeness: Missing velocity data
+-Quality: Assumed good (needs verification)
+-Usage: Suitable for analysis (with caveats)
++Quality: Unverified (do not treat as confirmed primary transcription)
++Usage: Quarantined pending primary-source verification
+ 
+-Action Required: Manual PDF verification
++Action Required: Identify & verify true primary G79.29+0.46 source
+ Priority: HIGH (critical for publication)
+ Timeline: 1 week
+ ```
+diff --git a/tests/test_data_sources_citation_guard.py b/tests/test_data_sources_citation_guard.py
+new file mode 100644
+index 0000000..79d4cf4
+--- /dev/null
++++ b/tests/test_data_sources_citation_guard.py
+@@ -0,0 +1,22 @@
++"""Regression and mutation guard for G79.29+0.46 DATA_SOURCES.md citation error."""
++
++from pathlib import Path
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++DATA_SOURCES = REPO_ROOT / "data" / "DATA_SOURCES.md"
++
++
++def test_di_francesco_2010_flagged_as_citation_error():
++    text = DATA_SOURCES.read_text(encoding="utf-8")
++    assert "CITATION_ERROR_VERIFICATION_REQUIRED" in text
++    assert "Taurus Molecular Cloud" in text
++    assert "G79.29+0.46 (Cygnus X)" in text
++    assert "No replacement primary citation is asserted here" in text
++
++
++def test_mutation_no_active_difrancesco_bibtex_or_verified_claim():
++    text = DATA_SOURCES.read_text(encoding="utf-8")
++    assert "@article{difrancesco2010" not in text
++    assert "Source: Di Francesco 2010 (claimed, unverified)" not in text
++    assert "Download: Di Francesco et al. 2010" not in text
++    assert "Quality: Assumed good" not in text

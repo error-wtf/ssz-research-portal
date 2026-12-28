@@ -1,0 +1,1024 @@
+diff --git a/src/ssz_metric_pure/calibration_2pn.py b/src/ssz_metric_pure/calibration_2pn.py
+index 9c41185..1e57ed8 100644
+--- a/src/ssz_metric_pure/calibration_2pn.py
++++ b/src/ssz_metric_pure/calibration_2pn.py
+@@ -7,11 +7,19 @@ Implements Lino's 2PN calibration to achieve faster asymptotic convergence:
+ 
+     φ²(r) = 2U(1 + U/3)    where U = GM/(rc²)
+ 
+-This ensures:
+-    g_TT = -c²(1 - 2U + 2U² + O(U³))
+-    
+-matching the PPN β=1 result to 2PN order, instead of the 1PN calibration
+-which only gives g_TT ≈ -c²(1 - 2U).
++This gives:
++    g_TT = -c²(1 - 2U + 2U² - (56/45)U³ + O(U⁴))
++    g_rr = 1 + 2U + 2U² + (56/45)U³ + O(U⁴)
++
++GRAND AUDIT CORRECTION (2026-12-28) — Coordinate System / PPN β Mislabel:
++- In **isotropic** coordinates (r = ρ, U = w = GM/(ρc²)), g_TT matches the
++  Schwarzschild isotropic expansion ((1-w/2)/(1+w/2))² = 1 - 2w + 2w² - (3/2)w³
++  to O(w²), yielding PPN γ = 1, β = 1. However, Schwarzschild isotropic g_rr is
++  (1+w/2)⁴ = 1 + 2w + (3/2)w² + (1/2)w³, NOT 1 + 2w + 2w² (differs by +½w²).
++- In **areal / Schwarzschild** coordinates (g_θθ = r², U = u = GM/(rc²)),
++  exact Schwarzschild is g_TT = -c²(1 - 2u), g_rr = 1 + 2u + 4u² + O(u³).
++  Matching 1 - 2u + 2u² in areal coordinates transforms to 1 - 2w + 4w² in
++  isotropic coordinates, yielding **PPN β = 2** (NOT β = 1)!
+ 
+ © 2025 Carmen Wrede & Lino Casu
+ Based on Lino's 2PN specification (Nov 1, 2025)
+@@ -30,11 +38,13 @@ class SSZCalibration:
+     
+     Modes:
+     - '1pn': Original φ² = 2U (fast convergence only at large r)
+-    - '2pn': Lino's φ² = 2U(1 + U/3) (faster asymptotic convergence)
++    - '2pn': Lino's φ² = 2U(1 + U/3) (matches g_TT = -c²(1 - 2U + 2U²) -> β=1
++      in isotropic coordinates, β=2 if r is interpreted as areal radius)
+     """
+     
+     def __init__(self, M: float, G: float = 6.67430e-11, 
+-                 c: float = 299792458.0, mode: str = '2pn'):
++                 c: float = 299792458.0, mode: str = '2pn',
++                 coord_system: str = 'isotropic'):
+         """
+         Initialize SSZ calibration
+         
+@@ -43,14 +53,38 @@ class SSZCalibration:
+             G: Gravitational constant [m³/(kg·s²)]
+             c: Speed of light [m/s]
+             mode: '1pn' or '2pn' (default: '2pn')
++            coord_system: 'isotropic' (β=1 in 2pn) or 'areal' (β=2 in 2pn)
+         """
++        if coord_system not in ('isotropic', 'areal'):
++            raise ValueError(f"Unknown coord_system: {coord_system!r} (expected 'isotropic' or 'areal')")
+         self.M = M
+         self.G = G
+         self.c = c
+         self.mode = mode
++        self.coord_system = coord_system
+         
+-        # Gravitational radius
++        # Schwarzschild radius r_s = 2GM/c² (stored under legacy attribute name r_g)
+         self.r_g = 2 * G * M / (c**2)
++
++    def effective_ppn_beta(self) -> float:
++        """
++        Return the exact 1PN/2PN PPN parameter β implied by g_TT under coord_system.
++
++        - '2pn' + 'isotropic': g_TT = -c²(1 - 2w + 2w²) => β = 1.0
++        - '2pn' + 'areal':     g_TT = -c²(1 - 2u + 2u²) => g_TT(w) = -c²(1 - 2w + 4w²) => β = 2.0
++        - '1pn' + 'isotropic': g_TT = -c²(1 - 2w + (8/3)w²) => β = 4/3
++        - '1pn' + 'areal':     g_TT = -c²(1 - 2u + (8/3)u²) => g_TT(w) = -c²(1 - 2w + (14/3)w²) => β = 7/3
++        """
++        # cosh^2(phi) = 1 + phi^2 + (1/3) phi^4 + O(phi^6)
++        # For '1pn': phi^2 = 2U -> cosh^2 = 1 + 2U + (4/3)U^2 -> sech^2 = 1 - 2U + (8/3)U^2
++        # For '2pn': phi^2 = 2U + (2/3)U^2 -> cosh^2 = 1 + 2U + 2U^2 -> sech^2 = 1 - 2U + 2U^2
++        if self.mode == '2pn':
++            beta_iso = 1.0
++        elif self.mode == '1pn':
++            beta_iso = 4.0 / 3.0
++        else:
++            raise ValueError(f"Unknown mode: {self.mode}")
++        return beta_iso if self.coord_system == 'isotropic' else beta_iso + 1.0
+         
+     def phi_squared(self, r: float) -> float:
+         """
+@@ -147,36 +181,48 @@ class SSZCalibration:
+             'U': self.G * self.M / (r * self.c**2)
+         }
+     
+-    def gr_schwarzschild_2pn(self, r: float) -> Dict[str, float]:
++    def gr_schwarzschild_2pn(self, r: float, coord_system: Optional[str] = None) -> Dict[str, float]:
+         """
+-        Compute GR Schwarzschild metric to 2PN order
+-        
+-        g_TT = -c²(1 - 2U + 2U²)
+-        g_rr = 1 + 2U + 2U²
+-        
++        Compute GR Schwarzschild metric to 2PN order in the declared coordinate system.
++
++        - 'isotropic' (w = GM/(ρc²)):
++            g_TT = -c²(1 - 2w + 2w²)
++            g_rr = 1 + 2w + (3/2)w²   [from (1 + w/2)⁴; previous 1 + 2w + 2w² was wrong!]
++        - 'areal' (u = GM/(rc²)):
++            g_TT = -c²(1 - 2u)
++            g_rr = 1 + 2u + 4u²       [from 1/(1 - 2u)]
++
+         Returns:
+             Dict with GR values
+         """
++        coord = self.coord_system if coord_system is None else coord_system
+         U = self.G * self.M / (r * self.c**2)
+-        
+-        g_TT_gr = -(self.c**2) * (1 - 2*U + 2*U**2)
+-        g_rr_gr = 1 + 2*U + 2*U**2
+-        
++
++        if coord == 'isotropic':
++            g_TT_gr = -(self.c**2) * (1 - 2*U + 2*U**2)
++            g_rr_gr = 1 + 2*U + 1.5*U**2
++        elif coord == 'areal':
++            g_TT_gr = -(self.c**2) * (1 - 2*U)
++            g_rr_gr = 1 + 2*U + 4*U**2
++        else:
++            raise ValueError(f"Unknown coord_system: {coord!r}")
++
+         return {
+             'g_TT': g_TT_gr,
+             'g_rr': g_rr_gr,
+-            'U': U
++            'U': U,
++            'coord_system': coord,
+         }
+     
+     def compare_to_gr(self, r: float) -> Dict[str, float]:
+         """
+-        Compare SSZ to GR Schwarzschild (2PN)
++        Compare SSZ to GR Schwarzschild (2PN) in self.coord_system.
+         
+         Returns:
+             Dict with SSZ, GR, differences, and percentages
+         """
+         ssz = self.metric_components(r)
+-        gr = self.gr_schwarzschild_2pn(r)
++        gr = self.gr_schwarzschild_2pn(r, coord_system=self.coord_system)
+         
+         delta_g_TT = ssz['g_TT'] - gr['g_TT']
+         delta_g_rr = ssz['g_rr'] - gr['g_rr']
+diff --git a/src/ssz_metric_pure/metric_kerr_ssz.py b/src/ssz_metric_pure/metric_kerr_ssz.py
+index 421812c..0ca21d6 100644
+--- a/src/ssz_metric_pure/metric_kerr_ssz.py
++++ b/src/ssz_metric_pure/metric_kerr_ssz.py
+@@ -65,20 +65,32 @@ class KerrSSZMetric:
+         - φ: Azimuthal angle (0 to 2π)
+     """
+     
+-    def __init__(self, params: KerrSSZParams):
++    def __init__(self, params: KerrSSZParams, allow_legacy_unphysical: bool = False):
+         """
+         Initialize SSZ-Kerr metric.
++
++        GRAND AUDIT QUARANTINE (2026-12-28):
++            No rotating SSZ solution has been derived from covariant field equations.
++            The legacy hybrid implementation below multiplies D_ssz^2, Delta/(r^2+a^2),
++            and (1 - r_s r/Sigma), triple-counting Newtonian gravity at a=0:
++                g_tt = -D_ssz^2 * (1 - r_s/r)^2 = -(1 - 2(1 + N_max*phi) r_s/r + ...)
++                g_rr = B_ssz / (1 - r_s/r)^2    (double pole at r = r_s)
++            (reducing to -(1 - 3 r_s/r + ...) for weak-field Xi = r_s/(2r)).
++            Metric evaluation methods therefore raise AssertionError unless
++            allow_legacy_unphysical=True is passed explicitly for forensic replay.
+         
+         Args:
+             params: Kerr-SSZ parameters (mass, spin, constants)
++            allow_legacy_unphysical: Opt in to quarantined legacy formulas for replay only
+         
+         Raises:
+-            ValueError: If spin exceeds extremal limit
++            ValueError: If spin exceeds extremal limit or mass <= 0
+         """
+         if params.M <= 0:
+             raise ValueError(f"Mass must be positive, got {params.M}")
+         
+         self.params = params
++        self.allow_legacy_unphysical = allow_legacy_unphysical
+         self.M = params.M
+         self.a = params.a  # Spin parameter
+         self.a_hat = params.a_hat  # Dimensionless â = a/M
+@@ -93,6 +105,22 @@ class KerrSSZMetric:
+         else:
+             self.M_geom = G_SI * self.M / (C_SI ** 2)
+             self.a_geom = self.a
++
++    def _require_legacy_opt_in(self, method_name: str) -> None:
++        if not self.allow_legacy_unphysical:
++            raise AssertionError(
++                f"KerrSSZMetric.{method_name}() is QUARANTINED (Grand Audit 2026-12-28): "
++                "no rotating SSZ solution is derived from field equations, and the legacy "
++                "hybrid formula triple-counts gravity at a=0 "
++                "(g_tt = -D_ssz^2 * (1 - r_s/r)^2, g_rr double pole at Delta=0). "
++                "Pass allow_legacy_unphysical=True only for forensic replay."
++            )
++        import warnings
++        warnings.warn(
++            f"KerrSSZMetric.{method_name}() uses quarantined legacy formula with a=0 triple-counting.",
++            DeprecationWarning,
++            stacklevel=3,
++        )
+     
+     # ========================================================================
+     # AUXILIARY FUNCTIONS (Boyer-Lindquist-like)
+@@ -117,13 +145,10 @@ class KerrSSZMetric:
+     
+     def A_coeff(self, r: float, theta: float) -> float:
+         """
+-        A(r,θ) for rotating SSZ metric.
+-        
+-        Hybrid approach:
+-            A_static(r) × [Δ(r) / (r² + a²)]
+-        
+-        This combines SSZ radial structure with Kerr rotation.
++        QUARANTINED legacy A(r,θ) for rotating SSZ ansatz.
++        Raises AssertionError unless allow_legacy_unphysical=True.
+         """
++        self._require_legacy_opt_in("A_coeff")
+         # Static SSZ part
+         N = segment_density_N(r, self.r_s, self.varphi, N_max=XI_MAX)
+         D_ssz = 1.0 / (1.0 + N)
+@@ -148,11 +173,10 @@ class KerrSSZMetric:
+     
+     def g_tt(self, r: float, theta: float) -> float:
+         """
+-        g_tt = -(1 - r_s r / Σ) × A_SSZ(r)
+-        
+-        Time-time component. Negative always.
+-        g_tt = 0 defines ergosphere boundary.
++        QUARANTINED legacy g_tt = -(1 - r_s r / Σ) × A_coeff(r, θ).
++        Triple-counts Newtonian gravity at a=0. Raises AssertionError unless opted in.
+         """
++        self._require_legacy_opt_in("g_tt")
+         Sig = self.Sigma(r, theta)
+         A = self.A_coeff(r, theta)
+         
+@@ -162,11 +186,10 @@ class KerrSSZMetric:
+     
+     def g_rr(self, r: float, theta: float) -> float:
+         """
+-        g_rr = Σ / Δ × B_SSZ(r)
+-        
+-        Radial component. Positive.
+-        Diverges at horizons (Δ=0).
++        QUARANTINED legacy g_rr = (Σ / Δ) × (1 / A_coeff(r, θ)).
++        Produces double pole in Δ at a=0. Raises AssertionError unless opted in.
+         """
++        self._require_legacy_opt_in("g_rr")
+         Sig = self.Sigma(r, theta)
+         Dlt = self.Delta(r)
+         
+diff --git a/src/ssz_metric_pure/metric_kerr_ssz_kerr_by_ki.py b/src/ssz_metric_pure/metric_kerr_ssz_kerr_by_ki.py
+index 421812c..39f8bf6 100644
+--- a/src/ssz_metric_pure/metric_kerr_ssz_kerr_by_ki.py
++++ b/src/ssz_metric_pure/metric_kerr_ssz_kerr_by_ki.py
+@@ -1,375 +1,12 @@
+-#!/usr/bin/env python3
+-# -*- coding: utf-8 -*-
+-"""
+-SSZ Metric Pure - SSZ-Kerr Rotating Metric
+-
+-Pure SSZ rotating (Kerr-like) metric with frame dragging.
+-
+-Line Element (Boyer-Lindquist-like coordinates):
+-    ds² = -A(r,θ)dt² + B(r,θ)dr² + C(r,θ)dθ² + D(r,θ)dφ² + 2E(r,θ)dt dφ
+-
+-where E(r,θ) ≠ 0 → frame dragging!
+-
+-Key Features:
+-- Ergosphere: r_ergo(θ) where g_tt = 0
+-- Inner/outer horizons: r_± where g_rr diverges
+-- Frame-dragging frequency: ω(r,θ)
+-- ISCO, photon sphere for rotating case
+-
+-Sources:
+-- ssz-metric-final: Pure SSZ rotating formulas
+-- GR-Kerr: Standard Kerr metric (for validation ONLY)
++"""Compatibility imports for the former duplicate Kerr implementation.
+ 
+ © 2025 Carmen Wrede & Lino Casu
+ Licensed under the ANTI-CAPITALIST SOFTWARE LICENSE v1.4
+-"""
+-import numpy as np
+-from typing import Tuple, Optional
+-from dataclasses import dataclass
+-
+-from .params import KerrSSZParams, G_SI, C_SI
+-from .segmentation import segment_density_N, XI_MAX
+-
+-
+-@dataclass
+-class KerrMetricComponents:
+-    """Container for Kerr metric components."""
+-    g_tt: float
+-    g_rr: float
+-    g_thth: float
+-    g_phph: float
+-    g_tph: float  # Off-diagonal (frame dragging!)
+-    A: float  # -g_tt coefficient
+-    B: float  # g_rr coefficient
+-    E: float  # g_tφ coefficient
+ 
++The original module duplicated a legacy metric that triple-counts terms
++even at zero spin. Keep both historical class names, with precisely the
++same explicit forensic opt-in as the maintained implementation.
++"""
++from .metric_kerr_ssz import KerrMetricComponents, KerrSSZMetric
+ 
+-class KerrSSZMetric:
+-    """
+-    Pure SSZ rotating metric (SSZ-Kerr).
+-    
+-    Philosophy:
+-        100% PURE SSZ with rotation parameter.
+-        Standard Kerr used ONLY for limit validation.
+-    
+-    Usage:
+-        >>> from ssz_metric_pure import KerrSSZParams
+-        >>> params = KerrSSZParams(mass=1e30, spin=0.9)
+-        >>> kerr = KerrSSZMetric(params)
+-        >>> r_plus, r_minus = kerr.horizons()
+-        >>> print(f"Outer horizon: {r_plus/kerr.r_s:.3f} r_s")
+-    
+-    Coordinates:
+-        - (t, r, θ, φ) in Boyer-Lindquist-like system
+-        - θ=0: North pole, θ=π/2: Equator, θ=π: South pole
+-        - φ: Azimuthal angle (0 to 2π)
+-    """
+-    
+-    def __init__(self, params: KerrSSZParams):
+-        """
+-        Initialize SSZ-Kerr metric.
+-        
+-        Args:
+-            params: Kerr-SSZ parameters (mass, spin, constants)
+-        
+-        Raises:
+-            ValueError: If spin exceeds extremal limit
+-        """
+-        if params.M <= 0:
+-            raise ValueError(f"Mass must be positive, got {params.M}")
+-        
+-        self.params = params
+-        self.M = params.M
+-        self.a = params.a  # Spin parameter
+-        self.a_hat = params.a_hat  # Dimensionless â = a/M
+-        self.r_s = params.r_s
+-        self.r_phi = params.r_phi
+-        self.varphi = params.varphi
+-        
+-        # Geometric units for convenience
+-        if params.dimensionless:
+-            self.M_geom = self.M
+-            self.a_geom = self.a
+-        else:
+-            self.M_geom = G_SI * self.M / (C_SI ** 2)
+-            self.a_geom = self.a
+-    
+-    # ========================================================================
+-    # AUXILIARY FUNCTIONS (Boyer-Lindquist-like)
+-    # ========================================================================
+-    
+-    def Sigma(self, r: float, theta: float) -> float:
+-        """
+-        Σ(r,θ) = r² + a² cos²θ
+-        
+-        This is the standard Kerr auxiliary function.
+-        """
+-        return r * r + self.a_geom ** 2 * np.cos(theta) ** 2
+-    
+-    def Delta(self, r: float) -> float:
+-        """
+-        Δ(r) = r² - r_s r + a²
+-        
+-        Standard Kerr Delta function.
+-        Zeros of Δ(r) = horizons.
+-        """
+-        return r * r - self.r_s * r + self.a_geom ** 2
+-    
+-    def A_coeff(self, r: float, theta: float) -> float:
+-        """
+-        A(r,θ) for rotating SSZ metric.
+-        
+-        Hybrid approach:
+-            A_static(r) × [Δ(r) / (r² + a²)]
+-        
+-        This combines SSZ radial structure with Kerr rotation.
+-        """
+-        # Static SSZ part
+-        N = segment_density_N(r, self.r_s, self.varphi, N_max=XI_MAX)
+-        D_ssz = 1.0 / (1.0 + N)
+-        A_static = D_ssz * D_ssz
+-        
+-        # Kerr rotation factor
+-        Sig = self.Sigma(r, theta)
+-        Dlt = self.Delta(r)
+-        
+-        # Avoid division by zero
+-        denom = r * r + self.a_geom ** 2
+-        if denom < 1e-30:
+-            denom = 1e-30
+-        
+-        rotation_factor = Dlt / denom
+-        
+-        return A_static * rotation_factor
+-    
+-    # ========================================================================
+-    # METRIC COMPONENTS
+-    # ========================================================================
+-    
+-    def g_tt(self, r: float, theta: float) -> float:
+-        """
+-        g_tt = -(1 - r_s r / Σ) × A_SSZ(r)
+-        
+-        Time-time component. Negative always.
+-        g_tt = 0 defines ergosphere boundary.
+-        """
+-        Sig = self.Sigma(r, theta)
+-        A = self.A_coeff(r, theta)
+-        
+-        factor = 1.0 - self.r_s * r / max(Sig, 1e-30)
+-        
+-        return -A * factor
+-    
+-    def g_rr(self, r: float, theta: float) -> float:
+-        """
+-        g_rr = Σ / Δ × B_SSZ(r)
+-        
+-        Radial component. Positive.
+-        Diverges at horizons (Δ=0).
+-        """
+-        Sig = self.Sigma(r, theta)
+-        Dlt = self.Delta(r)
+-        
+-        # SSZ radial modification
+-        A = self.A_coeff(r, theta)
+-        B_ssz = 1.0 / max(A, 1e-16)
+-        
+-        return Sig / max(abs(Dlt), 1e-16) * B_ssz
+-    
+-    def g_thth(self, r: float, theta: float) -> float:
+-        """
+-        g_θθ = Σ
+-        
+-        Angular theta component.
+-        """
+-        return self.Sigma(r, theta)
+-    
+-    def g_phph(self, r: float, theta: float) -> float:
+-        """
+-        g_φφ = (r² + a² + r_s r a² sin²θ/Σ) × sin²θ
+-        
+-        Angular phi component.
+-        """
+-        Sig = self.Sigma(r, theta)
+-        sin_th = np.sin(theta)
+-        
+-        term1 = r * r + self.a_geom ** 2
+-        term2 = self.r_s * r * self.a_geom ** 2 * sin_th ** 2 / max(Sig, 1e-30)
+-        
+-        return (term1 + term2) * sin_th ** 2
+-    
+-    def g_tph(self, r: float, theta: float) -> float:
+-        """
+-        g_tφ = -r_s r a sin²θ / Σ
+-        
+-        Off-diagonal component (FRAME DRAGGING!).
+-        Non-zero only for rotating (a≠0) case.
+-        """
+-        if abs(self.a_geom) < 1e-30:
+-            return 0.0
+-        
+-        Sig = self.Sigma(r, theta)
+-        sin_th = np.sin(theta)
+-        
+-        return -self.r_s * r * self.a_geom * sin_th ** 2 / max(Sig, 1e-30)
+-    
+-    def metric_tensor(self, r: float, theta: float) -> KerrMetricComponents:
+-        """
+-        Compute all Kerr-SSZ metric components at (r, θ).
+-        
+-        Returns:
+-            KerrMetricComponents with all g_μν
+-        """
+-        g_tt_val = self.g_tt(r, theta)
+-        g_rr_val = self.g_rr(r, theta)
+-        g_thth_val = self.g_thth(r, theta)
+-        g_phph_val = self.g_phph(r, theta)
+-        g_tph_val = self.g_tph(r, theta)
+-        
+-        return KerrMetricComponents(
+-            g_tt=g_tt_val,
+-            g_rr=g_rr_val,
+-            g_thth=g_thth_val,
+-            g_phph=g_phph_val,
+-            g_tph=g_tph_val,
+-            A=-g_tt_val,
+-            B=g_rr_val,
+-            E=g_tph_val
+-        )
+-    
+-    # ========================================================================
+-    # HORIZONS & ERGOSPHERE
+-    # ========================================================================
+-    
+-    def horizons(self) -> Tuple[float, float]:
+-        """
+-        Compute inner (r_-) and outer (r_+) horizon radii.
+-        
+-        Horizons occur where Δ(r) = 0:
+-            r² - r_s r + a² = 0
+-        
+-        Solution:
+-            r_± = (r_s ± √(r_s² - 4a²)) / 2
+-        
+-        Returns:
+-            (r_plus, r_minus) in meters
+-        
+-        Special Cases:
+-            - a = 0: r_+ = r_s, r_- = 0 (Schwarzschild)
+-            - a = r_s/2: r_+ = r_-, extremal
+-            - a > r_s/2: No real horizons (naked singularity - unphysical!)
+-        """
+-        discriminant = self.r_s ** 2 - 4.0 * self.a_geom ** 2
+-        
+-        if discriminant < 0:
+-            # Naked singularity (unphysical for SSZ)
+-            return (np.nan, np.nan)
+-        
+-        sqrt_disc = np.sqrt(discriminant)
+-        
+-        r_plus = (self.r_s + sqrt_disc) / 2.0
+-        r_minus = (self.r_s - sqrt_disc) / 2.0
+-        
+-        return (r_plus, r_minus)
+-    
+-    def ergosphere_radius(self, theta: float) -> float:
+-        """
+-        Ergosphere boundary where g_tt = 0.
+-        
+-        At ergosphere:
+-            r_ergo(θ) = r_s/2 + √((r_s/2)² - a² cos²θ)
+-        
+-        Args:
+-            theta: Polar angle [radians]
+-        
+-        Returns:
+-            Ergosphere radius at angle θ [m]
+-        
+-        Physics:
+-            Inside ergosphere: All objects must co-rotate!
+-            "Frame dragging" becomes mandatory.
+-        """
+-        cos_th = np.cos(theta)
+-        
+-        term1 = self.r_s / 2.0
+-        term2_sq = (self.r_s / 2.0) ** 2 - self.a_geom ** 2 * cos_th ** 2
+-        
+-        if term2_sq < 0:
+-            return np.nan
+-        
+-        term2 = np.sqrt(term2_sq)
+-        
+-        return term1 + term2
+-    
+-    def frame_drag_frequency(self, r: float, theta: float) -> float:
+-        """
+-        Frame-dragging angular velocity ω(r,θ).
+-        
+-        Formula:
+-            ω = -g_tφ / g_φφ
+-        
+-        Units: [rad/s]
+-        
+-        Physics:
+-            ω = angular velocity of "locally non-rotating frame" (LNRF)
+-            Zero Angular Momentum Observer (ZAMO) rotates at ω.
+-        
+-        Returns:
+-            Frame-drag frequency [rad/s]
+-        """
+-        g_tph_val = self.g_tph(r, theta)
+-        g_phph_val = self.g_phph(r, theta)
+-        
+-        if abs(g_phph_val) < 1e-30:
+-            return 0.0
+-        
+-        omega = -g_tph_val / g_phph_val
+-        
+-        return omega
+-    
+-    # ========================================================================
+-    # PHYSICAL OBSERVABLES
+-    # ========================================================================
+-    
+-    def redshift(self, r: float, theta: float = np.pi/2) -> float:
+-        """
+-        Gravitational redshift z for static observer.
+-        
+-        Formula:
+-            z = 1/√(-g_tt) - 1
+-        
+-        Args:
+-            r: Radius [m]
+-            theta: Polar angle (default: equator)
+-        
+-        Returns:
+-            Redshift z (dimensionless)
+-        """
+-        g_tt_val = self.g_tt(r, theta)
+-        
+-        if g_tt_val >= 0:
+-            # Inside ergosphere or unphysical
+-            return np.inf
+-        
+-        sqrt_g_tt = np.sqrt(-g_tt_val)
+-        return 1.0 / sqrt_g_tt - 1.0
+-    
+-    def is_extremal(self, tol: float = 1e-6) -> bool:
+-        """
+-        Check if black hole is extremal (r_+ = r_-).
+-        
+-        Extremal condition: a = r_s / 2 (or â = 1 in geometric units)
+-        
+-        Returns:
+-            True if extremal within tolerance
+-        """
+-        r_plus, r_minus = self.horizons()
+-        
+-        if np.isnan(r_plus):
+-            return False
+-        
+-        return abs(r_plus - r_minus) < tol
+-    
+-    def __repr__(self):
+-        return (f"KerrSSZMetric(M={self.M:.3e} kg, a={self.a:.3e}, "
+-                f"â={self.a_hat:.3f}, r_s={self.r_s:.3e} m)")
++__all__ = ["KerrMetricComponents", "KerrSSZMetric"]
+diff --git a/src/ssz_metric_pure/metric_static.py b/src/ssz_metric_pure/metric_static.py
+index 61c786b..6fc993a 100644
+--- a/src/ssz_metric_pure/metric_static.py
++++ b/src/ssz_metric_pure/metric_static.py
+@@ -86,70 +86,71 @@ class StaticSSZMetric:
+     def A_coefficient(self, r: float, method: str = 'saturation') -> float:
+         """
+         Metric coefficient A(r) = -g_tt.
+-        
+-        Pure SSZ Formula (CORRECTED - saturation based):
++
++        Pure SSZ Formula (canonical decay-form segment density):
+             A(r) = [1 / (1 + N(r))]²
+-        
++
+         where N(r) = N_max × (1 - exp(-φ × r_s / r))
+-        
+-        Properties:
+-        - A(0) = 1.0 (flat spacetime at center!) ✓
+-        - A(r_s) ≈ 0.16 (finite at Schwarzschild radius)
+-        - A(∞) → (1/(1+N_max))² (bounded)
++
++        Properties (for method='saturation'):
++        - A(0+) = 1 / (1 + N_max)² (0.25 for N_max = 1; finite, NOT flat 1.0;
++          note that finite A(0+) alone does not rule out curvature singularities)
++        - A(r_s) = 1 / (1 + N_max*(1 - exp(-φ)))² (≈ 0.308 for N_max = 1)
++        - A(∞) → 1.0 (asymptotically flat)
+         - 0 < A(r) ≤ 1 always
+-        
++
+         Args:
+             r: Radius [m]
+             method: 'saturation' (N-based, default) or 'phi_series' (PN expansion)
+-        
++
+         Returns:
+             Metric coefficient A(r)
+-        
++
+         Physics:
+             A(r) = (proper time / coordinate time)²
+             Redshift: z = 1/√A - 1
+         """
+-        if r <= 0:
+-            # At center: N(0) = 0 → A(0) = 1.0 (FLAT!)
+-            return 1.0
+-        
+         if method == 'saturation':
+-            # Use N(r) saturation (CORRECT for flat center!)
+-            from .segmentation import segment_density_N, XI_MAX
++            # Consistent right-hand limit at r <= 0: N(0+) = N_max -> A(0+) = 1/(1+N_max)^2
++            if r <= 0:
++                return 1.0 / (1.0 + XI_MAX) ** 2
++            from .segmentation import segment_density_N
+             N = segment_density_N(r, self.r_s, self.varphi, N_max=XI_MAX)
+             D = 1.0 / (1.0 + N)
+             A = D * D
+-        
++
+         elif method == 'phi_series':
++            if r <= 0:
++                raise ValueError("phi_series method is weak-field only and undefined for r <= 0")
+             # φ-series Post-Newtonian expansion
+             A = self._A_phi_series(r)
+-        
++
+         else:
+             raise ValueError(f"Unknown method: {method}")
+-        
++
+         # Ensure positive (should be automatic, but safety check)
+         return max(A, 1e-16)
+     
+     def B_coefficient(self, r: float, method: str = 'saturation') -> float:
+         """
+         Radial metric coefficient B(r) = g_rr.
+-        
++
+         Pure SSZ Formula:
+             B(r) = 1 / A(r)
+-        
++
+         This choice ensures:
+         - det(g) = -r⁴ sin²θ (standard volume element)
+         - Proper radial distance: ds² = B(r) dr²
+-        
++
+         Args:
+             r: Radius [m]
+             method: Same as A_coefficient
+-        
++
+         Returns:
+             B(r) = 1/A(r)
+-        
+-        Properties:
+-        - B(0) = 1.0 (flat at center)
++
++        Properties (for method='saturation'):
++        - B(0+) = (1 + N_max)² (4.0 for N_max = 1; finite, NOT flat 1.0)
+         - B(∞) → 1.0 (asymptotically flat)
+         - B(r) ≥ 1 always (space expansion)
+         """
+diff --git a/src/ssz_metric_pure/segmentation.py b/src/ssz_metric_pure/segmentation.py
+index 29a36c6..1f72fb0 100644
+--- a/src/ssz_metric_pure/segmentation.py
++++ b/src/ssz_metric_pure/segmentation.py
+@@ -109,34 +109,29 @@ def segment_density_N(
+     N_max: float = XI_MAX
+ ) -> ArrayLike:
+     """
+-    Alternative notation: N(r) = N_max × (1 - exp(-φ·r_s / r))
+-    
+-    This is the SATURATION form used in ssz-full-metric.
+-    
++    Canonical SSZ segment density profile: N(r) = N_max × (1 - exp(-φ·r_s / r)).
++
+     Formula:
+         N(r) = N_max × (1 - exp(-φ × r_s / r))
+-    
++
+     Properties:
+-    - N(0) = 0 (no segments at center)
+-    - N(∞) → N_max (complete saturation far away)
+-    - Smooth monotonic increase
+-    
++    - N(0+) → N_max (saturated at center; finite, NOT flat and NOT proven curvature-regular)
++    - N(∞) → 0 (asymptotically flat far away)
++    - Smooth monotonic decrease with increasing r
++
+     Args:
+         r: Radius [m]
+         r_s: Schwarzschild radius [m]
+         varphi: φ-parameter
+         N_max: Maximum segment density
+-    
++
+     Returns:
+-        Segment count N(r) ∈ [0, N_max]
+-    
++        Segment density N(r) ∈ [0, N_max]
++
+     Note:
+-        This is complementary to Ξ(r):
+-        - Ξ(r) → max near center, → 0 far away
+-        - N(r) → 0 near center, → max far away
+-        
+-        Use Ξ(r) for metric coefficient A(r).
+-        Use N(r) for segment counting/visualization.
++        This matches the canonical decay-form Ξ(r) = 1 - exp(-φ·r_s / r)
++        (scaled by N_max). The earlier inverted docstring (N(0)=0, N(∞)=N_max)
++        was a stale artifact from the pre-2026-10-13 r/r_s inversion bug.
+     """
+     r = np.asarray(r, dtype=float)
+     r_safe = np.maximum(r, 0.0)
+@@ -169,37 +164,32 @@ def time_dilation_SSZ(
+ ) -> ArrayLike:
+     """
+     SSZ time dilation factor D_SSZ(r).
+-    
+-    Formula (using Ξ):
++
++    Formula (using Ξ or N):
+         D_SSZ(r) = 1 / (1 + Ξ(r))
+-    
+-    Properties:
+-    - D_SSZ(0) = 1.0 (flat spacetime at center!)
+-    - D_SSZ(r_s) ≈ 0.16 (finite at horizon)
++
++    Properties (canonical decay profile, method='N'):
++    - D_SSZ(0+) = 1 / (1 + N_max) (finite, NOT 1.0 flat spacetime; does not by itself rule out curvature singularities)
++    - D_SSZ(r_s) = 1 / (1 + N_max*(1 - exp(-φ))) (≈ 0.555 for N_max = 1)
++    - D_SSZ(∞) → 1.0 (asymptotically flat)
+     - 0 < D_SSZ(r) ≤ 1 always
+-    
++
+     Args:
+         r: Radius [m]
+         r_s: Schwarzschild radius [m]
+         varphi: φ-parameter
+-        method: 'xi' (Ξ-based) or 'N' (N-based)
+-    
++        method: 'xi' (deprecated segment_density_xi) or 'N' (canonical segment_density_N)
++
+     Returns:
+         Time dilation factor
+-    
+-    Physics:
+-        Time at infinity / Time at r = 1 / D_SSZ(r)
+-        
+-        NO SINGULARITY: D_SSZ(0) = 1.0 finite!
+     """
+     if method == 'xi':
+         Xi = segment_density_xi(r, r_s, varphi)
+         D = 1.0 / (1.0 + Xi)
+     else:
+-        # Alternative using N(r) - less common
+-        N = segment_density_N(r, r_s, varphi)
+-        D = 1.0 / (1.0 + N / N_max)
+-    
++        N = segment_density_N(r, r_s, varphi, N_max=XI_MAX)
++        D = 1.0 / (1.0 + N / XI_MAX)
++
+     return D
+ 
+ 
+diff --git a/tests/test_grand_audit_regressions.py b/tests/test_grand_audit_regressions.py
+new file mode 100644
+index 0000000..6522650
+--- /dev/null
++++ b/tests/test_grand_audit_regressions.py
+@@ -0,0 +1,105 @@
++#!/usr/bin/env python3
++"""Grand Audit regression & mutation tests for ssz-metric-pure."""
++
++import inspect
++import numpy as np
++import pytest
++
++from ssz_metric_pure import SSZParams, KerrSSZParams, M_SUN
++from ssz_metric_pure.segmentation import segment_density_N, time_dilation_SSZ, PHI, XI_MAX
++from ssz_metric_pure.metric_static import StaticSSZMetric
++from ssz_metric_pure.metric_kerr_ssz import KerrSSZMetric
++from ssz_metric_pure.calibration_2pn import SSZCalibration
++
++
++def test_segment_density_N_asymptotics_and_docstring():
++    r_s = 1.0
++    n_near = float(segment_density_N(1e-6 * r_s, r_s))
++    n_far = float(segment_density_N(1e6 * r_s, r_s))
++    assert np.isclose(n_near, XI_MAX, rtol=1e-6)
++    assert n_far < 1e-5
++    # Monotonically decreasing with r
++    radii = np.array([0.5, 1.0, 2.0, 10.0, 100.0]) * r_s
++    vals = segment_density_N(radii, r_s)
++    assert np.all(np.diff(vals) < 0)
++
++    # Mutation guard against inverted formula exp(-phi * r/r_s)
++    n_inverted_far = XI_MAX * (1.0 - np.exp(-PHI * 1e6))
++    assert n_inverted_far > 0.99 and n_far < 1e-5
++
++    doc = inspect.getdoc(segment_density_N)
++    assert "N(0+) → N_max" in doc
++    assert "N(∞) → 0" in doc
++    assert "N(0) = 0" not in doc
++
++
++def test_time_dilation_N_method_works_and_asymptotic_flat():
++    d_near = float(time_dilation_SSZ(1e-6, 1.0, method="N"))
++    d_far = float(time_dilation_SSZ(1e6, 1.0, method="N"))
++    assert np.isclose(d_near, 0.5, atol=1e-6)
++    assert np.isclose(d_far, 1.0, atol=1e-5)
++
++
++def test_static_metric_A_zero_continuous_with_limit():
++    metric = StaticSSZMetric(SSZParams(mass=M_SUN))
++    a_zero = metric.A_coefficient(0.0)
++    a_limit = metric.A_coefficient(1e-30 * metric.r_s)
++    expected = 1.0 / (1.0 + XI_MAX) ** 2
++    assert np.isclose(a_zero, expected, rtol=1e-12)
++    assert np.isclose(a_limit, expected, rtol=1e-6)
++    # Old buggy branch returned 1.0 at r <= 0
++    assert abs(a_zero - 1.0) > 0.5
++
++    doc = inspect.getdoc(metric.A_coefficient)
++    assert "A(0+) = 1 / (1 + N_max)²" in doc
++    assert "A(∞) → 1.0" in doc
++    assert "A(0) = 1.0" not in doc
++
++
++def test_kerr_quarantine_and_mutation():
++    kerr = KerrSSZMetric(KerrSSZParams(mass=M_SUN, spin=0.0))
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        kerr.g_tt(10.0 * kerr.r_s, np.pi / 2)
++
++    kerr_legacy = KerrSSZMetric(KerrSSZParams(mass=M_SUN, spin=0.0), allow_legacy_unphysical=True)
++    r = 1000.0 * kerr_legacy.r_s
++    with pytest.warns(DeprecationWarning):
++        g_tt = kerr_legacy.g_tt(r, np.pi / 2)
++    with pytest.warns(DeprecationWarning):
++        g_rr = kerr_legacy.g_rr(r, np.pi / 2)
++    # Verify exact triple-counting factor: 1 + g_tt ~ 2*(1 + XI_MAX*PHI)*(r_s/r)
++    u_schw = kerr_legacy.r_s / r
++    assert np.isclose((1.0 + g_tt) / u_schw, 2.0 * (1.0 + XI_MAX * PHI), rtol=0.01)
++    assert g_rr > 1.0 + 3.0 * u_schw
++
++
++def test_calibration_2pn_coordinate_system_beta():
++    cal_iso = SSZCalibration(M_SUN, mode="2pn", coord_system="isotropic")
++    cal_areal = SSZCalibration(M_SUN, mode="2pn", coord_system="areal")
++    assert cal_iso.effective_ppn_beta() == 1.0
++    assert cal_areal.effective_ppn_beta() == 2.0
++
++    # Numerical check: g_TT = -c^2*(1 - 2U + 2U^2 + O(U^3))
++    r = 1e3 * cal_iso.r_g
++    U = cal_iso.G * cal_iso.M / (r * cal_iso.c ** 2)
++    g_tt_norm = -cal_iso.metric_components(r)["g_TT"] / cal_iso.c ** 2
++    assert np.isclose(g_tt_norm, 1.0 - 2.0 * U + 2.0 * U ** 2, rtol=0.0, atol=10.0 * U ** 3)
++
++    # Schwarzschild isotropic g_rr is 1 + 2w + 1.5w^2 (NOT 1 + 2w + 2w^2)
++    gr_iso = cal_iso.gr_schwarzschild_2pn(r)
++    assert np.isclose(gr_iso["g_rr"], 1.0 + 2.0 * U + 1.5 * U ** 2, rtol=1e-15)
++    # Mutation check: old buggy coefficient 2.0*U^2 fails tolerance relative to U^2
++    assert abs(gr_iso["g_rr"] - (1.0 + 2.0 * U + 2.0 * U ** 2)) / (U ** 2) == pytest.approx(0.5, rel=1e-6)
++
++    # Areal Schwarzschild g_TT = -c^2*(1 - 2u), g_rr = 1 + 2u + 4u^2
++    gr_areal = cal_areal.gr_schwarzschild_2pn(r)
++    assert np.isclose(-gr_areal["g_TT"] / cal_areal.c ** 2, 1.0 - 2.0 * U, rtol=1e-15)
++    assert np.isclose(gr_areal["g_rr"], 1.0 + 2.0 * U + 4.0 * U ** 2, rtol=1e-15)
++
++
++def test_historical_kerr_path_preserves_quarantine():
++    from ssz_metric_pure.metric_kerr_ssz_kerr_by_ki import KerrSSZMetric as OldPath
++    assert OldPath is KerrSSZMetric
++    metric = OldPath(KerrSSZParams(mass=M_SUN, spin=0.0))
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        metric.g_rr(10 * metric.r_s, np.pi / 2)
+diff --git a/tests/test_metric_kerr.py b/tests/test_metric_kerr.py
+index abaeb94..0f78b66 100644
+--- a/tests/test_metric_kerr.py
++++ b/tests/test_metric_kerr.py
+@@ -86,37 +86,33 @@ def test_schwarzschild_limit_horizons(kerr_schwarzschild):
+     assert abs(r_minus) < 1e-6, "r_- = 0 for â=0"
+ 
+ 
+-def test_metric_components_finite(kerr_moderate):
+-    """All metric components finite outside horizon."""
++def test_metric_components_quarantined_by_default(kerr_moderate):
++    """Quarantined metric methods must raise AssertionError unless opted in."""
+     r_test = 5.0 * kerr_moderate.r_s
+     theta = np.pi / 4
+-    
+-    comp = kerr_moderate.metric_tensor(r_test, theta)
+-    
+-    assert np.isfinite(comp.g_tt), "g_tt must be finite"
+-    assert np.isfinite(comp.g_rr), "g_rr must be finite"
+-    assert np.isfinite(comp.g_thth), "g_θθ must be finite"
+-    assert np.isfinite(comp.g_phph), "g_φφ must be finite"
+-    assert np.isfinite(comp.g_tph), "g_tφ must be finite"
+ 
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        kerr_moderate.A_coeff(r_test, theta)
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        kerr_moderate.g_tt(r_test, theta)
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        kerr_moderate.g_rr(r_test, theta)
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        kerr_moderate.metric_tensor(r_test, theta)
++    with pytest.raises(AssertionError, match="QUARANTINED"):
++        kerr_moderate.redshift(r_test)
+ 
+-def test_g_tt_negative_outside_ergosphere(kerr_moderate):
+-    """g_tt < 0 outside ergosphere (time-like allowed)."""
+-    r_far = 10.0 * kerr_moderate.r_s
+-    theta = np.pi / 2
+-    
+-    g_tt = kerr_moderate.g_tt(r_far, theta)
+-    
+-    assert g_tt < 0, "g_tt must be negative outside ergosphere"
+ 
+-
+-def test_redshift_positive(kerr_moderate):
+-    """Gravitational redshift z > 0."""
+-    r_test = 5.0 * kerr_moderate.r_s
+-    z = kerr_moderate.redshift(r_test)
+-    
+-    assert z > 0, "Redshift must be positive"
+-    assert np.isfinite(z), "Redshift must be finite"
++def test_legacy_opt_in_reproduces_triple_counting_bug():
++    """Mutation/replay test: opted-in legacy a=0 metric violates Schwarzschild 1PN limit."""
++    params = KerrSSZParams(mass=M_SUN, spin=0.0)
++    kerr_legacy = KerrSSZMetric(params, allow_legacy_unphysical=True)
++    r_far = 1000.0 * kerr_legacy.r_s
++    with pytest.warns(DeprecationWarning, match="triple-counting"):
++        g_tt_legacy = kerr_legacy.g_tt(r_far, np.pi / 2)
++    g_tt_schw = -(1.0 - kerr_legacy.r_s / r_far)
++    # Exact weak-field slope error: -(1 - 2*(1 + N_max*phi)*r_s/r), ~5.236x instead of 1x
++    assert abs((1.0 + g_tt_legacy) / (1.0 + g_tt_schw)) > 2.5
+ 
+ 
+ def test_fast_rotation_still_has_horizons(kerr_fast):

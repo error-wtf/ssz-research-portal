@@ -1,0 +1,4657 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T02:35:03.843160+00:00",
+  "source_blind_comparison": "/home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/SSZ_GR_BLIND_COMPARISON.json",
+  "source_theory_constants": "V32-V36_VERIFIED_FALLBACK (theory/V37_THEORY_RESULTS.json not yet present)",
+  "rho_sweep": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "cluster_definitions": {
+    "EHT_SGRA_2017": [
+      "EHT_SGRA_SHADOW_DELTA_VLTI_2022",
+      "EHT_SGRA_SHADOW_DELTA_KECK_2022"
+    ],
+    "S2_REDSHIFT": [
+      "S2_PERICENTER_REDSHIFT_GRAVITY_2018",
+      "S2_PERICENTER_REDSHIFT_KECK_2019"
+    ],
+    "note": "Non-conditional scope has 8 observations in 7 clusters; incl. conditional scope has 10 observations in 8 clusters. EHT_M87_SHADOW_DIAMETER_2019 is excluded from headline due to circular EHT Paper I mass prior."
+  },
+  "naive_unclustered_reference_check": {
+    "GR_SCHWARZSCHILD_1PN": {
+      "noncond_chi2_orig": 3.7395747088578184,
+      "incl_cond_chi2_orig": 4.706983484207499
+    },
+    "SSZ_M1_V32_V36": {
+      "noncond_chi2_orig": 3.7395726987011515,
+      "incl_cond_chi2_orig": 3.8330316213328928
+    },
+    "SSZ_HISTORICAL_AREAL": {
+      "noncond_chi2_orig": 1479343208.8161898,
+      "incl_cond_chi2_orig": 1479343208.8161898
+    }
+  },
+  "gls_sweep_results": {
+    "headline_non_conditional_7clusters_8obs": {
+      "models": {
+        "GR_SCHWARZSCHILD_1PN": [
+          {
+            "rho": 0.0,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.739574708857819,
+            "chi2_between_model_dependent": 3.732852019782189,
+            "chi2_within_prior_tension": 0.006722689075629562,
+            "reduced_chi2_gls_obs_k0": 0.46744683860722736,
+            "reduced_chi2_between_clusters_k0": 0.5332645742545984,
+            "logdet_2pi_cov": -55.461589743394974,
+            "neg2_lnL_full": -51.72201503453716,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8897142857142857,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.12191331815210815,
+                "z_score_cluster": 0.9046240062805413,
+                "chi2_cluster_between": 0.8183445927390568,
+                "chi2_cluster_within_tension": 0.006722689075629562,
+                "chi2_cluster_gls": 0.8250672818146864
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.25,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.579365283545061,
+            "chi2_between_model_dependent": 3.570402917729339,
+            "chi2_within_prior_tension": 0.008962365815722295,
+            "reduced_chi2_gls_obs_k0": 0.4474206604431326,
+            "reduced_chi2_between_clusters_k0": 0.5100575596756198,
+            "logdet_2pi_cov": -55.52612826453255,
+            "neg2_lnL_full": -51.946762980987494,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8896190994528318,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.1362939600998857,
+                "z_score_cluster": 0.8098737498438918,
+                "chi2_cluster_between": 0.6558954906862067,
+                "chi2_cluster_within_tension": 0.008962365815722295,
+                "chi2_cluster_gls": 0.664857856501929
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.5,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.476562359211706,
+            "chi2_between_model_dependent": 3.4631224678503707,
+            "chi2_within_prior_tension": 0.013439891361335166,
+            "reduced_chi2_gls_obs_k0": 0.43457029490146326,
+            "reduced_chi2_between_clusters_k0": 0.49473178112148153,
+            "logdet_2pi_cov": -55.74927181584676,
+            "neg2_lnL_full": -52.272709456635056,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8894288046171432,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.149282242286738,
+                "z_score_cluster": 0.7406855208570224,
+                "chi2_cluster_between": 0.5486150408072387,
+                "chi2_cluster_within_tension": 0.013439891361335166,
+                "chi2_cluster_gls": 0.5620549321685738
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.75,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.416857501974109,
+            "chi2_between_model_dependent": 3.389999639564459,
+            "chi2_within_prior_tension": 0.026857862409650102,
+            "reduced_chi2_gls_obs_k0": 0.42710718774676365,
+            "reduced_chi2_between_clusters_k0": 0.48428566279492274,
+            "logdet_2pi_cov": -56.28826831657945,
+            "neg2_lnL_full": -52.87141081460534,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8888585408475899,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16117749062730258,
+                "z_score_cluster": 0.6895594336395717,
+                "chi2_cluster_between": 0.47549221252132695,
+                "chi2_cluster_within_tension": 0.026857862409650102,
+                "chi2_cluster_gls": 0.502350074930977
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.9,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.4340881269158987,
+            "chi2_between_model_dependent": 3.3671073382714245,
+            "chi2_within_prior_tension": 0.0669807886444746,
+            "reduced_chi2_gls_obs_k0": 0.42926101586448734,
+            "reduced_chi2_between_clusters_k0": 0.48101533403877494,
+            "logdet_2pi_cov": -57.122320950216626,
+            "neg2_lnL_full": -53.68823282330073,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8871533164826099,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16773804144910268,
+                "z_score_cluster": 0.6727554616859622,
+                "chi2_cluster_between": 0.4525999112282922,
+                "chi2_cluster_within_tension": 0.0669807886444746,
+                "chi2_cluster_gls": 0.5195806998727668
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.95,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.513150757371338,
+            "chi2_between_model_dependent": 3.379731864234015,
+            "chi2_within_prior_tension": 0.13341889313732297,
+            "reduced_chi2_gls_obs_k0": 0.43914384467141726,
+            "reduced_chi2_between_clusters_k0": 0.48281883774771645,
+            "logdet_2pi_cov": -57.78949264437332,
+            "neg2_lnL_full": -54.27634188700198,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8843296970416638,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16958624086149635,
+                "z_score_cluster": 0.6820736303295144,
+                "chi2_cluster_between": 0.4652244371908831,
+                "chi2_cluster_within_tension": 0.13341889313732297,
+                "chi2_cluster_gls": 0.598643330328206
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          }
+        ],
+        "SSZ_M1_V32_V36": [
+          {
+            "rho": 0.0,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.739572698701152,
+            "chi2_between_model_dependent": 3.732850009625522,
+            "chi2_within_prior_tension": 0.006722689075629562,
+            "reduced_chi2_gls_obs_k0": 0.467446587337644,
+            "reduced_chi2_between_clusters_k0": 0.5332642870893604,
+            "logdet_2pi_cov": -55.461589743394974,
+            "neg2_lnL_full": -51.72201704469382,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8897142857142857,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.12191331815210815,
+                "z_score_cluster": 0.9046240062805413,
+                "chi2_cluster_between": 0.8183445927390568,
+                "chi2_cluster_within_tension": 0.006722689075629562,
+                "chi2_cluster_gls": 0.8250672818146864
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.25,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.579363273388394,
+            "chi2_between_model_dependent": 3.570400907572672,
+            "chi2_within_prior_tension": 0.008962365815722295,
+            "reduced_chi2_gls_obs_k0": 0.44742040917354925,
+            "reduced_chi2_between_clusters_k0": 0.5100572725103817,
+            "logdet_2pi_cov": -55.52612826453255,
+            "neg2_lnL_full": -51.94676499114416,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8896190994528318,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.1362939600998857,
+                "z_score_cluster": 0.8098737498438918,
+                "chi2_cluster_between": 0.6558954906862067,
+                "chi2_cluster_within_tension": 0.008962365815722295,
+                "chi2_cluster_gls": 0.664857856501929
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.5,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.476560349055039,
+            "chi2_between_model_dependent": 3.463120457693704,
+            "chi2_within_prior_tension": 0.013439891361335166,
+            "reduced_chi2_gls_obs_k0": 0.4345700436318799,
+            "reduced_chi2_between_clusters_k0": 0.4947314939562434,
+            "logdet_2pi_cov": -55.74927181584676,
+            "neg2_lnL_full": -52.27271146679172,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8894288046171432,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.149282242286738,
+                "z_score_cluster": 0.7406855208570224,
+                "chi2_cluster_between": 0.5486150408072387,
+                "chi2_cluster_within_tension": 0.013439891361335166,
+                "chi2_cluster_gls": 0.5620549321685738
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.75,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.4168554918174423,
+            "chi2_between_model_dependent": 3.3899976294077923,
+            "chi2_within_prior_tension": 0.026857862409650102,
+            "reduced_chi2_gls_obs_k0": 0.4271069364771803,
+            "reduced_chi2_between_clusters_k0": 0.4842853756296846,
+            "logdet_2pi_cov": -56.28826831657945,
+            "neg2_lnL_full": -52.871412824762004,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8888585408475899,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16117749062730258,
+                "z_score_cluster": 0.6895594336395717,
+                "chi2_cluster_between": 0.47549221252132695,
+                "chi2_cluster_within_tension": 0.026857862409650102,
+                "chi2_cluster_gls": 0.502350074930977
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.9,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.434086116759232,
+            "chi2_between_model_dependent": 3.3671053281147576,
+            "chi2_within_prior_tension": 0.0669807886444746,
+            "reduced_chi2_gls_obs_k0": 0.429260764594904,
+            "reduced_chi2_between_clusters_k0": 0.4810150468735368,
+            "logdet_2pi_cov": -57.122320950216626,
+            "neg2_lnL_full": -53.68823483345739,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8871533164826099,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16773804144910268,
+                "z_score_cluster": 0.6727554616859622,
+                "chi2_cluster_between": 0.4525999112282922,
+                "chi2_cluster_within_tension": 0.0669807886444746,
+                "chi2_cluster_gls": 0.5195806998727668
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.95,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 3.513148747214671,
+            "chi2_between_model_dependent": 3.379729854077348,
+            "chi2_within_prior_tension": 0.13341889313732297,
+            "reduced_chi2_gls_obs_k0": 0.4391435934018339,
+            "reduced_chi2_between_clusters_k0": 0.4828185505824783,
+            "logdet_2pi_cov": -57.78949264437332,
+            "neg2_lnL_full": -54.27634389715865,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8843296970416638,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16958624086149635,
+                "z_score_cluster": 0.6820736303295144,
+                "chi2_cluster_between": 0.4652244371908831,
+                "chi2_cluster_within_tension": 0.13341889313732297,
+                "chi2_cluster_gls": 0.598643330328206
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          }
+        ],
+        "SSZ_HISTORICAL_AREAL": [
+          {
+            "rho": 0.0,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 1479343208.816189,
+            "chi2_between_model_dependent": 1479343208.8094609,
+            "chi2_within_prior_tension": 0.0067283306179648505,
+            "reduced_chi2_gls_obs_k0": 184917901.10202363,
+            "reduced_chi2_between_clusters_k0": 211334744.11563727,
+            "logdet_2pi_cov": -55.461589743394974,
+            "neg2_lnL_full": 1479343153.3545992,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 1.5,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 38462.23076923077,
+                "chi2_cluster_between": 1479343195.745562,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 1479343195.745562
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8897142857142857,
+                "pred_gls_mean": 0.9997513800140474,
+                "sigma_gls_mean": 0.12191331815210815,
+                "z_score_cluster": 0.9025846885938354,
+                "chi2_cluster_between": 0.814659120084031,
+                "chi2_cluster_within_tension": 0.0067283306179648505,
+                "chi2_cluster_gls": 0.8213874507019958
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 0.5,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -3.1578947368421058,
+                "chi2_cluster_between": 9.972299168975072,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 9.972299168975072
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 79.96922455046352,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8841239604369913,
+                "chi2_cluster_between": 0.7816751774187906,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.7816751774187906
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1413050973441,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8097824837759807,
+                "chi2_cluster_between": 0.6557476710303964,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6557476710303964
+              }
+            ]
+          },
+          {
+            "rho": 0.25,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 1479343208.6567163,
+            "chi2_between_model_dependent": 1479343208.6477463,
+            "chi2_within_prior_tension": 0.008969886848689379,
+            "reduced_chi2_gls_obs_k0": 184917901.08208954,
+            "reduced_chi2_between_clusters_k0": 211334744.0925352,
+            "logdet_2pi_cov": -55.52612826453255,
+            "neg2_lnL_full": 1479343153.130588,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 1.5,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 38462.23076923077,
+                "chi2_cluster_between": 1479343195.745562,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 1479343195.745562
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8896190994528318,
+                "pred_gls_mean": 0.999751419944848,
+                "sigma_gls_mean": 0.1362939600998857,
+                "z_score_cluster": 0.8080498975251986,
+                "chi2_cluster_between": 0.652944636890484,
+                "chi2_cluster_within_tension": 0.008969886848689379,
+                "chi2_cluster_gls": 0.6619145237391734
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 0.5,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -3.1578947368421058,
+                "chi2_cluster_between": 9.972299168975072,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 9.972299168975072
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 79.96922455046352,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8841239604369913,
+                "chi2_cluster_between": 0.7816751774187906,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.7816751774187906
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1413050973441,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8097824837759807,
+                "chi2_cluster_between": 0.6557476710303964,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6557476710303964
+              }
+            ]
+          },
+          {
+            "rho": 0.5,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 1479343208.5544047,
+            "chi2_between_model_dependent": 1479343208.5409536,
+            "chi2_within_prior_tension": 0.013451169841604438,
+            "reduced_chi2_gls_obs_k0": 184917901.0693006,
+            "reduced_chi2_between_clusters_k0": 211334744.0772791,
+            "logdet_2pi_cov": -55.74927181584676,
+            "neg2_lnL_full": 1479343152.8051329,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 1.5,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 38462.23076923077,
+                "chi2_cluster_between": 1479343195.745562,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 1479343195.745562
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8894288046171432,
+                "pred_gls_mean": 0.9997514997738588,
+                "sigma_gls_mean": 0.149282242286738,
+                "z_score_cluster": 0.739020887325702,
+                "chi2_cluster_between": 0.546151871903668,
+                "chi2_cluster_within_tension": 0.013451169841604438,
+                "chi2_cluster_gls": 0.5596030417452724
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 0.5,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -3.1578947368421058,
+                "chi2_cluster_between": 9.972299168975072,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 9.972299168975072
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 79.96922455046352,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8841239604369913,
+                "chi2_cluster_between": 0.7816751774187906,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.7816751774187906
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1413050973441,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8097824837759807,
+                "chi2_cluster_between": 0.6557476710303964,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6557476710303964
+              }
+            ]
+          },
+          {
+            "rho": 0.75,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 1479343208.4950523,
+            "chi2_between_model_dependent": 1479343208.468172,
+            "chi2_within_prior_tension": 0.026880400975113017,
+            "reduced_chi2_gls_obs_k0": 184917901.06188154,
+            "reduced_chi2_between_clusters_k0": 211334744.06688172,
+            "logdet_2pi_cov": -56.28826831657945,
+            "neg2_lnL_full": 1479343152.206784,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 1.5,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 38462.23076923077,
+                "chi2_cluster_between": 1479343195.745562,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 1479343195.745562
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8888585408475899,
+                "pred_gls_mean": 0.9997517390004912,
+                "sigma_gls_mean": 0.16117749062730258,
+                "z_score_cluster": 0.6880191379162509,
+                "chi2_cluster_between": 0.4733703341390211,
+                "chi2_cluster_within_tension": 0.026880400975113017,
+                "chi2_cluster_gls": 0.5002507351141341
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 0.5,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -3.1578947368421058,
+                "chi2_cluster_between": 9.972299168975072,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 9.972299168975072
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 79.96922455046352,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8841239604369913,
+                "chi2_cluster_between": 0.7816751774187906,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.7816751774187906
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1413050973441,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8097824837759807,
+                "chi2_cluster_between": 0.6557476710303964,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6557476710303964
+              }
+            ]
+          },
+          {
+            "rho": 0.9,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 1479343208.512455,
+            "chi2_between_model_dependent": 1479343208.4454181,
+            "chi2_within_prior_tension": 0.06703699754399872,
+            "reduced_chi2_gls_obs_k0": 184917901.06405687,
+            "reduced_chi2_between_clusters_k0": 211334744.06363115,
+            "logdet_2pi_cov": -57.122320950216626,
+            "neg2_lnL_full": 1479343151.390134,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 1.5,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 38462.23076923077,
+                "chi2_cluster_between": 1479343195.745562,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 1479343195.745562
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8871533164826099,
+                "pred_gls_mean": 0.9997524543450459,
+                "sigma_gls_mean": 0.16773804144910268,
+                "z_score_cluster": 0.671279674483396,
+                "chi2_cluster_between": 0.45061640137453407,
+                "chi2_cluster_within_tension": 0.06703699754399872,
+                "chi2_cluster_gls": 0.5176533989185328
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 0.5,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -3.1578947368421058,
+                "chi2_cluster_between": 9.972299168975072,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 9.972299168975072
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 79.96922455046352,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8841239604369913,
+                "chi2_cluster_between": 0.7816751774187906,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.7816751774187906
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1413050973441,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8097824837759807,
+                "chi2_cluster_between": 0.6557476710303964,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6557476710303964
+              }
+            ]
+          },
+          {
+            "rho": 0.95,
+            "n_obs": 8,
+            "n_clusters": 7,
+            "chi2_gls": 1479343208.5915773,
+            "chi2_between_model_dependent": 1479343208.4580467,
+            "chi2_within_prior_tension": 0.13353085552699878,
+            "reduced_chi2_gls_obs_k0": 184917901.07394716,
+            "reduced_chi2_between_clusters_k0": 211334744.06543523,
+            "logdet_2pi_cov": -57.78949264437332,
+            "neg2_lnL_full": 1479343150.8020847,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 1.5,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 38462.23076923077,
+                "chi2_cluster_between": 1479343195.745562,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 1479343195.745562
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8843296970416638,
+                "pred_gls_mean": 0.999753638858259,
+                "sigma_gls_mean": 0.16958624086149635,
+                "z_score_cluster": 0.6806209114032057,
+                "chi2_cluster_between": 0.46324482503933034,
+                "chi2_cluster_within_tension": 0.13353085552699878,
+                "chi2_cluster_gls": 0.5967756805663291
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 0.5,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -3.1578947368421058,
+                "chi2_cluster_between": 9.972299168975072,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 9.972299168975072
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 79.96922455046352,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8841239604369913,
+                "chi2_cluster_between": 0.7816751774187906,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.7816751774187906
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1413050973441,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8097824837759807,
+                "chi2_cluster_between": 0.6557476710303964,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6557476710303964
+              }
+            ]
+          }
+        ]
+      },
+      "delta_chi2_vs_GR": {
+        "SSZ_M1_V32_V36": [
+          {
+            "rho": 0.0,
+            "delta_chi2_gls_m_minus_gr": -2.0101566668984105e-06,
+            "delta_chi2_between_m_minus_gr": -2.0101566668984105e-06,
+            "within_tension_invariant_diff": 0.0
+          },
+          {
+            "rho": 0.25,
+            "delta_chi2_gls_m_minus_gr": -2.0101566668984105e-06,
+            "delta_chi2_between_m_minus_gr": -2.0101566668984105e-06,
+            "within_tension_invariant_diff": 0.0
+          },
+          {
+            "rho": 0.5,
+            "delta_chi2_gls_m_minus_gr": -2.0101566668984105e-06,
+            "delta_chi2_between_m_minus_gr": -2.0101566668984105e-06,
+            "within_tension_invariant_diff": 0.0
+          },
+          {
+            "rho": 0.75,
+            "delta_chi2_gls_m_minus_gr": -2.0101566668984105e-06,
+            "delta_chi2_between_m_minus_gr": -2.0101566668984105e-06,
+            "within_tension_invariant_diff": 0.0
+          },
+          {
+            "rho": 0.9,
+            "delta_chi2_gls_m_minus_gr": -2.0101566668984105e-06,
+            "delta_chi2_between_m_minus_gr": -2.0101566668984105e-06,
+            "within_tension_invariant_diff": 0.0
+          },
+          {
+            "rho": 0.95,
+            "delta_chi2_gls_m_minus_gr": -2.0101566668984105e-06,
+            "delta_chi2_between_m_minus_gr": -2.0101566668984105e-06,
+            "within_tension_invariant_diff": 0.0
+          }
+        ],
+        "SSZ_HISTORICAL_AREAL": [
+          {
+            "rho": 0.0,
+            "delta_chi2_gls_m_minus_gr": 1479343205.0766144,
+            "delta_chi2_between_m_minus_gr": 1479343205.076609,
+            "within_tension_invariant_diff": 5.641542335288463e-06
+          },
+          {
+            "rho": 0.25,
+            "delta_chi2_gls_m_minus_gr": 1479343205.077351,
+            "delta_chi2_between_m_minus_gr": 1479343205.0773435,
+            "within_tension_invariant_diff": 7.5210329670838405e-06
+          },
+          {
+            "rho": 0.5,
+            "delta_chi2_gls_m_minus_gr": 1479343205.0778425,
+            "delta_chi2_between_m_minus_gr": 1479343205.0778313,
+            "within_tension_invariant_diff": 1.127848026927225e-05
+          },
+          {
+            "rho": 0.75,
+            "delta_chi2_gls_m_minus_gr": 1479343205.0781949,
+            "delta_chi2_between_m_minus_gr": 1479343205.0781724,
+            "within_tension_invariant_diff": 2.2538565462915106e-05
+          },
+          {
+            "rho": 0.9,
+            "delta_chi2_gls_m_minus_gr": 1479343205.0783668,
+            "delta_chi2_between_m_minus_gr": 1479343205.0783107,
+            "within_tension_invariant_diff": 5.620889952412389e-05
+          },
+          {
+            "rho": 0.95,
+            "delta_chi2_gls_m_minus_gr": 1479343205.0784266,
+            "delta_chi2_between_m_minus_gr": 1479343205.0783148,
+            "within_tension_invariant_diff": 0.00011196238967581262
+          }
+        ]
+      },
+      "information_criteria": {
+        "GR_SCHWARZSCHILD_1PN": [
+          {
+            "rho": 0.0,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.732852019782189,
+              "AIC_full": 3.732852019782189,
+              "AICc_chi2": 3.732852019782189,
+              "AICc_full": 3.732852019782189,
+              "BIC_chi2": 3.732852019782189,
+              "BIC_full": 3.732852019782189
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.739574708857819,
+              "AIC_full": -51.72201503453716,
+              "AICc_chi2": 3.739574708857819,
+              "AICc_full": -51.72201503453716,
+              "BIC_chi2": 3.739574708857819,
+              "BIC_full": -51.72201503453716
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.570402917729339,
+              "AIC_full": 3.570402917729339,
+              "AICc_chi2": 3.570402917729339,
+              "AICc_full": 3.570402917729339,
+              "BIC_chi2": 3.570402917729339,
+              "BIC_full": 3.570402917729339
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.579365283545061,
+              "AIC_full": -51.946762980987494,
+              "AICc_chi2": 3.579365283545061,
+              "AICc_full": -51.946762980987494,
+              "BIC_chi2": 3.579365283545061,
+              "BIC_full": -51.946762980987494
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.4631224678503707,
+              "AIC_full": 3.4631224678503707,
+              "AICc_chi2": 3.4631224678503707,
+              "AICc_full": 3.4631224678503707,
+              "BIC_chi2": 3.4631224678503707,
+              "BIC_full": 3.4631224678503707
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.476562359211706,
+              "AIC_full": -52.272709456635056,
+              "AICc_chi2": 3.476562359211706,
+              "AICc_full": -52.272709456635056,
+              "BIC_chi2": 3.476562359211706,
+              "BIC_full": -52.272709456635056
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.389999639564459,
+              "AIC_full": 3.389999639564459,
+              "AICc_chi2": 3.389999639564459,
+              "AICc_full": 3.389999639564459,
+              "BIC_chi2": 3.389999639564459,
+              "BIC_full": 3.389999639564459
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.416857501974109,
+              "AIC_full": -52.87141081460534,
+              "AICc_chi2": 3.416857501974109,
+              "AICc_full": -52.87141081460534,
+              "BIC_chi2": 3.416857501974109,
+              "BIC_full": -52.87141081460534
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.3671073382714245,
+              "AIC_full": 3.3671073382714245,
+              "AICc_chi2": 3.3671073382714245,
+              "AICc_full": 3.3671073382714245,
+              "BIC_chi2": 3.3671073382714245,
+              "BIC_full": 3.3671073382714245
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.4340881269158987,
+              "AIC_full": -53.68823282330073,
+              "AICc_chi2": 3.4340881269158987,
+              "AICc_full": -53.68823282330073,
+              "BIC_chi2": 3.4340881269158987,
+              "BIC_full": -53.68823282330073
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.379731864234015,
+              "AIC_full": 3.379731864234015,
+              "AICc_chi2": 3.379731864234015,
+              "AICc_full": 3.379731864234015,
+              "BIC_chi2": 3.379731864234015,
+              "BIC_full": 3.379731864234015
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.513150757371338,
+              "AIC_full": -54.27634188700198,
+              "AICc_chi2": 3.513150757371338,
+              "AICc_full": -54.27634188700198,
+              "BIC_chi2": 3.513150757371338,
+              "BIC_full": -54.27634188700198
+            }
+          }
+        ],
+        "SSZ_M1_V32_V36": [
+          {
+            "rho": 0.0,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.732850009625522,
+              "AIC_full": 3.732850009625522,
+              "AICc_chi2": 3.732850009625522,
+              "AICc_full": 3.732850009625522,
+              "BIC_chi2": 3.732850009625522,
+              "BIC_full": 3.732850009625522
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.739572698701152,
+              "AIC_full": -51.72201704469382,
+              "AICc_chi2": 3.739572698701152,
+              "AICc_full": -51.72201704469382,
+              "BIC_chi2": 3.739572698701152,
+              "BIC_full": -51.72201704469382
+            }
+          },
+          {
+            "rho": 0.0,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 7,
+              "AIC_chi2": 5.732850009625523,
+              "AIC_full": 5.732850009625523,
+              "AICc_chi2": 6.532850009625522,
+              "AICc_full": 6.532850009625522,
+              "BIC_chi2": 5.678760158680835,
+              "BIC_full": 5.678760158680835
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.739572698701152,
+              "AIC_full": -49.72201704469382,
+              "AICc_chi2": 6.406239365367819,
+              "AICc_full": -49.05535037802716,
+              "BIC_chi2": 5.819014240380987,
+              "BIC_full": -49.64257550301399
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.570400907572672,
+              "AIC_full": 3.570400907572672,
+              "AICc_chi2": 3.570400907572672,
+              "AICc_full": 3.570400907572672,
+              "BIC_chi2": 3.570400907572672,
+              "BIC_full": 3.570400907572672
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.579363273388394,
+              "AIC_full": -51.94676499114416,
+              "AICc_chi2": 3.579363273388394,
+              "AICc_full": -51.94676499114416,
+              "BIC_chi2": 3.579363273388394,
+              "BIC_full": -51.94676499114416
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 7,
+              "AIC_chi2": 5.570400907572672,
+              "AIC_full": 5.570400907572672,
+              "AICc_chi2": 6.370400907572672,
+              "AICc_full": 6.370400907572672,
+              "BIC_chi2": 5.516311056627985,
+              "BIC_full": 5.516311056627985
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.5793632733883936,
+              "AIC_full": -49.94676499114416,
+              "AICc_chi2": 6.2460299400550605,
+              "AICc_full": -49.28009832447749,
+              "BIC_chi2": 5.65880481506823,
+              "BIC_full": -49.86732344946432
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.463120457693704,
+              "AIC_full": 3.463120457693704,
+              "AICc_chi2": 3.463120457693704,
+              "AICc_full": 3.463120457693704,
+              "BIC_chi2": 3.463120457693704,
+              "BIC_full": 3.463120457693704
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.476560349055039,
+              "AIC_full": -52.27271146679172,
+              "AICc_chi2": 3.476560349055039,
+              "AICc_full": -52.27271146679172,
+              "BIC_chi2": 3.476560349055039,
+              "BIC_full": -52.27271146679172
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 7,
+              "AIC_chi2": 5.463120457693703,
+              "AIC_full": 5.463120457693703,
+              "AICc_chi2": 6.263120457693703,
+              "AICc_full": 6.263120457693703,
+              "BIC_chi2": 5.409030606749017,
+              "BIC_full": 5.409030606749017
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.476560349055039,
+              "AIC_full": -50.27271146679172,
+              "AICc_chi2": 6.143227015721706,
+              "AICc_full": -49.606044800125055,
+              "BIC_chi2": 5.5560018907348745,
+              "BIC_full": -50.193269925111885
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.3899976294077923,
+              "AIC_full": 3.3899976294077923,
+              "AICc_chi2": 3.3899976294077923,
+              "AICc_full": 3.3899976294077923,
+              "BIC_chi2": 3.3899976294077923,
+              "BIC_full": 3.3899976294077923
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.4168554918174423,
+              "AIC_full": -52.871412824762004,
+              "AICc_chi2": 3.4168554918174423,
+              "AICc_full": -52.871412824762004,
+              "BIC_chi2": 3.4168554918174423,
+              "BIC_full": -52.871412824762004
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 7,
+              "AIC_chi2": 5.389997629407793,
+              "AIC_full": 5.389997629407793,
+              "AICc_chi2": 6.1899976294077925,
+              "AICc_full": 6.1899976294077925,
+              "BIC_chi2": 5.335907778463105,
+              "BIC_full": 5.335907778463105
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.416855491817442,
+              "AIC_full": -50.871412824762004,
+              "AICc_chi2": 6.083522158484109,
+              "AICc_full": -50.20474615809534,
+              "BIC_chi2": 5.496297033497278,
+              "BIC_full": -50.79197128308217
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.3671053281147576,
+              "AIC_full": 3.3671053281147576,
+              "AICc_chi2": 3.3671053281147576,
+              "AICc_full": 3.3671053281147576,
+              "BIC_chi2": 3.3671053281147576,
+              "BIC_full": 3.3671053281147576
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.434086116759232,
+              "AIC_full": -53.68823483345739,
+              "AICc_chi2": 3.434086116759232,
+              "AICc_full": -53.68823483345739,
+              "BIC_chi2": 3.434086116759232,
+              "BIC_full": -53.68823483345739
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 7,
+              "AIC_chi2": 5.367105328114757,
+              "AIC_full": 5.367105328114757,
+              "AICc_chi2": 6.167105328114757,
+              "AICc_full": 6.167105328114757,
+              "BIC_chi2": 5.313015477170071,
+              "BIC_full": 5.313015477170071
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.434086116759232,
+              "AIC_full": -51.68823483345739,
+              "AICc_chi2": 6.100752783425899,
+              "AICc_full": -51.02156816679073,
+              "BIC_chi2": 5.513527658439068,
+              "BIC_full": -51.60879329177756
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 3.379729854077348,
+              "AIC_full": 3.379729854077348,
+              "AICc_chi2": 3.379729854077348,
+              "AICc_full": 3.379729854077348,
+              "BIC_chi2": 3.379729854077348,
+              "BIC_full": 3.379729854077348
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.513148747214671,
+              "AIC_full": -54.27634389715865,
+              "AICc_chi2": 3.513148747214671,
+              "AICc_full": -54.27634389715865,
+              "BIC_chi2": 3.513148747214671,
+              "BIC_full": -54.27634389715865
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 7,
+              "AIC_chi2": 5.379729854077349,
+              "AIC_full": 5.379729854077349,
+              "AICc_chi2": 6.179729854077348,
+              "AICc_full": 6.179729854077348,
+              "BIC_chi2": 5.325640003132661,
+              "BIC_full": 5.325640003132661
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.513148747214672,
+              "AIC_full": -52.27634389715865,
+              "AICc_chi2": 6.179815413881339,
+              "AICc_full": -51.60967723049198,
+              "BIC_chi2": 5.592590288894507,
+              "BIC_full": -52.19690235547881
+            }
+          }
+        ],
+        "SSZ_HISTORICAL_AREAL": [
+          {
+            "rho": 0.0,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 1479343208.8094609,
+              "AIC_full": 1479343208.8094609,
+              "AICc_chi2": 1479343208.8094609,
+              "AICc_full": 1479343208.8094609,
+              "BIC_chi2": 1479343208.8094609,
+              "BIC_full": 1479343208.8094609
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 1479343208.816189,
+              "AIC_full": 1479343153.3545992,
+              "AICc_chi2": 1479343208.816189,
+              "AICc_full": 1479343153.3545992,
+              "BIC_chi2": 1479343208.816189,
+              "BIC_full": 1479343153.3545992
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 1479343208.6477463,
+              "AIC_full": 1479343208.6477463,
+              "AICc_chi2": 1479343208.6477463,
+              "AICc_full": 1479343208.6477463,
+              "BIC_chi2": 1479343208.6477463,
+              "BIC_full": 1479343208.6477463
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 1479343208.6567163,
+              "AIC_full": 1479343153.130588,
+              "AICc_chi2": 1479343208.6567163,
+              "AICc_full": 1479343153.130588,
+              "BIC_chi2": 1479343208.6567163,
+              "BIC_full": 1479343153.130588
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 1479343208.5409536,
+              "AIC_full": 1479343208.5409536,
+              "AICc_chi2": 1479343208.5409536,
+              "AICc_full": 1479343208.5409536,
+              "BIC_chi2": 1479343208.5409536,
+              "BIC_full": 1479343208.5409536
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 1479343208.5544047,
+              "AIC_full": 1479343152.8051329,
+              "AICc_chi2": 1479343208.5544047,
+              "AICc_full": 1479343152.8051329,
+              "BIC_chi2": 1479343208.5544047,
+              "BIC_full": 1479343152.8051329
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 1479343208.468172,
+              "AIC_full": 1479343208.468172,
+              "AICc_chi2": 1479343208.468172,
+              "AICc_full": 1479343208.468172,
+              "BIC_chi2": 1479343208.468172,
+              "BIC_full": 1479343208.468172
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 1479343208.4950523,
+              "AIC_full": 1479343152.206784,
+              "AICc_chi2": 1479343208.4950523,
+              "AICc_full": 1479343152.206784,
+              "BIC_chi2": 1479343208.4950523,
+              "BIC_full": 1479343152.206784
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 1479343208.4454181,
+              "AIC_full": 1479343208.4454181,
+              "AICc_chi2": 1479343208.4454181,
+              "AICc_full": 1479343208.4454181,
+              "BIC_chi2": 1479343208.4454181,
+              "BIC_full": 1479343208.4454181
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 1479343208.512455,
+              "AIC_full": 1479343151.390134,
+              "AICc_chi2": 1479343208.512455,
+              "AICc_full": 1479343151.390134,
+              "BIC_chi2": 1479343208.512455,
+              "BIC_full": 1479343151.390134
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 7,
+              "AIC_chi2": 1479343208.4580467,
+              "AIC_full": 1479343208.4580467,
+              "AICc_chi2": 1479343208.4580467,
+              "AICc_full": 1479343208.4580467,
+              "BIC_chi2": 1479343208.4580467,
+              "BIC_full": 1479343208.4580467
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 1479343208.5915773,
+              "AIC_full": 1479343150.8020847,
+              "AICc_chi2": 1479343208.5915773,
+              "AICc_full": 1479343150.8020847,
+              "BIC_chi2": 1479343208.5915773,
+              "BIC_full": 1479343150.8020847
+            }
+          }
+        ]
+      }
+    },
+    "headline_incl_conditional_8clusters_10obs": {
+      "models": {
+        "GR_SCHWARZSCHILD_1PN": [
+          {
+            "rho": 0.0,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 4.706983484207498,
+            "chi2_between_model_dependent": 4.606830138197562,
+            "chi2_within_prior_tension": 0.10015334600993642,
+            "reduced_chi2_gls_obs_k0": 0.4706983484207498,
+            "reduced_chi2_between_clusters_k0": 0.5758537672746953,
+            "logdet_2pi_cov": -61.30948360264321,
+            "neg2_lnL_full": -56.602500118435714,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06108029197080292,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 0.0653357415515244,
+                "z_score_cluster": 0.9348679684401288,
+                "chi2_cluster_between": 0.8739781184153735,
+                "chi2_cluster_within_tension": 0.09343065693430685,
+                "chi2_cluster_gls": 0.9674087753496804
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8897142857142857,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.12191331815210815,
+                "z_score_cluster": 0.9046240062805413,
+                "chi2_cluster_between": 0.8183445927390568,
+                "chi2_cluster_within_tension": 0.006722689075629562,
+                "chi2_cluster_gls": 0.8250672818146864
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.25,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 4.411657840799145,
+            "chi2_between_model_dependent": 4.27818185630638,
+            "chi2_within_prior_tension": 0.133475984492765,
+            "reduced_chi2_gls_obs_k0": 0.44116578407991447,
+            "reduced_chi2_between_clusters_k0": 0.5347727320382974,
+            "logdet_2pi_cov": -61.438560644918354,
+            "neg2_lnL_full": -57.02690280411921,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06143968871595332,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 0.07302981308494354,
+                "z_score_cluster": 0.8412959874961019,
+                "chi2_cluster_between": 0.7077789385770412,
+                "chi2_cluster_within_tension": 0.12451361867704269,
+                "chi2_cluster_gls": 0.8322925572540839
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8896190994528318,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.1362939600998857,
+                "z_score_cluster": 0.8098737498438918,
+                "chi2_cluster_between": 0.6558954906862067,
+                "chi2_cluster_within_tension": 0.008962365815722295,
+                "chi2_cluster_gls": 0.664857856501929
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.5,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 4.267415385214009,
+            "chi2_between_model_dependent": 4.067386572569875,
+            "chi2_within_prior_tension": 0.20002881264413408,
+            "reduced_chi2_gls_obs_k0": 0.4267415385214009,
+            "reduced_chi2_between_clusters_k0": 0.5084233215712344,
+            "logdet_2pi_cov": -61.88484774754677,
+            "neg2_lnL_full": -57.617432362332764,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06215743440233236,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 0.07996126977933149,
+                "z_score_cluster": 0.7773442639651391,
+                "chi2_cluster_between": 0.6042641047195039,
+                "chi2_cluster_within_tension": 0.18658892128279891,
+                "chi2_cluster_gls": 0.7908530260023028
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8894288046171432,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.149282242286738,
+                "z_score_cluster": 0.7406855208570224,
+                "chi2_cluster_between": 0.5486150408072387,
+                "chi2_cluster_within_tension": 0.013439891361335166,
+                "chi2_cluster_gls": 0.5620549321685738
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.75,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 4.344869539866111,
+            "chi2_between_model_dependent": 3.945918654200646,
+            "chi2_within_prior_tension": 0.3989508856654644,
+            "reduced_chi2_gls_obs_k0": 0.4344869539866111,
+            "reduced_chi2_between_clusters_k0": 0.49323983177508074,
+            "logdet_2pi_cov": -62.962840749012145,
+            "neg2_lnL_full": -58.617971209146035,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06430232558139534,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 0.08624241624899616,
+                "z_score_cluster": 0.7455997683986945,
+                "chi2_cluster_between": 0.5559190146361869,
+                "chi2_cluster_within_tension": 0.3720930232558143,
+                "chi2_cluster_gls": 0.9280120378920012
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8888585408475899,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16117749062730258,
+                "z_score_cluster": 0.6895594336395717,
+                "chi2_cluster_between": 0.47549221252132695,
+                "chi2_cluster_within_tension": 0.026857862409650102,
+                "chi2_cluster_gls": 0.502350074930977
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.9,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 4.980006889144133,
+            "chi2_between_model_dependent": 3.990835898770552,
+            "chi2_within_prior_tension": 0.9891709903735815,
+            "reduced_chi2_gls_obs_k0": 0.4980006889144133,
+            "reduced_chi2_between_clusters_k0": 0.498854487346319,
+            "logdet_2pi_cov": -64.63094601628652,
+            "neg2_lnL_full": -59.65093912714238,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.07066282420749281,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 0.08947324234150043,
+                "z_score_cluster": 0.7897648767190951,
+                "chi2_cluster_between": 0.6237285604991275,
+                "chi2_cluster_within_tension": 0.9221902017291069,
+                "chi2_cluster_gls": 1.5459187622282344
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8871533164826099,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16773804144910268,
+                "z_score_cluster": 0.6727554616859622,
+                "chi2_cluster_between": 0.4525999112282922,
+                "chi2_cluster_within_tension": 0.0669807886444746,
+                "chi2_cluster_gls": 0.5195806998727668
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.95,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 6.14184474956179,
+            "chi2_between_model_dependent": 4.19024403824265,
+            "chi2_within_prior_tension": 1.9516007113191396,
+            "reduced_chi2_gls_obs_k0": 0.614184474956179,
+            "reduced_chi2_between_clusters_k0": 0.5237805047803312,
+            "logdet_2pi_cov": -65.96528940459989,
+            "neg2_lnL_full": -59.823444655038095,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.08102272727272727,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 0.08999680392052314,
+                "z_score_cluster": 0.9002844961503195,
+                "chi2_cluster_between": 0.8105121740086346,
+                "chi2_cluster_within_tension": 1.8181818181818166,
+                "chi2_cluster_gls": 2.6286939921904513
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8843296970416638,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16958624086149635,
+                "z_score_cluster": 0.6820736303295144,
+                "chi2_cluster_between": 0.4652244371908831,
+                "chi2_cluster_within_tension": 0.13341889313732297,
+                "chi2_cluster_gls": 0.598643330328206
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262498421578,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147727477717199,
+                "chi2_cluster_between": 0.6638546305114787,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638546305114787
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          }
+        ],
+        "SSZ_M1_V32_V36": [
+          {
+            "rho": 0.0,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 3.8330316213328928,
+            "chi2_between_model_dependent": 3.732878275322957,
+            "chi2_within_prior_tension": 0.10015334600993614,
+            "reduced_chi2_gls_obs_k0": 0.3833031621332893,
+            "reduced_chi2_between_clusters_k0": 0.4666097844153696,
+            "logdet_2pi_cov": -61.30948360264321,
+            "neg2_lnL_full": -57.47645198131032,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06108029197080292,
+                "pred_gls_mean": -0.06142765266780792,
+                "sigma_gls_mean": 0.0653357415515244,
+                "z_score_cluster": -0.005316549391745531,
+                "chi2_cluster_between": 2.826569743486978e-05,
+                "chi2_cluster_within_tension": 0.09343065693430658,
+                "chi2_cluster_gls": 0.09345892263174145
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8897142857142857,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.12191331815210815,
+                "z_score_cluster": 0.9046240062805413,
+                "chi2_cluster_between": 0.8183445927390568,
+                "chi2_cluster_within_tension": 0.006722689075629562,
+                "chi2_cluster_gls": 0.8250672818146864
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.25,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 3.703876919227794,
+            "chi2_between_model_dependent": 3.5704009347350287,
+            "chi2_within_prior_tension": 0.13347598449276513,
+            "reduced_chi2_gls_obs_k0": 0.3703876919227794,
+            "reduced_chi2_between_clusters_k0": 0.4463001168418786,
+            "logdet_2pi_cov": -61.438560644918354,
+            "neg2_lnL_full": -57.73468372569056,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06143968871595332,
+                "pred_gls_mean": -0.061427652667807926,
+                "sigma_gls_mean": 0.07302981308494354,
+                "z_score_cluster": 0.00016481006368441466,
+                "chi2_cluster_between": 2.7162357091660817e-08,
+                "chi2_cluster_within_tension": 0.12451361867704283,
+                "chi2_cluster_gls": 0.12451364583939992
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8896190994528318,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.1362939600998857,
+                "z_score_cluster": 0.8098737498438918,
+                "chi2_cluster_between": 0.6558954906862067,
+                "chi2_cluster_within_tension": 0.008962365815722295,
+                "chi2_cluster_gls": 0.664857856501929
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.5,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 3.663232566811217,
+            "chi2_between_model_dependent": 3.463203754167083,
+            "chi2_within_prior_tension": 0.200028812644134,
+            "reduced_chi2_gls_obs_k0": 0.3663232566811217,
+            "reduced_chi2_between_clusters_k0": 0.4329004692708854,
+            "logdet_2pi_cov": -61.88484774754677,
+            "neg2_lnL_full": -58.221615180735554,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06215743440233236,
+                "pred_gls_mean": -0.06142765266780791,
+                "sigma_gls_mean": 0.07996126977933149,
+                "z_score_cluster": 0.009126690165606676,
+                "chi2_cluster_between": 8.329647337898161e-05,
+                "chi2_cluster_within_tension": 0.18658892128279883,
+                "chi2_cluster_gls": 0.18667221775617782
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8894288046171432,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.149282242286738,
+                "z_score_cluster": 0.7406855208570224,
+                "chi2_cluster_between": 0.5486150408072387,
+                "chi2_cluster_within_tension": 0.013439891361335166,
+                "chi2_cluster_gls": 0.5620549321685738
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.75,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 3.7900595687541947,
+            "chi2_between_model_dependent": 3.391108683088731,
+            "chi2_within_prior_tension": 0.39895088566546416,
+            "reduced_chi2_gls_obs_k0": 0.3790059568754195,
+            "reduced_chi2_between_clusters_k0": 0.42388858538609137,
+            "logdet_2pi_cov": -62.962840749012145,
+            "neg2_lnL_full": -59.17278118025795,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.06430232558139534,
+                "pred_gls_mean": -0.061427652667807905,
+                "sigma_gls_mean": 0.08624241624899616,
+                "z_score_cluster": 0.03333247186961667,
+                "chi2_cluster_between": 0.0011110536809387868,
+                "chi2_cluster_within_tension": 0.37209302325581406,
+                "chi2_cluster_gls": 0.37320407693675284
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8888585408475899,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16117749062730258,
+                "z_score_cluster": 0.6895594336395717,
+                "chi2_cluster_between": 0.47549221252132695,
+                "chi2_cluster_within_tension": 0.026857862409650102,
+                "chi2_cluster_gls": 0.502350074930977
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.9,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 4.366930094998427,
+            "chi2_between_model_dependent": 3.377759104624845,
+            "chi2_within_prior_tension": 0.9891709903735815,
+            "reduced_chi2_gls_obs_k0": 0.4366930094998427,
+            "reduced_chi2_between_clusters_k0": 0.4222198880781056,
+            "logdet_2pi_cov": -64.63094601628652,
+            "neg2_lnL_full": -60.26401592128809,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.07066282420749281,
+                "pred_gls_mean": -0.06142765266780791,
+                "sigma_gls_mean": 0.08947324234150043,
+                "z_score_cluster": 0.10321713283213999,
+                "chi2_cluster_between": 0.01065377651008763,
+                "chi2_cluster_within_tension": 0.9221902017291069,
+                "chi2_cluster_gls": 0.9328439782391945
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8871533164826099,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16773804144910268,
+                "z_score_cluster": 0.6727554616859622,
+                "chi2_cluster_between": 0.4525999112282922,
+                "chi2_cluster_within_tension": 0.0669807886444746,
+                "chi2_cluster_gls": 0.5195806998727668
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          },
+          {
+            "rho": 0.95,
+            "n_obs": 10,
+            "n_clusters": 8,
+            "chi2_gls": 5.378737259358116,
+            "chi2_between_model_dependent": 3.4271365480389773,
+            "chi2_within_prior_tension": 1.9516007113191398,
+            "reduced_chi2_gls_obs_k0": 0.5378737259358116,
+            "reduced_chi2_between_clusters_k0": 0.42839206850487216,
+            "logdet_2pi_cov": -65.96528940459989,
+            "neg2_lnL_full": -60.58655214524177,
+            "clusters": [
+              {
+                "cluster_id": "CASSINI_SHAPIRO_GAMMA_2003",
+                "n_members": 1,
+                "y_gls_mean": 2.1e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.3e-05,
+                "z_score_cluster": -0.9130434782608695,
+                "chi2_cluster_between": 0.8336483931947068,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.8336483931947068
+              },
+              {
+                "cluster_id": "EHT_SGRA_2017",
+                "n_members": 2,
+                "y_gls_mean": -0.08102272727272727,
+                "pred_gls_mean": -0.06142765266780792,
+                "sigma_gls_mean": 0.08999680392052314,
+                "z_score_cluster": 0.21773078322007872,
+                "chi2_cluster_between": 0.04740669396162891,
+                "chi2_cluster_within_tension": 1.8181818181818168,
+                "chi2_cluster_gls": 1.8655885121434457
+              },
+              {
+                "cluster_id": "GALILEO_ECCENTRIC_REDSHIFT_2018",
+                "n_members": 1,
+                "y_gls_mean": 1.9e-06,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 2.48e-05,
+                "z_score_cluster": -0.07661290322580645,
+                "chi2_cluster_between": 0.005869536940686785,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.005869536940686785
+              },
+              {
+                "cluster_id": "MERCURY_MESSENGER_PPN_BETA_2017",
+                "n_members": 1,
+                "y_gls_mean": -2.7e-05,
+                "pred_gls_mean": 0.0,
+                "sigma_gls_mean": 3.9e-05,
+                "z_score_cluster": 0.6923076923076923,
+                "chi2_cluster_between": 0.4792899408284023,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.4792899408284023
+              },
+              {
+                "cluster_id": "S2_REDSHIFT",
+                "n_members": 2,
+                "y_gls_mean": 0.8843296970416638,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.16958624086149635,
+                "z_score_cluster": 0.6820736303295144,
+                "chi2_cluster_between": 0.4652244371908831,
+                "chi2_cluster_within_tension": 0.13341889313732297,
+                "chi2_cluster_gls": 0.598643330328206
+              },
+              {
+                "cluster_id": "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020",
+                "n_members": 1,
+                "y_gls_mean": 1.1,
+                "pred_gls_mean": 1.0,
+                "sigma_gls_mean": 0.19,
+                "z_score_cluster": -0.5263157894736846,
+                "chi2_cluster_between": 0.27700831024930794,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.27700831024930794
+              },
+              {
+                "cluster_id": "SIRIUS_B_HST_STIS_2018",
+                "n_members": 1,
+                "y_gls_mean": 80.65,
+                "pred_gls_mean": 80.02262593406456,
+                "sigma_gls_mean": 0.77,
+                "z_score_cluster": -0.8147715142018722,
+                "chi2_cluster_between": 0.6638526203548117,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6638526203548117
+              },
+              {
+                "cluster_id": "SOLAR_GRS_HARPS_LFC_2020",
+                "n_members": 1,
+                "y_gls_mean": 638.0,
+                "pred_gls_mean": 633.1446814572607,
+                "sigma_gls_mean": 6.0,
+                "z_score_cluster": -0.8092197571232115,
+                "chi2_cluster_between": 0.6548366153185495,
+                "chi2_cluster_within_tension": 0.0,
+                "chi2_cluster_gls": 0.6548366153185495
+              }
+            ]
+          }
+        ]
+      },
+      "delta_chi2_vs_GR": {
+        "SSZ_M1_V32_V36": [
+          {
+            "rho": 0.0,
+            "delta_chi2_gls_m_minus_gr": -0.8739518628746055,
+            "delta_chi2_between_m_minus_gr": -0.8739518628746055,
+            "within_tension_invariant_diff": -2.7755575615628914e-16
+          },
+          {
+            "rho": 0.25,
+            "delta_chi2_gls_m_minus_gr": -0.7077809215713509,
+            "delta_chi2_between_m_minus_gr": -0.7077809215713509,
+            "within_tension_invariant_diff": 1.3877787807814457e-16
+          },
+          {
+            "rho": 0.5,
+            "delta_chi2_gls_m_minus_gr": -0.604182818402792,
+            "delta_chi2_between_m_minus_gr": -0.604182818402792,
+            "within_tension_invariant_diff": -8.326672684688674e-17
+          },
+          {
+            "rho": 0.75,
+            "delta_chi2_gls_m_minus_gr": -0.5548099711119163,
+            "delta_chi2_between_m_minus_gr": -0.554809971111915,
+            "within_tension_invariant_diff": -2.220446049250313e-16
+          },
+          {
+            "rho": 0.9,
+            "delta_chi2_gls_m_minus_gr": -0.613076794145706,
+            "delta_chi2_between_m_minus_gr": -0.6130767941457069,
+            "within_tension_invariant_diff": 0.0
+          },
+          {
+            "rho": 0.95,
+            "delta_chi2_gls_m_minus_gr": -0.7631074902036739,
+            "delta_chi2_between_m_minus_gr": -0.7631074902036725,
+            "within_tension_invariant_diff": 2.220446049250313e-16
+          }
+        ]
+      },
+      "information_criteria": {
+        "GR_SCHWARZSCHILD_1PN": [
+          {
+            "rho": 0.0,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 4.606830138197562,
+              "AIC_full": 4.606830138197562,
+              "AICc_chi2": 4.606830138197562,
+              "AICc_full": 4.606830138197562,
+              "BIC_chi2": 4.606830138197562,
+              "BIC_full": 4.606830138197562
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 4.706983484207498,
+              "AIC_full": -56.602500118435714,
+              "AICc_chi2": 4.706983484207498,
+              "AICc_full": -56.602500118435714,
+              "BIC_chi2": 4.706983484207498,
+              "BIC_full": -56.602500118435714
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 4.27818185630638,
+              "AIC_full": 4.27818185630638,
+              "AICc_chi2": 4.27818185630638,
+              "AICc_full": 4.27818185630638,
+              "BIC_chi2": 4.27818185630638,
+              "BIC_full": 4.27818185630638
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 4.411657840799145,
+              "AIC_full": -57.02690280411921,
+              "AICc_chi2": 4.411657840799145,
+              "AICc_full": -57.02690280411921,
+              "BIC_chi2": 4.411657840799145,
+              "BIC_full": -57.02690280411921
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 4.067386572569875,
+              "AIC_full": 4.067386572569875,
+              "AICc_chi2": 4.067386572569875,
+              "AICc_full": 4.067386572569875,
+              "BIC_chi2": 4.067386572569875,
+              "BIC_full": 4.067386572569875
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 4.267415385214009,
+              "AIC_full": -57.617432362332764,
+              "AICc_chi2": 4.267415385214009,
+              "AICc_full": -57.617432362332764,
+              "BIC_chi2": 4.267415385214009,
+              "BIC_full": -57.617432362332764
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.945918654200646,
+              "AIC_full": 3.945918654200646,
+              "AICc_chi2": 3.945918654200646,
+              "AICc_full": 3.945918654200646,
+              "BIC_chi2": 3.945918654200646,
+              "BIC_full": 3.945918654200646
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 4.344869539866111,
+              "AIC_full": -58.617971209146035,
+              "AICc_chi2": 4.344869539866111,
+              "AICc_full": -58.617971209146035,
+              "BIC_chi2": 4.344869539866111,
+              "BIC_full": -58.617971209146035
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.990835898770552,
+              "AIC_full": 3.990835898770552,
+              "AICc_chi2": 3.990835898770552,
+              "AICc_full": 3.990835898770552,
+              "BIC_chi2": 3.990835898770552,
+              "BIC_full": 3.990835898770552
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 4.980006889144133,
+              "AIC_full": -59.65093912714238,
+              "AICc_chi2": 4.980006889144133,
+              "AICc_full": -59.65093912714238,
+              "BIC_chi2": 4.980006889144133,
+              "BIC_full": -59.65093912714238
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 4.19024403824265,
+              "AIC_full": 4.19024403824265,
+              "AICc_chi2": 4.19024403824265,
+              "AICc_full": 4.19024403824265,
+              "BIC_chi2": 4.19024403824265,
+              "BIC_full": 4.19024403824265
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 6.14184474956179,
+              "AIC_full": -59.823444655038095,
+              "AICc_chi2": 6.14184474956179,
+              "AICc_full": -59.823444655038095,
+              "BIC_chi2": 6.14184474956179,
+              "BIC_full": -59.823444655038095
+            }
+          }
+        ],
+        "SSZ_M1_V32_V36": [
+          {
+            "rho": 0.0,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.732878275322957,
+              "AIC_full": 3.732878275322957,
+              "AICc_chi2": 3.732878275322957,
+              "AICc_full": 3.732878275322957,
+              "BIC_chi2": 3.732878275322957,
+              "BIC_full": 3.732878275322957
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 3.8330316213328928,
+              "AIC_full": -57.47645198131032,
+              "AICc_chi2": 3.8330316213328928,
+              "AICc_full": -57.47645198131032,
+              "BIC_chi2": 3.8330316213328928,
+              "BIC_full": -57.47645198131032
+            }
+          },
+          {
+            "rho": 0.0,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.732878275322957,
+              "AIC_full": 5.732878275322957,
+              "AICc_chi2": 6.399544941989624,
+              "AICc_full": 6.399544941989624,
+              "BIC_chi2": 5.812319817002793,
+              "BIC_full": 5.812319817002793
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 10,
+              "AIC_chi2": 5.833031621332893,
+              "AIC_full": -55.47645198131032,
+              "AICc_chi2": 6.333031621332893,
+              "AICc_full": -54.97645198131032,
+              "BIC_chi2": 6.135616714326939,
+              "BIC_full": -55.173866888316276
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.5704009347350287,
+              "AIC_full": 3.5704009347350287,
+              "AICc_chi2": 3.5704009347350287,
+              "AICc_full": 3.5704009347350287,
+              "BIC_chi2": 3.5704009347350287,
+              "BIC_full": 3.5704009347350287
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 3.703876919227794,
+              "AIC_full": -57.73468372569056,
+              "AICc_chi2": 3.703876919227794,
+              "AICc_full": -57.73468372569056,
+              "BIC_chi2": 3.703876919227794,
+              "BIC_full": -57.73468372569056
+            }
+          },
+          {
+            "rho": 0.25,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.570400934735028,
+              "AIC_full": 5.570400934735028,
+              "AICc_chi2": 6.237067601401695,
+              "AICc_full": 6.237067601401695,
+              "BIC_chi2": 5.6498424764148645,
+              "BIC_full": 5.6498424764148645
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 10,
+              "AIC_chi2": 5.703876919227794,
+              "AIC_full": -55.73468372569056,
+              "AICc_chi2": 6.203876919227794,
+              "AICc_full": -55.23468372569056,
+              "BIC_chi2": 6.00646201222184,
+              "BIC_full": -55.432098632696515
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.463203754167083,
+              "AIC_full": 3.463203754167083,
+              "AICc_chi2": 3.463203754167083,
+              "AICc_full": 3.463203754167083,
+              "BIC_chi2": 3.463203754167083,
+              "BIC_full": 3.463203754167083
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 3.663232566811217,
+              "AIC_full": -58.221615180735554,
+              "AICc_chi2": 3.663232566811217,
+              "AICc_full": -58.221615180735554,
+              "BIC_chi2": 3.663232566811217,
+              "BIC_full": -58.221615180735554
+            }
+          },
+          {
+            "rho": 0.5,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.463203754167083,
+              "AIC_full": 5.463203754167083,
+              "AICc_chi2": 6.1298704208337496,
+              "AICc_full": 6.1298704208337496,
+              "BIC_chi2": 5.542645295846919,
+              "BIC_full": 5.542645295846919
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 10,
+              "AIC_chi2": 5.663232566811217,
+              "AIC_full": -56.221615180735554,
+              "AICc_chi2": 6.163232566811217,
+              "AICc_full": -55.721615180735554,
+              "BIC_chi2": 5.965817659805262,
+              "BIC_full": -55.91903008774151
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.391108683088731,
+              "AIC_full": 3.391108683088731,
+              "AICc_chi2": 3.391108683088731,
+              "AICc_full": 3.391108683088731,
+              "BIC_chi2": 3.391108683088731,
+              "BIC_full": 3.391108683088731
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 3.7900595687541947,
+              "AIC_full": -59.17278118025795,
+              "AICc_chi2": 3.7900595687541947,
+              "AICc_full": -59.17278118025795,
+              "BIC_chi2": 3.7900595687541947,
+              "BIC_full": -59.17278118025795
+            }
+          },
+          {
+            "rho": 0.75,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.391108683088731,
+              "AIC_full": 5.391108683088731,
+              "AICc_chi2": 6.057775349755398,
+              "AICc_full": 6.057775349755398,
+              "BIC_chi2": 5.470550224768567,
+              "BIC_full": 5.470550224768567
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 10,
+              "AIC_chi2": 5.790059568754195,
+              "AIC_full": -57.17278118025795,
+              "AICc_chi2": 6.290059568754195,
+              "AICc_full": -56.67278118025795,
+              "BIC_chi2": 6.09264466174824,
+              "BIC_full": -56.870196087263906
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.377759104624845,
+              "AIC_full": 3.377759104624845,
+              "AICc_chi2": 3.377759104624845,
+              "AICc_full": 3.377759104624845,
+              "BIC_chi2": 3.377759104624845,
+              "BIC_full": 3.377759104624845
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 4.366930094998427,
+              "AIC_full": -60.26401592128809,
+              "AICc_chi2": 4.366930094998427,
+              "AICc_full": -60.26401592128809,
+              "BIC_chi2": 4.366930094998427,
+              "BIC_full": -60.26401592128809
+            }
+          },
+          {
+            "rho": 0.9,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.377759104624845,
+              "AIC_full": 5.377759104624845,
+              "AICc_chi2": 6.044425771291512,
+              "AICc_full": 6.044425771291512,
+              "BIC_chi2": 5.457200646304681,
+              "BIC_full": 5.457200646304681
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 10,
+              "AIC_chi2": 6.366930094998427,
+              "AIC_full": -58.26401592128809,
+              "AICc_chi2": 6.866930094998427,
+              "AICc_full": -57.76401592128809,
+              "BIC_chi2": 6.669515187992473,
+              "BIC_full": -57.96143082829405
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=0_fixed_prediction",
+            "using_n_clusters_between_chi2": {
+              "k": 0,
+              "n": 8,
+              "AIC_chi2": 3.4271365480389773,
+              "AIC_full": 3.4271365480389773,
+              "AICc_chi2": 3.4271365480389773,
+              "AICc_full": 3.4271365480389773,
+              "BIC_chi2": 3.4271365480389773,
+              "BIC_full": 3.4271365480389773
+            },
+            "using_n_obs_full_gls": {
+              "k": 0,
+              "n": 10,
+              "AIC_chi2": 5.378737259358116,
+              "AIC_full": -60.58655214524177,
+              "AICc_chi2": 5.378737259358116,
+              "AICc_full": -60.58655214524177,
+              "BIC_chi2": 5.378737259358116,
+              "BIC_full": -60.58655214524177
+            }
+          },
+          {
+            "rho": 0.95,
+            "k_label": "k=1_ell_critical_branch_penalty",
+            "using_n_clusters_between_chi2": {
+              "k": 1,
+              "n": 8,
+              "AIC_chi2": 5.427136548038977,
+              "AIC_full": 5.427136548038977,
+              "AICc_chi2": 6.093803214705644,
+              "AICc_full": 6.093803214705644,
+              "BIC_chi2": 5.506578089718813,
+              "BIC_full": 5.506578089718813
+            },
+            "using_n_obs_full_gls": {
+              "k": 1,
+              "n": 10,
+              "AIC_chi2": 7.378737259358116,
+              "AIC_full": -58.58655214524177,
+              "AICc_chi2": 7.878737259358116,
+              "AICc_full": -58.08655214524177,
+              "BIC_chi2": 7.681322352352162,
+              "BIC_full": -58.283967052247725
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ic_comparison_m1_vs_gr_cluster_level": [
+    {
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "rho": 0.0,
+      "n_clusters": 7,
+      "delta_chi2_m1_minus_gr": -2.0101566668984105e-06,
+      "k0_vs_k0": {
+        "delta_AIC": -2.0101566668984105e-06,
+        "delta_AICc": -2.0101566668984105e-06,
+        "delta_BIC": -2.0101566668984105e-06
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.9999979898433335,
+        "delta_AICc": 2.7999979898433334,
+        "delta_BIC": 1.9459081388986461
+      }
+    },
+    {
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "rho": 0.5,
+      "n_clusters": 7,
+      "delta_chi2_m1_minus_gr": -2.0101566668984105e-06,
+      "k0_vs_k0": {
+        "delta_AIC": -2.0101566668984105e-06,
+        "delta_AICc": -2.0101566668984105e-06,
+        "delta_BIC": -2.0101566668984105e-06
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.9999979898433327,
+        "delta_AICc": 2.7999979898433325,
+        "delta_BIC": 1.9459081388986461
+      }
+    },
+    {
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "rho": 0.75,
+      "n_clusters": 7,
+      "delta_chi2_m1_minus_gr": -2.0101566668984105e-06,
+      "k0_vs_k0": {
+        "delta_AIC": -2.0101566668984105e-06,
+        "delta_AICc": -2.0101566668984105e-06,
+        "delta_BIC": -2.0101566668984105e-06
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.9999979898433335,
+        "delta_AICc": 2.7999979898433334,
+        "delta_BIC": 1.9459081388986461
+      }
+    },
+    {
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "rho": 0.9,
+      "n_clusters": 7,
+      "delta_chi2_m1_minus_gr": -2.0101566668984105e-06,
+      "k0_vs_k0": {
+        "delta_AIC": -2.0101566668984105e-06,
+        "delta_AICc": -2.0101566668984105e-06,
+        "delta_BIC": -2.0101566668984105e-06
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.9999979898433327,
+        "delta_AICc": 2.7999979898433325,
+        "delta_BIC": 1.9459081388986461
+      }
+    },
+    {
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "rho": 0.95,
+      "n_clusters": 7,
+      "delta_chi2_m1_minus_gr": -2.0101566668984105e-06,
+      "k0_vs_k0": {
+        "delta_AIC": -2.0101566668984105e-06,
+        "delta_AICc": -2.0101566668984105e-06,
+        "delta_BIC": -2.0101566668984105e-06
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.9999979898433335,
+        "delta_AICc": 2.7999979898433334,
+        "delta_BIC": 1.9459081388986461
+      }
+    },
+    {
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "rho": 0.0,
+      "n_clusters": 8,
+      "delta_chi2_m1_minus_gr": -0.8739518628746055,
+      "k0_vs_k0": {
+        "delta_AIC": -0.8739518628746055,
+        "delta_AICc": -0.8739518628746055,
+        "delta_BIC": -0.8739518628746055
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.1260481371253945,
+        "delta_AICc": 1.7927148037920615,
+        "delta_BIC": 1.2054896788052307
+      }
+    },
+    {
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "rho": 0.5,
+      "n_clusters": 8,
+      "delta_chi2_m1_minus_gr": -0.604182818402792,
+      "k0_vs_k0": {
+        "delta_AIC": -0.604182818402792,
+        "delta_AICc": -0.604182818402792,
+        "delta_BIC": -0.604182818402792
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.3958171815972076,
+        "delta_AICc": 2.0624838482638745,
+        "delta_BIC": 1.4752587232770438
+      }
+    },
+    {
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "rho": 0.75,
+      "n_clusters": 8,
+      "delta_chi2_m1_minus_gr": -0.554809971111915,
+      "k0_vs_k0": {
+        "delta_AIC": -0.554809971111915,
+        "delta_AICc": -0.554809971111915,
+        "delta_BIC": -0.554809971111915
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.4451900288880855,
+        "delta_AICc": 2.1118566955547524,
+        "delta_BIC": 1.5246315705679208
+      }
+    },
+    {
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "rho": 0.9,
+      "n_clusters": 8,
+      "delta_chi2_m1_minus_gr": -0.6130767941457069,
+      "k0_vs_k0": {
+        "delta_AIC": -0.6130767941457069,
+        "delta_AICc": -0.6130767941457069,
+        "delta_BIC": -0.6130767941457069
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.386923205854293,
+        "delta_AICc": 2.05358987252096,
+        "delta_BIC": 1.4663647475341293
+      }
+    },
+    {
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "rho": 0.95,
+      "n_clusters": 8,
+      "delta_chi2_m1_minus_gr": -0.7631074902036725,
+      "k0_vs_k0": {
+        "delta_AIC": -0.7631074902036725,
+        "delta_AICc": -0.7631074902036725,
+        "delta_BIC": -0.7631074902036725
+      },
+      "m1_k1_vs_gr_k0": {
+        "delta_AIC": 1.236892509796327,
+        "delta_AICc": 1.903559176462994,
+        "delta_BIC": 1.3163340514761632
+      }
+    }
+  ],
+  "s2_fully_grouped_sensitivity_6clusters": {
+    "GR_SCHWARZSCHILD_1PN": [
+      {
+        "rho": 0.0,
+        "n_clusters": 6,
+        "chi2_gls": 3.739574708857819,
+        "chi2_between": 2.8651596628035176
+      },
+      {
+        "rho": 0.5,
+        "n_clusters": 6,
+        "chi2_gls": 4.559478160841668,
+        "chi2_between": 2.821619037199813
+      },
+      {
+        "rho": 0.9,
+        "n_clusters": 6,
+        "chi2_gls": 11.844291279775701,
+        "chi2_between": 3.56961417047735
+      }
+    ],
+    "SSZ_M1_V32_V36": [
+      {
+        "rho": 0.0,
+        "n_clusters": 6,
+        "chi2_gls": 3.739572698701152,
+        "chi2_between": 2.8651576526468507
+      },
+      {
+        "rho": 0.5,
+        "n_clusters": 6,
+        "chi2_gls": 4.5594761506850014,
+        "chi2_between": 2.821617027043146
+      },
+      {
+        "rho": 0.9,
+        "n_clusters": 6,
+        "chi2_gls": 11.844289269619034,
+        "chi2_between": 3.569612160320683
+      }
+    ],
+    "SSZ_HISTORICAL_AREAL": [
+      {
+        "rho": 0.0,
+        "n_clusters": 6,
+        "chi2_gls": 1479343208.816189,
+        "chi2_between": 1479343198.9169097
+      },
+      {
+        "rho": 0.5,
+        "n_clusters": 6,
+        "chi2_gls": 1479343217.836589,
+        "chi2_between": 1479343198.1592157
+      },
+      {
+        "rho": 0.9,
+        "n_clusters": 6,
+        "chi2_gls": 1479343294.559668,
+        "chi2_between": 1479343200.752693
+      }
+    ]
+  },
+  "pairwise_cluster_tests_holm_bonferroni": [
+    {
+      "rho": 0.0,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_M1_V32_V36_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 1,
+      "wins_b_smaller_abs_z": 0,
+      "ties": 6,
+      "delta_chi2_between_a_minus_b": -2.010156667009433e-06,
+      "p_sign_two_sided": 1.0,
+      "p_wilcoxon_abs_z_diff": 1.0,
+      "p_wilcoxon_chi2_diff": 1.0,
+      "p_exact_sign_flip_perm_chi2_diff": 1.0,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 1.0,
+      "p_holm_4family_perm_chi2": 1.0,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 1.0,
+      "p_holm_3noncond_perm_chi2": 1.0
+    },
+    {
+      "rho": 0.0,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_HISTORICAL_AREAL_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 1,
+      "wins_b_smaller_abs_z": 4,
+      "ties": 2,
+      "delta_chi2_between_a_minus_b": 1479343205.076609,
+      "p_sign_two_sided": 0.375,
+      "p_wilcoxon_abs_z_diff": 0.1875,
+      "p_wilcoxon_chi2_diff": 0.1875,
+      "p_exact_sign_flip_perm_chi2_diff": 0.1875,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 0.75,
+      "p_holm_4family_perm_chi2": 0.75,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 0.5625,
+      "p_holm_3noncond_perm_chi2": 0.5625
+    },
+    {
+      "rho": 0.0,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_M1_V32_V36_vs_SSZ_HISTORICAL_AREAL",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 4,
+      "wins_b_smaller_abs_z": 1,
+      "ties": 2,
+      "delta_chi2_between_a_minus_b": -1479343205.076611,
+      "p_sign_two_sided": 0.375,
+      "p_wilcoxon_abs_z_diff": 0.1875,
+      "p_wilcoxon_chi2_diff": 0.1875,
+      "p_exact_sign_flip_perm_chi2_diff": 0.1875,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 0.75,
+      "p_holm_4family_perm_chi2": 0.75,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 0.5625,
+      "p_holm_3noncond_perm_chi2": 0.5625
+    },
+    {
+      "rho": 0.0,
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "pair": "SSZ_M1_V32_V36_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 8,
+      "wins_a_smaller_abs_z": 2,
+      "wins_b_smaller_abs_z": 0,
+      "ties": 6,
+      "delta_chi2_between_a_minus_b": -0.8739518628746057,
+      "p_sign_two_sided": 0.5,
+      "p_wilcoxon_abs_z_diff": 0.5,
+      "p_wilcoxon_chi2_diff": 0.5,
+      "p_exact_sign_flip_perm_chi2_diff": 0.5,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 1.0,
+      "p_holm_4family_perm_chi2": 1.0
+    },
+    {
+      "rho": 0.5,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_M1_V32_V36_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 1,
+      "wins_b_smaller_abs_z": 0,
+      "ties": 6,
+      "delta_chi2_between_a_minus_b": -2.010156667009433e-06,
+      "p_sign_two_sided": 1.0,
+      "p_wilcoxon_abs_z_diff": 1.0,
+      "p_wilcoxon_chi2_diff": 1.0,
+      "p_exact_sign_flip_perm_chi2_diff": 1.0,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 1.0,
+      "p_holm_4family_perm_chi2": 1.0,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 1.0,
+      "p_holm_3noncond_perm_chi2": 1.0
+    },
+    {
+      "rho": 0.5,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_HISTORICAL_AREAL_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 1,
+      "wins_b_smaller_abs_z": 4,
+      "ties": 2,
+      "delta_chi2_between_a_minus_b": 1479343205.0778313,
+      "p_sign_two_sided": 0.375,
+      "p_wilcoxon_abs_z_diff": 0.1875,
+      "p_wilcoxon_chi2_diff": 0.1875,
+      "p_exact_sign_flip_perm_chi2_diff": 0.1875,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 0.75,
+      "p_holm_4family_perm_chi2": 0.75,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 0.5625,
+      "p_holm_3noncond_perm_chi2": 0.5625
+    },
+    {
+      "rho": 0.5,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_M1_V32_V36_vs_SSZ_HISTORICAL_AREAL",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 4,
+      "wins_b_smaller_abs_z": 1,
+      "ties": 2,
+      "delta_chi2_between_a_minus_b": -1479343205.0778334,
+      "p_sign_two_sided": 0.375,
+      "p_wilcoxon_abs_z_diff": 0.1875,
+      "p_wilcoxon_chi2_diff": 0.1875,
+      "p_exact_sign_flip_perm_chi2_diff": 0.1875,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 0.75,
+      "p_holm_4family_perm_chi2": 0.75,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 0.5625,
+      "p_holm_3noncond_perm_chi2": 0.5625
+    },
+    {
+      "rho": 0.5,
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "pair": "SSZ_M1_V32_V36_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 8,
+      "wins_a_smaller_abs_z": 2,
+      "wins_b_smaller_abs_z": 0,
+      "ties": 6,
+      "delta_chi2_between_a_minus_b": -0.6041828184027919,
+      "p_sign_two_sided": 0.5,
+      "p_wilcoxon_abs_z_diff": 0.5,
+      "p_wilcoxon_chi2_diff": 0.5,
+      "p_exact_sign_flip_perm_chi2_diff": 0.5,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 1.0,
+      "p_holm_4family_perm_chi2": 1.0
+    },
+    {
+      "rho": 0.9,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_M1_V32_V36_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 1,
+      "wins_b_smaller_abs_z": 0,
+      "ties": 6,
+      "delta_chi2_between_a_minus_b": -2.010156667009433e-06,
+      "p_sign_two_sided": 1.0,
+      "p_wilcoxon_abs_z_diff": 1.0,
+      "p_wilcoxon_chi2_diff": 1.0,
+      "p_exact_sign_flip_perm_chi2_diff": 1.0,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 1.0,
+      "p_holm_4family_perm_chi2": 1.0,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 1.0,
+      "p_holm_3noncond_perm_chi2": 1.0
+    },
+    {
+      "rho": 0.9,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_HISTORICAL_AREAL_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 1,
+      "wins_b_smaller_abs_z": 4,
+      "ties": 2,
+      "delta_chi2_between_a_minus_b": 1479343205.078311,
+      "p_sign_two_sided": 0.375,
+      "p_wilcoxon_abs_z_diff": 0.1875,
+      "p_wilcoxon_chi2_diff": 0.1875,
+      "p_exact_sign_flip_perm_chi2_diff": 0.1875,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 0.75,
+      "p_holm_4family_perm_chi2": 0.75,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 0.5625,
+      "p_holm_3noncond_perm_chi2": 0.5625
+    },
+    {
+      "rho": 0.9,
+      "scope": "headline_non_conditional_7clusters_8obs",
+      "pair": "SSZ_M1_V32_V36_vs_SSZ_HISTORICAL_AREAL",
+      "n_clusters": 7,
+      "wins_a_smaller_abs_z": 4,
+      "wins_b_smaller_abs_z": 1,
+      "ties": 2,
+      "delta_chi2_between_a_minus_b": -1479343205.078313,
+      "p_sign_two_sided": 0.375,
+      "p_wilcoxon_abs_z_diff": 0.1875,
+      "p_wilcoxon_chi2_diff": 0.1875,
+      "p_exact_sign_flip_perm_chi2_diff": 0.1875,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 0.75,
+      "p_holm_4family_perm_chi2": 0.75,
+      "p_holm_3noncond_sign": 1.0,
+      "p_holm_3noncond_wilcoxon_abs_z": 0.5625,
+      "p_holm_3noncond_perm_chi2": 0.5625
+    },
+    {
+      "rho": 0.9,
+      "scope": "headline_incl_conditional_8clusters_10obs",
+      "pair": "SSZ_M1_V32_V36_vs_GR_SCHWARZSCHILD_1PN",
+      "n_clusters": 8,
+      "wins_a_smaller_abs_z": 2,
+      "wins_b_smaller_abs_z": 0,
+      "ties": 6,
+      "delta_chi2_between_a_minus_b": -0.6130767941457069,
+      "p_sign_two_sided": 0.5,
+      "p_wilcoxon_abs_z_diff": 0.5,
+      "p_wilcoxon_chi2_diff": 0.5,
+      "p_exact_sign_flip_perm_chi2_diff": 0.5,
+      "p_holm_4family_sign": 1.0,
+      "p_holm_4family_wilcoxon_abs_z": 1.0,
+      "p_holm_4family_perm_chi2": 1.0
+    }
+  ],
+  "secondary_non_circular_checks": {
+    "M87_GEBHARDT_2011_STELLAR_DYNAMICS": {
+      "mass_solar": 6600000000.0,
+      "mass_sigma_solar": 400000000.0,
+      "distance_mpc": 17.9,
+      "note": "M/D is distance-invariant when M scales linearly with D. Walsh et al. (2013) gas dynamics gives 3.5e9 M_sun at 17.9 Mpc (factor ~2 systematic tension). Observed EHT 2017 ring diameter = 42 +/- 3 muas includes GRMHD emission-ring offset alpha ~ 1.0-1.1 relative to critical shadow diameter.",
+      "theta_g_muas": 3.639449693345002,
+      "d_shadow_GR_muas": 37.82227068278708,
+      "d_shadow_M1_crit_muas_conditional": 35.49893737617702,
+      "z_GR_vs_42muas_no_alpha_comb_sigma": -1.1065347497288645,
+      "z_M1_vs_42muas_no_alpha_comb_sigma": -1.7609883833560895,
+      "combined_sigma_GR_muas": 3.77550666008148,
+      "combined_sigma_M1_muas": 3.6917123845151463,
+      "alpha_needed_GR_to_hit_42": 1.1104568615737342,
+      "alpha_needed_M1_to_hit_42": 1.1831340063769284
+    },
+    "SIRIUS_B_ALT_HOLBERG_RADIUS_0.0084_RSUN": {
+      "w": 0.00025722709719142544,
+      "v_GR_km_s": 77.14451049536339,
+      "v_M1_km_s": 77.14451134642628,
+      "v_M1_minus_v_GR_m_s": 0.000851062893048038,
+      "observed_km_s": 80.65,
+      "sigma_obs_km_s": 0.77,
+      "note": "Shifting R from 0.008098 to 0.0084 R_sun shifts v_g by ~3 km/s (~4 sigma), dwarfing the ~0.0009 m/s M1-GR O(w^3) difference by 6 orders of magnitude!"
+    }
+  },
+  "circularity_and_gr_inferred_input_audit": {
+    "headline_benchmarks": {
+      "SOLAR_GRS_HARPS_LFC_2020": {
+        "system": "Sun",
+        "gr_inferred_inputs": false,
+        "joint_fit_flag": "NONE",
+        "independence_class": "INDEPENDENT_EPHEMERIS_AND_IAU_RADIUS",
+        "notes": "GM_sun and R_sun from planetary ephemerides / IAU 2015. Astrophysical systematic: CO5BOLD 3D convective blueshift model."
+      },
+      "GALILEO_ECCENTRIC_REDSHIFT_2018": {
+        "system": "Earth / Galileo GSAT-0201 & 0202",
+        "gr_inferred_inputs": false,
+        "joint_fit_flag": "NONE",
+        "independence_class": "INDEPENDENT_SLR_ORBITS_AND_GEOPOTENTIAL",
+        "notes": "GM_earth and orbits from SLR/GNSS ranging; Doppler subtracted assuming SR/1PN kinematics."
+      },
+      "SIRIUS_B_HST_STIS_2018": {
+        "system": "Sirius B (DA WD)",
+        "gr_inferred_inputs": false,
+        "joint_fit_flag": "RADIUS_PHOTOMETRIC_MRR_SENSITIVITY",
+        "independence_class": "INDEPENDENT_DYNAMICAL_MASS_MODEL_DEPENDENT_RADIUS",
+        "notes": "Mass 1.018 +/- 0.011 M_sun from Bond et al. (2017) visual binary astrometry (independent of redshift). Radius 0.008098 vs 0.0084 R_sun carries photometric/mass-radius-relation sensitivity."
+      },
+      "S2_PERICENTER_REDSHIFT_GRAVITY_2018": {
+        "system": "S2 orbiting Sgr A*",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "JOINTLY_FIT_1PN_POSTERIOR",
+        "independence_class": "GR_PARAMETRIZED_JOINT_FIT",
+        "notes": "WARNING: M_BH, R_0, orbital elements, and redshift factor f were jointly fit via 13-14 parameter 1PN GR-template MCMC posterior. Shares star S2 with Keck 2019 (cluster S2_REDSHIFT) and shares Sgr A* astrometry with GRAVITY 2020/2022."
+      },
+      "S2_PERICENTER_REDSHIFT_KECK_2019": {
+        "system": "S2 (S0-2) orbiting Sgr A*",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "JOINTLY_FIT_1PN_POSTERIOR",
+        "independence_class": "GR_PARAMETRIZED_JOINT_FIT_INDEPENDENT_INSTRUMENT",
+        "notes": "Independent Keck/NIRC2+OSIRIS dataset, but same star S2 (cluster S2_REDSHIFT) and Upsilon jointly estimated with M_BH, R_0, and orbital elements."
+      },
+      "S2_SCHWARZSCHILD_PRECESSION_GRAVITY_2020": {
+        "system": "S2 orbiting Sgr A*",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "JOINTLY_FIT_1PN_POSTERIOR",
+        "independence_class": "GR_PARAMETRIZED_JOINT_FIT_SHARED_STAR_S2",
+        "notes": "f_SP = (2 + 2*gamma - beta)/3 is scale-free at leading 1PN, but extracted from a 14-parameter orbital fit using the same S2 star and overlapping 1992-2018 NACO/SINFONI/GRAVITY dataset as GRAVITY 2018."
+      },
+      "MERCURY_MESSENGER_PPN_BETA_2017": {
+        "system": "Mercury / Sun",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "CASSINI_GAMMA_PRIOR_AND_J2_JOINT_FIT",
+        "independence_class": "EPHEMERIS_FIT_WITH_INDEPENDENT_GAMMA_PRIOR",
+        "notes": "Uses Cassini Shapiro gamma=1 prior to break solar J2-beta degeneracy (mild cross-benchmark coupling with Cassini 2003)."
+      },
+      "CASSINI_SHAPIRO_GAMMA_2003": {
+        "system": "Cassini / Sun",
+        "gr_inferred_inputs": false,
+        "joint_fit_flag": "NONE",
+        "independence_class": "INDEPENDENT_DSN_CONJUNCTION_TRACKING",
+        "notes": "Spacecraft state determined outside solar conjunction; plasma noise cancelled via dual X/Ka-band."
+      },
+      "EHT_SGRA_SHADOW_DELTA_VLTI_2022": {
+        "system": "Sgr A*",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "VLTI_MD_PRIOR_PLUS_GRMHD_CALIBRATION",
+        "independence_class": "CONDITIONAL_CRITICAL_BRANCH_SHARED_EHT_2017_IMAGE",
+        "notes": "M/D prior from GRAVITY 2022 stellar orbits (independent of EHT image, though weakly using 1PN orbital dynamics). EHT delta calibration relies on GRMHD library + ring-to-shadow alpha factor. Shares 2017 EHT image with Keck prior (cluster EHT_SGRA_2017). SSZ M1 prediction conditional on V34-V36 critical branch ell/mu ~ 2.712474425."
+      },
+      "EHT_SGRA_SHADOW_DELTA_KECK_2022": {
+        "system": "Sgr A*",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "KECK_MD_PRIOR_PLUS_GRMHD_CALIBRATION",
+        "independence_class": "CONDITIONAL_CRITICAL_BRANCH_SHARED_EHT_2017_IMAGE",
+        "notes": "M/D prior from Keck stellar orbits (independent of EHT image). Shares 2017 EHT image with VLTI prior (cluster EHT_SGRA_2017). Same GRMHD calibration and V36 critical-branch caveats."
+      },
+      "EHT_M87_SHADOW_DIAMETER_2019": {
+        "system": "M87*",
+        "gr_inferred_inputs": true,
+        "joint_fit_flag": "CIRCULAR_MASS_IN_EHT_PAPER_I",
+        "independence_class": "EXCLUDED_CIRCULAR_MASS_PRIOR",
+        "notes": "EHT Paper I mass 6.5e9 M_sun was inferred FROM the 42 muas ring assuming GR! Secondary non-circular check uses Gebhardt et al. (2011) stellar-dynamics mass 6.6 +/- 0.4 e9 M_sun (at D = 17.9 Mpc; M/D is distance-invariant; Walsh et al. 2013 gas dynamics gives ~3.5e9 M_sun, systematic factor ~2!). Also requires GRMHD emission-ring offset alpha ~ 1.0-1.1."
+      }
+    },
+    "pending_forward_model_and_blocked": [
+      {
+        "obs_id": "NICER_PSR_J0030_0451",
+        "object": "PSR J0030+0451",
+        "gr_inferred_inputs": true,
+        "reason": "Both M_NS and R_NS are jointly inferred via GR oblate-Schwarzschild ray-tracing pulse-profile modeling (Riley 2019, Miller 2019); cannot be treated as independent inputs to test SSZ without an SSZ ray-tracing forward model."
+      },
+      {
+        "obs_id": "NICER_PSR_J0740_6620",
+        "object": "PSR J0740+6620",
+        "gr_inferred_inputs": true,
+        "reason": "Radio Shapiro-delay mass prior (~2.07 M_sun) uses GR timing formula (weakly model-dependent), while R_NS is inferred purely via GR pulse-profile ray tracing (Riley 2021, Salmi 2024, Dittmann 2024)."
+      },
+      {
+        "obs_id": "NICER_MAXI_J1820_070",
+        "object": "MAXI J1820+070",
+        "gr_inferred_inputs": true,
+        "reason": "X-ray reflection ISCO / Fe-K line profile and reverberation lags assume Kerr metric + lamp-post corona geometry (Kara 2019); dynamical mass (Torres 2020) and VLBA parallax (Atri 2020) are independent."
+      },
+      {
+        "obs_id": "LIGO_GW150914_RINGDOWN",
+        "object": "GW150914",
+        "gr_inferred_inputs": true,
+        "reason": "Remnant mass M_f and spin chi_f from IMR PE assume GR inspiral-merger-ringdown templates; independent ringdown-only f_220/tau_220 measurement exists, but SSZ M1 lacks a covariant QNM spectrum derivation (BLOCKED)."
+      }
+    ],
+    "summary_counts": {
+      "total_in_blind_comparison": 11,
+      "excluded_explicit_circular": 1,
+      "contains_gr_inferred_or_joint_fit_inputs": 7,
+      "strictly_independent_primary_inputs": 4
+    }
+  }
+}

@@ -1,0 +1,532 @@
+diff --git a/docs/MATH_REPORT.md b/docs/MATH_REPORT.md
+index c5c07bc..6ddf3d2 100644
+--- a/docs/MATH_REPORT.md
++++ b/docs/MATH_REPORT.md
+@@ -20,19 +20,21 @@ where Ξ is the scaling perturbation from flat space.
+ 
+ ### 1.2 Effective Refractive Index Analogy
+ 
+-The phase accumulation along a light path:
++> **Grand Audit Fix (2026-12-28):** For the static metric $ds^2 = -D^2 c^2 dt^2 + s^2 dr^2 + r^2 d\Omega^2$ with $s = 1 + \Xi = D^{-1}$ (or isotropic $ds^2 = -D^2 c^2 dt^2 + D^{-2} d\mathbf{x}^2$), null geodesics ($ds^2 = 0$) obey $c\,dt / d\ell = \sqrt{B/A} = D^{-2} = s^2 = (1 + \Xi)^2$. Using only $n_{\rm eff} = s = 1 + \Xi$ omits the second factor of $(1 + \Xi)$ and yields only **half** of the GR deflection angle ($r_s/b$).
+ 
+-$$\Phi = \int s(\mathbf{x}) \, d\ell$$
++The effective optical index for null rays is:
+ 
+-This is analogous to optical path length with effective index:
++$$n_{\text{eff}} = \sqrt{\frac{B}{A}} = D^{-2} = s^2 = (1 + \Xi)^2 \approx 1 + 2\Xi + O(\Xi^2)$$
+ 
+-$$n_{\text{eff}} \approx s = 1 + \Xi$$
++The corresponding optical path length is:
++
++$$\Phi = \int n_{\text{eff}}(\mathbf{x}) \, d\ell = \int s(\mathbf{x})^2 \, d\ell$$
+ 
+ ### 1.3 Fermat Principle
+ 
+-Light follows paths that are stationary with respect to phase:
++Light follows paths that are stationary with respect to optical path length:
+ 
+-$$\delta \Phi = \delta \int s \, d\ell = 0$$
++$$\delta \Phi = \delta \int n_{\text{eff}} \, d\ell = \delta \int s^2 \, d\ell = 0$$
+ 
+ ---
+ 
+@@ -40,21 +42,21 @@ $$\delta \Phi = \delta \int s \, d\ell = 0$$
+ 
+ ### 2.1 Weak Field Approximation
+ 
+-For |Ξ| ≪ 1, the deflection angle is:
++For $|\Xi| \ll 1$, with $\Xi(r) = r_s/(2r) = GM/(c^2 r)$, the leading deflection angle is:
+ 
+-$$\boldsymbol{\alpha} = \int \nabla_\perp \ln s \, d\ell \approx \int \nabla_\perp \Xi \, d\ell$$
++$$\boldsymbol{\alpha} = \int \nabla_\perp \ln n_{\text{eff}} \, d\ell = 2 \int \nabla_\perp \ln s \, d\ell \approx 2 \int \nabla_\perp \Xi \, d\ell$$
+ 
+-**Derivation:**
++Integrating along the unperturbed straight path at impact parameter $b$ gives:
+ 
+-Starting from the eikonal equation for a spatially varying "index":
++$$\alpha = 2 \int_{-\infty}^{\infty} \frac{b\, r_s}{2(b^2 + \ell^2)^{3/2}} \, d\ell = \frac{2 r_s}{b} = \frac{4 G M}{c^2 b}$$
+ 
+-$$\nabla (\ln s) = \frac{\nabla s}{s}$$
++**Derivation:**
+ 
+-For s = 1 + Ξ with |Ξ| ≪ 1:
++Starting from the eikonal equation for $n_{\text{eff}} = s^2 = (1 + \Xi)^2$:
+ 
+-$$\frac{\nabla s}{s} = \frac{\nabla \Xi}{1 + \Xi} \approx \nabla \Xi$$
++$$\nabla (\ln n_{\text{eff}}) = 2\,\nabla (\ln s) = \frac{2\,\nabla s}{s} = \frac{2\,\nabla \Xi}{1 + \Xi} \approx 2\,\nabla \Xi$$
+ 
+-The perpendicular component integrated along the unperturbed path gives the deflection.
++The perpendicular component integrated along the unperturbed path gives the full 1PN GR deflection $4GM/(c^2 b)$ ($\gamma = 1$). The legacy single-factor expression $\int \nabla_\perp \Xi \, d\ell = r_s / b$ captures only half the deflection.
+ 
+ ### 2.2 Reduced Deflection
+ 
+@@ -343,8 +345,9 @@ $$\varphi_\gamma^{\text{est}} = \frac{1}{2} \arg(m_2)$$
+ 
+ | Quantity | Formula |
+ |----------|---------|
+-| Scaling function | s = 1 + Ξ |
+-| Deflection (weak field) | **α** ≈ ∫∇⊥Ξ dℓ |
++| Scaling function | s = 1 + Ξ = D⁻¹ |
++| Effective optical index | n_eff = √(B/A) = D⁻² = s² = (1 + Ξ)² |
++| Deflection (weak field) | **α** ≈ 2 ∫∇⊥Ξ dℓ = 2 r_s / b = 4GM/(c² b) |
+ | Lens equation | **β** = **θ** - **α**_red |
+ | Einstein ring | θ_E = α_red(θ_E) |
+ | Angular condition | β sin(φ-φ_β) + b sin(2(φ-φ_γ)) = 0 |
+diff --git a/test-reports/RADIAL_SCALING_GAUGE_REPORT.md b/test-reports/RADIAL_SCALING_GAUGE_REPORT.md
+index 8e27acb..e8c95dc 100644
+--- a/test-reports/RADIAL_SCALING_GAUGE_REPORT.md
++++ b/test-reports/RADIAL_SCALING_GAUGE_REPORT.md
+@@ -1,70 +1,37 @@
+-# Radial Scaling Gauge - Validation Report
+-
+-**Generated:** 2026-01-22T11:54:40.748710
+-
+-**Status:** 28/28 Tests Passed (100%)
+-
+----
+-
+-## Section 2 (8/8)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| Scaling factor s(r) = 1 + Xi(r) | PASS | 1 | 1 |
+-| Xi weak field: Xi = r_s/(2r) | PASS | 9.87342e-09 | 9.87342e-09 |
+-| s(r) -> 1 at infinity | PASS | 1 | 1 |
+-| Schwarzschild radius (Sun) | PASS | 2953.25 | 2954.13 |
+-| Xi at solar surface | PASS | 2.12222e-06 | 2.12222e-06 |
+-| s(R_sun) = 1 + Xi(R_sun) | PASS | 1 | 1 |
+-| Xi monotonically decreasing | PASS | 1 | 1 |
+-| Xi always positive | PASS | 1 | 1 |
+-
+-## Section 3 (7/7)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| k_eff = k0 * s(r) | PASS | 1e+07 | 1e+07 |
+-| Local c invariant | PASS | 2.99792e+08 | 2.99792e+08 |
+-| Phase in flat space | PASS | 1e+16 | 1.001e+16 |
+-| Phase excess in curved space | PASS | 5.568e+16 | 5.57358e+16 |
+-| Redshift z = Delta_Xi | PASS | 1.09245e-13 | 1.09245e-13 |
+-| D(r) = 1/(1 + Xi) | PASS | 1 | 1 |
+-| Wavelength scaling | PASS | 5e-07 | 5e-07 |
+-
+-## Appendix A.1 (3/3)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| Shapiro delay (Cassini 2003) | PASS | 0.000263774 | 0.000263774 |
+-| Shapiro delay (solar grazing) | PASS | 0.000270716 | 0.000270716 |
+-| PPN factor (1+gamma) for Shapiro | PASS | 0.000243395 | 0.000243395 |
+-
+-## Appendix A.2 (3/3)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| Light deflection at solar limb | PASS | 1.75 | 1.75096 |
+-| Deflection PPN formula | PASS | 4.24443e-06 | 4.24443e-06 |
+-| Deflection ~ 1/b | PASS | 2 | 2 |
+-
+-## Appendix B (2/2)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| WKB classical limit | PASS | 6.96e+19 | 6.96697e+19 |
+-| Phase ~ k0 | PASS | 2 | 2 |
+-
+-## Frame Problem (2/2)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| Loop closure I_ABC = 0 | PASS | 0 | 384 |
+-| Coordinate independence | PASS | 1.09245e-13 | 1.09245e-13 |
+-
+-## Experimental Validation (3/3)
+-
+-| Test | Result | Expected | Actual |
+-|------|--------|----------|--------|
+-| Pound-Rebka redshift | PASS | 2.46e-15 | 2.45838e-15 |
+-| GPS gravitational drift | PASS | 45.7 | 45.7229 |
+-| Tokyo Skytree clocks | PASS | 4.9e-14 | 4.91644e-14 |
++# Radial scaling gauge checks
++
++Run `python3 tests/test_radial_scaling_gauge.py` from the repository root.
++This is a numerical consistency suite using the legacy radial profile, including comparison with reference values. It cannot establish independent observational validation. The logarithmic change of variable checks one specific coordinate transformation.
++
++Generated 2026-12-28T03:40:20.085108. Passed 28 of 28.
++
++| Case | Expected | Actual | Result |
++| --- | ---: | ---: | --- |
++| s(r) = 1 + Xi(r) at r/r_s = 10 | 1.14939158133 | 1.14939158133 | PASS |
++| s(r) = 1 + Xi(r) at r/r_s = 100 | 1.01605014135 | 1.01605014135 | PASS |
++| s(r) = 1 + Xi(r) at r/r_s = 1000 | 1.0005 | 1.0005 | PASS |
++| s(r) = 1 + Xi(r) at r/r_s = 50653803 | 1.00000000987 | 1.00000000987 | PASS |
++| Weak-field limit: s(r) -> 1 | 1 | 1.0000005 | PASS |
++| D(r) = 1/s(r) at r/r_s = 2.0 | 0.643209079891 | 0.643209079891 | PASS |
++| D(r) = 1/s(r) at r/r_s = 10.0 | 0.870025512843 | 0.870025512843 | PASS |
++| D(r) = 1/s(r) at r/r_s = 100.0 | 0.984203396368 | 0.984203396368 | PASS |
++| k_eff = k × s(r) at r/r_s = 10.0 | 14443680.592 | 14443680.592 | PASS |
++| k_eff = k × s(r) at r/r_s = 100.0 | 12768062.639 | 12768062.639 | PASS |
++| k_eff = k × s(r) at r/r_s = 235780.6 | 12566397.2628 | 12566397.2628 | PASS |
++| Local c invariant at r/r_s = 2.0 | 299792458 | 299792458 | PASS |
++| Local c invariant at r/r_s = 10.0 | 299792458 | 299792458 | PASS |
++| Local c invariant at r/r_s = 100.0 | 299792458 | 299792458 | PASS |
++| Local c invariant at r/r_s = 235780.6 | 299792458 | 299792458 | PASS |
++| Shapiro delay (Cassini 2003) | 0.000264749499916 | 0.000264749499916 | PASS |
++| Shapiro delay (solar grazing) | 238.913838143 | 238.913838143 | PASS |
++| PPN factor (1+gamma) for Shapiro | 2 | 2 | PASS |
++| Solar limb deflection (Eddington 1919) | 1.75 | 1.74963372899 | PASS |
++| PPN factor (1+gamma) for lensing | 2 | 2 | PASS |
++| Deflection precision (Gaia 2021) | 1.69649273749e-06 | 1.69649273749e-06 | PASS |
++| WKB gravitational phase excess | 7.87541986224e+17 | 7.87542028952e+17 | PASS |
++| Interferometer phase difference | 0 | 0.000644683837891 | PASS |
++| Frame consistency (loop closure) | 0 | -5.29360387227e-17 | PASS |
++| Radial length under logarithmic reparametrization | 6963401023.55 | 6963401034.71 | PASS |
++| Pound-Rebka experiment (1960) | 2.56e-15 | 2.45838496408e-15 | PASS |
++| GPS daily time drift | 45.7 | 45.7228954033 | PASS |
++| Tokyo Skytree optical clocks (2020) | 4.9e-14 | 4.91644003169e-14 | PASS |
+diff --git a/test-reports/radial_scaling_gauge_results.json b/test-reports/radial_scaling_gauge_results.json
+index 315efc6..b40ee96 100644
+--- a/test-reports/radial_scaling_gauge_results.json
++++ b/test-reports/radial_scaling_gauge_results.json
+@@ -1,5 +1,5 @@
+ {
+-  "timestamp": "2026-01-22T12:13:56.194581",
++  "timestamp": "2026-12-28T03:40:20.085108",
+   "total": 28,
+   "passed": 28,
+   "failed": 0,
+@@ -8,8 +8,8 @@
+     {
+       "name": "s(r) = 1 + Xi(r) at r/r_s = 10",
+       "passed": true,
+-      "expected": 1.999999906034664,
+-      "actual": 1.999999906034664,
++      "expected": 1.1493915813254942,
++      "actual": 1.1493915813254942,
+       "tolerance": 1e-14,
+       "description": "Radial scaling factor (strong field)",
+       "paper_section": "Section 2",
+@@ -18,8 +18,8 @@
+     {
+       "name": "s(r) = 1 + Xi(r) at r/r_s = 100",
+       "passed": true,
+-      "expected": 2.0,
+-      "actual": 2.0,
++      "expected": 1.016050141352732,
++      "actual": 1.016050141352732,
+       "tolerance": 1e-14,
+       "description": "Radial scaling factor (strong field)",
+       "paper_section": "Section 2",
+@@ -58,8 +58,8 @@
+     {
+       "name": "D(r) = 1/s(r) at r/r_s = 2.0",
+       "passed": true,
+-      "expected": 0.5100266630200694,
+-      "actual": 0.5100266630200694,
++      "expected": 0.6432090798909489,
++      "actual": 0.6432090798909489,
+       "tolerance": 1e-14,
+       "description": "Time dilation equals inverse scaling",
+       "paper_section": "Appendix",
+@@ -68,8 +68,8 @@
+     {
+       "name": "D(r) = 1/s(r) at r/r_s = 10.0",
+       "passed": true,
+-      "expected": 0.5000000234913351,
+-      "actual": 0.5000000234913351,
++      "expected": 0.8700255128428783,
++      "actual": 0.8700255128428783,
+       "tolerance": 1e-14,
+       "description": "Time dilation equals inverse scaling",
+       "paper_section": "Appendix",
+@@ -78,8 +78,8 @@
+     {
+       "name": "D(r) = 1/s(r) at r/r_s = 100.0",
+       "passed": true,
+-      "expected": 0.5,
+-      "actual": 0.5,
++      "expected": 0.9842033963684474,
++      "actual": 0.9842033963684474,
+       "tolerance": 1e-14,
+       "description": "Time dilation equals inverse scaling",
+       "paper_section": "Appendix",
+@@ -88,9 +88,9 @@
+     {
+       "name": "k_eff = k \u00d7 s(r) at r/r_s = 10.0",
+       "passed": true,
+-      "expected": 25132740.047915112,
+-      "actual": 25132740.047915112,
+-      "tolerance": 2.5132740047915114e-07,
++      "expected": 14443680.591960514,
++      "actual": 14443680.591960514,
++      "tolerance": 1.4443680591960513e-07,
+       "description": "Effective wavenumber scaling",
+       "paper_section": "Section 3",
+       "equation_ref": "k_eff(r) = k \u00d7 s(r)"
+@@ -98,9 +98,9 @@
+     {
+       "name": "k_eff = k \u00d7 s(r) at r/r_s = 100.0",
+       "passed": true,
+-      "expected": 25132741.228718348,
+-      "actual": 25132741.228718348,
+-      "tolerance": 2.513274122871835e-07,
++      "expected": 12768062.639010457,
++      "actual": 12768062.639010457,
++      "tolerance": 1.2768062639010458e-07,
+       "description": "Effective wavenumber scaling",
+       "paper_section": "Section 3",
+       "equation_ref": "k_eff(r) = k \u00d7 s(r)"
+@@ -246,12 +246,12 @@
+       "equation_ref": "\u03b4_AB + \u03b4_BC + \u03b4_CA = 0"
+     },
+     {
+-      "name": "Coordinate independence of rho",
++      "name": "Radial length under logarithmic reparametrization",
+       "passed": true,
+       "expected": 6963401023.549434,
+-      "actual": 6963401023.549437,
++      "actual": 6963401034.705849,
+       "tolerance": 696340.1023549434,
+-      "description": "Physical distance rho is coordinate-independent",
++      "description": "Radial length agrees in r and log(r/r1) coordinates",
+       "paper_section": "Section 5",
+       "equation_ref": "drho = s(r) dr"
+     },
+diff --git a/tests/test_lensing_deflection_regression.py b/tests/test_lensing_deflection_regression.py
+new file mode 100644
+index 0000000..4914c6d
+--- /dev/null
++++ b/tests/test_lensing_deflection_regression.py
+@@ -0,0 +1,99 @@
++#!/usr/bin/env python3
++"""Regression and mutation tests for optical index n_eff = D^-2 = (1+Xi)^2 in ssz-lensing."""
++
++import math
++from pathlib import Path
++import importlib.util
++import numpy as np
++import pytest
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++MOD_PATH = REPO_ROOT / "tests" / "test_radial_scaling_gauge.py"
++
++
++def _load_rsg():
++    spec = importlib.util.spec_from_file_location("test_radial_scaling_gauge", MOD_PATH)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def _numerical_deflection_from_index(index_fn, b: float, r_s: float, l_max_factor: float = 2000.0) -> float:
++    """Integrate alpha = int_{-L}^{+L} (d/db) ln n(sqrt(b^2 + l^2)) dl numerically."""
++    L = l_max_factor * b
++    # Cluster grid points near closest approach using sinh substitution: l = b * sinh(t)
++    t_max = math.asinh(L / b)
++    t = np.linspace(-t_max, t_max, 20001)
++    l = b * np.sinh(t)
++    dl_dt = b * np.cosh(t)
++    eps = 1e-5 * b
++    r_plus = np.sqrt((b + eps) ** 2 + l ** 2)
++    r_minus = np.sqrt((b - eps) ** 2 + l ** 2)
++    dln_db = (np.log([index_fn(r, r_s) for r in r_plus]) - np.log([index_fn(r, r_s) for r in r_minus])) / (2.0 * eps)
++    # Note: d/db ln(n) is negative for decreasing n; deflection magnitude is -integral
++    return float(-np.trapezoid(dln_db * dl_dt, t)) if hasattr(np, "trapezoid") else float(-np.trapz(dln_db * dl_dt, t))
++
++
++def test_optical_index_matches_d_minus_two():
++    rsg = _load_rsg()
++    r_s = rsg.schwarzschild_radius(rsg.M_SUN)
++    for mult in [200.0, 1000.0, 1e5]:
++        r = mult * r_s
++        n_eff = rsg.optical_index_ssz(r, r_s)
++        d = rsg.time_dilation_ssz(r, r_s)
++        xi, _ = rsg.xi_auto(r, r_s)
++        assert math.isclose(n_eff, 1.0 / (d * d), rel_tol=1e-14)
++        assert math.isclose(n_eff, (1.0 + xi) ** 2, rel_tol=1e-14)
++
++
++def test_leading_deflection_matches_4gm_over_c2b():
++    rsg = _load_rsg()
++    r_s = rsg.schwarzschild_radius(rsg.M_SUN)
++    b = 1000.0 * r_s
++    alpha_gr = 4.0 * rsg.G * rsg.M_SUN / (rsg.C ** 2 * b)
++    assert math.isclose(alpha_gr, 2.0 * r_s / b, rel_tol=1e-15)
++    assert math.isclose(rsg.deflection_angle_metric_weak_field(b, rsg.M_SUN), alpha_gr, rel_tol=1e-15)
++
++    alpha_num = _numerical_deflection_from_index(rsg.optical_index_ssz, b, r_s)
++    assert math.isclose(alpha_num, alpha_gr, rel_tol=5e-3)
++
++
++def test_mutation_legacy_single_factor_gives_half_gr():
++    rsg = _load_rsg()
++    r_s = rsg.schwarzschild_radius(rsg.M_SUN)
++    b = 1000.0 * r_s
++    alpha_gr = 2.0 * r_s / b
++
++    with pytest.warns(DeprecationWarning, match="half GR"):
++        alpha_legacy = rsg.deflection_angle_xi(b, rsg.M_SUN)
++    assert math.isclose(alpha_legacy / alpha_gr, 0.5, rel_tol=1e-12)
++
++    with pytest.warns(DeprecationWarning, match="half GR"):
++        _ = rsg.optical_index_legacy_s(b, r_s)
++
++    alpha_num_legacy = _numerical_deflection_from_index(
++        lambda r, rs: rsg.scaling_factor(r, rs), b, r_s
++    )
++    assert math.isclose(alpha_num_legacy / alpha_gr, 0.5, rel_tol=5e-3)
++
++
++def test_math_report_documents_d_minus_two():
++    doc = (REPO_ROOT / "docs" / "MATH_REPORT.md").read_text(encoding="utf-8")
++    assert "D^{-2}" in doc
++    assert "(1 + \\Xi)^2" in doc
++    assert "\\frac{4 G M}{c^2 b}" in doc
++
++
++def test_phase_integral_and_log_coordinate():
++    m = _load_rsg()
++    k, a, b = 3.5, 200., 400.
++    # Pure weak branch, rs=1, s=1+1/(2r).
++    expected = k * (b - a + 0.5 * math.log(b/a))
++    assert m.phase_accumulation(k, a, b, 1.) == pytest.approx(expected, rel=1e-9)
++    assert m.phase_accumulation(k, b, a, 1.) == pytest.approx(-expected, rel=1e-9)
++    assert m.phase_accumulation(k, a, a, 1.) == 0.
++    with pytest.raises(ValueError):
++        m.phase_accumulation(k, a, b, 1., n_points=1)
++    result = m.test_coordinate_independence()
++    assert result.passed
++    assert result.actual == pytest.approx(result.expected, rel=2e-9)
+diff --git a/tests/test_radial_scaling_gauge.py b/tests/test_radial_scaling_gauge.py
+index bf1b929..55d738e 100644
+--- a/tests/test_radial_scaling_gauge.py
++++ b/tests/test_radial_scaling_gauge.py
+@@ -22,6 +22,10 @@ Licensed under Anti-Capitalist Software License v1.4
+ """
+ 
+ import numpy as np
++try:
++    from numpy import trapezoid
++except ImportError:  # NumPy < 2.0
++    from numpy import trapz as trapezoid
+ from dataclasses import dataclass, field
+ from typing import List, Dict, Tuple, Optional
+ from datetime import datetime
+@@ -250,10 +254,12 @@ def phase_accumulation(k: float, r1: float, r2: float, r_s: float,
+     Phase accumulation along radial path (Paper Section 3).
+     Deltaphi = k ∫[r1,r2] s(r) dr
+     """
++    if n_points < 2:
++        raise ValueError("Phase quadrature needs at least two samples")
+     r_vals = np.linspace(r1, r2, n_points)
+     s_vals = np.array([scaling_factor(r, r_s) for r in r_vals])
+     dr = (r2 - r1) / (n_points - 1)
+-    return k * np.trapz(s_vals, dx=dr)
++    return k * trapezoid(s_vals, dx=dr)
+ 
+ 
+ def shapiro_delay_xi(r_min: float, r1: float, r2: float, M: float) -> float:
+@@ -293,21 +299,65 @@ def shapiro_delay_gr(r_min: float, r1: float, r2: float, M: float) -> float:
+     return r_s * (1 + GAMMA_PPN) * np.log(4 * r1 * r2 / r_min**2) / C
+ 
+ 
++def optical_index_ssz(r: float, r_s: float) -> float:
++    """
++    Canonical effective optical refractive index for null geodesics:
++        n_eff(r) = sqrt(B/A) = D(r)^(-2) = s(r)^2 = (1 + Xi(r))^2
++    """
++    s = scaling_factor(r, r_s)
++    return s * s
++
++
++def optical_index_legacy_s(r: float, r_s: float) -> float:
++    """
++    DEPRECATED legacy single-factor index n_legacy = s = 1 + Xi.
++    Missing the second (1 + Xi) factor produces half the GR deflection angle.
++    """
++    import warnings
++    warnings.warn(
++        "optical_index_legacy_s() omits the second (1+Xi) factor and gives half GR deflection; "
++        "use optical_index_ssz() = D^-2 = (1+Xi)^2.",
++        DeprecationWarning,
++        stacklevel=2,
++    )
++    return scaling_factor(r, r_s)
++
++
+ def deflection_angle_xi(b: float, M: float) -> float:
+     """
+-    Deflection angle using Xi gradient (Paper Appendix A.2).
+-    alpha = ∫ ∇⊥ Xi(r) dℓ ~ r_s / b
++    DEPRECATED legacy single-factor deflection using n_legacy = 1 + Xi (half GR).
++    alpha_legacy = ∫ ∇⊥ Xi(r) dℓ ~ r_s / b  (= 2GM / (c^2 b), HALF of GR!).
++
++    Use deflection_angle_metric_weak_field() = 2*r_s/b = 4GM/(c^2 b)
++    derived from n_eff = D^-2 = (1+Xi)^2 instead.
+     """
++    import warnings
++    warnings.warn(
++        "deflection_angle_xi() uses legacy n_eff = 1+Xi (half GR = r_s/b). "
++        "Use deflection_angle_metric_weak_field() = 2*r_s/b = 4GM/(c^2 b).",
++        DeprecationWarning,
++        stacklevel=2,
++    )
+     r_s = schwarzschild_radius(M)
+     return r_s / b
+ 
+ 
++def deflection_angle_metric_weak_field(b: float, M: float) -> float:
++    """
++    Canonical leading weak-field null-geodesic deflection from n_eff = D^-2 = (1+Xi)^2:
++        alpha = ∫ ∇⊥ ln(n_eff) dℓ ≈ 2 ∫ ∇⊥ Xi dℓ = 2*r_s / b = 4GM / (c^2 b)
++    """
++    r_s = schwarzschild_radius(M)
++    return 2 * r_s / b
++
++
+ def deflection_angle_ppn(b: float, M: float) -> float:
+     """
+     PPN-corrected deflection angle.
+-    alpha_PPN = (1+gamma) × r_s / b
++    alpha_PPN = (1+gamma) × r_s / b  (= 2*r_s/b = 4GM/(c^2 b) for gamma = 1)
+     """
+-    return (1 + GAMMA_PPN) * deflection_angle_xi(b, M)
++    r_s = schwarzschild_radius(M)
++    return (1 + GAMMA_PPN) * (r_s / b)
+ 
+ 
+ def deflection_angle_gr(b: float, M: float) -> float:
+@@ -780,25 +830,24 @@ def test_coordinate_independence():
+     n_points = 10000
+     r_vals = np.linspace(r1, r2, n_points)
+     s_vals = np.array([scaling_factor(r, r_s) for r in r_vals])
+-    rho = np.trapz(s_vals, r_vals)
++    rho = trapezoid(s_vals, r_vals)
+     
+-    # Same calculation with different coordinate resolution
+-    n_points_2 = 5000
+-    r_vals_2 = np.linspace(r1, r2, n_points_2)
++    # Independent parametrization u = log(r/r1), dr = r du.
++    u = np.linspace(0.0, np.log(r2 / r1), n_points // 2)
++    r_vals_2 = r1 * np.exp(u)
+     s_vals_2 = np.array([scaling_factor(r, r_s) for r in r_vals_2])
+-    rho_2 = np.trapz(s_vals_2, r_vals_2)
+-    
+-    # Should give same result (coordinate-independent)
++    rho_2 = trapezoid(s_vals_2 * r_vals_2, u)
++
+     agreement = abs(rho - rho_2) / rho
+     passed = agreement < 1e-4
+     
+     return TestResult(
+-        name="Coordinate independence of rho",
++        name="Radial length under logarithmic reparametrization",
+         passed=passed,
+         expected=rho,
+         actual=rho_2,
+         tolerance=rho * 1e-4,
+-        description="Physical distance rho is coordinate-independent",
++        description="Radial length agrees in r and log(r/r1) coordinates",
+         paper_section="Section 5",
+         equation_ref="drho = s(r) dr"
+     )

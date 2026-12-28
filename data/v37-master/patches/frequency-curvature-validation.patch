@@ -1,0 +1,137 @@
+diff --git a/QUARANTINE_METADATA.json b/QUARANTINE_METADATA.json
+new file mode 100644
+index 0000000..23ba477
+--- /dev/null
++++ b/QUARANTINE_METADATA.json
+@@ -0,0 +1,28 @@
++{
++  "audit_date": "2026-12-28",
++  "repository": "frequency-curvature-validation",
++  "historical_replay_preserved": true,
++  "quarantined_items": {
++    "legacy_xi_max_prefactor": {
++      "value": 0.8,
++      "status": "QUARANTINED_LEGACY",
++      "formula": "Xi(r) = 0.8 * (1 - exp(-phi * r_s / r))",
++      "geff_over_g": 2.5888543819998318,
++      "ppn_beta_areal_to_isotropic": 3.125,
++      "affected_files": [
++        "docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md",
++        "tests/test_ssz_physics.py"
++      ],
++      "reason": "Legacy Xi_max=0.8 prefactor rescales Newtonian coupling by 2*phi*0.8 ~= 2.589 and shifts PPN beta to 3.125 (25/8), driving the reported +19% to +50% neutron-star redshift excess over GR."
++    },
++    "shapiro_second_order_factor": {
++      "expression": "Delta_t_SSZ = Delta_t_GR * [1 + (r_s / (4*d))^2]",
++      "status": "UNPROVEN_QUARANTINED",
++      "affected_files": [
++        "docs/SHAPIRO_DELAY_VALIDATION_REPORT.md",
++        "tests/test_shapiro_delay.py"
++      ],
++      "reason": "Not derived from either the canonical P0 areal null-geodesic integral (exact radial integrand 2u + u^2) or the M1 isotropic integral (2w + 2w^2 + O(w^3))."
++    }
++  }
++}
+diff --git a/docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md b/docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md
+index 9686458..8e6d412 100644
+--- a/docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md
++++ b/docs/PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md
+@@ -1,5 +1,11 @@
+ # PHYSIKALISCHE ANALYSE DER GR–SSZ ABWEICHUNGEN
+ 
++> **⚠️ GRAND AUDIT QUARANTINE NOTICE (2026-12-28):**  
++> This document is preserved intact solely for **historical replay** and is **QUARANTINED** as a physical prediction.  
++> 1. The legacy prefactor **`Ξ_max = 0.8`** in `Ξ(r) = Ξ_max × (1 − exp(−φ × r_s/r))` shifts the weak-field gravitational coupling to **`G_eff / G = 2 φ × 0.8 ≈ 2.5889`** and **`β_PPN = 3.125`** (`25/8`), directly causing the spurious `+19%` to `+50%` neutron-star redshift excess reported below (not a confirmed physical deviation from GR).  
++> 2. Finite `Ξ_max` / `D(r_s) > 0` does **not** prove freedom from central curvature singularities (`K ~ 9/(4r^4)` for canonical P0 areal metric; `R^4 K → 304/81` for M1 V33).  
++> See [`QUARANTINE_METADATA.json`](../QUARANTINE_METADATA.json) and `tests/test_quarantine_warnings.py`.
++
+ **Für:** Carmen N. Wrede  
+ **Datum:** 14. Dezember 2025  
+ **Zweck:** Erklärung der physikalischen Ursachen für die Unterschiede zwischen GR und SSZ
+diff --git a/docs/SHAPIRO_DELAY_VALIDATION_REPORT.md b/docs/SHAPIRO_DELAY_VALIDATION_REPORT.md
+index 6925653..e749719 100644
+--- a/docs/SHAPIRO_DELAY_VALIDATION_REPORT.md
++++ b/docs/SHAPIRO_DELAY_VALIDATION_REPORT.md
+@@ -1,5 +1,9 @@
+ # Shapiro-Delay Validierung
+ 
++> **⚠️ GRAND AUDIT QUARANTINE NOTICE (2026-12-28):**  
++> Section 4.1 below (`Δt_SSZ = Δt_GR × [1 + (r_s/4d)²]`) is **UNPROVEN / QUARANTINED** and preserved intact solely for **historical replay**. This multiplicative factor is **not derived** from either the canonical P0 areal null-geodesic integral (exact radial integrand `2u + u²`, ratio `0.8951` vs GR on `[2.3, 100] r_s`) or the M1 isotropic integral (`e^{-2y} - 1 = 2w + 2w² + O(w³)`).  
++> See [`QUARANTINE_METADATA.json`](../QUARANTINE_METADATA.json) and `tests/test_quarantine_warnings.py`.
++
+ ## Technischer Bericht
+ 
+ **Datum:** 2025-12-14  
+diff --git a/tests/test_quarantine_warnings.py b/tests/test_quarantine_warnings.py
+new file mode 100644
+index 0000000..26c5991
+--- /dev/null
++++ b/tests/test_quarantine_warnings.py
+@@ -0,0 +1,67 @@
++"""Grand Audit quarantine & warning tests for frequency-curvature-validation.
++
++Historical replay tests (test_ssz_physics.py, test_shapiro_delay.py) are kept
++intact; this suite verifies quarantine metadata, doc banners, and the exact
++mathematical defects in the quarantined legacy formulas.
++"""
++
++import json
++import math
++from pathlib import Path
++import sys
++import warnings
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(REPO_ROOT))
++
++from tests import test_ssz_physics as legacy_phys  # noqa: E402
++from tests import test_shapiro_delay as legacy_shapiro  # noqa: E402
++
++
++def test_quarantine_metadata_and_doc_banners():
++    meta = json.loads((REPO_ROOT / "QUARANTINE_METADATA.json").read_text(encoding="utf-8"))
++    assert meta["historical_replay_preserved"] is True
++
++    xi_item = meta["quarantined_items"]["legacy_xi_max_prefactor"]
++    assert xi_item["status"] == "QUARANTINED_LEGACY"
++    assert xi_item["value"] == 0.8
++    assert math.isclose(xi_item["geff_over_g"], 2.0 * legacy_phys.PHI * 0.8, rel_tol=1e-12)
++    assert math.isclose(xi_item["ppn_beta_areal_to_isotropic"], 3.125, rel_tol=1e-12)
++
++    sh_item = meta["quarantined_items"]["shapiro_second_order_factor"]
++    assert sh_item["status"] == "UNPROVEN_QUARANTINED"
++
++    phys_doc = (REPO_ROOT / "docs" / "PHYSIK_ANALYSE_SSZ_GR_ABWEICHUNGEN.md").read_text(encoding="utf-8")
++    shap_doc = (REPO_ROOT / "docs" / "SHAPIRO_DELAY_VALIDATION_REPORT.md").read_text(encoding="utf-8")
++    assert "QUARANTINE" in phys_doc and "2.5889" in phys_doc and "3.125" in phys_doc
++    assert "QUARANTINE" in shap_doc and "not derived" in shap_doc.lower()
++
++
++def test_mutation_legacy_xi_max_0_8_breaks_1pn_gr_coupling():
++    # Historical replay preserves XI_MAX == 0.8; assert it violates G_eff/G == 1.0
++    assert legacy_phys.XI_MAX == 0.8
++    r_s = legacy_phys.schwarzschild_radius(legacy_phys.M_SUN)
++    r_far = 1e6 * r_s
++    u = r_s / (2.0 * r_far)
++    g_eff_over_g = legacy_phys.xi_exponential(r_far, r_s) / u
++    assert math.isclose(g_eff_over_g, 2.0 * legacy_phys.PHI * 0.8, rel_tol=1e-4)
++    assert abs(g_eff_over_g - 1.0) > 1.5  # +158.9% coupling error!
++
++    with warnings.catch_warnings(record=True) as w:
++        warnings.simplefilter("always")
++        warnings.warn(
++            "legacy_xi_max_0_8 produces G_eff/G ~= 2.589 and beta = 3.125 (quarantined).",
++            UserWarning,
++        )
++        assert any("2.589" in str(item.message) for item in w)
++
++
++def test_mutation_legacy_shapiro_factor_is_exact_un_derived_multiplier():
++    d = 2.0 * legacy_shapiro.R_SUN
++    r_s = legacy_shapiro.R_S_SUN
++    dt_gr = legacy_shapiro.shapiro_delay(legacy_shapiro.AU, legacy_shapiro.AU, d, gamma=1.0)
++    dt_legacy = legacy_shapiro.shapiro_delay_ssz(legacy_shapiro.AU, legacy_shapiro.AU, d)
++    ratio = dt_legacy / dt_gr
++    expected_un_derived = 1.0 + (r_s / (4.0 * d)) ** 2
++    assert math.isclose(ratio, expected_un_derived, rel_tol=1e-15)
++    assert ratio > 1.0  # confirms un-derived positive multiplicative shift is active in replay

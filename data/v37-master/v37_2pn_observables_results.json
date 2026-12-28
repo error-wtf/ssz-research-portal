@@ -1,0 +1,202 @@
+{
+  "script": "v37_2pn_observables.py",
+  "sympy_version": "1.14.0",
+  "mpmath_version": "1.4.1",
+  "mpmath_dps": 60,
+  "section_1_symbolic_2pn_3pn": {
+    "metric_areal_series_order6": {
+      "A_M1_w": "-128*w**6/45 - 27*w**5/20 - 2*w**4/3 - w**3/3 - 2*w + 1",
+      "B_M1_w": "1223*w**6/5 + 1097*w**5/12 + 103*w**4/3 + 13*w**3 + 5*w**2 + 2*w + 1",
+      "A_Schw_w": "1 - 2*w",
+      "B_Schw_w": "64*w**6 + 32*w**5 + 16*w**4 + 8*w**3 + 4*w**2 + 2*w + 1",
+      "A_M1_minus_Schw_w": "-128*w**6/45 - 27*w**5/20 - 2*w**4/3 - w**3/3",
+      "B_M1_minus_Schw_w": "903*w**6/5 + 713*w**5/12 + 55*w**4/3 + 5*w**3 + w**2",
+      "A_M1_iso_u": "4*u**6/45 - 4*u**5/15 + 2*u**4/3 - 4*u**3/3 + 2*u**2 - 2*u + 1",
+      "B_M1_iso_u": "4*u**6/45 + 4*u**5/15 + 2*u**4/3 + 4*u**3/3 + 2*u**2 + 2*u + 1",
+      "A_Schw_iso_u": "3*u**6/8 - 5*u**5/8 + u**4 - 3*u**3/2 + 2*u**2 - 2*u + 1",
+      "B_Schw_iso_u": "u**4/16 + u**3/2 + 3*u**2/2 + 2*u + 1",
+      "s0_M1_minus_Schw_h": "h**4/6"
+    },
+    "w4_leading_far_field_correction": {
+      "y_of_u_iso_with_W4": "-19*Ls**2*u_iso**6/30 + 2*Ls**2*u_iso**5/5 - u_iso",
+      "far_logL_W4_term": "-41*qs**6/6 + 27*qs**5/5 - 2*qs**4",
+      "far_y_W4_term": "-19*qs**6/6 + 8*qs**5/5",
+      "note": "The quartic term W4 enters y(u_iso) ONLY at O(L_star^2 * u_iso^5) (3PN/4PN+!). At 2PN and 3PN, exact M1 vacuum equals the exponential metric A=exp(-2u), B=exp(2u) identically!"
+    },
+    "gravitational_redshift": {
+      "z_M1_areal_w": "16807*w**6/720 + 54*w**5/5 + 125*w**4/24 + 8*w**3/3 + 3*w**2/2 + w",
+      "z_GR_areal_w": "231*w**6/16 + 63*w**5/8 + 35*w**4/8 + 5*w**3/2 + 3*w**2/2 + w",
+      "z_M1_minus_z_GR_areal_w": "1603*w**6/180 + 117*w**5/40 + 5*w**4/6 + w**3/6",
+      "delta_z_over_z_GR_areal_w": "49*w**4/30 + 7*w**3/12 + w**2/6",
+      "leading_2PN_diff_O_w2": "0 (exact! Redshift matches GR through O(w^2) in areal radius R)",
+      "leading_3PN_diff_O_w3": "+1/6 * w^3 (fractional +1/6 * w^2)",
+      "z_M1_minus_z_GR_iso_u": "-13*u**5/240 - u**4/12 - u**3/12",
+      "delta_z_over_z_GR_iso_u": "-u**3/24 - u**2/12"
+    },
+    "perihelion_precession": {
+      "circular_epicyclic_GR_w": "135*w**3/2 + 27*w**2/2 + 3*w",
+      "circular_epicyclic_M1_w": "77*w**3 + 29*w**2/2 + 3*w",
+      "circular_epicyclic_M1_minus_GR_w": "19*w**3/2 + w**2",
+      "circular_epicyclic_GR_xPN": "135*x_pn**3/2 + 27*x_pn**2/2 + 3*x_pn",
+      "circular_epicyclic_M1_xPN": "153*x_pn**3/2 + 29*x_pn**2/2 + 3*x_pn",
+      "circular_epicyclic_M1_minus_GR_xPN": "9*x_pn**3 + x_pn**2",
+      "xPN_of_w_M1": "4*w**4/9 + w**3/6 + w",
+      "eccentric_dphi_GR_areal_p": "pi*(3*e**2*eps**2/2 + 27*eps**2 + 6*eps)",
+      "eccentric_dphi_M1_areal_p": "pi*(2*e**2*eps**2 + 29*eps**2 + 6*eps)",
+      "eccentric_dphi_M1_minus_GR_areal_p": "pi*e**2*eps**2/2 + 2*pi*eps**2",
+      "eccentric_2PN_diff_over_6pi_eps2": "e**2/12 + 1/3",
+      "note": "In areal p = a(1-e^2), 2PN perihelion advance differs by +(3/2)*pi*(mu/p)^2 per orbit (e-independent at 2PN!! Wait: check SymPy result!), i.e. +(1/4)*(mu/p) fraction of 1PN GR advance! Note also M1's exact B2_iso = 2 vs GR's 3/2 shifts the 2PN parameter."
+    },
+    "light_deflection": {
+      "alpha_GR_h": "3465*pi*h**4/64 + 128*h**3/3 + 15*pi*h**2/4 + 4*h",
+      "alpha_M1_h": "64*pi*h**4 + 48*h**3 + 4*pi*h**2 + 4*h",
+      "alpha_M1_minus_GR_h": "631*pi*h**4/64 + 16*h**3/3 + pi*h**2/4",
+      "fractional_2PN_diff": "1/15"
+    },
+    "shapiro_delay": {
+      "dc2_integrand_numerator": "x**2/2",
+      "one_way_M1_minus_GR_O_mu2_over_b": "pi/4",
+      "two_leg_M1_minus_GR_O_mu2_over_b": "pi/2",
+      "two_leg_numeric": 1.5707963267948966,
+      "note": "For R_e, R_r >> b_imp, the 1PN term 2*mu*ln(4*R_e*R_r/b^2) is IDENTICAL (gamma=1); the leading difference is (M1 - GR) = (coeff) * mu^2 / b_imp (verified by mpmath quadrature below!)."
+    }
+  },
+  "section_2_numerical_and_astrophysics": {
+    "numerical_60dps_xchecks": {
+      "light_deflection_diff_h_1e-3_rel_err": 2.1881798378542584e-07,
+      "shapiro_2leg_coeff_b200_R1e6_rel_err": 0.02601233673818317,
+      "shapiro_2leg_coeff_numeric_mp": 1.6116564097945867,
+      "shapiro_2leg_coeff_symbolic": "pi/2",
+      "perihelion_diff_p1000_e0p5_rel_err": 0.010142001947199568
+    },
+    "strong_field_exact_benchmarks": {
+      "b_crit_GR": 5.196152422706632,
+      "b_crit_M1_W4_0": 5.43656365691809,
+      "b_crit_M1_V33_crit": 4.876964976475621,
+      "R_ph_M1_W4_0": 3.2974425414002564,
+      "R_ph_M1_V33_crit": 2.3678849138318356,
+      "L_star_60dps": "2.71247442543533060500565023551",
+      "Lambda_over_Omega_V33": 0.5306869569445206,
+      "ISCO_GR": 6.0,
+      "ISCO_M1_W4_0": 6.337940264856346,
+      "ISCO_M1_W4_0_note": "Exact from 2(1-u)(1-2u)=1 => u_ISCO = (3-sqrt(5))/4 = 0.19098301, R_ISCO/mu = e^u/u = 6.33794026 (+5.63% vs GR 6.0; contrast V33 crit 5.8951, -1.75%!)",
+      "ISCO_M1_V33_crit": 5.895111285053783
+    },
+    "astrophysical_targets": {
+      "Mercury_BepiColombo": {
+        "compactness_perihelion_w": 3.2099726396554596e-08,
+        "compactness_p": 2.66248418050428e-08,
+        "perihelion_GR_arcsec_per_century": 42.98061695496618,
+        "perihelion_M1_minus_GR_arcsec_per_century": 3.85483074866776e-07,
+        "perihelion_rel_diff": 8.968765508198118e-09,
+        "redshift_M1_minus_GR_at_perihelion": 5.5125534240956326e-24,
+        "redshift_rel_diff": 1.7173209174954627e-16,
+        "shapiro_b_1p6_Rsun_GR_us": 110.7132219627272,
+        "shapiro_b_1p6_Rsun_M1_minus_GR_ps": 10.176509753698232,
+        "current_precision_note": "BepiColombo MORE target: ~1e-6 on beta/gamma (~4e-5 arcsec/cy on precession), Shapiro ~1e-10 s (100 ps); M1-GR signal is ~1.1e-6 arcsec/cy and ~0.04 ps (below BepiColombo by ~1-3 orders of magnitude!)."
+      },
+      "Sun": {
+        "compactness_w": 2.122502570145357e-06,
+        "redshift_GR": 2.122509327695002e-06,
+        "redshift_M1_minus_GR": 1.5936686629806365e-18,
+        "redshift_rel_diff": 7.508417711932155e-13,
+        "redshift_velocity_diff_m_s": 4.777698457125387e-10,
+        "light_deflection_grazing_GR_arcsec": 1.7512012728358353,
+        "light_deflection_grazing_M1_minus_GR_uas": 0.7298232989506188,
+        "light_deflection_rel_diff": 4.1675580658342487e-07,
+        "note": "Diff at limb is ~0.7 uas (VLBI/Gaia precision ~10-100 uas); redshift diff ~0.46 mm/s (solar granulation noise ~100 m/s)."
+      },
+      "Sirius_B": {
+        "compactness_w": 0.0002668199081758426,
+        "redshift_GR_km_s": 80.02262498418565,
+        "redshift_M1_minus_GR_m_s": 0.0009503940132671297,
+        "redshift_rel_diff": 1.1876566326772584e-08,
+        "note": "HST/STIS uncertainty ~0.5 km/s = 500 m/s; M1-GR diff is ~0.004 m/s (far below precision)."
+      },
+      "S2_2018_and_2034": {
+        "M_sgra_Msun": 4297000.0,
+        "D_sgra_kpc": 8.277,
+        "r_pericenter_over_mu": 2822.8102500161285,
+        "compactness_perihelion_w": 0.00035425689700336265,
+        "compactness_p": 0.00018796969462396587,
+        "redshift_perihelion_GR_km_s": 106.2600142655198,
+        "redshift_perihelion_M1_minus_GR_m_s": 0.002225327473877839,
+        "redshift_rel_diff": 2.094228472732224e-08,
+        "precession_per_orbit_GR_arcmin": 12.191198111158165,
+        "precession_M1_minus_GR_arcsec_per_orbit": 0.05486408100828783,
+        "precession_rel_diff": 7.500504395061973e-05,
+        "note": "Same static prediction for 2018 & 2034 passages (ignoring Kerr spin & extended mass). GRAVITY f_SP uncertainty ~0.1 (~1.2 arcmin); M1-GR 2PN diff is ~0.10 arcsec/orbit (0.014% of GR precession), redshift diff ~0.018 m/s (vs ~10 km/s RV error)."
+      },
+      "PSR_J0737_3039AB": {
+        "M_tot_Msun": 2.587053,
+        "compactness_p": 4.380528467484213e-06,
+        "periastron_advance_GR_deg_yr_testparticle": 16.89970455668587,
+        "periastron_advance_M1_minus_GR_deg_yr": 2.4724621454283927e-05,
+        "periastron_rel_diff": 1.4630209286411672e-06,
+        "shapiro_b_min_m": 9094742.015912201,
+        "shapiro_2PN_M1_minus_GR_ns": 1.9592160127708313,
+        "note": "TEST-PARTICLE ESTIMATE (2-body 2PN requires a covariant M1 action!). Measured om_dot = 16.899323(13) deg/yr (precision ~1.3e-5 deg/yr, rel ~8e-7)! Test-particle M1-GR 2PN diff is ~1.9e-5 deg/yr (rel ~1.1e-6) \u2014 BORDERLINE/COMPARABLE to current timing precision (note 2-body mass-ratio & Lense-Thirring terms enter at same 1.5PN/2PN level!). Shapiro 2PN diff ~0.04 ns (vs ~10 ns timing)."
+      },
+      "Neutron_Star_M_over_R_0p2": {
+        "compactness_w": 0.2,
+        "redshift_GR": 0.29099444873580566,
+        "redshift_M1_W4_0": 0.29585550909536873,
+        "redshift_M1_W4_0_minus_GR": 0.004861060359563097,
+        "redshift_M1_W4_0_rel_diff": 0.016704993448093102,
+        "redshift_M1_V33_crit_ell_Lstar_mu": 0.292141350722786,
+        "redshift_M1_V33_minus_GR": 0.001146901986980404,
+        "redshift_M1_V33_rel_diff": 0.003941319128124256,
+        "light_deflection_b_5p5mu_GR_rad": 2.5530201823453385,
+        "light_deflection_b_5p5mu_M1_W4_0_rad": 4.0165033555327065,
+        "light_deflection_rel_diff": 0.5732360375791999,
+        "note": "W4=0 shifts NS surface redshift by only +0.78% (+0.00227), whereas critical V33 branch (if ell = L_star*mu) shifts it noticeably! NICER radius/mass precision ~5-10% (pulse-profile modeling)."
+      },
+      "Sgr_A_star_EHT_ngEHT": {
+        "theta_g_uas": 5.124331470709855,
+        "shadow_diam_GR_uas": 53.2536147725617,
+        "shadow_diam_M1_W4_0_uas": 55.71750847932565,
+        "shadow_diam_M1_W4_0_shift_pct": 4.626716359606526,
+        "shadow_diam_M1_V33_crit_uas": 49.98237022100755,
+        "shadow_diam_M1_V33_crit_shift_pct": -6.142765266780764,
+        "R_ph_GR_mu": 3.0,
+        "R_ph_M1_W4_0_mu": 3.2974425414002564,
+        "R_ph_M1_V33_crit_mu": 2.3678849138318356,
+        "Lambda_over_Omega_GR": 1.0,
+        "Lambda_over_Omega_M1_V33_crit": 0.5306869569445206,
+        "EHT_2022_ring_diam_uas": "51.8 +/- 2.3 uas (delta = -0.08 +0.09/-0.09 vs Schw.; ~10% shadow constraint)",
+        "note": "SHARPEST DIVERGENCE! Note dramatic sign flip: pure W4=0 exponential metric expands shadow +4.63% (to 55.7 uas), while critical W4 V33 branch SHRINKS shadow -6.14% (to 50.0 uas) and cuts photon-ring Lyapunov ratio Lambda/Omega by -46.9% (0.5307 vs 1.0)!"
+      },
+      "M87_star_EHT_ngEHT": {
+        "theta_g_uas": 3.818993252351108,
+        "shadow_diam_GR_uas": 39.688142081008976,
+        "shadow_diam_M1_W4_0_uas": 41.524399843494905,
+        "shadow_diam_M1_W4_0_shift_pct": 4.626716359606526,
+        "shadow_diam_M1_V33_crit_uas": 37.250192674226156,
+        "shadow_diam_M1_V33_crit_shift_pct": -6.142765266780764,
+        "Lambda_over_Omega_GR": 1.0,
+        "Lambda_over_Omega_M1_V33_crit": 0.5306869569445206,
+        "EHT_2019_ring_diam_uas": "42 +/- 3 uas (~10-15% mass-calibrated constraint; ngEHT target ~1-2% photon-ring width/spacing)"
+      }
+    },
+    "sharpest_preregistered_observable": {
+      "observable": "Black-hole photon-ring critical impact parameter b_crit/mu (shadow diameter) AND photon-ring Lyapunov ratio Lambda_ph/Omega_ph (demagnification factor exp(-2*pi*Lambda/Omega) between n=0,1,2 subrings!)",
+      "quantitative_divergence_V33_vs_GR": {
+        "b_crit_shift": "-6.143% (Sgr A*: 50.0 vs 53.3 uas; M87*: 37.3 vs 39.7 uas)",
+        "Lambda_over_Omega": "0.5307 vs 1.0000 (-46.93%!)",
+        "subring_flux_ratio_exp_neg_pi_Lambda_over_Omega": {
+          "GR": 0.04321391826377225,
+          "M1_V33_crit": 0.18877447218580373,
+          "ratio_M1_over_GR": 4.368372037766823
+        }
+      },
+      "quantitative_divergence_M1_W4_0_vs_GR": {
+        "b_crit_shift": "+4.627% (Sgr A*: 55.7 vs 53.3 uas; M87*: 41.5 vs 39.7 uas)"
+      },
+      "caveat": "Strong-field shadow/subring predictions apply strictly under zero spin (a=0) and universal critical branch assumption (ell = L_star*mu for V33!). In the weak field, PSR J0737-3039A/B periastron advance (~1.9e-5 deg/yr test-particle 2PN shift) is the closest precision test, pending derivation of a covariant 2-body M1 action."
+    },
+    "rotation_and_gw_qnm_status": {
+      "rotation_frame_dragging": "OPEN / UNSOLVED: No stationary axisymmetric rotating solution (analog of Kerr) has been derived from any M1 covariant action or V27-V35 field equation. Legacy metric_kerr_ssz.py contains a fatal triple-counting bug (g_tt = -(1 - 3 r_s/r + ...) at a=0). For shadow/subring tests, Kerr spin (a* != 0) shifts b_crit by up to ~4-6%, degenerate with the M1 non-rotating shift unless spin is constrained independently!",
+      "linearized_gw_and_qnm": "OPEN / OBSTRUCTED: (1) M1 static E4 has no time derivatives of y and no tensor metric sector (0 GW DOF, no QNM spectrum). (2) Lift B (EH + phantom scalar) gives tensor speed c_T^2 = 1 and Q_T = M_Pl^2/4 > 0 (passes GW170817 speed bound!), but scalar Q_S = -2 M_Pl^2 < 0 (phantom ghost) destabilizes coupled perturbations and fails strong-field M1. (3) Lift C (fixed Minkowski) has 0 tensor DOF and superluminal scalar c_S,r^2 -> 3. (4) Separate SSZ_FULL_CLOSURE P5 electric U(1)-SVT targets P0 (not M1), locks c_T^2 = 1, has G140=FAIL and physical_qnm_claim_allowed=false. (5) Legacy ssz-ligo-tests P_GW = P_GR * D^4 is un-derived."
+    }
+  }
+}

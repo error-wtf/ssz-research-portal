@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0.0",
+  "human_originators": [
+    "Carmen Casu",
+    "Lino Casu"
+  ],
+  "verification_note": "Independent symbolic (SymPy) and numerical (SciPy DOP853/quad/brentq) verification. No target-value fitting.",
+  "V37": {
+    "status": "PROVEN_SYMBOLIC_AND_NUMERICALLY_REPRODUCED",
+    "y_w_to_O5": "2*L**2*w**5/5 - w",
+    "A_iso_m1_minus_gr": "w**5*(4*L**2/5 + 43/120) - w**4/3 + w**3/6",
+    "B_iso_m1_minus_gr": "29*w**4/48 + 5*w**3/6 + w**2/2",
+    "A_areal_m1_to_O5": "x**5*(4*L**2/5 - 27/20) - 2*x**4/3 - x**3/3 - 2*x + 1",
+    "A_areal_m1_minus_claimed": "0",
+    "B_areal_m1_to_O3": "13*x**3 + 5*x**2 + 2*x + 1",
+    "B_areal_m1_minus_claimed": "0",
+    "delta_z_areal": "x**3*(5*x + 1)/6",
+    "hessian_eigenvalues": {
+      "H_par": "6*b**2 + 1",
+      "H_perp": "2*b**2 + 1"
+    },
+    "null_geodesic_deflection_replay": [
+      {
+        "x_b": 0.02,
+        "alpha_gr_num": 0.085083450383308,
+        "alpha_gr_2pn": 0.08471238898038469,
+        "alpha_m1_num": 0.08544572236488701,
+        "delta_alpha_num": 0.00036227198157900986,
+        "pred_pi_4_xb2": 0.0003141592653589793,
+        "ratio_num_to_pred": 1.1531475322399094
+      },
+      {
+        "x_b": 0.01,
+        "alpha_gr_num": 0.041222539749333986,
+        "alpha_gr_2pn": 0.041178097245096176,
+        "alpha_m1_num": 0.0413067373103746,
+        "delta_alpha_num": 8.419756104061094e-05,
+        "pred_pi_4_xb2": 7.853981633974483e-05,
+        "ratio_num_to_pred": 1.0720366428715855
+      },
+      {
+        "x_b": 0.005,
+        "alpha_gr_num": 0.02029996623960395,
+        "alpha_gr_2pn": 0.020294524311274043,
+        "alpha_m1_num": 0.020320287668011527,
+        "delta_alpha_num": 2.0321428407577002e-05,
+        "pred_pi_4_xb2": 1.9634954084936207e-05,
+        "ratio_num_to_pred": 1.0349618501612619
+      },
+      {
+        "x_b": 0.002,
+        "alpha_gr_num": 0.008047467967743138,
+        "alpha_gr_2pn": 0.008047123889803847,
+        "alpha_m1_num": 0.008050652727126906,
+        "delta_alpha_num": 3.1847593837674992e-06,
+        "pred_pi_4_xb2": 3.141592653589793e-06,
+        "ratio_num_to_pred": 1.013740396969792
+      }
+    ],
+    "exact_checks_passed": true,
+    "delta_z_leading_exact": "x**3/6",
+    "alpha_m1_coeff_check": "ratio_num_to_pred -> 1.0 as x_b -> 0"
+  },
+  "V38_V39_V46": {
+    "status": "PROVEN_SYMBOLIC_WITH_V38_AND_V39_CAUSALITY_OBSTRUCTIONS",
+    "V38_static_c_par_b1": 1.5275252316519468,
+    "V38_static_c_perp_b1": 1.0,
+    "V38_static_c_par_formula": "sqrt(6*b**2 + 1)/sqrt(2*b**2 + 1)",
+    "V38_obstructed_by": "Superluminal radial characteristic c_par > c for all b > 0 on static backgrounds",
+    "V39_static_c_par": "1",
+    "V39_static_c_perp": "sqrt(2*b**2 + 1)/sqrt(6*b**2 + 1)",
+    "V39_static_c_perp_b1": 0.6546536707079771,
+    "V39_hamiltonian_nonneg": "K=e^{-4y}(1+6as)>0 and s+as^2>=0 => H_39>=0 for real finite y",
+    "V46_dynamic_V39_K": "6*b**2 + 1",
+    "V46_dynamic_V39_M1": "12*b*d",
+    "V46_dynamic_V39_H_par": "6*b**2 - 6*d**2 + 1",
+    "V46_dynamic_V39_H_perp": "2*b**2 - 6*d**2 + 1",
+    "V46_hyperbolicity_condition": "6*d^2 < 1 + 2*b^2",
+    "V46_u_plus_par_small_d": "12*b*d/(6*b**2 + 1) + d**2*(54*b**2/(36*b**4 + 12*b**2 + 1) - 3/(36*b**4 + 12*b**2 + 1))*sqrt(36*b**4 + 12*b**2 + 1)/(6*b**2 + 1) + sqrt(36*b**4 + 12*b**2 + 1)/(6*b**2 + 1)",
+    "V46_u_plus_b1_d0p2": 1.3836574628621134,
+    "V46_u_plus_b1_d0p05": 1.0883129500025706,
+    "V39_dynamic_obstruction_confirmed": true
+  },
+  "V40": {
+    "status": "PROVEN_SYMBOLIC_EXACT_IDENTITY",
+    "second_variation_matches_claim": true,
+    "scaling_jacobian_identity_exact": "lin_EL(1 - rho*y') == -2*EL(y) - rho*d/drho(EL(y)) (== 0 on EL(y)=0)",
+    "ground_state_factorization_exact": true,
+    "positivity_domain": "Compactly supported perturbations on regular vacuum region where q < 1 (on critical V33 branch q < 2/3 => psi > 1/3 > 0) and H > 0.",
+    "caveat": "Static scalar sector positivity only; does NOT by itself prove dynamic stability of coupled tensor+matter or V39 d != 0."
+  },
+  "V41_V42": {
+    "status": "PROVEN_EXTERIOR_BOUND_AND_NUMERICALLY_REPRODUCED_FAMILY",
+    "max_mu_err_vs_V42_table_log_h": 4.0980993427919277e-07,
+    "max_mu_err_vs_V42_table_lin_h": 0.015163616589399964,
+    "matched_convention": "delta = h_c = ln(1 + 2*kappa*n_c)",
+    "turning_point_log_h": {
+      "delta": 1.2984801444177663,
+      "yc": -1.9786666019018764,
+      "ys": -0.68018645748411,
+      "rs": 0.5673741249476949,
+      "Fs": 0.4219036145550748,
+      "Rs_over_a0": 1.1201359893460912,
+      "mu_over_a0": 0.4359252792145964,
+      "compactness": 0.3891717464315018,
+      "y_inf": -2.8938657026245096e-13,
+      "Fs_over_2rs": 0.3718037146952809
+    },
+    "turning_point_lin_h": {
+      "error": "f(a) and f(b) must have different signs"
+    },
+    "family_log_h": [
+      {
+        "delta": 0.001,
+        "yc": -0.0019986944972949726,
+        "ys": -0.0009986944972949726,
+        "rs": 3.1341000355859268,
+        "Fs": 0.00313000858629599,
+        "Rs_over_a0": 3.1372316075269873,
+        "mu_over_a0": 0.003130008586359366,
+        "compactness": 0.0009976976449076022,
+        "y_inf": -2.5694513426722837e-14,
+        "Fs_over_2rs": 0.0004993472688740818
+      },
+      {
+        "delta": 0.01,
+        "yc": -0.019870670260298935,
+        "ys": -0.009870670260298935,
+        "rs": 3.0680070930610506,
+        "Fs": 0.030283409201232278,
+        "Rs_over_a0": 3.0984403305666404,
+        "mu_over_a0": 0.03028340980993428,
+        "compactness": 0.009773759239828922,
+        "y_inf": -6.29704621779581e-16,
+        "Fs_over_2rs": 0.004935355147927239
+      },
+      {
+        "delta": 0.05,
+        "yc": -0.09689840218227831,
+        "ys": -0.04689840218227831,
+        "rs": 2.8011011687225764,
+        "Fs": 0.13138052007005446,
+        "Rs_over_a0": 2.935597519143921,
+        "mu_over_a0": 0.13138083930380864,
+        "compactness": 0.04475437741278713,
+        "y_inf": -2.423755640634795e-14,
+        "Fs_over_2rs": 0.023451584244272346
+      },
+      {
+        "delta": 0.1,
+        "yc": -0.18821920463213868,
+        "ys": -0.08821920463213867,
+        "rs": 2.5198542493856437,
+        "Fs": 0.2223900105169621,
+        "Rs_over_a0": 2.7522541503109754,
+        "mu_over_a0": 0.22239414966535917,
+        "compactness": 0.08080436526555188,
+        "y_inf": -1.734723475976807e-16,
+        "Fs_over_2rs": 0.04412755431612408
+      },
+      {
+        "delta": 0.2,
+        "yc": -0.357515694544278,
+        "ys": -0.157515694544278,
+        "rs": 2.0870937016712343,
+        "Fs": 0.32928447479136636,
+        "Rs_over_a0": 2.443150071107206,
+        "mu_over_a0": 0.3293293554957663,
+        "compactness": 0.13479702265956925,
+        "y_inf": -4.649058915617843e-16,
+        "Fs_over_2rs": 0.078885886754316
+      },
+      {
+        "delta": 0.3,
+        "yc": -0.5138988819966178,
+        "ys": -0.21389888199661786,
+        "rs": 1.7733096852603731,
+        "Fs": 0.3806938998822264,
+        "Rs_over_a0": 2.196239459550557,
+        "mu_over_a0": 0.3808551369421487,
+        "compactness": 0.17341239147942805,
+        "y_inf": -2.0453083671156946e-13,
+        "Fs_over_2rs": 0.10733993702468543
+      },
+      {
+        "delta": 0.5,
+        "yc": -0.8062493267270693,
+        "ys": -0.3062493267270692,
+        "rs": 1.3496955914872053,
+        "Fs": 0.4175965066331179,
+        "Rs_over_a0": 1.8333197711051763,
+        "mu_over_a0": 0.4183253380134094,
+        "compactness": 0.2281791450714739,
+        "y_inf": 1.662558979376172e-14,
+        "Fs_over_2rs": 0.15470025584545913
+      },
+      {
+        "delta": 0.8,
+        "yc": -1.234645625916001,
+        "ys": -0.43464562591600103,
+        "rs": 0.9578215440937895,
+        "Fs": 0.4282958830132276,
+        "Rs_over_a0": 1.4792745932183227,
+        "mu_over_a0": 0.43127296508363705,
+        "compactness": 0.2915435491563171,
+        "y_inf": 2.3245294578089215e-16,
+        "Fs_over_2rs": 0.22357812144351236
+      },
+      {
+        "delta": 1.0,
+        "yc": -1.52732345264395,
+        "ys": -0.5273234526439501,
+        "rs": 0.7742935697925172,
+        "Fs": 0.4282848314905339,
+        "Rs_over_a0": 1.3119561457623208,
+        "mu_over_a0": 0.43433739611730676,
+        "compactness": 0.3310609104734459,
+        "y_inf": 3.354955202539145e-15,
+        "Fs_over_2rs": 0.27656488972606275
+      },
+      {
+        "delta": 1.2,
+        "yc": -1.8279840269086374,
+        "ys": -0.6279840269086373,
+        "rs": 0.6283647952159017,
+        "Fs": 0.42485272603940283,
+        "Rs_over_a0": 1.1774482887975422,
+        "mu_over_a0": 0.4357562255093559,
+        "compactness": 0.3700852340227763,
+        "y_inf": 1.1553258350005535e-13,
+        "Fs_over_2rs": 0.3380621649032919
+      },
+      {
+        "delta": 1.29847,
+        "yc": -1.978651000389187,
+        "ys": -0.680181000389187,
+        "rs": 0.5673800811265889,
+        "Fs": 0.4219039606036997,
+        "Rs_over_a0": 1.1201416355714098,
+        "mu_over_a0": 0.4359252787509355,
+        "compactness": 0.3891697843447807,
+        "y_inf": 4.2139416955855324e-12,
+        "Fs_over_2rs": 0.3718001165690977
+      },
+      {
+        "delta": 1.5,
+        "yc": -2.2911879272964693,
+        "ys": -0.7911879272964693,
+        "rs": 0.46103674504715697,
+        "Fs": 0.41335697270958327,
+        "Rs_over_a0": 1.0170541855037796,
+        "mu_over_a0": 0.4352547390708576,
+        "compactness": 0.4279562930614773,
+        "y_inf": 1.891868606218594e-12,
+        "Fs_over_2rs": 0.44829070258521714
+      },
+      {
+        "delta": 2.0,
+        "yc": -3.0773888874568778,
+        "ys": -1.0773888874568776,
+        "rs": 0.27944820644658147,
+        "Fs": 0.38085518069037966,
+        "Rs_over_a0": 0.8207395754046887,
+        "mu_over_a0": 0.42906121921697477,
+        "compactness": 0.5227738884230289,
+        "y_inf": 6.993017276357705e-14,
+        "Fs_over_2rs": 0.6814414476537047
+      }
+    ],
+    "family_lin_h_check": [
+      {
+        "delta": 0.001,
+        "yc": -0.0019976964670983203,
+        "ys": -0.0009981961340149138,
+        "rs": 3.134103771843549,
+        "Fs": 0.003128450395319828,
+        "Rs_over_a0": 3.1372337840353457,
+        "mu_over_a0": 0.0031284503953830775,
+        "compactness": 0.0009972002760211991,
+        "y_inf": -3.5071204363486437e-15,
+        "Fs_over_2rs": 0.0004990980872148346
+      },
+      {
+        "delta": 0.01,
+        "yc": -0.019772606887884965,
+        "ys": -0.009822276034716866,
+        "rs": 3.0683653373564903,
+        "Fs": 0.030138452348537983,
+        "Rs_over_a0": 3.0986521679822503,
+        "mu_over_a0": 0.030138452945368634,
+        "compactness": 0.009726310444516235,
+        "y_inf": -4.290838517828632e-15,
+        "Fs_over_2rs": 0.0049111577395316575
+      },
+      {
+        "delta": 0.05,
+        "yc": -0.09462330571118813,
+        "ys": -0.045833141541756064,
+        "rs": 2.8085813390362486,
+        "Fs": 0.12873856247260163,
+        "Rs_over_a0": 2.94030299583751,
+        "mu_over_a0": 0.12873885342468336,
+        "compactness": 0.04378421326201235,
+        "y_inf": 2.004819921186396e-14,
+        "Fs_over_2rs": 0.022918788336886417
+      }
+    ]
+  },
+  "V43": {
+    "status": "PROVEN_SYMBOLIC_CONDITIONAL_ON_MINIMAL_S_ROT",
+    "sqrt_NB_m1_series": "4*x**3/3 + x**2/2 + 1",
+    "omega_ssz_over_omega_gr": "3*x**2/10 + 1",
+    "lane_emden_n1_I_over_MR2_exact": "2/3 - 4/pi**2",
+    "lane_emden_n1_I_over_MR2_float": 0.2613819320973156,
+    "caveat": "S_rot is an additional ADM-like kinetic ansatz not yet derived from a single covariant V45 action."
+  },
+  "V44_V45_V47": {
+    "status": "PROVEN_SYMBOLIC_INCLUDING_V45_AND_V47_OBSTRUCTIONS",
+    "V44_scalar_tidal_components": {
+      "R0x0x": "y_tt",
+      "R0y0y": "y_tt",
+      "R0z0z": "2*y_tt"
+    },
+    "V45_obstruction": "CONFIRMED: On flat static auxiliary slice (R^(3)=0, K_ij=0), EH+M1 gives H = E_y > 0 != 0.",
+    "V47_EL_vacuum": "y'' - 2 (y')^2 = 0 <=> (e^{-2y})'' = 0 => a(tau) = a_0 + v_0*(tau - tau_0)",
+    "V47_acceleration_matter": "a''/a = +4*pi*G*(eps + 3*p)  (OPPOSITE sign to GR -4*pi*G*(eps+3p)/3)",
+    "V47_first_integral_dust_exact": true,
+    "V47_friedmann_analog": "H^2 = C_0 / a^2 - 8*pi*G*eps",
+    "V47_dust_bounce_amin": "8*pi*G*eps_0 / C_0",
+    "V47_stability_bound": "|ell * H| / c < 1 / sqrt(6) \u2248 0.40824829"
+  }
+}

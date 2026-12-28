@@ -1,0 +1,111 @@
+diff --git a/CONSISTENCY_REPORT.md b/CONSISTENCY_REPORT.md
+index 747559e..d4aa104 100644
+--- a/CONSISTENCY_REPORT.md
++++ b/CONSISTENCY_REPORT.md
+@@ -16,10 +16,10 @@
+ | ✅ KONSISTENT | r_s = 2GM/c² | Alle Versionen korrekt |
+ | ✅ KONSISTENT | D = 1/(1+Ξ) | Korrekte Formel durchgehend |
+ | ✅ KONSISTENT | φ = 1.618034 | Alle Versionen korrekt |
+-| ✅ KONSISTENT | PPN γ=β=1 | Alle Versionen korrekt |
++| ⚠️ ACHTUNG | PPN γ=1, β modellabhängig | P0 areal: β=5/2 (halbe GR-Periheldrehung); M1 isotrop (bedingt): β=1 |
+ | ✅ KONSISTENT | Regime-Grenzen 1.8/2.2 | Alle Versionen korrekt |
+ | ✅ KONSISTENT | Deprecated Ξ-Formel verboten | Nur in Abgrenzungs-Kontext erwähnt |
+-| ⚠️ ACHTUNG | r*/r_s: zwei Werte (1.387 / 1.595) | Beide korrekt, aber Kontext wichtig |
++| ⚠️ ACHTUNG | r*/r_s: zwei Werte (1.387 / 1.594811) | Beide algebraische D_SSZ=D_GR-Schnittpunkte, NICHT Photonenkreisbahn! |
+ | ⚠️ ACHTUNG | GPS-Wert: 38.7 vs 45.9 μs/Tag | Zwei unterschiedliche Beiträge — siehe unten |
+ | ⚠️ ACHTUNG | Xi(r_s): 0.80171 vs 0.802 vs 0.817 | Rundungsartefakte in Tests |
+ | ℹ️ INFO | D(r_s)-Streuung in Tests | 0.5540–0.555380 — numerisch korrekt |
+@@ -56,12 +56,14 @@ Tabelle bei pos=56356: `r*/r_s | 1,595 / 1,387 | Schnittpunkt (schwacher Proxy /
+ 
+ **Erklärung im Buch (pos=41459 und 41876):**
+ - `1.387`: Schnittpunkt der Formelregimes Ξ_strong mit Ξ_weak (operativer Blend-Punkt)
+-- `1.595`: Schnittpunkt der **Zerfallsform** (didaktische Perspektive) mit Ξ_weak — **NICHT die operative Definition**
+-- `1.595` = Photonenkreisbahn (`r_ph = 1.595 r_s` in SSZ, Kapitel 18/Photonenbahnen)
++- `1.387`: Schnittpunkt der operativen/Sättigungs-Dilation mit `D_GR` (nicht die Photonenkreisbahn!)
++- `1.594811`: rein algebraischer Schnittpunkt `D_SSZ(r*) = D_GR(r*)` der **Zerfallsform** `1/(2 - exp(-φ r_s/r)) = sqrt(1 - r_s/r)` — **NICHT** die Photonenkreisbahn!
+ 
+-**Tests:** `['1.387', '1.594811']` — beide Werte tauchen auf, korrekt kontextualisiert.
++> **Grand Audit Korrektur (2026-12-28):** Frühere Versionen dieses Berichts bezeichneten `r* = 1.594811 r_s` fälschlich als „SSZ-Photonenkreisbahn (`r_ph = 1.595 r_s`)". Tatsächlich löst `x = 1.5948114579` ausschließlich `1/(2 - e^{-φ/x}) = √(1 - 1/x)`. Im kanonischen P0-Areal-Modell mit quintischem Blend `[1.8, 2.2] r_s` liegt der **instabile Photonenring bei `2.1305 r_s`** (mit stabilem Ring bei `1.8849 r_s` und äußerem ISCO bei `2.1999 r_s`); der reine schwache Zweig `W = r(1 + m/r)²` hat sein Minimum bei `r = r_s/2`.
+ 
+-**Fazit:** ⚠️ Beide Werte physikalisch korrekt, aber **1.387 ist der kanonische Regime-Schnittpunkt** (Docs), **1.595 ist die SSZ-Photonenkreisbahn**. Das Buch zeigt beide korrekt, braucht aber klare Unterscheidung in der Tabelle. Die Docs führen `1.59481` als "Universal Intersection" was verwirrend ist — das ist eigentlich `r_ph`, nicht der Ξ-Schnittpunkt.
++**Tests:** `['1.387', '1.594811']` — beide Werte sind algebraische `D_SSZ = D_GR`-Schnittpunkte, **keine** Photonenkreisbahnen.
++
++**Fazit:** ⚠️ `1.594811 r_s` ist **NICHT** `r_ph`, sondern ausschließlich der Schnittpunkt der Zerfallsform `D_SSZ(r*) = D_GR(r*)`.
+ 
+ ---
+ 
+@@ -123,13 +125,12 @@ Tabelle bei pos=56356: `r*/r_s | 1,595 / 1,387 | Schnittpunkt (schwacher Proxy /
+ 
+ ---
+ 
+-### 8. PPN γ=β=1 ✅
++### 8. PPN γ=β=1 ⚠️ (Grand Audit Korrektur 2026-12-28)
+ 
+-**Dokumentation:** `ppn_formulas.md`, `prime_directive.md` — γ=β=1 exakt  
+-**Buch V47:** 125 PPN-Treffer, γ=β=1 konsistent  
+-**Tests (frequency-curvature-validation):** Cassini γ = 1.000021 ± 0.000023 reproduziert
++**Korrektur:** Die Aussage „γ=β=1 exakt" gilt **nicht** für die historische/kanonische P0-Areal-Metrik (`A=(1+Ξ)^{-2}, B=(1+Ξ)^2, g_{θθ}=r^2`), die **`γ = 1, β = 5/2`** liefert (halbe GR-Periheldrehung!). `γ = 1, β = 1` gilt **nur bedingt** in der isotropen M1-Metrik (`y = -w + O(w^5)`).
++- Cassini misst ausschließlich `γ` (`1.000021 ± 0.000023`), nicht `β`.
+ 
+-**Fazit:** ✅ Vollständig konsistent.
++**Fazit:** ⚠️ Modellabhängig — in P0 areal gilt `β = 5/2`, nicht `β = 1`.
+ 
+ ---
+ 
+@@ -170,9 +171,9 @@ Tabelle bei pos=56356: `r*/r_s | 1,595 / 1,387 | Schnittpunkt (schwacher Proxy /
+ 
+ 1. **GPS-Klärung** (alle Versionen): Bei jedem GPS-Wert explizit `38.7 μs/Tag (Netto = GR − SR)` vs. `45.9 μs/Tag (gravitativer Anteil)` unterscheiden — aktuell teils unklar.
+ 
+-2. **r*/r_s Tabelle** (V7–V41): In alten Versionen fehlt die Unterscheidung `1.387 (Ξ-Schnittpunkt)` vs. `1.595 (Photonenkreisbahn)`. V42+ ist korrekt.
++2. **r*/r_s Tabelle** (V7–V47): Sowohl `1.387 r_s` als auch `1.594811 r_s` sind algebraische `D_SSZ = D_GR`-Schnittpunkte, **nicht** die Photonenkreisbahn (`r_ph` liegt in P0 mit `[1.8, 2.2] r_s`-Blend bei `2.1305 r_s` instabil / `1.8849 r_s` stabil).
+ 
+-3. **Docs-Konsistenz `special_values.md`**: Der Wert `r*/r_s = 1.59481` ist dort als "Universal Intersection" bezeichnet — sollte präzisiert werden als `r_ph/r_s (Photonenkreisbahn)`, nicht der kanonische Ξ-Schnittpunkt.
++3. **Docs-Konsistenz `special_values.md`**: Den Wert `r*/r_s = 1.594811` präzise als **algebraischen Schnittpunkt der Zerfallsform (`1/(2 - e^{-φ/x}) = √(1 - 1/x)`)** kennzeichnen — **nicht** als `r_ph` (Photonenkreisbahn)!
+ 
+ ### Kein Handlungsbedarf
+ 
+diff --git a/tests/test_consistency_r_star_regression.py b/tests/test_consistency_r_star_regression.py
+new file mode 100644
+index 0000000..5a2662d
+--- /dev/null
++++ b/tests/test_consistency_r_star_regression.py
+@@ -0,0 +1,39 @@
++"""Grand Audit regression test ensuring r* = 1.594811 r_s is not mislabeled as photon sphere."""
++
++import math
++from pathlib import Path
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++REPORT = REPO_ROOT / "CONSISTENCY_REPORT.md"
++PHI = (1.0 + math.sqrt(5.0)) / 2.0
++
++
++def _d_ssz_decay(x: float) -> float:
++    return 1.0 / (2.0 - math.exp(-PHI / x))
++
++
++def _d_gr(x: float) -> float:
++    return math.sqrt(1.0 - 1.0 / x)
++
++
++def _photon_potential_derivative_decay(x: float) -> float:
++    """d/dx [A(x)/x^2] where A(x) = D_ssz(x)^2; zero defines a circular null orbit (photon sphere)."""
++    h = 1e-6
++    def v(r):
++        return (_d_ssz_decay(r) ** 2) / (r * r)
++    return (v(x + h) - v(x - h)) / (2.0 * h)
++
++
++def test_r_star_1_594811_is_crossover_not_photon_sphere():
++    r_star = 1.5948114579
++    assert abs(_d_ssz_decay(r_star) - _d_gr(r_star)) < 1e-9
++    # Mutation check: r_star is NOT a stationary point of the null effective potential A(r)/r^2!
++    assert abs(_photon_potential_derivative_decay(r_star)) > 0.05
++
++
++def test_consistency_report_does_not_mislabel_r_star_as_photon_sphere():
++    text = REPORT.read_text(encoding="utf-8")
++    assert "r_ph = 1.595 r_s" not in text or "fälschlich" in text
++    assert "1.595 ist die SSZ-Photonenkreisbahn" not in text
++    assert "2.1305 r_s" in text
++    assert "1.594811" in text and "NICHT" in text

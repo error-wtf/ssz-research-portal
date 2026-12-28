@@ -1,0 +1,167 @@
+diff --git a/README.md b/README.md
+index 7da9984..fbb5aa9 100644
+--- a/README.md
++++ b/README.md
+@@ -6,60 +6,63 @@
+ 
+ ---
+ 
++> **⚠️ GRAND AUDIT CORRECTIONS (2026-12-28):**  
++> Prior revisions of this README overstated several un-derived or contradicted claims. Specifically:
++> - **PPN $\beta$:** The P0 areal metric ($A=(1+\Xi)^{-2}, B=(1+\Xi)^2, g_{\theta\theta}=r^2$) gives **$\gamma = 1, \beta = 5/2$** (half GR perihelion precession!). $\gamma = 1, \beta = 1$ holds **only conditionally** in the M1 isotropic metric ($y = -w + O(w^5)$), NOT universally.
++> - **Rotating / Kerr metric:** No rotating SSZ solution has been derived from covariant field equations. Legacy `metric_kerr_ssz.py` retains Boyer–Lindquist $\Delta = 0$ horizons and triple-counts Newtonian gravity at $a = 0$.
++> - **Singularities:** Finite $D(r_s) = 0.555 > 0$ does **not** establish curvature-singularity freedom. Both P0 areal ($K \sim 9/(4r^4)$) and M1 V33 ($R^4 K \to 304/81$) are curvature-singular at the center.
++> - **Action principle:** $L = \frac{1}{2}[-D^2 c^2 \dot t^2 + s^2 \dot r^2 + r^2 \dot\phi^2]$ is a **test-particle geodesic Lagrangian on a fixed background metric**, NOT a 4D covariant dynamical action for $g_{\mu\nu}$.
++> - **Cosmology (`ssz_cosmo.py`):** Heuristic forward scaffold with **no derived Friedmann equations** and two opposite sign conventions (`H_GR / D` vs `H_GR * D`). It does **not** derive or validate $\Lambda$CDM.
++> - **Photon sphere:** $r^* = 1.387\,r_s$ is an algebraic crossover value, **NOT** the photon sphere. In P0 with quintic blend `[1.8, 2.2] r_s`, the unstable photon ring lies at `2.1305 r_s` (stable ring at `1.8849 r_s`).
++
+ ## Overview
+ 
+-This repository contains the complete Lagrange and Hamilton formulation of Segmented Spacetime (SSZ), extending the SSZ framework with:
++This repository contains a **test-particle geodesic Lagrangian / Hamiltonian exploration** on a fixed background SSZ metric plus a heuristic cosmology scaffold:
+ 
+-- **Action principle** and Lagrange density for SSZ
++- **Test-particle geodesic Lagrangian** on a fixed background metric (NO 4D covariant metric action)
+ - **Geodesic equations** and Christoffel symbols
+ - **Effective potentials** for massive particles and photons
+-- **Circular orbits and ISCO** calculations
+-- **Perihelion precession** (exact GR match in weak field)
+-- **Gravitational wave** emission in SSZ
+-- **Energy conditions** (WEC, SEC)
+-- **Rotating SSZ metric** (Kerr analog via Newman-Janis)
+-- **Gravitomagnetism** and Frame-Dragging
+-- **Quantum corrections** (path integral, Hawking temperature, entropy)
+-- **Cosmological extension** (modified Friedmann equations, dark energy candidate)
+-- **Numerical relativity** (3+1 ADM/BSSN decomposition)
+-- **Cosmology scaffold** (CMB, BBN, growth of structure — no free parameters)
+-
+-## Key Results
+-
+-| Topic | Result | Testable? |
+-|-------|--------|-----------|
+-| **Rotating SSZ metric** | No horizon, no ring singularity, finite frame-dragging | EHT shadow |
+-| **Gravitomagnetism** | Identical to GR in weak field, finite in strong field | Gravity Probe B, GRAVITY |
+-| **Quantum corrections** | Unitary evolution, T_SSZ ≈ 0.7 T_H, S_SSZ ≈ 2 S_BH | Conceptual |
+-| **Cosmology** | Standard ΛCDM reproduced, Ξ-kinetic as dark energy candidate | CMB, BAO |
+-| **Numerical relativity** | No singularity avoidance needed, stable gauge conditions | GW templates |
++- **Circular orbits and ISCO** calculations (model-dependent)
++- **Perihelion precession** ($\frac{1}{2}$ GR for P0 areal $\beta = 5/2$; conditional GR match only for M1 isotropic $\beta = 1$)
++- **Gravitational wave / QNM / quantum / ADM notes** (heuristic / exploratory — NOT derived from field equations)
++- **Cosmology scaffold (`ssz_cosmo.py`)** (heuristic forward proxy with two opposite sign conventions; NO derived Friedmann equations)
++
++## Key Results (Audit Status)
++
++| Topic | Audit Status | Notes |
++|-------|--------------|-------|
++| **Rotating SSZ metric** | **OPEN / UNPROVEN** | No rotating solution derived from field equations; legacy `metric_kerr_ssz.py` retains $\Delta=0$ horizons and triple-counts gravity |
++| **Gravitomagnetism** | **OPEN / HEURISTIC** | Not derived from a covariant rotating solution |
++| **Quantum corrections** | **OPEN / HEURISTIC** | Conceptual estimates only; no derived unitary evolution or entropy theorem |
++| **Cosmology** | **OPEN / SCAFFOLD** | `ssz_cosmo.py` has no derived Friedmann equations and uses two opposite sign conventions (`divide` vs `multiply`) |
++| **Numerical relativity** | **OPEN / HEURISTIC** | Both P0 areal and M1 V33 have central curvature singularities; no derived ADM/BSSN constraint algebra |
+ 
+ ## Key Formulas
+ 
+-| Quantity | SSZ Formula |
+-|----------|-------------|
+-| Metric g_tt | −D(r)² c² |
+-| Metric g_rr | s(r)² |
+-| Lagrangian | ½[−D² c² ṫ² + s² ṙ² + r² φ̇²] |
+-| Energy | E = D(r)² c² ṫ |
+-| Angular momentum | L = r² φ̇ |
+-| Eff. potential (massive) | V = D²/(2s²)(c² + L²/r²) |
+-| Eff. potential (photon) | V^γ = D² L²/(s² r²) |
+-| Perihelion precession | Δφ = 3π r_s/[a(1−e²)] |
+-| Light deflection | α = 2r_s/b (PPN, γ=1) |
+-| Photon sphere | r_ph = 1.387 r_s |
+-| ISCO | r_ISCO ≈ 2.8 r_s |
++| Quantity | SSZ Formula / Audit Note |
++|----------|--------------------------|
++| Metric $g_{tt}$ | $-D(r)^2 c^2$ |
++| Metric $g_{rr}$ | $s(r)^2$ |
++| Test-particle Lagrangian | $\frac{1}{2}[-D^2 c^2 \dot t^2 + s^2 \dot r^2 + r^2 \dot\phi^2]$ (fixed background) |
++| Energy | $E = D(r)^2 c^2 \dot t$ |
++| Angular momentum | $L = r^2 \dot\phi$ |
++| Eff. potential (massive) | $V = D^2/(2s^2)(c^2 + L^2/r^2)$ |
++| Eff. potential (photon) | $V^\gamma = D^2 L^2/(s^2 r^2)$ |
++| Perihelion precession | Model-dependent: $\frac{1}{2}$ GR for P0 areal ($\beta = 5/2$); full 1PN GR only conditionally for M1 isotropic ($\beta = 1$) |
++| Light deflection | $\alpha = 2r_s/b$ at 1PN ($\gamma = 1$, using $n_{\rm eff} = D^{-2} = (1+\Xi)^2$) |
++| Photon sphere | **NOT `1.387 r_s`** (that is an algebraic crossover); P0 blend unstable ring is at `2.1305 r_s` (stable at `1.8849 r_s`) |
++| ISCO | Model-dependent (P0 outer ISCO `2.1999 r_s`; M1 V35 `5.8951 μ`) |
+ 
+ ## Key Values
+ 
+-| Parameter | Value |
+-|-----------|-------|
+-| Ξ(r_s) | 0.802 |
+-| D(r_s) | 0.555 (finite!) |
+-| s(r_s) | 1.802 |
+-| r*/r_s | 1.387 |
+-| γ_PPN | 1 (exact) |
+-| β_PPN | 1 (exact) |
++| Parameter | Value / Audit Status |
++|-----------|----------------------|
++| $\Xi(r_s)$ | $1 - e^{-\varphi} \approx 0.801712$ |
++| $D(r_s)$ | $0.555028$ (finite clock ratio; NOT a central singularity proof) |
++| $s(r_s)$ | $1.801712$ |
++| $r^*/r_s$ | $1.386562$ (algebraic crossover, NOT photon sphere) |
++| $\gamma_{\rm PPN}$ | $1$ (1PN) |
++| $\beta_{\rm PPN}$ | **$5/2$ (P0 areal metric — fails Solar System 2PN bound)**; **$1$ (conditional on M1 isotropic $y = -w + O(w^5)$)** |
+ 
+ ## Files
+ 
+diff --git a/ssz_cosmo.py b/ssz_cosmo.py
+index 850baaf..f182ff1 100644
+--- a/ssz_cosmo.py
++++ b/ssz_cosmo.py
+@@ -16,6 +16,13 @@ This module intentionally avoids curve-fitting. It is a forward model:
+ you pick parameters and compute residuals against data.
+ 
+ Default cosmological parameters are provided as common reference values (editable by user).
++
++GRAND AUDIT NOTICE (2026-12-28):
++This module is a heuristic forward scaffold ONLY — it does NOT derive modified
++Friedmann equations from a covariant SSZ action, and it retains two opposite
++sign conventions (`coupling_mode='divide'`: H_SSZ = H_GR / D vs
++`coupling_mode='multiply'`: H_SSZ = H_GR * D). Do not treat outputs as a
++validated ΛCDM derivation or cosmological confirmation.
+ """
+ 
+ from __future__ import annotations
+diff --git a/test_readme_claims_regression.py b/test_readme_claims_regression.py
+new file mode 100644
+index 0000000..7d21a05
+--- /dev/null
++++ b/test_readme_claims_regression.py
+@@ -0,0 +1,32 @@
++"""Grand Audit regression test guarding ssz-lagrange README against overclaims."""
++
++from pathlib import Path
++
++REPO_ROOT = Path(__file__).resolve().parent
++README = REPO_ROOT / "README.md"
++COSMO = REPO_ROOT / "ssz_cosmo.py"
++
++
++def test_readme_corrects_overclaims():
++    text = README.read_text(encoding="utf-8")
++    # Unflagged overclaims must be absent
++    assert "No horizon, no ring singularity" not in text
++    assert "Standard ΛCDM reproduced" not in text
++    assert "No singularity avoidance needed" not in text
++    assert "β_PPN | 1 (exact)" not in text
++    assert "Photon sphere | r_ph = 1.387 r_s" not in text
++    assert "complete Lagrange and Hamilton formulation" not in text
++
++    # Audit corrections must be explicit
++    assert "5/2" in text
++    assert "conditional" in text.lower()
++    assert "triple-counts" in text
++    assert "no derived Friedmann equations" in text
++    assert "2.1305" in text
++
++
++def test_cosmo_docstring_flags_scaffold_and_sign_ambiguity():
++    text = COSMO.read_text(encoding="utf-8")
++    assert "GRAND AUDIT NOTICE" in text
++    assert "H_GR / D" in text
++    assert "H_GR * D" in text

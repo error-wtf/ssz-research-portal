@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="SSZ V37–V47 Master Integration: independent SymPy/SciPy/Arb/Lean+Nanoda verification, V38/V39/V45/V46/V47 obstructions, V40 ground-state factorization, V41–V42 polytropic turning point, clustered GLS &amp; power analysis, and archived repository patches.">
+  <title>SSZ V37–V47 Master Integration — Theory, Obstructions, Nanoda &amp; Remediation</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v37-master.css?v=20261228.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/v37-master.js?v=20261228.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>V37–V47 · MASTER INTEGRATION</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="grand-audit.html">Grand Audit</a>
+      <a href="proofs.html">Proofs</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <a href="theory.html">Theory</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="provenance.html">Provenance</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page vm-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Master Integration · 2026-12-28 · Research Candidates &amp; Verified Obstructions</span>
+      <h1>SSZ V37–V47<br><span class="gradient-text">Fundamental Closure</span></h1>
+      <p class="lead">Independent symbolic (SymPy), numerical (SciPy DOP853/quad), 160-bit validated ball-arithmetic (Arb), and formal (Lean 4.35.0-rc4 + <code>leanchecker</code> + <code>nanoda_bin</code>) audit of research candidates V37–V47, clustered GLS benchmarks, and archived repository patches. Human research originators: <strong>Carmen Casu &amp; Lino Casu</strong> (AI tools: formalization &amp; verification assistance only).</p>
+      <div class="vm-badges">
+        <span class="vm-pill ok">V37 / V40 / V42-Bound / V43-IE: VERIFIED</span>
+        <span class="vm-pill ok">Nanoda V32–V36 + B11–B13 + V37–V47: CHECKED</span>
+        <span class="vm-pill bad">V38 Static &amp; V39 Dyn. (0 &lt; d &lt; 4b): OBSTRUCTED</span>
+        <span class="vm-pill bad">V45 EH+M1 &amp; V47 Dust Bounce: OBSTRUCTED</span>
+        <span class="vm-pill warn">Unified Action &amp; Standalone RH: OPEN</span>
+      </div>
+    </div>
+    <div class="hero-orbit"><span class="orbit-core">V47</span></div>
+  </header>
+
+  <div id="vm-error" class="vm-card" hidden></div>
+
+  <nav class="vm-toc" aria-label="Sections">
+    <a href="#matrix">Epistemic Matrix</a>
+    <a href="#v46-explorer">V38/V39/V46 Explorer</a>
+    <a href="#v42-family">V41–V42 Mass Family</a>
+    <a href="#empirical">GLS &amp; Power</a>
+    <a href="#formal">Nanoda &amp; Arb</a>
+    <a href="#remediation">Archived Patches</a>
+    <a href="#artifacts">Downloads</a>
+  </nav>
+
+  <div class="vm-kpis">
+    <div class="vm-kpi">
+      <small>V37 Null-Geodesic Replay</small>
+      <strong>Δα → π x_b²/4</strong>
+      <small>Ratio 1.0137 at x_b = 0.002; Δz = x³/6 exact.</small>
+    </div>
+    <div class="vm-kpi">
+      <small>V42 Turning Point (ℓ/a₀ = 1)</small>
+      <strong>δ⋆ = 1.29848</strong>
+      <small>μ⋆/a₀ = 0.435925 · C⋆ = 0.389172 · F_s/(2r_s) = 0.3718 &lt; 1.</small>
+    </div>
+    <div class="vm-kpi">
+      <small>V46 Dynamic V39 Obstruction</small>
+      <strong>u_+ = 1.3837 c</strong>
+      <small>at b = 1, d = 0.2. Exact threshold P(1) = 6d(d − 4b) &lt; 0 for 0 &lt; d &lt; 4b.</small>
+    </div>
+    <div class="vm-kpi">
+      <small>EHT Sgr A* Power (δ = −6.14%)</small>
+      <strong>10.5%–15.6%</strong>
+      <small>Two-sided α = 0.05 across ρ ∈ [0, 0.95]. Not discriminating yet.</small>
+    </div>
+  </div>
+
+  <section id="matrix" class="section">
+    <div class="section-head"><span class="badge">V37–V47</span><h2>Epistemic Status Matrix</h2></div>
+    <div class="vm-card vm-table-wrap">
+      <table class="vm-table">
+        <thead><tr><th>Version</th><th>Core Claim / Structure</th><th>Status</th><th>Independent Result &amp; Boundary</th></tr></thead>
+        <tbody>
+          <tr><td><strong>V37</strong></td><td>Areal conversion, far-field series, Δz = x³/6, Δα = πx_b²/4</td><td><span class="vm-pill ok">VERIFIED</span></td><td>Symbolic A_diff = B_diff = 0; numerical null-geodesic replay converges to 1.000.</td></tr>
+          <tr><td><strong>V38</strong></td><td>Covariant scalar lift X + ℓ²X²</td><td><span class="vm-pill bad">OBSTRUCTED</span></td><td>Recovers V33 ODE, but static radial speed c_∥ = 1.5275 c at b = 1 (&gt; c).</td></tr>
+          <tr><td><strong>V39</strong></td><td>Causal static scalar candidate e⁻⁴ʸ(1+6as)T² − s − as²</td><td><span class="vm-pill warn">STATIC ONLY</span></td><td>H_39 ≥ 0, static c_∥ = c, c_⊥ ∈ (c/√3, c]. Dynamically obstructed by V46.</td></tr>
+          <tr><td><strong>V40</strong></td><td>2nd variation, scaling y_λ = y₀(e⁻λx) + λ, δ²W ≥ 0</td><td><span class="vm-pill ok">PROVEN ALGEBRAIC</span></td><td>Ground-state factorization exact; ψ = 1−q &gt; 1/3 on q &lt; 2/3. Static scalar sector only.</td></tr>
+          <tr><td><strong>V41–V42</strong></td><td>Relativistic polytrope p = κn², exterior bound F_s &lt; 2ρ_s</td><td><span class="vm-pill ok">REPRODUCED</span></td><td>Matches δ = ln(1+2κn_c) to 4.1×10⁻⁷; turning point δ⋆ = 1.29848, C⋆ = 0.38917.</td></tr>
+          <tr><td><strong>V43</strong></td><td>Slow rotation ω_SSZ = (2GJ/c²R³)[1 + (3/10)x² + …]</td><td><span class="vm-pill info">CONDITIONAL</span></td><td>Exact integrals + Lane-Emden n=1 I/MR_s² = 0.26138; requires added S_rot ansatz.</td></tr>
+          <tr><td><strong>V44</strong></td><td>Scalar tidal tensor R_0x0x = R_0y0y = ÿ, R_0z0z = 2ÿ</td><td><span class="vm-pill warn">OPEN</span></td><td>Tidal identity verified; full dynamical tensor action &amp; coupled QNMs remain open.</td></tr>
+          <tr><td><strong>V45</strong></td><td>Unified background-independent action &amp; constraints</td><td><span class="vm-pill bad">OBSTRUCTED</span></td><td>Naive EH + M1 fails Hamiltonian constraint on flat static slice (H = E_y &gt; 0).</td></tr>
+          <tr><td><strong>V46</strong></td><td>Nonlinear V39 principal symbol &amp; dynamic causality</td><td><span class="vm-pill bad">OBSTRUCTED</span></td><td>Hyperbolic iff 6d² &lt; 1+2b²; forward root u_+ &gt; 1 whenever 0 &lt; d &lt; 4b.</td></tr>
+          <tr><td><strong>V47</strong></td><td>Homogeneous FLRW reduction H² = C₀/a² − 8πGε</td><td><span class="vm-pill bad">OBSTRUCTED</span></td><td>Opposite-sign dust bounce (a_min = 8πGε₀/C₀), stability |ℓH|/c &lt; 1/√6.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vm-note"><strong>Important correction vs. naive ghost claims:</strong> Effective negative energy density (<code>ρ_eff &lt; 0</code>, e.g., ghost-free Brans-Dicke ω=0, γ=4/5 with <code>ρ² G^t_t = +0.491 w₀²</code>) does <em>not</em> by itself establish a propagating kinetic ghost. Conversely, naive Lift B (<code>Q_S = −2 M_Pl²</code>) and Horndeski <code>G₄(φ)R+K(φ)X</code> forcing <code>β=γ=1, B₂=2</code> (<code>tsig² = −1</code>) <em>do</em> carry kinetic ghosts. Also resolved: 2PN epicyclic sign error in <code>J²</code> and missing factor of 2 in the JNW Einstein-tensor assertion.</p>
+  </section>
+
+  <section id="v46-explorer" class="section">
+    <div class="section-head"><span class="badge">Interactive · V38 / V39 / V46</span><h2>Characteristic Speed &amp; Causality Explorer</h2></div>
+    <div class="vm-card">
+      <div class="vm-controls">
+        <div class="vm-control">
+          <label for="vm-slider-b"><span>Spatial gradient b = ℓ eʸ |∇y|</span><span id="vm-val-b" class="vm-mono">1.00</span></label>
+          <input id="vm-slider-b" type="range" min="0" max="2.5" step="0.05" value="1.00">
+        </div>
+        <div class="vm-control">
+          <label for="vm-slider-d"><span>Temporal gradient d = ℓ e⁻ʸ ẏ</span><span id="vm-val-d" class="vm-mono">0.20</span></label>
+          <input id="vm-slider-d" type="range" min="-0.8" max="0.8" step="0.02" value="0.20">
+        </div>
+      </div>
+      <div class="vm-badges" style="margin-bottom:0.85rem">
+        <span class="vm-pill">H_∥ = <strong id="vm-out-hpar" style="margin-left:0.3rem">6.760</strong></span>
+        <span class="vm-pill">H_⊥ = <strong id="vm-out-hperp" style="margin-left:0.3rem">2.760</strong></span>
+        <span class="vm-pill">V38 c_∥ = <strong id="vm-out-v38" style="margin-left:0.3rem">1.5275 c</strong></span>
+        <span class="vm-pill">V39 stat c_⊥ = <strong id="vm-out-v39stat" style="margin-left:0.3rem">0.6547 c</strong></span>
+        <span class="vm-pill">V39 dyn u_+ = <strong id="vm-out-uplus" style="margin-left:0.3rem">1.3837 c</strong></span>
+        <span id="vm-out-verdict" class="vm-pill bad">SUPERLUMINAL OBSTRUCTION</span>
+      </div>
+      <svg id="vm-speed-svg" class="vm-chart" viewBox="0 0 560 145" role="img" aria-label="Comparison of V38 static, V39 static, and V39 dynamic characteristic speeds"></svg>
+      <p class="vm-note">Exact analytic result formally proved in <code>V46Hyperbolicity.lean</code>: the V39 parallel characteristic polynomial satisfies <code>P(1) = 6d(d − 4b)</code>. Set <code>d = 0</code> to recover V39's static causal limit, or set <code>d &gt; 0</code> with <code>d &lt; 4b</code> to observe the superluminal forward root.</p>
+    </div>
+  </section>
+
+  <section id="v42-family" class="section">
+    <div class="section-head"><span class="badge">V41–V42 · Relativistic Polytrope</span><h2>Regular Matter Family &amp; Turning Point (ℓ/a₀ = 1)</h2></div>
+    <div class="vm-grid-2">
+      <div class="vm-card">
+        <svg id="vm-v42-svg" class="vm-chart" viewBox="0 0 540 220" role="img" aria-label="V42 polytropic star mass versus central enthalpy curve"></svg>
+        <p class="vm-note">Equation of state <code>p = κn²</code>, <code>ε = n + κn²</code> with fixed <code>ℓ/a₀ = 1</code>, <code>a₀ = √(κ/2πG)</code>. Exterior continuation bound <code>F_s/(2ρ_s) &lt; 1</code> holds along the entire computed branch.</p>
+      </div>
+      <div class="vm-card vm-table-wrap">
+        <table class="vm-table">
+          <thead><tr><th>δ = h_c</th><th>μ / a₀</th><th>R_s / a₀</th><th>μ / R_s</th><th>F_s / (2ρ_s)</th></tr></thead>
+          <tbody id="vm-v42-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="empirical" class="section">
+    <div class="section-head"><span class="badge">Clustered GLS · Raw Controls</span><h2>Empirical Discriminability &amp; Statistical Power</h2></div>
+    <div class="vm-grid-2">
+      <div class="vm-card vm-table-wrap">
+        <h3>GLS ρ-Sweep (Generation 3 Benchmarks, k = 0)</h3>
+        <table class="vm-table">
+          <thead><tr><th>ρ</th><th>GR (n=8)</th><th>M1 (n=8)</th><th>GR (n=10*)</th><th>M1 (n=10*)</th><th>Δχ²*</th></tr></thead>
+          <tbody id="vm-gls-tbody"></tbody>
+        </table>
+        <p class="vm-note">*Includes conditional critical-branch EHT Sgr A* (VLTI + Keck share the 2017 image). Non-conditional weak-field benchmarks show Δχ² ≈ 0 across all ρ. Historical β = 5/2 remains excluded (χ² = 1.479 × 10⁹).</p>
+      </div>
+      <div class="vm-card vm-table-wrap">
+        <h3>Prospective EHT Sgr A* Power (δ = −6.14%)</h3>
+        <table class="vm-table">
+          <thead><tr><th>ρ</th><th>σ_combined</th><th>Two-sided α = 0.05 power</th></tr></thead>
+          <tbody id="vm-power-tbody"></tbody>
+        </table>
+        <p class="vm-note"><strong>Raw data controls (SHA-256 pinned):</strong> GWOSC <code>GW150914-v3</code> H1/L1 32 s strain (whitened 35–350 Hz r = −0.648 at +7.324 ms, 0/49 control exceedances vs 31/49 bandpass-only) and Zenodo <code>3524232</code> NICER <code>PSR J0030+0451</code> (1,581,519 photons). Diagnostic controls only — full SSZ waveform, spot, and visibility likelihoods remain <code>OPEN</code>. High-priority flag: corrected 60-dps test-mass <code>PSR J0737-3039A/B</code> 2PN shift is <code>+2.472×10⁻⁵ deg/yr</code> (<code>1.90× σ_stat</code>; Δφ = (2+e²/2)πw_p² — motivates a full comparable-mass two-body M1 EOM + NS EOS/Lense-Thirring control).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="formal" class="section">
+    <div class="section-head"><span class="badge">Lean 4.35.0-rc4 · Nanoda · Arb</span><h2>Independent Formal &amp; Interval Verification</h2></div>
+    <div class="vm-card vm-table-wrap">
+      <table class="vm-table">
+        <thead><tr><th>Suite</th><th>Checker Status</th><th>Receipt / Proofs SHA-256</th></tr></thead>
+        <tbody id="vm-nanoda-tbody"></tbody>
+      </table>
+      <p class="vm-note">All verified suites use only the standard axioms <code>propext</code>, <code>Quot.sound</code>, and <code>Classical.choice</code>. Validated ODE ball arithmetic (<code>python-flint</code> 0.9.0, 160-bit Arb): <code>R_ph/μ = [2.367884913832 ± 2.37e-13]</code>, <code>R_ISCO/μ = [5.895111285054 ± 3.76e-13]</code>, <code>Λ/Ω = [0.53068695694452 ± 2.55e-15]</code>. <strong>Standalone Casu–Casu PTATG RH remains OPEN</strong> (hybrid RH <code>55e7c15</code> depends on external <code>eventually_primeError_le_rpow</code>).</p>
+    </div>
+  </section>
+
+  <section id="remediation" class="section">
+    <div class="section-head"><span class="badge">9 Archived Repos · HTTP 403</span><h2>Verified Remediation Patches (Read-Only Blocker)</h2></div>
+    <div class="vm-card vm-table-wrap">
+      <table class="vm-table">
+        <thead><tr><th>Repository / Local HEAD</th><th>GitHub Status</th><th>Review</th><th>Patch SHA-256</th><th>Artifact</th></tr></thead>
+        <tbody id="vm-patches-tbody"></tbody>
+      </table>
+      <p class="vm-note">All 9 remediation repositories are archived (read-only HTTP 403) on GitHub. Archive settings were left untouched pending explicit authorization. Every patch passed roundtrip <code>git apply</code>, <code>prior = FAIL</code>, <code>fixed = PASS</code>, zero PDFs, and zero weakened tolerances/assertions.</p>
+    </div>
+  </section>
+
+  <section id="artifacts" class="section">
+    <div class="section-head"><span class="badge">SHA-256 Pinned · No PDFs</span><h2>Downloadable Master Artifacts</h2></div>
+    <div class="vm-card">
+      <ul>
+        <li><a href="data/v37-master/V37_V47_VERIFICATION.json">V37_V47_VERIFICATION.json</a> &amp; <a href="data/v37-master/V37_FUNDAMENTAL_CLOSURE.md">V37_FUNDAMENTAL_CLOSURE.md</a></li>
+        <li><a href="data/v37-master/v37_perturbation_and_ghost_results.json">v37_perturbation_and_ghost_results.json</a> &amp; <a href="data/v37-master/v37_2pn_observables_results.json">v37_2pn_observables_results.json</a> (60-dps 2PN/3PN)</li>
+        <li><a href="data/v37-master/V33_V36_INTERVAL_CERT.json">V33_V36_INTERVAL_CERT.json</a> (160-bit Arb enclosures)</li>
+        <li><a href="data/v37-master/NANODA_LIVE_REPLAY_REPORT.json">NANODA_LIVE_REPLAY_REPORT.json</a> &amp; <a href="data/v37-master/PTATG_POST_B13_ANALYSIS.md">PTATG_POST_B13_ANALYSIS.md</a></li>
+        <li><a href="data/v37-master/V37_CLUSTERED_STATS.json">V37_CLUSTERED_STATS.json</a>, <a href="data/v37-master/V37_POWER_ANALYSIS.json">V37_POWER_ANALYSIS.json</a> &amp; <a href="data/v37-master/V37_EMPIRICAL_DISCRIMINABILITY.md">V37_EMPIRICAL_DISCRIMINABILITY.md</a></li>
+        <li><a href="data/v37-master/codex_empirical_controls.json">codex_empirical_controls.json</a> &amp; <a href="data/v37-master/ARCHIVED_REMEDIATION_MANIFEST.json">ARCHIVED_REMEDIATION_MANIFEST.json</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

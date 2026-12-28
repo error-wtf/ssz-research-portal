@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""
+Semantic Theorem Audit & A-F Classification for ALL 186 dual-Nanoda Lean 4.35.0-rc4 theorems
+across all 55 formal modules (V37-V50, V51-V55, V56-V70 & PTATG IX-X, PTATG XI-XXXII).
+
+Human Research Authors: Carmen Casu & Lino Philipp Casu.
+AI assistance: conservative semantic classification, import-DAG extraction, and anti-inflation audit.
+
+STRICT ANTI-INFLATION POLICY:
+- Existential numerical witnesses (e.g., `nec_violation_does_not_imply_ghost`) and `norm_num`
+  scalar assertions (e.g., `nicer_elongated_indistinguishable`) are STRICTLY classified as D.
+- Status / honesty ledger invariants proved by `decide` are STRICTLY classified as E.
+- Conditional reductions assuming open producers / zero-free hypotheses are STRICTLY classified as F.
+- Algebraic formulas whose physical/analytic continuum bridges (action variation, Lebesgue integrals,
+  infinite products, PNT, Montgomery-Vaughan) are not yet formalized in Lean are explicitly labelled
+  with their exact `abstraction_gap`.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "data" / "theorem-audit"
+
+CLASS_DEFS = {
+    "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
+    "B": "General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity).",
+    "C": "Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof.",
+    "D": "Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or ∃ witness). Proves logical consistency or arithmetic only — NOT physical ghost freedom or statistical equivalence.",
+    "E": "Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl).",
+    "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip).",
+}
+
+# Explicit conservative overrides for key reviewed theorems (prevents any automated inflation!)
+EXPLICIT_CLASS: dict[str, tuple[str, str]] = {
+    # Specifically audited in external review (2026-12-28)
+    "SSZ.V56.Constraints.nec_violation_does_not_imply_ghost": (
+        "D",
+        "Abstract existential witness ⟨-1, 0, 1⟩ showing logical compatibility of ρ_eff+p_r < 0 and Q_S > 0. Does NOT derive Q_S from a physical SSZ action or prove ghost freedom.",
+    ),
+    "SSZ.V59.Identifiability.nicer_elongated_indistinguishable": (
+        "D",
+        "Scalar arithmetic check |(-0.43)| < 4 via norm_num. Does NOT prove statistical model equivalence or justify a 2σ Cash-deviance threshold.",
+    ),
+    "SSZ.V56.Causal.kessence_concavity_nogo": (
+        "C",
+        "General algebraic equivalence 1 + 2*X*P_XX/P_X ≤ 1 ↔ P_XX ≥ 0 for X < 0, P_X > 0. Derivation of c_r² from the full covariant k-essence action is outside this Lean module.",
+    ),
+    "SSZ.V51V55.v52_psr_j0737_2pn_diff_exact": (
+        "D",
+        "Exact rational/numeric arithmetic check on the tabulated PSR J0737-3039A/B 2PN shift; orbital EOM derivation is outside Lean.",
+    ),
+    # PTATG XI-XXXII (all 34 explicitly audited!)
+    "PTATG.PrimeTranslation.logTrans_mul": (
+        "B",
+        "General group-action identity 𝒯_a(𝒯_b f) = 𝒯_{ab} f for a,b > 0 via Real.log_mul.",
+    ),
+    "PTATG.PrimeTranslation.logTrans_comm": (
+        "B",
+        "Commutativity of prime/integer logarithmic translations for all a,b > 0.",
+    ),
+    "PTATG.PrimeTranslation.scale_commutator_logTrans": (
+        "A",
+        "Exact operator commutator [x, 𝒯_d] f = (ln d) 𝒯_d f proved for arbitrary f : ℝ → ℝ and d : ℕ.",
+    ),
+    "PTATG.PrimeTranslation.iterated_ad_logTrans": (
+        "A",
+        "Exact iterated commutator ad_x^k(𝒯_d) f = (ln d)^k 𝒯_d f proved by induction on k : ℕ using Nat.iterate.",
+    ),
+    "PTATG.PrimeTranslation.euler_energy_balance": (
+        "B",
+        "Algebraic energy-step identity for abstract real scalars representing ‖F_{y,N}‖², ‖F_{y,N/p}‖², and cross-term C(p,N); L² inner-product integral is not formalized.",
+    ),
+    "PTATG.PrimeTranslation.global_euler_energy_step": (
+        "B",
+        "Unitary special case of algebraic energy balance with abstract scalar norms; L² isometry of 𝒯_p is not formalized in Lean.",
+    ),
+    "PTATG.PrimeTranslation.von_mangoldt_moment_split": (
+        "A",
+        "Finite-sum identity x·f_j + f_{j+1} = ∑_n c_n (ln n) W(ln n - x) for arbitrary Finset ℕ, c, W.",
+    ),
+    "PTATG.PrimeTranslation.earlier_scale_strict": (
+        "B",
+        "Strict ordering x - ln d ≤ x - ln 2 < x for all d ≥ 2.",
+    ),
+    "PTATG.PrimeTranslation.dyadic_block_telescope": (
+        "A",
+        "Exact finite telescoping E_K = E_0 + ∑_{j<K} R_j proved by induction for arbitrary step sequences; prime-block L² realization is external.",
+    ),
+    "PTATG.PrimeTranslation.conditional_contraction_product": (
+        "F",
+        "Conditional induction M_K ≤ M_0 ∏_{j<K} (1 + a_j + b_j). Assumes unproved uniform cross-term bound -2p^{-σ}C(p,N) ≤ b_p M(p⁻).",
+    ),
+    "PTATG.SectorAndMoments.large_prime_exceeds_cofactor": (
+        "A",
+        "Proves X^{1-θ} ≤ p and m < p from X ≤ p*m, m ≤ X^θ, θ < 1/2, X > 1 via Real.rpow inequalities.",
+    ),
+    "PTATG.SectorAndMoments.sector_opposite_leading_term": (
+        "B",
+        "Algebraic subtraction T_W - L = -(c/ℓ³) under hL, hT=0; PNT asymptotic and Mertens decay are external.",
+    ),
+    "PTATG.SectorAndMoments.ptatg_xiii_exact_C0_C1": (
+        "B",
+        "Exact binomial/linear identity C_0 = 2 and C_1 = 6(γ - 2(ln R/4)) = 6γ - 3 ln R for all real γ, ln R; Stieltjes integral expansion is external.",
+    ),
+    "PTATG.SectorAndMoments.neg_deriv_inv_sq": (
+        "A",
+        "Exact calculus proof HasDerivAt (x ↦ -(x+t)^{-2}) (2/(L+t)^3) L for L+t > 0; differentiation under the B-spline integral is external.",
+    ),
+    "PTATG.SectorAndMoments.ptatg_xvi_global_moments": (
+        "B",
+        "Linear coefficient extraction (M0, M1, M2) = (0, 0, -2) from scalar hypotheses; dominated convergence & Mellin integral are external.",
+    ),
+    "PTATG.SectorAndMoments.ptatg_xvi_taylor_coeff": (
+        "B",
+        "Exact polynomial expansion (-z(1+2az))(z(1-γz)) = -z² + (γ-2a)z³ + 2aγz⁴ over ℝ.",
+    ),
+    "PTATG.SectorAndMoments.off_axis_growth_exponent": (
+        "C",
+        "Linear exponent inequality β > 1/2 ⇒ 2β-1 > 0 and 2(β-(1/2+ε)) > 0; Mellin pole contradiction requires external holomorphy transfer.",
+    ),
+    "PTATG.HighFreqAndSpline.arbitrary_spline_alpha_balance": (
+        "C",
+        "Exact exponent balance α = 1/(2(r-1)) ⇒ (3-2r)α < 0 and (2-2σ)+(2-2r)α < 0 for all r ≥ 2, σ > 1/2; Montgomery-Vaughan mean value theorem is external.",
+    ),
+    "PTATG.HighFreqAndSpline.infinite_bspline_telescoping": (
+        "A",
+        "Exact telescoping ∑_{j<m} L/((j+1)(j+2)) = L(1 - 1/(m+1)) proved by induction for all m : ℕ, L : ℝ; infinite convolution B_∞ limit is external.",
+    ),
+    "PTATG.HighFreqAndSpline.infinite_bspline_factor_half": (
+        "A",
+        "Exact cutoff proof 1 ≤ j ≤ √(Lt/8) ⇒ a_j t ≥ 4 and 2/(a_j t) ≤ 1/2; complex contour factor bound |q_j| ≤ 2/(a_j|t|) is external.",
+    ),
+    "PTATG.HighFreqAndSpline.stretched_exp_from_floor_J": (
+        "A",
+        "Exact exponential inequality 2^{-J} ≤ 2 exp(-(ln 2)√(L/8) √t) for all J ≥ √(Lt/8) - 1; uniform infinite product convergence is external.",
+    ),
+    "PTATG.HighFreqAndSpline.delta_family_factor_ge_four": (
+        "B",
+        "Exact inequality j^{1+δ} ≤ Lt/(4ζ(1+δ)) ⇒ a_j^{(δ)} t ≥ 4; existence of ζ(1+δ) and infinite product are external.",
+    ),
+    "PTATG.HighFreqAndSpline.short_shift_and_large_gcd_exponents": (
+        "C",
+        "Exact rpow exponent identities X^ε X^{-2ε} = X^{-ε} and X^{1-2ε}/X^{1-ε} = X^{-ε}; pair-counting sum O(XH) and O(X²/d²) are external.",
+    ),
+    "PTATG.HighFreqAndSpline.positive_coeff_growth_exponent": (
+        "B",
+        "Inequality σ < 1 ⇒ 2 - 2σ > 0; squarefree counting asymptotic Q(x) = (6/π²)x + O(√x) is external.",
+    ),
+    "PTATG.EtaCausalVolterra.altSign_eq_one_sub_two_even": (
+        "B",
+        "Exact decomposition a(n) = (-1)^{n-1} = 1 - 2·1_{2|n} for all n ≥ 1.",
+    ),
+    "PTATG.EtaCausalVolterra.eta_dirichlet_conv_eq": (
+        "A",
+        "Unconditional theorem over Mathlib ArithmeticFunction.moebius: (altSign * μ)(n) = δ_{n,1} - 2δ_{n,2} proved for ALL n : ℕ via divisor bijection.",
+    ),
+    "PTATG.EtaCausalVolterra.eta_dirichlet_conv_div_n": (
+        "A",
+        "Divided form ((altSign * μ)(n) : ℝ)/n = δ_{n,1} - δ_{n,2} for ALL n : ℕ.",
+    ),
+    "PTATG.EtaCausalVolterra.alt_partial_sum": (
+        "A",
+        "Exact alternating partial sum ∑_{k<m} (-1)^k = 1_{Odd m} proved by induction for ALL m : ℕ.",
+    ),
+    "PTATG.EtaCausalVolterra.etaKernel_bounds": (
+        "B",
+        "Pointwise kernel bound 0 ≤ k(t) ≤ e^{-t} for ALL t : ℝ (exact definition using Nat.floor (Real.exp t)).",
+    ),
+    "PTATG.EtaCausalVolterra.weighted_etaKernel_bounds": (
+        "B",
+        "Weighted kernel bound 0 ≤ e^{(1-σ)t} k(t) ≤ e^{-σt} for ALL σ, t : ℝ.",
+    ),
+    "PTATG.EtaCausalVolterra.ptatg_xxxii_off_axis_lower_bound": (
+        "F",
+        "Algebraic derivation (β²σ/2) h_abs² e^{2(β-σ)U} ≤ J from the tail hypothesis h_abs/2 ≤ (e^{-(β-σ)U}/(β√(2σ))) √J. The Volterra integral equation k*g=h, Cauchy-Schwarz integral bound, and convergence ∫_0^U h e^{-z_ρ t} → ĥ(z_ρ) ≠ 0 are NOT yet formalized in Lean.",
+    ),
+    "PTATG.EtaCausalVolterra.ssz_discrete_compression_law": (
+        "A",
+        "Exact identity ln((n+1)/n) = ln(1 + e^{-ln n}) and tight squeeze 1/(n+1) < ln(1+1/n) < 1/n proved unconditionally for ALL n ≥ 1.",
+    ),
+    "PTATG.EtaCausalVolterra.ptatg_xi_xxxii_standalone_rh_remains_open": (
+        "E",
+        "Status ledger invariant (decide) asserting low_frequency_producer, unconditional_volterra_stability, and standalone_casu_casu_ptatg_rh remain openUnconditional.",
+    ),
+    "PTATG.XiXxxiiConsolidated.consolidated_honesty_gate": (
+        "E",
+        "Consolidated honesty invariant (decide) binding PTATG XI-XXXII open status.",
+    ),
+}
+
+RH_IMPORT_PATTERNS = ("grh-compact", "eventually_primeError_le_rpow", "GRHCompact", "HybridRH")
+
+
+def extract_theorem_block(lines: list[str], start_idx: int) -> tuple[str, str, int]:
+    """Return (statement, proof_body, end_idx) for theorem starting at 0-based start_idx."""
+    buf = []
+    j = start_idx
+    while j < len(lines):
+        buf.append(lines[j])
+        if ":=" in lines[j] or (j > start_idx and re.match(r"^(?:theorem|lemma|def|noncomputable|inductive|structure|end\s)", lines[j])):
+            if ":=" in lines[j]:
+                j += 1
+                break
+            buf.pop()
+            break
+        j += 1
+    stmt = " ".join(s.strip() for s in buf)
+    # Grab proof lines up to next declaration or blank line
+    pbuf = []
+    while j < len(lines):
+        if re.match(r"^(?:/--|theorem|lemma|def|noncomputable|inductive|structure|end\s|namespace\s)", lines[j]):
+            break
+        pbuf.append(lines[j])
+        j += 1
+    return stmt, "\n".join(pbuf), j
+
+
+def auto_classify(full: str, stmt: str, proof: str) -> tuple[str, str]:
+    if full in EXPLICIT_CLASS:
+        return EXPLICIT_CLASS[full]
+    low = full.lower()
+    # E: ledger / honesty / status invariants
+    if any(k in low for k in ("not_closed", "not_yet", "remains_open", "honest_open", "open_obligations", "agree_standalone", "ledger", "status", "honesty")):
+        return "E", "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof."
+    if proof.strip() in ("decide", "by decide", "rfl", "by rfl") or re.fullmatch(r"\s*(?:by\s+)?(?:decide|rfl)\s*", proof):
+        return "E", "Decidable/definitional consistency check (decide/rfl)."
+    # F: conditional reductions with hypotheses mentioning producer / rh / zero / assum
+    if any(k in low for k in ("conditional_", "implies_rh", "forces_critical", "transfer_of_")):
+        return "F", "Conditional reduction theorem depending on explicit unproved hypotheses (e.g. open producer or zero-free half-strip)."
+    # D: pure norm_num numeric assertions or pure existential constant witnesses
+    if re.search(r"by\s+norm_num\s*$", proof.strip()) or ("norm_num" in proof and "∀" not in stmt and "{" not in stmt and not re.search(r":\s*(?:ℝ|ℕ|ℤ|ℂ)", stmt.split(":=")[0])):
+        return "D", "Numeric assertion verified by norm_num. Checks arithmetic consistency only — does not prove underlying continuum physics or statistics."
+    if "∃" in stmt and "⟨" in proof and "norm_num" in proof and "∀" not in stmt:
+        return "D", "Existential witness with concrete numbers via norm_num; shows logical compatibility only."
+    # C: physics/model-specific modules
+    if any(tok in full for tok in (".V37.", ".V39.", ".V40.", ".V41.", ".V42.", ".V43.", ".V44.", ".V45.", ".V46.", ".V47.", ".V48.", ".V49.", ".V50.", ".V51V55.", ".V56.", ".V57.", ".V58.", ".V59.")):
+        if any(k in low for k in ("obstruction", "nogo", "criterion", "superluminal", "causal", "metric", "redshift", "hessian", "stability", "polytrope", "rotation", "wave", "constraint", "hyperbol", "cosmo", "fisher", "scaling", "dispersion", "tidal", "ppn", "omdot", "def_", "throat", "bianchi", "flux")):
+            return "C", "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module."
+    # A: structural proofs using induction, Mathlib calculus/measure/ArithmeticFunction/Matrix
+    if any(k in proof for k in ("induction ", "Finset.sum_bij", "HasDerivAt", "Real.rpow", "Real.sqrt", "Matrix.", "Fin.sum_univ")):
+        return "A", "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra)."
+    # B: default general helper lemma
+    return "B", "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain."
+
+
+def main() -> None:
+    groups = [
+        ("V37-V50", ROOT / "data/v50/V37_V50_NANODA_REPORT.json", ROOT / "data/v50/lean", "theorems_v37_v50"),
+        ("V51-V55", ROOT / "data/v55/V51_V55_NANODA_REPORT.json", ROOT / "data/v55/lean", "theorems"),
+        ("V56-V70 & PTATG IX-X", ROOT / "data/v56-v60/V56_V60_NANODA_REPORT.json", ROOT / "data/v56-v60/formal", "theorems"),
+        ("PTATG XI-XXXII", ROOT / "data/ptatg-xi-xxxii/PTATG_XI_XXXII_NANODA_REPORT.json", ROOT / "data/ptatg-xi-xxxii", "theorems"),
+    ]
+
+    all_records = []
+    module_dag: dict[str, dict] = {}
+    rh_import_hits = []
+    file_hashes: dict[str, str] = {}
+
+    for gname, rpath, ldir, tkey in groups:
+        rep = json.loads(rpath.read_text(encoding="utf-8"))
+        parsed: dict[str, dict] = {}
+        for lp in sorted(ldir.glob("*.lean")):
+            rel = lp.relative_to(ROOT).as_posix()
+            raw = lp.read_bytes()
+            file_hashes[rel] = hashlib.sha256(raw).hexdigest()
+            txt = raw.decode("utf-8")
+            # Anti-circularity check for RH-equivalent external imports
+            stripped = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+            stripped = re.sub(r"--.*", "", stripped)
+            for pat in RH_IMPORT_PATTERNS:
+                if pat in stripped:
+                    rh_import_hits.append(f"{rel}:{pat}")
+            imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)", txt, re.M)
+            module_dag[lp.stem] = {
+                "suite": gname,
+                "path": rel,
+                "sha256": file_hashes[rel],
+                "imports": imports,
+                "local_deps": [im for im in imports if im != "Mathlib" and not im.startswith("Mathlib.") and not im.startswith("Init.")],
+            }
+            lines = txt.splitlines()
+            ns = None
+            for i, line in enumerate(lines):
+                mns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)\s*$", line)
+                if mns:
+                    ns = mns.group(1)
+                    continue
+                if re.match(r"^end\s+", line):
+                    ns = None
+                    continue
+                mth = re.match(r"^(?:theorem|lemma)\s+([A-Za-z0-9_]+)", line)
+                if mth:
+                    full = f"{ns}.{mth.group(1)}" if ns else mth.group(1)
+                    stmt, pbody, _ = extract_theorem_block(lines, i)
+                    parsed[full] = {
+                        "file": rel,
+                        "module": lp.stem,
+                        "line": i + 1,
+                        "statement_preview": stmt[:240],
+                        "proof_body": pbody,
+                    }
+
+        for tname in rep[tkey]:
+            info = parsed.get(tname)
+            assert info is not None, f"Could not locate theorem {tname} in {ldir}"
+            cls, note = auto_classify(tname, info["statement_preview"], info["proof_body"])
+            all_records.append(
+                {
+                    "theorem": tname,
+                    "suite": gname,
+                    "module": info["module"],
+                    "file": info["file"],
+                    "line": info["line"],
+                    "class": cls,
+                    "semantic_note": note,
+                    "statement_preview": info["statement_preview"],
+                    "has_open_hypothesis": cls in ("E", "F"),
+                }
+            )
+
+    assert len(all_records) == 186, f"Expected 186 theorems, got {len(all_records)}"
+    assert len(module_dag) == 55, f"Expected 55 modules, got {len(module_dag)}"
+    assert not rh_import_hits, f"FORBIDDEN RH-equivalent imports found: {rh_import_hits}"
+
+    counts = dict(sorted(Counter(r["class"] for r in all_records).items()))
+    suite_counts: dict[str, dict[str, int]] = {}
+    for gname, *_ in groups:
+        suite_counts[gname] = dict(sorted(Counter(r["class"] for r in all_records if r["suite"] == gname).items()))
+
+    ptatg_ext_abstraction = {
+        "fully_formalized_in_lean": [
+            "Dirichlet convolution (altSign * ArithmeticFunction.moebius)(n) = δ_{n,1} - 2δ_{n,2} and divided form for ALL n : ℕ",
+            "Alternating partial sum ∑_{k<m} (-1)^k = 1_{Odd m} for ALL m : ℕ",
+            "Pointwise causal kernel etaKernel bounds 0 ≤ k(t) ≤ e^{-t} and weighted bounds for ALL σ, t : ℝ",
+            "Prime logarithmic translation group action and iterated scale commutator ad_x^k(𝒯_d) = (ln d)^k 𝒯_d for ALL k : ℕ",
+            "Finite-sum von Mangoldt moment split, dyadic telescoping, and conditional contraction product induction",
+            "Infinite recursive B-spline telescoping ∑_{j=1}^m L/(j(j+1)) = L(1-1/(m+1)), cutoff j ≤ √(Lt/8) ⇒ a_j t ≥ 4, and 2^{-J} ≤ 2 exp(-c_L √t)",
+            "SSZ discrete compression law ln((n+1)/n) = ln(1 + e^{-ln n}) and squeeze 1/(n+1) < ln(1+1/n) < 1/n for ALL n ≥ 1",
+        ],
+        "not_yet_formalized_in_lean_external_or_open": [
+            "Lebesgue integrals ∫_0^∞, convolution integral k * g = h, and L² isometry / Plancherel",
+            "Infinite convolution limit B_∞ ∈ C_c^∞([0,L]) and complex infinite product Q(z) nonvanishing",
+            "Classical literature theorems: PNT, Mertens/Vinogradov-Korobov, Montgomery-Vaughan, Paley-Wiener, Littlewood",
+            "Uniformity in N/U of the analytic Volterra tail integral ∫_U^∞ (k*g_U)(t) e^{-z_ρ t} dt",
+            "Unconditional low-frequency producer (|t| ≤ O_δ((ln N)^{1+δ})) and unconditional Volterra stability sup_U J_σ(U) < ∞ (STRICTLY OPEN)",
+        ],
+    }
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_json = {
+        "schema_version": "1.0.0",
+        "generated_utc": "2026-12-28T10:40:00Z",
+        "human_authors": ["Carmen Casu", "Lino Philipp Casu"],
+        "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
+        "total_modules": len(module_dag),
+        "total_theorems": len(all_records),
+        "rh_equivalent_imports_found": rh_import_hits,
+        "class_definitions": CLASS_DEFS,
+        "class_counts_total": counts,
+        "class_counts_by_suite": suite_counts,
+        "ptatg_xi_xxxii_abstraction_audit": ptatg_ext_abstraction,
+        "module_dependency_dag": module_dag,
+        "theorems": all_records,
+    }
+    (OUT_DIR / "SEMANTIC_THEOREM_AUDIT_186.json").write_text(json.dumps(out_json, indent=2) + "\n", encoding="utf-8")
+
+    # Markdown report
+    md = [
+        "# Semantic Theorem Audit — All 186 Dual-Nanoda Theorems (55 Lean 4.35.0-rc4 Modules)",
+        "",
+        "**Human Research Authors:** Carmen Casu & Lino Philipp Casu",
+        "**Anti-Inflation Policy:** Kernel acceptance does NOT equate to fundamental physical proof. All 186 dual-Nanoda theorems are retained and classified conservatively into Classes A–F.",
+        f"**RH-Equivalent External Imports Found:** `{len(rh_import_hits)}` (checked across all 55 `.lean` files).",
+        "",
+        "## Class Summary",
+        "",
+        "| Class | Count | Meaning |",
+        "|---|---:|---|",
+    ]
+    for c in "ABCDEF":
+        md.append(f"| **{c}** | {counts.get(c, 0)} | {CLASS_DEFS[c]} |")
+    md.extend([
+        "",
+        "## Breakdown by Suite",
+        "",
+        "| Suite | A | B | C | D | E | F | Total |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    for gname, *_ in groups:
+        sc = suite_counts[gname]
+        tot = sum(sc.values())
+        md.append(f"| {gname} | {sc.get('A',0)} | {sc.get('B',0)} | {sc.get('C',0)} | {sc.get('D',0)} | {sc.get('E',0)} | {sc.get('F',0)} | **{tot}** |")
+    md.extend([
+        "",
+        "## PTATG XI–XXXII Abstraction Gap Audit",
+        "",
+        "### Genuinely formalized in Lean 4.35.0-rc4",
+        *[f"- {x}" for x in ptatg_ext_abstraction["fully_formalized_in_lean"]],
+        "",
+        "### Still external / unformalized / OPEN",
+        *[f"- {x}" for x in ptatg_ext_abstraction["not_yet_formalized_in_lean_external_or_open"]],
+        "",
+        "## Specifically Flagged Non-Substantive Theorems (External Review 2026-12-28)",
+        "- **`SSZ.V56.Constraints.nec_violation_does_not_imply_ghost`** → **Class D** (abstract existential witness `⟨-1, 0, 1⟩`; does NOT prove physical ghost freedom).",
+        "- **`SSZ.V59.Identifiability.nicer_elongated_indistinguishable`** → **Class D** (`|(-0.43)| < 4` via `norm_num`; does NOT prove statistical model equivalence).",
+        "- **`SSZ.V56.Causal.kessence_concavity_nogo`** → **Class C** (general algebraic equivalence; continuum action derivation is outside Lean).",
+        "",
+        "## Full 186-Theorem Classification Table",
+        "",
+        "| Class | Suite | Module:Line | Theorem | Semantic Note |",
+        "|---|---|---|---|---|",
+    ])
+    for r in all_records:
+        md.append(f"| **{r['class']}** | {r['suite']} | `{r['module']}:{r['line']}` | `{r['theorem']}` | {r['semantic_note']} |")
+    (OUT_DIR / "SEMANTIC_THEOREM_AUDIT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    # SHA-256 manifest
+    sums = []
+    for name in ("SEMANTIC_THEOREM_AUDIT_186.json", "SEMANTIC_THEOREM_AUDIT.md"):
+        sha = hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()
+        sums.append(f"{sha}  {name}")
+    (OUT_DIR / "THEOREM_AUDIT_SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
+
+    print(f"AUDIT_OK modules={len(module_dag)} theorems={len(all_records)} counts={counts}")
+    for g, sc in suite_counts.items():
+        print(f"  {g}: {sc}")
+
+
+if __name__ == "__main__":
+    main()

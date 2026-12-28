@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
 <script defer src="assets/js/site.js?v=20261228.1"></script>
 <script defer src="assets/js/proof-atlas-utils.js?v=20261221.1"></script>
+<script defer src="assets/js/theorem_audit.js?v=20261228.1"></script>
 <style>
   .pl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
   .pl-stat { background: rgba(88,166,255,0.06); border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; padding: 12px 14px; }
@@ -103,6 +104,38 @@
     <a href="data/v55/lean/V51V55PostClosure.lean"><strong>V51V55PostClosure</strong></a> (<a href="data/v55/lean/v51_v55_names.txt">8 names</a>).
     <strong>Also verified by Nanoda:</strong> V32–V36 (34 theorems, dual Nanoda) · PTATG B11 (17), B12 (22), B13 (19) (<code>NANODA_OK</code>). <em>Note:</em> these modules are registered separately from the <code>beweise</code> commit-pinned index below; standalone Casu–Casu PTATG RH remains <strong>OPEN</strong>.
   </p>
+</section>
+
+<section id="semantic-audit" class="callout" aria-labelledby="semantic-audit-title" style="display:block;margin-bottom:1rem;overflow-wrap:anywhere">
+  <h2 id="semantic-audit-title" style="margin:0 0 .45rem;font-size:1.12rem">Semantic Theorem Audit — Classes A–F (Anti-Inflation Review, 2026-12-28)</h2>
+  <p id="ta-summary" style="margin:0 0 .55rem;font-size:.9rem">Loading semantic classification from <code>data/theorem-audit/SEMANTIC_THEOREM_AUDIT_186.json</code>…</p>
+  <p style="margin:0 0 .55rem;font-size:.84rem;opacity:.9">All 186 dual-Nanoda theorems are retained and classified conservatively so kernel count is never confused with fundamental physical proof. Specifically flagged: <code>nec_violation_does_not_imply_ghost</code> (<strong>D</strong>, existential witness only) and <code>nicer_elongated_indistinguishable</code> (<strong>D</strong>, <code>norm_num</code> check only); <code>kessence_concavity_nogo</code> (<strong>C</strong>, algebraic equivalence with continuum action outside Lean). <a href="data/theorem-audit/SEMANTIC_THEOREM_AUDIT.md">Full Markdown report &amp; abstraction-gap audit</a> · <a href="data/theorem-audit/SEMANTIC_THEOREM_AUDIT_186.json">JSON + Dependency DAG</a>.</p>
+  <div class="pl-controls" style="margin:.45rem 0 .6rem">
+    <select id="ta-class-filter" aria-label="Filter by semantic class">
+      <option value="ALL">All classes (A–F)</option>
+      <option value="A">A · Fundamental analytic / operator</option>
+      <option value="B">B · General helper lemma</option>
+      <option value="C">C · Model-dependent implication</option>
+      <option value="D">D · Numeric / witness assertion</option>
+      <option value="E">E · Status / honesty invariant</option>
+      <option value="F">F · Conditional reduction</option>
+    </select>
+    <select id="ta-suite-filter" aria-label="Filter by suite">
+      <option value="ALL">All suites (55 modules)</option>
+      <option value="V37-V50">V37–V50 (46)</option>
+      <option value="V51-V55">V51–V55 (8)</option>
+      <option value="V56-V70 & PTATG IX-X">V56–V70 &amp; PTATG IX–X (98)</option>
+      <option value="PTATG XI-XXXII">PTATG XI–XXXII (34)</option>
+    </select>
+    <input id="ta-search" type="search" placeholder="Filter theorems, modules, notes…" aria-label="Search audited theorems" style="background:transparent">
+    <span id="ta-count" style="font-size:.82rem;opacity:.85"></span>
+  </div>
+  <div style="overflow-x:auto;max-height:380px;overflow-y:auto;border:1px solid rgba(140,160,190,0.28);border-radius:8px">
+    <table style="width:100%;border-collapse:collapse;font-size:.8rem">
+      <thead><tr><th style="text-align:left;padding:6px">Cls</th><th style="text-align:left;padding:6px">Suite</th><th style="text-align:left;padding:6px">Module:Line</th><th style="text-align:left;padding:6px">Theorem</th><th style="text-align:left;padding:6px">Semantic Note &amp; Boundary</th></tr></thead>
+      <tbody id="ta-tbody"></tbody>
+    </table>
+  </div>
 </section>
 
 <div class="callout"><strong><a href="green-v5.html">Green Lab · Revision 5</a></strong> · 6 Lean modules + CheckV5.lean (4,121 lines, 0 sorry, 7 detail pages) · <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/README.md">Report</a></div>

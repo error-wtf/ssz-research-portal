@@ -1,0 +1,2725 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-28T10:40:00Z",
+  "human_authors": [
+    "Carmen Casu",
+    "Lino Philipp Casu"
+  ],
+  "ai_assistance": "Conservative semantic classification & dependency-DAG extraction (zero theorem deletion; anti-inflation enforced).",
+  "total_modules": 55,
+  "total_theorems": 186,
+  "rh_equivalent_imports_found": [],
+  "class_definitions": {
+    "A": "Fundamental analytic, number-theoretic, or operator theorem proved in general over Mathlib types (Nat/Int/Real/Complex, ArithmeticFunction.moebius, HasDerivAt, Nat.iterate, Finset induction).",
+    "B": "General mathematical helper lemma (universal algebraic, ring/field, monotonicity, support, sign, or inequality identity).",
+    "C": "Model-dependent physical/algebraic implication whose continuum derivation (action variation, Lebesgue integral, PNT, Montgomery-Vaughan, or statistical distribution) sits outside the Lean proof.",
+    "D": "Numerical assertion or abstract-scalar existential witness (e.g. norm_num check or \u2203 witness). Proves logical consistency or arithmetic only \u2014 NOT physical ghost freedom or statistical equivalence.",
+    "E": "Consistency, provenance, or honesty-status ledger invariant (typically proved via decide/rfl).",
+    "F": "Conditional reduction with explicit open hypotheses (e.g. assuming an unproved producer or zero-free half-strip)."
+  },
+  "class_counts_total": {
+    "A": 30,
+    "B": 99,
+    "C": 32,
+    "D": 8,
+    "E": 12,
+    "F": 5
+  },
+  "class_counts_by_suite": {
+    "V37-V50": {
+      "A": 5,
+      "B": 24,
+      "C": 13,
+      "E": 4
+    },
+    "V51-V55": {
+      "B": 1,
+      "C": 5,
+      "D": 1,
+      "E": 1
+    },
+    "V56-V70 & PTATG IX-X": {
+      "A": 12,
+      "B": 60,
+      "C": 11,
+      "D": 7,
+      "E": 5,
+      "F": 3
+    },
+    "PTATG XI-XXXII": {
+      "A": 13,
+      "B": 14,
+      "C": 3,
+      "E": 2,
+      "F": 2
+    }
+  },
+  "ptatg_xi_xxxii_abstraction_audit": {
+    "fully_formalized_in_lean": [
+      "Dirichlet convolution (altSign * ArithmeticFunction.moebius)(n) = \u03b4_{n,1} - 2\u03b4_{n,2} and divided form for ALL n : \u2115",
+      "Alternating partial sum \u2211_{k<m} (-1)^k = 1_{Odd m} for ALL m : \u2115",
+      "Pointwise causal kernel etaKernel bounds 0 \u2264 k(t) \u2264 e^{-t} and weighted bounds for ALL \u03c3, t : \u211d",
+      "Prime logarithmic translation group action and iterated scale commutator ad_x^k(\ud835\udcaf_d) = (ln d)^k \ud835\udcaf_d for ALL k : \u2115",
+      "Finite-sum von Mangoldt moment split, dyadic telescoping, and conditional contraction product induction",
+      "Infinite recursive B-spline telescoping \u2211_{j=1}^m L/(j(j+1)) = L(1-1/(m+1)), cutoff j \u2264 \u221a(Lt/8) \u21d2 a_j t \u2265 4, and 2^{-J} \u2264 2 exp(-c_L \u221at)",
+      "SSZ discrete compression law ln((n+1)/n) = ln(1 + e^{-ln n}) and squeeze 1/(n+1) < ln(1+1/n) < 1/n for ALL n \u2265 1"
+    ],
+    "not_yet_formalized_in_lean_external_or_open": [
+      "Lebesgue integrals \u222b_0^\u221e, convolution integral k * g = h, and L\u00b2 isometry / Plancherel",
+      "Infinite convolution limit B_\u221e \u2208 C_c^\u221e([0,L]) and complex infinite product Q(z) nonvanishing",
+      "Classical literature theorems: PNT, Mertens/Vinogradov-Korobov, Montgomery-Vaughan, Paley-Wiener, Littlewood",
+      "Uniformity in N/U of the analytic Volterra tail integral \u222b_U^\u221e (k*g_U)(t) e^{-z_\u03c1 t} dt",
+      "Unconditional low-frequency producer (|t| \u2264 O_\u03b4((ln N)^{1+\u03b4})) and unconditional Volterra stability sup_U J_\u03c3(U) < \u221e (STRICTLY OPEN)"
+    ]
+  },
+  "module_dependency_dag": {
+    "V37Geometry": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V37Geometry.lean",
+      "sha256": "adf522f55e2d03014e22514f7a9ddde08b5502f7a7a596375d68fe4a0e35cd04",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V39Action": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V39Action.lean",
+      "sha256": "b8bcafcb1e303a2d4514ffac0ec20a97db361b256f08bfec62d73e97da2ad469",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V40Stability": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V40Stability.lean",
+      "sha256": "553b41df43ab5206707ead65ce3a9c276b1e6e1a91a7482eb147ec427f533484",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V41Polytrope": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V41Polytrope.lean",
+      "sha256": "8b783582f64d796b4a9162494abda153622b5fe5b106960ea14a0bb664136794",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V42ExteriorBound": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V42ExteriorBound.lean",
+      "sha256": "4363fbef31749c77cf79a402dd63737ce3e442b54bde5f91829b3bca66d164e6",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V43Rotation": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V43Rotation.lean",
+      "sha256": "4702b8aedf1df21196b700840184551dc9980b1b5692792e27195ae27965e2f0",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V44WaveSector": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V44WaveSector.lean",
+      "sha256": "ee066982282c472b963b20756e8f97c087f0998c0fb0be39531df244ab0d6069",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V45Constraints": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V45Constraints.lean",
+      "sha256": "8537a04034e7e0c054f005526671c2bb16af312ae5ca39296efa329ef6e7ff5f",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V46Hyperbolicity": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V46Hyperbolicity.lean",
+      "sha256": "bbce1028313850d63eb268db6dff66835cf3c150f9fd4d73771f0476187050d5",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V47Cosmology": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V47Cosmology.lean",
+      "sha256": "0b23f65bb6662d4a89f419e6de4527960d1f36e90e0a2d79e792010b2838345d",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V48Fisher": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V48Fisher.lean",
+      "sha256": "284b1e1ecab40a7ec7cb6cd02f53e753732fd96cff5fe847833fcc4de1b447ab",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V49ProofGraph": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V49ProofGraph.lean",
+      "sha256": "90e71e672370f8602e64d49fddb81f2a488aa8bdb2271d66566cccbe910fd602",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V50Consolidated": {
+      "suite": "V37-V50",
+      "path": "data/v50/lean/V50Consolidated.lean",
+      "sha256": "de03423d8044822ebd04e207e63f618fbe881f699fb13769e133d09628b5d627",
+      "imports": [
+        "Mathlib",
+        "V37Geometry",
+        "V39Action",
+        "V40Stability",
+        "V41Polytrope",
+        "V42ExteriorBound",
+        "V43Rotation",
+        "V44WaveSector",
+        "V45Constraints",
+        "V46Hyperbolicity",
+        "V47Cosmology",
+        "V48Fisher",
+        "V49ProofGraph"
+      ],
+      "local_deps": [
+        "V37Geometry",
+        "V39Action",
+        "V40Stability",
+        "V41Polytrope",
+        "V42ExteriorBound",
+        "V43Rotation",
+        "V44WaveSector",
+        "V45Constraints",
+        "V46Hyperbolicity",
+        "V47Cosmology",
+        "V48Fisher",
+        "V49ProofGraph"
+      ]
+    },
+    "V51V55PostClosure": {
+      "suite": "V51-V55",
+      "path": "data/v55/lean/V51V55PostClosure.lean",
+      "sha256": "adf10bdd30eda847b38b966247256af682beed4b7c3eb872508f964e648640be",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGCoprimeEulerFactor": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGCoprimeEulerFactor.lean",
+      "sha256": "871f9bea14b4f1c1c26b7c086d80d434762f07ea40b1bf85b414213193c595cf",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGDiagonalEulerProduct": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGDiagonalEulerProduct.lean",
+      "sha256": "556bc8287ebc1483ba9ab49a2c79f60714524d0b34fc85828a9d7f522f0e7a3c",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGDyadicScaleEnergy": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGDyadicScaleEnergy.lean",
+      "sha256": "7e86d0fa1f7e0ce0d73d0e99c4aee38799cf883734b416a1c935c04f71038299",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGFinalMellinTransfer": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGFinalMellinTransfer.lean",
+      "sha256": "13ae62a0e6a25b12dc93a70172dca564ddf720ec606454db367ba694c5b2a050",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGFullConvolutionTransfer": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGFullConvolutionTransfer.lean",
+      "sha256": "8e2f3d4597c6bee4fbcf47435b4484754c72791df8241c16d45bf554c05346bf",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGLiouvilleConvolution": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGLiouvilleConvolution.lean",
+      "sha256": "fb82cbb51e98bd4aaba358a2351885d8eaeab1f706c27a6c698986fd1daa57a3",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGMellinHolomorphy": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGMellinHolomorphy.lean",
+      "sha256": "282332486a12823f1383ee3df162ca1e6191b02929a66c4d7238e2f603d24da6",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGMultiscaleRecursion": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGMultiscaleRecursion.lean",
+      "sha256": "33cb1dd5fefe12bfe06bab90d4cd3acfe17df0351eab70e15f8f4b782e76b565",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGOffDiagonalClosure": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGOffDiagonalClosure.lean",
+      "sha256": "9457ebf2248c66e09967053477c34b94b52f74180815df73c1fadb92d5b10fac",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGOffDiagonalProducer": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGOffDiagonalProducer.lean",
+      "sha256": "7c05cc008a6549b4e3074987bddfafeb45e6120ed0a26842ec43907a13b4d3bc",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGPrimitiveCorrelation": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGPrimitiveCorrelation.lean",
+      "sha256": "b4053b76da27bb5b91f2118ee75f663c8a687ada398fd284e5c01ea6379b07da",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGScaleEnergyIdentity": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGScaleEnergyIdentity.lean",
+      "sha256": "a0eae7ed10ab8aa67fb703b39744d5f655c39d59388e41e9f46374efc43d8d19",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGStandaloneClosure": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGStandaloneClosure.lean",
+      "sha256": "5aefb136849e863ebfa947e58f07c5a6e3fb934928730b669c2836c627af4fe3",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGStandaloneRiemannHypothesis": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGStandaloneRiemannHypothesis.lean",
+      "sha256": "d28d6da42c1727b4d58967e238e81bb12718eb36daecae44652a356b19bf3302",
+      "imports": [
+        "Mathlib",
+        "PTATGPrimitiveCorrelation",
+        "PTATGCoprimeEulerFactor",
+        "PTATGWeightedPlancherel",
+        "PTATGUniformTruncation",
+        "PTATGMultiscaleRecursion",
+        "PTATGOffDiagonalClosure",
+        "PTATGFinalMellinTransfer"
+      ],
+      "local_deps": [
+        "PTATGPrimitiveCorrelation",
+        "PTATGCoprimeEulerFactor",
+        "PTATGWeightedPlancherel",
+        "PTATGUniformTruncation",
+        "PTATGMultiscaleRecursion",
+        "PTATGOffDiagonalClosure",
+        "PTATGFinalMellinTransfer"
+      ]
+    },
+    "PTATGUniformTruncation": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGUniformTruncation.lean",
+      "sha256": "51260b1bc9874a628de6b11eb674971fe39e683ea713a5a86d79a0bc58a4beb7",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGWeightedCorrelationKernel": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGWeightedCorrelationKernel.lean",
+      "sha256": "bf38a8fcae1814b5ad9331ceb49da76a75b509a5f4aebbf3771d092ef1594701",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGWeightedPlancherel": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/PTATGWeightedPlancherel.lean",
+      "sha256": "8cf41786d763de10ccfdb66514c7b716d6adea316d41c79ede0c1950005dcbf2",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V56CausalCharacteristics": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V56CausalCharacteristics.lean",
+      "sha256": "271e1eb4955a36aa47cc7bb4ea4e9f550edd39a6c7f508d95b44180a77043b70",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V56ConstraintPropagation": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V56ConstraintPropagation.lean",
+      "sha256": "711ba007c7500ba36a3083edf8a3a73700007e3942225620739e0da87c061002",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V56CovariantSegmentationAction": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V56CovariantSegmentationAction.lean",
+      "sha256": "c5e1a5aa69399090e29f4ac2091d52be31fed3b4f9243a785ddab774ea24de8d",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V56V60ConsolidatedClosure": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V56V60ConsolidatedClosure.lean",
+      "sha256": "9d6e9ec794a6429eaffb155e5d4d1d22779271dfcf879ab1a77f6ae00e5d2543",
+      "imports": [
+        "Mathlib",
+        "V56CovariantSegmentationAction",
+        "V56CausalCharacteristics",
+        "V56ConstraintPropagation",
+        "V57RelationalTwoBody",
+        "V57MassRatioClosure",
+        "V57InvariantObservables",
+        "V58UniversalSegmentationScale",
+        "V58TetrahedralGeometry",
+        "V58ScalingClassification",
+        "V58V67HarmonicDispersion",
+        "V59ForwardModelIntegrity",
+        "V59BlindPredictionProtocol",
+        "V59ObservableIdentifiability",
+        "V60ArithmeticPointwiseControl",
+        "V60DirectedMoebiusCorrelation",
+        "V60PrimeTorusProducer",
+        "V61V70RelationalArchitecture",
+        "V61TraversalNullSelection",
+        "PTATGWeightedCorrelationKernel",
+        "PTATGScaleEnergyIdentity",
+        "PTATGDiagonalEulerProduct",
+        "PTATGOffDiagonalProducer",
+        "PTATGDyadicScaleEnergy",
+        "PTATGLiouvilleConvolution",
+        "PTATGFullConvolutionTransfer",
+        "PTATGMellinHolomorphy",
+        "PTATGStandaloneClosure",
+        "PTATGStandaloneRiemannHypothesis"
+      ],
+      "local_deps": [
+        "V56CovariantSegmentationAction",
+        "V56CausalCharacteristics",
+        "V56ConstraintPropagation",
+        "V57RelationalTwoBody",
+        "V57MassRatioClosure",
+        "V57InvariantObservables",
+        "V58UniversalSegmentationScale",
+        "V58TetrahedralGeometry",
+        "V58ScalingClassification",
+        "V58V67HarmonicDispersion",
+        "V59ForwardModelIntegrity",
+        "V59BlindPredictionProtocol",
+        "V59ObservableIdentifiability",
+        "V60ArithmeticPointwiseControl",
+        "V60DirectedMoebiusCorrelation",
+        "V60PrimeTorusProducer",
+        "V61V70RelationalArchitecture",
+        "V61TraversalNullSelection",
+        "PTATGWeightedCorrelationKernel",
+        "PTATGScaleEnergyIdentity",
+        "PTATGDiagonalEulerProduct",
+        "PTATGOffDiagonalProducer",
+        "PTATGDyadicScaleEnergy",
+        "PTATGLiouvilleConvolution",
+        "PTATGFullConvolutionTransfer",
+        "PTATGMellinHolomorphy",
+        "PTATGStandaloneClosure",
+        "PTATGStandaloneRiemannHypothesis"
+      ]
+    },
+    "V57InvariantObservables": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V57InvariantObservables.lean",
+      "sha256": "554374f3fa5964d20c639ffc7db8309bcbda47d7d01fe052ca6b8cf4f0001d5d",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V57MassRatioClosure": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V57MassRatioClosure.lean",
+      "sha256": "b4297018cdca6e2e179d4c92125bdda073784add9da20635e7f158002ab66b12",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V57RelationalTwoBody": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V57RelationalTwoBody.lean",
+      "sha256": "ebc4b25a209b6b4dd2069104547084e7072e44ab80586306addacaddb38de17c",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V58ScalingClassification": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V58ScalingClassification.lean",
+      "sha256": "8c1cb4b2aa4de128c39f57fb215252d4e51d66d661fab713370f51e7eae11553",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V58TetrahedralGeometry": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V58TetrahedralGeometry.lean",
+      "sha256": "b46db533e15f05869b007d2a24ef89daa1db2d8c3e3e8668bbb0b8e1e4fbb299",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V58UniversalSegmentationScale": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V58UniversalSegmentationScale.lean",
+      "sha256": "c5efd993bee1b8977ce6aff3c0d9fbd54a45384f9bf25bedc84c3c142882cfb7",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V58V67HarmonicDispersion": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V58V67HarmonicDispersion.lean",
+      "sha256": "5732cf33d302bbfb2249661eae95e4220f147b6cb1492e5a9d222e35c5bd99fc",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V59BlindPredictionProtocol": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V59BlindPredictionProtocol.lean",
+      "sha256": "5cb1b0a63eb844c28fcc5725d18f29a71d808f2a3001ba4559092d0876dbc592",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V59ForwardModelIntegrity": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V59ForwardModelIntegrity.lean",
+      "sha256": "73cdf439e04c92b261a9afbdf5a907ac6d29b99cdd768f5e57877e487b87941f",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V59ObservableIdentifiability": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V59ObservableIdentifiability.lean",
+      "sha256": "777dfdd4252a38dbb5cd581100cd1205265a6aae189b608b179054089002c541",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V60ArithmeticPointwiseControl": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V60ArithmeticPointwiseControl.lean",
+      "sha256": "063b0245ab125f82cc2e02ba547bbf2e3db452bfc4a2c959a767f6a1ed961027",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V60DirectedMoebiusCorrelation": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V60DirectedMoebiusCorrelation.lean",
+      "sha256": "2d71ec83d2a51ef0c8fce86d6e162c773720e03f24bc4fbcc168f3a66dbaf1e7",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V60PrimeTorusProducer": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V60PrimeTorusProducer.lean",
+      "sha256": "441cfbc114b624f003902f9273ac65ce8b7e58f899a49b854a6ffd1834fd32b8",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V61TraversalNullSelection": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V61TraversalNullSelection.lean",
+      "sha256": "de61d0e8ead38df015370fff3dc80638df00f78e46abf5fbfaa414f7f28b70ed",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "V61V70RelationalArchitecture": {
+      "suite": "V56-V70 & PTATG IX-X",
+      "path": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "sha256": "2062d47035e8da4626869fb2478c8a7020d9ffa8c30d8998d741769ef6c8ad97",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGEtaCausalVolterra": {
+      "suite": "PTATG XI-XXXII",
+      "path": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "sha256": "a9d7c1146bbac19ff5473ad80fb845edc24fb43a39701a368740f3add472a615",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGHighFreqAndSpline": {
+      "suite": "PTATG XI-XXXII",
+      "path": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "sha256": "314602c82211768fa2957246f6797d1d745719fb698a3ffd093cbd7b5f39ac41",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGPrimeTranslation": {
+      "suite": "PTATG XI-XXXII",
+      "path": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "sha256": "6b20989e833acde8e7c1f72f08bb665f512dc6d3ebe9a5ba3d079de48a1492a2",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGSectorAndMoments": {
+      "suite": "PTATG XI-XXXII",
+      "path": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "sha256": "5057eb9dae1d850a75cd3e57513e56b0bb543bc704a0a6041c1beaf7ae6866a0",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_deps": []
+    },
+    "PTATGXiXxxiiConsolidated": {
+      "suite": "PTATG XI-XXXII",
+      "path": "data/ptatg-xi-xxxii/PTATGXiXxxiiConsolidated.lean",
+      "sha256": "97b2866c40cfdbace85e0dc7a76212b8f4e0a82b7be56f9128f4d7a2fe14a6fd",
+      "imports": [
+        "PTATGPrimeTranslation",
+        "PTATGSectorAndMoments",
+        "PTATGHighFreqAndSpline",
+        "PTATGEtaCausalVolterra"
+      ],
+      "local_deps": [
+        "PTATGPrimeTranslation",
+        "PTATGSectorAndMoments",
+        "PTATGHighFreqAndSpline",
+        "PTATGEtaCausalVolterra"
+      ]
+    }
+  },
+  "theorems": [
+    {
+      "theorem": "SSZ.V37.areal_redshift_leading",
+      "suite": "V37-V50",
+      "module": "V37Geometry",
+      "file": "data/v50/lean/V37Geometry.lean",
+      "line": 35,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem areal_redshift_leading (x : \u211d) : (1 + x + (3 / 2 : \u211d) * x ^ 2 + (8 / 3 : \u211d) * x ^ 3) - (1 + x + (3 / 2 : \u211d) * x ^ 2 + (5 / 2 : \u211d) * x ^ 3) = x ^ 3 / 6 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V37.hessian_eigenvalues_pos",
+      "suite": "V37-V50",
+      "module": "V37Geometry",
+      "file": "data/v50/lean/V37Geometry.lean",
+      "line": 17,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem hessian_eigenvalues_pos (b : \u211d) : 0 < 1 + 6 * b ^ 2 \u2227 0 < 1 + 2 * b ^ 2 \u2227 1 + 2 * b ^ 2 \u2264 1 + 6 * b ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V37.iso_A_diff_leading",
+      "suite": "V37-V50",
+      "module": "V37Geometry",
+      "file": "data/v50/lean/V37Geometry.lean",
+      "line": 23,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem iso_A_diff_leading (w : \u211d) : (1 - 2 * w + 2 * w ^ 2 - (4 / 3 : \u211d) * w ^ 3) - (1 - 2 * w + 2 * w ^ 2 - (3 / 2 : \u211d) * w ^ 3) = w ^ 3 / 6 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V37.iso_B_diff_leading",
+      "suite": "V37-V50",
+      "module": "V37Geometry",
+      "file": "data/v50/lean/V37Geometry.lean",
+      "line": 29,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem iso_B_diff_leading (w : \u211d) : (1 + 2 * w + 2 * w ^ 2) - (1 + 2 * w + (3 / 2 : \u211d) * w ^ 2) = w ^ 2 / 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V37.metric_product_one",
+      "suite": "V37-V50",
+      "module": "V37Geometry",
+      "file": "data/v50/lean/V37Geometry.lean",
+      "line": 11,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem metric_product_one (y : \u211d) : Real.exp (2 * y) * Real.exp (-2 * y) = 1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V39.hamiltonian_nonneg",
+      "suite": "V37-V50",
+      "module": "V39Action",
+      "file": "data/v50/lean/V39Action.lean",
+      "line": 33,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem hamiltonian_nonneg {C K \u03c0 y \u2113 s : \u211d} (hC : 0 < C) (hK : 0 < K) (hs : 0 \u2264 s) : 0 \u2264 \u03c0 ^ 2 / (4 * C * K) + C * (s + (\u2113 ^ 2 * Real.exp (2 * y)) * s ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V39.kinetic_pos",
+      "suite": "V37-V50",
+      "module": "V39Action",
+      "file": "data/v50/lean/V39Action.lean",
+      "line": 25,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem kinetic_pos (y \u2113 s : \u211d) (hs : 0 \u2264 s) : 0 < Real.exp (-4 * y) * (1 + 6 * (\u2113 ^ 2 * Real.exp (2 * y)) * s) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V39.static_recovery",
+      "suite": "V37-V50",
+      "module": "V39Action",
+      "file": "data/v50/lean/V39Action.lean",
+      "line": 21,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem static_recovery (y \u2113 s : \u211d) : L39 y \u2113 0 s = L38 y \u2113 0 s := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V39.v38_static_radial_superluminal",
+      "suite": "V37-V50",
+      "module": "V39Action",
+      "file": "data/v50/lean/V39Action.lean",
+      "line": 44,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v38_static_radial_superluminal {b : \u211d} (hb : b \u2260 0) : 1 < (1 + 6 * b ^ 2) / (1 + 2 * b ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V39.v39_static_transverse_bounds",
+      "suite": "V37-V50",
+      "module": "V39Action",
+      "file": "data/v50/lean/V39Action.lean",
+      "line": 53,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v39_static_transverse_bounds (b : \u211d) : 1 / 3 < (1 + 2 * b ^ 2) / (1 + 6 * b ^ 2) \u2227 (1 + 2 * b ^ 2) / (1 + 6 * b ^ 2) \u2264 1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V40.factorized_density_pos",
+      "suite": "V37-V50",
+      "module": "V40Stability",
+      "file": "data/v50/lean/V40Stability.lean",
+      "line": 44,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem factorized_density_pos {\u03c8 H df : \u211d} (h\u03c8 : 0 < \u03c8) (hH : 0 < H) (hdf : df \u2260 0) : 0 < \u03c8 ^ 2 * H * df ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V40.ground_state_factorization",
+      "suite": "V37-V50",
+      "module": "V40Stability",
+      "file": "data/v50/lean/V40Stability.lean",
+      "line": 35,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem ground_state_factorization (f df \u03c8 d\u03c8 d2\u03c8 H dH V : \u211d) : H * (\u03c8 * df + f * d\u03c8) ^ 2 + V * (\u03c8 * f) ^ 2 = \u03c8 ^ 2 * H * df ^ 2 + (2 * f * df * \u03c8 * H * d\u03c8 + f ^ 2 * d\u03c8 * H * d\u03c8 + f ^ 2 * \u03c8 * (dH * d\u03c8 + H * d2\u03c8)) + f ^ 2 * \u03c8 * (-(dH * d\u03c8 + ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V40.jacobi_mode_lower_bound",
+      "suite": "V37-V50",
+      "module": "V40Stability",
+      "file": "data/v50/lean/V40Stability.lean",
+      "line": 28,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem jacobi_mode_lower_bound {q : \u211d} (hq : q < 2 / 3) : 1 / 3 < 1 - q \u2227 0 < 1 - q := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V40.scaling_invariant_gradient",
+      "suite": "V37-V50",
+      "module": "V40Stability",
+      "file": "data/v50/lean/V40Stability.lean",
+      "line": 19,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem scaling_invariant_gradient (y lam gnorm : \u211d) : Real.exp (2 * (y + lam)) * (Real.exp (-lam) * gnorm) ^ 2 = Real.exp (2 * y) * gnorm ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V40.second_variation_algebraic",
+      "suite": "V37-V50",
+      "module": "V40Stability",
+      "file": "data/v50/lean/V40Stability.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem second_variation_algebraic (a s vdotg g2 \u03b7 : \u211d) : ((1 + 2 * a * s) * g2 + 4 * a * vdotg ^ 2) + 8 * a * s * \u03b7 * vdotg + 2 * a * s ^ 2 * \u03b7 ^ 2 = g2 + a * (4 * vdotg ^ 2 + 2 * s * g2 + 8 * s * \u03b7 * vdotg + 2 * s ^ 2 * \u03b7 ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V41.active_source_pos",
+      "suite": "V37-V50",
+      "module": "V41Polytrope",
+      "file": "data/v50/lean/V41Polytrope.lean",
+      "line": 30,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem active_source_pos {\u03ba n : \u211d} (h\u03ba : 0 < \u03ba) (hn : 0 < n) : 0 < (n + \u03ba * n ^ 2) + 3 * (\u03ba * n ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V41.enthalpy_log_deriv",
+      "suite": "V37-V50",
+      "module": "V41Polytrope",
+      "file": "data/v50/lean/V41Polytrope.lean",
+      "line": 20,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem enthalpy_log_deriv {\u03ba n : \u211d} (hpos : 0 < 1 + 2 * \u03ba * n) : HasDerivAt (fun x => Real.log (1 + 2 * \u03ba * x)) ((2 * \u03ba) / (1 + 2 * \u03ba * n)) n := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V41.polytrope_sources",
+      "suite": "V37-V50",
+      "module": "V41Polytrope",
+      "file": "data/v50/lean/V41Polytrope.lean",
+      "line": 11,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem polytrope_sources {\u03ba n : \u211d} (h\u03ba : \u03ba \u2260 0) : let p := \u03ba * n ^ 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V42.exterior_factor_pos",
+      "suite": "V37-V50",
+      "module": "V42ExteriorBound",
+      "file": "data/v50/lean/V42ExteriorBound.lean",
+      "line": 22,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem exterior_factor_pos {Fs \u03c1s \u03c1 : \u211d} (hFs0 : 0 \u2264 Fs) (h\u03c1s : 0 < \u03c1s) (hFs : Fs < 2 * \u03c1s) (h\u03c1 : \u03c1s \u2264 \u03c1) : 0 < 1 - (Fs / (2 * \u03c1s)) * (1 - \u03c1s / \u03c1) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V42.flux_ratio_bound",
+      "suite": "V37-V50",
+      "module": "V42ExteriorBound",
+      "file": "data/v50/lean/V42ExteriorBound.lean",
+      "line": 12,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem flux_ratio_bound {b2 : \u211d} (hb : 0 \u2264 b2) : 0 \u2264 b2 / (1 + 2 * b2) \u2227 b2 / (1 + 2 * b2) \u2264 1 / 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V42.mass_bracket_upper_ge_lower",
+      "suite": "V37-V50",
+      "module": "V42ExteriorBound",
+      "file": "data/v50/lean/V42ExteriorBound.lean",
+      "line": 33,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem mass_bracket_upper_ge_lower {Fs \u03c1s : \u211d} (hFs0 : 0 \u2264 Fs) (h\u03c1s : 0 < \u03c1s) (hFs : Fs < 2 * \u03c1s) : Fs \u2264 Fs / (1 - Fs / (2 * \u03c1s)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V43.frame_dragging_antiderivative",
+      "suite": "V37-V50",
+      "module": "V43Rotation",
+      "file": "data/v50/lean/V43Rotation.lean",
+      "line": 11,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem frame_dragging_antiderivative (x : \u211d) : HasDerivAt (fun t => (t ^ 3 / 3) * (1 + (3 / 10 : \u211d) * t ^ 2)) (x ^ 2 * (1 + x ^ 2 / 2)) x := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V43.lane_emden_inertia_integral",
+      "suite": "V37-V50",
+      "module": "V43Rotation",
+      "file": "data/v50/lean/V43Rotation.lean",
+      "line": 42,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem lane_emden_inertia_integral : \u222b r in (0 : \u211d)..Real.pi, r ^ 3 * Real.sin r = Real.pi ^ 3 - 6 * Real.pi := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V43.lane_emden_mass_integral",
+      "suite": "V37-V50",
+      "module": "V43Rotation",
+      "file": "data/v50/lean/V43Rotation.lean",
+      "line": 26,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem lane_emden_mass_integral : \u222b r in (0 : \u211d)..Real.pi, r * Real.sin r = Real.pi := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V43.lane_emden_moment_ratio",
+      "suite": "V37-V50",
+      "module": "V43Rotation",
+      "file": "data/v50/lean/V43Rotation.lean",
+      "line": 70,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem lane_emden_moment_ratio : ((2 / 3 : \u211d) * (\u222b r in (0 : \u211d)..Real.pi, r ^ 3 * Real.sin r)) / ((\u222b r in (0 : \u211d)..Real.pi, r * Real.sin r) * Real.pi ^ 2) = (2 / 3 : \u211d) * (1 - 6 / Real.pi ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V44.scalar_flux_nonneg",
+      "suite": "V37-V50",
+      "module": "V44WaveSector",
+      "file": "data/v50/lean/V44WaveSector.lean",
+      "line": 25,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem scalar_flux_nonneg {G fp : \u211d} (hG : 0 < G) : 0 \u2264 fp ^ 2 / (4 * Real.pi * G) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V44.scalar_tidal_plane_wave",
+      "suite": "V37-V50",
+      "module": "V44WaveSector",
+      "file": "data/v50/lean/V44WaveSector.lean",
+      "line": 20,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem scalar_tidal_plane_wave (fpp : \u211d) : (0 + fpp = fpp) \u2227 (0 + fpp = fpp) \u2227 (fpp + fpp = 2 * fpp) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V44.tensor_luminal_iff",
+      "suite": "V37-V50",
+      "module": "V44WaveSector",
+      "file": "data/v50/lean/V44WaveSector.lean",
+      "line": 14,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem tensor_luminal_iff {QT PT : \u211d} (hQ : 0 < QT) : PT / QT = 1 \u2194 PT = QT := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V44.tensor_speed_sq_pos",
+      "suite": "V37-V50",
+      "module": "V44WaveSector",
+      "file": "data/v50/lean/V44WaveSector.lean",
+      "line": 11,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem tensor_speed_sq_pos {QT PT : \u211d} (hQ : 0 < QT) (hP : 0 < PT) : 0 < PT / QT := div_pos hP hQ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V45.dof_counts",
+      "suite": "V37-V50",
+      "module": "V45Constraints",
+      "file": "data/v50/lean/V45Constraints.lean",
+      "line": 11,
+      "class": "E",
+      "semantic_note": "Decidable/definitional consistency check (decide/rfl).",
+      "statement_preview": "theorem dof_counts : dof2 6 4 0 = 4 \u2227 dof2 1 0 0 = 2 \u2227 dof2 7 4 0 = 6 := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V45.eh_m1_hamiltonian_obstruction",
+      "suite": "V37-V50",
+      "module": "V45Constraints",
+      "file": "data/v50/lean/V45Constraints.lean",
+      "line": 18,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem eh_m1_hamiltonian_obstruction {G \u2113 y s : \u211d} (hG : 0 < G) (hs : 0 < s) : 0 < (s + \u2113 ^ 2 * Real.exp (2 * y) * s ^ 2) / (8 * Real.pi * G) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V45.relational_time_unit_norm",
+      "suite": "V37-V50",
+      "module": "V45Constraints",
+      "file": "data/v50/lean/V45Constraints.lean",
+      "line": 27,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem relational_time_unit_norm {N2 : \u211d} (hN2 : 0 < N2) : (-N2) / (Real.sqrt N2) ^ 2 = -1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V46.char_at_lightcone",
+      "suite": "V37-V50",
+      "module": "V46Hyperbolicity",
+      "file": "data/v50/lean/V46Hyperbolicity.lean",
+      "line": 30,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem char_at_lightcone (b d : \u211d) : P_char b d 1 = 6 * d * (d - 4 * b) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V46.spatial_pos_def_iff",
+      "suite": "V37-V50",
+      "module": "V46Hyperbolicity",
+      "file": "data/v50/lean/V46Hyperbolicity.lean",
+      "line": 18,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem spatial_pos_def_iff (b d : \u211d) : (0 < H_par b d \u2227 0 < H_perp b d) \u2194 6 * d ^ 2 < 1 + 2 * b ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V46.v39_dynamic_superluminal_root",
+      "suite": "V37-V50",
+      "module": "V46Hyperbolicity",
+      "file": "data/v50/lean/V46Hyperbolicity.lean",
+      "line": 36,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v39_dynamic_superluminal_root {b d : \u211d} (hb : 0 < b) (hd : 0 < d) (hlt : d < 4 * b) (hhyp : 6 * d ^ 2 < 1 + 2 * b ^ 2) : let K := K_dyn b",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V47.dust_bounce_bound",
+      "suite": "V37-V50",
+      "module": "V47Cosmology",
+      "file": "data/v50/lean/V47Cosmology.lean",
+      "line": 33,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem dust_bounce_bound {a C0 G \u03b50 : \u211d} (ha : 0 < a) (hC0 : 0 < C0) : 0 \u2264 C0 / a ^ 2 - 8 * Real.pi * G * \u03b50 / a ^ 3 \u2194 8 * Real.pi * G * \u03b50 / C0 \u2264 a := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V47.dust_first_integral_conserved",
+      "suite": "V37-V50",
+      "module": "V47Cosmology",
+      "file": "data/v50/lean/V47Cosmology.lean",
+      "line": 26,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem dust_first_integral_conserved (a ap app G \u03b50 : \u211d) (ha : a \u2260 0) (heom : app = 4 * Real.pi * G * \u03b50 / a ^ 2) : 2 * ap * app - 8 * Real.pi * G * \u03b50 * ap / a ^ 2 = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V47.homogeneous_stability_iff",
+      "suite": "V37-V50",
+      "module": "V47Cosmology",
+      "file": "data/v50/lean/V47Cosmology.lean",
+      "line": 49,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem homogeneous_stability_iff (\u2113 H : \u211d) : 0 < 1 - 6 * (\u2113 * H) ^ 2 \u2194 (\u2113 * H) ^ 2 < 1 / 6 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V47.vacuum_Z_second_deriv",
+      "suite": "V37-V50",
+      "module": "V47Cosmology",
+      "file": "data/v50/lean/V47Cosmology.lean",
+      "line": 11,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem vacuum_Z_second_deriv {y : \u211d \u2192 \u211d} {t v a : \u211d} (hy : HasDerivAt y v t) (hv : HasDerivAt (deriv y) a t) : HasDerivAt (fun s => -2 * Real.exp (-2 * y s) * deriv y s) (-2 * Real.exp (-2 * y t) * (a - 2 * v ^ 2)) t := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V48.clustering_reduces_neff",
+      "suite": "V37-V50",
+      "module": "V48Fisher",
+      "file": "data/v50/lean/V48Fisher.lean",
+      "line": 17,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem clustering_reduces_neff {N \u03c1 : \u211d} (hN : 1 < N) (h\u03c1 : 0 < \u03c1) : N_eff N \u03c1 < N := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V48.D2_anti_mono_rho",
+      "suite": "V37-V50",
+      "module": "V48Fisher",
+      "file": "data/v50/lean/V48Fisher.lean",
+      "line": 25,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem D2_anti_mono_rho {N \u03b4 \u03c11 \u03c12 : \u211d} (hN : 1 \u2264 N) (h\u03c11 : 0 \u2264 \u03c11) (hle : \u03c11 \u2264 \u03c12) : N_eff N \u03c12 * \u03b4 ^ 2 \u2264 N_eff N \u03c11 * \u03b4 ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V48.prompt_benchmark_20_0p2",
+      "suite": "V37-V50",
+      "module": "V48Fisher",
+      "file": "data/v50/lean/V48Fisher.lean",
+      "line": 12,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem prompt_benchmark_20_0p2 : N_eff 20 (1 / 5) = 25 / 6 \u2227 N_eff 20 (1 / 5) * (2 : \u211d) ^ 2 = 50 / 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V49.obstructed_not_closed",
+      "suite": "V37-V50",
+      "module": "V49ProofGraph",
+      "file": "data/v50/lean/V49ProofGraph.lean",
+      "line": 29,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem obstructed_not_closed : \u00ac allClosed [Status.formallyVerified, Status.obstructed] := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V49.open_not_closed",
+      "suite": "V37-V50",
+      "module": "V49ProofGraph",
+      "file": "data/v50/lean/V49ProofGraph.lean",
+      "line": 35,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem open_not_closed : \u00ac allClosed [Status.formallyVerified, Status.openProblem] := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V50.consolidated_core_highlights",
+      "suite": "V37-V50",
+      "module": "V50Consolidated",
+      "file": "data/v50/lean/V50Consolidated.lean",
+      "line": 44,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem consolidated_core_highlights : (\u2200 y : \u211d, Real.exp (2 * y) * Real.exp (-2 * y) = 1) \u2227 (\u2200 b : \u211d, b \u2260 0 \u2192 1 < (1 + 6 * b ^ 2) / (1 + 2 * b ^ 2)) \u2227 (\u2200 q : \u211d, q < 2 / 3 \u2192 1 / 3 < 1 - q) \u2227 (\u222b r in (0 : \u211d)..Real.pi, r * Real.sin r = Real.p",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V50.v50_not_yet_fully_closed",
+      "suite": "V37-V50",
+      "module": "V50Consolidated",
+      "file": "data/v50/lean/V50Consolidated.lean",
+      "line": 71,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem v50_not_yet_fully_closed : \u00ac allClosed v50Ledger := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V51V55.v51_exp_metric_phantom_nec_violation",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 18,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v51_exp_metric_phantom_nec_violation (y yp : \u211d) (hyp : yp \u2260 0) : let rho_eff := -Real.exp (-2 * y) * yp ^ 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v51_v33_static_superluminal",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 31,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v51_v33_static_superluminal (ell s : \u211d) (hell : 0 < ell) (hs : 0 < s) : 1 < (1 + 6 * ell ^ 2 * s) / (1 + 2 * ell ^ 2 * s) \u2227 (1 + 6 * ell ^ 2 * s) / (1 + 2 * ell ^ 2 * s) < 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v51_quad_kessence_obstruction",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 43,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v51_quad_kessence_obstruction (a : \u211d) (ha : a \u2260 0) : (a < 0 \u2227 \u2200 X : \u211d, X < 0 \u2192 1 + 2 * a * X > 0 \u2227 (1 + 6 * a * X) / (1 + 2 * a * X) > 1) \u2228 (0 < a \u2227 \u2203 X : \u211d, X < 0 \u2227 1 + 2 * a * X > 0 \u2227 1 + 6 * a * X = 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v51_dbi_globally_causal",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 62,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v51_dbi_globally_causal (Lam : \u211d) (hL : 0 < Lam) : (\u2200 X : \u211d, X < 0 \u2192 0 < Lam ^ 4 / (Lam ^ 4 - 2 * X) \u2227 Lam ^ 4 / (Lam ^ 4 - 2 * X) < 1) \u2227 (\u2200 X : \u211d, 0 < X \u2192 X < Lam ^ 4 / 2 \u2192 0 < 1 - 2 * X / Lam ^ 4 \u2227 1 - 2 * X / Lam ^ 4 < 1) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v52_psr_j0737_2pn_diff_exact",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 77,
+      "class": "D",
+      "semantic_note": "Exact rational/numeric arithmetic check on the tabulated PSR J0737-3039A/B 2PN shift; orbital EOM derivation is outside Lean.",
+      "statement_preview": "theorem v52_psr_j0737_2pn_diff_exact (e : \u211d) : (41 : \u211d) / 6 - 13 / 2 = 1 / 3 \u2227 (-(5 : \u211d) / 3) - (-(7 : \u211d) / 4) = 1 / 12 \u2227 0 < (1 : \u211d) / 3 + e ^ 2 / 12 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v53_curvature_k_minus_quarter_1pn_scaling",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 85,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem v53_curvature_k_minus_quarter_1pn_scaling (alpha mu r : \u211d) (hmu : mu \u2260 0) (hr : r \u2260 0) : (alpha ^ 2 / Real.sqrt 48) * (r ^ 3 / mu) * (mu ^ 2 / r ^ 4) = (alpha ^ 2 / Real.sqrt 48) * (mu / r) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v55_haar_markov_singleton_barrier",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 94,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v55_haar_markov_singleton_barrier (N : \u2115) (hN : 2 \u2264 N) (t : \u211d) (ht : 0 < t) : let f : Fin N \u2192 \u211d := fun i => if i.val = 0 then 2 * t else 0",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V51V55.v55_post_v50_five_frontiers_not_closed",
+      "suite": "V51-V55",
+      "module": "V51V55PostClosure",
+      "file": "data/v55/lean/V51V55PostClosure.lean",
+      "line": 140,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem v55_post_v50_five_frontiers_not_closed : currentPostV50Ledger.v45_unified_action \u2260 .closed \u2227 currentPostV50Ledger.v52_psr_j0737_2body \u2260 .closed \u2227 currentPostV50Ledger.v53_universal_ell \u2260 .closed \u2227 currentPostV50Ledger.v54_raw_likeli",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V56.Action.endpoint_transport_trivial_holonomy",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56CovariantSegmentationAction",
+      "file": "data/v56-v60/formal/V56CovariantSegmentationAction.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem endpoint_transport_trivial_holonomy {G : Type*} [Group G] (Ga Gb Gc : G) : (Ga * Gc\u207b\u00b9) * (Gc * Gb\u207b\u00b9) * (Gb * Ga\u207b\u00b9) = 1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Action.kinetic_density_metric_reconstruction",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56CovariantSegmentationAction",
+      "file": "data/v56-v60/formal/V56CovariantSegmentationAction.lean",
+      "line": 19,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem kinetic_density_metric_reconstruction (g0 g1 g2 g3 : \u211d) (h0 : 0 < g0) (h1 : 0 < g1) (h2 : 0 < g2) (h3 : 0 < g3) : let det_g := -g0 * g1 * g2 * g3",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Action.exponential_static_action_obstruction",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56CovariantSegmentationAction",
+      "file": "data/v56-v60/formal/V56CovariantSegmentationAction.lean",
+      "line": 59,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem exponential_static_action_obstruction (alpha r lp : \u211d) (hr : 0 < r) (hlp : lp \u2260 0) : (r ^ 2 * (alpha - 2) * lp ^ 2 = 0 \u2194 alpha = 2) \u2227 (alpha = 2 \u2192 1 - alpha / 2 = 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Causal.kessence_concavity_nogo",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56CausalCharacteristics",
+      "file": "data/v56-v60/formal/V56CausalCharacteristics.lean",
+      "line": 14,
+      "class": "C",
+      "semantic_note": "General algebraic equivalence 1 + 2*X*P_XX/P_X \u2264 1 \u2194 P_XX \u2265 0 for X < 0, P_X > 0. Derivation of c_r\u00b2 from the full covariant k-essence action is outside this Lean module.",
+      "statement_preview": "theorem kessence_concavity_nogo (X PX PXX : \u211d) (hX : X < 0) (hPX : 0 < PX) : (1 + 2 * X * PXX / PX \u2264 1 \u2194 0 \u2264 PXX) \u2227 (PXX < 0 \u2192 1 < 1 + 2 * X * PXX / PX) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Causal.dbi_both_branches_causal",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56CausalCharacteristics",
+      "file": "data/v56-v60/formal/V56CausalCharacteristics.lean",
+      "line": 34,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem dbi_both_branches_causal (Lam : \u211d) (hL : 0 < Lam) : (\u2200 X : \u211d, X < 0 \u2192 0 < Lam ^ 4 / (Lam ^ 4 - 2 * X) \u2227 Lam ^ 4 / (Lam ^ 4 - 2 * X) < 1) \u2227 (\u2200 X : \u211d, 0 < X \u2192 X < Lam ^ 4 / 2 \u2192 0 < 1 - 2 * X / Lam ^ 4 \u2227 1 - 2 * X / Lam ^ 4 < 1) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Constraints.dual_euler_bilinear_invariance",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56ConstraintPropagation",
+      "file": "data/v56-v60/formal/V56ConstraintPropagation.lean",
+      "line": 13,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem dual_euler_bilinear_invariance (theta chi x y t : \u211d) : (Real.cos theta * x - Real.sin theta * y) ^ 2 + (Real.sin theta * x + Real.cos theta * y) ^ 2 = x ^ 2 + y ^ 2 \u2227 (Real.cosh chi * t + Real.sinh chi * x) ^ 2 - (Real.sinh chi * t ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Constraints.nec_violation_does_not_imply_ghost",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56ConstraintPropagation",
+      "file": "data/v56-v60/formal/V56ConstraintPropagation.lean",
+      "line": 26,
+      "class": "D",
+      "semantic_note": "Abstract existential witness \u27e8-1, 0, 1\u27e9 showing logical compatibility of \u03c1_eff+p_r < 0 and Q_S > 0. Does NOT derive Q_S from a physical SSZ action or prove ghost freedom.",
+      "statement_preview": "theorem nec_violation_does_not_imply_ghost : \u2203 rho_eff pr Q_S : \u211d, rho_eff + pr < 0 \u2227 0 < Q_S := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V56.Constraints.phantom_vs_canonical_ricci_sign",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56ConstraintPropagation",
+      "file": "data/v56-v60/formal/V56ConstraintPropagation.lean",
+      "line": 31,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem phantom_vs_canonical_ricci_sign (yp : \u211d) (hyp : yp \u2260 0) : -2 * yp ^ 2 < 0 \u2227 0 < 2 * yp ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.TwoBody.buchdahl_m1_metric_coefficients",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57RelationalTwoBody",
+      "file": "data/v56-v60/formal/V57RelationalTwoBody.lean",
+      "line": 13,
+      "class": "D",
+      "semantic_note": "Numeric assertion verified by norm_num. Checks arithmetic consistency only \u2014 does not prove underlying continuum physics or statistics.",
+      "statement_preview": "theorem buchdahl_m1_metric_coefficients : let B2 := fun lam : \u211d => (3 : \u211d) / 2 - lam / 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.TwoBody.def_phantom_universal_coupling_nogo",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57RelationalTwoBody",
+      "file": "data/v56-v60/formal/V57RelationalTwoBody.lean",
+      "line": 24,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem def_phantom_universal_coupling_nogo (alpha : \u211d) (h0 : 0 < alpha) (h1 : alpha < 1) : (1 - (1 : \u211d) ^ 2 = 0) \u2227 (1 < (1 + alpha ^ 2) / (1 - alpha ^ 2)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.TwoBody.def_1pn_periastron_factor",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57RelationalTwoBody",
+      "file": "data/v56-v60/formal/V57RelationalTwoBody.lean",
+      "line": 36,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem def_1pn_periastron_factor (gbar bbar12 gam : \u211d) : (1 + (2 : \u211d) / 3 * gbar - (1 : \u211d) / 3 * bbar12 = 1 \u2194 2 * gbar = bbar12) \u2227 1 + (2 : \u211d) / 3 * (gam - 1) - (1 : \u211d) / 3 * 0 = (2 * gam + 1) / 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.MassRatio.symmetric_mass_ratio_bound",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57MassRatioClosure",
+      "file": "data/v56-v60/formal/V57MassRatioClosure.lean",
+      "line": 13,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem symmetric_mass_ratio_bound (m1 m2 : \u211d) (h1 : 0 < m1) (h2 : 0 < m2) : 0 < m1 * m2 / (m1 + m2) ^ 2 \u2227 m1 * m2 / (m1 + m2) ^ 2 \u2264 (1 : \u211d) / 4 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.MassRatio.m1_2pn_mass_ratio_coefficient",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57MassRatioClosure",
+      "file": "data/v56-v60/formal/V57MassRatioClosure.lean",
+      "line": 25,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem m1_2pn_mass_ratio_coefficient (cp2 cpr2 cq3 nu : \u211d) : let c_nu := -5 * cp2 - cpr2 - 3 * cq3",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.MassRatio.poincare_2pn_k5_mixed_check",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57MassRatioClosure",
+      "file": "data/v56-v60/formal/V57MassRatioClosure.lean",
+      "line": 36,
+      "class": "D",
+      "semantic_note": "Numeric assertion verified by norm_num. Checks arithmetic consistency only \u2014 does not prove underlying continuum physics or statistics.",
+      "statement_preview": "theorem poincare_2pn_k5_mixed_check : let k5 := fun (d1_minus_d2 k6 s : \u211d) => (d1_minus_d2 - k6) / 2 + 5 / 4 + 3 / 2 * s + s ^ 2 / 4",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.MassRatio.fokker_g3_adm_minus_flat",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57MassRatioClosure",
+      "file": "data/v56-v60/formal/V57MassRatioClosure.lean",
+      "line": 45,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem fokker_g3_adm_minus_flat (m1 m2 : \u211d) : (1 : \u211d) / 4 * m1 * m2 * (m1 ^ 2 + 5 * m1 * m2 + m2 ^ 2) - (1 : \u211d) / 6 * m1 * m2 * (m1 ^ 2 + 6 * m1 * m2 + m2 ^ 2) = (1 : \u211d) / 12 * m1 * m2 * (m1 ^ 2 + 3 * m1 * m2 + m2 ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.Observables.testmass_3pn_circular_delta",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57InvariantObservables",
+      "file": "data/v56-v60/formal/V57InvariantObservables.lean",
+      "line": 14,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem testmass_3pn_circular_delta (xr : \u211d) : (3 * xr + (41 : \u211d) / 2 * xr ^ 2 + (345 : \u211d) / 2 * xr ^ 3) - (3 * xr + (39 : \u211d) / 2 * xr ^ 2 + (315 : \u211d) / 2 * xr ^ 3) = xr ^ 2 + 15 * xr ^ 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.Observables.eccentricity_2pn_m1_minus_gr_invariant",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57InvariantObservables",
+      "file": "data/v56-v60/formal/V57InvariantObservables.lean",
+      "line": 22,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem eccentricity_2pn_m1_minus_gr_invariant (e : \u211d) : ((41 : \u211d) / 6 - (5 : \u211d) / 3 * e ^ 2) - ((13 : \u211d) / 2 - (7 : \u211d) / 4 * e ^ 2) = ((41 : \u211d) / 6 + (13 : \u211d) / 3 * e ^ 2) - ((13 : \u211d) / 2 + (17 : \u211d) / 4 * e ^ 2) \u2227 ((41 : \u211d) / 6 + (13 : \u211d) ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.Observables.null_4pm_scattering_deltas",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57InvariantObservables",
+      "file": "data/v56-v60/formal/V57InvariantObservables.lean",
+      "line": 31,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem null_4pm_scattering_deltas : (4 : \u211d) - 4 = 0 \u2227 (4 : \u211d) - 15 / 4 = 1 / 4 \u2227 (48 : \u211d) - 128 / 3 = 16 / 3 \u2227 (64 : \u211d) - 3465 / 64 = 631 / 64 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V57.Observables.eos_span_dominates_signal",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V57InvariantObservables",
+      "file": "data/v56-v60/formal/V57InvariantObservables.lean",
+      "line": 40,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem eos_span_dominates_signal (span sig : \u211d) (hsig : 0 < sig) (hdom : 6 * sig < span) : 6 < span / sig \u2227 sig / span < (1 : \u211d) / 6 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Scale.log_segmentation_composition",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58UniversalSegmentationScale",
+      "file": "data/v56-v60/formal/V58UniversalSegmentationScale.lean",
+      "line": 12,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem log_segmentation_composition (xi_in xi_out : \u211d) (hin : 0 < 1 + xi_in) (hout : 0 < 1 + xi_out) : 1 / ((1 + xi_in) * (1 + xi_out)) = Real.exp (-(Real.log (1 + xi_in) + Real.log (1 + xi_out))) \u2227 (1 + xi_in) * (1 + xi_out) - 1 = xi_in +",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Scale.m1_geometric_compactness_identity",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58UniversalSegmentationScale",
+      "file": "data/v56-v60/formal/V58UniversalSegmentationScale.lean",
+      "line": 23,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem m1_geometric_compactness_identity (Y u : \u211d) (hY : Y \u2264 1) (hu : u \u2264 1 / 2) : let u_of_Y := (1 : \u211d) / 2 * (1 - (1 - Y) ^ 2)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Scale.sagnac_inverse_segmentation",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58UniversalSegmentationScale",
+      "file": "data/v56-v60/formal/V58UniversalSegmentationScale.lean",
+      "line": 36,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem sagnac_inverse_segmentation (D T0 beta : \u211d) (hD : 0 < D) (hT : 0 < T0) (hb0 : -1 < beta) (hb1 : beta < 1) : let tau_p := D * T0 / (1 - beta)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Tetra.phase_relative_projector",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58TetrahedralGeometry",
+      "file": "data/v56-v60/formal/V58TetrahedralGeometry.lean",
+      "line": 32,
+      "class": "D",
+      "semantic_note": "Numeric assertion verified by norm_num. Checks arithmetic consistency only \u2014 does not prove underlying continuum physics or statistics.",
+      "statement_preview": "theorem phase_relative_projector : P4 * P4 = P4 \u2227 P4.mulVec ones4 = 0 \u2227 Matrix.trace P4 = 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Tetra.tetrahedral_gram_reconstruction",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58TetrahedralGeometry",
+      "file": "data/v56-v60/formal/V58TetrahedralGeometry.lean",
+      "line": 42,
+      "class": "D",
+      "semantic_note": "Numeric assertion verified by norm_num. Checks arithmetic consistency only \u2014 does not prove underlying continuum physics or statistics.",
+      "statement_preview": "theorem tetrahedral_gram_reconstruction : B34 * B34.transpose = (1 : Matrix (Fin 3) (Fin 3) \u211d) \u2227 B34.transpose * B34 = P4 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Tetra.tetrahedral_moments_1_2_3",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58TetrahedralGeometry",
+      "file": "data/v56-v60/formal/V58TetrahedralGeometry.lean",
+      "line": 53,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem tetrahedral_moments_1_2_3 : (\u2200 j : Fin 3, (\u2211 a : Fin 4, vTet a j) = 0) \u2227 (\u2200 i j : Fin 3, (\u2211 a : Fin 4, vTet a i * vTet a j) = if i = j then 4 else 0) \u2227 (\u2200 a b : Fin 4, a \u2260 b \u2192 (\u2211 j : Fin 3, vTet a j * vTet b j) = -1) \u2227 (\u2211 a : Fin 4,",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Tetra.tetrahedral_t4_not_isotropic_but_t2_sq_is",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58TetrahedralGeometry",
+      "file": "data/v56-v60/formal/V58TetrahedralGeometry.lean",
+      "line": 66,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem tetrahedral_t4_not_isotropic_but_t2_sq_is (gx gy gz : \u211d) : (\u2211 a : Fin 4, vTet a 0 ^ 4) = 4 \u2227 (\u2211 a : Fin 4, vTet a 0 ^ 2 * vTet a 1 ^ 2) = 4 \u2227 ((1 : \u211d) / 4 * \u2211 a : Fin 4, ((vTet a 0 * gx + vTet a 1 * gy + vTet a 2 * gz) / Real.sqrt 3",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Tetra.golden_recursion_eigenvalue",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58TetrahedralGeometry",
+      "file": "data/v56-v60/formal/V58TetrahedralGeometry.lean",
+      "line": 80,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem golden_recursion_eigenvalue : let phi : \u211d := (1 + Real.sqrt 5) / 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Classification.algebraic_riemann_forces_1pn",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58ScalingClassification",
+      "file": "data/v56-v60/formal/V58ScalingClassification.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem algebraic_riemann_forces_1pn (m : \u211d) (hm : m \u2260 0) : let p := (1 : \u211d) / (2 * m)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Classification.kretschmann_beta_violation_bound",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58ScalingClassification",
+      "file": "data/v56-v60/formal/V58ScalingClassification.lean",
+      "line": 22,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem kretschmann_beta_violation_bound (L_H : \u211d) (hL : (0.0121 : \u211d) < L_H) : L_H ^ 2 / 8 > (1.8e-5 : \u211d) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Classification.zero_gravity_exponent_window",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58ScalingClassification",
+      "file": "data/v56-v60/formal/V58ScalingClassification.lean",
+      "line": 28,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem zero_gravity_exponent_window (p : \u211d) : (0 < 1 - 2 * p \u2227 6 * p - 2 < 0) \u2194 p < (1 : \u211d) / 3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58.Classification.tidal_overlap_blocks_monotone_separation",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58ScalingClassification",
+      "file": "data/v56-v60/formal/V58ScalingClassification.lean",
+      "line": 36,
+      "class": "C",
+      "semantic_note": "Model-dependent algebraic/calculus implication inside the stated ansatz; continuum action/metric/observational bridge resides outside this Lean module.",
+      "statement_preview": "theorem tidal_overlap_blocks_monotone_separation (g : \u211d \u2192 \u211d) (t_m87 t_gps t_sgra : \u211d) (h1 : t_m87 < t_gps) (h2 : t_gps < t_sgra) (hmono : Monotone g) : g t_m87 \u2264 g t_gps \u2227 g t_gps \u2264 g t_sgra := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58V67.Harmonic.laplacian_H4_eq_zero",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58V67HarmonicDispersion",
+      "file": "data/v56-v60/formal/V58V67HarmonicDispersion.lean",
+      "line": 16,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem laplacian_H4_eq_zero (kx ky kz : \u211d) : let d2x := 12 * kx ^ 2 - (3 : \u211d) / 5 * (12 * kx ^ 2 + 4 * ky ^ 2 + 4 * kz ^ 2)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58V67.Harmonic.lambda_minus_oh2_harmonic_decomp",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58V67HarmonicDispersion",
+      "file": "data/v56-v60/formal/V58V67HarmonicDispersion.lean",
+      "line": 25,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem lambda_minus_oh2_harmonic_decomp (kx ky kz : \u211d) : -(kx ^ 4 + ky ^ 4 + kz ^ 4) / 36 - (kx ^ 2 * ky ^ 2 + kx ^ 2 * kz ^ 2 + ky ^ 2 * kz ^ 2) / 6 = -(1 : \u211d) / 20 * (kx ^ 2 + ky ^ 2 + kz ^ 2) ^ 2 + (1 : \u211d) / 18 * H4 kx ky kz := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V58V67.Harmonic.icosahedron_H4_average_zero",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V58V67HarmonicDispersion",
+      "file": "data/v56-v60/formal/V58V67HarmonicDispersion.lean",
+      "line": 33,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem icosahedron_H4_average_zero : let phi : \u211d := (1 + Real.sqrt 5) / 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Integrity.cash_deviance_term_nonneg",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59ForwardModelIntegrity",
+      "file": "data/v56-v60/formal/V59ForwardModelIntegrity.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem cash_deviance_term_nonneg (k lam : \u211d) (hk : 0 < k) (hlam : 0 < lam) : 0 \u2264 2 * (lam - k + k * Real.log (k / lam)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Integrity.cash_deviance_term_eq_zero_self",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59ForwardModelIntegrity",
+      "file": "data/v56-v60/formal/V59ForwardModelIntegrity.lean",
+      "line": 28,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem cash_deviance_term_eq_zero_self (k : \u211d) (hk : 0 < k) : 2 * (k - k + k * Real.log (k / k)) = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Integrity.tukey_normalization_preserves_order",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59ForwardModelIntegrity",
+      "file": "data/v56-v60/formal/V59ForwardModelIntegrity.lean",
+      "line": 33,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem tukey_normalization_preserves_order (rms rho1 rho2 : \u211d) (hrms : 0 < rms) : rho1 / rms \u2264 rho2 / rms \u2194 rho1 \u2264 rho2 :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Blind.tuned_prediction_rejected",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59BlindPredictionProtocol",
+      "file": "data/v56-v60/formal/V59BlindPredictionProtocol.lean",
+      "line": 22,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem tuned_prediction_rejected (r : BlindRecord) (ht : 0 < r.parameterCountTunedOnTarget) : \u00ac validBlindPrediction r := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Blind.late_commitment_rejected",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59BlindPredictionProtocol",
+      "file": "data/v56-v60/formal/V59BlindPredictionProtocol.lean",
+      "line": 28,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem late_commitment_rejected (r : BlindRecord) (hl : r.unblindTimestamp \u2264 r.commitTimestamp) : \u00ac validBlindPrediction r := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Blind.s2_2034_protocol_admissible",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59BlindPredictionProtocol",
+      "file": "data/v56-v60/formal/V59BlindPredictionProtocol.lean",
+      "line": 34,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem s2_2034_protocol_admissible : validBlindPrediction \u27e820261228, 20340501, 0, true\u27e9 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Identifiability.exact_nuisance_degeneracy",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59ObservableIdentifiability",
+      "file": "data/v56-v60/formal/V59ObservableIdentifiability.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem exact_nuisance_degeneracy (O : \u211d \u2192 \u211d \u2192 \u211d) (m1 m2 theta dtheta : \u211d) (h : O m1 theta = O m2 (theta + dtheta)) : (O m1 theta - O m2 (theta + dtheta)) ^ 2 = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Identifiability.below_two_sigma_indistinguishable",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59ObservableIdentifiability",
+      "file": "data/v56-v60/formal/V59ObservableIdentifiability.lean",
+      "line": 20,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem below_two_sigma_indistinguishable (dC : \u211d) (h : |dC| < 4) : dC < 4 \u2227 -4 < dC :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V59.Identifiability.nicer_elongated_indistinguishable",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V59ObservableIdentifiability",
+      "file": "data/v56-v60/formal/V59ObservableIdentifiability.lean",
+      "line": 25,
+      "class": "D",
+      "semantic_note": "Scalar arithmetic check |(-0.43)| < 4 via norm_num. Does NOT prove statistical model equivalence or justify a 2\u03c3 Cash-deviance threshold.",
+      "statement_preview": "theorem nicer_elongated_indistinguishable : |(-0.43 : \u211d)| < 4 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Pointwise.rkhs_weighted_sobolev_ge_l1_sq",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60ArithmeticPointwiseControl",
+      "file": "data/v56-v60/formal/V60ArithmeticPointwiseControl.lean",
+      "line": 15,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem rkhs_weighted_sobolev_ge_l1_sq {\u03b9 : Type*} [Fintype \u03b9] (c w : \u03b9 \u2192 \u211d) (hw : \u2200 i, 0 < w i) : (\u2211 i, |c i|) ^ 2 \u2264 (\u2211 i, c i ^ 2 * w i) * (\u2211 i, (w i)\u207b\u00b9) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Pointwise.moebius_prime_torus_translation",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60ArithmeticPointwiseControl",
+      "file": "data/v56-v60/formal/V60ArithmeticPointwiseControl.lean",
+      "line": 35,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem moebius_prime_torus_translation (S : Finset \u2115) (z : \u2115 \u2192 \u2102) : \u220f p \u2208 S, (-z p) = (-1 : \u2102) ^ S.card * \u220f p \u2208 S, z p := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Pointwise.haar_norm_sign_blindness",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60ArithmeticPointwiseControl",
+      "file": "data/v56-v60/formal/V60ArithmeticPointwiseControl.lean",
+      "line": 41,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem haar_norm_sign_blindness {\u03b9 : Type*} [Fintype \u03b9] (a : \u03b9 \u2192 \u2102) (s : \u03b9 \u2192 \u2124) (hs : \u2200 i, s i = 1 \u2228 s i = -1) (p : \u211d) : \u2211 i, \u2016(s i : \u2102) * a i\u2016 ^ p = \u2211 i, \u2016a i\u2016 ^ p := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Correlation.fourier_support_cauchy_schwarz",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60DirectedMoebiusCorrelation",
+      "file": "data/v56-v60/formal/V60DirectedMoebiusCorrelation.lean",
+      "line": 12,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem fourier_support_cauchy_schwarz {\u03b9 : Type*} [Fintype \u03b9] (a : \u03b9 \u2192 \u211d) : (\u2211 i, a i) ^ 2 \u2264 (Fintype.card \u03b9 : \u211d) * (\u2211 i, a i ^ 2) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Correlation.directed_vs_undirected_gap",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60DirectedMoebiusCorrelation",
+      "file": "data/v56-v60/formal/V60DirectedMoebiusCorrelation.lean",
+      "line": 20,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem directed_vs_undirected_gap (u v : \u211d) : (u ^ 2 + v ^ 2) - (u ^ 2 - v ^ 2) = 2 * v ^ 2 \u2227 (u ^ 2 - v ^ 2 = u ^ 2 + v ^ 2 \u2194 v = 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Correlation.exact_prime_sector_split",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60DirectedMoebiusCorrelation",
+      "file": "data/v56-v60/formal/V60DirectedMoebiusCorrelation.lean",
+      "line": 30,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem exact_prime_sector_split {\u03b9 : Type*} [Fintype \u03b9] (c : \u03b9 \u2192 \u211d) (isSmall : \u03b9 \u2192 Bool) : (\u2211 i, c i) = (\u2211 i with isSmall i = true, c i) + (\u2211 i with isSmall i = false, c i) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Producer.bspline_cl1_closed_form",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60PrimeTorusProducer",
+      "file": "data/v56-v60/formal/V60PrimeTorusProducer.lean",
+      "line": 14,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem bspline_cl1_closed_form (L : \u211d) (hL : 0 < L) : 8 / (Real.pi ^ 2 * (L / 4)) = 32 / (Real.pi ^ 2 * L) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V60.Producer.standalone_ptatg_rh_remains_open",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V60PrimeTorusProducer",
+      "file": "data/v56-v60/formal/V60PrimeTorusProducer.lean",
+      "line": 37,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem standalone_ptatg_rh_remains_open : currentV60RHStatus.standalone_casu_casu_ptatg = .openUnconditional \u2227 currentV60RHStatus.standalone_casu_casu_ptatg \u2260 .closedUnconditional \u2227 currentV60RHStatus.hybrid_55e7c15 \u2260 currentV60RHStatus.st",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V61V70.v61_hadamard_lorentz_pullback",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 27,
+      "class": "D",
+      "semantic_note": "Numeric assertion verified by norm_num. Checks arithmetic consistency only \u2014 does not prove underlying continuum physics or statistics.",
+      "statement_preview": "theorem v61_hadamard_lorentz_pullback : H4 * H4.transpose = (1 : Matrix (Fin 4) (Fin 4) \u211d) \u2227 H4.transpose * eta4 * H4 = J4 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.v61_pair_null_selects_lorentz",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 40,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v61_pair_null_selects_lorentz (a b : \u211d) : (2 * a + 4 * b = 0 \u2194 b = -a / 2) \u2227 (0 < a \u2192 b = -a / 2 \u2192 a + 4 * b < 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.v62_quarter_phase_return",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 48,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v62_quarter_phase_return (k : \u2124) : Complex.exp (-4 * Complex.I * ((k : \u2102) * Real.pi / 2)) = 1 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.v63_discrete_u1_gauge_invariant",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 55,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v63_discrete_u1_gauge_invariant (Aab Abc Aca \u03b1a \u03b1b \u03b1c : \u211d) : (Aab + \u03b1b - \u03b1a) + (Abc + \u03b1c - \u03b1b) + (Aca + \u03b1a - \u03b1c) = Aab + Abc + Aca := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.v64_discrete_flux_conservation",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 60,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v64_discrete_flux_conservation {N : \u2115} (J : Fin N \u2192 Fin N \u2192 \u211d) (hanti : \u2200 i j, J i j = -J j i) : \u2211 i : Fin N, \u2211 j : Fin N, J i j = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.v66_m1_exponential_throat_min",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 72,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem v66_m1_exponential_throat_min (r mu : \u211d) (hr : 0 < r) (hmu : 0 < mu) : Real.exp 1 * mu \u2264 r * Real.exp (mu / r) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.v70_holonomy_trace_invariant",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 89,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem v70_holonomy_trace_invariant {n : Type*} [Fintype n] [DecidableEq n] (G H : Matrix n n \u2102) (hG : IsUnit G.det) : Matrix.trace (1 - G * H * G\u207b\u00b9) = Matrix.trace (1 - H) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61V70.ptatg_bspline_mellin_nonvanishing",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61V70RelationalArchitecture",
+      "file": "data/v56-v60/formal/V61V70RelationalArchitecture.lean",
+      "line": 98,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem ptatg_bspline_mellin_nonvanishing (a : \u211d) (ha : 0 < a) (s : \u2102) (hs : s.re < 1) : s - 1 \u2260 0 \u2227 Complex.exp ((a : \u2102) * (s - 1)) - 1 \u2260 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61.PairNull.pair_eval_eq_2a_plus_4b",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61TraversalNullSelection",
+      "file": "data/v56-v60/formal/V61TraversalNullSelection.lean",
+      "line": 19,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem pair_eval_eq_2a_plus_4b (a b : \u211d) (i j : Fin 4) (hij : i \u2260 j) : dotProduct (pairVec i j) ((Jab a b).mulVec (pairVec i j)) = 2 * a + 4 * b := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61.PairNull.pair_null_uniquely_selects_lorentz",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61TraversalNullSelection",
+      "file": "data/v56-v60/formal/V61TraversalNullSelection.lean",
+      "line": 25,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem pair_null_uniquely_selects_lorentz (a b : \u211d) (_ha : 0 < a) : (\u2200 i j : Fin 4, i \u2260 j \u2192 dotProduct (pairVec i j) ((Jab a b).mulVec (pairVec i j)) = 0) \u2194 b = -a / 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "SSZ.V61.PairNull.six_hadamard_pair_images_null",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V61TraversalNullSelection",
+      "file": "data/v56-v60/formal/V61TraversalNullSelection.lean",
+      "line": 38,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem six_hadamard_pair_images_null : let mink (t x y z : \u211d) := -t ^ 2 + x ^ 2 + y ^ 2 + z ^ 2",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Kernel.corr_kernel_symmetry_and_cs",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGWeightedCorrelationKernel",
+      "file": "data/v56-v60/formal/PTATGWeightedCorrelationKernel.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem corr_kernel_symmetry_and_cs {\u03b9 : Type*} [Fintype \u03b9] (V1 V2 : \u03b9 \u2192 \u211d) : (\u2211 i, V1 i * V2 i) ^ 2 \u2264 (\u2211 i, V1 i ^ 2) * (\u2211 i, V2 i ^ 2) :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Kernel.corr_kernel_compact_support",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGWeightedCorrelationKernel",
+      "file": "data/v56-v60/formal/PTATGWeightedCorrelationKernel.lean",
+      "line": 18,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem corr_kernel_compact_support (W : \u211d \u2192 \u211d) (L u t : \u211d) (hsupp : \u2200 x : \u211d, x \u2264 0 \u2228 L \u2264 x \u2192 W x = 0) (hu : L \u2264 |u|) : W (t - u / 2) * W (t + u / 2) = 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Kernel.near_freq_band_iff",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGWeightedCorrelationKernel",
+      "file": "data/v56-v60/formal/PTATGWeightedCorrelationKernel.lean",
+      "line": 35,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem near_freq_band_iff (R m n : \u211d) (hR : 1 < R) (hm : 0 < m) (hn : 0 < n) : (1 / R < m / n \u2227 m / n < R) \u2194 |Real.log (m / n)| < Real.log R := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ScaleEnergy.exact_diag_offdiag_split",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGScaleEnergyIdentity",
+      "file": "data/v56-v60/formal/PTATGScaleEnergyIdentity.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem exact_diag_offdiag_split {N : \u2115} (a : Fin N \u2192 \u211d) (K : Fin N \u2192 Fin N \u2192 \u211d) (_hK : \u2200 i j, K i j = K j i) : (\u2211 i : Fin N, \u2211 j : Fin N, a i * a j * K i j) = (\u2211 i : Fin N, a i ^ 2 * K i i) + (\u2211 i : Fin N, \u2211 j \u2208 Finset.univ.filter (fun j =",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ScaleEnergy.finite_scale_energy_nonneg",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGScaleEnergyIdentity",
+      "file": "data/v56-v60/formal/PTATGScaleEnergyIdentity.lean",
+      "line": 30,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem finite_scale_energy_nonneg {\u03b9 \u03ba : Type*} [Fintype \u03b9] [Fintype \u03ba] (a : \u03b9 \u2192 \u211d) (V : \u03b9 \u2192 \u03ba \u2192 \u211d) : 0 \u2264 \u2211 t : \u03ba, (\u2211 i : \u03b9, a i * V i t) ^ 2 :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ScaleEnergy.one_sided_offdiag_suffices",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGScaleEnergyIdentity",
+      "file": "data/v56-v60/formal/PTATGScaleEnergyIdentity.lean",
+      "line": 36,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem one_sided_offdiag_suffices (D O C_D C_O : \u211d) (hD : D \u2264 C_D) (hO : O \u2264 C_O) : D + O \u2264 C_D + C_O :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Diagonal.diagonal_squarefree_summable",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGDiagonalEulerProduct",
+      "file": "data/v56-v60/formal/PTATGDiagonalEulerProduct.lean",
+      "line": 13,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem diagonal_squarefree_summable (eps : \u211d) (heps : 0 < eps) : Summable (fun n : \u2115 => ((ArithmeticFunction.moebius n : \u211d) ^ 2) / ((n : \u211d) ^ (1 + 2 * eps))) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Diagonal.diagonal_nonneg",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGDiagonalEulerProduct",
+      "file": "data/v56-v60/formal/PTATGDiagonalEulerProduct.lean",
+      "line": 31,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem diagonal_nonneg (K0 : \u211d) (hK : 0 \u2264 K0) (S : Finset \u2115) (eps : \u211d) : 0 \u2264 K0 * \u2211 n \u2208 S, ((ArithmeticFunction.moebius n : \u211d) ^ 2) / ((n : \u211d) ^ (1 + 2 * eps)) :=",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.OffDiagonal.shift_band_R_5_over_4",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGOffDiagonalProducer",
+      "file": "data/v56-v60/formal/PTATGOffDiagonalProducer.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem shift_band_R_5_over_4 (n m : \u2115) (hnm : n < m) : 4 * m < 5 * n \u2194 0 < m - n \u2227 4 * (m - n) < n := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.OffDiagonal.shift_reconstruct",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGOffDiagonalProducer",
+      "file": "data/v56-v60/formal/PTATGOffDiagonalProducer.lean",
+      "line": 18,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem shift_reconstruct (n m : \u2115) (hnm : n < m) : n + (m - n) = m := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.OffDiagonal.uniform_scale_energy_of_offdiag",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGOffDiagonalProducer",
+      "file": "data/v56-v60/formal/PTATGOffDiagonalProducer.lean",
+      "line": 28,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem uniform_scale_energy_of_offdiag (D O : \u211d \u2192 \u2115 \u2192 \u211d) (hD : \u2200 eps : \u211d, 0 < eps \u2192 \u2203 C_D : \u211d, \u2200 N : \u2115, D eps N \u2264 C_D) (hO : OffDiagonalProducerOpenTarget O) : \u2200 eps : \u211d, 0 < eps \u2192 \u2203 C : \u211d, \u2200 N : \u2115, D eps N + O eps N \u2264 C := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Dyadic.dyadic_weight_sandwich",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGDyadicScaleEnergy",
+      "file": "data/v56-v60/formal/PTATGDyadicScaleEnergy.lean",
+      "line": 13,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem dyadic_weight_sandwich (j : \u2115) (X eps : \u211d) (heps : 0 < eps) (hlo : (2 : \u211d) ^ j \u2264 X) (hhi : X \u2264 (2 : \u211d) ^ (j + 1)) : ((2 : \u211d) ^ (j + 1)) ^ (-2 * eps) \u2264 X ^ (-2 * eps) \u2227 X ^ (-2 * eps) \u2264 ((2 : \u211d) ^ j) ^ (-2 * eps) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Dyadic.dyadic_subpoly_implies_summable",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGDyadicScaleEnergy",
+      "file": "data/v56-v60/formal/PTATGDyadicScaleEnergy.lean",
+      "line": 25,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem dyadic_subpoly_implies_summable (A : \u2115 \u2192 \u211d) (C eps delta : \u211d) (hA0 : \u2200 j, 0 \u2264 A j) (_hC : 0 \u2264 C) (hA : \u2200 j, A j \u2264 C * (2 : \u211d) ^ (delta * (j : \u211d))) (hd : delta < 2 * eps) : Summable (fun j : \u2115 => (2 : \u211d) ^ (-2 * eps * (j : \u211d)) * A j)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Liouville.liouville_factor_pair_same_sign",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGLiouvilleConvolution",
+      "file": "data/v56-v60/formal/PTATGLiouvilleConvolution.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem liouville_factor_pair_same_sign (omega_a omega_b : \u2115) : (-1 : \u2124) ^ omega_a * (-1 : \u2124) ^ omega_b = (-1 : \u2124) ^ (omega_a + omega_b) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Liouville.truncated_conv_eq_lambda_times_nonneg",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGLiouvilleConvolution",
+      "file": "data/v56-v60/formal/PTATGLiouvilleConvolution.lean",
+      "line": 19,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem truncated_conv_eq_lambda_times_nonneg {\u03b9 : Type*} [Fintype \u03b9] (lam_n : \u2124) (pairs : Finset \u03b9) (isSqf : \u03b9 \u2192 Bool) (omA omB : \u03b9 \u2192 \u2115) (hlam : \u2200 p \u2208 pairs, isSqf p = true \u2192 (-1 : \u2124) ^ (omA p + omB p) = lam_n) : (\u2211 p \u2208 pairs, if isSqf p =",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Liouville.mu_conv_mu_prime_power",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGLiouvilleConvolution",
+      "file": "data/v56-v60/formal/PTATGLiouvilleConvolution.lean",
+      "line": 35,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem mu_conv_mu_prime_power (k : \u2115) : let mu_pp (e : \u2115) : \u2124 := match e with | 0 => 1 | 1 => -1 | _ => 0",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ConvolutionTransfer.convolution_cutoff_exact_partition",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGFullConvolutionTransfer",
+      "file": "data/v56-v60/formal/PTATGFullConvolutionTransfer.lean",
+      "line": 15,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem convolution_cutoff_exact_partition {\u03b9 : Type*} [Fintype \u03b9] (a b : \u03b9 \u2192 \u2115) (H : \u2115) (f : \u03b9 \u2192 \u211d) : (\u2211 p : \u03b9, f p) = (\u2211 p with a p \u2264 H \u2227 b p \u2264 H, f p) + (\u2211 p with (a p \u2264 H \u2227 H < b p) \u2228 (H < a p \u2227 b p \u2264 H), f p) + (\u2211 p with H < a p \u2227 H < ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.ConvolutionTransfer.tail_empty_when_above_sqrt",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGFullConvolutionTransfer",
+      "file": "data/v56-v60/formal/PTATGFullConvolutionTransfer.lean",
+      "line": 38,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem tail_empty_when_above_sqrt (a b H RX : \u2115) (hprod : a * b \u2264 RX) (hH : RX < (H + 1) * (H + 1)) : \u00ac(H < a \u2227 H < b) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Mellin.L_W_ne_zero_of_re_lt_one",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGMellinHolomorphy",
+      "file": "data/v56-v60/formal/PTATGMellinHolomorphy.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem L_W_ne_zero_of_re_lt_one (a : \u211d) (ha : 0 < a) (s : \u2102) (hs : s.re < 1) : -(s - 1) * ((Complex.exp ((a : \u2102) * (s - 1)) - 1) / ((a : \u2102) * (s - 1))) ^ 4 \u2260 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Mellin.zeta_ne_zero_of_mellin_identity",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGMellinHolomorphy",
+      "file": "data/v56-v60/formal/PTATGMellinHolomorphy.lean",
+      "line": 33,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem zeta_ne_zero_of_mellin_identity (zeta_s M_s L_s : \u2102) (hid : zeta_s * M_s = L_s) (hL : L_s \u2260 0) : zeta_s \u2260 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.StandaloneClosure.standalone_ptatg_not_prematurely_closed",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGStandaloneClosure",
+      "file": "data/v56-v60/formal/PTATGStandaloneClosure.lean",
+      "line": 41,
+      "class": "E",
+      "semantic_note": "Decidable/definitional consistency check (decide/rfl).",
+      "statement_preview": "theorem standalone_ptatg_not_prematurely_closed : currentPTATGLedger.off_diagonal_producer_sup_bound = .openUnconditional \u2227 currentPTATGLedger.standalone_ptatg_rh = .openUnconditional \u2227 currentPTATGLedger.standalone_ptatg_rh \u2260 .provedUncond",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.Primitive.primitive_ratio_and_sign",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGPrimitiveCorrelation",
+      "file": "data/v56-v60/formal/PTATGPrimitiveCorrelation.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem primitive_ratio_and_sign (d a b : \u2115) (hd : 0 < d) (ha : 0 < a) (hda : Nat.Coprime d a) (hdb : Nat.Coprime d b) (hab : Nat.Coprime a b) : ((d * b : \u211d) / (d * a : \u211d) = (b : \u211d) / (a : \u211d)) \u2227 ArithmeticFunction.moebius (d * a) * Arithmet",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Primitive.common_factor_weight_nonneg",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGPrimitiveCorrelation",
+      "file": "data/v56-v60/formal/PTATGPrimitiveCorrelation.lean",
+      "line": 28,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem common_factor_weight_nonneg (d : \u2115) (sigma : \u211d) : 0 \u2264 (ArithmeticFunction.moebius d : \u211d) ^ 2 / (d : \u211d) ^ (2 * sigma) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.CoprimeEuler.G_sigma_summable",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGCoprimeEulerFactor",
+      "file": "data/v56-v60/formal/PTATGCoprimeEulerFactor.lean",
+      "line": 12,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem G_sigma_summable (sigma : \u211d) (hs : (1 : \u211d) / 2 < sigma) (q : \u2115) : Summable (fun d : \u2115 => if Nat.Coprime d q then (ArithmeticFunction.moebius d : \u211d) ^ 2 / (d : \u211d) ^ (2 * sigma) else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.CoprimeEuler.G_sigma_tail_integral_formula",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGCoprimeEulerFactor",
+      "file": "data/v56-v60/formal/PTATGCoprimeEulerFactor.lean",
+      "line": 30,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem G_sigma_tail_integral_formula (L sigma : \u211d) (hL : 0 < L) (hs : (1 : \u211d) / 2 < sigma) : \u222b x in Set.Ioi L, x ^ (-2 * sigma) = L ^ (1 - 2 * sigma) / (2 * sigma - 1) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Plancherel.window_plancherel_decay_exponent",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGWeightedPlancherel",
+      "file": "data/v56-v60/formal/PTATGWeightedPlancherel.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem window_plancherel_decay_exponent (z : \u211d) (hz : 0 < z) : (z * (1 / z) ^ 4) ^ 2 = z ^ (-(6 : \u2124)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Plancherel.spectral_weight_nonneg",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGWeightedPlancherel",
+      "file": "data/v56-v60/formal/PTATGWeightedPlancherel.lean",
+      "line": 22,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem spectral_weight_nonneg (LW PN : \u2102) : 0 \u2264 \u2016LW\u2016 ^ 2 * \u2016PN\u2016 ^ 2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.UniformTruncation.unconditional_eps_gt_half_integrable",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGUniformTruncation",
+      "file": "data/v56-v60/formal/PTATGUniformTruncation.lean",
+      "line": 13,
+      "class": "F",
+      "semantic_note": "Conditional reduction theorem depending on explicit unproved hypotheses (e.g. open producer or zero-free half-strip).",
+      "statement_preview": "theorem unconditional_eps_gt_half_integrable (eps : \u211d) (heps : (1 : \u211d) / 2 < eps) : \u222b X in Set.Ioi (1 : \u211d), X ^ (-2 * eps) = 1 / (2 * eps - 1) := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.UniformTruncation.fatou_step_finite_bound",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGUniformTruncation",
+      "file": "data/v56-v60/formal/PTATGUniformTruncation.lean",
+      "line": 22,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem fatou_step_finite_bound (E : \u2115 \u2192 \u211d) (C : \u211d) (hE : \u2200 N, E N \u2264 C) (N : \u2115) : E N \u2264 C := hE N",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.Multiscale.multiscale_linear_growth_bound",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGMultiscaleRecursion",
+      "file": "data/v56-v60/formal/PTATGMultiscaleRecursion.lean",
+      "line": 13,
+      "class": "A",
+      "semantic_note": "Non-trivial general proof over Mathlib structures (induction, bijection, calculus, rpow/sqrt, or finite-dimensional linear algebra).",
+      "statement_preview": "theorem multiscale_linear_growth_bound (A : \u2115 \u2192 \u211d) (eta B : \u211d) (heta : 0 \u2264 eta) (hB : 0 \u2264 B) (hrec : \u2200 j, A (j + 1) \u2264 (1 + eta) * A j + B) : \u2200 j, A j \u2264 (1 + eta) ^ j * (A 0 + (j : \u211d) * B) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.OffDiagonalClosure.offdiag_bound_iff_energy_bound",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGOffDiagonalClosure",
+      "file": "data/v56-v60/formal/PTATGOffDiagonalClosure.lean",
+      "line": 13,
+      "class": "B",
+      "semantic_note": "General algebraic/analytic helper lemma (ring/field_simp/linarith/simp identity) supporting the module chain.",
+      "statement_preview": "theorem offdiag_bound_iff_energy_bound (D O : \u2115 \u2192 \u211d) (CD : \u211d) (hD0 : \u2200 N, 0 \u2264 D N) (hDC : \u2200 N, D N \u2264 CD) : (\u2203 CO : \u211d, \u2200 N, O N \u2264 CO) \u2194 (\u2203 CE : \u211d, \u2200 N, D N + O N \u2264 CE) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.FinalMellinTransfer.functional_eq_forces_critical_line",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGFinalMellinTransfer",
+      "file": "data/v56-v60/formal/PTATGFinalMellinTransfer.lean",
+      "line": 13,
+      "class": "F",
+      "semantic_note": "Conditional reduction theorem depending on explicit unproved hypotheses (e.g. open producer or zero-free half-strip).",
+      "statement_preview": "theorem functional_eq_forces_critical_line (isZero : \u2102 \u2192 Prop) (hstrip : \u2200 \u03c1, isZero \u03c1 \u2192 0 < \u03c1.re \u2227 \u03c1.re < 1) (hsym : \u2200 \u03c1, isZero \u03c1 \u2192 isZero (1 - \u03c1)) (hno_right : \u2200 \u03c1, isZero \u03c1 \u2192 \u00ac((1 : \u211d) / 2 < \u03c1.re \u2227 \u03c1.re < 1)) : \u2200 \u03c1, isZero \u03c1 \u2192 \u03c1.re = (1",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.StandaloneRH.conditional_rh_of_no_right_zeros",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGStandaloneRiemannHypothesis",
+      "file": "data/v56-v60/formal/PTATGStandaloneRiemannHypothesis.lean",
+      "line": 27,
+      "class": "F",
+      "semantic_note": "Conditional reduction theorem depending on explicit unproved hypotheses (e.g. open producer or zero-free half-strip).",
+      "statement_preview": "theorem conditional_rh_of_no_right_zeros (isZero : \u2102 \u2192 Prop) (hstrip : \u2200 \u03c1, isZero \u03c1 \u2192 0 < \u03c1.re \u2227 \u03c1.re < 1) (hsym : \u2200 \u03c1, isZero \u03c1 \u2192 isZero (1 - \u03c1)) (hproducer_to_no_right : \u2200 \u03c1, isZero \u03c1 \u2192 \u00ac((1 : \u211d) / 2 < \u03c1.re \u2227 \u03c1.re < 1)) : \u2200 \u03c1, isZero \u03c1 \u2192",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.StandaloneRH.ptatg_ix_x_standalone_rh_remains_open",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "PTATGStandaloneRiemannHypothesis",
+      "file": "data/v56-v60/formal/PTATGStandaloneRiemannHypothesis.lean",
+      "line": 60,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem ptatg_ix_x_standalone_rh_remains_open : currentIXLedger.primitive_offdiag_0_lt_eps_lt_half = .openUnconditional \u2227 currentIXLedger.unconditional_standalone_rh = .openUnconditional \u2227 currentIXLedger.unconditional_standalone_rh \u2260 .prov",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V56V60.Consolidated.v56_v60_honest_open_obligations",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56V60ConsolidatedClosure",
+      "file": "data/v56-v60/formal/V56V60ConsolidatedClosure.lean",
+      "line": 72,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem v56_v60_honest_open_obligations : currentMasterLedger.v56_unified_covariant_action = .partiallyObstructed \u2227 currentMasterLedger.v57_comparable_mass_m1_c_nu = .partiallySolved \u2227 currentMasterLedger.v58_universal_segmentation_scale = ",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "SSZ.V56V60.Consolidated.master_and_ptatg_ix_x_agree_standalone_open",
+      "suite": "V56-V70 & PTATG IX-X",
+      "module": "V56V60ConsolidatedClosure",
+      "file": "data/v56-v60/formal/V56V60ConsolidatedClosure.lean",
+      "line": 82,
+      "class": "E",
+      "semantic_note": "Status / honesty ledger invariant (decide/rfl check). Preserves open-obligation transparency; not a physical or analytic proof.",
+      "statement_preview": "theorem master_and_ptatg_ix_x_agree_standalone_open : currentMasterLedger.v60_standalone_ptatg_rh = .openUnconditional \u2227 PTATG.StandaloneRH.currentIXLedger.unconditional_standalone_rh = .openUnconditional := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.logTrans_mul",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 21,
+      "class": "B",
+      "semantic_note": "General group-action identity \ud835\udcaf_a(\ud835\udcaf_b f) = \ud835\udcaf_{ab} f for a,b > 0 via Real.log_mul.",
+      "statement_preview": "theorem logTrans_mul (a b : \u2115) (ha : 0 < a) (hb : 0 < b) (f : \u211d \u2192 \u211d) (x : \u211d) : logTrans a (logTrans b f) x = logTrans (a * b) f x := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.logTrans_comm",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 30,
+      "class": "B",
+      "semantic_note": "Commutativity of prime/integer logarithmic translations for all a,b > 0.",
+      "statement_preview": "theorem logTrans_comm (a b : \u2115) (ha : 0 < a) (hb : 0 < b) (f : \u211d \u2192 \u211d) (x : \u211d) : logTrans a (logTrans b f) x = logTrans b (logTrans a f) x := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.scale_commutator_logTrans",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 38,
+      "class": "A",
+      "semantic_note": "Exact operator commutator [x, \ud835\udcaf_d] f = (ln d) \ud835\udcaf_d f proved for arbitrary f : \u211d \u2192 \u211d and d : \u2115.",
+      "statement_preview": "theorem scale_commutator_logTrans (d : \u2115) (f : \u211d \u2192 \u211d) (x : \u211d) : mulScale (logTrans d f) x - logTrans d (mulScale f) x = Real.log (d : \u211d) * logTrans d f x := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.iterated_ad_logTrans",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 49,
+      "class": "A",
+      "semantic_note": "Exact iterated commutator ad_x^k(\ud835\udcaf_d) f = (ln d)^k \ud835\udcaf_d f proved by induction on k : \u2115 using Nat.iterate.",
+      "statement_preview": "theorem iterated_ad_logTrans (d : \u2115) (k : \u2115) (f : \u211d \u2192 \u211d) (x : \u211d) : (adX^[k] (logTrans d)) f x = (Real.log (d : \u211d)) ^ k * logTrans d f x := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.euler_energy_balance",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 68,
+      "class": "B",
+      "semantic_note": "Algebraic energy-step identity for abstract real scalars representing \u2016F_{y,N}\u2016\u00b2, \u2016F_{y,N/p}\u2016\u00b2, and cross-term C(p,N); L\u00b2 inner-product integral is not formalized.",
+      "statement_preview": "theorem euler_energy_balance (normSq_f normSq_sub cross p_neg_sig : \u211d) : normSq_f + p_neg_sig ^ 2 * normSq_sub - 2 * p_neg_sig * cross - normSq_f = p_neg_sig ^ 2 * normSq_sub - 2 * p_neg_sig * cross := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.global_euler_energy_step",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 74,
+      "class": "B",
+      "semantic_note": "Unitary special case of algebraic energy balance with abstract scalar norms; L\u00b2 isometry of \ud835\udcaf_p is not formalized in Lean.",
+      "statement_preview": "theorem global_euler_energy_step (normSq_f cross p_neg_sig : \u211d) : normSq_f + p_neg_sig ^ 2 * normSq_f - 2 * p_neg_sig * cross = (1 + p_neg_sig ^ 2) * normSq_f - 2 * p_neg_sig * cross := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.von_mangoldt_moment_split",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 81,
+      "class": "A",
+      "semantic_note": "Finite-sum identity x\u00b7f_j + f_{j+1} = \u2211_n c_n (ln n) W(ln n - x) for arbitrary Finset \u2115, c, W.",
+      "statement_preview": "theorem von_mangoldt_moment_split (s : Finset \u2115) (x : \u211d) (c : \u2115 \u2192 \u211d) (W : \u211d \u2192 \u211d) : x * (\u2211 n \u2208 s, c n * W (Real.log (n : \u211d) - x)) + (\u2211 n \u2208 s, c n * ((Real.log (n : \u211d) - x) * W (Real.log (n : \u211d) - x))) = \u2211 n \u2208 s, c n * Real.log (n : \u211d) * W (R",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.earlier_scale_strict",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 91,
+      "class": "B",
+      "semantic_note": "Strict ordering x - ln d \u2264 x - ln 2 < x for all d \u2265 2.",
+      "statement_preview": "theorem earlier_scale_strict (d : \u2115) (hd : 2 \u2264 d) (x : \u211d) : x - Real.log (d : \u211d) \u2264 x - Real.log 2 \u2227 x - Real.log 2 < x := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.dyadic_block_telescope",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 100,
+      "class": "A",
+      "semantic_note": "Exact finite telescoping E_K = E_0 + \u2211_{j<K} R_j proved by induction for arbitrary step sequences; prime-block L\u00b2 realization is external.",
+      "statement_preview": "theorem dyadic_block_telescope (E : \u2115 \u2192 \u211d) (R : \u2115 \u2192 \u211d) (K : \u2115) (hstep : \u2200 j < K, E (j + 1) - E j = R j) : E K = E 0 + \u2211 j \u2208 Finset.range K, R j := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.PrimeTranslation.conditional_contraction_product",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGPrimeTranslation",
+      "file": "data/ptatg-xi-xxxii/PTATGPrimeTranslation.lean",
+      "line": 113,
+      "class": "F",
+      "semantic_note": "Conditional induction M_K \u2264 M_0 \u220f_{j<K} (1 + a_j + b_j). Assumes unproved uniform cross-term bound -2p^{-\u03c3}C(p,N) \u2264 b_p M(p\u207b).",
+      "statement_preview": "theorem conditional_contraction_product (M a b : \u2115 \u2192 \u211d) (K : \u2115) (hM0 : 0 \u2264 M 0) (ha : \u2200 j < K, 0 \u2264 a j) (hb : \u2200 j < K, 0 \u2264 b j) (hstep : \u2200 j < K, M (j + 1) \u2264 (1 + a j + b j) * M j) : M K \u2264 M 0 * \u220f j \u2208 Finset.range K, (1 + a j + b j) := by",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.large_prime_exceeds_cofactor",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 18,
+      "class": "A",
+      "semantic_note": "Proves X^{1-\u03b8} \u2264 p and m < p from X \u2264 p*m, m \u2264 X^\u03b8, \u03b8 < 1/2, X > 1 via Real.rpow inequalities.",
+      "statement_preview": "theorem large_prime_exceeds_cofactor {X m p \u03b8 : \u211d} (hX : 1 < X) (hm_pos : 0 < m) (h\u03b8_lt : \u03b8 < (1 : \u211d) / 2) (hm_le : m \u2264 X ^ \u03b8) (hprod : X \u2264 p * m) : X ^ (1 - \u03b8) \u2264 p \u2227 m < p := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.sector_opposite_leading_term",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 39,
+      "class": "B",
+      "semantic_note": "Algebraic subtraction T_W - L = -(c/\u2113\u00b3) under hL, hT=0; PNT asymptotic and Mertens decay are external.",
+      "statement_preview": "theorem sector_opposite_leading_term (L_sec T_W ell c : \u211d) (hL : L_sec = c / ell ^ 3) (hT : T_W = 0) : T_W - L_sec = -(c / ell ^ 3) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.ptatg_xiii_exact_C0_C1",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 46,
+      "class": "B",
+      "semantic_note": "Exact binomial/linear identity C_0 = 2 and C_1 = 6(\u03b3 - 2(ln R/4)) = 6\u03b3 - 3 ln R for all real \u03b3, ln R; Stieltjes integral expansion is external.",
+      "statement_preview": "theorem ptatg_xiii_exact_C0_C1 (\u03b3 lnR : \u211d) : let a := lnR / 4",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.neg_deriv_inv_sq",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 55,
+      "class": "A",
+      "semantic_note": "Exact calculus proof HasDerivAt (x \u21a6 -(x+t)^{-2}) (2/(L+t)^3) L for L+t > 0; differentiation under the B-spline integral is external.",
+      "statement_preview": "theorem neg_deriv_inv_sq (L t : \u211d) (hpos : 0 < L + t) : HasDerivAt (fun x : \u211d => -((x + t) ^ 2)\u207b\u00b9) (2 / (L + t) ^ 3) L := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.ptatg_xvi_global_moments",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 71,
+      "class": "B",
+      "semantic_note": "Linear coefficient extraction (M0, M1, M2) = (0, 0, -2) from scalar hypotheses; dominated convergence & Mellin integral are external.",
+      "statement_preview": "theorem ptatg_xvi_global_moments (M0 M1 M2 : \u211d) (h0 : M0 = 0) (h1 : -M1 = 0) (h2 : M2 / 2 = -1) : M0 = 0 \u2227 M1 = 0 \u2227 M2 = -2 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.ptatg_xvi_taylor_coeff",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 77,
+      "class": "B",
+      "semantic_note": "Exact polynomial expansion (-z(1+2az))(z(1-\u03b3z)) = -z\u00b2 + (\u03b3-2a)z\u00b3 + 2a\u03b3z\u2074 over \u211d.",
+      "statement_preview": "theorem ptatg_xvi_taylor_coeff (a \u03b3 z : \u211d) : (-z * (1 + 2 * a * z)) * (z * (1 - \u03b3 * z)) = -(z ^ 2) + (\u03b3 - 2 * a) * z ^ 3 + (2 * a * \u03b3) * z ^ 4 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.SectorAndMoments.off_axis_growth_exponent",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGSectorAndMoments",
+      "file": "data/ptatg-xi-xxxii/PTATGSectorAndMoments.lean",
+      "line": 84,
+      "class": "C",
+      "semantic_note": "Linear exponent inequality \u03b2 > 1/2 \u21d2 2\u03b2-1 > 0 and 2(\u03b2-(1/2+\u03b5)) > 0; Mellin pole contradiction requires external holomorphy transfer.",
+      "statement_preview": "theorem off_axis_growth_exponent {\u03b2 \u03b5 : \u211d} (h\u03b2 : (1 : \u211d) / 2 < \u03b2) (h\u03b5 : \u03b5 < \u03b2 - (1 : \u211d) / 2) : 0 < 2 * \u03b2 - 1 \u2227 (1 : \u211d) / 2 + \u03b5 < \u03b2 \u2227 0 < 2 * (\u03b2 - ((1 : \u211d) / 2 + \u03b5)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.arbitrary_spline_alpha_balance",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 24,
+      "class": "C",
+      "semantic_note": "Exact exponent balance \u03b1 = 1/(2(r-1)) \u21d2 (3-2r)\u03b1 < 0 and (2-2\u03c3)+(2-2r)\u03b1 < 0 for all r \u2265 2, \u03c3 > 1/2; Montgomery-Vaughan mean value theorem is external.",
+      "statement_preview": "theorem arbitrary_spline_alpha_balance {r : \u2115} (hr : 2 \u2264 r) {\u03c3 : \u211d} (h\u03c3 : (1 : \u211d) / 2 < \u03c3) : let \u03b1 : \u211d := 1 / (2 * ((r : \u211d) - 1))",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.infinite_bspline_telescoping",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 44,
+      "class": "A",
+      "semantic_note": "Exact telescoping \u2211_{j<m} L/((j+1)(j+2)) = L(1 - 1/(m+1)) proved by induction for all m : \u2115, L : \u211d; infinite convolution B_\u221e limit is external.",
+      "statement_preview": "theorem infinite_bspline_telescoping (L : \u211d) (m : \u2115) : \u2211 j \u2208 Finset.range m, L / (((j + 1 : \u2115) : \u211d) * ((j + 2 : \u2115) : \u211d)) = L * (1 - 1 / ((m + 1 : \u2115) : \u211d)) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.infinite_bspline_factor_half",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 59,
+      "class": "A",
+      "semantic_note": "Exact cutoff proof 1 \u2264 j \u2264 \u221a(Lt/8) \u21d2 a_j t \u2265 4 and 2/(a_j t) \u2264 1/2; complex contour factor bound |q_j| \u2264 2/(a_j|t|) is external.",
+      "statement_preview": "theorem infinite_bspline_factor_half {L t : \u211d} {j : \u2115} (hL : 0 < L) (ht : 0 < t) (hj1 : 1 \u2264 j) (hj_le : (j : \u211d) \u2264 Real.sqrt (L * t / 8)) : 4 \u2264 (L / ((j : \u211d) * ((j : \u211d) + 1))) * t \u2227 2 / ((L / ((j : \u211d) * ((j : \u211d) + 1))) * t) \u2264 (1 : \u211d) / 2 := ",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.stretched_exp_from_floor_J",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 89,
+      "class": "A",
+      "semantic_note": "Exact exponential inequality 2^{-J} \u2264 2 exp(-(ln 2)\u221a(L/8) \u221at) for all J \u2265 \u221a(Lt/8) - 1; uniform infinite product convergence is external.",
+      "statement_preview": "theorem stretched_exp_from_floor_J {L t : \u211d} {J : \u2115} (hL : 0 < L) (_ht : 0 \u2264 t) (hJ : Real.sqrt (L * t / 8) - 1 \u2264 (J : \u211d)) : ((2 : \u211d) ^ J)\u207b\u00b9 \u2264 2 * Real.exp (-(Real.log 2 * Real.sqrt (L / 8)) * Real.sqrt t) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.delta_family_factor_ge_four",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 111,
+      "class": "B",
+      "semantic_note": "Exact inequality j^{1+\u03b4} \u2264 Lt/(4\u03b6(1+\u03b4)) \u21d2 a_j^{(\u03b4)} t \u2265 4; existence of \u03b6(1+\u03b4) and infinite product are external.",
+      "statement_preview": "theorem delta_family_factor_ge_four {L z t jpow : \u211d} (hz : 0 < z) (hjpow : 0 < jpow) (hle : jpow \u2264 L * t / (4 * z)) : 4 \u2264 (L / (z * jpow)) * t := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.short_shift_and_large_gcd_exponents",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 124,
+      "class": "C",
+      "semantic_note": "Exact rpow exponent identities X^\u03b5 X^{-2\u03b5} = X^{-\u03b5} and X^{1-2\u03b5}/X^{1-\u03b5} = X^{-\u03b5}; pair-counting sum O(XH) and O(X\u00b2/d\u00b2) are external.",
+      "statement_preview": "theorem short_shift_and_large_gcd_exponents {X \u03b5 : \u211d} (hX : 0 < X) : X ^ \u03b5 * X ^ (-2 * \u03b5) = X ^ (-\u03b5) \u2227 X ^ (1 - 2 * \u03b5) / X ^ (1 - \u03b5) = X ^ (-\u03b5) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.HighFreqAndSpline.positive_coeff_growth_exponent",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGHighFreqAndSpline",
+      "file": "data/ptatg-xi-xxxii/PTATGHighFreqAndSpline.lean",
+      "line": 132,
+      "class": "B",
+      "semantic_note": "Inequality \u03c3 < 1 \u21d2 2 - 2\u03c3 > 0; squarefree counting asymptotic Q(x) = (6/\u03c0\u00b2)x + O(\u221ax) is external.",
+      "statement_preview": "theorem positive_coeff_growth_exponent {\u03c3 : \u211d} (h\u03c3 : \u03c3 < 1) : 0 < 2 - 2 * \u03c3 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.altSign_eq_one_sub_two_even",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 32,
+      "class": "B",
+      "semantic_note": "Exact decomposition a(n) = (-1)^{n-1} = 1 - 2\u00b71_{2|n} for all n \u2265 1.",
+      "statement_preview": "theorem altSign_eq_one_sub_two_even (n : \u2115) (hn : n \u2260 0) : altSign n = 1 - 2 * (if 2 \u2223 n then (1 : \u2124) else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.eta_dirichlet_conv_eq",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 38,
+      "class": "A",
+      "semantic_note": "Unconditional theorem over Mathlib ArithmeticFunction.moebius: (altSign * \u03bc)(n) = \u03b4_{n,1} - 2\u03b4_{n,2} proved for ALL n : \u2115 via divisor bijection.",
+      "statement_preview": "theorem eta_dirichlet_conv_eq (n : \u2115) : (altSign * moebius) n = (if n = 1 then (1 : \u2124) else 0) - 2 * (if n = 2 then (1 : \u2124) else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.eta_dirichlet_conv_div_n",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 129,
+      "class": "A",
+      "semantic_note": "Divided form ((altSign * \u03bc)(n) : \u211d)/n = \u03b4_{n,1} - \u03b4_{n,2} for ALL n : \u2115.",
+      "statement_preview": "theorem eta_dirichlet_conv_div_n (n : \u2115) : ((altSign * moebius) n : \u211d) / (n : \u211d) = (if n = 1 then (1 : \u211d) else 0) - (if n = 2 then (1 : \u211d) else 0) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.alt_partial_sum",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 140,
+      "class": "A",
+      "semantic_note": "Exact alternating partial sum \u2211_{k<m} (-1)^k = 1_{Odd m} proved by induction for ALL m : \u2115.",
+      "statement_preview": "theorem alt_partial_sum (m : \u2115) : \u2211 k \u2208 Finset.range m, ((-1 : \u211d) ^ k) = if Odd m then 1 else 0 := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.etaKernel_bounds",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 161,
+      "class": "B",
+      "semantic_note": "Pointwise kernel bound 0 \u2264 k(t) \u2264 e^{-t} for ALL t : \u211d (exact definition using Nat.floor (Real.exp t)).",
+      "statement_preview": "theorem etaKernel_bounds (t : \u211d) : 0 \u2264 etaKernel t \u2227 etaKernel t \u2264 Real.exp (-t) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.weighted_etaKernel_bounds",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 169,
+      "class": "B",
+      "semantic_note": "Weighted kernel bound 0 \u2264 e^{(1-\u03c3)t} k(t) \u2264 e^{-\u03c3t} for ALL \u03c3, t : \u211d.",
+      "statement_preview": "theorem weighted_etaKernel_bounds (\u03c3 t : \u211d) : 0 \u2264 Real.exp ((1 - \u03c3) * t) * etaKernel t \u2227 Real.exp ((1 - \u03c3) * t) * etaKernel t \u2264 Real.exp (-\u03c3 * t) := by",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.ptatg_xxxii_off_axis_lower_bound",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 183,
+      "class": "F",
+      "semantic_note": "Algebraic derivation (\u03b2\u00b2\u03c3/2) h_abs\u00b2 e^{2(\u03b2-\u03c3)U} \u2264 J from the tail hypothesis h_abs/2 \u2264 (e^{-(\u03b2-\u03c3)U}/(\u03b2\u221a(2\u03c3))) \u221aJ. The Volterra integral equation k*g=h, Cauchy-Schwarz integral bound, and convergence \u222b_0^U h e^{-z_\u03c1 t} \u2192 \u0125(z_\u03c1) \u2260 0 are NOT yet formalized in Lean.",
+      "statement_preview": "theorem ptatg_xxxii_off_axis_lower_bound {\u03b2 \u03c3 U h_abs J : \u211d} (h\u03b2 : 0 < \u03b2) (h\u03c3 : 0 < \u03c3) (hh : 0 \u2264 h_abs) (hJ : 0 \u2264 J) (htail : h_abs / 2 \u2264 Real.exp (-(\u03b2 - \u03c3) * U) / (\u03b2 * Real.sqrt (2 * \u03c3)) * Real.sqrt J) : (\u03b2 ^ 2 * \u03c3 / 2) * h_abs ^ 2 * Real.",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.ssz_discrete_compression_law",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 223,
+      "class": "A",
+      "semantic_note": "Exact identity ln((n+1)/n) = ln(1 + e^{-ln n}) and tight squeeze 1/(n+1) < ln(1+1/n) < 1/n proved unconditionally for ALL n \u2265 1.",
+      "statement_preview": "theorem ssz_discrete_compression_law (n : \u2115) (hn : 1 \u2264 n) : let tn := Real.log (n : \u211d)",
+      "has_open_hypothesis": false
+    },
+    {
+      "theorem": "PTATG.EtaCausalVolterra.ptatg_xi_xxxii_standalone_rh_remains_open",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGEtaCausalVolterra",
+      "file": "data/ptatg-xi-xxxii/PTATGEtaCausalVolterra.lean",
+      "line": 277,
+      "class": "E",
+      "semantic_note": "Status ledger invariant (decide) asserting low_frequency_producer, unconditional_volterra_stability, and standalone_casu_casu_ptatg_rh remain openUnconditional.",
+      "statement_preview": "theorem ptatg_xi_xxxii_standalone_rh_remains_open : currentXiXxxiiLedger.low_frequency_producer = .openUnconditional \u2227 currentXiXxxiiLedger.unconditional_volterra_stability = .openUnconditional \u2227 currentXiXxxiiLedger.standalone_casu_casu_pt",
+      "has_open_hypothesis": true
+    },
+    {
+      "theorem": "PTATG.XiXxxiiConsolidated.consolidated_honesty_gate",
+      "suite": "PTATG XI-XXXII",
+      "module": "PTATGXiXxxiiConsolidated",
+      "file": "data/ptatg-xi-xxxii/PTATGXiXxxiiConsolidated.lean",
+      "line": 14,
+      "class": "E",
+      "semantic_note": "Consolidated honesty invariant (decide) binding PTATG XI-XXXII open status.",
+      "statement_preview": "theorem consolidated_honesty_gate : PTATG.EtaCausalVolterra.currentXiXxxiiLedger.unconditional_volterra_stability = .openUnconditional \u2227 PTATG.EtaCausalVolterra.currentXiXxxiiLedger.standalone_casu_casu_ptatg_rh = .openUnconditional := by",
+      "has_open_hypothesis": true
+    }
+  ]
+}

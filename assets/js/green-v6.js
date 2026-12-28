@@ -147,11 +147,11 @@
   const VIEWS = [
     {
       id: 'gluing',
-      short: '1. p_R-Gluing',
-      title: '1. Glatte geometrische Interpolation p_R(t) = p₀^{1−χ_R} p_R^{χ_R}',
+      short: '1. p_R gluing',
+      title: '1. Smooth geometric interpolation p_R(t) = p₀^{1−χ_R} p_R^{χ_R}',
       link: 'proofs/green-v6-pR_glue_contDiff.html',
-      explain: 'Für t ≤ R stimmt p_R(t) exakt mit der Gegenmodell-Steigung p₀(t) überein; für t ≥ 2R exakt mit der vollen Riemann-Theta-Steigung p_R(t) = 2πe^{2t} − 9/2 + O(e^{-2t}). Dazwischen interpoliert Real.smoothTransition C^∞-glatt im Log-Raum.',
-      controls: [{ id: 'R', label: 'Übergangsradius R', min: 2, max: 6, step: 0.1, val: 3 }],
+      explain: 'For t ≤ R, p_R(t) matches the countermodel slope p₀(t) exactly; for t ≥ 2R, it matches the full Riemann theta slope p_R(t) = 2πe^{2t} − 9/2 + O(e^{-2t}) exactly. In between, Real.smoothTransition interpolates C^∞-smoothly in log space.',
+      controls: [{ id: 'R', label: 'Transition radius R', min: 2, max: 6, step: 0.1, val: 3 }],
       render: (p) => {
         const R = p.R;
         const xMax = Math.max(8, 2.3 * R);
@@ -160,25 +160,25 @@
         drawAxes(xs, [
           { label: 'log₁₀ p_R,glue(t)', vals: xs.map((t) => lg(pGlue(t, R))) },
           { label: 'log₁₀ p₀(t)', vals: xs.map((t) => lg(p0(t))), dash: '6 4' },
-          { label: 'log₁₀ p_R(t) (Asymp.)', vals: xs.map((t) => lg(pR(t))), dash: '3 3' },
+          { label: 'log₁₀ p_R(t) (asymp.)', vals: xs.map((t) => lg(pR(t))), dash: '3 3' },
         ], { xLabel: 't', vLines: [{ x: R, label: `R=${fmt(R)}` }, { x: 2 * R, label: `2R=${fmt(2 * R)}` }] });
         const mid = 1.5 * R;
         outEl.textContent = [
           `R = ${fmt(R)},  2R = ${fmt(2 * R)}`,
-          `p_glue(R) = ${fmt(pGlue(R, R))} (exakt p₀(R) = ${fmt(p0(R))})`,
+          `p_glue(R) = ${fmt(pGlue(R, R))} (exact p₀(R) = ${fmt(p0(R))})`,
           `p_glue(1.5R) = ${fmt(pGlue(mid, R))}`,
-          `p_glue(2R) = ${fmt(pGlue(2 * R, R))} (exakt p_R(2R) ≈ ${fmt(pR(2 * R))})`,
-          `Lean-Zertifikat: c₁ = ${D.constants?.c1_const}, c₂ = ${D.constants?.c2_const}, c₃ = ${fmt(D.constants?.c3_const)}`,
+          `p_glue(2R) = ${fmt(pGlue(2 * R, R))} (exact p_R(2R) ≈ ${fmt(pR(2 * R))})`,
+          `Lean certificate: c₁ = ${D.constants?.c1_const}, c₂ = ${D.constants?.c2_const}, c₃ = ${fmt(D.constants?.c3_const)}`,
         ].join('\n');
       },
     },
     {
       id: 'qpt',
       short: '2. q_R, P_R & T_R',
-      title: '2. Lokale Green-Positivität im Übergangsbereich [R, 2R]',
+      title: '2. Local Green positivity in the transition region [R, 2R]',
       link: 'proofs/green-v6-T_glue_gt_27t.html',
-      explain: 'Durch q_R = (1−χ_R)(p₀′/p₀) + χ_R(p_R′/p_R) + χ_R′·log(p_R/p₀) gilt c₁/R ≤ q_R ≤ c₂ und |q_R′| ≤ c₃/R mit R-unabhängigen Konstanten. Daher folgt P_R = p_R q_R > 0 und T_R ≥ 38t − c₂ − c₃/c₁ > 27t für alle R ≥ R₀ ≈ 174.41 (numerisch bereits ab R = 2!).',
-      controls: [{ id: 'R', label: 'Übergangsradius R', min: 2, max: 6, step: 0.2, val: 3 }],
+      explain: 'From q_R = (1−χ_R)(p₀′/p₀) + χ_R(p_R′/p_R) + χ_R′·log(p_R/p₀), we have c₁/R ≤ q_R ≤ c₂ and |q_R′| ≤ c₃/R with R-independent constants. Hence P_R = p_R q_R > 0 and T_R ≥ 38t − c₂ − c₃/c₁ > 27t for all R ≥ R₀ ≈ 174.41 (numerically already from R = 2!).',
+      controls: [{ id: 'R', label: 'Transition radius R', min: 2, max: 6, step: 0.2, val: 3 }],
       render: (p) => {
         const R = p.R;
         const xs = Array.from({ length: 161 }, (_, i) => R + (R * i) / 160);
@@ -203,8 +203,8 @@
           { label: 'log₁₀ (27t)', vals: lin27.map(lg), dash: '6 4' },
         ], { xLabel: 't ∈ [R, 2R]' });
         outEl.textContent = [
-          `Stichprobe R = ${fmt(R)}: min (T_R − 27t) ≈ ${fmt(minDiff)} > 0`,
-          `Analytische Lean-Schranke: R₀_green = ${fmt(D.constants?.R0_green_estimate)}`,
+          `Sample R = ${fmt(R)}: min (T_R − 27t) ≈ ${fmt(minDiff)} > 0`,
+          `Analytic Lean bound: R₀_green = ${fmt(D.constants?.R0_green_estimate)}`,
           `Certificate R=2: min P = ${fmt(D.gluing_checks?.[0]?.min_P)}, min(T−27t) = ${fmt(D.gluing_checks?.[0]?.min_T_minus_27t)}`,
           `Certificate R=100: min P = ${fmt(D.gluing_checks?.[3]?.min_P)}, min(T−27t) = ${fmt(D.gluing_checks?.[3]?.min_T_minus_27t)}`,
         ].join('\n');
@@ -212,35 +212,35 @@
     },
     {
       id: 'tail',
-      short: '3. θ_R-Faktorisierung',
-      title: '3. Vollständige Theta-Reihe θ_R(t) = π·exp(9t/2 − πe^{2t})·h(t)',
+      short: '3. θ_R factorization',
+      title: '3. Full theta series θ_R(t) = π·exp(9t/2 − πe^{2t})·h(t)',
       link: 'proofs/green-v6-thetaR_eq_factor.html',
-      explain: 'Revision 6 verwendet nicht bloß den führenden Asymptotikterm, sondern die vollständige unendliche Theta-Reihe. h(t) ≥ 3 und alle drei Ableitungen h′, h′′, h′′′ sind streng O(e^{-2t}) beschränkt (Arb-Zertifikat t ∈ [1..100]).',
-      controls: [{ id: 'tmax', label: 'Maximales t', min: 2, max: 10, step: 0.5, val: 5 }],
+      explain: 'Revision 6 does not merely use the leading asymptotic term, but the full infinite theta series. h(t) ≥ 3 and all three derivatives h′, h′′, h′′′ are strictly bounded by O(e^{-2t}) (Arb certificate t ∈ [1..100]).',
+      controls: [{ id: 'tmax', label: 'Maximum t', min: 2, max: 10, step: 0.5, val: 5 }],
       render: (p) => {
         const rows = (D.theta_asymptotics || []).filter((r) => r.t <= p.tmax + 0.01);
         const xs = rows.map((r) => r.t);
         drawAxes(xs, [
-          { label: 'h_Θ(t) (Arb-Mitte)', vals: rows.map((r) => r.hTheta_mid), kind: 'dots' },
-          { label: '2π (Grenzwert)', vals: rows.map(() => 2 * Math.PI), dash: '6 4' },
-          { label: 'Untergrenze 3', vals: rows.map(() => 3), dash: '3 3' },
+          { label: 'h_Θ(t) (Arb midpoint)', vals: rows.map((r) => r.hTheta_mid), kind: 'dots' },
+          { label: '2π (limit)', vals: rows.map(() => 2 * Math.PI), dash: '6 4' },
+          { label: 'Lower bound 3', vals: rows.map(() => 3), dash: '3 3' },
         ], { xLabel: 't', yMin: 2.5, yMax: 6.8 });
         const last = rows[rows.length - 1] || {};
         outEl.textContent = [
-          `Geprüfte Punkte: ${rows.length} (alle hΘ ≥ 3: ${rows.every((r) => r.hTheta_ge_3)})`,
-          `Bei t = ${last.t}: hΘ ≈ ${fmt(last.hTheta_mid)} (2π ≈ 6.28319)`,
-          `Fehler |p_R − (2πe^{2t} − 9/2)| / e^{-2t} = ${fmt(last.pR_err_over_exp_neg2t)}`,
-          `Alle Schranken (p_R, p_R′, p_R′′) erfüllt: ${rows.every((r) => r.bound_ok)}`,
+          `Checked points: ${rows.length} (all hΘ ≥ 3: ${rows.every((r) => r.hTheta_ge_3)})`,
+          `At t = ${last.t}: hΘ ≈ ${fmt(last.hTheta_mid)} (2π ≈ 6.28319)`,
+          `Error |p_R − (2πe^{2t} − 9/2)| / e^{-2t} = ${fmt(last.pR_err_over_exp_neg2t)}`,
+          `All bounds (p_R, p_R′, p_R′′) satisfied: ${rows.every((r) => r.bound_ok)}`,
         ].join('\n');
       },
     },
     {
       id: 'fourier',
-      short: '4. Fourier-Tail',
-      title: '4. Fourier-Tail-Schranke vs Rouché-Marge m_r',
+      short: '4. Fourier tail',
+      title: '4. Fourier tail bound vs Rouché margin m_r',
       link: 'proofs/green-v6-fourierThetaTilde_unique_simple_zero.html',
-      explain: 'Da 0 < Θ_R ≤ θ_{b,0} und Θ_R = θ_{b,0} auf [−R, R], gilt |F_{Θ_R}(α) − F_{b,0}(α)| ≤ 2 ∫_R^∞ θ_{b,0}(t) e^{Bt} dt. Ab R = 4.0 liegt die Tail-Schranke (1.69e−69) um 23 Zehnerpotenzen unter margin_b = 2.43e−46!',
-      controls: [{ id: 'idx', label: 'Schwellenwert R-Index', min: 0, max: 6, step: 1, val: 6 }],
+      explain: 'Since 0 < Θ_R ≤ θ_{b,0} and Θ_R = θ_{b,0} on [−R, R], we have |F_{Θ_R}(α) − F_{b,0}(α)| ≤ 2 ∫_R^∞ θ_{b,0}(t) e^{Bt} dt. Starting at R = 4.0, the tail bound (1.69e−69) lies 23 orders of magnitude below margin_b = 2.43e−46!',
+      controls: [{ id: 'idx', label: 'Threshold R index', min: 0, max: 6, step: 1, val: 6 }],
       render: (p) => {
         const rows = D.fourier_tail_checks || [];
         const xs = rows.map((r) => r.R);
@@ -248,27 +248,27 @@
         const logMarg = rows.map((r) => Math.log10(r.margin_b));
         const sel = rows[Math.min(rows.length - 1, Math.round(p.idx))] || rows[0];
         drawAxes(xs, [
-          { label: 'log₁₀ Tail-Integral', vals: logTail },
+          { label: 'log₁₀ tail integral', vals: logTail },
           { label: 'log₁₀ margin_b (Rouché)', vals: logMarg, dash: '6 4' },
-        ], { xLabel: 'Übergangsradius R', vLines: [{ x: sel.R, label: `R=${sel.R}` }] });
+        ], { xLabel: 'Transition radius R', vLines: [{ x: sel.R, label: `R=${sel.R}` }] });
         outEl.textContent = [
-          `Ausgewählt: R = ${sel.R}`,
-          `Tail-Integral ≤ ${fmt(sel.tail_integral)}`,
-          `Rouché-Marge (b = 0.25): ${fmt(sel.margin_b)}`,
-          `log₁₀(Tail / Marge) = ${fmt(sel.log10_ratio)}`,
-          `Strikt unter Marge: ${sel.strictly_below_margin ? 'JA — einfache Nullstelle garantiert!' : 'NEIN (R weiter erhöhen)'}`,
+          `Selected: R = ${sel.R}`,
+          `Tail integral ≤ ${fmt(sel.tail_integral)}`,
+          `Rouché margin (b = 0.25): ${fmt(sel.margin_b)}`,
+          `log₁₀(tail / margin) = ${fmt(sel.log10_ratio)}`,
+          `Strictly below margin: ${sel.strictly_below_margin ? 'YES — simple zero guaranteed!' : 'NO (increase R further)'}`,
         ].join('\n');
       },
     },
     {
       id: 'rotation',
-      short: '5. Rotations-No-Go',
-      title: '5. Punktweises Möbius-Rotations-No-Go: Re(MZ)/|M| ≤ |Z|',
+      short: '5. Rotation no-go',
+      title: '5. Pointwise Möbius rotation no-go: Re(MZ)/|M| ≤ |Z|',
       link: 'proofs/green-v6-moebius_trapezoid_implies_modulus_pass.html',
-      explain: 'Für jedes M ≠ 0 ist Re(MZ)/|M| lediglich eine Phasenrotation von Z und kann |Z| niemals übertreffen. Bei drei getesteten komplexen Intervallboxen (siehe Tabelle unten) bestehen Re(MZ) und Re(Z) beide, während |Z| durch Wrapping scheitert — keine allgemeine Überlegenheit von M_H.',
+      explain: 'For every M ≠ 0, Re(MZ)/|M| is merely a phase rotation of Z and can never exceed |Z|. On three tested complex interval boxes (see Table C below), Re(MZ) and Re(Z) both pass while |Z| fails due to wrapping — no general superiority of M_H.',
       controls: [
-        { id: 'phi', label: 'Phasenrotation arg(M) [°]', min: -180, max: 180, step: 5, val: 0 },
-        { id: 'D', label: 'Fehlerschranke D', min: 0.2, max: 1.4, step: 0.05, val: 0.65 },
+        { id: 'phi', label: 'Phase rotation arg(M) [°]', min: -180, max: 180, step: 5, val: 0 },
+        { id: 'D', label: 'Error bound D', min: 0.2, max: 1.4, step: 0.05, val: 0.65 },
       ],
       render: (p) => {
         const zRe0 = -0.7, zIm0 = 0.9;
@@ -282,25 +282,25 @@
         const curRe = zRe0 * Math.cos(curRad) - zIm0 * Math.sin(curRad);
         drawAxes(xs, [
           { label: 'Re(e^{iφ} Z)', vals: reVals },
-          { label: '|Z| (Obergrenze)', vals: xs.map(() => zMod), dash: '6 4' },
-          { label: 'Fehlerschranke D', vals: xs.map(() => p.D), dash: '3 3' },
-        ], { xLabel: 'Rotationswinkel φ = arg(M) [°]', vLines: [{ x: p.phi, label: `${p.phi}°` }] });
+          { label: '|Z| (upper bound)', vals: xs.map(() => zMod), dash: '6 4' },
+          { label: 'Error bound D', vals: xs.map(() => p.D), dash: '3 3' },
+        ], { xLabel: 'Rotation angle φ = arg(M) [°]', vLines: [{ x: p.phi, label: `${p.phi}°` }] });
         outEl.textContent = [
           `Z = ${zRe0} + ${zIm0}i,  |Z| = ${fmt(zMod)},  D = ${fmt(p.D)}`,
-          `Re(e^{iφ} Z) bei φ = ${p.phi}°: ${fmt(curRe)}`,
-          `Realteilkriterium (> D): ${curRe > p.D ? 'PASS' : 'FAIL'}`,
-          `Betragskriterium (|Z| > D): ${zMod > p.D ? 'PASS (rotationsinvariant)' : 'FAIL'}`,
-          `Ehrlicher Box-Befund: siehe Tabelle B unten (6 Boxen).`,
+          `Re(e^{iφ} Z) at φ = ${p.phi}°: ${fmt(curRe)}`,
+          `Real-part criterion (> D): ${curRe > p.D ? 'PASS' : 'FAIL'}`,
+          `Modulus criterion (|Z| > D): ${zMod > p.D ? 'PASS (rotation-invariant)' : 'FAIL'}`,
+          `Honest box finding: see Table C below (6 boxes).`,
         ].join('\n');
       },
     },
     {
       id: 'coupled',
-      short: '6. Gekoppeltes c_H(n)',
-      title: '6. Gekoppelte Möbius–Trapez-Auslöschung c_H(n)',
+      short: '6. Coupled c_H(n)',
+      title: '6. Coupled Möbius–trapezoid cancellation c_H(n)',
       link: 'proofs/green-v6-moebius_mul_zeta_cancelled.html',
-      explain: 'Mit N_d = ⌊X/d⌋ lautet die Hauptsumme exakt 1 + ∑_{H<n≤X} c_H(n) n^{-s}, wobei c_H(1)=1 und c_H(n)=0 für alle 2 ≤ n ≤ H. Die Auslöschung bis H ist exakt vor der Betragsabschätzung eingebaut.',
-      controls: [{ id: 'H', label: 'Möbius-Horizont H', min: 5, max: 30, step: 1, val: 15 }],
+      explain: 'With N_d = ⌊X/d⌋, the main sum is exactly 1 + ∑_{H<n≤X} c_H(n) n^{-s}, where c_H(1)=1 and c_H(n)=0 for all 2 ≤ n ≤ H. Cancellation up to H is built in exactly before taking any modulus bound.',
+      controls: [{ id: 'H', label: 'Möbius horizon H', min: 5, max: 30, step: 1, val: 15 }],
       render: (p) => {
         const H = Math.round(p.H);
         const X = Math.min(60, Math.max(H + 15, 2 * H));
@@ -317,21 +317,21 @@
         const zeros = vals.slice(1, H).filter((v) => v === 0).length;
         const maxAbs = Math.max(...vals.slice(H).map(Math.abs));
         outEl.textContent = [
-          `H = ${H},  angezeigter Bereich n = 1..${X}`,
+          `H = ${H},  displayed range n = 1..${X}`,
           `c_H(1) = ${vals[0]}`,
-          `Exakte Nullstellen c_H(n) = 0 für 2 ≤ n ≤ H: ${zeros} / ${H - 1}`,
-          `max |c_H(n)| für H < n ≤ ${X}: ${maxAbs}`,
-          `Arb-Restgliedverhältnis |E_{X,H}| / naiv (H=50, X=500): ${fmt(D.coupled_moebius_trapezoid?.[2]?.rem_cancellation_ratio)}`,
+          `Exact zeros c_H(n) = 0 for 2 ≤ n ≤ H: ${zeros} / ${H - 1}`,
+          `max |c_H(n)| for H < n ≤ ${X}: ${maxAbs}`,
+          `Arb remainder ratio |E_{X,H}| / naive (H=50, X=500): ${fmt(D.coupled_moebius_trapezoid?.[2]?.rem_cancellation_ratio)}`,
         ].join('\n');
       },
     },
     {
       id: 'kernel',
-      short: '7. Kern K_H(u)',
-      title: '7. Gemeinsamer Bernoulli-2-Kern K_H(u) & (d, 2d)-Randauslöschung',
+      short: '7. Kernel K_H(u)',
+      title: '7. Shared Bernoulli-2 kernel K_H(u) & (d, 2d) boundary cancellation',
       link: 'proofs/green-v6-pair_boundary_cancel_even.html',
-      explain: 'Die Substitution u = dx vereint alle Terme d ≤ H unter dem gemeinsamen vorzeichenbehafteten Kern K_H(u) = ∑_{d≤H} μ(d) d B₂({u/d})/2 gegen u^{-s-2}. Für ungerades d löscht μ(2d) = −μ(d) die −1/2-Randterme exakt aus.',
-      controls: [{ id: 'H', label: 'Möbius-Horizont H', min: 4, max: 30, step: 1, val: 16 }],
+      explain: 'The substitution u = dx unites all terms d ≤ H under the shared signed kernel K_H(u) = ∑_{d≤H} μ(d) d B₂({u/d})/2 against u^{-s-2}. For odd d, μ(2d) = −μ(d) cancels the −1/2 boundary terms exactly.',
+      controls: [{ id: 'H', label: 'Möbius horizon H', min: 4, max: 30, step: 1, val: 16 }],
       render: (p) => {
         const H = Math.round(p.H);
         const xs = Array.from({ length: 161 }, (_, i) => 40 + (20 * i) / 160);
@@ -344,39 +344,39 @@
         });
         const maxSample = Math.max(...kVals.map(Math.abs));
         drawAxes(xs, [
-          { label: 'K_H(u) (vorzeichenbehaftet)', vals: kVals },
-          { label: '+unbedingte Schranke', vals: xs.map(() => ub), dash: '6 4' },
-          { label: '−unbedingte Schranke', vals: xs.map(() => -ub), dash: '6 4' },
+          { label: 'K_H(u) (signed)', vals: kVals },
+          { label: '+unconditional bound', vals: xs.map(() => ub), dash: '6 4' },
+          { label: '−unconditional bound', vals: xs.map(() => -ub), dash: '6 4' },
         ], { xLabel: 'u ∈ [40, 60]' });
         outEl.textContent = [
-          `H = ${H}: max |K_H(u)| auf Stichprobe ≈ ${fmt(maxSample)}`,
-          `Naive Betragsschranke ∑ |μ(d)| d / 6 = ${fmt(ub)}`,
-          `Verhältnis Stichprobe / naiv = ${fmt(maxSample / ub)}`,
-          `(d, 2d)-Randresiduum (Arb 50 Stellen): ≤ ${fmt(D.coupled_moebius_trapezoid?.[0]?.pair_cancel_max_residual)}`,
+          `H = ${H}: max |K_H(u)| on sample ≈ ${fmt(maxSample)}`,
+          `Naive modulus bound ∑ |μ(d)| d / 6 = ${fmt(ub)}`,
+          `Ratio sample / naive = ${fmt(maxSample / ub)}`,
+          `(d, 2d) boundary residual (Arb 50 digits): ≤ ${fmt(D.coupled_moebius_trapezoid?.[0]?.pair_cancel_max_residual)}`,
         ].join('\n');
       },
     },
     {
       id: 'analytic',
       short: '8. C^∞ vs C^ω',
-      title: '8. Identitätssatz-Grenze: θ̃_R ∉ C^ω vs reell-analytische Variante',
+      title: '8. Identity-theorem boundary: θ̃_R ∉ C^ω vs real-analytic variant',
       link: 'proofs/green-v6-thetaTilde_not_real_analytic.html',
-      explain: 'real_analytic_tail_rigidity und thetaTilde_not_real_analytic beweisen exakt, dass θ̃_R glatt (C^∞), aber NICHT global reell-analytisch (C^ω) ist. Die gezeigte Familie θ_R,ext(t)·(1 + ε e^{-10t²}) ist global reell-analytisch und asymptotisch äquivalent (Verhältnis → 1); ob sie nichtreelle Fourier-Nullstellen besitzt, bleibt ausdrücklich OFFEN.',
-      controls: [{ id: 'eps', label: 'Störparameter ε', min: 0.1, max: 10, step: 0.1, val: 1.0 }],
+      explain: 'real_analytic_tail_rigidity and thetaTilde_not_real_analytic prove exactly that θ̃_R is smooth (C^∞) but NOT globally real-analytic (C^ω). The displayed family θ_R,ext(t)·(1 + ε e^{-10t²}) is globally real-analytic and asymptotically equivalent (ratio → 1); whether it has non-real Fourier zeros remains explicitly OPEN.',
+      controls: [{ id: 'eps', label: 'Perturbation parameter ε', min: 0.1, max: 10, step: 0.1, val: 1.0 }],
       render: (p) => {
         const eps = p.eps;
         const xs = Array.from({ length: 161 }, (_, i) => (2.5 * i) / 160);
         const ratios = xs.map((t) => 1 + eps * Math.exp(-10 * t * t));
         drawAxes(xs, [
           { label: 'realAnalyticAsympVar(ε, t) / θ_R(t)', vals: ratios },
-          { label: 'Grenzwert 1', vals: xs.map(() => 1), dash: '6 4' },
+          { label: 'Limit 1', vals: xs.map(() => 1), dash: '6 4' },
         ], { xLabel: 't ≥ 0' });
         outEl.textContent = [
           `ε = ${fmt(eps)}`,
-          `Bei t = 0: Verhältnis = ${fmt(1 + eps)}`,
-          `Bei t = 1: Verhältnis = ${fmt(1 + eps * Math.exp(-10))}`,
-          `Bei t = 2: Verhältnis = ${fmt(1 + eps * Math.exp(-40))}`,
-          `Nichtreelle Fourier-Nullstelle beansprucht? NEIN (explizit OFFEN).`,
+          `At t = 0: ratio = ${fmt(1 + eps)}`,
+          `At t = 1: ratio = ${fmt(1 + eps * Math.exp(-10))}`,
+          `At t = 2: ratio = ${fmt(1 + eps * Math.exp(-40))}`,
+          `Non-real Fourier zero claimed? NO (explicitly OPEN).`,
         ].join('\n');
       },
     },

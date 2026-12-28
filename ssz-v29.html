@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V29 · Potenzprofil und Hardy-Schranke</title>
-<meta name="description" content="SSZ V29 bestimmt die optimale Potenz des quartischen Kostenfaktors zu 2/3, verschärft die Hardy-Schranke des Vergleichsfelds und leitet eine bedingte Ladungsschranke ab. Der Beweis von T09 bleibt offen.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V29 · Power-Law Profile and Hardy Bound</title>
+<meta name="description" content="SSZ V29 determines the optimal exponent of the quartic cost factor to be 2/3, sharpens the Hardy bound of the comparison field, and derives a conditional charge bound. The proof of T09 remains open.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
 <link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
@@ -31,56 +31,56 @@
   </div>
 </nav>
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
-<div class="sektor"><article><p class="eyebrow"><a href="ssz-v28.html">Zurück zu V28</a> · <a href="ssz-v30.html">Weiter zu V30</a> · <a href="#lean29">15 Lean-Sätze</a></p>
-<p><a href="https://raw.githubusercontent.com/error-wtf/beweise/7101dddbd979778bbfe76b98af3494209c615122/docs/pdf/nachweise/ssz-v29-potenzprofil.pdf">Bericht als PDF</a> · <a href="#profil">Potenzprofil ausprobieren</a></p>
-<h1>SSZ V29 · Potenzprofil und schärfere Hardy-Schranke</h1>
-<p>Carmen Casu und Lino Casu · KI als Forschungs- und Formalisierungsassistenz. Grundlage sind die korrigierten <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v27/README.md">M1-Funktionale</a>, der <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v27/PLATEAU.md">analytische Plateauentwurf</a> und die <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v28/README.md">Schwellenformel von V28</a>.</p>
-<p><strong>Ergebnis.</strong> Die optimale Potenz für den quartischen Kostenfaktor ist 2/3. Beim Abschätzen des positiven Überschusses lässt sich der Hardy-Koeffizient des vorgeschlagenen V29-Vergleichs nochmals durch vier teilen. Die daraus folgende Ladungsschranke ist bedingt. Der Beweis von T09 bleibt offen.</p>
-<p><a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/V29Power.lean">Radiale Rechnung</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/V29Bridge.lean">Anschluss an M1</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/lean.txt">Typen und Axiome</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/nanoda.txt">Nanoda</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/REVIEW.md">Prüfung</a></p>
-<h2>1 · Minimierung des quartischen Faktors</h2>
-<p>Setze Yₐ(s)=Y(r)+a log(s/r) für 0<s≤r und Z(r)=exp(Y(r)/2). Dann ist Yₐ′=a/s. Mit dem Volumenelement 4πs² ds ergibt sich für a>1/2</p>
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v28.html">Back to V28</a> · <a href="ssz-v30.html">Next: V30</a> · <a href="#lean29">15 Lean theorems</a></p>
+<p><a href="https://raw.githubusercontent.com/error-wtf/beweise/7101dddbd979778bbfe76b98af3494209c615122/docs/pdf/nachweise/ssz-v29-potenzprofil.pdf">Report as PDF</a> · <a href="#profil">Try the power-law profile</a></p>
+<h1>SSZ V29 · Power-Law Profile and Sharper Hardy Bound</h1>
+<p>Carmen Casu and Lino Casu · AI as research and formalization assistance. Based on the corrected <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v27/README.md">M1 functionals</a>, the <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v27/PLATEAU.md">analytic plateau draft</a>, and the <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v28/README.md">threshold formula from V28</a>.</p>
+<p><strong>Result.</strong> The optimal exponent for the quartic cost factor is 2/3. When estimating the positive excess, the Hardy coefficient of the proposed V29 comparison can be divided by four once more. The resulting charge bound is conditional. The proof of T09 remains open.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/V29Power.lean">Radial calculation</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/V29Bridge.lean">Bridge to M1</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/lean.txt">Types and axioms</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/nanoda.txt">Nanoda</a> · <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/REVIEW.md">Review</a></p>
+<h2>1 · Minimizing the quartic factor</h2>
+<p>Set Yₐ(s)=Y(r)+a log(s/r) for 0&lt;s≤r and Z(r)=exp(Y(r)/2). Then Yₐ′=a/s. With volume element 4πs² ds, for a&gt;1/2 we obtain</p>
 <pre><code>W₂ = a² r/(2G)
 W₄ = a⁴ ℓ² Z(r)⁴/(2G r^(2a)) ∫₀ʳ s^(2a−2) ds
    = [a⁴/(2a−1)] ℓ² Z(r)⁴/(2G r).
 </code></pre>
-<p>Lean prüft beide eindimensionalen Integrale. Der Übergang vom schwachen dreidimensionalen Profil zu diesen Integralen gehört zur offenen Konstruktion. Die Identität</p>
+<p>Lean verifies both one-dimensional integrals. Passing from the weak three-dimensional profile to these integrals belongs to the open construction. The identity</p>
 <pre><code>27a⁴ − 16(2a−1) = (3a−2)²(3a²+4a+4)
 </code></pre>
-<p>zeigt die eindeutige Minimalstelle 2/3 für den quartischen Faktor. Dort sind die beiden Faktoren 4/9 und 16/27. Dies ist keine Minimierung der gesamten Energie über alle Feldprofile.</p>
-<h2>2 · Materie im schrumpfenden Ring</h2>
-<p>Wähle eine nichttriviale glatte Funktion ψ mit kompaktem Träger in 1&lt;|x|&lt;2. Für ε=n⁻³ und 2ε&lt;r sei fₙ(x)=nψ(x/ε). Die Substitution x=εξ liefert bei a=2/3 die Faktoren ε³ für das Volumen, n² für die Dichte und ε⁻⁸ᐟ³ für das Gewicht in J. Das Gewicht in U skaliert wie ε⁻⁴ᐟ³. Mit V(ρ)≤m²ρ folgt</p>
+<p>shows the unique minimizer 2/3 for the quartic factor. There the two factors are 4/9 and 16/27. This is not a minimization of the total energy over all field profiles.</p>
+<h2>2 · Matter in a shrinking annulus</h2>
+<p>Choose a nontrivial smooth function ψ compactly supported in 1&lt;|x|&lt;2. For ε=n⁻³ and 2ε&lt;r, let fₙ(x)=nψ(x/ε). With a=2/3, the substitution x=εξ yields factors ε³ from the volume, n² from the density, and ε⁻⁸ᐟ³ from the weight in J. The weight in U scales as ε⁻⁴ᐟ³. From V(ρ)≤m²ρ it follows that</p>
 <pre><code>J = j n,   T = t/n,   0 ≤ U ≤ v/n³,
 j = exp(−4Y(r)) r^(8/3) ∫ |ξ|^(−8/3) |ψ(ξ)|² dξ &gt; 0,
 t = ∫ |∇ψ|²,   v = m² exp(−2Y(r)) r^(4/3) ∫ |ξ|^(−4/3) |ψ(ξ)|² dξ.
 </code></pre>
-<p>Der Lean-Satz annular_limits prüft J→∞ und das Verschwinden der skalaren Energieobergrenze. Die Zulässigkeit der zusammengesetzten M1-Profile und diese Substitutionen sind analytisch beschrieben. Erst nach ihrem Nachweis in Lean kann daraus die radiale Vergleichsprämisse folgen.</p>
-<h2>3 · Der Massenterm verbessert die innere Schranke</h2>
-<p>Für d=E⋆−W₂−W₄&gt;0 und ein positives, radial nicht fallendes Z liefert der vorgeschlagene Vergleich nach innerem Ersatz und Grenzübergang für jede feste Ladung die folgende <strong>Voraussetzung</strong> von radial_residual.</p>
+<p>The Lean theorem annular_limits verifies J→∞ and the vanishing of the scalar energy upper bound. Admissibility of the composite M1 profiles and these substitutions are described analytically; only after their proof in Lean can the radial comparison premise follow from them.</p>
+<h2>3 · The mass term improves the inner bound</h2>
+<p>For d=E⋆−W₂−W₄&gt;0 and a positive, radially nondecreasing Z, the proposed comparison after inner replacement and passage to the limit for each fixed charge yields the following <strong>assumption</strong> of radial_residual.</p>
 <pre><code>2Gd ≤ (4/9)r + (16/27)ℓ² Z(r)⁴/r.
 </code></pre>
-<p>Setze r₀=9Gd/4. Bis r₀ gelten mit k=Gdr, t=4r²/9 und b=16ℓ²Z(r)⁴/27 die Beziehungen 0≤t≤k und b≥2k−t. Die übliche Abschätzung ersetzt b durch k. Man kann den t-Anteil behalten. Da b²/4+tb für b≥0 wächst, gilt</p>
+<p>Set r₀=9Gd/4. Up to r₀, with k=Gdr, t=4r²/9, and b=16ℓ²Z(r)⁴/27, we have 0≤t≤k and b≥2k−t. The usual estimate replaces b by k; here we keep the t-term. Since b²/4+tb increases for b≥0,</p>
 <pre><code>b²/4 + tb − k² ≥ (2k−t)²/4 + t(2k−t) − k²
                 = t(k−3t/4) ≥ 0.
 </code></pre>
-<p>Division durch G²r²Z(r)⁸ liefert die stärkere innere Schranke. Außerhalb genügt der Vergleich bei r₀ zusammen mit der Monotonie von Z. Damit gilt für jedes r&gt;0</p>
+<p>Dividing by G²r²Z(r)⁸ gives the sharper inner bound. Outside, the comparison at r₀ together with monotonicity of Z suffices. Hence for every r&gt;0,</p>
 <pre><code>max{d²/Z(r)⁸ − B/Z(r)⁴, 0} ≤ A/r²,
 B = 64ℓ²/(243G²),   A = 64ℓ⁴/(729G²).
 </code></pre>
-<p>Die linke Seite ist der positive Überschuss. Für d²/Z⁸ allein wäre die Verbesserung nicht gerechtfertigt.</p>
-<h2>4 · Vom radialen Vergleich zur Ladung</h2>
-<p>Für Z aus der Umordnung von (−y)₊ gilt Z≤1. Der Außenvergleich gibt d²≤B. Wie in V27 verschwindet daher der positive Überschuss für y≥0 und ist monoton in (−y)₊. Hardy–Littlewood auf diesen Überschuss und die umgeordnete Materiedichte sowie Hardy und Pólya–Szegő würden mit M=∫exp(−2y)|f|² und K=∫(|f|*)²/|x|² die folgenden drei Ungleichungen liefern.</p>
+<p>The left-hand side is the positive excess. For d²/Z⁸ alone, the improvement would not be justified.</p>
+<h2>4 · From the radial comparison to the charge</h2>
+<p>For Z obtained from the rearrangement of (−y)₊, we have Z≤1, and the outer comparison gives d²≤B. As in V27, the positive excess therefore vanishes for y≥0 and is monotone in (−y)₊. Hardy–Littlewood applied to this excess and the rearranged matter density, together with Hardy and Pólya–Szegő, would yield the following three inequalities with M=∫exp(−2y)|f|² and K=∫(|f|*)²/|x|².</p>
 <pre><code>m⋆² M ≤ U,   K ≤ 4T,   Jd² ≤ BM + AK.
 </code></pre>
-<p>Genau die Existenz solcher reellen M und K für alle relevanten Profile ist die offene Voraussetzung IntegralControl. Aus ihr folgen in Lean</p>
+<p>Precisely the existence of such real M and K for all relevant profiles is the open assumption IntegralControl. From it, Lean derives</p>
 <pre><code>Jd² ≤ C(T+U),   4J(E⋆−H) ≤ C,   Q⋆ ≤ √C,
 C = max{64ℓ²/(243G²m⋆²), 256ℓ⁴/(729G²)}.
 </code></pre>
 <table>
 <thead>
 <tr>
-<th>Vergleich</th>
-<th style="text-align: right;">Koeffizient von ℓ²/(G²m⋆²)</th>
-<th style="text-align: right;">Koeffizient von ℓ⁴/G²</th>
+<th>Comparison</th>
+<th style="text-align: right;">Coefficient of ℓ²/(G²m⋆²)</th>
+<th style="text-align: right;">Coefficient of ℓ⁴/G²</th>
 </tr>
 </thead>
 <tbody>
@@ -90,31 +90,31 @@ C = max{64ℓ²/(243G²m⋆²), 256ℓ⁴/(729G²)}.
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>V29-Vorschlag</td>
+<td>V29 proposal</td>
 <td style="text-align: right;">64/243</td>
 <td style="text-align: right;">1024/729</td>
 </tr>
 <tr>
-<td>V29 mit positivem Überschuss</td>
+<td>V29 with positive excess</td>
 <td style="text-align: right;">64/243</td>
 <td style="text-align: right;">256/729</td>
 </tr>
 </tbody>
 </table>
-<p>Die beiden letzten Ladungsschranken stimmen überein, falls bereits beim Vorschlag der Massenterm dominiert. Der Faktor vier betrifft ausschließlich den zweiten Koeffizienten vor der Quadratwurzel.</p>
-<h2>5 · Minimierende Folgen</h2>
-<p>Die bereits bewiesene strikte Subadditivität in M1 schließt die Konvergenz der Summe zweier Teilenergien mit festen positiven Teilladungen gegen das gemeinsame Infimum aus. Zudem kann H−m²J auf keiner minimierenden Folge gegen null gehen. Denn Q²/(4J)+m²J≥mQ widerspräche der strikten Bindung. Beide Folgerungen gelten für alle positiven Ladungen.</p>
-<p>Für räumliches Verschwinden braucht man insbesondere die Abschätzung der Gewichtskorrekturen und des Potentials. Für eine räumliche Spaltung muss man die Fehler beim Abschneiden beherrschen. Die zwei Energiesätze allein liefern beides nicht. Die <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v28/README.md">V28-Schranke für J</a> kontrolliert keine punktweisen Feldwerte. Die gleichmäßige untere Schranke für Z, die Kompaktheit nach Translation und die allgemeine Existenz unterhalb des Plateaus sind im V27-Entwurf beschrieben und noch nicht vollständig formalisiert.</p>
-<p>Der letzte Anschluss finite_plateau_of_control hat den unveränderten Schluss FinitePlateauTarget p. Er verlangt IntegralControl und die Existenz von Minimierern für e(Q)&lt;E⋆. Der formale Stand bleibt <strong>8 von 9</strong>.</p>
-<section id="profil"><h2>Wie verändert der Exponent die Kosten?</h2>
-<p>Der Regler zeigt die Faktoren der beiden radialen Integrale. Bei 2/3 ist der quartische Faktor minimal. Der quadratische Faktor wächst weiter mit a.</p>
-<label for="power29">Exponent a in Schritten von 1/300</label>
+<p>The last two charge bounds coincide if the mass term already dominates in the proposal. The factor of four affects solely the second coefficient inside the square root.</p>
+<h2>5 · Minimizing sequences</h2>
+<p>The strict subadditivity already proved in M1 rules out convergence of the sum of two subsystem energies with fixed positive partial charges to the combined infimum. Moreover, H−m²J cannot tend to zero along any minimizing sequence, because Q²/(4J)+m²J≥mQ would contradict strict binding. Both consequences hold for all positive charges.</p>
+<p>Ruling out spatial vanishing requires in particular estimating the weight corrections and the potential; ruling out spatial splitting requires controlling the cutoff errors. These two energy theorems alone supply neither. The <a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v28/README.md">V28 bound on J</a> does not control pointwise field values. The uniform lower bound for Z, compactness up to translation, and general existence below the plateau are described in the V27 draft and are not yet completely formalized.</p>
+<p>The final bridge finite_plateau_of_control has the unchanged conclusion FinitePlateauTarget p. It requires IntegralControl and the existence of minimizers for e(Q)&lt;E⋆. The formal status remains <strong>8 out of 9</strong>.</p>
+<section id="profil"><h2>How does the exponent change the cost?</h2>
+<p>The slider displays the factors of the two radial integrals. At 2/3 the quartic factor is minimal; the quadratic factor continues to grow with a.</p>
+<label for="power29">Exponent a in steps of 1/300</label>
 <input id="power29" style="width:100%" type="range" min="151" max="450" value="200">
-<output id="cost29" for="power29">a = 2/3 · quadratisch 4/9 · quartisch 16/27</output>
-<p><button class="button" type="button" id="opt29">Minimum bei 2/3</button> <button class="button" type="button" id="old29">V27 bei 1</button></p></section>
-<h2 id="lean29">Formale Aussagen und Axiome</h2>
-<p>Öffne einen Satz, um seinen vollständigen Typ und die verwendeten Axiome zu sehen.</p>
-<h3>10 Sätze ohne IntegralControl</h3><details><summary>inner_power_profile_energy</summary><pre>SSZ.V29.inner_power_profile_energy {a r G L z : ℝ} (ha : 1 / 2 &lt; a) (hr : 0 &lt; r) :
+<output id="cost29" for="power29">a = 2/3 · quadratic 4/9 · quartic 16/27</output>
+<p><button class="button" type="button" id="opt29">Minimum at 2/3</button> <button class="button" type="button" id="old29">V27 at 1</button></p></section>
+<h2 id="lean29">Formal statements and axioms</h2>
+<p>Open a theorem to inspect its full type and the axioms used.</p>
+<h3>10 theorems without IntegralControl</h3><details><summary>inner_power_profile_energy</summary><pre>SSZ.V29.inner_power_profile_energy {a r G L z : ℝ} (ha : 1 / 2 &lt; a) (hr : 0 &lt; r) :
   ∫ (_s : ℝ) in 0..r, a ^ 2 / (2 * G) = a ^ 2 * r / (2 * G) ∧
     a ^ 4 * L ^ 2 * z ^ 4 / (2 * G * r ^ (2 * a)) * ∫ (s : ℝ) in 0..r, s ^ (2 * a - 2) =
       a ^ 4 / (2 * a - 1) * (L ^ 2 * z ^ 4 / (2 * G * r))
@@ -149,7 +149,7 @@ C = max{64ℓ²/(243G²m⋆²), 256ℓ⁴/(729G²)}.
   ¬Filter.Tendsto (fun n =&gt; SSZPaper.Korrektur.Plateau.H4 p (u n) - p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p (u n))
       Filter.atTop (nhds 0)
 &#x27;SSZ.V29.no_free_limit&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
-<h3>5 Sätze mit IntegralControl</h3><details><summary>improved_mixed_hardy_bound</summary><pre>SSZ.V29.improved_mixed_hardy_bound (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+<h3>5 theorems with IntegralControl</h3><details><summary>improved_mixed_hardy_bound</summary><pre>SSZ.V29.improved_mixed_hardy_bound (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
   (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (hd : 0 &lt; SSZ.V29.distance p u) :
   SSZPaper.Korrektur.Plateau.J4 p u * SSZ.V29.distance p u ^ 2 ≤
     SSZ.V29.C p * (SSZPaper.Korrektur.Analytic.matterT (↑u).1 + SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2)
@@ -166,7 +166,7 @@ C = max{64ℓ²/(243G²m⋆²), 256ℓ⁴/(729G²)}.
         ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u) :
   SSZPaper.Korrektur.Plateau.FinitePlateauTarget p
 &#x27;SSZ.V29.finite_plateau_of_control&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
-<p><a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/README.md">Beweisstand 7101dddbd979</a></p></article></div></main><footer class="footer"><div class="footer-inner">
+<p><a href="https://github.com/error-wtf/beweise/blob/7101dddbd979778bbfe76b98af3494209c615122/docs/ssz-v29/README.md">Proof snapshot 7101dddbd979</a></p></article></div></main><footer class="footer"><div class="footer-inner">
   <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
   <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
   <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>

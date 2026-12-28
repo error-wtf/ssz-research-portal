@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V31 · Plateauenergie und gravitativer Grenzzustand</title><meta name="description" content="SSZ V31: In Lean bewiesen ist die universelle Skalierung E⋆=(ℓ/G)𝒦 für alle Parametersätze des korrigierten M1-Modells, dazu exakte Plateau-Charakterisierung, radiale Energieschranke und konditionales Fernfeld; 52 Sätze mit Typen und Axiomen.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V31 · Plateau Energy and Gravitational Limiting State</title><meta name="description" content="SSZ V31: Proven in Lean is the universal scaling E⋆=(ℓ/G)𝒦 for all parameter sets of the corrected M1 model, together with the exact plateau characterization, radial energy bound, and conditional far field; 52 theorems with types and axioms.">
 <link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
 <link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
 <script defer src="assets/js/site.js?v=20261222.3"></script>
@@ -28,47 +28,47 @@
   </div>
 </nav>
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
-<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean-Sätze</a></p>
-<nav aria-label="Kapitel"><strong>Übersicht</strong> · <a href="ssz-v31-kapazitaet.html">Kapazität</a> · <a href="ssz-v31-intervall.html">Energieintervall</a> · <a href="ssz-v31-virial.html">Virial und Fluss</a> · <a href="ssz-v31-fernfeld.html">Fernfeld</a></nav><h1>SSZ V31 · Plateauenergie und gravitativer Grenzzustand</h1>
-<p>Carmen Casu und Lino Casu sind die menschlichen Ideengeber. KI diente der Forschungs- und Formalisierungsassistenz. Diese Fortsetzung des als V30 eingereichten Kapazitätsentwurfs erhält eine eigene Nummer, damit die <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v30/README.md">veröffentlichte V30 zur lokalen Masse</a> erhalten bleibt.</p>
-<p><strong>Für die tatsächlichen korrigierten M1-Profile ist in Lean bewiesen</strong>, dass eine einzige positive Konstante 𝒦 für sämtliche erlaubten Parametersätze existiert und E⋆=(ℓ/G)𝒦 gilt. Die Materieparameter m, λ und b verändern diesen Wert bei festen G und ℓ nicht. Hierfür wird kein radialer Minimierer angenommen.</p>
+<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean theorems</a></p>
+<nav aria-label="Chapters"><strong>Overview</strong> · <a href="ssz-v31-kapazitaet.html">Capacity</a> · <a href="ssz-v31-intervall.html">Energy Interval</a> · <a href="ssz-v31-virial.html">Virial and Flux</a> · <a href="ssz-v31-fernfeld.html">Far Field</a></nav><h1>SSZ V31 · Plateau Energy and Gravitational Limiting State</h1>
+<p>Carmen Casu and Lino Casu are the human originators. AI served as research and formalization assistance. This continuation of the capacity draft originally submitted as V30 receives its own number so that the <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v30/README.md">published V30 on local mass</a> remains preserved.</p>
+<p><strong>Proven in Lean for the actual corrected M1 profiles</strong> is that a single positive constant 𝒦 exists for all admissible parameter sets and satisfies E⋆=(ℓ/G)𝒦. The matter parameters m, λ, and b do not change this value for fixed G and ℓ. No radial minimizer is assumed for this result.</p>
 <table>
 <thead>
 <tr>
-<th>Teil</th>
-<th>Formaler Stand</th>
+<th>Part</th>
+<th>Formal status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="ssz-v31-kapazitaet.html">Kapazität und Recovery</a></td>
-<td>Exakte Charakterisierung über Materiequotienten. Der Übergang zum radialen Minimum ist analytischer Entwurf.</td>
+<td><a href="ssz-v31-kapazitaet.html">Capacity and recovery</a></td>
+<td>Exact characterization via matter quotients. The passage to the radial minimum is an analytic draft.</td>
 </tr>
 <tr>
-<td><a href="ssz-v31-intervall.html">Energieintervall</a></td>
-<td>Untere Schranke für jedes zulässige Radialfeld. Obere Vergleichsrechnung mit exaktem Außenintegral.</td>
+<td><a href="ssz-v31-intervall.html">Energy interval</a></td>
+<td>Lower bound for every admissible radial field. Upper comparison calculation with exact exterior integral.</td>
 </tr>
 <tr>
-<td><a href="ssz-v31-virial.html">Virialsatz und Fluss</a></td>
-<td>Dilatation für schwache M1-Profile. Balance am Skalenminimum. Die klassische Feldgleichung bleibt Voraussetzung.</td>
+<td><a href="ssz-v31-virial.html">Virial theorem and flux</a></td>
+<td>Dilation for weak M1 profiles. Balance at the scaling minimum. The classical field equation remains an assumption.</td>
 </tr>
 <tr>
-<td><a href="ssz-v31-fernfeld.html">Fernfeld</a></td>
-<td>Randwert, Flussgrenze und Restordnung aus angegebenen Feldhypothesen.</td>
+<td><a href="ssz-v31-fernfeld.html">Far field</a></td>
+<td>Boundary value, flux limit, and remainder order from stated field hypotheses.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/REVIEW.md">Prüfprotokoll</a></td>
-<td>52 Deklarationen mit <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/lean.txt">Lean-Typen und Axiomen</a>, <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/nanoda.txt">Nanoda</a> und <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/SOURCES.txt">Importgraph als Quellenliste</a>.</td>
+<td><a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/REVIEW.md">Verification log</a></td>
+<td>52 declarations with <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/lean.txt">Lean types and axioms</a>, <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/nanoda.txt">Nanoda</a>, and <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/SOURCES.txt">import graph as source list</a>.</td>
 </tr>
 </tbody>
 </table>
-<h2>Die verbleibende T09-Frage</h2>
-<p>Für ein zulässiges Profil u seien W die reine Feldenergie und δ der Quotient der linear majorisierten Materieenergie durch J. Der Satz <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Criterion.lean">saturation_iff_barrier</a> beweist die folgende Äquivalenz.</p>
-<pre><code>e(Q)=E⋆ für mindestens ein endliches Q&gt;0
-⇔ es gibt B&gt;0 mit E⋆−W(u) ≤ B√δ(u) für jedes u.
+<h2>The remaining T09 question</h2>
+<p>For an admissible profile u, let W be the pure field energy and δ the quotient of the linearly majorized matter energy by J. The theorem <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Criterion.lean">saturation_iff_barrier</a> proves the following equivalence.</p>
+<pre><code>e(Q)=E⋆ for at least one finite Q&gt;0
+⇔ there exists B&gt;0 with E⋆−W(u) ≤ B√δ(u) for every u.
 </code></pre>
-<p>Die Vorwärtsrichtung folgt direkt aus der Recovery. Rückwärts ergibt die Potentialuntergrenze U≥m⋆²∫exp(−2y)ρ die Abschätzung T+U₀≤(1+m²/m⋆²)(T+U). Für d=E⋆−W&gt;0 folgt Jd²≤B²(1+m²/m⋆²)(T+U). Quadratische Ergänzung und das bestehende Defizitkriterium liefern die Sättigung.</p>
-<p>Die Charakterisierung des Grenzwertes allein liefert keine solche quantitative Rate. Auch der <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v29/README.md">V29-Vergleich</a> verlangt weiterhin IntegralControl. Für das korrigierte FinitePlateauTarget fehlen die unbedingte Sättigung und die allgemeine Existenz von Minimierern für e(Q)&lt;E⋆. Die Bilanz bleibt bei <strong>acht von neun</strong>. M0 und seine Widerlegungen bleiben unverändert.</p><h2 id="lean31">52 Lean-Sätze und Axiome</h2><p>Öffne einen Namen für den vollständigen Typ mit allen Voraussetzungen.</p><details><summary>outer_exact</summary><pre>SSZ.V31.outer_exact : ∫ (t : ℝ) in 0..1, t ^ 4 * Real.exp (-t) = 24 - 65 / Real.exp 1
+<p>The forward direction follows directly from recovery. Conversely, the potential lower bound U≥m⋆²∫exp(−2y)ρ yields T+U₀≤(1+m²/m⋆²)(T+U). For d=E⋆−W&gt;0 it follows that Jd²≤B²(1+m²/m⋆²)(T+U). Completing the square and the existing deficit criterion give saturation.</p>
+<p>The characterization of the limiting value alone does not yield such a quantitative rate. The <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v29/README.md">V29 comparison</a> also still requires IntegralControl. For the corrected FinitePlateauTarget, unconditional saturation and general existence of minimizers for e(Q)&lt;E⋆ remain open. The tally stays at <strong>eight out of nine</strong>. M0 and its refutations remain unchanged.</p><h2 id="lean31">52 Lean theorems and axioms</h2><p>Open a name to inspect its full type and all assumptions.</p><details><summary>outer_exact</summary><pre>SSZ.V31.outer_exact : ∫ (t : ℝ) in 0..1, t ^ 4 * Real.exp (-t) = 24 - 65 / Real.exp 1
 &#x27;SSZ.V31.outer_exact&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>trial_bounds</summary><pre>SSZ.V31.trial_bounds : 0 &lt; SSZ.V31.trial ∧ SSZ.V31.trial &lt; 16 / (27 * Real.exp 1) + 1 / 80
 &#x27;SSZ.V31.trial_bounds&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>trial_radius</summary><pre>SSZ.V31.trial_radius {A B : ℝ} (ha : 0 &lt; A) (hb : 0 &lt; B) :
   have r := √B / √A;
@@ -211,7 +211,7 @@
 &#x27;SSZ.V31.universal_scaling&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details><details><summary>universal_constant</summary><pre>SSZ.V31.universal_constant :
   ∃ K, 0 &lt; K ∧ ∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZ.M1.asymptoticPlateau p = p.ell / p.G * K
 &#x27;SSZ.V31.universal_constant&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
-<p>Carmen Casu und Lino Casu · KI-Assistenz · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Beweisstand f3427916a17c</a></p>
+<p>Carmen Casu and Lino Casu · AI assistance · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Proof snapshot f3427916a17c</a></p>
 </article></div></main><footer class="footer"><div class="footer-inner">
   <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
   <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>

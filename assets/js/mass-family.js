@@ -11,18 +11,18 @@
       item.textContent = text;
       output.append(item);
     }
-    line(+L ? 'M / M★ ≈ ' + (2.7124744254 / Number(L)).toFixed(4) : 'Grenzmodell L = 0');
-    for (const [label, value] of [['Lichtbahn', light], ['Marginale Bahn', marginal]]) {
-      line(label + (value === '—' ? ' im Suchbereich nicht gefunden' : ' · R / μ = ' + value));
+    line(+L ? 'M / M★ ≈ ' + (2.7124744254 / Number(L)).toFixed(4) : 'Limiting model L = 0');
+    for (const [label, value] of [['Photon orbit', light], ['Marginal orbit', marginal]]) {
+      line(label + (value === '—' ? ' not found in search range' : ' · R / μ = ' + value));
       if (value === '—') continue;
       const bar = document.createElement('meter');
       bar.max = 7;
       bar.value = Number(value);
-      bar.setAttribute('aria-label', label + ' in Einheiten von μ');
+      bar.setAttribute('aria-label', label + ' in units of μ');
       bar.style.cssText = 'width:100%;height:1.6rem';
       output.append(bar);
     }
-    if (light !== '—') line('Stoßparameter / μ = ' + impact + ' · Λ / Ω = ' + ratio);
+    if (light !== '—') line('Impact parameter / μ = ' + impact + ' · Λ / Ω = ' + ratio);
   }
   select.addEventListener('change', showCase);
   showCase();

@@ -84,12 +84,12 @@
 
   const VIEWS = [
     {
-      id: 'kernel', label: '1. Kern K_H',
-      title: '1. Periodischer Grundkern k(x) & gekoppelter Möbius-Kern K_H(u)',
-      explain: 'Exakte Zerlegung K_H(u) = M(H)u/2 − A_H u²/2 + ∑_{n≤u} c_H(n)(u−n). Die Sprünge von K_H′ kodieren exakt die abgeschnittene Dirichlet-Faltung c_H(n).',
+      id: 'kernel', label: '1. Kernel K_H',
+      title: '1. Periodic base kernel k(x) & coupled Möbius kernel K_H(u)',
+      explain: 'Exact decomposition K_H(u) = M(H)u/2 − A_H u²/2 + ∑_{n≤u} c_H(n)(u−n). The jumps of K_H′ encode the truncated Dirichlet convolution c_H(n) exactly.',
       link: 'proofs/green-v7-kh_eq_pos_parts.html',
-      controls: [{ id: 'H', label: 'Abschneideparameter H', min: 2, max: 32, step: 1, val: 12 }],
-      legend: ['K_H(u)', 'K_H′(u) (skaliert)', '−A_H·u²/2 (Hintergrund)'],
+      controls: [{ id: 'H', label: 'Cutoff parameter H', min: 2, max: 32, step: 1, val: 12 }],
+      legend: ['K_H(u)', 'K_H′(u) (scaled)', '−A_H·u²/2 (background)'],
       xMin: 0, xMax: 24, xLabel: 'u',
       eval(x, c) {
         const H = Math.round(c.H);
@@ -101,11 +101,11 @@
       },
     },
     {
-      id: 'seam', label: '2. Möbius-Naht',
-      title: '2. Exakte Möbius-Naht c_H(n) = 0 (2≤n≤H), −μ(n) (H<n<2H+2)',
-      explain: 'Für alle n zwischen 2 und H verschwinden sämtliche Sprungkoeffizienten exakt. Hinter der Naht (H < n < 2H + 2) treten die ursprünglichen Möbius-Vorzeichen mit umgekehrtem Vorzeichen hervor.',
+      id: 'seam', label: '2. Möbius seam',
+      title: '2. Exact Möbius seam c_H(n) = 0 (2≤n≤H), −μ(n) (H<n<2H+2)',
+      explain: 'For all n between 2 and H, every jump coefficient vanishes identically. Beyond the seam (H < n < 2H + 2), the original Möbius signs emerge negated.',
       link: 'proofs/green-v7-ch_three_regimes.html',
-      controls: [{ id: 'H', label: 'Nahtparameter H', min: 8, max: 40, step: 1, val: 20 }],
+      controls: [{ id: 'H', label: 'Seam parameter H', min: 8, max: 40, step: 1, val: 20 }],
       legend: ['c_H(n)', '−μ(n)'],
       bars: true,
       xMin: 1, xMax: 48, xLabel: 'n',
@@ -117,16 +117,16 @@
       },
       summary(c) {
         const H = Math.round(c.H);
-        return `H = ${H}\nc_H(1) = ${cH(H, 1)}\nNull auf [2..${H}]: JA\nc_H(n) = −μ(n) auf [${H + 1}..${2 * H + 1}]: JA\nErste Abweichung: n = ${2 * H + 2}`;
+        return `H = ${H}\nc_H(1) = ${cH(H, 1)}\nZero on [2..${H}]: YES\nc_H(n) = −μ(n) on [${H + 1}..${2 * H + 1}]: YES\nFirst deviation: n = ${2 * H + 2}`;
       },
     },
     {
-      id: 'a11', label: '3. A11-Fenster',
-      title: '3. Logarithmische A11-Auslöschung & Potenzial-Randdarstellung J_H',
-      explain: 'Wegen B/A = C/B = 5/4 verschwindet das Haar-Integral ∫ W_*(y)/y dy = 0 exakt — die konstante Hintergrundkrümmung −A_H fällt vollständig heraus.',
+      id: 'a11', label: '3. A11 window',
+      title: '3. Logarithmic A11 cancellation & potential boundary representation J_H',
+      explain: 'Because B/A = C/B = 5/4, the Haar integral ∫ W_*(y)/y dy = 0 vanishes identically — the constant background curvature −A_H cancels out completely.',
       link: 'proofs/green-v7-elemt_eq_potential_boundary_integral.html',
-      controls: [{ id: 'X', label: 'Fensterposition X', min: 20, max: 120, step: 1, val: 50 }],
-      legend: ['W_*(u/X)', 'K_{⌊X⌋}′(u)/√X', 'Nulllinie'],
+      controls: [{ id: 'X', label: 'Window position X', min: 20, max: 120, step: 1, val: 50 }],
+      legend: ['W_*(u/X)', 'K_{⌊X⌋}′(u)/√X', 'Zero line'],
       xMin: 1.0, xMax: 2.05, xLabel: 'u / X',
       eval(x, c) {
         const X = Math.round(c.X);
@@ -139,16 +139,16 @@
         let t = 0;
         for (let n = nA; n < nB; n++) t += MU[n] / n;
         for (let n = nB; n < nC; n++) t -= MU[n] / n;
-        return `X = ${X} (H = ${X})\nA·X = ${fmt(1.2 * X)}, B·X = ${fmt(1.5 * X)}, C·X = ${fmt(1.875 * X)}\nHaar-Moment = 0 (exakt)\nT_*(X) = ${fmt(t, 6)}\n|T_*(X)−T_*(⌊X⌋)| ≤ ${fmt(8 / X)}`;
+        return `X = ${X} (H = ${X})\nA·X = ${fmt(1.2 * X)}, B·X = ${fmt(1.5 * X)}, C·X = ${fmt(1.875 * X)}\nHaar moment = 0 (exact)\nT_*(X) = ${fmt(t, 6)}\n|T_*(X)−T_*(⌊X⌋)| ≤ ${fmt(8 / X)}`;
       },
     },
     {
-      id: 'channels', label: '4. Primzahlkanäle',
-      title: '4. Dyadische Paarung & Primzahlkanäle D_p(x) = k(px) − p·k(x) ≤ 0',
-      explain: 'Für jede Primzahl (sogar jede natürliche Zahl p ≥ 2) ist D_p(x) ≤ 0 überall. Im gekoppelten Kern bleibt jedoch der Vorzeichenfaktor μ(d) erhalten.',
+      id: 'channels', label: '4. Prime channels',
+      title: '4. Dyadic pairing & prime channels D_p(x) = k(px) − p·k(x) ≤ 0',
+      explain: 'For every prime (in fact every integer p ≥ 2), D_p(x) ≤ 0 everywhere. In the coupled kernel, however, the Möbius sign factor μ(d) remains.',
       link: 'proofs/green-v7-dp_nonpos.html',
-      controls: [{ id: 'p', label: 'Primzahl p', min: 2, max: 7, step: 1, val: 2 }],
-      legend: ['D_p(x) = k(px)−p·k(x)', '−dist(x,ℤ)²', 'Nulllinie'],
+      controls: [{ id: 'p', label: 'Prime p', min: 2, max: 7, step: 1, val: 2 }],
+      legend: ['D_p(x) = k(px)−p·k(x)', '−dist(x,ℤ)²', 'Zero line'],
       xMin: 0, xMax: 1, xLabel: 'x',
       eval(x, c) {
         const p = Math.round(c.p);
@@ -161,16 +161,16 @@
           const v = kCore(p * i / 200) - p * kCore(i / 200);
           mx = Math.max(mx, v); mn = Math.min(mn, v);
         }
-        return `p = ${p}\nmax D_p(x) = ${fmt(mx)} (≤ 0)\nmin D_p(x) = ${fmt(mn)}\nFür p=2: exakt −dist(x,ℤ)²`;
+        return `p = ${p}\nmax D_p(x) = ${fmt(mx)} (≤ 0)\nmin D_p(x) = ${fmt(mn)}\nFor p=2: exact −dist(x,ℤ)²`;
       },
     },
     {
       id: 'gcd', label: '5. GCD & RMS',
-      title: '5. Exakte GCD-Korrelation & Jordan-J₂-Gram-Faktorisierung',
-      explain: 'Über die kleinste gemeinsame Periode gilt exakt L⁻¹∫ k′(u/d)k′(u/e) du = ggT(d,e)²/(12de). Die Gram-Faktorisierung liefert RMS(K_H′) = Θ(√H).',
+      title: '5. Exact GCD correlation & Jordan-J₂ Gram factorization',
+      explain: 'Over the least common period, L⁻¹∫ k′(u/d)k′(u/e) du = gcd(d,e)²/(12de) holds identically. The Gram factorization yields RMS(K_H′) = Θ(√H).',
       link: 'proofs/green-v7-gcd_gram_factorization.html',
-      controls: [{ id: 'H', label: 'Maximaler Nenner H', min: 5, max: 80, step: 5, val: 40 }],
-      legend: ['RMS(K_H′) / √H (exakt)', 'Einzelterm-Untergrenze / √H'],
+      controls: [{ id: 'H', label: 'Maximum denominator H', min: 5, max: 80, step: 5, val: 40 }],
+      legend: ['RMS(K_H′) / √H (exact)', 'Single-term lower bound / √H'],
       xMin: 5, xMax: 80, xLabel: 'H',
       eval(x) {
         const data = (window.AC_DATA && window.AC_DATA.rms_and_gram) || [];
@@ -184,16 +184,16 @@
         const data = (window.AC_DATA && window.AC_DATA.rms_and_gram) || [];
         const row = data.find((r) => r.H === H) || data[data.length - 1];
         const nl = (window.AC_DATA && window.AC_DATA.non_localization) || {};
-        return `H = ${row ? row.H : H}\n⟨|K_H′|²⟩ = ${row ? fmt(row.mean_sq_KH_deriv, 5) : '—'}\nRMS / √H = ${row ? fmt(row.rms_over_sqrt_H, 5) : '—'}\nH=100 Untergrenze: ${fmt(nl.single_term_lower_bound || 2.227, 5)}\nQuadratfrei in (50,100]: ${nl.sqfree_count_in_half_to_H || 30}`;
+        return `H = ${row ? row.H : H}\n⟨|K_H′|²⟩ = ${row ? fmt(row.mean_sq_KH_deriv, 5) : '—'}\nRMS / √H = ${row ? fmt(row.rms_over_sqrt_H, 5) : '—'}\nH=100 lower bound: ${fmt(nl.single_term_lower_bound || 2.227, 5)}\nSquarefree in (50,100]: ${nl.sqfree_count_in_half_to_H || 30}`;
       },
     },
     {
-      id: 'centered', label: '6. Zentriertes Restglied',
-      title: '6. Periodische Stammfunktion P(x) & O(H/X)-Gewinnfaktor',
-      explain: 'Mit P′(x) = k(x) − 1/12 und |P(x)| ≤ 1/48 gewinnt der oszillierende Restterm modulo dem expliziten Mittelwertterm einen Faktor O(H/X) für X ≫ H.',
+      id: 'centered', label: '6. Centered remainder',
+      title: '6. Periodic primitive P(x) & O(H/X) gain factor',
+      explain: 'With P′(x) = k(x) − 1/12 and |P(x)| ≤ 1/48, the oscillating remainder term modulo the explicit mean term gains a factor of O(H/X) for X ≫ H.',
       link: 'proofs/green-v7-centered_coupled_rem_bound.html',
-      controls: [{ id: 'X', label: 'Abschneidewert X (bei H=10)', min: 20, max: 160, step: 10, val: 80 }],
-      legend: ['log₁₀(naiv)', 'log₁₀(zentriert)', 'log₁₀(Gewinn)'],
+      controls: [{ id: 'X', label: 'Cutoff X (at H=10)', min: 20, max: 160, step: 10, val: 80 }],
+      legend: ['log₁₀(naive)', 'log₁₀(centered)', 'log₁₀(gain)'],
       xMin: 20, xMax: 160, xLabel: 'X',
       eval(x) {
         const H = 10, sig = 0.75;
@@ -205,16 +205,16 @@
         const X = c.X, H = 10, sig = 0.75;
         const naive = (H * (H + 1)) / (16 * (sig + 1) * Math.pow(X, sig + 1));
         const imp = Math.pow(H, 3) / (48 * Math.pow(X, sig + 2)) * (1 + Math.hypot(sig + 2, 14.134725) / (sig + 2));
-        return `H = 10, X = ${X}, s = 0.75 + 14.135i\n|P| ≤ 1/48 ≈ 0.02083 (max ≈ 0.00802)\nnaiv = ${fmt(naive)}\nzentriert = ${fmt(imp)}\nGewinnfaktor = ${fmt(naive / imp, 4)}×`;
+        return `H = 10, X = ${X}, s = 0.75 + 14.135i\n|P| ≤ 1/48 ≈ 0.02083 (max ≈ 0.00802)\nnaive = ${fmt(naive)}\ncentered = ${fmt(imp)}\ngain factor = ${fmt(naive / imp, 4)}×`;
       },
     },
     {
-      id: 'smooth', label: '7. B-Spline & Mellin',
-      title: '7. Kubischer B-Spline & nullstellenfreies Mellin-Fenster W(s)',
-      explain: 'Träger [1.342, 1.677] liegt strikt in (6/5, 15/8). Beide Momente ∫w = 0 und ∫vw = 0 verschwinden exakt; W(s) ≠ 0 gilt überall auf 0 < Re s < 1.',
+      id: 'smooth', label: '7. B-spline & Mellin',
+      title: '7. Cubic B-spline & zero-free Mellin window W(s)',
+      explain: 'Support [1.342, 1.677] lies strictly inside (6/5, 15/8). Both moments ∫w = 0 and ∫vw = 0 vanish identically; W(s) ≠ 0 holds everywhere on 0 < Re s < 1.',
       link: 'proofs/green-v7-mellinw_ne_zero.html',
       controls: [{ id: 'sig', label: 'Re(s)', min: 0.51, max: 0.99, step: 0.02, val: 0.75 }],
-      legend: ['log₁₀ |W(σ + it)|', 'B-Spline (Referenz)'],
+      legend: ['log₁₀ |W(σ + it)|', 'B-spline (reference)'],
       xMin: 1, xMax: 35, xLabel: 'Im(s) = t',
       eval(t, c) {
         const sig = c.sig, d = Math.log(1.25) / 8;
@@ -232,16 +232,16 @@
         const er = Math.exp(zr), em = Math.exp(-zr);
         const sincAbs = Math.hypot(0.5 * (er - em) * Math.cos(zi), 0.5 * (er + em) * Math.sin(zi)) / Math.hypot(zr, zi);
         const wAbs = Math.hypot(sig, t) * Math.hypot(sig - 1, t) * Math.pow(1.5, sig - 1) * Math.pow(sincAbs, 4);
-        return `σ = ${fmt(sig, 3)}, t = γ₁ ≈ 14.135\n|W(s)| = ${fmt(wAbs, 5)} > 0\nTräger ⊂ [1.3416, 1.6771] ⊂ (1.2, 1.875)\n∫ w = 0, ∫ v·w = 0 (exakt)`;
+        return `σ = ${fmt(sig, 3)}, t = γ₁ ≈ 14.135\n|W(s)| = ${fmt(wAbs, 5)} > 0\nsupport ⊂ [1.3416, 1.6771] ⊂ (1.2, 1.875)\n∫ w = 0, ∫ v·w = 0 (exact)`;
       },
     },
     {
-      id: 'theta', label: '8. Theta-Inversion',
-      title: '8. Direkte Theta-Möbius-Inversion h(t) = ∑ μ(d)d^{−1/2} θ_R(t+log d)',
-      explain: 'Vollständige arithmetische Inversion der unendlichen Riemann-Theta-Reihe. Die Fourier-Transformierte ĥ(α) ist durch die Gamma-Formel auf 1/2 < Re s < 1 strikt nullstellenfrei.',
+      id: 'theta', label: '8. Theta inversion',
+      title: '8. Direct theta-Möbius inversion h(t) = ∑ μ(d)d^{−1/2} θ_R(t+log d)',
+      explain: 'Full arithmetic inversion of the infinite Riemann theta series. By the Gamma formula, the Fourier transform ĥ(α) is strictly zero-free on 1/2 < Re s < 1.',
       link: 'proofs/green-v7-hgen_eq_moebius_thetar.html',
-      controls: [{ id: 'H', label: 'Abschneideparameter H', min: 1, max: 20, step: 1, val: 6 }],
-      legend: ['h(t) (exakt)', 'h_H(t) (Teilsumme)', 'Defekt r_H(t)'],
+      controls: [{ id: 'H', label: 'Cutoff parameter H', min: 1, max: 20, step: 1, val: 6 }],
+      legend: ['h(t) (exact)', 'h_H(t) (partial sum)', 'Defect r_H(t)'],
       xMin: -2.0, xMax: 0.9, xLabel: 't',
       eval(t, c) {
         const H = Math.round(c.H);
@@ -254,7 +254,7 @@
         const h0 = hGen(0);
         let hH0 = 0;
         for (let d = 1; d <= H; d++) hH0 += MU[d] * thetaR(Math.log(d), 10) / Math.sqrt(d);
-        return `H = ${H}\nh(0) = ${fmt(h0, 6)}\nh_H(0) = ${fmt(hH0, 6)}\n|r_H(0)| = ${fmt(Math.abs(h0 - hH0), 3)}\nZentrale Boundary-Layer-Auslöschung: OFFEN`;
+        return `H = ${H}\nh(0) = ${fmt(h0, 6)}\nh_H(0) = ${fmt(hH0, 6)}\n|r_H(0)| = ${fmt(Math.abs(h0 - hH0), 3)}\nCentral boundary-layer cancellation: OPEN`;
       },
     },
   ];
@@ -293,7 +293,7 @@
       svg.appendChild(svgEl('line', { x1: padL, x2: padL, y1: padT, y2: H - padB, stroke: ink(), 'stroke-width': 1.2 }));
       const Hc = Math.round(state.H);
       svg.appendChild(svgEl('line', { x1: sx(Hc), x2: sx(Hc), y1: padT, y2: H - padB, stroke: p[1], 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }));
-      svg.appendChild(svgEl('text', { x: sx(Hc) + 4, y: padT + 12, fill: p[1], 'font-size': 10 }, `Naht H=${Hc}`));
+      svg.appendChild(svgEl('text', { x: sx(Hc) + 4, y: padT + 12, fill: p[1], 'font-size': 10 }, `Seam H=${Hc}`));
       const bw = Math.max(2, iw / pts.length * 0.65);
       pts.forEach(([n, v1, v2]) => {
         const y1 = Math.min(sy(0), sy(v1)), h1 = Math.abs(sy(v1) - sy(0));

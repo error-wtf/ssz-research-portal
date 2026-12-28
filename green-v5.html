@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Erweitertes Green-No-Go-Theorem in Lean 4, Rouché-Vielfachheit-1, Trapez-Fortsetzung, Möbius-Vorkonditionierung und θ_R-Dichotomie.">
-<title>Green-Labor · Revision 5 · SSZ</title>
+<meta name="description" content="Extended Green no-go theorem in Lean 4, Rouché multiplicity 1, trapezoidal continuation, Möbius preconditioning, and θ_R dichotomy.">
+<title>Green Lab · Revision 5 · SSZ</title>
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/site.css?v=20261226.4">
 <link rel="stylesheet" href="assets/css/green-v4.css">
@@ -14,48 +14,48 @@
 <script defer src="assets/js/green-v5.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Zum Inhalt</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 5</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="index.html">Overview</a><a href="proofs.html">Proofs</a><a href="theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="evidence.html">Evidence</a><a href="reproducibility.html">Reproduce</a><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a><a href="green-v4.html">Green-Labor V4</a><a href="green-v5.html">Green-Labor V5</a><a href="green-v6.html">Green-Labor V6</a></div></details><a href="strong-field.html">Strong field</a><a href="tests.html">Tests</a><a href="repositories.html">Repositories</a><a href="glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav>
+<a class="skip-link" href="#main">Skip to content</a><nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>GREEN · REVISION 5</small></span></a><button class="nav-button menu-toggle" aria-expanded="false">Menu</button><div class="nav-links"><a href="index.html">Overview</a><a href="proofs.html">Proofs</a><a href="theory.html">Theory</a><details class="nav-group"><summary>Research</summary><div class="nav-submenu"><a href="evidence.html">Evidence</a><a href="reproducibility.html">Reproduce</a><a href="rh-proof-candidate.html">Riemann-Zeta candidate</a><a href="green-v4.html">Green Lab V4</a><a href="green-v5.html">Green Lab V5</a><a href="green-v6.html">Green Lab V6</a></div></details><a href="strong-field.html">Strong field</a><a href="tests.html">Tests</a><a href="repositories.html">Repositories</a><a href="glossary.html">Glossary</a><button class="nav-button" data-theme-toggle>◐ Theme</button></div></div></nav>
 <main id="main" class="page">
-<p class="notice"><a href="sektoren.html">B11–B13 · Primfaktorsektoren und signierte Momente</a> · 58 Lean-Theoreme · <a href="sektoren.html#register">Register und Prüfbelege</a> · RH offen</p>
+<p class="notice"><a href="sektoren.html">B11–B13 · Prime-factor sectors and signed moments</a> · 58 Lean theorems · <a href="sektoren.html#register">Register and audit evidence</a> · RH open</p>
 <div class="gv">
-<span class="eyebrow">Analytische Zahlentheorie · Revision 5 · 26.12.2026</span>
-<h1>Green-No-Go &amp; Arithmetische Trennung</h1>
-<p class="lead">Vollständige Lean-4-Formalisierung des erweiterten No-Go-Theorems (inkl. doppelt exponentiellem Abfall, Bernstein-Zertifikat für A=10, L=1, Rouché-Vielfachheit-1 und reeller Laguerre-Verletzung) sowie unbedingte Trapez-Fortsetzung, Möbius-Vorkonditionierung und vollständige θ<sub>R</sub>-Dichotomie.</p>
+<span class="eyebrow">Analytic Number Theory · Revision 5 · 26.12.2026</span>
+<h1>Green No-Go &amp; Arithmetic Separation</h1>
+<p class="lead">Complete Lean 4 formalization of the extended no-go theorem (including doubly exponential decay, Bernstein certificate for A=10, L=1, Rouché multiplicity 1, and real Laguerre violation) as well as unconditional trapezoidal continuation, Möbius preconditioning, and the complete θ<sub>R</sub> dichotomy.</p>
 <div class="gv5-hero-badges">
-  <span class="gv5-badge ok">Lean 4.35.0-rc4 · 4.121 Zeilen · 0 sorry</span>
-  <span class="gv5-badge ok">65 Theoreme · nur Standardaxiome</span>
-  <span class="gv5-badge ok">verify.sh &amp; certificate_v5.json byte-identisch</span>
-  <span class="gv5-badge open">RH / Mertens / T_* / A11-DIRECT: OFFEN</span>
+  <span class="gv5-badge ok">Lean 4.35.0-rc4 · 4,121 lines · 0 sorry</span>
+  <span class="gv5-badge ok">65 theorems · standard axioms only</span>
+  <span class="gv5-badge ok">verify.sh &amp; certificate_v5.json byte-identical</span>
+  <span class="gv5-badge open">RH / Mertens / T_* / A11-DIRECT: OPEN</span>
 </div>
-<div class="callout warning"><strong>Strikte Integritätsgrenze:</strong> Revision 5 beweist <strong>nicht</strong> die Riemannsche Vermutung oder RH-äquivalente Fehlerabschätzungen (<code>T_*(X) ≥ −C_ε X<sup>−1/2+ε</sup></code>, Mertens-Schranken). Der <strong>klassische Primzahlsatz (PNT)</strong> ist bereits klassisch bewiesen; offen bleiben hier gegebenenfalls die eigene formale Herleitung sowie der gleichmäßige arithmetische Producer (<code>elemT</code> / <code>A11-DIRECT</code>). Die Gleichheit E₋ = E₊ erzeugt keinen Widerspruch. <a href="green-v4.html">Revision 4 (GreenV4.lean)</a> bleibt unverändert erhalten.</div>
+<div class="callout warning"><strong>Strict integrity boundary:</strong> Revision 5 does <strong>not</strong> prove the Riemann Hypothesis or RH-equivalent error bounds (<code>T_*(X) ≥ −C_ε X<sup>−1/2+ε</sup></code>, Mertens bounds). The <strong>classical prime number theorem (PNT)</strong> is already classically proved; what remains open here, as applicable, is its own formal derivation as well as the uniform arithmetic producer (<code>elemT</code> / <code>A11-DIRECT</code>). The equality E₋ = E₊ produces no contradiction. <a href="green-v4.html">Revision 4 (GreenV4.lean)</a> remains preserved unchanged.</div>
 
 <div class="gv5-kpis">
-  <div class="gv5-kpi"><strong>6 + 1</strong><span>Lean-Module + CheckV5.lean</span></div>
-  <div class="gv5-kpi"><strong>65 / 300</strong><span>Auditierte Theoreme / DEPS</span></div>
-  <div class="gv5-kpi"><strong>56 / 56</strong><span>Positive Bernstein-Koeffizienten</span></div>
-  <div class="gv5-kpi"><strong>+1.6296</strong><span>Min. Marge bei N = 32 (20 Boxen)</span></div>
-  <div class="gv5-kpi"><strong>4 / 4</strong><span>Möbius-Flips H=1 FAIL → H=8 PASS</span></div>
+  <div class="gv5-kpi"><strong>6 + 1</strong><span>Lean modules + CheckV5.lean</span></div>
+  <div class="gv5-kpi"><strong>65 / 300</strong><span>Audited theorems / DEPS</span></div>
+  <div class="gv5-kpi"><strong>56 / 56</strong><span>Positive Bernstein coefficients</span></div>
+  <div class="gv5-kpi"><strong>+1.6296</strong><span>Min. margin at N = 32 (20 boxes)</span></div>
+  <div class="gv5-kpi"><strong>4 / 4</strong><span>Möbius flips H=1 FAIL → H=8 PASS</span></div>
 </div>
 
-<section class="g-field" id="gv5-lab" aria-label="Interaktives Green-No-Go-Forschungslabor">
-  <label for="gv5-select">Untersuchung wählen (10 interaktive Ansichten)</label>
+<section class="g-field" id="gv5-lab" aria-label="Interactive Green no-go research lab">
+  <label for="gv5-select">Select investigation (10 interactive views)</label>
   <select id="gv5-select">
-    <option value="orientation">1. Orientierungsfehler &amp; FTC-Energiebilanz (E₋ = E₊)</option>
-    <option value="decay">2. Doppelt exponentielles Gegenmodell θ_{b,δ}(t)</option>
-    <option value="positivity">3. Lokale Positivität: P ≥ 19, P &lt; 22 &amp; T &gt; 27t</option>
-    <option value="bernstein">4. Bernstein-Zertifikat (56 rationale Koeffizienten)</option>
-    <option value="fourier">5. Exakte komplexe Nullstellen von F_{b,0}(α)</option>
-    <option value="rouche">6. Rouché-Kreis, Störbudget δ·K(1/2) &amp; Vielfachheit 1</option>
-    <option value="laguerre">7. Reelle Laguerre-Ungleichung L(F)(20π)</option>
-    <option value="trapezoid">8. Trapez-Fortsetzung: minimales Fenster N = 32</option>
-    <option value="moebius">9. Möbius-Vorkonditionierung Re(M_H Z₂₅₆) vs |M_H| D₂₅₆</option>
-    <option value="dichotomy">10. Asymptotische Dichotomie θ_{b,d}(t) / θ_R(t)</option>
+    <option value="orientation">1. Orientation error &amp; FTC energy balance (E₋ = E₊)</option>
+    <option value="decay">2. Doubly exponential countermodel θ_{b,δ}(t)</option>
+    <option value="positivity">3. Local positivity: P ≥ 19, P &lt; 22 &amp; T &gt; 27t</option>
+    <option value="bernstein">4. Bernstein certificate (56 rational coefficients)</option>
+    <option value="fourier">5. Exact complex zeros of F_{b,0}(α)</option>
+    <option value="rouche">6. Rouché circle, perturbation budget δ·K(1/2) &amp; multiplicity 1</option>
+    <option value="laguerre">7. Real Laguerre inequality L(F)(20π)</option>
+    <option value="trapezoid">8. Trapezoidal continuation: minimal window N = 32</option>
+    <option value="moebius">9. Möbius preconditioning Re(M_H Z₂₅₆) vs |M_H| D₂₅₆</option>
+    <option value="dichotomy">10. Asymptotic dichotomy θ_{b,d}(t) / θ_R(t)</option>
   </select>
-  <div class="gv5-tabs" id="gv5-tabs" role="tablist" aria-label="Labor-Ansichten"></div>
+  <div class="gv5-tabs" id="gv5-tabs" role="tablist" aria-label="Lab views"></div>
   <h2 data-gv5-title></h2>
   <div class="g-plot">
     <div>
-      <div class="gv5-svg-box"><svg viewBox="0 0 600 296" role="img" aria-label="Interaktive mathematische Grafik"></svg></div>
+      <div class="gv5-svg-box"><svg viewBox="0 0 600 296" role="img" aria-label="Interactive mathematical chart"></svg></div>
       <div class="gv5-legend" data-gv5-legend></div>
     </div>
     <div class="gv5-controls">
@@ -64,76 +64,76 @@
     </div>
   </div>
   <p data-gv5-explain></p>
-  <a data-gv5-link href="proofs/green-v5-perturbation.html">Detailseite öffnen →</a>
+  <a data-gv5-link href="proofs/green-v5-perturbation.html">Open detail page →</a>
 </section>
 
 <div class="g-links">
   <a href="https://github.com/error-wtf/beweise/tree/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5">beweise@<code>a601fe8</code>/docs/rh-green-v5</a>
   <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/README.md">README.md</a>
   <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/REVIEW.md">REVIEW.md</a>
-  <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">lean.txt (1.034 Zeilen)</a>
+  <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/lean.txt">lean.txt (1,034 lines)</a>
   <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/certificate_v5.json">certificate_v5.json</a>
   <a href="https://github.com/error-wtf/beweise/blob/a601fe8405de5d7e2d9392aec03ee2a7dd876611/docs/rh-green-v5/verify.sh">verify.sh</a>
   <a href="research-audit/logs/replay-v5.json">replay-v5.json</a>
   <a href="green-v4.html">← Revision 4</a>
-  <a href="green-v6.html">Revision 6 (209 Einzelseiten) →</a>
+  <a href="green-v6.html">Revision 6 (209 individual pages) →</a>
 </div>
 
 <section class="section">
-  <h2>7 individuelle Modul- &amp; Zertifikatsseiten</h2>
-  <p>Jedes Lean-Modul besitzt eine eigene Detailseite mit exakten <code>#check</code>-Typen aus <code>lean.txt</code>, transitiven Axiomen, gepinnten Commits und eingebetteter interaktiver Grafik.</p>
-  <div class="g-list"><a href="proofs/green-v5-orientation.html"><small>01 / 07 · <code>GreenOrientationNoGo.lean</code></small><strong>Orientierung &amp; Schur</strong><small>Green-Orientierungsbilanz &amp; 2×2-Hermitesche-Schur-Äquivalenz</small></a><a href="proofs/green-v5-double-exp.html"><small>02 / 07 · <code>DoubleExponentialCountermodel.lean</code></small><strong>Doppelt exp. Profil</strong><small>Doppelt exponentielles Gegenmodell θ_{b,δ}(t)</small></a><a href="proofs/green-v5-schur.html"><small>03 / 07 · <code>CountermodelSchurPositivity.lean</code></small><strong>Bernstein &amp; H₊/H₋</strong><small>Bernstein-Zertifikat &amp; Positivdefinitheit beider Matrizen H₊, H₋</small></a><a href="proofs/green-v5-gaussian.html"><small>04 / 07 · <code>GaussianCoshCountermodel.lean</code></small><strong>Fourier &amp; Laguerre</strong><small>Fourier-Nullstellen von θ_{b,0} &amp; reelle Laguerre-Verletzung</small></a><a href="proofs/green-v5-perturbation.html"><small>05 / 07 · <code>FourierPerturbationStability.lean</code></small><strong>Rouché &amp; No-Go</strong><small>Rouché-Vielfachheit-1 &amp; Erweitertes Green-No-Go-Theorem</small></a><a href="proofs/green-v5-arithmetic.html"><small>06 / 07 · <code>ArithmeticThetaSeparation.lean</code></small><strong>Arithmetik &amp; Dichotomie</strong><small>Unbedingte Trapez-Fortsetzung, Möbius-Auslöschung &amp; θ_R-Dichotomie</small></a><a href="proofs/green-v5-certificates.html"><small>07 / 07 · <code>CheckV5.lean</code></small><strong>Zertifikate &amp; Audit</strong><small>Axiomaudit, Deterministische Zertifikate &amp; Offene Verpflichtungen</small></a></div>
+  <h2>7 individual module &amp; certificate pages</h2>
+  <p>Each Lean module has its own detail page with exact <code>#check</code> types from <code>lean.txt</code>, transitive axioms, pinned commits, and an embedded interactive chart.</p>
+  <div class="g-list"><a href="proofs/green-v5-orientation.html"><small>01 / 07 · <code>GreenOrientationNoGo.lean</code></small><strong>Orientation &amp; Schur</strong><small>Green orientation balance &amp; 2×2 Hermitian Schur equivalence</small></a><a href="proofs/green-v5-double-exp.html"><small>02 / 07 · <code>DoubleExponentialCountermodel.lean</code></small><strong>Doubly exp. profile</strong><small>Doubly exponential countermodel θ_{b,δ}(t)</small></a><a href="proofs/green-v5-schur.html"><small>03 / 07 · <code>CountermodelSchurPositivity.lean</code></small><strong>Bernstein &amp; H₊/H₋</strong><small>Bernstein certificate &amp; positive definiteness of both matrices H₊, H₋</small></a><a href="proofs/green-v5-gaussian.html"><small>04 / 07 · <code>GaussianCoshCountermodel.lean</code></small><strong>Fourier &amp; Laguerre</strong><small>Fourier zeros of θ_{b,0} &amp; real Laguerre violation</small></a><a href="proofs/green-v5-perturbation.html"><small>05 / 07 · <code>FourierPerturbationStability.lean</code></small><strong>Rouché &amp; No-Go</strong><small>Rouché multiplicity 1 &amp; extended Green no-go theorem</small></a><a href="proofs/green-v5-arithmetic.html"><small>06 / 07 · <code>ArithmeticThetaSeparation.lean</code></small><strong>Arithmetic &amp; Dichotomy</strong><small>Unconditional trapezoidal continuation, Möbius cancellation &amp; θ_R dichotomy</small></a><a href="proofs/green-v5-certificates.html"><small>07 / 07 · <code>CheckV5.lean</code></small><strong>Certificates &amp; Audit</strong><small>Axiom audit, deterministic certificates &amp; open obligations</small></a></div>
 </section>
 
 <section class="section">
-  <h2>Zertifizierte Ergebnistabellen (aus <code>certificate_v5.json</code>)</h2>
-  <h3>A. Bernstein-Zertifikat auf 8 Teilintervallen (<code>A = 10, L = 1, u = 1/4</code>)</h3>
+  <h2>Certified result tables (from <code>certificate_v5.json</code>)</h2>
+  <h3>A. Bernstein certificate on 8 subintervals (<code>A = 10, L = 1, u = 1/4</code>)</h3>
   <div class="gv5-table-wrap"><table class="gv5-table">
-    <thead><tr><th>Teilintervall</th><th>Min. (exakt rational)</th><th>Min. (dezimal)</th><th>Koeffizienten</th></tr></thead>
+    <thead><tr><th>Subinterval</th><th>Min. (exact rational)</th><th>Min. (decimal)</th><th>Coefficients</th></tr></thead>
     <tbody><tr><td><code>[0/8,0.125]</code></td><td><code>570285/262144</code></td><td>2.175465</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[1/8,0.25]</code></td><td><code>629/4096</code></td><td>0.153564</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[2/8,0.375]</code></td><td><code>2893/24576</code></td><td>0.117716</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[3/8,0.5]</code></td><td><code>441957/262144</code></td><td>1.685932</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[4/8,0.625]</code></td><td><code>363/64</code></td><td>5.671875</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[5/8,0.75]</code></td><td><code>2699669/262144</code></td><td>10.298420</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[6/8,0.875]</code></td><td><code>59085/4096</code></td><td>14.425049</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr><tr><td><code>[7/8,1.0]</code></td><td><code>4774461/262144</code></td><td>18.213123</td><td><span class="gv5-pass">7 / 7 &gt; 0</span></td></tr></tbody>
   </table></div>
 
-  <h3>B. Möbius-Vorkonditionierung bei σ = 0.55 (ohne Zeta-Bibliotheksroutine)</h3>
-  <p class="g-note">Die Betragsform ‖M_H Z_N‖ &gt; ‖M_H‖ D_N kürzt ‖M_H‖ weg. Der beobachtete Effekt stammt aus der Phasenrotation von Re(M_H Z_N).</p>
+  <h3>B. Möbius preconditioning at σ = 0.55 (without zeta library routine)</h3>
+  <p class="g-note">The modulus form ‖M_H Z_N‖ &gt; ‖M_H‖ D_N cancels ‖M_H‖. The observed effect comes from the phase rotation of Re(M_H Z_N).</p>
   <div class="gv5-table-wrap"><table class="gv5-table">
     <thead><tr><th>σ</th><th>t</th><th>Re Z₂₅₆</th><th>D₂₅₆ (≤)</th><th>H = 1</th><th>Re(M₈ Z₂₅₆)</th><th>|M₈|D₂₅₆ (≤)</th><th>H = 8</th></tr></thead>
     <tbody><tr><td>0.55</td><td>33.3</td><td>-0.066913</td><td>0.016566</td><td><span class="gv5-fail">FAIL (≤ -0.083479)</span></td><td>0.371450</td><td>0.025054</td><td><span class="gv5-pass">PASS (≥ +0.346396)</span></td></tr><tr><td>0.55</td><td>47.3</td><td>-0.074502</td><td>0.033403</td><td><span class="gv5-fail">FAIL (≤ -0.107906)</span></td><td>1.495778</td><td>0.042353</td><td><span class="gv5-pass">PASS (≥ +1.453425)</span></td></tr><tr><td>0.55</td><td>61.3</td><td>-0.333132</td><td>0.056090</td><td><span class="gv5-fail">FAIL (≤ -0.389221)</span></td><td>1.286097</td><td>0.098243</td><td><span class="gv5-pass">PASS (≥ +1.187855)</span></td></tr><tr><td>0.55</td><td>75.3</td><td>-0.280853</td><td>0.084625</td><td><span class="gv5-fail">FAIL (≤ -0.365478)</span></td><td>1.123321</td><td>0.165091</td><td><span class="gv5-pass">PASS (≥ +0.958230)</span></td></tr></tbody>
   </table></div>
 
-  <h3>C. Reelle Laguerre-Ungleichung L(F)(20π) = F'(20π)² − F(20π)·F''(20π)</h3>
+  <h3>C. Real Laguerre inequality L(F)(20π) = F'(20π)² − F(20π)·F''(20π)</h3>
   <div class="gv5-table-wrap"><table class="gv5-table">
-    <thead><tr><th>Profil</th><th>Methode</th><th>Wert L(F)(20π)</th><th>Vorzeichen</th></tr></thead>
-    <tbody><tr><td><code>F_{0.05,0}(20π)</code></td><td>Arb 256 Bit (ohne Zeta-Bibliothek)</td><td><code>-4.609095124908086563468022146129104825691864358398861191616463258560163e-95</code></td><td><span class="gv5-fail">NEGATIV</span></td></tr><tr><td><code>F_{0.10,0}(20π)</code></td><td>Arb 256 Bit (ohne Zeta-Bibliothek)</td><td><code>-1.8432606641864320115912942745182862180428117744602070201060330279906813e-94</code></td><td><span class="gv5-fail">NEGATIV</span></td></tr><tr><td><code>F_{0.25,0}(20π)</code></td><td>Arb 256 Bit (ohne Zeta-Bibliothek)</td><td><code>-1.15038705467471043157981325692799839797835058618399256607438159339649839e-93</code></td><td><span class="gv5-fail">NEGATIV</span></td></tr><tr><td><code>F_{0.45,0}(20π)</code></td><td>Arb 256 Bit (ohne Zeta-Bibliothek)</td><td><code>-3.71299622985055901868893705127445027221100481779067278786081527542112336e-93</code></td><td><span class="gv5-fail">NEGATIV</span></td></tr><tr><td><code>F_R(20π) = ξ(½+20πi)/2</code></td><td>mpmath.zeta 80 Stellen (Diagnosevergleich)</td><td><code>+1.01115006123002657e-36</code></td><td><span class="gv5-pass">POSITIV</span></td></tr></tbody>
+    <thead><tr><th>Profile</th><th>Method</th><th>Value L(F)(20π)</th><th>Sign</th></tr></thead>
+    <tbody><tr><td><code>F_{0.05,0}(20π)</code></td><td>Arb 256-bit (no zeta library)</td><td><code>-4.609095124908086563468022146129104825691864358398861191616463258560163e-95</code></td><td><span class="gv5-fail">NEGATIVE</span></td></tr><tr><td><code>F_{0.10,0}(20π)</code></td><td>Arb 256-bit (no zeta library)</td><td><code>-1.8432606641864320115912942745182862180428117744602070201060330279906813e-94</code></td><td><span class="gv5-fail">NEGATIVE</span></td></tr><tr><td><code>F_{0.25,0}(20π)</code></td><td>Arb 256-bit (no zeta library)</td><td><code>-1.15038705467471043157981325692799839797835058618399256607438159339649839e-93</code></td><td><span class="gv5-fail">NEGATIVE</span></td></tr><tr><td><code>F_{0.45,0}(20π)</code></td><td>Arb 256-bit (no zeta library)</td><td><code>-3.71299622985055901868893705127445027221100481779067278786081527542112336e-93</code></td><td><span class="gv5-fail">NEGATIVE</span></td></tr><tr><td><code>F_R(20π) = ξ(½+20πi)/2</code></td><td>mpmath.zeta 80 digits (diagnostic comparison)</td><td><code>+1.01115006123002657e-36</code></td><td><span class="gv5-pass">POSITIVE</span></td></tr></tbody>
   </table></div>
 
-  <h3>D. Asymptotische Dichotomie log₁₀(θ_{0.25,d}(t) / θ_R(t))</h3>
+  <h3>D. Asymptotic dichotomy log₁₀(θ_{0.25,d}(t) / θ_R(t))</h3>
   <div class="gv5-table-wrap"><table class="gv5-table">
-    <thead><tr><th>d</th><th>t = 0.5</th><th>t = 1.0</th><th>t = 1.5</th><th>t = 2.0</th><th>t = 2.5</th><th>Grenzwert (Lean)</th></tr></thead>
+    <thead><tr><th>d</th><th>t = 0.5</th><th>t = 1.0</th><th>t = 1.5</th><th>t = 2.0</th><th>t = 2.5</th><th>Limit (Lean)</th></tr></thead>
     <tbody><tr><td><code>0</code></td><td>0.757</td><td>2.917</td><td>13.934</td><td>52.590</td><td>170.012</td><td>to +inf</td></tr><tr><td><code>1e-4</code></td><td>0.757</td><td>2.916</td><td>13.934</td><td>52.589</td><td>170.009</td><td>to +inf</td></tr><tr><td><code>0.25</code></td><td>0.589</td><td>2.508</td><td>12.841</td><td>49.625</td><td>161.955</td><td>to +inf</td></tr><tr><td><code>2*pi</code></td><td>-3.454</td><td>-7.349</td><td>-13.538</td><td>-21.928</td><td>-32.488</td><td>to 0 (via -10t^2)</td></tr><tr><td><code>7.0</code></td><td>-3.934</td><td>-8.521</td><td>-16.672</td><td>-30.429</td><td>-55.591</td><td>to 0</td></tr></tbody>
   </table></div>
 </section>
 
 <section class="section">
-  <h2>Was bleibt offen?</h2>
+  <h2>What remains open?</h2>
   <div class="gv5-grid-2">
     <div class="gv5-card">
-      <h3>Bewiesen in Revision 5</h3>
+      <h3>Proved in Revision 5</h3>
       <ul class="gv5-list-tight">
-        <li>FTC-Orientierungsbilanz <code>E₋ = E₊</code> statt <code>E₋ = −E₊</code>.</li>
-        <li>Erweitertes No-Go-Theorem mit doppelt exp. Abfall, <code>H₊/H₋ ≻ 0</code> für alle <code>t &gt; 0</code> und Rouché-Vielfachheit 1.</li>
-        <li>Reelle Laguerre-Verletzung für <code>F_{b,0}</code> und hinreichend kleine <code>δ &gt; 0</code>.</li>
-        <li>Unbedingte Trapez-Fortsetzung auf <code>{0 &lt; Re(s), s ≠ 1}</code> und Möbius-Ausschlussregel.</li>
-        <li>Vollständige Dichotomie gegen <code>θ_R</code> (kein Fitting über <code>d</code> möglich).</li>
+        <li>FTC orientation balance <code>E₋ = E₊</code> instead of <code>E₋ = −E₊</code>.</li>
+        <li>Extended no-go theorem with doubly exp. decay, <code>H₊/H₋ ≻ 0</code> for all <code>t &gt; 0</code>, and Rouché multiplicity 1.</li>
+        <li>Real Laguerre violation for <code>F_{b,0}</code> and sufficiently small <code>δ &gt; 0</code>.</li>
+        <li>Unconditional trapezoidal continuation on <code>{0 &lt; Re(s), s ≠ 1}</code> and Möbius exclusion rule.</li>
+        <li>Complete dichotomy against <code>θ_R</code> (no fitting via <code>d</code> possible).</li>
       </ul>
     </div>
     <div class="gv5-card">
-      <h3>Ausdrücklich OFFEN</h3>
+      <h3>Explicitly OPEN</h3>
       <ul class="gv5-list-tight">
-        <li><strong>Unbedingter RH-Producer (<code>elemT</code> / <code>A11-DIRECT</code>):</strong> weiterhin unbewiesen.</li>
-        <li><strong>Gleichmäßige Kontrolle von <code>M_H(s)·ζ(s)</code>:</strong> für <code>σ → 1/2⁺</code> und alle <code>t</code> ungelöst (Mertens-Barriere).</li>
-        <li><strong>Globales Positivitätskriterium für <code>θ_R</code>:</strong> bisher kein Ersatz für die defekte Green-Schlussregel.</li>
-        <li><strong>Externer Nanoda-Replay:</strong> lokal nicht installiert; <strong>leanchecker-Kernel-Replay 6/6 PASS</strong> (Exit 0). Alle 65 Theoreme besitzen nun individuelle interaktive Seiten unter <a href="green-v6.html#all-theorems">Revision 6 → Alle Theoreme</a>.</li>
-        <li><strong>RH / PNT / Mertens:</strong> sämtlich offen.</li>
+        <li><strong>Unconditional RH producer (<code>elemT</code> / <code>A11-DIRECT</code>):</strong> still unproved.</li>
+        <li><strong>Uniform control of <code>M_H(s)·ζ(s)</code>:</strong> unresolved for <code>σ → 1/2⁺</code> and all <code>t</code> (Mertens barrier).</li>
+        <li><strong>Global positivity criterion for <code>θ_R</code>:</strong> no replacement yet for the defective Green inference rule.</li>
+        <li><strong>External Nanoda replay:</strong> not locally installed; <strong>leanchecker kernel replay 6/6 PASS</strong> (exit 0). All 65 theorems now have individual interactive pages under <a href="green-v6.html#all-theorems">Revision 6 → All theorems</a>.</li>
+        <li><strong>RH / PNT / Mertens:</strong> all open.</li>
       </ul>
     </div>
   </div>

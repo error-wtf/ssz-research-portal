@@ -53,21 +53,21 @@
   }
   const slider=el('position');
   slider.max=rows.length-1;
-  const fmt=v=>v!==0 && Math.abs(v)<1e-12 ? v.toExponential(2) : v.toLocaleString('de-DE',{maximumSignificantDigits:7});
+  const fmt=v=>v!==0 && Math.abs(v)<1e-12 ? v.toExponential(2) : v.toLocaleString('en-US',{maximumSignificantDigits:7});
   function show() {
     const i=Number(slider.value),r=rows[i];
     el('marker').setAttribute('cx',X(i));
     el('marker').setAttribute('cy',Y(r.a));
     el('cursor').setAttribute('x1',X(i));
     el('cursor').setAttribute('x2',X(i));
-    const data = version===32 ? [['w',r.x],['5w²',r.a],['2w²',r.b],['Differenz',r.a-r.b]]
+    const data = version===32 ? [['w',r.x],['5w²',r.a],['2w²',r.b],['Difference',r.a-r.b]]
       : [['log b',r.x],['q',r.q],['R/μ',r.R],version===33 ? ['1−q',1-r.q] :
         version===34 ? ['4q−2',4*r.q-2] : ['S',r.s]];
     el('values').textContent=data.map(([k,v])=>k+' = '+fmt(v)).join('  ·  ');
-    el('interpretation').textContent=r.root ? (version===34 ? 'Instabile Lichtbahn bei q = 1/2.' : 'Marginal stabile Kreisbahn bei S = 0.') : version===32 ? (r.x ? 'Der quadratische Abstand beträgt 3w².' : 'Beide Entwicklungen fallen im Grenzwert zusammen.') :
-      version===33 ? 'Die Ableitung dR/ds bleibt oberhalb von 1/3.' :
-      version===34 ? (r.q<.5 ? 'Außerhalb der Lichtbahn.' : 'Auf der zentralen Seite der Lichtbahn.') :
-      r.q>=.5 ? 'Hier gibt es keine zeitartige Kreisbahn.' : r.s>0 ? 'Radial stabile Kreisbahn.' : 'Radial instabile Kreisbahn.';
+    el('interpretation').textContent=r.root ? (version===34 ? 'Unstable photon orbit at q = 1/2.' : 'Marginally stable circular orbit at S = 0.') : version===32 ? (r.x ? 'The quadratic difference is 3w².' : 'Both expansions coincide in the limit.') :
+      version===33 ? 'The derivative dR/ds remains above 1/3.' :
+      version===34 ? (r.q<.5 ? 'Outside the photon orbit.' : 'On the inner side of the photon orbit.') :
+      r.q>=.5 ? 'No timelike circular orbit exists here.' : r.s>0 ? 'Radially stable circular orbit.' : 'Radially unstable circular orbit.';
   }
   function focusPoint(){
     const target = version===32 ? .02 : version===33 ? 0 : .5;

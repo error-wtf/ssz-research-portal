@@ -17,8 +17,8 @@
       section.hidden = !visible;
       count += visible;
     }
-    box.querySelector('#pdf-count').textContent = count === 0 ? 'Keine Treffer. Ändere den Suchbegriff oder das Thema.' :
-      count === 1 ? '1 Dokument' : count + ' Dokumente';
+    box.querySelector('#pdf-count').textContent = count === 0 ? 'No matches. Change the search term or topic.' :
+      count === 1 ? '1 document' : count + ' documents';
   }
   query.addEventListener('input', filter);
   topic.addEventListener('change', filter);

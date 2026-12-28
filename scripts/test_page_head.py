@@ -64,12 +64,12 @@ class PageHeadTests(unittest.TestCase):
         # build_v31.py and build_pdf_archive.py join the title and the assets on one line,
         # build_v27.py .. build_v30.py put every head element on its own line.
         v31 = (ROOT / "ssz-v31.html").read_text(encoding="utf-8").split("</head>", 1)[0]
-        self.assertIn('<title>SSZ V31 · Plateauenergie und gravitativer Grenzzustand</title>'
-                      '<meta name="description" content="SSZ V31: In Lean bewiesen', v31)
+        self.assertIn('<title>SSZ V31 · Plateau Energy and Gravitational Limiting State</title>'
+                      '<meta name="description" content="SSZ V31: Proven in Lean', v31)
         self.assertIn('\n<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/site.css', v31)
         v30 = (ROOT / "ssz-v30.html").read_text(encoding="utf-8").split("</head>", 1)[0]
-        self.assertIn('<title>SSZ V30 · Lokale Masse und gewichtete Konzentration</title>\n'
-                      '<meta name="description" content="SSZ V30 beweist', v30)
+        self.assertIn('<title>SSZ V30 · Local Mass and Weighted Concentration</title>\n'
+                      '<meta name="description" content="SSZ V30 proves', v30)
         self.assertIn('\n<link rel="icon" href="favicon.ico">\n<link rel="stylesheet" href="assets/css/site.css', v30)
 
 

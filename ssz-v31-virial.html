@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V31 · Virial und Fluss</title><meta name="description" content="SSZ V31, Kapitel Virial und Fluss: Dilatation schwacher M1-Felder, Virialsatz W₂=W₄ am Skalenminimum, Flussidentität und Ursprungsspur; die klassische Feldgleichung bleibt Voraussetzung.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V31 · Virial and Flux</title><meta name="description" content="SSZ V31, Virial and Flux chapter: Dilation of weak M1 fields, virial theorem W₂=W₄ at the scaling minimum, flux identity, and origin trace; the classical field equation remains an assumption.">
 <link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
 <link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
 <script defer src="assets/js/site.js?v=20261222.3"></script>
@@ -28,26 +28,26 @@
   </div>
 </nav>
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
-<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean-Sätze</a></p>
-<nav aria-label="Kapitel"><a href="ssz-v31.html">Übersicht</a> · <a href="ssz-v31-kapazitaet.html">Kapazität</a> · <a href="ssz-v31-intervall.html">Energieintervall</a> · <strong>Virial und Fluss</strong> · <a href="ssz-v31-fernfeld.html">Fernfeld</a></nav><h1>3 · Virialsatz und Energiefluss</h1>
-<h2>Dilatation und Gleichgewicht</h2>
-<p>Für yₐ(x)=y(x/a), a&gt;0, beweist <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Scale.lean">dilation</a> auf den tatsächlichen schwachen M1-Feldern W₂(yₐ)=aW₂(y) und W₄(yₐ)=W₄(y)/a. Falls die Gesamtenergie bei a=1 minimal ist, verschwindet die Ableitung von aW₂+W₄/a dort. <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Flux.lean">virial_field</a> liefert W₂=W₄. Ist die Summe E⋆, erhält man W₂=W₄=E⋆/2.</p>
-<h2>Variationsschritt · analytischer Entwurf</h2>
-<p>Für ein angenommenes Kapazitätsminimum Z betrachte eine glatte Variation η mit kompaktem Träger in einem Ring außerhalb null. Sie erhält für beide Vorzeichen kleiner Parameter die Positivität und die Randwerte. Die Monotonie muss dabei nicht erhalten bleiben. Das ist nur zulässig, wenn zuvor die Recovery auch für diese gestörten Felder gerechtfertigt ist. Das Ringargument nahe null bleibt unverändert, da die Störung dort verschwindet. Zusammen mit W[Z]=E⋆ würde dies die Minimalität gegenüber diesen Variationen liefern.</p>
-<p>Bei positiver Untergrenze für Z auf dem Träger kann man unter dem Integral differenzieren. Für die reduzierte Dichte r²(Z′/Z)²+4ℓ²r²Z′⁴ folgt nach Division durch zwei</p>
+<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean theorems</a></p>
+<nav aria-label="Chapters"><a href="ssz-v31.html">Overview</a> · <a href="ssz-v31-kapazitaet.html">Capacity</a> · <a href="ssz-v31-intervall.html">Energy Interval</a> · <strong>Virial and Flux</strong> · <a href="ssz-v31-fernfeld.html">Far Field</a></nav><h1>3 · Virial Theorem and Energy Flux</h1>
+<h2>Dilation and balance</h2>
+<p>For yₐ(x)=y(x/a), a&gt;0, <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Scale.lean">dilation</a> proves on the actual weak M1 fields that W₂(yₐ)=aW₂(y) and W₄(yₐ)=W₄(y)/a. If the total energy is minimized at a=1, the derivative of aW₂+W₄/a vanishes there, and <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Flux.lean">virial_field</a> gives W₂=W₄. If the sum is E⋆, then W₂=W₄=E⋆/2.</p>
+<h2>Variational step · analytic draft</h2>
+<p>For an assumed capacity minimizer Z, consider a smooth variation η compactly supported in an annulus away from zero. For small parameters of either sign, it preserves positivity and boundary values. Monotonicity need not be preserved; this is admissible only if the recovery bound has already been justified for these perturbed fields. The annulus argument near zero remains unchanged since the perturbation vanishes there. Together with W[Z]=E⋆, this would give minimality against these variations.</p>
+<p>With a positive lower bound on Z over the support, one may differentiate under the integral sign. For the reduced density r²(Z′/Z)²+4ℓ²r²Z′⁴, dividing by two gives</p>
 <pre><code>∫ [F η′ − r² Z′² η/Z³] dr = 0,
 F = r²(Z′/Z² + 8ℓ²Z′³).
 </code></pre>
-<p>Somit ist die schwache Gleichung F′=−r²Z′²/Z³. Ihre rechte Seite ist lokal integrierbar. Auf kompakten Ringen besitzt F daher einen absolut stetigen Vertreter. Die Abbildung v↦r²(v/Z²+8ℓ²v³) hat positive Ableitung und ist bijektiv. Ihre stetige Umkehrung liefert einen stetigen Vertreter von Z′. Anschließend ist F stetig differenzierbar. Der Übergang vom Variationsminimum zur klassischen Gleichung steht in Lean noch aus.</p>
-<h2>Formale Folgerungen aus der klassischen Gleichung</h2>
-<p>Die Produktregel ergibt (ZF)′=8ℓ²r²Z′⁴. Der Fluss ist nichtnegativ und fallend, sein Produkt mit Z ist wachsend. Für die Spur am Ursprung genügt die Endlichkeit des Integrals von FZ′, denn</p>
+<p>Thus the weak equation is F′=−r²Z′²/Z³. Its right-hand side is locally integrable, so on compact annuli F has an absolutely continuous representative. The map v↦r²(v/Z²+8ℓ²v³) has positive derivative and is bijective; its continuous inverse provides a continuous representative of Z′. Consequently F is continuously differentiable. The passage from the variational minimum to the classical equation is still pending in Lean.</p>
+<h2>Formal consequences of the classical equation</h2>
+<p>The product rule yields (ZF)′=8ℓ²r²Z′⁴. The flux is nonnegative and decreasing, while its product with Z is increasing. For the trace at the origin, finiteness of the integral of FZ′ suffices, since</p>
 <pre><code>FZ′ = r² Z′²/Z² + 8ℓ² r² Z′⁴.
 </code></pre>
-<p>Wäre ZF≥b&gt;0, so gälte auf jedem Intervall [a,1] die untere Schranke b(log Z(1)−log Z(a)) für dieses Integral. Sie divergiert für a→0. Damit geht ZF am Ursprung gegen null. <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Origin.lean">V31Origin</a> prüft den Randwert, die Existenz eines Flussgrenzwertes und die Integration der Produktregel. <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Field.lean">classical_field</a> führt diese Schritte für ein klassisches Radialfeld zusammen.</p>
+<p>If ZF≥b&gt;0, then on every interval [a,1] this integral would satisfy the lower bound b(log Z(1)−log Z(a)), which diverges as a→0. Hence ZF tends to zero at the origin. <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Origin.lean">V31Origin</a> verifies the boundary value, the existence of a flux limit, and the integration of the product rule. <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Field.lean">classical_field</a> combines these steps for a classical radial field.</p>
 <pre><code>P = lim F = 8ℓ²∫₀^∞ r² Z′⁴ dr.
 </code></pre>
-<p>Bei Virialbalance und Gesamtenergie E⋆ gilt P=GW₄=GE⋆/2. Diese Identifikation ist im Fernfeldsatz explizit vorausgesetzt.</p><p><a class="button" href="https://raw.githubusercontent.com/error-wtf/beweise/f3427916a17cc541a0bb89037889f30b544459da/docs/pdf/nachweise/ssz-v31-virial.pdf">Kapitel als PDF</a></p>
-<p>Carmen Casu und Lino Casu · KI-Assistenz · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Beweisstand f3427916a17c</a></p>
+<p>Under virial balance and total energy E⋆, one obtains P=GW₄=GE⋆/2. This identification is explicitly assumed in the far-field theorem.</p><p><a class="button" href="https://raw.githubusercontent.com/error-wtf/beweise/f3427916a17cc541a0bb89037889f30b544459da/docs/pdf/nachweise/ssz-v31-virial.pdf">Chapter as PDF</a></p>
+<p>Carmen Casu and Lino Casu · AI assistance · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Proof snapshot f3427916a17c</a></p>
 </article></div></main><footer class="footer"><div class="footer-inner">
   <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
   <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>

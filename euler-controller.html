@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.ico">
-<meta name="description" content="Frequenzverhältnisse und die duale Euler-Transformation in V26 und V27 interaktiv untersuchen.">
+<meta name="description" content="Interactively explore frequency ratios and the dual Euler transformation in V26 and V27.">
 <title>SSZ · Dual Euler Transformation Controller (V26/V27)</title>
 <script defer src="assets/js/theme.js"></script>
 <style>
@@ -77,67 +77,67 @@
 <body>
 <header>
   <h1>SSZ · Dual Euler Transformation Controller (V26/V27)</h1>
-  <p>Vollständig offline · Rückführbar auf <code>V26_SagnacClosure/</code> (V26 + V27 diskrete Ticks, diophantische Schließung &amp; rationale Boostgruppe · 0 <code>sorry</code>)</p>
-  <p style="margin:8px 0 0;font-size:0.85rem"><a href="index.html" style="color:var(--accent)">← Portal-Übersicht</a> · <a href="proofs.html" style="color:var(--accent)">Proofs</a> · <a href="proof-atlas.html" style="color:var(--accent)">Proof Atlas</a> · <button type="button" data-theme-toggle aria-pressed="false" aria-label="Zum dunklen Theme wechseln">◐ Theme</button></p>
+  <p>Fully offline · Traceable to <code>V26_SagnacClosure/</code> (V26 + V27 discrete ticks, Diophantine closure &amp; rational boost group · 0 <code>sorry</code>)</p>
+  <p style="margin:8px 0 0;font-size:0.85rem"><a href="index.html" style="color:var(--accent)">← Portal Overview</a> · <a href="proofs.html" style="color:var(--accent)">Proofs</a> · <a href="proof-atlas.html" style="color:var(--accent)">Proof Atlas</a> · <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">◐ Theme</button></p>
 </header>
 <main>
   <section class="card">
-    <h2>Modus, Quantisierung &amp; Unabhängige Regler</h2>
+    <h2>Mode, Quantization &amp; Independent Controls</h2>
     <div class="ctrl">
-      <label for="mode"><span>Quantisierungs-/Snap-Modus (V27)</span><span id="mode-badge" class="badge">stetig</span></label>
+      <label for="mode"><span>Quantization / Snap Mode (V27)</span><span id="mode-badge" class="badge">continuous</span></label>
       <select id="mode" style="width:100%;">
-        <option value="continuous">Continuous (stetig, homogen bei Crossfader)</option>
-        <option value="ticks">Integer Tick (exakte n₊, n₋ ∈ ℕ&gt;₀, τ, gcd-Kürzung)</option>
-        <option value="budget">Fixed Segment Budget (N = n₊ + n₋ fest, N−1 Stufen)</option>
-        <option value="diophantine">Diophantine Homogeneous (2ab = m(a+b), exakte Teiler von m²)</option>
-        <option value="golden">Golden Rapidities (η = n·ln φ, irrational für n ≠ 0)</option>
-        <option value="angle">Euler Angle Snap (θ_E auf Grad-Raster)</option>
-        <option value="independent">Independent Traversal Profile (freie t₊, t₋, T₀)</option>
+        <option value="continuous">Continuous (homogeneous under crossfader)</option>
+        <option value="ticks">Integer Tick (exact n₊, n₋ ∈ ℕ&gt;₀, τ, gcd reduction)</option>
+        <option value="budget">Fixed Segment Budget (N = n₊ + n₋ fixed, N−1 steps)</option>
+        <option value="diophantine">Diophantine Homogeneous (2ab = m(a+b), exact divisors of m²)</option>
+        <option value="golden">Golden Rapidities (η = n·ln φ, irrational for n ≠ 0)</option>
+        <option value="angle">Euler Angle Snap (θ_E snapped to degree grid)</option>
+        <option value="independent">Independent Traversal Profile (free t₊, t₋, T₀)</option>
       </select>
     </div>
 
     <div id="mode-params" class="row">
       <label id="wrap-tau" style="display:none;">τ <input id="p-tau" type="number" min="0.001" step="0.1" value="1" style="width:72px;"></label>
       <label id="wrap-N" style="display:none;">N = n₊+n₋ <input id="p-N" type="number" min="2" max="200" step="1" value="12" style="width:72px;"></label>
-      <label id="wrap-m" style="display:none;">m (Skala) <input id="p-m" type="number" min="1" max="2000" step="1" value="12" style="width:82px;"></label>
+      <label id="wrap-m" style="display:none;">m (scale) <input id="p-m" type="number" min="1" max="2000" step="1" value="12" style="width:82px;"></label>
       <label id="wrap-nphi" style="display:none;">n (in η=n·ln φ) <input id="p-nphi" type="number" min="-6" max="6" step="1" value="1" style="width:72px;"></label>
-      <label id="wrap-snap" style="display:none;">θ_E-Raster (°) <input id="p-snap" type="number" min="1" max="45" step="1" value="5" style="width:72px;"></label>
+      <label id="wrap-snap" style="display:none;">θ_E grid (°) <input id="p-snap" type="number" min="1" max="45" step="1" value="5" style="width:72px;"></label>
     </div>
 
     <div class="ctrl">
-      <label><span>Vorwärtslaufzeit normiert <code>t₊ / T₀</code> <small id="lbl-tp-abs" class="badge">t₊ = 2.500</small></span><span id="lbl-tp">2.500000</span></label>
+      <label><span>Normalized forward traversal time <code>t₊ / T₀</code> <small id="lbl-tp-abs" class="badge">t₊ = 2.500</small></span><span id="lbl-tp">2.500000</span></label>
       <input id="tp" type="range" min="0.10" max="12.00" step="0.005" value="2.50">
     </div>
     <div class="ctrl">
-      <label><span>Rückwärtslaufzeit normiert <code>t₋ / T₀</code> <small id="lbl-tm-abs" class="badge">t₋ = 0.625</small></span><span id="lbl-tm">0.625000</span></label>
+      <label><span>Normalized backward traversal time <code>t₋ / T₀</code> <small id="lbl-tm-abs" class="badge">t₋ = 0.625</small></span><span id="lbl-tm">0.625000</span></label>
       <input id="tm" type="range" min="0.10" max="12.00" step="0.005" value="0.625">
     </div>
     <div class="ctrl">
-      <label><span>Unabhängige Referenzlaufzeit <code>T₀</code></span><span id="lbl-t0">1.000000</span></label>
+      <label><span>Independent reference time <code>T₀</code></span><span id="lbl-t0">1.000000</span></label>
       <input id="t0" type="range" min="0.20" max="4.00" step="0.005" value="1.00">
     </div>
     <div class="ctrl">
-      <label><span>Crossfader Geschwindigkeit <code>β</code> (mit Vorzeichen!)</span><span id="lbl-b">+0.600000</span></label>
+      <label><span>Crossfader velocity <code>β</code> (signed)</span><span id="lbl-b">+0.600000</span></label>
       <input id="beta" type="range" min="-0.98" max="0.98" step="0.002" value="0.60">
     </div>
     <div class="ctrl">
-      <label><span>Jogwheel räumliche Richtung <code>α</code> (getrennt von <code>θ_E</code>)</span><span id="lbl-a">35.0°</span></label>
+      <label><span>Jogwheel spatial direction <code>α</code> (separate from <code>θ_E</code>)</span><span id="lbl-a">35.0°</span></label>
       <input id="alpha" type="range" min="0" max="360" step="0.5" value="35">
     </div>
     <div class="btns">
       <button type="button" id="p-rest">Rest Frame (β=0)</button>
       <button type="button" id="p-rel">Relativistic (+0.60, 35°)</button>
-      <button type="button" id="p-neg">Rückwärts (−0.60, 215°)</button>
+      <button type="button" id="p-neg">Reverse (−0.60, 215°)</button>
       <button type="button" id="p-ultra">Ultra-Fast (+0.92, 140°)</button>
-      <button type="button" id="p-var">Nichtuniform (+0.6 / −0.6)</button>
-      <button type="button" id="p-phi">Goldener Schritt (q=φ)</button>
-      <button type="button" id="p-dio12">Diophantisch m=12</button>
+      <button type="button" id="p-var">Nonuniform (+0.6 / −0.6)</button>
+      <button type="button" id="p-phi">Golden Step (q=φ)</button>
+      <button type="button" id="p-dio12">Diophantine m=12</button>
     </div>
   </section>
 
   <section class="card">
-    <h2>Dual-Euler-Ebene &amp; Geschwindigkeitsvektor</h2>
-    <svg id="plot" viewBox="-1.35 -1.35 2.7 1.68" aria-label="Dual-Euler Einheitskreis">
+    <h2>Dual Euler Plane &amp; Velocity Vector</h2>
+    <svg id="plot" viewBox="-1.35 -1.35 2.7 1.68" aria-label="Dual Euler unit circle">
       <line x1="-1.25" y1="0" x2="1.25" y2="0" stroke="#30363d" stroke-width="0.01"/>
       <line x1="0" y1="-1.25" x2="0" y2="0.2" stroke="#30363d" stroke-width="0.01"/>
       <path d="M -1 0 A 1 1 0 0 1 1 0" fill="none" stroke="#58a6ff" stroke-width="0.015"/>
@@ -148,37 +148,37 @@
       <circle id="pt-sum" cx="0.6" cy="-0.8" r="0.028" fill="#e3b341"/>
       <line id="vec-dir" x1="0" y1="0" x2="0.49" y2="-0.34" stroke="#a371f7" stroke-width="0.014"/>
       <circle id="pt-dir" cx="0.49" cy="-0.34" r="0.024" fill="#a371f7"/>
-      <text x="-1.24" y="0.16" fill="#8b949e" font-size="0.075">Grün: z_rel = β + iD_rel</text>
+      <text x="-1.24" y="0.16" fill="#8b949e" font-size="0.075">Green: z_rel = β + iD_rel</text>
       <text id="svg-sum-lbl" x="-0.15" y="0.16" fill="#e3b341" font-size="0.075">Gold: z_sum = β + iD_sum</text>
-      <text id="svg-clamp" x="-1.24" y="-1.16" fill="#f85149" font-size="0.078" style="display:none;">⚠ z_sum geklammert (D_sum &gt; 1.2)</text>
+      <text id="svg-clamp" x="-1.24" y="-1.16" fill="#f85149" font-size="0.078" style="display:none;">⚠ z_sum clamped (D_sum &gt; 1.2)</text>
     </svg>
     <p id="mode-status" style="font-size:0.8rem; color:var(--muted); margin:10px 0 0;"></p>
   </section>
 
   <section class="card" style="grid-column: 1 / -1;">
-    <h2>Messgrößen &amp; Invariantenmonitor</h2>
+    <h2>Observables &amp; Invariant Monitor</h2>
     <div class="grid">
-      <div class="metric"><div class="k">β = (t₊−t₋)/(t₊+t₋)</div><div class="v" id="m-b">0</div><div class="sub">mit Vorzeichen</div></div>
-      <div class="metric"><div class="k">D_rel = 2√(t₊t₋)/(t₊+t₋)</div><div class="v ok" id="m-dr">1</div><div class="sub">Verhältnisrekonstruktion</div></div>
-      <div class="metric"><div class="k">D_sum = √(2T₀/(t₊+t₋))</div><div class="v gold" id="m-ds">1</div><div class="sub" id="m-ds-sub">Summenrekonstruktion</div></div>
-      <div class="metric"><div class="k">Konsistenzresiduum V = D_rel²−D_sum²</div><div class="v" id="m-v">0</div><div class="sub" id="m-v-sub">homogen stationär: V = 0</div></div>
-      <div class="metric"><div class="k">Rapidität η = ½ ln(t₊/t₋)</div><div class="v" id="m-eta">0</div></div>
+      <div class="metric"><div class="k">β = (t₊−t₋)/(t₊+t₋)</div><div class="v" id="m-b">0</div><div class="sub">signed</div></div>
+      <div class="metric"><div class="k">D_rel = 2√(t₊t₋)/(t₊+t₋)</div><div class="v ok" id="m-dr">1</div><div class="sub">ratio reconstruction</div></div>
+      <div class="metric"><div class="k">D_sum = √(2T₀/(t₊+t₋))</div><div class="v gold" id="m-ds">1</div><div class="sub" id="m-ds-sub">sum reconstruction</div></div>
+      <div class="metric"><div class="k">Consistency residual V = D_rel²−D_sum²</div><div class="v" id="m-v">0</div><div class="sub" id="m-v-sub">homogeneous stationary: V = 0</div></div>
+      <div class="metric"><div class="k">Rapidity η = ½ ln(t₊/t₋)</div><div class="v" id="m-eta">0</div></div>
       <div class="metric"><div class="k">Parameter q = √(t₊/t₋)</div><div class="v" id="m-q">1</div></div>
-      <div class="metric"><div class="k">Euler-Winkel θ_E</div><div class="v" id="m-th">90.000°</div><div class="sub">getrennt von α</div></div>
-      <div class="metric"><div class="k">Harmonisch T_H = 2t₊t₋/(t₊+t₋)</div><div class="v" id="m-tharm">1</div><div class="sub" id="m-tharm-sub">abs. Skala T₀</div></div>
+      <div class="metric"><div class="k">Euler angle θ_E</div><div class="v" id="m-th">90.000°</div><div class="sub">separate from α</div></div>
+      <div class="metric"><div class="k">Harmonic T_H = 2t₊t₋/(t₊+t₋)</div><div class="v" id="m-tharm">1</div><div class="sub" id="m-tharm-sub">abs. scale T₀</div></div>
       <div class="metric"><div class="k">vₓ/c = β cos α</div><div class="v purple" id="m-vx">0</div></div>
       <div class="metric"><div class="k">vᵧ/c = β sin α</div><div class="v purple" id="m-vy">0</div></div>
-      <div class="metric"><div class="k">Kontrolle β² + D_rel²</div><div class="v ok" id="m-c1">1</div></div>
-      <div class="metric"><div class="k">Kontrolle (vₓ²+vᵧ²)/c² + D_rel²</div><div class="v ok" id="m-c2">1</div></div>
-      <div class="metric"><div class="k">Exaktes Verhältnis (BigInt gekürzt)</div><div class="v" id="m-rat">4 : 1</div><div class="sub" id="m-gcd">gcd = 1</div></div>
-      <div class="metric"><div class="k">Primfaktorzerlegung m</div><div class="v" id="m-pf">—</div><div class="sub" id="m-cm">Lösungsanzahl C(m)</div></div>
-      <div class="metric"><div class="k">Budget-Stufe (N = n₊+n₋)</div><div class="v" id="m-bud">—</div><div class="sub" id="m-bud-sub">Schrittweite 2/N</div></div>
-      <div class="metric"><div class="k">Goldener Rapiditätsindex η / ln φ</div><div class="v gold" id="m-phi">0</div><div class="sub" id="m-phi-sub">φ^(2n) irrational für n ≠ 0</div></div>
+      <div class="metric"><div class="k">Check β² + D_rel²</div><div class="v ok" id="m-c1">1</div></div>
+      <div class="metric"><div class="k">Check (vₓ²+vᵧ²)/c² + D_rel²</div><div class="v ok" id="m-c2">1</div></div>
+      <div class="metric"><div class="k">Exact ratio (BigInt reduced)</div><div class="v" id="m-rat">4 : 1</div><div class="sub" id="m-gcd">gcd = 1</div></div>
+      <div class="metric"><div class="k">Prime factorization m</div><div class="v" id="m-pf">—</div><div class="sub" id="m-cm">solution count C(m)</div></div>
+      <div class="metric"><div class="k">Budget step (N = n₊+n₋)</div><div class="v" id="m-bud">—</div><div class="sub" id="m-bud-sub">step size 2/N</div></div>
+      <div class="metric"><div class="k">Golden rapidity index η / ln φ</div><div class="v gold" id="m-phi">0</div><div class="sub" id="m-phi-sub">φ^(2n) irrational for n ≠ 0</div></div>
     </div>
   </section>
 
   <section id="dio-card" class="card" style="grid-column: 1 / -1; display:none;">
-    <h2>Diophantische Lösungs- &amp; Teilertabelle für <code>2ab = m(a + b)</code> ⟺ <code>(2a−m)(2b−m) = m²</code></h2>
+    <h2>Diophantine solution &amp; divisor table for <code>2ab = m(a + b)</code> ⟺ <code>(2a−m)(2b−m) = m²</code></h2>
     <p id="dio-summary" style="font-size:0.82rem; color:var(--muted); margin:0 0 8px;"></p>
     <div class="scroll">
       <table>
@@ -191,14 +191,14 @@
   </section>
 
   <p class="note">
-    <strong>Methodischer Hinweis (Anti-Zirkularität &amp; V27-Transparenz):</strong> Dieser Offline-Rechner bildet ausschließlich die bewiesenen
-    algebraischen, komplexen, varianztheoretischen und zahlentheoretischen Identitäten aus <code>EulerSagnacController.lean</code>,
+    <strong>Methodological note (anti-circularity &amp; V27 transparency):</strong> This offline calculator implements exclusively the proved
+    algebraic, complex, variance-theoretic, and number-theoretic identities from <code>EulerSagnacController.lean</code>,
     <code>SagnacTraversalVariance.lean</code>, <code>DualEulerReconstruction.lean</code>, <code>MultidimensionalEulerController.lean</code>,
-    <code>DiscreteSagnacTicks.lean</code>, <code>SagnacDiophantineClosure.lean</code> und <code>RationalLorentzGroup.lean</code> ab.
-    Die Laufzeitfader <code>t₊</code>, <code>t₋</code> und <code>T₀</code> bleiben unabhängig steuerbar; ein von Null verschiedenes
-    <code>V = D_rel² − D_sum²</code> ist ein <strong>Konsistenzresiduum außerhalb des stationären homogenen Modells</strong> (kein Nachweis von
-    Raumzeitkrümmung). Feste Budgets <code>N</code> und feste diophantische Skalen <code>m</code> bilden <em>keine</em> Gruppen unter Boost-Komposition.
-    Eine physikalische Selektion von <code>D_in = sech η</code> (vgl. <code>ClockSelectionNoGo.lean</code>) ist ausdrücklich <strong>nicht</strong> bewiesen.
+    <code>DiscreteSagnacTicks.lean</code>, <code>SagnacDiophantineClosure.lean</code>, and <code>RationalLorentzGroup.lean</code>.
+    The traversal-time faders <code>t₊</code>, <code>t₋</code>, and <code>T₀</code> remain independently controllable; a nonzero
+    <code>V = D_rel² − D_sum²</code> is a <strong>consistency residual outside the stationary homogeneous model</strong> (not evidence of
+    spacetime curvature). Fixed budgets <code>N</code> and fixed Diophantine scales <code>m</code> do <em>not</em> form groups under boost composition.
+    A physical selection of <code>D_in = sech η</code> (cf. <code>ClockSelectionNoGo.lean</code>) is explicitly <strong>not</strong> proved.
   </p>
 </main>
 <script>
@@ -290,11 +290,11 @@ function applyDiophantineTable() {
   const factors = primeFactorize(mBig);
   const { count } = exactDiophantineCount(factors);
   $('m-pf').textContent = formatFactors(factors);
-  $('m-cm').textContent = `exakt C(${mVal}) = ${count.toString()} Lösungen`;
+  $('m-cm').textContent = `exact C(${mVal}) = ${count.toString()} solutions`;
   const rows = enumerateDiophantine(mBig, 200);
   $('dio-summary').textContent =
-    `m = ${mVal} = ${formatFactors(factors)} ⇒ exakt C(m) = ${count.toString()} positive Lösungen (angezeigt: ${rows.length}). ` +
-    `Klick auf eine Zeile lädt (a, b) exakt als (t₊, t₋).`;
+    `m = ${mVal} = ${formatFactors(factors)} ⇒ exact C(m) = ${count.toString()} positive solutions (shown: ${rows.length}). ` +
+    `Click a row to load (a, b) exactly as (t₊, t₋).`;
   const tbody = $('dio-tbody');
   tbody.innerHTML = '';
   for (const r of rows) {
@@ -341,7 +341,7 @@ function update(source) {
     tm = 1 / (1 + bSnap);
     $('tp').value = Math.min(12, Math.max(0.1, tp));
     $('tm').value = Math.min(12, Math.max(0.1, tm));
-    $('mode-status').textContent = `Fixed Budget N=${N}: Stufe ${k}/${N-1} (${nPlus} : ${nMinus}), Schritt 2/N = ${fmt(2/N, 5)}, Ruhe ${N%2===0 ? 'enthalten (N gerade)' : 'nicht enthalten (N ungerade)'}.`;
+    $('mode-status').textContent = `Fixed Budget N=${N}: step ${k}/${N-1} (${nPlus} : ${nMinus}), step size 2/N = ${fmt(2/N, 5)}, rest ${N%2===0 ? 'included (N even)' : 'not included (N odd)'}.`;
   } else if (mode === 'angle' && source === 'beta') {
     const step = Math.max(1, Math.round(parseFloat($('p-snap').value) || 5));
     const bReq = parseFloat($('beta').value);
@@ -352,7 +352,7 @@ function update(source) {
     tm = 1 / (1 + bSnap);
     $('tp').value = Math.min(12, Math.max(0.1, tp));
     $('tm').value = Math.min(12, Math.max(0.1, tm));
-    $('mode-status').textContent = `Euler Angle Snap: θ_E gerastet auf ${thSnap}° (Schritt ${step}°).`;
+    $('mode-status').textContent = `Euler Angle Snap: θ_E snapped to ${thSnap}° (step ${step}°).`;
   }
 
   tp = parseFloat($('tp').value);
@@ -369,7 +369,7 @@ function update(source) {
   const vx = b * Math.cos(alpha);
   const vy = b * Math.sin(alpha);
 
-  // Sync crossfader mit Vorzeichen, wenn t+ / t- unabhängig bewegt werden
+  // Sync signed crossfader when t+ / t- are adjusted independently
   if (source !== 'beta') $('beta').value = Math.max(-0.98, Math.min(0.98, b));
 
   $('lbl-tp').textContent = fmt(tp);
@@ -384,57 +384,57 @@ function update(source) {
   $('m-dr').textContent = fmt(dRel);
   $('m-ds').textContent = fmt(dSum);
   const clamped = dSum > 1.2;
-  $('m-ds-sub').textContent = clamped ? 'geklammert bei 1.2 im Plot' : 'Summenrekonstruktion';
+  $('m-ds-sub').textContent = clamped ? 'clamped at 1.2 in plot' : 'sum reconstruction';
   $('svg-clamp').style.display = clamped ? 'block' : 'none';
-  $('svg-sum-lbl').textContent = clamped ? 'Gold: z_sum (geklammert!)' : 'Gold: z_sum = β + iD_sum';
+  $('svg-sum-lbl').textContent = clamped ? 'Gold: z_sum (clamped!)' : 'Gold: z_sum = β + iD_sum';
 
   const mv = $('m-v');
   mv.textContent = fmtSigned(V);
   mv.className = 'v ' + (Math.abs(V) < 1e-4 ? 'ok' : (V > 0 ? 'gold' : 'err'));
   $('m-v-sub').textContent = Math.abs(V) < 1e-4
-    ? 'homogen stationär konsistent'
-    : 'Konsistenzresiduum ≠ 0 (außerhalb stationärem homogenem Modell)';
+    ? 'homogeneous stationary consistent'
+    : 'consistency residual ≠ 0 (outside stationary homogeneous model)';
 
   $('m-eta').textContent = fmtSigned(eta);
   $('m-q').textContent = fmt(q);
   $('m-th').textContent = fmt(thDeg, 3) + '°';
   $('m-tharm').textContent = fmt(tH);
-  $('m-tharm-sub').textContent = `absolut T_H·T₀ = ${fmt(tH * t0, 4)}`;
+  $('m-tharm-sub').textContent = `absolute T_H·T₀ = ${fmt(tH * t0, 4)}`;
   $('m-vx').textContent = fmtSigned(vx);
   $('m-vy').textContent = fmtSigned(vy);
   $('m-c1').textContent = fmt(b*b + dRel*dRel, 12);
   $('m-c2').textContent = fmt(vx*vx + vy*vy + dRel*dRel, 12);
 
-  // Exaktes BigInt-Verhältnis & Budget
+  // Exact BigInt ratio & budget
   const rat = floatToBigRatio(tp, tm, 10000n);
   $('m-rat').textContent = `${rat.a} : ${rat.b}`;
-  $('m-gcd').textContent = `gekürzt aus ${rat.rawA}:${rat.rawB} (gcd=${rat.g})`;
+  $('m-gcd').textContent = `reduced from ${rat.rawA}:${rat.rawB} (gcd=${rat.g})`;
   const Nsum = rat.a + rat.b;
   $('m-bud').textContent = `N = ${Nsum}`;
-  $('m-bud-sub').textContent = `max β = ${fmt(1 - 2/Number(Nsum), 5)} · Ruhe: ${Nsum % 2n === 0n ? 'ja' : 'nein'}`;
+  $('m-bud-sub').textContent = `max β = ${fmt(1 - 2/Number(Nsum), 5)} · rest: ${Nsum % 2n === 0n ? 'yes' : 'no'}`;
 
   const phiIdx = eta / LN_PHI;
   $('m-phi').textContent = fmtSigned(phiIdx, 6);
   const nearInt = Math.abs(phiIdx - Math.round(phiIdx)) < 1e-3 && Math.round(phiIdx) !== 0;
   $('m-phi-sub').textContent = nearInt
     ? `≈ ${Math.round(phiIdx)}·ln φ ⇒ q²=φ^(${2*Math.round(phiIdx)}) irrational`
-    : 'φ^(2n) irrational für n ≠ 0';
+    : 'φ^(2n) irrational for n ≠ 0';
 
   if (mode === 'diophantine') {
     applyDiophantineTable();
   } else {
     $('m-pf').textContent = '—';
-    $('m-cm').textContent = 'Modus „Diophantine“ wählen';
+    $('m-cm').textContent = 'select “Diophantine” mode';
   }
   if (mode === 'continuous') {
-    $('mode-status').textContent = 'Continuous: t₊, t₋ und T₀ sind frei; Crossfader bewegt homogen auf D_rel = D_sum.';
+    $('mode-status').textContent = 'Continuous: t₊, t₋, and T₀ are free; crossfader moves homogeneously along D_rel = D_sum.';
   } else if (mode === 'ticks') {
     const tau = parseFloat($('p-tau').value) || 1;
-    $('mode-status').textContent = `Integer Tick (τ=${tau}): β, D und γ sind exakt unabhängig von τ; kanonisch gekürzt auf ${rat.a}:${rat.b}.`;
+    $('mode-status').textContent = `Integer Tick (τ=${tau}): β, D, and γ are exactly independent of τ; canonically reduced to ${rat.a}:${rat.b}.`;
   } else if (mode === 'golden') {
-    $('mode-status').textContent = 'Golden Rapidities: η = n·ln φ liefert q² = φ^(2n), das für jedes n ∈ ℤ \\ {0} irrational ist (kein rationales Tick-Verhältnis).';
+    $('mode-status').textContent = 'Golden Rapidities: η = n·ln φ yields q² = φ^(2n), which is irrational for every n ∈ ℤ \\ {0} (no rational tick ratio).';
   } else if (mode === 'independent') {
-    $('mode-status').textContent = 'Independent Traversal Profile: kein Zwang auf V = 0; Abweichungen bleiben als Konsistenzresiduum sichtbar.';
+    $('mode-status').textContent = 'Independent Traversal Profile: no constraint on V = 0; deviations remain visible as a consistency residual.';
   }
 
   $('vec-rel').setAttribute('x2', b); $('vec-rel').setAttribute('y2', -dRel);

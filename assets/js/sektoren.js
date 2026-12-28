@@ -13,7 +13,7 @@ if(slider){
   by('curves').innerHTML='<defs><clipPath id="windowB"><rect x="54" y="12" width="616" height="230"/></clipPath></defs>'+
     [1,0,-.5,-1].map(t=>'<path d="M54 '+y(t*L)+'h616" stroke="currentColor" opacity=".22"/><text x="1" y="'+(5+y(t*L))+'" fill="currentColor">'+t+'</text>').join('')+
     '<g clip-path="url(#windowB)" fill="none" stroke-width="3"><path stroke="#de9236" d="'+path(abs)+'"/><path stroke="#259ba3" d="'+path(sig)+'"/><path stroke="currentColor" stroke-width="1.5" d="M'+x(n)+' 10V245"/></g><text x="54" y="265" fill="currentColor">0</text><text x="555" y="265" fill="currentColor">n ≤ '+N+'</text>';
-  by('stats').textContent='ℓ = '+L+' · n = '+n+' · absolut '+(abs(n)/L).toFixed(3)+' · signiert '+(sig(n)/L).toFixed(3);
+  by('stats').textContent='ℓ = '+L+' · n = '+n+' · absolute '+(abs(n)/L).toFixed(3)+' · signed '+(sig(n)/L).toFixed(3);
  }
  slider.oninput=()=>{by('order').max=Math.floor(+slider.value/2);draw()};
  by('order').oninput=draw;slider.oninput();
@@ -21,7 +21,7 @@ if(slider){
  function filter(){
    const q=by('find').value.toLowerCase(),v=by('group').value;
    const hit=nodes.filter(a=>(!v||a.dataset.group===v)&&a.textContent.toLowerCase().includes(q));
-   entries.replaceChildren(...hit);by('count').textContent=hit.length+' Treffer';
+   entries.replaceChildren(...hit);by('count').textContent=hit.length+(hit.length===1?' match':' matches');
  }
  by('find').oninput=filter;by('group').onchange=filter;filter();
 }
@@ -31,7 +31,7 @@ if(line){
  line.max=n;
  function show(){
   const k=+line.value;
-  by('step').textContent='Zeile '+k+' / '+n;
+  by('step').textContent='Line '+k+' / '+n;
   by('fragment').textContent=rows.slice(Math.max(0,k-4),k-1).join('\n')+(k>1?'\n':'');
   by('now').textContent=rows[k-1];
   by('prev').disabled=k===1;by('next').disabled=k===n;
@@ -89,8 +89,8 @@ if(line){
  function show(){
   const p=+el.value,before=smooth(240,p-1),after=smooth(240,p),lower=smooth(Math.floor(240/p),p-1);
   const a=[before,-p*lower,after],k=185/Math.max(1,...a.map(Math.abs));
-  document.getElementById('jumpbars').innerHTML='<path d="M360 0V160" stroke="currentColor"/>'+a.map((v,i)=>'<text fill="currentColor" x="5" y="'+(33+50*i)+'">'+['Vorher','Sprung','Nachher'][i]+'</text><rect x="'+(360+Math.min(0,k*v))+'" y="'+(10+i*50)+'" height="32" width="'+Math.abs(v*k)+'" fill="'+(v<0?'#de9236':'#259ba3')+'"/><text x="560" y="'+(33+i*50)+'" fill="currentColor">'+v+'</text>').join('');
-  document.getElementById('jumps').textContent='Nachher − vorher = '+(after-before)+' · Gegenrechnung −'+p+' × ('+lower+') = '+(-p*lower)+' · B′ = '+Math.floor(240/p);
+  document.getElementById('jumpbars').innerHTML='<path d="M360 0V160" stroke="currentColor"/>'+a.map((v,i)=>'<text fill="currentColor" x="5" y="'+(33+50*i)+'">'+['Before','Jump','After'][i]+'</text><rect x="'+(360+Math.min(0,k*v))+'" y="'+(10+i*50)+'" height="32" width="'+Math.abs(v*k)+'" fill="'+(v<0?'#de9236':'#259ba3')+'"/><text x="560" y="'+(33+50*i)+'" fill="currentColor">'+v+'</text>').join('');
+  document.getElementById('jumps').textContent='After − before = '+(after-before)+' · Cross-check −'+p+' × ('+lower+') = '+(-p*lower)+' · B′ = '+Math.floor(240/p);
  }
  el.onchange=show;show();
 })();
@@ -132,7 +132,7 @@ if(line){
    ctx.fillRect(Math.floor((d-1)*l),Math.floor((H-e)*l),Math.ceil(l),Math.ceil(l));
   }
   const stat=document.getElementById('b13stat');
-  stat.textContent='H = '+H+' · D = '+D+' · Q = '+q+'\nKurze Faktoren '+strip+' · Strahlen danach '+ray+' · Kern '+n+' von '+H*H+'\nT = '+T.toExponential(6)+'\nB = '+B.toExponential(6)+'\n|T+B| = '+Math.abs(T+B).toExponential(5)+'\nSchranke = '+((2*1.25**1.5+2*q*1.25**2.5)/Math.sqrt(x)).toPrecision(6)+'\nKontrollfehler der vollen Summe = '+Math.abs(total+T).toExponential(2);
+  stat.textContent='H = '+H+' · D = '+D+' · Q = '+q+'\nShort factors '+strip+' · Rays after '+ray+' · Core '+n+' of '+H*H+'\nT = '+T.toExponential(6)+'\nB = '+B.toExponential(6)+'\n|T+B| = '+Math.abs(T+B).toExponential(5)+'\nBound = '+((2*1.25**1.5+2*q*1.25**2.5)/Math.sqrt(x)).toPrecision(6)+'\nFull-sum check error = '+Math.abs(total+T).toExponential(2);
   stat.dataset.diff=Math.abs(total+T);
   stat.dataset.n=n;
  }

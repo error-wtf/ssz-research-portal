@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V31 · Fernfeld</title><meta name="description" content="SSZ V31, Kapitel Fernfeld: Explizite Restabschätzungen und die konditionale Entwicklung y(r)=−GE/r+O(r⁻⁵) aus angegebenen Feldhypothesen; ohne kovariante Dynamik oder empirische Bestätigung.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V31 · Far Field</title><meta name="description" content="SSZ V31, Far Field chapter: Explicit remainder estimates and the conditional expansion y(r)=−GE/r+O(r⁻⁵) from stated field hypotheses; without covariant dynamics or empirical confirmation.">
 <link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
 <link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
 <script defer src="assets/js/site.js?v=20261222.3"></script>
@@ -28,26 +28,26 @@
   </div>
 </nav>
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
-<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean-Sätze</a></p>
-<nav aria-label="Kapitel"><a href="ssz-v31.html">Übersicht</a> · <a href="ssz-v31-kapazitaet.html">Kapazität</a> · <a href="ssz-v31-intervall.html">Energieintervall</a> · <a href="ssz-v31-virial.html">Virial und Fluss</a> · <strong>Fernfeld</strong></nav><h1>4 · Fernfeld ohne vorgegebene Newton-Form</h1>
-<p>Die <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Flux.lean">Außenhypothesen</a> nennen Positivität, Z≤1, nichtnegative Ableitung v, Z→1, die Flussdefinition, die klassische Euler-Gleichung und F→P. Sie enthalten keine Entwicklung in Potenzen von 1/r. Für ein Radialfeld mit klassischer Gleichung und stetiger nichtnegativer Ableitung liefert <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Field.lean">classical_field</a> diese Außenhypothesen mit P gleich dem quartischen Flussintegral.</p>
-<h2>Explizite Restabschätzung</h2>
-<p>Da ZF monoton gegen P wächst, gilt für r≥1</p>
+<div class="sektor"><article><p class="eyebrow">SSZ V31 · <a href="ssz-v30.html">V30</a> · <a href="ssz-v31.html#lean31">52 Lean theorems</a></p>
+<nav aria-label="Chapters"><a href="ssz-v31.html">Overview</a> · <a href="ssz-v31-kapazitaet.html">Capacity</a> · <a href="ssz-v31-intervall.html">Energy Interval</a> · <a href="ssz-v31-virial.html">Virial and Flux</a> · <strong>Far Field</strong></nav><h1>4 · Far Field Without an Assumed Newtonian Form</h1>
+<p>The <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Flux.lean">exterior hypotheses</a> specify positivity, Z≤1, nonnegative derivative v, Z→1, the flux definition, the classical Euler equation, and F→P. They do not assume an expansion in powers of 1/r. For a radial field satisfying the classical equation with a continuous nonnegative derivative, <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Field.lean">classical_field</a> supplies these exterior hypotheses with P equal to the quartic flux integral.</p>
+<h2>Explicit remainder estimate</h2>
+<p>Since ZF increases monotonically to P, for r≥1 we have</p>
 <pre><code>0 ≤ r²v ≤ r²v/Z ≤ ZF ≤ P.
 0 ≤ P−ZF ≤ 8ℓ²P⁴/r⁵.
 </code></pre>
-<p>Die zweite Abschätzung entsteht aus (ZF)′=8ℓ²r²v⁴ und v≤P/r². Lean verwendet eine Vergleichsfunktion und verzichtet auf den zusätzlichen Faktor 1/5 der exakten Integration. Aus der Flussdefinition folgt weiter</p>
+<p>The second bound follows from (ZF)′=8ℓ²r²v⁴ and v≤P/r². Lean uses a comparison function and drops the extra factor of 1/5 from exact integration. From the flux definition it follows further that</p>
 <pre><code>ZF−r²v/Z = 8ℓ²r²Zv³ ≤ 8ℓ²P³/r⁴.
 0 ≤ P/r²−v/Z ≤ 8ℓ²(P⁴+P³)/r⁶.
 </code></pre>
-<p>Da log Z+P/r im Unendlichen verschwindet, liefert erneuter Vergleich die explizite Schranke</p>
+<p>Since log Z+P/r vanishes at infinity, applying the comparison argument again yields the explicit bound</p>
 <pre><code>0 ≤ log Z(r)+P/r ≤ 8ℓ²(P⁴+P³)/r⁵.
 </code></pre>
-<p>Unter der Identifikation P=GE/2 folgt für y=2 log Z in <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Field.lean">far_field_energy</a> die formale Big-O-Aussage</p>
+<p>Under the identification P=GE/2, setting y=2 log Z in <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/V31Field.lean">far_field_energy</a> yields the formal big-O statement</p>
 <pre><code>y(r) = −GE/r + O(r⁻⁵).
 </code></pre>
-<p>Dies ist eine konditionale Aussage über das statische radiale Variationsmodell. E darf erst nach dem Nachweis der Energiegleichheit mit E⋆ identifiziert werden. Die Exponentialentwicklung für D=exp(y) folgt analytisch durch Taylorentwicklung bis zur vierten Ordnung. Die euklidische Radialkoordinate von M1 ist keine abgeleitete Raumzeitkoordinate. Eine kovariante Dynamik, eine PPN-Übereinstimmung oder eine empirische Bestätigung folgen aus diesem Resultat nicht.</p><p><a class="button" href="https://raw.githubusercontent.com/error-wtf/beweise/f3427916a17cc541a0bb89037889f30b544459da/docs/pdf/nachweise/ssz-v31-fernfeld.pdf">Kapitel als PDF</a></p>
-<p>Carmen Casu und Lino Casu · KI-Assistenz · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Beweisstand f3427916a17c</a></p>
+<p>This is a conditional statement about the static radial variational model. E may be identified with E⋆ only after the energy equality has been established. The exponential expansion for D=exp(y) follows analytically by Taylor expansion to fourth order. The Euclidean radial coordinate of M1 is not a derived spacetime coordinate. Neither covariant dynamics, nor PPN agreement, nor empirical confirmation follows from this result.</p><p><a class="button" href="https://raw.githubusercontent.com/error-wtf/beweise/f3427916a17cc541a0bb89037889f30b544459da/docs/pdf/nachweise/ssz-v31-fernfeld.pdf">Chapter as PDF</a></p>
+<p>Carmen Casu and Lino Casu · AI assistance · <a href="https://github.com/error-wtf/beweise/blob/f3427916a17cc541a0bb89037889f30b544459da/docs/ssz-v31/README.md">Proof snapshot f3427916a17c</a></p>
 </article></div></main><footer class="footer"><div class="footer-inner">
   <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
   <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>

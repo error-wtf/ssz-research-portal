@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V27 · Gerichtete Geometrie, Bindung und Plateau</title>
-<meta name="description" content="SSZ V27 trennt die Modellversionen, legt einen analytischen Plateau-Beweisentwurf vor und prüft die Konsequenzen der festgelegten Metrik: Prüfbericht und 34 geprüfte Lean-Typen mit Axiomen, ohne empirische Bestätigung.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V27 · Directed Geometry, Binding, and Plateau</title>
+<meta name="description" content="SSZ V27 separates the model versions, presents an analytic plateau proof draft, and examines the consequences of the specified metric: review report and 34 verified Lean types with axioms, without empirical confirmation.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
 <link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
@@ -31,218 +31,218 @@
   </div>
 </nav>
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
-<div class="sektor"><p class="eyebrow">Forschungsbericht · SSZ V27</p>
-<nav aria-label="Kapitel"><a href="ssz-v28.html">Neu · V28 zur kritischen Ladung</a> · <a href="#modell">Modellvergleich</a> · <a href="#plateau">Plateau</a> · <a href="#metrik">Metrik und Bahnen</a> · <a href="#pruefung">Nachweise</a></nav>
-<section id="modell"><h1>SSZ V27 · Gerichtete Geometrie, Bindung und Plateau</h1>
-<p><strong>Carmen Casu und Lino Casu</strong> sind die menschlichen Ideengeber der dokumentierten Forschungsansätze. KI-Systeme dienten der Forschungs- und Formalisierungsassistenz. V27 trennt die Modellversionen, eine analytische Beweisvorlage und die Konsequenzen der im Portal festgelegten Metrik. Keine empirische Bestätigung, kein Fit, keine Prioritätsbehauptung.</p>
-<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/PLATEAU.md">Analytischer Plateau-Beweisentwurf</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/METRIK.md">Metrik und Bahnstruktur</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/REVIEW.md">Prüfbericht</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/lean.txt">Lean-Typen</a></p>
-<h2>1 · Warum die ursprünglichen Ziele nicht gemeinsam erfüllbar sind</h2>
-<p>Im <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean">historischen Typ M0</a> bedeutet die Testklasse ContDiff ℝ ⊤ in dieser Mathlib-Version analytisch. Eine analytische Funktion mit kompaktem Träger auf dem zusammenhängenden Raum ℝ³ verschwindet identisch. Folglich prüft die schwache Gleichung nur 0=0. Sie erzwingt keine Beziehung zwischen Profil und eingetragenem Gradienten.</p>
-<p>Wähle deshalb ein nichttriviales glattes kompaktes f, skaliere seine Amplitude mit exp(−3t/2) und setze y=−t auf seinem Träger, außerhalb mit kompaktem Auslauf. In M0 sind die eingetragenen Gradienten null zulässig. Die gewichtete Norm wächst wie exp(t), das gewichtete Potential fällt höchstens wie exp(−t), die beiden Feldenergien sind null. Damit ist das quartische Infimum ebenfalls null. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27History.lean">V27History.lean</a> bindet den unbeschränkten Kollaps und die <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/abdeckung/dossiers/beweisversuche/M0/B02_widerlegung.lean">formale Widerlegung von T06</a> ein. Das historische Tor und sämtliche archivierten Erklärungen bleiben erhalten.</p>
-<p>Die <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean">produktive Fassung M1</a> prüft gegen glatte kompakt getragene Funktionen mit ContDiff ℝ ∞. Die Namenräume sind getrennt. Die acht Anschlüsse in <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Targets.lean">V27Targets.lean</a> haben die vollständigen M1-Typen ohne Zusatzprämissen. Sie verwenden existierende Beweise. Sie sind keine acht neuen Grundlagenbeweise und kein erfolgreicher Durchlauf des historischen M0-Tors.</p>
+<div class="sektor"><p class="eyebrow">Research report · SSZ V27</p>
+<nav aria-label="Chapters"><a href="ssz-v28.html">New · V28 on the critical charge</a> · <a href="#modell">Model comparison</a> · <a href="#plateau">Plateau</a> · <a href="#metrik">Metric and orbits</a> · <a href="#pruefung">Verification</a></nav>
+<section id="modell"><h1>SSZ V27 · Directed Geometry, Binding, and Plateau</h1>
+<p><strong>Carmen Casu and Lino Casu</strong> are the human originators of the documented research approaches. AI systems served as research and formalization assistance. V27 separates the model versions, an analytic proof draft, and the consequences of the metric specified in the portal. No empirical confirmation, no fit, no priority claim.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/PLATEAU.md">Analytic plateau proof draft</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/METRIK.md">Metric and orbit structure</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/REVIEW.md">Review report</a> · <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/lean.txt">Lean types</a></p>
+<h2>1 · Why the original targets cannot be satisfied jointly</h2>
+<p>In the <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean">historical type M0</a>, the test class ContDiff ℝ ⊤ means analytic in this Mathlib version. An analytic function with compact support on the connected space ℝ³ vanishes identically. Consequently the weak equation checks only 0=0 and enforces no relation between the profile and the supplied gradient.</p>
+<p>Therefore choose a nontrivial smooth compactly supported f, scale its amplitude by exp(−3t/2), and set y=−t on its support with a compactly supported tail outside. In M0, zero supplied gradients are admissible. The weighted norm grows like exp(t), the weighted potential decays at most like exp(−t), and both field energies are zero. Thus the quartic infimum is also zero. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27History.lean">V27History.lean</a> incorporates the unbounded collapse and the <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/abdeckung/dossiers/beweisversuche/M0/B02_widerlegung.lean">formal refutation of T06</a>. The historical gate and all archived statements remain preserved.</p>
+<p>The <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean">production version M1</a> tests against smooth compactly supported functions with ContDiff ℝ ∞. The namespaces are separate. The eight bridges in <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Targets.lean">V27Targets.lean</a> have the full M1 types without additional premises. They reuse existing proofs; they are neither eight new foundational proofs nor a passing run of the historical M0 gate.</p>
 <table>
 <thead>
 <tr>
-<th>Ziel</th>
-<th>M1-Beleg</th>
-<th>Geltungsbereich</th>
+<th>Target</th>
+<th>M1 evidence</th>
+<th>Scope</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>T01 flache Schwelle</td>
+<td>T01 flat threshold</td>
 <td>M1FlatThreshold</td>
-<td>Minimum auch am kritischen Wert, keines darunter</td>
+<td>Minimum also at the critical value, none below</td>
 </tr>
 <tr>
-<td>T02 Kollaps</td>
+<td>T02 collapse</td>
 <td>M1T02</td>
-<td>jedes Q&gt;0, Infimum null ohne Minimum</td>
+<td>every Q&gt;0, infimum zero without minimum</td>
 </tr>
 <tr>
-<td>T03 und T05</td>
+<td>T03 and T05</td>
 <td>M1CapClosure</td>
-<td>Existenz und Kompaktheit für positive Kappe und Ladung</td>
+<td>Existence and compactness for positive cap and charge</td>
 </tr>
 <tr>
 <td>T04</td>
 <td>M1FlatClosure</td>
-<td>flache Kompaktheit gemäß Originaltyp der Korrektur</td>
+<td>flat compactness per the original type of the correction</td>
 </tr>
 <tr>
 <td>T06</td>
-<td>M1MorreyMixed und M1T06Schranke</td>
-<td>strikt positive explizite Untergrenze</td>
+<td>M1MorreyMixed and M1T06Schranke</td>
+<td>strictly positive explicit lower bound</td>
 </tr>
 <tr>
-<td>T07 und T08</td>
+<td>T07 and T08</td>
 <td>M1T08Closure</td>
-<td>Existenz und Kompaktheit für hinreichend kleine positive Ladung</td>
+<td>Existence and compactness for sufficiently small positive charge</td>
 </tr>
 <tr>
 <td>T09</td>
-<td>M1PlateauDeficit und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Plateau.lean">V27Plateau</a></td>
-<td>neues analytisches Argument, formaler Abschluss offen</td>
+<td>M1PlateauDeficit and <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Plateau.lean">V27Plateau</a></td>
+<td>new analytic argument, formal closure open</td>
 </tr>
 </tbody>
 </table>
-<p>Die Nummern richten sich nach den Dossiers. Maßgeblich sind stets die Zielnamen. T09 steht separat vom achtteiligen historischen Gate.</p>
-<h2>2 · Echte Profile und Energien in M1</h2>
-<p>Schreibe ρ=|f|², m⋆²=m²−λ&gt;0 und V(s)=m⋆²s+(λ/b)log(1+bs), mit m,λ,b,G,ℓ&gt;0. Dann m⋆²s≤V(s)≤m²s für s≥0. Für die zwei reellen Komponenten von f gilt f∈H¹. Das reelle Feld y liegt in L⁶ mit schwachem Gradienten in L². Alle geforderten Energieintegrale müssen endlich sein, J muss positiv sein.</p>
+<p>The numbering follows the dossiers; the target names are always authoritative. T09 stands separately from the eight-part historical gate.</p>
+<h2>2 · Genuine profiles and energies in M1</h2>
+<p>Write ρ=|f|², m⋆²=m²−λ&gt;0, and V(s)=m⋆²s+(λ/b)log(1+bs), with m,λ,b,G,ℓ&gt;0. Then m⋆²s≤V(s)≤m²s for s≥0. For the two real components of f, f∈H¹. The real field y lies in L⁶ with weak gradient in L². All required energy integrals must be finite, and J must be positive.</p>
 <pre><code>J = ∫ exp(−4y)ρ,   T = ∫ |∇f|²,   U = ∫ exp(−2y)V(ρ)
 W₂ = ∫ |∇y|²/(8πG),   W₄ = ℓ²∫ exp(2y)|∇y|⁴/(8πG)
 E₂ = Q²/(4J)+T+U+W₂,   E₄ = E₂+W₄.
 </code></pre>
-<p><strong>Kollaps.</strong> Wähle ψ glatt, kompakt getragen und nicht null, χ glatt, kompakt, 0≤χ≤1 und gleich eins auf dem Träger von ψ. Für r=exp(−L), f=ψ(x/r), y=−Lχ(x/r) sind alle Zulässigkeitsbedingungen direkt erfüllt. Die Substitution x=rξ gibt</p>
+<p><strong>Collapse.</strong> Choose ψ smooth, compactly supported, and nonzero, and χ smooth, compactly supported, with 0≤χ≤1 and equal to one on the support of ψ. For r=exp(−L), f=ψ(x/r), and y=−Lχ(x/r), all admissibility conditions hold directly. Substituting x=rξ gives</p>
 <pre><code>J = exp(L) ∫ |ψ|²,    T = exp(−L) ∫ |∇ψ|²,
 U = exp(−L) ∫ V(|ψ|²),   W₂ = L² exp(−L) ∫ |∇χ|²/(8πG).
 </code></pre>
-<p>Damit fällt E₂ gegen null, während der Ladungsterm für jedes einzelne zulässige Paar positiv ist. Die Skalen- und Zulässigkeitssätze stehen in M1T02.</p>
-<p><strong>Quartische Untergrenze.</strong> Mit z=exp(y/2) gilt exp(2y)|∇y|⁴=16|∇z|⁴. Für h=(1−z)₊ gilt |∇h|≤|∇y|/2 und |∇h|⁴≤exp(2y)|∇y|⁴/16. Die schwache Kettenregel folgt hier aus der global Lipschitz-stetigen abgeschnittenen Funktion. Zudem h≤|y|/2. Durch Mittelung auf einer Kugel vom Radius r sind der Mittelwert durch C r^(−1/2)‖h‖₆ und die Abweichung durch C r^(1/4)‖∇h‖₄ beschränkt. Optimierung und Sobolev ergeben ‖h‖∞³≤C‖∇h‖₂‖∇h‖₄². Dies erklärt die Skala. Die konkrete Konstante folgt aus der strengeren vorhandenen M1-Beweiskette mit ihrer glatten Majorante. Unterhalb E₀ ist z≥1/2 fast überall, also U≥m⋆²J/16. Minimierung von Q²/(4J)+m⋆²J/16 ergibt</p>
+<p>Thus E₂ decays to zero, while the charge term is positive for each individual admissible pair. The scaling and admissibility theorems are in M1T02.</p>
+<p><strong>Quartic lower bound.</strong> With z=exp(y/2), we have exp(2y)|∇y|⁴=16|∇z|⁴. For h=(1−z)₊, |∇h|≤|∇y|/2 and |∇h|⁴≤exp(2y)|∇y|⁴/16. The weak chain rule follows here from the globally Lipschitz truncated function. Moreover h≤|y|/2. Averaging over a ball of radius r bounds the mean by C r^(−1/2)‖h‖₆ and the oscillation by C r^(1/4)‖∇h‖₄. Optimizing and applying Sobolev give ‖h‖∞³≤C‖∇h‖₂‖∇h‖₄², explaining the scaling. The concrete constant follows from the stricter existing M1 proof chain with its smooth majorant. Below E₀ we have z≥1/2 almost everywhere, hence U≥m⋆²J/16. Minimizing Q²/(4J)+m⋆²J/16 yields</p>
 <pre><code>inf E₄ ≥ min{ℓ/(288√3 G), m⋆ Q/4} &gt; 0.
 </code></pre>
-<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Bounds.lean">V27Bounds.lean</a> prüft den vollständigen Infimumstyp einschließlich der expliziten Konstante.</p>
-<p><strong>Strikte Bindung.</strong> Wähle ∫|ψ|²=Q/(2m) und setze f=R^(−3/2)ψ(x/R), y=−αχ(x/R)/R. Dann J=exp(4α/R)Q/(2m), T=R⁻²∫|∇ψ|² und U≤exp(2α/R)mQ/2. Mit C_G=∫|∇χ|²/(8πG)&gt;0 erhält man W₂=C_G α²/R und W₄≤ℓ²α⁴∫|∇χ|⁴/(8πG R⁵). Für festes α liefert Taylor</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Bounds.lean">V27Bounds.lean</a> checks the complete infimum type including the explicit constant.</p>
+<p><strong>Strict binding.</strong> Choose ∫|ψ|²=Q/(2m) and set f=R^(−3/2)ψ(x/R), y=−αχ(x/R)/R. Then J=exp(4α/R)Q/(2m), T=R⁻²∫|∇ψ|², and U≤exp(2α/R)mQ/2. With C_G=∫|∇χ|²/(8πG)&gt;0, we obtain W₂=C_G α²/R and W₄≤ℓ²α⁴∫|∇χ|⁴/(8πG R⁵). For fixed α, Taylor expansion yields</p>
 <pre><code>E₄ ≤ mQ + (C_G α²−mQα)/R + O(R⁻²).
 C_G α²−mQα = C_G(α−mQ/(2C_G))²−m²Q²/(4C_G).
 </code></pre>
-<p>Die Wahl α=mQ/(2C_G) minimiert den führenden Koeffizienten. Für großes R gilt auch α/R&lt;cap. Damit sind beide strikten Tests erfüllt. Im Kappenmodell folgt aus y≥−cap zusätzlich U≥m⋆² exp(−2cap)J und somit E₂≥m⋆ exp(−cap)Q. Die quadratische Optimierung und die Bindungsaussagen sind formal geprüft. Die konkreten früheren Testfamilien werden unverändert importiert. Bindung allein beweist keine Existenz.</p></section><section id="plateau"><h2>T09 · Ein innerer Vergleich und ein äußerer Massenterm</h2>
-<p><strong>Analytischer Beweisentwurf für M1.</strong> Dieser Text liefert ein Argument für beide Restprämissen des vorhandenen Satzes <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauDeficit.lean">finitePlateauTarget_iff</a>. Es ist kein Lean-Zertifikat von FinitePlateauTarget und wurde nicht extern begutachtet. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Plateau.lean">V27Plateau.lean</a> prüft die skalaren Schritte und den Anschluss unter offengelegten Voraussetzungen.</p>
-<p>Verwendet werden die <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/README.md">Definitionen aus V27</a>, die üblichen Sobolev-, Morrey- und lokalen Rellich-Sätze in drei Dimensionen sowie Hardy–Littlewood und Pólya–Szegő in der <a href="https://www.math.utoronto.ca/almut/rearrange.pdf">Darstellung von Burchard</a>. Für homogene Räume werden positive Abschneidungen oberhalb eines Niveaus ε benutzt. Diese haben endliches Trägermaß nach L⁶-Kontrolle. Zusätzliche obere Abschneidung und Grenzübergang liefern die homogenen Versionen. Alle punktweisen Aussagen zu schwachen Feldern gelten für geeignete Vertreter oder fast überall.</p>
-<h3>1 · Vergleich mit einem singulären inneren Profil</h3>
-<p>Schreibe W=W₂+W₄, H=T+U+W, e(Q)=inf E₄ und E⋆=sup_{Q&gt;0} e(Q). Die vorhandenen M1-Sätze liefern 0&lt;E⋆&lt;∞, Monotonie und Stetigkeit von e sowie e(Q)&lt;mQ. Die beiden verbleibenden Aufgaben sind ein uniformes oberes Limit für 4J(E⋆−H) und die Existenz eines Minimums für e(Q)&lt;E⋆.</p>
-<p>Eine rein globale Forderung κr(E⋆−W)≤exp(2y) für alle Radien kann nicht stimmen. Schon y=0 mit E⋆&gt;0 widerlegt sie im Unendlichen. Außerdem dürfen Punktwerte nicht beliebig für Äquivalenzklassen vorgeschrieben werden. Wir verwenden die radiale Abschätzung nur im Inneren.</p>
-<p>Für beliebiges zulässiges y mit d=E⋆−W(y)&gt;0 setze t=(−y)₊, bilde die symmetrisch fallende Umordnung t* und schreibe Y=−t*, Z=exp(Y/2). Die Abschneidung erhöht W nicht. Pólya–Szegő wird getrennt auf t für den quadratischen und auf 1−exp(−t/2) für den quartischen Term angewandt. Die letztere Funktion ist monoton in t, ihre Umordnung ist 1−Z. Damit ist W(Y)≤W(y), und Z wächst radial. Die Materie wird in diesem Schritt überhaupt nicht verändert.</p>
-<p>Für r&gt;0 ersetze Y im Ball durch Y(r)+log(s/r), s=|x|. Die Spuren stimmen an der Kugel überein. Das neue Feld ist in L⁶, sein Gradient im Inneren hat Betrag 1/s und ist in L². Der isolierte Punkt erzeugt keinen schwachen Randterm, da s²|log s|→0. Die exakten inneren Kosten sind</p>
-<pre><code>W₂ innen = r/(2G),      W₄ innen = ℓ² Z(r)⁴/(2Gr).
+<p>Choosing α=mQ/(2C_G) minimizes the leading coefficient. For large R we also have α/R&lt;cap. Thus both strict tests are satisfied. In the cap model, y≥−cap additionally implies U≥m⋆² exp(−2cap)J and hence E₂≥m⋆ exp(−cap)Q. The quadratic optimization and binding statements are formally verified; the concrete earlier test families are imported unchanged. Binding alone does not prove existence.</p></section><section id="plateau"><h2>T09 · An inner comparison and an outer mass term</h2>
+<p><strong>Analytic proof draft for M1.</strong> This text presents an argument for both remaining premises of the existing theorem <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1PlateauDeficit.lean">finitePlateauTarget_iff</a>. It is not a Lean certificate of FinitePlateauTarget and has not been externally peer-reviewed. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Plateau.lean">V27Plateau.lean</a> checks the scalar steps and the connection under explicitly disclosed assumptions.</p>
+<p>Used are the <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/README.md">definitions from V27</a>, the standard Sobolev, Morrey, and local Rellich theorems in three dimensions, and Hardy–Littlewood and Pólya–Szegő as presented by <a href="https://www.math.utoronto.ca/almut/rearrange.pdf">Burchard</a>. For homogeneous spaces, positive truncations above a level ε are used; these have finite support measure by L⁶ control. An additional upper truncation and passage to the limit yield the homogeneous versions. All pointwise statements for weak fields hold for suitable representatives or almost everywhere.</p>
+<h3>1 · Comparison with a singular inner profile</h3>
+<p>Write W=W₂+W₄, H=T+U+W, e(Q)=inf E₄, and E⋆=sup_{Q&gt;0} e(Q). The existing M1 theorems give 0&lt;E⋆&lt;∞, monotonicity and continuity of e, and e(Q)&lt;mQ. The two remaining tasks are a uniform upper bound for 4J(E⋆−H) and the existence of a minimizer for e(Q)&lt;E⋆.</p>
+<p>A purely global requirement κr(E⋆−W)≤exp(2y) for all radii cannot hold; even y=0 with E⋆&gt;0 refutes it at infinity. Moreover, pointwise values cannot be prescribed arbitrarily for equivalence classes. We use the radial bound only in the interior.</p>
+<p>For any admissible y with d=E⋆−W(y)&gt;0, set t=(−y)₊, form the symmetric decreasing rearrangement t*, and write Y=−t*, Z=exp(Y/2). Truncation does not increase W. Pólya–Szegő is applied separately to t for the quadratic term and to 1−exp(−t/2) for the quartic term. The latter function is monotone in t, and its rearrangement is 1−Z. Hence W(Y)≤W(y), and Z is radially increasing. The matter profile is not changed at all in this step.</p>
+<p>For r&gt;0, replace Y inside the ball by Y(r)+log(s/r), s=|x|. The traces match on the sphere. The new field lies in L⁶, and its gradient in the interior has magnitude 1/s and lies in L². The isolated point produces no weak boundary term since s²|log s|→0. The exact inner costs are</p>
+<pre><code>W₂ inner = r/(2G),      W₄ inner = ℓ² Z(r)⁴/(2Gr).
 </code></pre>
-<p>Tatsächlich ist exp(2Y_neu)=Z(r)⁴(s/r)². Dieses neue Feld allein liefert eine obere Schranke für E⋆. Wähle für jedes feste Q einen nichttrivialen glatten Materiebuckel ψ(x/ε) mit Träger im Ring ε&lt;|x|&lt;2ε&lt;r. Dann J ist eine positive Konstante mal ε⁻¹, T und U sind O(ε). Die Profile erfüllen alle Integrabilitätsforderungen einzeln. Nach ε→0 ist e(Q)≤W(Y_neu) für jedes Q. Erst jetzt wird das Supremum gebildet. Da die entfernte innere Energie nichtnegativ war, gilt</p>
+<p>Indeed, exp(2Y_new)=Z(r)⁴(s/r)². This new field alone supplies an upper bound for E⋆. For each fixed Q, choose a nontrivial smooth matter bump ψ(x/ε) supported in the annulus ε&lt;|x|&lt;2ε&lt;r. Then J is a positive constant times ε⁻¹, while T and U are O(ε). Each profile individually satisfies all integrability requirements. Letting ε→0 gives e(Q)≤W(Y_new) for every Q. Only then is the supremum taken. Since the removed inner energy was nonnegative,</p>
 <pre><code>2Gd ≤ r + ℓ² Z(r)⁴/r.
 </code></pre>
-<h3>2 · Defizit ohne globale Hardy-Hülle</h3>
-<p>Für r≤Gd folgt Z(r)⁴≥Gdr/ℓ². Für r≥Gd liefert die Monotonie Z(r)⁴≥G²d²/ℓ². Damit gelten zwei verschiedene Schranken</p>
-<pre><code>innen    d² Z⁻⁸ ≤ ℓ⁴/(G²r²),
-außen    d² Z⁻⁸ ≤ (ℓ²/G²) Z⁻⁴.
+<h3>2 · Deficit without a global Hardy envelope</h3>
+<p>For r≤Gd we get Z(r)⁴≥Gdr/ℓ². For r≥Gd monotonicity yields Z(r)⁴≥G²d²/ℓ². Thus two distinct bounds hold:</p>
+<pre><code>inner    d² Z⁻⁸ ≤ ℓ⁴/(G²r²),
+outer    d² Z⁻⁸ ≤ (ℓ²/G²) Z⁻⁴.
 </code></pre>
-<p>Setze B=ℓ²/G², A=ℓ⁴/G² und R_y=(d² exp(−4y)−B exp(−2y))₊. Aus dem Außenvergleich und Z≤1 folgt d²≤B. Deshalb verschwindet R_y für y≥0. Als Funktion von t ist der positive Teil monoton wachsend, weil (d²v²−Bv)₊ für v≥1 ab seinem positiven Ast wächst. Seine Umordnung ist daher (d²Z⁻⁸−BZ⁻⁴)₊≤A/r². Bei d²=B ist das Nullniveau weiterhin unschädlich. Man kann alle Vergleiche zunächst mit beschränkten Abschneidungen durchführen.</p>
-<p>Nur dieser positive Überschuss wird umgeordnet. Insbesondere wäre es falsch, eine Abnahme des gewichteten Potentials bei gemeinsamer Umordnung vorauszusetzen. Hardy–Littlewood, die dreidimensionale Hardy-Ungleichung und Pólya–Szegő für |f| ergeben</p>
+<p>Set B=ℓ²/G², A=ℓ⁴/G², and R_y=(d² exp(−4y)−B exp(−2y))₊. From the outer comparison and Z≤1 it follows that d²≤B; therefore R_y vanishes for y≥0. As a function of t, the positive part is monotonically increasing, because (d²v²−Bv)₊ grows for v≥1 once on its positive branch. Its rearrangement is therefore (d²Z⁻⁸−BZ⁻⁴)₊≤A/r². At d²=B the zero level remains harmless; all comparisons can first be carried out with bounded truncations.</p>
+<p>Only this positive excess is rearranged. In particular, it would be incorrect to assume that the weighted potential decreases under joint rearrangement. Hardy–Littlewood, the three-dimensional Hardy inequality, and Pólya–Szegő for |f| give</p>
 <pre><code>d²J ≤ B∫ exp(−2y)ρ + ∫ R_y ρ
     ≤ (B/m⋆²) U + A∫ (|f|*)²/r²
     ≤ (B/m⋆²) U + 4A T ≤ C(T+U),
 C = max{ℓ²/(G²m⋆²), 4ℓ⁴/G²}.
 </code></pre>
-<p>Hier gilt |∇|f||²≤|∇Re f|²+|∇Im f|². Die Hardy-Konstante 4 folgt auf glatten Testfunktionen durch Integration von div(x/r²)=1/r² und Cauchy–Schwarz, dann durch Dichte. Aus 4a(d−a)≤d² für a=T+U&gt;0 folgt 4J(E⋆−H)≤C. Bei d≤0 ist die Aussage direkt klar. Somit e(Q)=E⋆ für Q≥√C. Dies gibt eine obere Schranke für die kritische Ladung, keinen exakten Wert.</p>
-<h3>3 · Gleichmäßige Feldgrenzen unterhalb des Plateaus</h3>
-<p>Fixiere e(Q)<E⋆ und eine minimierende Folge, nach Weglassen endlich vieler Terme mit E₄≤E⋆−δ für ein festes δ>0. Dann d≥δ, die L⁶-Norm von y ist nach Sobolev beschränkt. Mit z=exp(y/2) ist ∫|∇z|⁴ gleichmäßig beschränkt. Für die obere Schranke verwende zunächst min(z,N) mit N≥1. Der schwache Kettensatz gilt für diese Lipschitz-Abschneidung. Die Morrey-Oszillation auf Einheitsbällen ist unabhängig von N beschränkt. In jedem solchen Ball gibt es wegen der L⁶-Schranke einen Punkt mit |y| beschränkt. Daraus folgt eine gleichmäßige obere Schranke für z und für y.</p>
-<p>Für die untere Schranke verwende erneut Z. Auf 0&lt;r≤Gδ gilt Z(r)≥c r^(1/4) mit c=(Gδ/ℓ²)^(1/4). Andererseits ist ∫₀^∞ |Z′|⁴ r² dr gleichmäßig beschränkt. Für Z₀=Z(0+) und F=Z−Z₀ folgt</p>
+<p>Here |∇|f||²≤|∇Re f|²+|∇Im f|². The Hardy constant 4 follows on smooth test functions by integrating div(x/r²)=1/r² and applying Cauchy–Schwarz, then by density. From 4a(d−a)≤d² with a=T+U&gt;0 it follows that 4J(E⋆−H)≤C. For d≤0 the statement is immediate. Thus e(Q)=E⋆ for Q≥√C. This yields an upper bound on the critical charge, not an exact value.</p>
+<h3>3 · Uniform field bounds below the plateau</h3>
+<p>Fix e(Q)&lt;E⋆ and a minimizing sequence, after discarding finitely many terms so that E₄≤E⋆−δ for a fixed δ&gt;0. Then d≥δ, and the L⁶ norm of y is bounded by Sobolev. With z=exp(y/2), ∫|∇z|⁴ is uniformly bounded. For the upper bound, first use min(z,N) with N≥1; the weak chain rule applies to this Lipschitz truncation. The Morrey oscillation on unit balls is bounded independently of N. Because of the L⁶ bound, every such ball contains a point where |y| is bounded. This yields a uniform upper bound on z and on y.</p>
+<p>For the lower bound, use Z again. On 0&lt;r≤Gδ we have Z(r)≥c r^(1/4) with c=(Gδ/ℓ²)^(1/4). On the other hand, ∫₀^∞ |Z′|⁴ r² dr is uniformly bounded. For Z₀=Z(0+) and F=Z−Z₀,</p>
 <pre><code>∫₀ᴸ F⁴/r² dr ≤ 4⁴ ∫₀ᴸ |Z′|⁴ r² dr.
 </code></pre>
-<p>Denn Hölder liefert F(r)⁴/r≤27∫₀ʳ |Z′|⁴s²ds→0. Partielle Integration mit −1/r, Weglassen des nichtpositiven oberen Randterms und Hölder liefern die Behauptung, zunächst auf [ε,L] mit verschwindendem unterem Randterm. Wäre Z₀ beliebig klein, so wäre F(r)≥c r^(1/4)/2 auf [(2Z₀/c)⁴,Gδ]. Dann divergierte die linke Seite mindestens logarithmisch. Somit ist Z₀ gleichmäßig positiv. Gleichverteilung überträgt dies auf die wesentliche untere Schranke des ursprünglichen z.</p>
-<p>Jetzt sind y in L∞ und ∇y in L⁴ gleichmäßig beschränkt. Die Gewichte sind beidseitig beschränkt. Die Energiekontrolle und V≥m⋆²ρ liefern eine H¹-Schranke für f. J ist nach oben und wegen Q&gt;0 auch weg von null beschränkt.</p>
-<h3>4 · Kompaktheit und strikte Ladungsteilung</h3>
-<p>Würde jede Einheitskugel verschwindende L²-Masse tragen, dann ginge f in Lᵖ für 2&lt;p&lt;6 gegen null. Konkret summiert man die lokale Schranke ∫|f|^(10/3)≤‖f‖₂^(4/3)‖f‖₆² über Einheitswürfel mit lokaler Sobolev-Abschätzung und interpoliert. Die Gewichtskorrekturen sind O(‖y‖₆‖f‖_(12/5)²), weil die Exponentialfunktionen auf dem beschränkten Wertebereich Lipschitz sind. Der Potentialfehler gegenüber m²ρ ist O(ρ²) nach der logarithmischen Formel. Damit wäre E₄≥mQ−o(1), im Widerspruch zur strikten Bindung.</p>
-<p>Nach Translation und Teilfolgenwahl erhalten wir f≠0 schwach in H¹ und stark lokal in L², y lokal gleichmäßig durch Morrey und die Gradienten schwach in L² und L⁴. Der Grenzwert u ist zulässig durch schwache Unterhalbstetigkeit und die Feldschranken. Schreibe J_n→j, J(u)=j₀∈(0,j], q=Qj₀/j.</p>
-<p>Zum Ausschluss von Restmasse wähle Radien R_n→∞ so langsam, dass die J-Masse in B_(2R_n) und B_(R_n) je gegen j₀ geht. Dies gelingt diagonal aus lokaler Konvergenz. Für den Außenanteil multipliziere beide Felder mit einer Abschneidung zwischen 0 und 1, null bis R_n, eins ab 2R_n, Ableitung O(1/R_n). Die Radien können so gewählt werden, dass zusätzlich die Ringintegrale von</p>
+<p>Indeed, Hölder gives F(r)⁴/r≤27∫₀ʳ |Z′|⁴s²ds→0. Integration by parts with −1/r, dropping the nonpositive upper boundary term, and Hölder yield the claim, first on [ε,L] with vanishing lower boundary term. If Z₀ were arbitrarily small, then F(r)≥c r^(1/4)/2 on [(2Z₀/c)⁴,Gδ], so the left-hand side would diverge at least logarithmically. Hence Z₀ is uniformly positive. Equimeasurability transfers this to the essential lower bound of the original z.</p>
+<p>Now y in L∞ and ∇y in L⁴ are uniformly bounded. The weights are bounded above and below. Energy control and V≥m⋆²ρ give an H¹ bound on f. J is bounded above and, since Q&gt;0, also bounded away from zero.</p>
+<h3>4 · Compactness and strict charge splitting</h3>
+<p>If every unit ball carried vanishing L² mass, then f would tend to zero in Lᵖ for 2&lt;p&lt;6. Specifically, one sums the local bound ∫|f|^(10/3)≤‖f‖₂^(4/3)‖f‖₆² over unit cubes using a local Sobolev estimate and interpolates. The weight corrections are O(‖y‖₆‖f‖_(12/5)²), because the exponentials are Lipschitz on the bounded range. The potential error relative to m²ρ is O(ρ²) by the logarithmic formula. Thus E₄≥mQ−o(1), contradicting strict binding.</p>
+<p>After translation and passing to a subsequence, we obtain f≠0 weakly in H¹ and strongly locally in L², y locally uniformly by Morrey, and the gradients weakly in L² and L⁴. The limit u is admissible by weak lower semicontinuity and the field bounds. Write J_n→j, J(u)=j₀∈(0,j], and q=Qj₀/j.</p>
+<p>To rule out residual mass, choose radii R_n→∞ slowly enough that the J mass in B_(2R_n) and B_(R_n) each tends to j₀; this works diagonally from local convergence. For the outer part, multiply both fields by a cutoff between 0 and 1, zero up to R_n and one from 2R_n onward, with derivative O(1/R_n). The radii can be chosen so that additionally the annulus integrals of</p>
 <pre><code>|f_n|² + |∇f_n|² + |y_n|⁶ + |∇y_n|² + |∇y_n|⁴
 </code></pre>
-<p>gegen null gehen. Wähle dazu im k-ten Schritt k disjunkte dyadische Ringe ab Radius k, verlange die lokale Konvergenz an allen endlich vielen Rändern bis auf 1/k und nimm den Ring mit kleinstem Integral. Der Abschneidefehler für ∇y in L² wird durch eine Konstante mal (∫_Ring |y|⁶)^(1/3) kontrolliert, in der vierten Potenz durch O(1/R_n) dank L∞. Die übrigen Ringkosten verschwinden direkt. Lokale Unterhalbstetigkeit auf jedem festen Ball, dann Ausschöpfung, liefert für den Außenanteil v_n</p>
+<p>tend to zero. For this, at the k-th step choose k disjoint dyadic annuli starting at radius k, require local convergence at all finitely many boundaries within 1/k, and pick the annulus with smallest integral. The cutoff error for ∇y in L² is controlled by a constant times (∫_annulus |y|⁶)^(1/3), and in the fourth power by O(1/R_n) thanks to L∞; the remaining annulus costs vanish directly. Local lower semicontinuity on each fixed ball, followed by exhaustion, gives for the outer part v_n:</p>
 <pre><code>J(v_n)→j−j₀,      liminf H(u_n) ≥ H(u)+liminf H(v_n).
 </code></pre>
-<p>Für j₀<j ist der Außenanteil schließlich zulässig. Da q²/(4j₀)+(Q−q)²/(4(j−j₀))=Q²/(4j), folgt e(Q)≥E_q(u)+e(Q−q). Für λ>1 ersetze f durch √λ f und die Ladung durch λq. Der Ladungsterm und T skalieren linear, W bleibt fest, und V(λρ)&lt;λV(ρ) auf ρ&gt;0 wegen des strikt konkaven Logarithmus. Also e(Q)&lt;(Q/q)E_q(u) für das feste, nichttriviale u. Andererseits folgt durch Infimumbildung e(Q)≤Q e(Q−q)/(Q−q). Addition widerspricht der Zerlegung. Hier wird keine strikte Ungleichung unzulässig durch ein Infimum gezogen.</p>
-<p>Somit j=j₀. Unterhalbstetigkeit liefert ein Minimum. Die verschwindende J-Restmasse und die untere Gewichtsschranke geben starke L²-Konvergenz von f. Die nichtnegativen, einzeln unterhalbstetigen Energieteile erreichen nun jeweils ihren Grenzwert. Normkonvergenz und schwache Konvergenz geben starke L²-Konvergenz beider Gradienten. Für den quartischen Anteil konvergiert exp(y_n/2)∇y_n schwach in L⁴ durch lokale Gleichmäßigkeit und Dichte, dann stark durch Normkonvergenz. Mit den uniformen inversen Gewichten folgt auch starke L⁴-Konvergenz der Feldgradienten. Für jede Zerlegung in zwei positive Ladungen unterhalb des Plateaus sind beide Teilminima erreicht. Die strikte Skalierung auf diesen Minimierern liefert strikte Subadditivität.</p>
-<h3>5 · Konsequenz und Grenze</h3>
-<p>Definiere Q⋆ als Infimum der positiven Ladungen mit e(Q)=E⋆. Stetigkeit, Monotonie, strikte Bindung und §2 ergeben E⋆/m&lt;Q⋆≤√C. Oberhalb Q⋆ kann kein globales Minimum existieren, weil dasselbe Profil bei Q⋆ einen strikt kleineren Ladungsterm hätte. Am Endpunkt selbst stellt der Zieltyp keine Existenzforderung. Diese Argumentation betrifft ausschließlich M1. Offen bleiben die unabhängige Prüfung und die vollständige Lean-Übertragung insbesondere von Umordnung, innerem Ersatz, logarithmischer Schranke und Ringauswahl.</p></section><section id="metrik"><h2>Vom gerichteten Zeitvergleich zur Bahnstruktur</h2>
-<h3>1 · Richtung und Normierung</h3>
-<p>Für positive Faktoren Fᵢ=1+Ξᵢ und Fₐ=1+Ξₐ setze q=log F und D=exp(−q). Bei gleicher Referenzzeit ist das Verhältnis der inneren zur äußeren Uhrenrate Dᵢ/Dₐ=exp(qₐ−qᵢ). Allgemein bestimmen zwei positive gerichtete Zeiten a,b die Rapidität η=log(a/b)/2 und β=tanh η=(a−b)/(a+b). Die Euler-Darstellung exp(iθ)=sech η+i tanh η wählt cos θ&gt;0. Multiplikation der Verhältnisse addiert die Rapiditäten und liefert (β₁+β₂)/(1+β₁β₂). Die Winkel θ addieren sich dabei im Allgemeinen nicht. Eine gemeinsame Skalierung bleibt unsichtbar. Erst T=2ab/(a+b) liefert a=T/(1−β), b=T/(1+β). <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Geometry.lean">Geometrie in Lean</a></p>
-<h3>2 · Vier Phasen und drei Messwege</h3>
-<p>Staple die Zeilen (1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1) als Matrix U. Für J=UL sind die Zeilensumme null und JᵀJ=4LᵀL. Ausmultiplizieren über die sechs ungeordneten Paare gibt Σ(Jᵢ−Jⱼ)ᵀ(Jᵢ−Jⱼ)/16=LᵀL. Jede positiv definite Matrix H besitzt einen solchen Faktor L. Dies beweist punktweise Realisierbarkeit. Für echte Phasen müssen die Zeilenformen lokal geschlossen sein und global für reellwertige Phasen verschwindende Perioden haben. Bei Rang drei ist die relative Phasenabbildung lokal invertierbar in den euklidischen Unterraum orthogonal zu (1,1,1,1). Ihre induzierte Metrik ist flach. Krümmung erfordert etwa zusätzliche Dimensionen oder ein unabhängiges bewegliches Bezugssystem.</p>
-<p>Mit u=v/c, x⁰=ct und Signatur (−+++) gilt für eine metrische Uhr</p>
+<p>For j₀&lt;j the outer part is eventually admissible. Since q²/(4j₀)+(Q−q)²/(4(j−j₀))=Q²/(4j), it follows that e(Q)≥E_q(u)+e(Q−q). For λ&gt;1 replace f by √λ f and the charge by λq. The charge term and T scale linearly, W remains fixed, and V(λρ)&lt;λV(ρ) for ρ&gt;0 by the strict concavity of the logarithm. Hence e(Q)&lt;(Q/q)E_q(u) for the fixed nontrivial u. On the other hand, taking the infimum yields e(Q)≤Q e(Q−q)/(Q−q). Multiplying by q/Q and (Q−q)/Q and adding contradicts the decomposition. Here no strict inequality is passed illegitimately through an infimum.</p>
+<p>Thus j=j₀. Lower semicontinuity yields a minimizer. The vanishing residual J mass and the lower weight bound give strong L² convergence of f. The nonnegative, individually lower semicontinuous energy parts now each attain their limit. Norm convergence plus weak convergence yield strong L² convergence of both gradients. For the quartic term, exp(y_n/2)∇y_n converges weakly in L⁴ by local uniform convergence and density, then strongly by norm convergence. With the uniform inverse weights, strong L⁴ convergence of the field gradients also follows. For every splitting into two positive charges below the plateau, both sub-minima are attained, and strict scaling on these minimizers yields strict subadditivity.</p>
+<h3>5 · Consequence and limitation</h3>
+<p>Define Q⋆ as the infimum of positive charges with e(Q)=E⋆. Continuity, monotonicity, strict binding, and §2 give E⋆/m&lt;Q⋆≤√C. Above Q⋆ no global minimizer can exist, because the same profile would have a strictly smaller charge term at Q⋆. At the endpoint itself, the target type makes no existence requirement. This argument concerns M1 exclusively. Still open are independent review and full Lean formalization, in particular of rearrangement, inner replacement, the logarithmic bound, and annulus selection.</p></section><section id="metrik"><h2>From directed time comparison to orbit structure</h2>
+<h3>1 · Direction and normalization</h3>
+<p>For positive factors Fᵢ=1+Ξᵢ and Fₐ=1+Ξₐ, set q=log F and D=exp(−q). At equal reference time, the ratio of the inner to the outer clock rate is Dᵢ/Dₐ=exp(qₐ−qᵢ). In general, two positive directed times a,b determine the rapidity η=log(a/b)/2 and β=tanh η=(a−b)/(a+b). The Euler representation exp(iθ)=sech η+i tanh η chooses cos θ&gt;0. Multiplying the ratios adds the rapidities and yields (β₁+β₂)/(1+β₁β₂). In general, the angles θ do not add. A common rescaling remains invisible; only T=2ab/(a+b) recovers a=T/(1−β), b=T/(1+β). <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Geometry.lean">Geometry in Lean</a></p>
+<h3>2 · Four phases and three measurement routes</h3>
+<p>Stack the rows (1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1) as the matrix U. For J=UL, the row sum is zero and JᵀJ=4LᵀL. Expanding over the six unordered pairs gives Σ(Jᵢ−Jⱼ)ᵀ(Jᵢ−Jⱼ)/16=LᵀL. Every positive definite matrix H possesses such a factor L, proving pointwise realizability. For genuine phases, the row 1-forms must be locally closed and, for real-valued phases, globally have vanishing periods. At rank three, the relative phase map is locally invertible onto the Euclidean subspace orthogonal to (1,1,1,1), whose induced metric is flat. Curvature requires, for example, additional dimensions or an independent moving frame.</p>
+<p>With u=v/c, x⁰=ct, and signature (−+++), a metric clock obeys</p>
 <pre><code>Q(u)=(dτ/dt)²=A−2bᵀu−uᵀHu,   A=−g₀₀, bᵢ=g₀ᵢ, Hᵢⱼ=gᵢⱼ.
 </code></pre>
-<p>Auf einem zusammenhängenden offenen Geschwindigkeitsgebiet mit Ruhepunkt ist konstante Hesse-Matrix genau die Bedingung für diese quadratische Form einschließlich affiner Anteile. Zweimaliges Ableiten liefert −2H, der Gradient bei null liefert −2b. A&gt;0 und H positiv definit sichern die Signatur durch das Schur-Komplement. Für die Teilchenwirkung mit Lagrangefunktion −mc²√Q ergibt zweimalige Ableitung nach v bei Ruhe, dividiert durch m,</p>
+<p>On a connected open velocity domain containing the rest point, a constant Hessian matrix is precisely the condition for this quadratic form including affine terms. Differentiating twice gives −2H; the gradient at zero gives −2b. Positive A and positive definite H ensure the signature via the Schur complement. For the particle action with Lagrangian −mc²√Q, differentiating twice with respect to v at rest and dividing by m yields</p>
 <pre><code>I=H/√A+bbᵀ/A^(3/2).
 </code></pre>
-<p>Im statischen arealen System mit radialem H-Eintrag B gilt für radiales Licht s=|dr/dt|/c=√(A/B). Bei AB=1 folgt s=A und B=A/s²=√A Iᵣᵣ. Also muss die radiale Phasenkomponente h denselben Wert ergeben. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Metric.lean">three_routes</a> prüft die Implikation unter diesen Gleichungen. Eine ruhende Uhr allein bestimmt B nicht. Die unabhängige Ableitung von h und I aus einer Feldwirkung fehlt. Schon der räumliche tangentiale Schnittkrümmungswert (1−1/B)/r² verhindert bei B≠1 die reine dreidimensionale Phasenrealisierung auf einer Umgebung.</p>
-<h3>3 · Stationäre Lichtlaufzeiten</h3>
-<p>Auf einem fest geführten Kreis mit konstanten Koeffizienten und A,G&gt;0 gilt ds²=−Ac²dt²+2Cc dt dϕ+G dϕ². Die beiden zukunftsgerichteten Nullwege über einen Umlauf liefern</p>
+<p>In a static areal coordinate system with radial H-entry B, radial light satisfies s=|dr/dt|/c=√(A/B). When AB=1, we have s=A and B=A/s²=√A Iᵣᵣ. Thus the radial phase component h must yield the same value. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/V27Metric.lean">three_routes</a> checks the implication under these equations. A clock at rest alone does not determine B. An independent derivation of h and I from a field action is missing. Even the spatial tangential sectional curvature (1−1/B)/r² prevents a pure three-dimensional phase realization on a neighborhood whenever B≠1.</p>
+<h3>3 · Stationary light travel times</h3>
+<p>On a rigidly guided circle with constant coefficients and A,G&gt;0, we have ds²=−Ac²dt²+2Cc dt dϕ+G dϕ². The two future-directed null paths over one revolution give</p>
 <pre><code>T±=2π(√(C²+AG)±C)/(Ac)
 T+−T−=4πC/(Ac),   T+T−=4π²G/(Ac²).
 </code></pre>
-<p>Mit ϕ₀=ϕ+Ωt auf einem statischen Kreis ist G=r², C=Ωr²/c und A=A₀−Ω²r²/c². Der mitrotierende Empfänger misst √A mal die Zeitdifferenz, also 4πΩr²/(c²√A). Die Führung ersetzt die radiale Geodätengleichung. Ein freier Photonenring braucht zusätzlich deren Erfüllung.</p>
-<h3>4 · Schwachfeldtest</h3>
-<p>Der <a href="https://github.com/error-wtf/ssz-research-portal/blob/84b6a518d139e559b215f9a4559e306e86d0ceee/assets/js/physics.js">Portalansatz</a> setzt x=r/rₛ, rₛ=2GM/c², F=1+Ξ, A=F⁻² und hier B=1/A voraus. Schreibe u=1/(2x) und Ξ=u+κu²+O(u³). Dann ist A=1−2u+(3−2κ)u²+O(u³). Die isotrope Radialkoordinate ρ erfüllt d log ρ=dr/(r√A). Bei Normierung im Unendlichen gilt r=ρ(1+w+O(w²)), w=GM/(ρc²), folglich u=w−w²+O(w³).</p>
+<p>With ϕ₀=ϕ+Ωt on a static circle, G=r², C=Ωr²/c, and A=A₀−Ω²r²/c². The co-rotating receiver measures √A times the time difference, i.e. 4πΩr²/(c²√A). The guide replaces the radial geodesic equation; a free photon ring additionally requires that equation to be satisfied.</p>
+<h3>4 · Weak-field test</h3>
+<p>The <a href="https://github.com/error-wtf/ssz-research-portal/blob/84b6a518d139e559b215f9a4559e306e86d0ceee/assets/js/physics.js">portal ansatz</a> assumes x=r/rₛ, rₛ=2GM/c², F=1+Ξ, A=F⁻², and here B=1/A. Write u=1/(2x) and Ξ=u+κu²+O(u³). Then A=1−2u+(3−2κ)u²+O(u³). The isotropic radial coordinate ρ satisfies d log ρ=dr/(r√A). Normalized at infinity, r=ρ(1+w+O(w²)) with w=GM/(ρc²), hence u=w−w²+O(w³).</p>
 <pre><code>A_iso=1−2w+(5−2κ)w²+O(w³),   r²/ρ²=1+2w+O(w²).
 </code></pre>
-<p>In der <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5256066/">PPN-Konvention von Will</a> ergeben sich γ=1 und β=5/2−κ für diesen statischen Test. Der tatsächliche Außenast Ξ=u ergibt β=5/2. Der GR-Wert β=1 würde κ=3/2 und log F=u+u²+O(u³) verlangen. Dieser Koeffizient folgt bisher aus keiner hier bewiesenen SSZ-Dynamik. Der Außenast bleibt unverändert. Es wurden keine Messwerte angepasst.</p>
-<h3>5 · Effektive Quelle und Krümmung</h3>
-<p>Setze G=c=1 und ds²=−A dt²+dr²/A+r²dΩ². Mit Ableitungen nach r und M(r)=r(1−A)/2 ergibt die direkte Kontraktion in <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/curvature.py">curvature.py</a></p>
+<p>In the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5256066/">PPN convention of Will</a>, this static test yields γ=1 and β=5/2−κ. The actual exterior branch Ξ=u gives β=5/2. The GR value β=1 would require κ=3/2 and log F=u+u²+O(u³). So far this coefficient does not follow from any SSZ dynamics proved here. The exterior branch remains unchanged; no measurement values were adjusted.</p>
+<h3>5 · Effective source and curvature</h3>
+<p>Set G=c=1 and ds²=−A dt²+dr²/A+r²dΩ². With derivatives with respect to r and M(r)=r(1−A)/2, direct contraction in <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/curvature.py">curvature.py</a> yields</p>
 <pre><code>Gᵃ_b=8π diag(−ρ,pᵣ,pₜ,pₜ)
 8πρ=2M′/r²=(1−A−rA′)/r²,   pᵣ=−ρ
 8πpₜ=A″/2+A′/r
 pᵣ′=−(ρ+pᵣ)A′/(2A)+2(pₜ−pᵣ)/r
 K=A″²+4(A′/r)²+4(1−A)²/r⁴.
 </code></pre>
-<p>Die Erhaltung folgt auch durch Differenzieren von pᵣ. Diese effektive Quelle ist durch die Einstein-Gleichung definiert. Für eine eigenständige dynamische Erklärung fehlen eine kovariante Wirkung mit Kopplungen und der Nachweis, dass ihre Lösungen diese Metrik erzeugen.</p>
-<h3>6 · Freie Bahnen</h3>
-<p>In der Äquatorebene sind E=A dt/dλ und L=r²dϕ/dλ konstant. Mit ε=1 für Eigenzeit bzw. 0 für affine Nullbahnen gilt</p>
+<p>Conservation also follows by differentiating pᵣ. This effective source is defined through the Einstein equation. An independent dynamical explanation is still missing a covariant action with couplings and a proof that its solutions generate this metric.</p>
+<h3>6 · Free orbits</h3>
+<p>In the equatorial plane, E=A dt/dλ and L=r²dϕ/dλ are constant. With ε=1 for proper time and 0 for affine null trajectories,</p>
 <pre><code>ṙ²=E²−V,   V=A(ε+L²/r²),   r̈=−V′/2.
 </code></pre>
-<p>Radial gilt L=0. Für die Kreisbahnen bezeichnen ab jetzt p und q die erste und zweite x-Ableitung von F. Setze D=F+xp und S=(3p+xq)F+xp². Die Ableitung von A/x² ist −2D/(x³F³). Zeitartige Kreisbahnen erfordern bei p&lt;0 die Bedingung D&gt;0. Aus V′=0 folgt</p>
+<p>Radially, L=0. For circular orbits, from here on p and q denote the first and second x-derivatives of F. Set D=F+xp and S=(3p+xq)F+xp². The derivative of A/x² is −2D/(x³F³). Timelike circular orbits with p&lt;0 require D&gt;0. From V′=0 it follows that</p>
 <pre><code>L²/rₛ²=−x³p/D,   E²=1/(FD),   d(L²/rₛ²)/dx=−x²S/D².
 </code></pre>
-<p>Differenzieren der Kreisbedingung entlang des Astes zeigt, dass V″ bei festem L für S&lt;0 positiv ist. Außen ab x=2,2 gilt F=1+1/(2x), D=1 und L²/rₛ²=x/2. Innen bis x=1,8 gilt z=(1+√5)/(2x), F=2−exp(−z), D=exp(−z)(2exp z−1−z)&gt;0. Dort steigt x²z/(2exp z−1−z) streng mit x. Beide Äste sind stabil.</p>
-<p>Das verbindende Polynom fünften Grades gleicht Wert, erste und zweite Ableitung an beiden Enden an. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/bridge.py">Intervallrechnung</a> und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/controls.txt">Kontrollen</a> isolieren alle Nullstellen im Übergang bei F&gt;0 und p&lt;0.</p>
+<p>Differentiating the circular-orbit condition along the branch shows that V″ at fixed L is positive for S&lt;0. Outside from x=2.2 onward, F=1+1/(2x), D=1, and L²/rₛ²=x/2. Inside up to x=1.8, z=(1+√5)/(2x), F=2−exp(−z), and D=exp(−z)(2exp z−1−z)&gt;0. There x²z/(2exp z−1−z) increases strictly with x. Both branches are stable.</p>
+<p>The connecting quintic polynomial matches value, first derivative, and second derivative at both ends. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/bridge.py">Interval arithmetic</a> and <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/controls.txt">controls</a> isolate all zeros in the transition region for F&gt;0 and p&lt;0.</p>
 <table>
 <thead>
 <tr>
-<th>x ungefähr</th>
-<th>Vorzeichenwechsel</th>
-<th>Bedeutung</th>
+<th>x (approx.)</th>
+<th>Sign change</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1,88488501261</td>
-<td>D von + nach −</td>
-<td>stabiler Photonenring</td>
+<td>1.88488501261</td>
+<td>D from + to −</td>
+<td>stable photon ring</td>
 </tr>
 <tr>
-<td>2,00186648706</td>
-<td>S von − nach +</td>
-<td>D&lt;0, keine zeitartige Kreisbahn</td>
+<td>2.00186648706</td>
+<td>S from − to +</td>
+<td>D&lt;0, no timelike circular orbit</td>
 </tr>
 <tr>
-<td>2,13053951683</td>
-<td>D von − nach +</td>
-<td>instabiler Photonenring</td>
+<td>2.13053951683</td>
+<td>D from − to +</td>
+<td>unstable photon ring</td>
 </tr>
 <tr>
-<td>2,19986689698</td>
-<td>S von + nach −</td>
-<td>innere Stabilitätsgrenze des äußeren Astes</td>
+<td>2.19986689698</td>
+<td>S from + to −</td>
+<td>inner stability boundary of the outer branch</td>
 </tr>
 </tbody>
 </table>
-<p>Der äußere ISCO ist keine globale Untergrenze aller stabilen Bahnen. Die innere Familie reicht beliebig nahe an null. Die Ringe hängen vom gewählten Übergang ab.</p>
-<h3>7 · Kausalstruktur im Gebiet r&gt;0</h3>
-<p>A bleibt positiv und strebt innen gegen 1/4. Die übrigen Ableitungsterme fallen dort exponentiell ab, also K ∼ 9/(4r⁴). Einlaufende radiale Lichtstrahlen erreichen r=0 wegen |ṙ|=E in endlicher affiner Zeit. Die zeitartige singuläre Grenze macht die Raumzeit unvollständig. Aus jedem regulären Punkt erreicht auslaufendes radiales Licht das asymptotische Ende. In diesem Modell gibt es weder einen statischen Killing-Horizont noch einen Ereignishorizont relativ zu diesem Ende. Der zeitartige Gradient von t sichert stabile Kausalität. Ein kausaler Diamant zwischen zwei Ereignissen bei gleichem Radius R mit Zeitabstand größer als 2∫₀ᴿ dr/A enthält eine Folge mit r gegen null ohne konvergente Teilfolge im Gebiet. Globale Hyperbolizität scheitert.</p></section><section id="pruefung"><h2>Prüfbericht V27</h2>
-<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/CheckV27.lean">34 Deklarationen</a> umfassen importierte Ergebnisse, neue Anschlüsse und lokale Rechnungen. Der zusätzliche 35. Typ dokumentiert die bedingte Äquivalenz für T09. <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/lean.txt">Lean-Protokoll</a> und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/nanoda.txt">Nanoda-Ausgabe</a> unterscheiden diese Umfänge. Die einzige zugelassene Axiombasis besteht aus propext, Classical.choice und Quot.sound.</p>
-<h3>Reproduktion</h3>
-<p>Im vollständigen Checkout mit Lean 4.35.0-rc4, Mathlib 2da3ab0a20dc0c66f56a557e37df39f7d36cb953 samt kompilierten Abhängigkeiten im LEAN_PATH, leanchecker, leanexport und nanoda_bin im PATH sowie Python mit python-flint 0.9.0 und SymPy ausführen.</p>
+<p>The outer ISCO is not a global lower bound of all stable orbits; the inner family reaches arbitrarily close to zero. The rings depend on the chosen transition.</p>
+<h3>7 · Causal structure in the region r&gt;0</h3>
+<p>A remains positive and approaches 1/4 inside. The remaining derivative terms decay exponentially there, so K ∼ 9/(4r⁴). Ingoing radial light rays reach r=0 in finite affine parameter because |ṙ|=E. The timelike singular boundary renders the spacetime incomplete. From every regular point, outgoing radial light reaches the asymptotic end. In this model there is neither a static Killing horizon nor an event horizon relative to that end. The timelike gradient of t ensures stable causality. A causal diamond between two events at the same radius R separated in time by more than 2∫₀ᴿ dr/A contains a sequence with r→0 and no convergent subsequence in the region. Global hyperbolicity fails.</p></section><section id="pruefung"><h2>Review report V27</h2>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/CheckV27.lean">34 declarations</a> cover imported results, new bridges, and local computations. The additional 35th type documents the conditional equivalence for T09. The <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/lean.txt">Lean log</a> and <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/nanoda.txt">Nanoda output</a> distinguish these scopes. The only permitted axiom basis consists of propext, Classical.choice, and Quot.sound.</p>
+<h3>Reproduction</h3>
+<p>Run in the full checkout with Lean 4.35.0-rc4, Mathlib 2da3ab0a20dc0c66f56a557e37df39f7d36cb953 with compiled dependencies in LEAN_PATH, leanchecker, leanexport, and nanoda_bin in PATH, and Python with python-flint 0.9.0 and SymPy.</p>
 <pre><code>cd docs/ssz-v27
 sha256sum -c CURVATURE.sha256
 python -IB curvature.py
 env -u SSZ_BUILD python -Bu verify.py
 </code></pre>
-<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/verify.py">verify.py</a> prüft <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/INPUTS.sha256">Eingaben</a>, <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/SOURCES.txt">145 Quelldateien</a>, Typen, Axiome, <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/checks.py">Intervalltests</a>, Kernel und <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/independent.py">unabhängigen Export</a>. Der obige Befehl baut die lokalen Quellen frisch. Im dokumentierten Lauf verwies SSZ_BUILD auf einen kompatiblen Bestand von 133 kompilierten Modulen. 12 Quellen wurden neu gebaut. Der Kernel-Replay erfasste die sechs V27-Fachmodule. Nanoda prüfte die exportierten Abhängigkeiten der 34 Sätze. Beide negativen Lean-Proben und vier numerische Mutanten wurden verworfen. Die separate SymPy-Rechnung prüft Tensor, Invarianten und Ableitungen. Kein Test zertifiziert den gesamten analytischen Text.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/verify.py">verify.py</a> checks <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/INPUTS.sha256">inputs</a>, <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/SOURCES.txt">145 source files</a>, types, axioms, <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/checks.py">interval tests</a>, kernel, and <a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/independent.py">independent export</a>. The command above builds the local sources fresh. In the documented run, SSZ_BUILD pointed to a compatible pool of 133 compiled modules; 12 sources were rebuilt. Kernel replay covered the six V27 core modules. Nanoda checked the exported dependencies of the 34 theorems. Both negative Lean probes and four numerical mutants were rejected. The separate SymPy calculation verifies tensor, invariants, and derivatives. No test certifies the entire analytic text.</p>
 <table>
 <thead>
 <tr>
 <th>ID</th>
 <th>Status</th>
-<th>Priorität</th>
-<th>Evidenz</th>
-<th>Befund und Maßnahme</th>
+<th>Priority</th>
+<th>Evidence</th>
+<th>Finding and action</th>
 </tr>
 </thead>
 <tbody>
@@ -251,71 +251,71 @@ env -u SSZ_BUILD python -Bu verify.py
 <td>PASS</td>
 <td>P1</td>
 <td>L1</td>
-<td>Übergang aus sechs Randdaten ohne Fit</td>
+<td>Transition constructed from six boundary data without fit</td>
 </tr>
 <tr>
 <td>P02</td>
 <td>PASS</td>
 <td>P0</td>
 <td>L1</td>
-<td>M0 und M1 getrennt, falschen Typ zurückgewiesen</td>
+<td>M0 and M1 separated, wrong type rejected</td>
 </tr>
 <tr>
 <td>P03</td>
 <td>PASS</td>
 <td>P1</td>
 <td>L1</td>
-<td>Vorzeichen und Normierung geprüft</td>
+<td>Signs and normalization checked</td>
 </tr>
 <tr>
 <td>P04</td>
 <td>PASS</td>
 <td>P1</td>
 <td>L1</td>
-<td>Eingaben vor Wiederholung fixiert</td>
+<td>Inputs fixed before replay</td>
 </tr>
 <tr>
 <td>P05</td>
 <td>JUDGMENT</td>
 <td>P2</td>
 <td>L0</td>
-<td>Empirische Prüfung fehlt</td>
+<td>Empirical test missing</td>
 </tr>
 <tr>
 <td>P06</td>
 <td>PARTIAL</td>
 <td>P1</td>
 <td>L0</td>
-<td>T09 braucht unabhängige Prüfung und Formalisierung</td>
+<td>T09 requires independent review and formalization</td>
 </tr>
 <tr>
 <td>P07</td>
 <td>PASS</td>
 <td>P1</td>
 <td>L1</td>
-<td>Axiome und transitive Exportprüfung für 34 Sätze</td>
+<td>Axioms and transitive export check for 34 theorems</td>
 </tr>
 <tr>
 <td>P08</td>
 <td>PARTIAL</td>
 <td>P0</td>
 <td>L1</td>
-<td>Außenast verfehlt GR-Test, Feldwirkung offen</td>
+<td>Exterior branch fails GR test, field action open</td>
 </tr>
 </tbody>
 </table></section>
-<section><h2>Welche Kreisbahnen sind möglich?</h2>
-<p>Der farbige Streifen zeigt die beiden stabilen Bereiche, die Lücke zwischen den Photonenringen und den schmalen instabilen Bereich am äußeren Rand.</p>
-<svg viewBox="0 0 600 65" role="img" aria-label="Radien von 1,8 bis 2,2. Grün stabil, Grau keine zeitartige Kreisbahn, Orange instabil.">
+<section><h2>Which circular orbits are possible?</h2>
+<p>The colored strip shows the two stable regions, the gap between the photon rings, and the narrow unstable region at the outer edge.</p>
+<svg viewBox="0 0 600 65" role="img" aria-label="Radii from 1.8 to 2.2. Green: stable; grey: no timelike circular orbit; orange: unstable.">
 <rect y="8" width="600" height="22" fill="#33ad91"/><rect x="127.3275" y="8" width="368.482" height="22" fill="#8593a6"/><rect x="495.8095" y="8" width="103.991" height="22" fill="#ed9349"/>
-<g fill="currentColor" font-size="16"><text y="54">1,8</text><text x="127" y="54" text-anchor="middle">1,8849</text><text x="496" y="54" text-anchor="middle">2,1305</text><text x="600" y="54" text-anchor="end">2,2</text></g>
+<g fill="currentColor" font-size="16"><text y="54">1.8</text><text x="127" y="54" text-anchor="middle">1.8849</text><text x="496" y="54" text-anchor="middle">2.1305</text><text x="600" y="54" text-anchor="end">2.2</text></g>
 <path id="cursor27" stroke="currentColor" stroke-width="3" d="M300 0v36"/></svg>
-<label for="radius27">Radius x in Schwarzschildradien</label>
+<label for="radius27">Radius x in Schwarzschild radii</label>
 <input id="radius27" type="range" min="1.8" max="2.2" step="0.00001" value="2">
-<output for="radius27" id="orbit27">2,00000 · Keine zeitartige Kreisbahn</output>
-<p>Die Einteilung nutzt die gerundeten Intervallgrenzen der Tabelle. Der äußerste stabile Abschnitt ist hier schmaler als ein Pixel bei 600 Pixel Bildbreite.</p></section>
-<section><h2>Formale Nachweise</h2><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/README.md">Beweisstand fb54f429f57e</a>
-<details><summary>34 Sätze und die bedingte Äquivalenz für T09</summary><pre>SSZPaper.Korrektur.Analytic.explicit_gap (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (h : 0 &lt; Q) :
+<output for="radius27" id="orbit27">2.00000 · No timelike circular orbit</output>
+<p>The partition uses the rounded interval endpoints from the table. Here the outermost stable segment is narrower than one pixel at a 600-pixel image width.</p></section>
+<section><h2>Formal evidence</h2><a href="https://github.com/error-wtf/beweise/blob/fb54f429f57e809809811e8980fd23610dacd4de/docs/ssz-v27/README.md">Proof snapshot fb54f429f57e</a>
+<details><summary>34 theorems and the conditional equivalence for T09</summary><pre>SSZPaper.Korrektur.Analytic.explicit_gap (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (h : 0 &lt; Q) :
   0 &lt; min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ∧
     ∃ e,
       min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ≤ e ∧
@@ -446,7 +446,7 @@ SSZ.M1.finitePlateauTarget_iff (p : SSZPaper.Korrektur.Analytic.Parameters) :
           ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u
 &#x27;SSZ.M1.finitePlateauTarget_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
 </pre></details>
-<details><summary>Transitive Quellen im Projekt</summary><pre>61dc9de941e718db3a4243360e68af6fe804cf82310fe347d1f99ff430072a4a SSZPotential forschung/ssz/gesamtmanuskript/SSZPotential.lean
+<details><summary>Transitive sources in the project</summary><pre>61dc9de941e718db3a4243360e68af6fe804cf82310fe347d1f99ff430072a4a SSZPotential forschung/ssz/gesamtmanuskript/SSZPotential.lean
 fdc116093f46a897437704a5a9622cef2c39a631e673591de76730c3ffd9a160 SSZVariationalLogic forschung/ssz/gesamtmanuskript/SSZVariationalLogic.lean
 93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05 korrektur.SSZAnalyticTargets forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean
 80468d108d4a93fe6124718d1b7310b091044d860d192ad9dd05f157d40b85d1 SSZMatterEnergy forschung/ssz/gesamtmanuskript/SSZMatterEnergy.lean

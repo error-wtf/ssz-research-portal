@@ -24,13 +24,13 @@
   };
 
   const DOMAIN_LABELS = {
-    'rh': 'RH & Primzahlen',
+    'rh': 'RH & Primes',
     'ssz-v26-v27': 'SSZ V26/V27 Euler–Sagnac',
     'ssz-m1': 'SSZ M1 / T01–T09',
     'ssz-core': 'SSZ Carmen-Core',
-    'ssz-versions': 'SSZ Modellversionen',
-    'mathverify': 'Mathverify-Korrekturen',
-    'other': 'Weitere Module',
+    'ssz-versions': 'SSZ Model Versions',
+    'mathverify': 'Mathverify Corrections',
+    'other': 'Other Modules',
   };
 
   const STATUS_CLASS = {
@@ -77,19 +77,19 @@
       if (commitUrl) commitLink.href = commitUrl;
       else commitLink.removeAttribute('href');
     }
-    setText('kpi-nanoda', m.replayReceipt.nanodaTheorems.toLocaleString('de-DE'));
-    setText('kpi-replay-mods', `${m.replayReceipt.modules} Module · ${m.replayReceipt.groups} Gruppen`);
-    setText('kpi-indexed', m.indexed.declarations.toLocaleString('de-DE'));
-    setText('kpi-files', `${m.indexed.leanFiles} Lean-Dateien · ${m.indexed.theoremsAndLemmas.toLocaleString('de-DE')} Thm/Lem`);
-    setText('kpi-edges', m.indexed.dependencyEdges.toLocaleString('de-DE'));
-    setText('kpi-gates', `${m.replayReceipt.intentionallyRedGates} rot`);
+    setText('kpi-nanoda', m.replayReceipt.nanodaTheorems.toLocaleString('en-US'));
+    setText('kpi-replay-mods', `${m.replayReceipt.modules} modules · ${m.replayReceipt.groups} groups`);
+    setText('kpi-indexed', m.indexed.declarations.toLocaleString('en-US'));
+    setText('kpi-files', `${m.indexed.leanFiles} Lean files · ${m.indexed.theoremsAndLemmas.toLocaleString('en-US')} thm/lem`);
+    setText('kpi-edges', m.indexed.dependencyEdges.toLocaleString('en-US'));
+    setText('kpi-gates', `${m.replayReceipt.intentionallyRedGates} red`);
 
     // Audited beweisversuche counts come from the manifest (derived from indexed
     // compile-log evidence by scripts/build_proof_atlas.py), never hardcoded here.
     const bv = m.beweisversucheAudited || {};
     const bvKeys = ['RH_A11', 'V26_SagnacClosure', 'T09_Vorarbeiten'];
     const bvSum = bvKeys.reduce((acc, key) => acc + ((bv[key] && bv[key].theorems) || 0), 0);
-    setText('kpi-bv', bvSum.toLocaleString('de-DE'));
+    setText('kpi-bv', bvSum.toLocaleString('en-US'));
     setText('kpi-bv-sub',
       `RH_A11 ${((bv.RH_A11 && bv.RH_A11.theorems) || 0)} · V26/27 ${((bv.V26_SagnacClosure && bv.V26_SagnacClosure.theorems) || 0)} · T09 ${((bv.T09_Vorarbeiten && bv.T09_Vorarbeiten.theorems) || 0)}`);
     const bvBasis = bvKeys.map((key) => bv[key] && bv[key].basis).filter(Boolean)[0];
@@ -97,13 +97,13 @@
 
     // Dynamic headline numbers (no stale hardcoded counts in the static HTML).
     const decls = m.indexed.declarations;
-    setText('pa-orbit-count', decls.toLocaleString('de-DE'));
-    setText('pa-decl-heading', `Alle ${decls.toLocaleString('de-DE')} Deklarationen durchsuchen & rekursiv navigieren`);
+    setText('pa-orbit-count', decls.toLocaleString('en-US'));
+    setText('pa-decl-heading', `Search all ${decls.toLocaleString('en-US')} declarations & navigate recursively`);
     const domainSelect = $('pa-domain');
     if (domainSelect) {
       for (const opt of domainSelect.options) {
         const info = m.indexed.byDomain[opt.value];
-        if (info) opt.textContent = `${DOMAIN_LABELS[opt.value] || opt.value} (${info.declarations.toLocaleString('de-DE')})`;
+        if (info) opt.textContent = `${DOMAIN_LABELS[opt.value] || opt.value} (${info.declarations.toLocaleString('en-US')})`;
       }
     }
 
@@ -186,7 +186,7 @@
     tbody.innerHTML = '';
     const start = state.page * state.pageSize;
     const slice = state.filtered.slice(start, start + state.pageSize);
-    $('pa-match').textContent = `${state.filtered.length.toLocaleString('de-DE')} Treffer · Seite ${state.page + 1}/${Math.max(1, Math.ceil(state.filtered.length / state.pageSize))}`;
+    $('pa-match').textContent = `${state.filtered.length.toLocaleString('en-US')} results · Page ${state.page + 1}/${Math.max(1, Math.ceil(state.filtered.length / state.pageSize))}`;
     for (const it of slice) {
       const tr = document.createElement('tr');
       tr.style.cursor = 'pointer';
@@ -225,7 +225,7 @@
     const idx = Math.max(0, Math.min(steps.length - 1, state.dpIdx));
     state.dpIdx = idx;
     const st = steps[idx];
-    if ($('dp-meta')) $('dp-meta').textContent = `Schritt ${idx + 1}/${steps.length} · Zeile ${st.line} · ${st.action}`;
+    if ($('dp-meta')) $('dp-meta').textContent = `Step ${idx + 1}/${steps.length} · line ${st.line} · ${st.action}`;
     if ($('dp-code')) $('dp-code').textContent = st.code;
     if ($('dp-slider')) {
       $('dp-slider').max = String(Math.max(0, steps.length - 1));
@@ -286,7 +286,7 @@
       }
       return;
     }
-    host.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">Keine eindeutig zugeordneten Ziele im aktuellen Graphen.</span>';
+    host.innerHTML = '<span style="opacity:0.7;font-size:0.84rem;">No uniquely matched targets in the current graph.</span>';
   }
 
   /* A curated page link is shown only when the player bundle carries a source
@@ -322,10 +322,10 @@
     const ghLink = $('det-gh');
     if (ghUrl) ghLink.href = ghUrl;
     else ghLink.removeAttribute('href');
-    $('det-axioms').textContent = it.axioms ? `[${it.axioms.join(', ')}]` : 'nicht im lokalen compile.log (siehe Kernel-Export / quittung.json)';
+    $('det-axioms').textContent = it.axioms ? `[${it.axioms.join(', ')}]` : 'not in local compile.log (see kernel export / quittung.json)';
     $('det-l1').textContent = it.hasDoc
-      ? `Für dieses Modul existiert Dokumentation im Repository beweise. Das ist Modul-Doku, keine nachgewiesene deklarationsbezogene Herleitung für ${it.name}.`
-      : `Indexierte Deklaration (${it.kind}) im Bereich ${DOMAIN_LABELS[it.domain] || it.domain}. Eine kuratierte Herleitung ist noch offen; das optionale Quell-Stepping unten ist keine mathematisch geprüfte Erklärung.`;
+      ? `Documentation for this module exists in the beweise repository. That is module-level documentation, not a verified declaration-specific derivation for ${it.name}.`
+      : `Indexed declaration (${it.kind}) in domain ${DOMAIN_LABELS[it.domain] || it.domain}. A curated derivation is still open; the optional source stepping below is not a mathematically verified explanation.`;
     if ($('det-l2')) $('det-l2').textContent = it.signature;
     if ($('det-curated')) $('det-curated').textContent = '';
 
@@ -339,7 +339,7 @@
       if (state.selected !== it) return;
       const p = bundle.get(it.id);
       if (!p) {
-        if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Syntaktischer Index'; }
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Syntactic index'; }
         if ($('det-kcounts')) $('det-kcounts').textContent = '';
         if ($('det-elab-wrap')) $('det-elab-wrap').style.display = 'none';
         if ($('det-player-box')) $('det-player-box').style.display = 'none';
@@ -350,13 +350,13 @@
         const host = $('det-curated');
         const link = document.createElement('a');
         link.href = curatedHref;
-        link.textContent = 'Kuratierte individuelle Beweisseite mit Herleitung, Visualisierung und Proof Player öffnen →';
+        link.textContent = 'Open curated individual proof page with derivation, visualization, and Proof Player →';
         host.appendChild(link);
       }
       if (p.kernelExported) {
-        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = it.depEvidence === 'kernel-direct' ? 'Kernel-Export · Quellhash zugeordnet' : 'Quellbeleg vorhanden · Graphzuordnung mehrdeutig'; }
-        if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} Typ-Konstanten · ${p.proofDepsCount} Beweis-Konstanten · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;
-        if (p.axioms && p.axioms.length) $('det-axioms').textContent = `[${p.axioms.join(', ')}] (Kernel-DFS)`;
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge canonical'; $('det-kstatus').textContent = it.depEvidence === 'kernel-direct' ? 'Kernel export · source hash matched' : 'Source record present · graph mapping ambiguous'; }
+        if ($('det-kcounts')) $('det-kcounts').textContent = ` · ${p.typeDepsCount} type constants · ${p.proofDepsCount} proof constants · viz suggestion: ${p.viz} (not individually verified)`;
+        if (p.axioms && p.axioms.length) $('det-axioms').textContent = `[${p.axioms.join(', ')}] (kernel DFS)`;
         if (p.elaboratedType && $('det-elab-wrap')) {
           $('det-elab-wrap').style.display = 'block';
           $('det-elab').textContent = p.elaboratedType;
@@ -364,15 +364,15 @@
         renderDepButtons('det-tdeps', p.ownedTypeDeps, [], byId);
         renderDepButtons('det-deps', p.ownedProofDeps, [], byId);
       } else {
-        if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Quell-Index (Kernel-Export ausstehend)'; }
-        if ($('det-kcounts')) $('det-kcounts').textContent = ` · Viz-Vorschlag: ${p.viz} (nicht individuell geprüft)`;
+        if ($('det-kstatus')) { $('det-kstatus').className = 'badge'; $('det-kstatus').textContent = 'Source index (kernel export pending)'; }
+        if ($('det-kcounts')) $('det-kcounts').textContent = ` · viz suggestion: ${p.viz} (not individually verified)`;
         if ($('det-elab-wrap')) $('det-elab-wrap').style.display = 'none';
       }
       if (p.steps && p.steps.length && $('det-player-box')) {
         $('det-player-box').style.display = 'block';
         if ($('dp-badge')) {
           $('dp-badge').className = 'badge';
-          $('dp-badge').textContent = p.mode === 'tactic' ? 'Quell-Stepping · nicht kuratiert' : 'Term-Stepping · nicht kuratiert';
+          $('dp-badge').textContent = p.mode === 'tactic' ? 'Source stepping · not curated' : 'Term stepping · not curated';
         }
         state.dpSteps = p.steps;
         state.dpIdx = 0;
@@ -499,9 +499,9 @@
           title: declaration.fullName || record.fullName || entry.fullName || entry.id,
           status: independentlyVerified
             ? (review.reviewType === 'internal-agent'
-              ? 'KURIERT · INTERNE ZWEITPRÜFUNG'
-              : 'KURIERT · HERLEITUNG UNABHÄNGIG GEPRÜFT')
-            : 'KURIERT · REVIEW OFFEN',
+              ? 'CURATED · INTERNAL SECOND REVIEW'
+              : 'CURATED · DERIVATION INDEPENDENTLY VERIFIED')
+            : 'CURATED · REVIEW OPEN',
           summary: typeof record.explanation === 'string' ? record.explanation : '',
           note: typeof record.scopeNote === 'string' ? record.scopeNote : '',
           steps,
@@ -532,13 +532,13 @@
     const players = state.curatedPlayers;
     if (!players.length) {
       setText('pl-status', '—');
-      setText('pl-title', 'Keine aktuellen kuratierten Herleitungen');
-      setText('pl-summary', 'Der Player zeigt ausschließlich versionierte Kurationsdatensätze, deren Quell-Hash zur indexierten Deklaration passt. Derzeit ist kein Datensatz aktuell oder ladbar; siehe data/proof-atlas/curation-index.json.');
+      setText('pl-title', 'No current curated derivations');
+      setText('pl-summary', 'The player displays only versioned curation records whose source hash matches the indexed declaration. Currently no record is current or loadable; see data/proof-atlas/curation-index.json.');
       setText('pl-step-lbl', '');
       setText('pl-math', '');
       setText('pl-note', '');
       const fileLink = $('pl-file');
-      if (fileLink) { fileLink.removeAttribute('href'); fileLink.textContent = 'Kuratierte Beweisseite öffnen →'; }
+      if (fileLink) { fileLink.removeAttribute('href'); fileLink.textContent = 'Open curated proof page →'; }
       for (const id of ['pl-prev', 'pl-next', 'pl-play', 'pl-reset']) {
         const btn = $(id);
         if (btn) btn.disabled = true;
@@ -556,13 +556,13 @@
     setText('pl-title', p.title);
     setText('pl-status', p.status);
     setText('pl-summary', p.summary);
-    setText('pl-step-lbl', `Schritt ${state.playerStep + 1} von ${p.steps.length}`);
+    setText('pl-step-lbl', `Step ${state.playerStep + 1} of ${p.steps.length}`);
     setText('pl-math', step);
     setText('pl-note', p.note);
     const fileLink = $('pl-file');
     if (fileLink) {
       fileLink.href = p.pageHref; // validated relative .html path
-      fileLink.textContent = 'Kuratierte Beweisseite öffnen →';
+      fileLink.textContent = 'Open curated proof page →';
     }
   }
 
@@ -618,8 +618,8 @@
     }
     $('ptatg-val').textContent = Number.isFinite(prod) ? prod.toExponential(4) : '∞';
     $('ptatg-regime').textContent = sigma > 0.5
-      ? 'σ > 1/2: Euler-Produkt beschränkt (phasenblind!)'
-      : 'σ ≤ 1/2: Norm divergent (phasenblind — kein RH-Beweis!)';
+      ? 'σ > 1/2: Euler product bounded (phase-blind!)'
+      : 'σ ≤ 1/2: norm divergent (phase-blind — not an RH proof!)';
     const canvas = $('ptatg-canvas');
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
@@ -635,7 +635,7 @@
     });
     ctx.stroke();
     ctx.fillStyle = '#8b949e'; ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText('log₁₀ ‖T_P(σ, t)‖² über Anzahl der Primzahlen |P|', 32, 16);
+    ctx.fillText('log₁₀ ‖T_P(σ, t)‖² vs. number of primes |P|', 32, 16);
   }
 
   // Elementary Mellin Kernel Lab
@@ -648,7 +648,7 @@
     const magS = Math.hypot(re, im);
     if (magS < 1e-6) {
       $('em-val').textContent = '0.000000 (s = 0)';
-      $('em-status').textContent = 'Hebbare Nullstelle bei s = 0';
+      $('em-status').textContent = 'Removable zero at s = 0';
     } else {
       const qRe = Math.pow(q, re) * Math.cos(im * Math.log(q)) - 1;
       const qIm = Math.pow(q, re) * Math.sin(im * Math.log(q));
@@ -657,8 +657,8 @@
       const val = (aMag * sqMag) / magS;
       $('em-val').textContent = val.toFixed(6);
       $('em-status').textContent = Math.abs(re) > 1e-6
-        ? 'Re(s) ≠ 0 ⇒ exakt Ŵ_*(s) ≠ 0 (elemMellinClosed_ne_zero_of_re_ne_zero)'
-        : 'Re(s) = 0 (imaginäre Achse)';
+        ? 'Re(s) ≠ 0 ⇒ exact Ŵ_*(s) ≠ 0 (elemMellinClosed_ne_zero_of_re_ne_zero)'
+        : 'Re(s) = 0 (imaginary axis)';
     }
     const canvas = $('em-canvas');
     const ctx = canvas.getContext('2d');
@@ -690,7 +690,7 @@
     const mx = 28 + ((re + 1) / 2) * (W - 44);
     ctx.strokeStyle = '#e3b341'; ctx.beginPath(); ctx.moveTo(mx, 16); ctx.lineTo(mx, H - 22); ctx.stroke();
     ctx.fillStyle = '#8b949e'; ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText('|Ŵ_*(Re s + i·Im s)| für Re s ∈ [−1, 1]', 28, 14);
+    ctx.fillText('|Ŵ_*(Re s + i·Im s)| for Re s ∈ [−1, 1]', 28, 14);
   }
 
   async function init() {
@@ -758,7 +758,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     init().catch((err) => {
       console.error(err);
-      if ($('pa-match')) $('pa-match').textContent = `Fehler beim Laden: ${err.message}`;
+      if ($('pa-match')) $('pa-match').textContent = `Error loading: ${err.message}`;
     });
   });
 })();

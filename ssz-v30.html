@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSZ V30 · Lokale Masse und gewichtete Konzentration</title>
-<meta name="description" content="SSZ V30 beweist für das korrigierte M1-Modell eine räumliche Aussage über alle zulässigen Profile unter einer festen Energiegrenze: gewichtete Konzentration und lokale Masse. Die Beweise verwenden die Schwelle aus V28 und die Definitionen des M1-Funktionals.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ V30 · Local Mass and Weighted Concentration</title>
+<meta name="description" content="SSZ V30 proves a spatial statement in the corrected M1 model over all admissible profiles below a fixed energy bound: weighted concentration and local mass. The proofs use the threshold from V28 and the definitions of the M1 functional.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/site.css?v=20260805.16">
 <link rel="stylesheet" href="assets/css/proof-page.css?v=20261222.4">
@@ -31,47 +31,47 @@
   </div>
 </nav>
 <main id="main" class="page" data-no-generated-explanation data-portal-shell="20261222.4">
-<div class="sektor"><article><p class="eyebrow"><a href="ssz-v29.html">Zurück zu V29</a> · <a href="ssz-v31.html">Weiter zu V31</a> · <a href="#lean30">10 Lean-Sätze</a></p>
-<p><a href="https://raw.githubusercontent.com/error-wtf/beweise/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/pdf/nachweise/ssz-v30-lokale-masse.pdf">Bericht als PDF</a></p>
-<h1>SSZ V30 · Wo bleibt die Materie unterhalb des Plateaus?</h1>
-<p>Carmen Casu und Lino Casu · KI als Forschungs- und Formalisierungsassistenz. Für das korrigierte M1-Modell beweisen wir eine räumliche Aussage über alle zulässigen Profile unter einer festen Energiegrenze. Die Beweise verwenden die <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v28/README.md">Schwelle aus V28</a> und die Definitionen des <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v27/README.md">M1-Funktionals</a>.</p>
-<p><a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/V30Mass.lean">Lean-Modul</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/lean.txt">10 Typen und Axiome</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/nanoda.txt">Nanoda</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/REVIEW.md">Prüfung</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/ARCHIV.md">Offene Archiveinheiten</a></p>
-<h2>1 · Ein Kriterium für lokale Masse</h2>
-<p>Setze ρ=|f|² und J=∫exp(−4y)ρ. Für einen festen reellen Wert c bezeichne J_c den Teil von J aus dem Gebiet y&lt;−c. Es gelte</p>
+<div class="sektor"><article><p class="eyebrow"><a href="ssz-v29.html">Back to V29</a> · <a href="ssz-v31.html">Next: V31</a> · <a href="#lean30">10 Lean theorems</a></p>
+<p><a href="https://raw.githubusercontent.com/error-wtf/beweise/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/pdf/nachweise/ssz-v30-lokale-masse.pdf">Report as PDF</a></p>
+<h1>SSZ V30 · Where Does the Matter Stay Below the Plateau?</h1>
+<p>Carmen Casu and Lino Casu · AI as research and formalization assistance. For the corrected M1 model, we prove a spatial statement covering all admissible profiles below a fixed energy bound. The proofs use the <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v28/README.md">threshold from V28</a> and the definitions of the <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v27/README.md">M1 functional</a>.</p>
+<p><a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/V30Mass.lean">Lean module</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/lean.txt">10 types and axioms</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/nanoda.txt">Nanoda</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/REVIEW.md">Verification</a> · <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/ARCHIV.md">Open archive units</a></p>
+<h2>1 · A criterion for local mass</h2>
+<p>Set ρ=|f|² and J=∫exp(−4y)ρ. For a fixed real number c, let J_c denote the part of J coming from the region y&lt;−c. Suppose that</p>
 <pre><code>0 &lt; E &lt; E⋆,     E + m²R &lt; mQ.
 </code></pre>
-<p>Dann existiert ein b&gt;0, das nur von den Parametern, Q, E, c und R abhängt. Für jedes zulässige Profil mit Energie F(Q,u)≤E und J_c≤R existiert ein Zentrum z mit</p>
-<pre><code>∫ über die Kugel B(z,2) von ρ ≥ b.
+<p>Then there exists b&gt;0 depending only on the parameters, Q, E, c, and R such that for every admissible profile with energy F(Q,u)≤E and J_c≤R, there exists a center z with</p>
+<pre><code>∫ over the ball B(z,2) of ρ ≥ b.
 </code></pre>
-<p><strong>Ein punktweises Minimum von y ist dafür nicht nötig.</strong> Falls y≥−c fast überall gilt, verschwindet J_c und R=0 genügt. Beide Sätze sind für den vollständigen Typ QuarticDomain p bewiesen. Das Zentrum darf vom Profil abhängen. Die untere Massenschranke ist für die ganze betrachtete Klasse gleich.</p>
-<h2>2 · Was beim Verschwinden passieren müsste</h2>
-<p>Sei Q&gt;0 und e(Q)&lt;E⋆. Nehmen wir eine minimierende Folge, deren ungewichtete Masse in jeder Kugel vom Radius zwei gleichmäßig in der Wahl des Zentrums gegen null geht. Dann gilt für jedes feste c und jedes R unterhalb der folgenden Grenze schließlich</p>
-<pre><code>J_c(uₙ) &gt; R     für jedes R &lt; (mQ−e(Q))/m².
+<p><strong>A pointwise minimum of y is not required for this.</strong> If y≥−c almost everywhere, J_c vanishes and R=0 suffices. Both theorems are proved for the full type QuarticDomain p. The center may depend on the profile; the lower mass bound is uniform across the entire class considered.</p>
+<h2>2 · What would have to happen during vanishing</h2>
+<p>Let Q&gt;0 and e(Q)&lt;E⋆. Consider a minimizing sequence whose unweighted mass in every ball of radius two tends to zero uniformly in the choice of center. Then for every fixed c and every R below the following threshold, eventually</p>
+<pre><code>J_c(uₙ) &gt; R     for every R &lt; (mQ−e(Q))/m².
 </code></pre>
-<p>Der Wert rechts ist wegen strikter Bindung positiv. Zum Beweis wählt man E zwischen e(Q) und dem kleineren der Werte E⋆ und mQ−m²R. Die Folge erfüllt schließlich F≤E. Sobald J_c≤R gilt, erzwingt Abschnitt 1 eine Kugel mit mindestens b Masse. Dies widerspricht der angenommenen gleichmäßigen kleinen Masse.</p>
-<p>Andererseits gilt für jedes E<E⋆ mit einer endlichen Konstanten B>0 für sämtliche Ladungen und Profile der Energie höchstens E</p>
-<pre><code>∫ auf {y&lt;−c} von ρ ≤ exp(−4c) B.
+<p>The value on the right is positive by strict binding. To prove this, pick E between e(Q) and the smaller of E⋆ and mQ−m²R. The sequence eventually satisfies F≤E. Whenever J_c≤R holds, Section 1 forces a ball containing at least b mass, contradicting the assumed uniformly small mass.</p>
+<p>On the other hand, for every E&lt;E⋆ there is a finite constant B&gt;0 such that for all charges and all profiles with energy at most E,</p>
+<pre><code>∫ on {y&lt;−c} of ρ ≤ exp(−4c) B.
 </code></pre>
-<p>Denn auf dieser Menge ist ρ≤exp(−4c) exp(−4y)ρ und <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v28/V28Critical.lean">V28</a> beschränkt J. Die ungewichtete Masse kann also klein sein, obwohl der gewichtete Beitrag groß bleibt. Aus einer bloßen Schranke für J folgt keine gleichmäßige Kleinheit von J_c. Der Grenzübergang in n erfolgt bei festem c.</p>
-<h2>3 · Beweis der lokalen Schranke</h2>
-<p>Aus dem Ladungsterm und der Nichtnegativität der übrigen Energien folgt mit U=∫exp(−2y)V(ρ)</p>
+<p>Indeed, on this set ρ≤exp(−4c) exp(−4y)ρ, and <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v28/V28Critical.lean">V28</a> bounds J. Thus the unweighted mass can be small even while the weighted contribution remains large. A bound on J alone does not imply uniform smallness of J_c. The limit in n is taken at fixed c.</p>
+<h2>3 · Proof of the local bound</h2>
+<p>From the charge term and nonnegativity of the remaining energies, with U=∫exp(−2y)V(ρ), it follows that</p>
 <pre><code>mQ−E ≤ m²J−U.
 </code></pre>
-<p>Hier genügt das Quadrat (Q−2mJ)²≥0. Für jedes a&gt;0 definieren wir</p>
+<p>Here the square (Q−2mJ)²≥0 suffices. For every a&gt;0 define</p>
 <pre><code>L=4 exp(4c)m²,     K=L/a⁵ + exp(2c)λb₀,
 </code></pre>
-<p>wobei b₀ den Potentialparameter p.b bezeichnet. Auf y≥−c liefert die Exponentialabschätzung exp(−4y)−exp(−2y)≤4 exp(4c)|y|. Für y≥0 ist die linke Seite nichtpositiv. Für y&lt;0 verwendet man 1+4y≤exp(4y). Mit der M1-Potentialabschätzung m²ρ−V(ρ)≤λb₀ρ² und der gemischten Young-Ungleichung |y|ρ≤a(ρ+y⁶)+ρ²/a⁵ folgt nach Integration</p>
+<p>where b₀ denotes the potential parameter p.b. On y≥−c, the exponential estimate gives exp(−4y)−exp(−2y)≤4 exp(4c)|y|. For y≥0 the left-hand side is nonpositive; for y&lt;0 one uses 1+4y≤exp(4y). Combined with the M1 potential estimate m²ρ−V(ρ)≤λb₀ρ² and the mixed Young inequality |y|ρ≤a(ρ+y⁶)+ρ²/a⁵, integration yields</p>
 <pre><code>m²J−U ≤ m²J_c + La(∫ρ + ∫y⁶) + K∫ρ².
 </code></pre>
-<p>Im Gebiet y&lt;−c reicht V≥0 aus. Die Messbarkeit der Menge wird für die schwachen Feldvertreter bis auf Nullmengen behandelt.</p>
-<p>Die globale obere Feldschranke aus M1 und die V28-Schranke für J liefern ∫ρ≤N. Die homogene Sobolev-Abschätzung für das Feld liefert ∫y⁶≤Y. Die kinetische Energie beträgt höchstens E. Setze D=mQ−E−m²R&gt;0, S=|N+Y|+1 und a=D/(2LS). Damit gilt</p>
+<p>On the region y&lt;−c, V≥0 suffices. Measurability of the set is handled for the weak field representatives up to null sets.</p>
+<p>The global upper field bound from M1 and the V28 bound on J give ∫ρ≤N. The homogeneous Sobolev estimate for the field gives ∫y⁶≤Y. The kinetic energy is at most E. Set D=mQ−E−m²R&gt;0, S=|N+Y|+1, and a=D/(2LS). Then</p>
 <pre><code>∫ρ² ≥ D/(2K) &gt; 0.
 </code></pre>
-<p>Das vorhandene M1-Lemma local_mass_of_density_gap wird auf das Materieprofil mit Vakuumfeld angewandt. Dessen Hilfsenergie ist ∫ρ+T≤N+E. Das Lemma liefert die Kugel vom Radius zwei. Bei diesem Schritt wird das ursprüngliche Energieproblem nicht verändert.</p>
-<h2>4 · Grenze des Resultats</h2>
-<p>Offen ist, ob der gewichtete Anteil J_c für jede minimierende Folge unterhalb des Plateaus bei genügend großem festem c unter die in Abschnitt 2 angegebene Grenze fällt. Eine gleichmäßige untere Feldschranke würde genügen. Auch die räumliche Spaltung, die Grenzannahme und die globale Defizitschranke aus <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v29/README.md">V29</a> sind damit nicht vollständig erledigt. Der Stand der korrigierten M1-Ziele bleibt bei acht von neun.</p>
-<h2 id="lean30">Formale Aussagen und Axiome</h2>
-<p>Öffne einen Satz, um seinen vollständigen Typ und die verwendeten Axiome zu sehen.</p>
+<p>The existing M1 lemma local_mass_of_density_gap is applied to the matter profile with vacuum field, whose auxiliary energy is ∫ρ+T≤N+E. The lemma yields the ball of radius two. This step does not modify the original energy problem.</p>
+<h2>4 · Scope limit of the result</h2>
+<p>It remains open whether the weighted contribution J_c drops below the threshold in Section 2 for every minimizing sequence below the plateau at sufficiently large fixed c. A uniform lower field bound would suffice. Spatial splitting, the limit hypothesis, and the global deficit bound from <a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v29/README.md">V29</a> are likewise not yet completely resolved by this result. The status of the corrected M1 targets remains at eight out of nine.</p>
+<h2 id="lean30">Formal statements and axioms</h2>
+<p>Open a theorem to inspect its full type and the axioms used.</p>
 <details><summary>pointwise</summary><pre>SSZ.V30.pointwise (p : SSZPaper.Korrektur.Analytic.Parameters) {c y r a : ℝ} (hy : -c ≤ y) (hr : 0 ≤ r) (ha : 0 &lt; a) :
   p.m ^ 2 * (Real.exp (-4 * y) * r) - Real.exp (-2 * y) * SSZPaper.Korrektur.Analytic.potential p r ≤
     SSZ.V30.L p c * a * (r + y ^ 6) + SSZ.V30.K p c a * r ^ 2
@@ -143,7 +143,7 @@
             SSZPaper.Korrektur.Analytic.density (↑u).1 x ≤
           Real.exp (-4 * c) * B
 &#x27;SSZ.V30.small_tail_mass&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details>
-<p><a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/README.md">Beweisstand d776ffdc53ef</a></p></article></div></main><footer class="footer"><div class="footer-inner">
+<p><a href="https://github.com/error-wtf/beweise/blob/d776ffdc53efe1bc1d872f8b33b7c8cf15d04ec0/docs/ssz-v30/README.md">Proof snapshot d776ffdc53ef</a></p></article></div></main><footer class="footer"><div class="footer-inner">
   <div><strong>Segmented Spacetime Research Portal</strong><p>Static, provenance-first documentation generated from the public SSZ research corpus. No trackers, database, backend, or browser token.</p></div>
   <div><strong>Research</strong><p><a href="theory.html">Theory</a><br><a href="tests.html">Tests</a><br><a href="repositories.html">Repositories</a></p></div>
   <div><strong>Integrity</strong><p><a href="reproducibility.html">Reproducibility</a><br><a href="SCIENTIFIC_SCOPE.md">Scientific scope</a><br><a href="CONFLICT_REPORT.md">Conflict report</a></p></div>

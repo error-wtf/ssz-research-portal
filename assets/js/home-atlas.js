@@ -10,11 +10,11 @@
     players: new Map(), steps: [], step: 0, timer: null,
   };
   const DOMAIN_LABELS = {
-    rh: 'RH & Zahlentheorie', 'ssz-v26-v27': 'SSZ V26/V27 · Euler–Sagnac',
-    'ssz-m1': 'SSZ M1 · Variationsrechnung', 'ssz-core': 'SSZ Carmen-Core',
-    'ssz-versions': 'SSZ Modellversionen', mathverify: 'Mathverify-Korrekturen', other: 'Weitere Mathematik',
+    rh: 'RH & Number Theory', 'ssz-v26-v27': 'SSZ V26/V27 · Euler–Sagnac',
+    'ssz-m1': 'SSZ M1 · Calculus of Variations', 'ssz-core': 'SSZ Carmen-Core',
+    'ssz-versions': 'SSZ Model Versions', mathverify: 'Mathverify Corrections', other: 'Other Mathematics',
   };
-  const fmt = value => Number(value || 0).toLocaleString('de-DE');
+  const fmt = value => Number(value || 0).toLocaleString('en-US');
   async function json(url, optional = false) {
     const response = await fetch(url);
     if (!response.ok) {
@@ -53,20 +53,20 @@
     const commitUrl = safeExternalUrl(`${m.sourceRepo}/commit/${m.commit}`);
     if (commitUrl) $('home-atlas-commit').href = commitUrl;
     else $('home-atlas-commit').removeAttribute('href');
-    $('home-atlas-generated').textContent = new Date(m.generatedAt).toLocaleString('de-DE');
+    $('home-atlas-generated').textContent = new Date(m.generatedAt).toLocaleString('en-US');
     $('home-atlas-published').textContent = deployment && deployment.publishedAt
-      ? new Date(deployment.publishedAt).toLocaleString('de-DE') : 'wird beim nächsten Pages-Deployment geschrieben';
+      ? new Date(deployment.publishedAt).toLocaleString('en-US') : 'written on next Pages deployment';
     $('home-atlas-portal-commit').textContent = deployment && deployment.portalCommit
-      ? deployment.portalCommit.slice(0, 7) : 'noch nicht deployment-verifiziert';
+      ? deployment.portalCommit.slice(0, 7) : 'not yet deployment-verified';
     const metrics = [
-      ['home-atlas-decls', q?.totalDeclarations ?? m.indexed.declarations, 'indexierte Deklarationen'],
-      ['home-atlas-thms', m.indexed.theoremsAndLemmas, 'Theoreme & Lemmata'],
-      ['home-atlas-types', q?.fieldTotals?.type_verified ?? 0, 'exakte Kernel-Typen'],
-      ['home-atlas-deps', m.indexed.dependencyEdges, 'direkte Kernelkanten'],
-      ['home-atlas-curated', q?.fieldTotals?.detail_page ?? 0, 'individuelle Kurationsseiten'],
-      ['home-atlas-reviewed', q?.fieldTotals?.derivation_verified ?? 0, 'geprüfte Herleitungen'],
-      ['home-atlas-full', q?.fullyComplete14of14 ?? 0, 'vollständig 14/14'],
-      ['home-atlas-open', m.openObligationsCount ?? 0, 'offene Forschungsfelder'],
+      ['home-atlas-decls', q?.totalDeclarations ?? m.indexed.declarations, 'indexed declarations'],
+      ['home-atlas-thms', m.indexed.theoremsAndLemmas, 'theorems & lemmas'],
+      ['home-atlas-types', q?.fieldTotals?.type_verified ?? 0, 'exact kernel types'],
+      ['home-atlas-deps', m.indexed.dependencyEdges, 'direct kernel edges'],
+      ['home-atlas-curated', q?.fieldTotals?.detail_page ?? 0, 'individual curated pages'],
+      ['home-atlas-reviewed', q?.fieldTotals?.derivation_verified ?? 0, 'verified derivations'],
+      ['home-atlas-full', q?.fullyComplete14of14 ?? 0, 'complete 14/14'],
+      ['home-atlas-open', m.openObligationsCount ?? 0, 'open research areas'],
     ];
     metrics.forEach(([id, value, label]) => {
       $(id).textContent = fmt(value);
@@ -78,20 +78,20 @@
       const suggestedVisualizations = q.genericPlaceholderCounts
         ?.suggestedVisualizationsNotCountedAsIndividual ?? 0;
       $('home-atlas-honesty').textContent =
-        `${fmt(sourcePlayers)} Quell-Stepper und ${fmt(suggestedVisualizations)} Visualisierungsvorschläge werden ausdrücklich nicht als kuratierte Einzelarbeiten gezählt.`;
+        `${fmt(sourcePlayers)} source steppers and ${fmt(suggestedVisualizations)} suggested visualizations are explicitly not counted as individually curated works.`;
     }
   }
   function renderDomains() {
     const host = $('home-atlas-domains');
     const select = $('home-atlas-domain');
-    host.innerHTML = ''; select.innerHTML = '<option value="">Alle Fachgebiete</option>';
+    host.innerHTML = ''; select.innerHTML = '<option value="">All domains</option>';
     Object.entries(state.manifest.indexed.byDomain).forEach(([domain, info]) => {
       const option = document.createElement('option'); option.value = domain;
       option.textContent = `${DOMAIN_LABELS[domain] || domain} (${fmt(info.declarations)})`;
       select.appendChild(option);
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'home-atlas-domain'; button.dataset.domain = domain;
-      button.innerHTML = `<strong>${esc(DOMAIN_LABELS[domain] || domain)}</strong><small>${fmt(info.declarations)} Deklarationen · ${fmt(info.thm_lemma)} Thm/Lem</small><small>${fmt(info.nanoda)} Nanoda · ${fmt(info.kernel_audited)} Kernel · ${fmt(info.open_gate)} offen</small>`;
+      button.innerHTML = `<strong>${esc(DOMAIN_LABELS[domain] || domain)}</strong><small>${fmt(info.declarations)} declarations · ${fmt(info.thm_lemma)} thm/lem</small><small>${fmt(info.nanoda)} Nanoda · ${fmt(info.kernel_audited)} kernel · ${fmt(info.open_gate)} open</small>`;
       button.onclick = () => {
         state.domain = state.domain === domain ? '' : domain;
         select.value = state.domain; state.page = 0;
@@ -122,15 +122,15 @@
     const host = $('home-atlas-results'); host.innerHTML = '';
     const start = state.page * state.pageSize;
     const slice = state.filtered.slice(start, start + state.pageSize);
-    $('home-atlas-match').textContent = `${fmt(state.filtered.length)} Treffer · Seite ${state.page + 1}/${Math.max(1, Math.ceil(state.filtered.length / state.pageSize))}`;
-    if (!slice.length) host.innerHTML = '<p class="muted">Keine Deklaration erfüllt diese Filter.</p>';
+    $('home-atlas-match').textContent = `${fmt(state.filtered.length)} results · Page ${state.page + 1}/${Math.max(1, Math.ceil(state.filtered.length / state.pageSize))}`;
+    if (!slice.length) host.innerHTML = '<p class="muted">No declaration matches these filters.</p>';
     slice.forEach(item => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'home-atlas-result';
       if (state.selected && state.selected.id === item.id) button.classList.add('active');
-      // The 'kuratiert' badge appears only for a nonempty, current source hash.
+      // The 'curated' badge appears only for a nonempty, current source hash.
       const curated = currentCuration(item);
-      button.innerHTML = `<code>${esc(item.name)}</code> ${curated ? '<span class="badge canonical">kuratiert</span>' : ''}<small>${esc(item.kind)} · ${esc(item.status)} · ${esc(DOMAIN_LABELS[item.domain] || item.domain)}</small><small>${esc(item.file)}:${esc(item.line)}</small>`;
+      button.innerHTML = `<code>${esc(item.name)}</code> ${curated ? '<span class="badge canonical">curated</span>' : ''}<small>${esc(item.kind)} · ${esc(item.status)} · ${esc(DOMAIN_LABELS[item.domain] || item.domain)}</small><small>${esc(item.file)}:${esc(item.line)}</small>`;
       button.onclick = () => selectItem(item);
       host.appendChild(button);
     });
@@ -145,7 +145,7 @@
     if (!state.steps.length) return;
     state.step = Math.max(0, Math.min(state.steps.length - 1, state.step));
     const step = state.steps[state.step];
-    $('home-atlas-step-meta').textContent = `Quell-Schritt ${state.step + 1}/${state.steps.length} · Zeile ${step.line} · ${step.action} · nicht kuratiert`;
+    $('home-atlas-step-meta').textContent = `Source step ${state.step + 1}/${state.steps.length} · line ${step.line} · ${step.action} · not curated`;
     $('home-atlas-step-code').textContent = step.code;
     $('home-atlas-step-slider').max = String(state.steps.length - 1);
     $('home-atlas-step-slider').value = String(state.step);
@@ -180,7 +180,7 @@
     $('home-atlas-detail-content').style.display = 'block';
     $('home-atlas-detail-title').textContent = item.fullName || item.name;
     $('home-atlas-detail-status').textContent = `${item.kind} · ${item.status} · ${DOMAIN_LABELS[item.domain] || item.domain}`;
-    $('home-atlas-detail-signature').textContent = item.signature || 'Keine Signatur im Index';
+    $('home-atlas-detail-signature').textContent = item.signature || 'No signature in index';
     $('home-atlas-detail-file').textContent = `${item.file}:${item.line}`;
     // Only http(s) source links are honoured; anything else loses its href.
     const sourceUrl = safeExternalUrl(item.url, { allowHttp: true });
@@ -195,7 +195,7 @@
     $('home-atlas-preview').style.display = 'none';
     $('home-atlas-preview').onclick = null;
     if (curated && curatedPath) {
-      const link = document.createElement('a'); link.href = curatedPath; link.textContent = 'Vollständige individuelle Beweisseite öffnen →';
+      const link = document.createElement('a'); link.href = curatedPath; link.textContent = 'Open complete individual proof page →';
       curatedHost.appendChild(link);
       $('home-atlas-preview').style.display = 'inline-block';
       $('home-atlas-preview').onclick = () => {
@@ -205,7 +205,7 @@
         if (frame.style.display === 'block' && !frame.src.endsWith(curatedPath)) frame.src = curatedPath;
       };
     } else {
-      curatedHost.textContent = 'Noch keine individuell kuratierte Mathematische Einzelseite; Quell-Stepping ist keine solche Kuration.';
+      curatedHost.textContent = 'No individually curated mathematical page yet; source stepping is not such curation.';
     }
     const deps = $('home-atlas-detail-deps'); deps.innerHTML = '';
     (item.deps || []).slice(0, 12).forEach(id => {
@@ -217,7 +217,7 @@
       li.appendChild(link);
       deps.appendChild(li);
     });
-    if (!(item.deps || []).length) deps.innerHTML = '<li>Keine eindeutig zugeordneten direkten Kernelkanten im aktuellen Graphen.</li>';
+    if (!(item.deps || []).length) deps.innerHTML = '<li>No uniquely matched direct kernel edges in the current graph.</li>';
     try {
       const bundle = await playerBundle(item.domain);
       if (!state.selected || state.selected.id !== item.id) return;
@@ -226,15 +226,15 @@
       if (player && player.steps && player.steps.length) {
         box.style.display = 'block'; state.steps = player.steps; state.step = 0;
         $('home-atlas-player-label').textContent = player.playerStatus === 'source-derived-not-curated'
-          ? 'Quell-Stepping · keine kuratierte mathematische Herleitung' : 'Proof Player';
-        $('home-atlas-viz-note').textContent = `Visualisierungsvorschlag: ${player.viz || 'keiner'} · nicht als individuelle Visualisierung gewertet`;
+          ? 'Source stepping · not a curated mathematical derivation' : 'Proof Player';
+        $('home-atlas-viz-note').textContent = `Suggested visualization: ${player.viz || 'none'} · not counted as an individual visualization`;
         bindPlayer(); renderPlayerStep();
       } else {
         box.style.display = 'none';
-        $('home-atlas-viz-note').textContent = 'Kein Quell-Stepper und keine individuelle Visualisierung vorhanden.';
+        $('home-atlas-viz-note').textContent = 'No source stepper and no individual visualization available.';
       }
     } catch (error) {
-      $('home-atlas-viz-note').textContent = `Player konnte nicht geladen werden: ${error.message}`;
+      $('home-atlas-viz-note').textContent = `Player could not be loaded: ${error.message}`;
     }
   }
   function renderOpen(items) {
@@ -282,7 +282,7 @@
       });
       applyFilters();
     } catch (error) {
-      $('home-atlas-error').textContent = `Proof Atlas konnte nicht geladen werden: ${error.message}`;
+      $('home-atlas-error').textContent = `Proof Atlas could not be loaded: ${error.message}`;
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

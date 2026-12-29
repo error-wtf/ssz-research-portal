@@ -9,7 +9,7 @@
   <title>Casu–Casu Arithmetic Energy Research — Gram, Dyadic, Endpoint Budget &amp; Farey–Ramanujan | SSZ</title>
   <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
   <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.5">
-  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.1">
+  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.2">
   <script defer src="assets/js/site.js?v=20261228.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
@@ -57,7 +57,8 @@
     <a href="#er-labs">5. Six Interactive Labs</a>
     <a href="#er-numerics">6. Reproducible Numerics</a>
     <a href="#er-ssz">7. SSZ Back-Transfer</a>
-    <a href="#er-provenance">8. Provenance &amp; Links</a>
+    <a href="#er-basel">8. Sven’s Equation (Basel)</a>
+    <a href="#er-provenance">9. Provenance &amp; Links</a>
   </nav>
 
   <div class="v56-alert warn">
@@ -244,8 +245,86 @@
     </div>
   </section>
 
+  <section id="er-basel" class="v56-card">
+    <h2>8. Companion Standalone Module — Sven’s Equation: \(\pi = \sqrt{6\zeta(2)}\)</h2>
+    <p class="rh-section-lead">Kept <strong>strictly separate</strong> from the 10-module / 117-theorem Energy Addendum above: <a href="data/casu-casu-energy-addendum/BaselSpectralEnergy.lean"><code>BaselSpectralEnergy.lean</code></a> formalizes a classical, <strong>anti-circular</strong> Fourier–Parseval spectral-energy proof of \(\pi = \sqrt{6\zeta(2)}\) (<strong>Carmen Casu &amp; Lino Philipp Casu</strong>; AI = formalization assistance only). It does <em>not</em> touch <code>CollectiveEnergyBudget</code> or the open standalone Casu–Casu RH obligation.</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 14 Dual-Nanoda Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">allowOpaque Audit · 54,123 Constants · BAD=0</span>
+      <span class="v56-pill info er-pill-nowrap">Zero riemannZeta_two · Zero Bernoulli · Zero RH</span>
+    </div>
+    <div class="er-basel-steps">
+      <article class="er-lab-card">
+        <h3>Spectral-Energy Derivation</h3>
+        <p>Define \(f(x) = x - \tfrac{1}{2}\) on \([0,1]\). Elementary integration gives the total energy \[E = \int_0^1 \left(x-\frac12\right)^2 dx = \frac1{12}.\] In the orthonormal basis \(\{\sqrt2\sin(2\pi nx), \sqrt2\cos(2\pi nx)\}\), the constant and all cosine coefficients vanish, while \[c_n = \sqrt2\int_0^1\left(x-\frac12\right)\sin(2\pi nx)\,dx = -\frac{\sqrt2}{2\pi n},\qquad |c_n|^2 = \frac{1}{2\pi^2 n^2}.\]</p>
+      </article>
+      <article class="er-lab-card">
+        <h3>Parseval &amp; Anti-Circular Closure</h3>
+        <p>Connecting to the generic Hilbert-basis Parseval theorem (<code>hilbertBasis_parseval</code>, matching <code>FactorialEnergy.lean</code>) via Mathlib’s <code>hasSum_sq_fourierCoeffOn</code> yields \[\frac{1}{12} = \frac{1}{2\pi^2}\sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\zeta(2)}{2\pi^2},\] using only the Dirichlet series <code>zeta_eq_tsum_one_div_nat_cpow</code> at \(s=2\). Since \(\pi&gt;0\), \[\boxed{\pi = \sqrt{6\zeta(2)}.}\]</p>
+      </article>
+    </div>
+    <div class="v56-alert ok">
+      <strong>Strict Anti-Circularity Audit (<code>allowOpaque=true</code>):</strong> Unlike <code>ThetaZetaMellin.lean</code> (whose \(s=2\) specialization calls Mathlib’s <code>riemannZeta_two</code>), traversing all <strong>54,123</strong> transitively referenced constants (incl. opaque theorem proofs, <code>noneCnt=0</code>) yields <code>axioms=[Classical.choice, Quot.sound, propext]</code>, <code>extra=[]</code>, <code>forbiddenHits=[]</code>, and <code>zetaRelated=[riemannZeta]</code> (definition only). Explicitly forbidden and absent: <code>riemannZeta_two</code>, <code>hasSum_zeta*</code>, <code>bernoulli</code>/<code>Bernoulli</code>, <code>ThetaZetaMellin</code>, <code>HybridB4</code>, <code>PTATGHybrid</code>, <code>RiemannHypothesis</code>, <code>sorryAx</code>, <code>native_decide</code>. Both Nanoda binaries (<code>N1</code> &amp; <code>N2</code>) return byte-identical stdout (<code>sha256=70796f9a…</code>).
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>Normalized Mode Energy Shares (6 / (&pi;&sup2;n&sup2;), Sum = 1)</h3>
+        <svg class="er-svg er-basel-svg" viewBox="0 0 620 242" role="img" aria-label="Horizontal bar chart of normalized Fourier mode energy shares for x minus one half: n=1 is 60.79%, n=2 is 15.20%, n=3 is 6.75%, n=4 is 3.80%, n=5 is 2.43%, n=6 is 1.69%, and modes n greater or equal 7 sum to 9.33%.">
+          <text class="er-basel-title" x="14" y="20">Exact Share of Total Energy E = 1/12 (scale: 0% to 100%)</text>
+          <text class="er-basel-label" x="14" y="48">n = 1</text>
+          <rect class="er-basel-bar-bg" x="82" y="34" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="82" y="34" width="267.5" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="48">60.79%</text>
+          <text class="er-basel-label" x="14" y="76">n = 2</text>
+          <rect class="er-basel-bar-bg" x="82" y="62" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="82" y="62" width="66.9" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="76">15.20%</text>
+          <text class="er-basel-label" x="14" y="104">n = 3</text>
+          <rect class="er-basel-bar-bg" x="82" y="90" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="82" y="90" width="29.7" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="104">6.75%</text>
+          <text class="er-basel-label" x="14" y="132">n = 4</text>
+          <rect class="er-basel-bar-bg" x="82" y="118" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="82" y="118" width="16.7" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="132">3.80%</text>
+          <text class="er-basel-label" x="14" y="160">n = 5</text>
+          <rect class="er-basel-bar-bg" x="82" y="146" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="82" y="146" width="10.7" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="160">2.43%</text>
+          <text class="er-basel-label" x="14" y="188">n = 6</text>
+          <rect class="er-basel-bar-bg" x="82" y="174" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="82" y="174" width="7.4" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="188">1.69%</text>
+          <text class="er-basel-label" x="14" y="216">n &ge; 7</text>
+          <rect class="er-basel-bar-bg" x="82" y="202" width="440" height="18" rx="4"/>
+          <rect class="er-basel-bar-tail" x="82" y="202" width="41.1" height="18" rx="4"/>
+          <text class="er-basel-val" x="532" y="216">9.33%</text>
+        </svg>
+        <p class="er-caption">First 6 modes capture <strong>90.67%</strong> of the total energy; formal identity <code>basel_hasSum_energy_shares</code> proves exact sum = 1.</p>
+      </div>
+      <div class="er-lab-card">
+        <h3>Mode Table &amp; Key Exported Theorems</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-basel-table">
+            <thead><tr><th>Mode</th><th>Exact Share</th><th>Pct</th><th>Lean Theorem</th></tr></thead>
+            <tbody>
+              <tr><td>\(n=1\)</td><td>\(6/\pi^2\)</td><td>60.79%</td><td><code>basel_total_energy</code></td></tr>
+              <tr><td>\(n=2\)</td><td>\(6/(4\pi^2)\)</td><td>15.20%</td><td><code>basel_sine_coeff</code></td></tr>
+              <tr><td>\(n=3\)</td><td>\(6/(9\pi^2)\)</td><td>6.75%</td><td><code>basel_sine_mode_energy</code></td></tr>
+              <tr><td>\(n=4\)</td><td>\(6/(16\pi^2)\)</td><td>3.80%</td><td><code>basel_hasSum_sine_energy</code></td></tr>
+              <tr><td>\(n=5\)</td><td>\(6/(25\pi^2)\)</td><td>2.43%</td><td><code>basel_hasSum_inv_sq</code></td></tr>
+              <tr><td>\(n=6\)</td><td>\(6/(36\pi^2)\)</td><td>1.69%</td><td><code>basel_zeta_two</code></td></tr>
+              <tr><td>\(n\ge7\)</td><td>\(1-\sum_{k=1}^6\)</td><td>9.33%</td><td><code>basel_pi_eq_sqrt_six_zeta_two</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">Artifacts: <a href="data/casu-casu-energy-addendum/BaselSpectralEnergy.lean"><code>BaselSpectralEnergy.lean</code></a> · <a href="data/casu-casu-energy-addendum/BASEL_NANODA_REPORT.json"><code>BASEL_NANODA_REPORT.json</code></a> (<code>14/14</code> Dual-Nanoda).</p>
+      </div>
+    </div>
+  </section>
+
   <section id="er-provenance" class="v56-card">
-    <h2>8. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
+    <h2>9. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
     <div class="er-link-grid">
       <a class="button" href="rh-casu-casu.html">Casu–Casu PTATG →</a>
       <a class="button" href="ptatg-unified-closure.html">PTATG Unified Closure →</a>
@@ -265,6 +344,7 @@
       <a href="data/casu-casu-energy-addendum/README.md"><code>README.md</code></a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_NANODA_REPORT.json"><code>ADDENDUM_NANODA_REPORT.json</code> (8/89)</a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_EXT_NANODA_REPORT.json"><code>ADDENDUM_EXT_NANODA_REPORT.json</code> (2/28)</a> ·
+      <a href="data/casu-casu-energy-addendum/BASEL_NANODA_REPORT.json"><code>BASEL_NANODA_REPORT.json</code> (1/14, standalone)</a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_COMPILE_AUDIT.txt"><code>ADDENDUM_COMPILE_AUDIT.txt</code></a> ·
       <a href="data/casu-casu-energy-addendum/PR2_CONSOLIDATED_SPEC.md"><code>PR2_CONSOLIDATED_SPEC.md</code></a> ·
       <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> ·

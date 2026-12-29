@@ -41,10 +41,19 @@
 - **Track B — Arithmetic Energy Research (`ACTIVE`):** Study collective block averages `c_h`, terminal endpoint energy `S_k²/h²`, and low-frequency `r = 1` Farey/Ramanujan cancellation (noting the Farey Fourier tail is distinct from the Gram tail).
 - **Track C — SSZ Back-Transfer:** Strictly distinguish `PROVED_MATH_TRANSFER` (discrete/continuous energy identities, positive Gram operators, boundary terms), `PHYSICAL_HYPOTHESIS`, and `STRUCTURAL_ANALOGY`.
 
+## Companion Standalone Module — Sven's Equation (`BaselSpectralEnergy.lean`, 14 Dual-Nanoda Theorems)
+
+Kept strictly separate from the 10-module / 117-theorem Energy Addendum above:
+
+- **`BaselSpectralEnergy.lean`** (`UNCONDITIONAL_STRUCTURE`, 14 exported theorems) — Anti-circular Fourier–Parseval spectral-energy proof of **π = √(6 ζ(2))** (`CasuCasu.BaselSpectralEnergy.basel_pi_eq_sqrt_six_zeta_two`) for Sven's equation. Connects to the generic Hilbert-basis Parseval theorem (exact match to `RHResearch.FactorialKernel.hilbertBasis_parseval` in `eigen/riemann/replay/src/FactorialEnergy.lean`), integrates `∫₀¹ (x - 1/2)² dx = 1/12`, computes orthonormal Fourier modes (`c_n = -√2/(2πn)`, `|c_n|² = 1/(2π²n²)`), applies Mathlib's `hasSum_sq_fourierCoeffOn`, and reads off `ζ(2) = π²/6` via `zeta_eq_tsum_one_div_nat_cpow`.
+- **Anti-circularity audit (`BASEL_NANODA_REPORT.json`):** Full `allowOpaque=true` transitive traversal over **54,123** constants gives `axioms=[Classical.choice, Quot.sound, propext]`, `extra=[]`, `forbiddenHits=[]`, `zetaRelated=[riemannZeta]`, `BAD=0`. Zero dependence on `riemannZeta_two`, `hasSum_zeta*`, Bernoulli numbers, `ThetaZetaMellin.lean`, `HybridB4`, or `RiemannHypothesis`.
+- **Mode energy shares (verified sum = 1):** `n=1`: `60.79%`, `n=2`: `15.20%`, `n=3`: `6.75%`, `n=4`: `3.80%`, `n=5`: `2.43%`, `n=6`: `1.69%`, tail `n ≥ 7`: `9.33%` (first 6 modes = `90.67%`).
+
 ## Verification & Provenance Files
 
 - `ADDENDUM_NANODA_REPORT.json` — Original immutable receipt for Modules 1–8 (89 Dual-Nanoda theorems).
 - `ADDENDUM_EXT_NANODA_REPORT.json` — Extension receipt for Modules 9–10 (28 Dual-Nanoda theorems).
+- `BASEL_NANODA_REPORT.json` — Anti-circular Dual-Nanoda receipt for companion module `BaselSpectralEnergy.lean` (14 Dual-Nanoda theorems, `allowOpaque=true` audit over 54,123 constants).
 - `ADDENDUM_COMPILE_AUDIT.txt` — Complete compiler, grep, transitive audit, `leanchecker`, and Dual-Nanoda logs.
 - `verify_energy_addendum.py` & `ENERGY_NUMERICAL_CHECKS.json` — Reproducible exact rational (`30/30` for `h=1..30`) and numeric checks (incl. `h=100,000` high-frequency share `0.44%` and Farey Fourier error `≤ 2.2e-15`).
 - `PR2_CONSOLIDATED_SPEC.md` — Preserved analytical specification from PR #2 (`research/casu-casu-energy-addendum-20261229`).

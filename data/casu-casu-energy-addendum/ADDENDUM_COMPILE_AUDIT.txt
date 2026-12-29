@@ -68,3 +68,17 @@ OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH re
   30/30 exact Fraction trapezoid & endpoint-corrected budget checks PASS (h=1..30);
   h=100,000 high-frequency share Q_r/Q_mu = 0.4360% (0.44%);
   Farey first Fourier coefficient error <= 2.2e-15; max |C_b(r)|/(3h tau(r)) <= 0.34.
+
+## 8. Companion Standalone Module: BaselSpectralEnergy.lean (Sven's Equation: pi = sqrt(6 * zeta(2)))
+- Status: UNCONDITIONAL_STRUCTURE (standalone module; separate from the 10-module / 117-theorem Energy Addendum; does NOT alter CollectiveEnergyBudget or standalone Casu-Casu RH status)
+- Human research authors: Carmen Casu & Lino Philipp Casu (for Sven's equation); AI = formalization & verification assistance only
+- BaselSpectralEnergy.lean: lean -DwarningAsError=true EXIT=0
+- grep sorry/admit/axiom/native_decide/unsafe/implemented_by/extern: 0 code tokens (only docstring mentions on lines 7, 21)
+- BASEL_AUDIT_FULL (allowOpaque=true) targets=14 missing=0 visited=54123 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] zetaRelated=[riemannZeta] BAD=0
+  (Explicitly forbids riemannZeta_two, hasSum_zeta_two, hasSum_zeta_nat, hasSum_zeta_even, hasSum_one_div_nat_pow_mul_two, bernoulli, Bernoulli, ThetaZetaMellin, HybridB4, PTATGHybrid, RiemannHypothesis, riemannHypothesis, New.grh, sorryAx, ofReduceBool, trustCompiler, native_decide, zeta_nat_eq_tsum_of_gt_one, hasSum_zeta, riemannZeta_two_mul.)
+- LEANCHECKER BaselSpectralEnergy: PASS (exit=0)
+- basel_spectral_energy.export (14 theorems, 363716395 bytes, sha256=c5a4179bdfdec6c6d0c7412f235e653d3a1dc243109d35a6f5fcdeb832aa330e, kept off Git)
+  export: exit=0 elapsed=16.43s maxrss=6935220KiB
+  N1: exit=0 elapsed=30.69s maxrss=363760KiB stdout_sha256=70796f9ade71475c06b0440eb25a1138b038943394feeeae4b6cc1ffce578d45 (5278 bytes)
+  N2: exit=0 elapsed=30.59s maxrss=366780KiB stdout_sha256=70796f9ade71475c06b0440eb25a1138b038943394feeeae4b6cc1ffce578d45 (5278 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)

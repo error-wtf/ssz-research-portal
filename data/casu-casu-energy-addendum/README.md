@@ -92,3 +92,29 @@ All 20 additional modules pass `lean -DwarningAsError=true` (`0 sorry`, `0` warn
 - **`A11BoundaryDecomposition.lean`** (16 thms), **`A11RegularDoubleCancellation.lean`** (6 thms), **`A11LogarithmicTransfer.lean`** (7 thms), **`A11CriticalAllPass.lean`** (8 thms), **`A11FiniteEnergyConservation.lean`** (5 thms) & **`FareyCollectiveEnergyFlux.lean`** (8 thms) — `G18_A11_BOUNDARY_FLUX_NANODA_REPORT.json` (`50` thms, `52,967` constants, `BAD=0`). Exact Abel split `T_f = P_f + Q_f`, regular-tail double cancellation, logarithmic transfer, norm-1 critical all-pass boundary operator, finite Hardy energy conservation via Fubini, and collective Farey window flux.
 - **`FareyA11GroundEnergy.lean`** (10 thms), **`FareyA11MellinObstruction.lean`** (11 thms) & **`FareyA11CriticalEnergyDivergence.lean`** (4 thms) — `G18_A11_DIVERGENCE_NANODA_REPORT.json` (`25` thms, `61,235` constants, `BAD=0`). Exact ground energy limit `1/(40 Re(ζ(3)))`, Mellin obstruction on the original A11 window, and parameter-free unconditional divergence `X F_X → +∞`.
 - **`verify_g18_addendum.py`** & **`G18_NUMERICAL_CHECKS.json`** — Independent pure-stdlib exact `Fraction` checks (`ALL_G18_EXACT_RATIONAL_CHECKS_PASS`, zero fits).
+
+## B14–B19 Extension Modules (32 Lean Files / 286 Dual-Nanoda Theorems — Grand Total: 77 Modules / 755 Theorems / 34/34 `allowOpaque=true` Corpora `BAD=0`)
+
+All 32 modules pass `lean -DwarningAsError=true` (`0 sorry`, `0` warnings), `0` forbidden source tokens, `leanchecker` (`32/32 PASS`), `allowOpaque=true` transitive audits (`noneCnt=0`, `BAD=0`, axioms strictly `[Classical.choice, Quot.sound, propext]`, zero `HybridB4`, zero `PTATGHybrid`, zero `riemannZeta_two`, zero `hasSum_zeta_two`), and byte-identical Dual-Nanoda (`N1` & `N2`) replays:
+
+### Strictly Separated Status Taxonomy
+- **`UNCONDITIONAL_STRUCTURE` (24 modules / 235 new thms):** Zero `RiemannHypothesis` in transitive closure.
+  - **B14 Operator, Tail & Mellin Residue (8 modules / 67 thms):** `B14DirectedSecondDifference` (7), `B14WeightedAllPass` (13), `B14WeightedHardyFlux` (6), `B14ReverseTraversal` (14), `B14SingularTailClosure` (2), `B14SharpReducedCutoff` (4), `B14CollectiveMellinEnergy` (11), `B14CriticalResidueLowerBound` (10) — receipts `B14_OP_TAIL_NANODA_REPORT.json`, `B14_MELLIN_RES_NANODA_REPORT.json`.
+  - **B15 Core, Density Tensor & Directed Fourier (11 modules / 79 thms):** `B15VaughanExact` (5), `B15ProductCompression` (4), `B15PrimitiveSectorBounds` (8), `B15UnsignedCounterexample` (6), `B15SquarefreeCoprimeDensity` (7), `B15KernelVariation` (7), `B15CommonFactorTransfer` (6), `B15CriticalThirdScale` (2), `B15PrimitiveTensor` (6), `B15SignedSmoothing` (14), `B15DirectedFourierBridge` (14, exact `kernelFourier 0 = -(log(5/4))^2` via `riemannZeta_residue_one`) — receipts `B15_CORE_BOUNDS_NANODA_REPORT.json`, `B15_DENSITY_TENSOR_NANODA_REPORT.json`, `B15_SMOOTH_FOURIER_NANODA_REPORT.json`.
+  - **B17 High-Frequency Shield (1 module / 15 thms):** `B17HighFrequencyShield` (15, self-contained `‖ζ(1 - it)‖ ≤ 5 log(2 + |t|)`, `T = X^(5/8)` cutoff for `X ≥ 256`, exact reality of `reducedDirectedIntegral X`) — receipt `B17_HF_SHIELD_NANODA_REPORT.json`.
+  - **B18 Exact Bandlimited B-Spline Producer (1 module / 41 thms):** `B18ExactBandlimitedProducer` (41, normalized `sinc⁴` kernel, `bSpline4 = triKernel 1 * triKernel 1`, exact compact frequency support `|t| ≤ 2√X`, error `O(X^(-1/2))` with zero `+ ε` loss) — receipt `B18_BANDLIMITED_NANODA_REPORT.json`.
+  - **B19 Unconditional 2/3-Sector Closure (3 modules / 33 exported thms + 11 helper lemmas):** `B19DyadicVaughan` (10), `B19SawtoothKernel` (6 exported thms + 11 helper lemmas), `B19TwoThirdSectorClosure` (17, unconditional `∫_Y^{2Y} |U_{Y^(2/3)}(X)|^2 dX ≤ C(1 + log Y)^8` (B19.17), L1 bound (B19.18), positive-part reduction (B19.19), mid-sector error (B19.21), diagonal bound (B19.23), high-sector support (B19.27)) — receipt `B19_TWO_THIRD_CORE_NANODA_REPORT.json`.
+- **`EQUIVALENCE` (2 modules / 9 thms — NOT unconditional RH proofs):** `B14WeightedEnergyRH` (3), `B14DyadicEnergyRH` (6) — receipt `B14_EQUIV_RH_NANODA_REPORT.json`.
+- **`CONDITIONAL_TRANSFER` (6 modules / 42 thms — NOT unconditional RH proofs):** `A11CoprimeReduction` (5), `B15FinalArithmeticClosure` (5), `B16NegativeBoundaryClosure` (22), `B17ConditionalRH` (2), `B18ConditionalRH` (1), `B19NegativeElemTClosure` (7) — receipts `A11_COPRIME_RED_NANODA_REPORT.json`, `B15_B16_COND_CLOSURE_NANODA_REPORT.json`, `B17_COND_RH_NANODA_REPORT.json`, `B18_COND_RH_NANODA_REPORT.json`, `B19_NEG_ELEMT_COND_NANODA_REPORT.json`.
+- **Reproducible exact-rational & numerical verification (zero fits):** `verify_b14_addendum.py` (`B14_NUMERICAL_CHECKS.json`), `verify_b15_addendum.py` (`B15_NUMERICAL_CHECKS.json`), `verify_b16_addendum.py` (`B16_NUMERICAL_CHECKS.json`), `verify_b17_addendum.py` (`B17_NUMERICAL_CHECKS.json`), `verify_b18_addendum.py` (`B18_NUMERICAL_CHECKS.json`), `verify_b19_addendum.py` (`B19_NUMERICAL_CHECKS.json`).
+
+### Still `STRICTLY OPEN` (Never Claimed Closed)
+- Standalone `casu_casu_riemannHypothesis : RiemannHypothesis`
+- Original A11-DIRECT producer `casu_casu_unconditional_producer` (`elemT X ≥ -C_ε X^(-1/2+ε)`)
+- `coprimeCoreSum X ε ≤ C_ε X^(-1/2+ε)` (`A11CoprimeReduction`)
+- `B15.22` (`X^(1/2) 𝒞_{≤X^(1/3)} + 𝒫_{X^(1/3)} ≤ C_ε X^ε`)
+- `B16.5` (`NegativeBoundaryBudget κ`)
+- `B17.9` (`reducedDirectedIntegral X ≤ C_ε X^(-1/2+ε)`)
+- `B18.6` (`bandlimitedProducer X ≤ C_ε X^(-1/2+ε)`)
+- `B19.25` (signed near-frequency sum `𝒩_η(Y) ≪_ε Y^ε`), `B19.28` (`∫_Y^{2Y} (V_mid + V_high)_+ dX ≤ C_ε Y^(1/2+ε)`), and `NegativeElemTBudget`
+- `CollectiveEnergyBudget`, dyadic energy bound `D_j ≤ C_δ 2^(δ j)`, `E(h) = O_ε(h^(1+ε))`, `F_X = O_ε(X^(-1+ε))`

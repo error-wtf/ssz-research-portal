@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T19:58:56Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "B17HighFrequencyShield",
+  "module": "B17HfShieldExt",
+  "status_label": "UNCONDITIONAL_STRUCTURE",
+  "open_status": "B17.9, B18.6, B19.25 near-frequency cancellation, B19.28 (V_mid + V_high), NegativeElemTBudget, casu_casu_unconditional_producer, coprimeCoreSum, B15.22, B16.5 NegativeBoundaryBudget, D_j <= C_delta 2^(delta j), CollectiveEnergyBudget, E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "B17HighFrequencyShield.lean": "a8bd96b02e2fd78c130606ef2a6558918825b6f9c17f979dea30aa9f6189c916"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[b17_hf_shield] allowOpaque=true targets=15 missing=0 visited=57108 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "b17_hf_shield_ext.export",
+  "export_bytes": 402358996,
+  "export_sha256": "b395c95114856b7352df2141a8f42bfbbbb652f1b6214fc9ef6657ca1de74453",
+  "export_elapsed_s": 17.8,
+  "export_maxrss_kib": 6976696,
+  "theorem_count": 15,
+  "theorems": [
+    "CasuCasu.B17HighFrequencyShield.dyadicPowers_card",
+    "CasuCasu.B17HighFrequencyShield.mem_dyadicPowers_bounds",
+    "CasuCasu.B17HighFrequencyShield.dyadicMoebius_sum_eq_moebiusPoly",
+    "CasuCasu.B17HighFrequencyShield.dyadic_log_frequency_separation",
+    "CasuCasu.B17HighFrequencyShield.dyadic_moebius_mean_square_bound",
+    "CasuCasu.B17HighFrequencyShield.large_product_bilinear_bound",
+    "CasuCasu.B17HighFrequencyShield.norm_riemannZeta_one_sub_I_mul_le",
+    "CasuCasu.B17HighFrequencyShield.smoothed_kernel_cubic_decay",
+    "CasuCasu.B17HighFrequencyShield.reducedDirectedIntegral_im_eq_zero",
+    "CasuCasu.B17HighFrequencyShield.high_frequency_tail_bound",
+    "CasuCasu.B17HighFrequencyShield.small_blocks_bound",
+    "CasuCasu.B17HighFrequencyShield.floor_sqrt_eC_mul_exp_le_five_eighth",
+    "CasuCasu.B17HighFrequencyShield.critical_five_eighth_cutoff",
+    "CasuCasu.B17HighFrequencyShield.critical_five_eighth_cutoff_eps",
+    "CasuCasu.B17HighFrequencyShield.elemT_eq_reduced_directed_integral"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 38.41,
+  "nanoda_1_maxrss_kib": 396596,
+  "nanoda_1_stdout_sha256": "88fd7c5aafe1730d4700f1411615074708358c4b73195d2d5749945a47211a0c",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 40.92,
+  "nanoda_2_maxrss_kib": 404016,
+  "nanoda_2_stdout_sha256": "88fd7c5aafe1730d4700f1411615074708358c4b73195d2d5749945a47211a0c",
+  "nanoda_stdout_bytes": 7815,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "B15DirectedFourierBridge",
+    "B15PrimitiveSectorBounds"
+  ],
+  "module_theorem_counts": {
+    "B17HighFrequencyShield": 15
+  },
+  "explicit_theorem_parameter_note": "Unconditional high-frequency shielding (B17.1-B17.8): exact dyadic log-frequency separation, mean-square bound U/D + 8(1+log D), large-product bilinear bound 9 U X^(-1/4)(1+log H), self-contained 1-step Euler-Maclaurin bound |zeta(1-it)| <= 5 log(2+|t|), smoothed cubic decay 80 log(2+|t|)/(delta^2 |t|^3), high-frequency tail bound (C_hf=23040), small-blocks bound (C_sm=12), critical T=X^(5/8) cutoff for X>=256, reality of reducedDirectedIntegral X, and |-elemT X - reducedDirectedIntegral X| <= C_eps X^(-1/2+eps). B17.9 and standalone Casu-Casu RH remain STRICTLY OPEN."
+}

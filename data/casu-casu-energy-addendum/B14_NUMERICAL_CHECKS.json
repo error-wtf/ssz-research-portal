@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "method": "Exact fractions.Fraction + stdlib math (zero fits)",
+  "checks": {
+    "b14_directed_second_difference": [
+      {
+        "X": "10",
+        "K": 3,
+        "exact_Pf_eq_neg_delta2": true,
+        "exact_SK_eq_neg_sum_delta2": true,
+        "SK_float": 0.00943843
+      },
+      {
+        "X": "20",
+        "K": 4,
+        "exact_Pf_eq_neg_delta2": true,
+        "exact_SK_eq_neg_sum_delta2": true,
+        "SK_float": 0.00042657
+      },
+      {
+        "X": "40",
+        "K": 6,
+        "exact_Pf_eq_neg_delta2": true,
+        "exact_SK_eq_neg_sum_delta2": true,
+        "SK_float": 0.06214116
+      }
+    ],
+    "b14_weighted_allpass": [
+      {
+        "alpha": "0",
+        "omega": "0",
+        "HP_sq": "0"
+      },
+      {
+        "alpha": "0",
+        "omega": "1",
+        "HP_sq": "1/2"
+      },
+      {
+        "alpha": "0",
+        "omega": "2",
+        "HP_sq": "4/5"
+      },
+      {
+        "alpha": "1/4",
+        "omega": "0",
+        "HP_sq": "1/9"
+      },
+      {
+        "alpha": "1/4",
+        "omega": "1",
+        "HP_sq": "17/25"
+      },
+      {
+        "alpha": "1/4",
+        "omega": "2",
+        "HP_sq": "65/73"
+      },
+      {
+        "alpha": "1/2",
+        "omega": "0",
+        "HP_sq": "1"
+      },
+      {
+        "alpha": "1/2",
+        "omega": "1",
+        "HP_sq": "1"
+      },
+      {
+        "alpha": "1/2",
+        "omega": "2",
+        "HP_sq": "1"
+      },
+      {
+        "alpha": "3/4",
+        "omega": "0",
+        "HP_sq": "9"
+      },
+      {
+        "alpha": "3/4",
+        "omega": "1",
+        "HP_sq": "25/17"
+      },
+      {
+        "alpha": "3/4",
+        "omega": "2",
+        "HP_sq": "73/65"
+      }
+    ],
+    "b14_weighted_hardy_flux": [
+      {
+        "eps": 0,
+        "L": "10",
+        "lhs_float": 0.458170729,
+        "rhs_P_float": 0.457057386,
+        "bd_Q_float": 0.001113343,
+        "pos_Q_float": 0.0,
+        "exact_fraction_match": true
+      },
+      {
+        "eps": 1,
+        "L": "10",
+        "lhs_float": 0.707074764,
+        "rhs_P_float": 0.68733726,
+        "bd_Q_float": 1.1133e-05,
+        "pos_Q_float": 0.019726371,
+        "exact_fraction_match": true
+      },
+      {
+        "eps": 0.5,
+        "L": "10",
+        "lhs_float": 0.506643164,
+        "rhs_P_float": 0.498950792,
+        "bd_Q_float": 0.000111334,
+        "pos_Q_float": 0.007581038,
+        "abs_err": 0.0
+      }
+    ],
+    "b14_tail_split": [
+      {
+        "X": "10",
+        "K": 3,
+        "exact_RT_eq_RP_plus_RQ": true,
+        "RT": -0.00635781,
+        "RP": -0.00277176,
+        "RQ": -0.00358605
+      },
+      {
+        "X": "20",
+        "K": 4,
+        "exact_RT_eq_RP_plus_RQ": true,
+        "RT": 0.00430784,
+        "RP": 0.00290676,
+        "RQ": 0.00140107
+      }
+    ],
+    "b14_energy_amplifier": [
+      {
+        "eps": 0.1,
+        "eps_G_eps": 0.03993622,
+        "limit": 0.03466281,
+        "ratio": 1.152135
+      },
+      {
+        "eps": 0.05,
+        "eps_G_eps": 0.0372676,
+        "limit": 0.03466281,
+        "ratio": 1.075147
+      },
+      {
+        "eps": 0.01,
+        "eps_G_eps": 0.03517855,
+        "limit": 0.03466281,
+        "ratio": 1.014879
+      },
+      {
+        "eps": 0.002,
+        "eps_G_eps": 0.03476574,
+        "limit": 0.03466281,
+        "ratio": 1.00297
+      }
+    ],
+    "b14_window_mellin_factor": {
+      "max_err": 2.0014830212433605e-16,
+      "ok": true
+    },
+    "a11_coprime_reduction": [
+      {
+        "X": "2",
+        "H": 1,
+        "exact_vaughan_eq": true,
+        "exact_coprime_eq": true,
+        "elemT": 0.33333333,
+        "diag": -0.33333333,
+        "diag_bound": 1.45236875
+      },
+      {
+        "X": "10",
+        "H": 4,
+        "exact_vaughan_eq": true,
+        "exact_coprime_eq": true,
+        "elemT": -0.01333764,
+        "diag": -0.04658299,
+        "diag_bound": 0.64951905
+      },
+      {
+        "X": "40",
+        "H": 8,
+        "exact_vaughan_eq": true,
+        "exact_coprime_eq": true,
+        "elemT": 0.06577709,
+        "diag": 0.01273205,
+        "diag_bound": 0.32475953
+      },
+      {
+        "X": "100",
+        "H": 13,
+        "exact_vaughan_eq": true,
+        "exact_coprime_eq": true,
+        "elemT": 0.04055303,
+        "diag": 0.00803907,
+        "diag_bound": 0.20539596
+      }
+    ]
+  }
+}

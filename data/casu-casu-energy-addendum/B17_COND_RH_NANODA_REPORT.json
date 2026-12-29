@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T20:00:55Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "B17ConditionalRH",
+  "module": "B17CondRhExt",
+  "status_label": "CONDITIONAL_TRANSFER",
+  "open_status": "B17.9, B18.6, B19.25 near-frequency cancellation, B19.28 (V_mid + V_high), NegativeElemTBudget, casu_casu_unconditional_producer, coprimeCoreSum, B15.22, B16.5 NegativeBoundaryBudget, D_j <= C_delta 2^(delta j), CollectiveEnergyBudget, E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "B17ConditionalRH.lean": "c167210ddf4f5793131d3758d4d08a879945e7fc96596da61246e1d092f651f7"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[b17_cond_rh] allowOpaque=true targets=2 missing=0 visited=61262 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "b17_cond_rh_ext.export",
+  "export_bytes": 451709506,
+  "export_sha256": "4ecffab041ef9ec6efc55b01e8df3ed5a9b61192752923e05ba7665bca5c4dcf",
+  "export_elapsed_s": 19.54,
+  "export_maxrss_kib": 7017104,
+  "theorem_count": 2,
+  "theorems": [
+    "CasuCasu.B17ConditionalRH.abs_elemT_le_two",
+    "CasuCasu.B17ConditionalRH.riemannHypothesis_of_b17_reduced_producer"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 44.65,
+  "nanoda_1_maxrss_kib": 548016,
+  "nanoda_1_stdout_sha256": "7dc08fefe20383325a977e8d89a73b77f95d112cad0657f907ba850cefad082c",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 44.17,
+  "nanoda_2_maxrss_kib": 548488,
+  "nanoda_2_stdout_sha256": "7dc08fefe20383325a977e8d89a73b77f95d112cad0657f907ba850cefad082c",
+  "nanoda_stdout_bytes": 876,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "B17HighFrequencyShield",
+    "A11DirectClosure"
+  ],
+  "module_theorem_counts": {
+    "B17ConditionalRH": 2
+  },
+  "explicit_theorem_parameter_note": "CONDITIONAL_TRANSFER ONLY (NOT an unconditional RH proof!): proves riemannHypothesis_of_b17_reduced_producer from B17.9 (STRICTLY OPEN) via RH.A11.Closure.riemannHypothesis_of_elem_producer."
+}

@@ -308,3 +308,201 @@ OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH re
 - Strictly open boundary unchanged: standalone casu_casu_riemannHypothesis : RiemannHypothesis, S_X <= C_eps X^{-1/2+eps}, CollectiveEnergyBudget, E(h) = O_eps(h^{1+eps}), F_X = O_eps(X^{-1+eps}), singular boundary tail P_f, and short signed sum k <= K_X remain STRICTLY OPEN.
 - Total companion theorems: 297 + 172 = 469.
 - Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 20/20 (18 companion + 2 frozen Hybrid v1.0, ALL BAD=0).
+
+## 23. Companion Group: B14DirectedSecondDifference + B14WeightedAllPass + B14WeightedHardyFlux + B14ReverseTraversal + B14SingularTailClosure + B14SharpReducedCutoff (46 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, A11BoundaryDecomposition, A11CriticalAllPass, A11FiniteEnergyConservation, A11RegularDoubleCancellation, ClassicalMertensDVP, FareyA11TailCancellation; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Exact directed 2nd log-difference for P_f and S_K, weighted all-pass family alpha < 1 (3 regimes, exact match at alpha=1/2), weighted Hardy energy conservation (epsilon > -1/2), unconditional reverse traversal & power-decay equivalence (0 < theta < 1), unconditional singular tail at common reduced cutoff, and sharp endpoint a = c / sqrt(2) simultaneously controlling R^T, R^Q, R^P. Short signed sum k <= K_X remains STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B14DirectedSecondDifference.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14WeightedAllPass.lean (13 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14WeightedHardyFlux.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14ReverseTraversal.lean (14 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14SingularTailClosure.lean (2 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14SharpReducedCutoff.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b14_op_tail_46] allowOpaque=true targets=46 missing=0 visited=61465 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b14_op_tail_ext.export (46 theorems, 464095792 bytes, sha256=478fceca932312ffd1040dc04d85fd413d7eede5077963d8130c87f17464d04d, kept off Git)
+  export: exit=0 elapsed=21.12s maxrss=7020680KiB
+  N1: exit=0 elapsed=46.72s maxrss=546644KiB stdout_sha256=1154327581cb83ae71a56fcdf1227962baab54a01f8c617fb97ec45fa0f0699a (24579 bytes)
+  N2: exit=0 elapsed=44.65s maxrss=546836KiB stdout_sha256=1154327581cb83ae71a56fcdf1227962baab54a01f8c617fb97ec45fa0f0699a (24579 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 24. Companion Group: B14CollectiveMellinEnergy + B14CriticalResidueLowerBound (21 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, FareyCollectiveEnergyFlux, FareyA11GroundEnergy, FareyA11MellinObstruction, ZetaExplicitZero; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Exact Tonelli transfer I_coll(eps) = (Re(zeta(1+2*eps))/(12 Re(zeta(3+2*eps)))) * I_tf(eps) in ENNReal (incl. top=top), Euler product sum J_2(k)/k^s = zeta(s-2)/zeta(s), amplifier asymptotic eps*G(eps) -> 1/(24 Re(zeta(3))), simple/multiple critical-zero lower bounds, and parameter-free unconditional divergence via ZetaExplicitZero.exists_critical_zero_lt_17.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B14CollectiveMellinEnergy.lean (11 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14CriticalResidueLowerBound.lean (10 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b14_mellin_res_21] allowOpaque=true targets=21 missing=0 visited=61175 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b14_mellin_res_ext.export (21 theorems, 456290252 bytes, sha256=0901c270c9cac5a0992cdf1cc4fecfba5b0417f4401414361a853449cdc8a4fc, kept off Git)
+  export: exit=0 elapsed=19.41s maxrss=7010160KiB
+  N1: exit=0 elapsed=39.9s maxrss=547380KiB stdout_sha256=75ad1255ee6449f2af9382579408ef1287b1bbe3e06ffd2dc22db80f524fe981 (10798 bytes)
+  N2: exit=0 elapsed=40.04s maxrss=547440KiB stdout_sha256=75ad1255ee6449f2af9382579408ef1287b1bbe3e06ffd2dc22db80f524fe981 (10798 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 25. Companion Group: B14WeightedEnergyRH + B14DyadicEnergyRH (9 Dual-Nanoda Thms)
+- Status: EQUIVALENCE (imports Mathlib, ClassicalMertensDVP, FareyA11MellinObstruction, A11RegularDoubleCancellation, B14CollectiveMellinEnergy; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: EQUIVALENCE ONLY (NOT an unconditional RH proof!): proves RiemannHypothesis <-> (forall eps > 0, weightedEnergyTf eps < top) <-> (forall eps > 0, weightedCollectiveEnergy eps < top) <-> (forall delta > 0, exists C >= 0, forall j, dyadicEnergy j <= C * 2^(delta*j)) in pure Mathlib (incl. Hadamard three-circles, radial log zeta, Borel-Caratheodory, truncated Perron). Standalone RH remains STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B14WeightedEnergyRH.lean (3 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B14DyadicEnergyRH.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b14_equiv_rh_9] allowOpaque=true targets=9 missing=0 visited=61304 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b14_equiv_rh_ext.export (9 theorems, 448099464 bytes, sha256=3b581ae2fce02205fe634ff15a061623f046dbe8d69a307b9504392e6ac165bf, kept off Git)
+  export: exit=0 elapsed=21.02s maxrss=7006088KiB
+  N1: exit=0 elapsed=43.5s maxrss=546376KiB stdout_sha256=a61ee38d03942a8f8a3c09d8a5782085f679432471bd5f4d69924efec07f396a (3292 bytes)
+  N2: exit=0 elapsed=41.6s maxrss=547052KiB stdout_sha256=a61ee38d03942a8f8a3c09d8a5782085f679432471bd5f4d69924efec07f396a (3292 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 26. Companion Group: A11CoprimeReduction (5 Dual-Nanoda Thms)
+- Status: CONDITIONAL_TRANSFER (imports Mathlib, EnergyToA11, A11DirectClosure; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: CONDITIONAL_TRANSFER ONLY (NOT an unconditional RH proof!): proves exact full Vaughan identity elemT X = -sum_{d,e<=H} vaughanTerm X (d,e) for X >= 2 (R_X = 0), diagonal bound <= (3/2) sqrt(15/8) X^{-1/2}, short-factor bound <= 3 sqrt(15/8) X^{-1/2+eps}, exact coprime (a,b,g) factorization, and conditional call to RH.A11.Closure.riemannHypothesis_of_elem_producer from the one-sided coprime upper bound alone. That one-sided bound remains STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- A11CoprimeReduction.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[a11_coprime_red_5] allowOpaque=true targets=5 missing=0 visited=60470 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- a11_coprime_red_ext.export (5 theorems, 433708682 bytes, sha256=7ffb328e69d8b2b1c4500949a3cc014b370f63154c2b126bef4ace7d557aebc1, kept off Git)
+  export: exit=0 elapsed=18.44s maxrss=6972808KiB
+  N1: exit=0 elapsed=39.66s maxrss=547152KiB stdout_sha256=02b1a43ccd8d953d57814536b299beaab890c7b6d028072e67fac2927c10cc79 (3857 bytes)
+  N2: exit=0 elapsed=38.65s maxrss=547700KiB stdout_sha256=02b1a43ccd8d953d57814536b299beaab890c7b6d028072e67fac2927c10cc79 (3857 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 27. Companion Group: B15VaughanExact + B15ProductCompression + B15PrimitiveSectorBounds + B15UnsignedCounterexample (23 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, A11CoprimeReduction, SquarefreeDensityBounds, BaselSpectralEnergy; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Exact Vaughan convolution identity and full finite sum (R_X = 0), sharp single-term bound 3/(2X), cubefree compression c_H(g^2 n) = mu(n) N_{H/g}(n), unconditional small-product/small-primitive-product/large-gcd counting & sum bounds, and exact unsigned counterexample on [1.1 sqrt(X), 1.2 sqrt(X)] proving liminf >= 1/(144 zeta(2)^2) = 1/(4 pi^4). Open core sum and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B15VaughanExact.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15ProductCompression.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15PrimitiveSectorBounds.lean (8 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15UnsignedCounterexample.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b15_core_bounds] allowOpaque=true targets=23 missing=0 visited=55541 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b15_core_bounds_ext.export (23 theorems, 379244992 bytes, sha256=ef8ee1913e515144508c57f4ce01f0f70116d15ac6ba45d111299f32fcd8be20, kept off Git)
+  export: exit=0 elapsed=19.84s maxrss=6935216KiB
+  N1: exit=0 elapsed=30.62s maxrss=380184KiB stdout_sha256=af469f850f5f84f6d2f2e81647551266967ea7939da505435bf8d1be975f994c (13368 bytes)
+  N2: exit=0 elapsed=30.25s maxrss=380524KiB stdout_sha256=af469f850f5f84f6d2f2e81647551266967ea7939da505435bf8d1be975f994c (13368 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 28. Companion Group: B15SquarefreeCoprimeDensity + B15KernelVariation + B15CommonFactorTransfer + B15CriticalThirdScale + B15PrimitiveTensor (28 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, A11CoprimeReduction, BaselSpectralEnergy; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Uniform squarefree coprime density A_n(t) = delta(n) t + O(tau(n) sqrt(t)) with delta(n) = (6/pi^2) prod_{p|n} p/(p+1) (via anti-circular BaselSpectralEnergy), explicit BV variation bounds for elemWStar/elemKStar/psiKernel, unconditional common-factor density transfer (B15.13), critical-scale G = X^(1/3) error bound O_eps(X^(-1/2+eps)) (B15.14), universal integral kernel rescaling (B15.15), and primitive prime-tensor decomposition (B15.16). Primitive tensor bound and B15.22 remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B15SquarefreeCoprimeDensity.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15KernelVariation.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15CommonFactorTransfer.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15CriticalThirdScale.lean (2 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15PrimitiveTensor.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b15_density_tensor] allowOpaque=true targets=28 missing=0 visited=56019 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b15_density_tensor_ext.export (28 theorems, 383529955 bytes, sha256=884178981b24b76d08ae1cfbacf7cc76e77a06ae4b4ac01ed989819803b470e2, kept off Git)
+  export: exit=0 elapsed=15.2s maxrss=6938108KiB
+  N1: exit=0 elapsed=31.34s maxrss=379128KiB stdout_sha256=e8beb54dea81e97168ee0901bb3153519a3dda58d185d74f87cdcc9269043c44 (16199 bytes)
+  N2: exit=0 elapsed=30.86s maxrss=382624KiB stdout_sha256=e8beb54dea81e97168ee0901bb3153519a3dda58d185d74f87cdcc9269043c44 (16199 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 29. Companion Group: B15SignedSmoothing + B15DirectedFourierBridge (28 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, A11CoprimeReduction, FareyA11MellinObstruction, ClassicalMertensDVP; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Triangular Fejer smoothing kernel, exact scale-shift bound and B15.19 smoothing estimate |elemTSmooth - elemT| <= 12 (delta + 1/X), uniform global bound |kernelFourier omega| <= 16, exact corrected value kernelFourier 0 = -(log(5/4))^2 via riemannZeta_residue_one, Fejer Fourier inversion, and exact directed Fourier identity B15.20 for -elemTSmooth. Short/core signed cancellation and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B15SignedSmoothing.lean (14 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B15DirectedFourierBridge.lean (14 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b15_smooth_fourier] allowOpaque=true targets=28 missing=0 visited=56808 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b15_smooth_fourier_ext.export (28 theorems, 394675719 bytes, sha256=f3a566e22109e668606923bbb60edf7446998dad155767570d247d059b320c52, kept off Git)
+  export: exit=0 elapsed=16.72s maxrss=6964600KiB
+  N1: exit=0 elapsed=34.16s maxrss=389500KiB stdout_sha256=d705836c6a0eda07c6109a46f7f45f001a8af3368e6beeabf76d9b0a04a7785e (9861 bytes)
+  N2: exit=0 elapsed=35.28s maxrss=397952KiB stdout_sha256=d705836c6a0eda07c6109a46f7f45f001a8af3368e6beeabf76d9b0a04a7785e (9861 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 30. Companion Group: B15FinalArithmeticClosure + B16NegativeBoundaryClosure (27 Dual-Nanoda Thms)
+- Status: CONDITIONAL_TRANSFER (imports Mathlib, B15VaughanExact, B15PrimitiveSectorBounds, B15PrimitiveTensor, B14DirectedSecondDifference, B14SharpReducedCutoff, FareyA11MellinObstruction, A11DirectClosure, LandauLaplace, ZetaRealNonvanishing; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: CONDITIONAL_TRANSFER ONLY (NOT an unconditional RH proof!): B15FinalArithmeticClosure proves exact disjoint partition of [1,H]^2, unconditional |R_eps + E_{X^(1/3)}| <= C_eps X^(-1/2+eps), and conditional RH transfer from B15.22 (STRICTLY OPEN). B16NegativeBoundaryClosure proves Hardy-dilation commutation, Moebius boundary transfer (B16.1), reduced-cutoff boundary tail (B16.2), exact Mellin formula (B16.4), preservation of zeta poles right of 1/2, dyadic negative integrability, and conditional RH transfer from NegativeBoundaryBudget B16.5 (STRICTLY OPEN).
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B15FinalArithmeticClosure.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B16NegativeBoundaryClosure.lean (22 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b15_b16_cond_closure] allowOpaque=true targets=27 missing=0 visited=62575 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b15_b16_cond_closure_ext.export (27 theorems, 485643081 bytes, sha256=9a9952e623ae404ba77abfbf361a55d376227483d930ec8eef854301be2ae3dd, kept off Git)
+  export: exit=0 elapsed=19.75s maxrss=7067172KiB
+  N1: exit=0 elapsed=41.79s maxrss=557048KiB stdout_sha256=43cdd211b7858d1c21156a9742102c8c09b201dd97cd93f1e93d345a444881fd (13606 bytes)
+  N2: exit=0 elapsed=43.79s maxrss=560268KiB stdout_sha256=43cdd211b7858d1c21156a9742102c8c09b201dd97cd93f1e93d345a444881fd (13606 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 31. Companion Group: B17HighFrequencyShield (15 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, B15DirectedFourierBridge, B15PrimitiveSectorBounds; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Unconditional high-frequency shielding (B17.1-B17.8): exact dyadic log-frequency separation, mean-square bound U/D + 8(1+log D), large-product bilinear bound 9 U X^(-1/4)(1+log H), self-contained 1-step Euler-Maclaurin bound |zeta(1-it)| <= 5 log(2+|t|), smoothed cubic decay 80 log(2+|t|)/(delta^2 |t|^3), high-frequency tail bound (C_hf=23040), small-blocks bound (C_sm=12), critical T=X^(5/8) cutoff for X>=256, reality of reducedDirectedIntegral X, and |-elemT X - reducedDirectedIntegral X| <= C_eps X^(-1/2+eps). B17.9 and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B17HighFrequencyShield.lean (15 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b17_hf_shield] allowOpaque=true targets=15 missing=0 visited=57108 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b17_hf_shield_ext.export (15 theorems, 402358996 bytes, sha256=b395c95114856b7352df2141a8f42bfbbbb652f1b6214fc9ef6657ca1de74453, kept off Git)
+  export: exit=0 elapsed=17.8s maxrss=6976696KiB
+  N1: exit=0 elapsed=38.41s maxrss=396596KiB stdout_sha256=88fd7c5aafe1730d4700f1411615074708358c4b73195d2d5749945a47211a0c (7815 bytes)
+  N2: exit=0 elapsed=40.92s maxrss=404016KiB stdout_sha256=88fd7c5aafe1730d4700f1411615074708358c4b73195d2d5749945a47211a0c (7815 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 32. Companion Group: B17ConditionalRH (2 Dual-Nanoda Thms)
+- Status: CONDITIONAL_TRANSFER (imports Mathlib, B17HighFrequencyShield, A11DirectClosure; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: CONDITIONAL_TRANSFER ONLY (NOT an unconditional RH proof!): proves riemannHypothesis_of_b17_reduced_producer from B17.9 (STRICTLY OPEN) via RH.A11.Closure.riemannHypothesis_of_elem_producer.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B17ConditionalRH.lean (2 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b17_cond_rh] allowOpaque=true targets=2 missing=0 visited=61262 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b17_cond_rh_ext.export (2 theorems, 451709506 bytes, sha256=4ecffab041ef9ec6efc55b01e8df3ed5a9b61192752923e05ba7665bca5c4dcf, kept off Git)
+  export: exit=0 elapsed=19.54s maxrss=7017104KiB
+  N1: exit=0 elapsed=44.65s maxrss=548016KiB stdout_sha256=7dc08fefe20383325a977e8d89a73b77f95d112cad0657f907ba850cefad082c (876 bytes)
+  N2: exit=0 elapsed=44.17s maxrss=548488KiB stdout_sha256=7dc08fefe20383325a977e8d89a73b77f95d112cad0657f907ba850cefad082c (876 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 33. Companion Group: B18ExactBandlimitedProducer (41 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, B15DirectedFourierBridge, B15KernelVariation; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Unconditional exact bandlimited B-spline producer (B18.1-B18.5): normalized quartic sinc kernel eta(u) = (3/(4*pi)) sinc(u/2)^4, exact identity bSpline4 = triKernel 1 * triKernel 1, Fourier transform (3/2) B_4(t) with exact compact frequency support |t| <= 2 sqrt(X), nonlocal Vaughan tail O(X^(-3/2) log^2(2X)), total error O(X^(-1/2)) with zero +eps loss, and reality of bandlimitedProducer X. B18.6 and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B18ExactBandlimitedProducer.lean (41 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b18_bandlimited] allowOpaque=true targets=41 missing=0 visited=56689 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b18_bandlimited_ext.export (41 theorems, 394300173 bytes, sha256=bea595aa6c441ec883b7d84521f74a702877c464dd58c0947ee97a9455d5d5a7, kept off Git)
+  export: exit=0 elapsed=20.17s maxrss=6955608KiB
+  N1: exit=0 elapsed=37.46s maxrss=392760KiB stdout_sha256=a636606df3ccf9ddd9342ab025d3a73bfe74d49cff2d83f458da9ab55128a0f9 (16148 bytes)
+  N2: exit=0 elapsed=38.8s maxrss=396868KiB stdout_sha256=a636606df3ccf9ddd9342ab025d3a73bfe74d49cff2d83f458da9ab55128a0f9 (16148 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 34. Companion Group: B18ConditionalRH (1 Dual-Nanoda Thms)
+- Status: CONDITIONAL_TRANSFER (imports Mathlib, B18ExactBandlimitedProducer, A11DirectClosure; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: CONDITIONAL_TRANSFER ONLY (NOT an unconditional RH proof!): proves riemannHypothesis_of_bandlimited_bound from B18.6 (STRICTLY OPEN) via RH.A11.Closure.riemannHypothesis_of_elem_producer.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B18ConditionalRH.lean (1 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b18_cond_rh] allowOpaque=true targets=1 missing=0 visited=61012 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b18_cond_rh_ext.export (1 theorems, 444111610 bytes, sha256=97e6f5a88de9b80e5fb0ea86ac363f3dd4edc95c9c7743528a39e2fb5e44afd1, kept off Git)
+  export: exit=0 elapsed=22.65s maxrss=6997312KiB
+  N1: exit=0 elapsed=43.87s maxrss=546928KiB stdout_sha256=003b33dedeb89e1ff8d520eed84a859b0e61cdc798db619481d7cfe89a758f45 (703 bytes)
+  N2: exit=0 elapsed=44.9s maxrss=546060KiB stdout_sha256=003b33dedeb89e1ff8d520eed84a859b0e61cdc798db619481d7cfe89a758f45 (703 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 35. Companion Group: B19NegativeElemTClosure (7 Dual-Nanoda Thms)
+- Status: CONDITIONAL_TRANSFER (imports Mathlib, A11DirectClosure, FareyA11MellinObstruction, B16NegativeBoundaryClosure; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: CONDITIONAL_TRANSFER ONLY (NOT an unconditional RH proof!): proves B19.20 direct negative dyadic Mellin-Landau closure rh_of_negative_elemT_budget and rh_of_b19_high_mid_pos_budget. NegativeElemTBudget and B19.28 remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B19NegativeElemTClosure.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b19_neg_elemt_cond] allowOpaque=true targets=7 missing=0 visited=60413 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b19_neg_elemt_cond_ext.export (7 theorems, 430355430 bytes, sha256=54241fb4dfa784cc28024fa1f37c55b979ff1d80ef1758150ba01a2170275513, kept off Git)
+  export: exit=0 elapsed=21.98s maxrss=6978032KiB
+  N1: exit=0 elapsed=40.78s maxrss=545880KiB stdout_sha256=24fa284fe49097bb5eab3b9c87648929edc8515b1d3965a213f7564a310c91bc (5271 bytes)
+  N2: exit=0 elapsed=38.83s maxrss=547556KiB stdout_sha256=24fa284fe49097bb5eab3b9c87648929edc8515b1d3965a213f7564a310c91bc (5271 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 36. Companion Group: B19DyadicVaughan + B19SawtoothKernel + B19TwoThirdSectorClosure (33 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, B15ProductCompression, B15DirectedFourierBridge, BaselSpectralEnergy; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Note: Unconditional B19 dyadic Vaughan cutoff H_Y = floor(sqrt(2CY)), strict left-continuous sawtooth Euler-Maclaurin expansion, Parseval Fourier truncation (via anti-circular BaselSpectralEnergy), exact rational frequency compression h/n = a/b, Farey separation >= Z^(-2), elementary large sieve, unconditional 2/3-sector closure int_Y^{2Y} |U_{Y^(2/3)}|^2 <= C(1+log Y)^8 (B19.17) and L1 bound (B19.18), positive-part reduction (B19.19), mid-sector sawtooth error (B19.21), diagonal bound (B19.23), and high-sector support (B19.27). Signed near-frequency sum B19.25, high-product producer B19.28, and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B19DyadicVaughan.lean (10 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B19SawtoothKernel.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B19TwoThirdSectorClosure.lean (17 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[b19_two_third_core] allowOpaque=true targets=33 missing=0 visited=47577 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- b19_two_third_core_ext.export (33 theorems, 310000020 bytes, sha256=31780d7486013b21488c2128208a10444c08ca6e4d0698cc17547baa13d34ba8, kept off Git)
+  export: exit=0 elapsed=13.92s maxrss=6882036KiB
+  N1: exit=0 elapsed=24.64s maxrss=325964KiB stdout_sha256=3ab6392f55b917542c3b04c2e3acae6fc0d759e88ba3b97710c05fdee161a367 (24536 bytes)
+  N2: exit=0 elapsed=23.37s maxrss=333392KiB stdout_sha256=3ab6392f55b917542c3b04c2e3acae6fc0d759e88ba3b97710c05fdee161a367 (24536 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## Final Consolidated Summary (77 Pure-Mathlib Modules / 755 Dual-Nanoda Theorems / 34/34 Corpora BAD=0)
+- B14-B19 exact Python verification scripts: ALL PASS (zero fits).
+  verify_b14_addendum.py -> B14_NUMERICAL_CHECKS.json (PASS)
+  verify_b15_addendum.py -> B15_NUMERICAL_CHECKS.json (PASS)
+  verify_b16_addendum.py -> B16_NUMERICAL_CHECKS.json (ALL_B16_EXACT_RATIONAL_CHECKS_PASS)
+  verify_b17_addendum.py -> B17_NUMERICAL_CHECKS.json (ALL_B17_NUMERICAL_CHECKS_PASS)
+  verify_b18_addendum.py -> B18_NUMERICAL_CHECKS.json (ALL_B18_NUMERICAL_CHECKS_PASS)
+  verify_b19_addendum.py -> B19_NUMERICAL_CHECKS.json (ALL_B19_EXACT_RATIONAL_CHECKS_PASS)
+- Total companion/equivalence/conditional theorems: 469 + 286 = 755 across 77 pure-Mathlib modules.
+- Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 34/34 (32 companion + 2 frozen Hybrid v1.0, ALL noneCnt=0, BAD=0).
+- STRICTLY OPEN boundary (never claimed closed): casu_casu_unconditional_producer, coprimeCoreSum, B15.22 joint bound, B16.5 NegativeBoundaryBudget, B17.9 reducedDirectedIntegral upper bound, B18.6 bandlimitedProducer upper bound, B19.25 signed near-frequency cancellation, B19.28 (V_mid + V_high), NegativeElemTBudget, dyadic energy bound D_j <= C_delta 2^(delta j), CollectiveEnergyBudget, E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), and standalone casu_casu_riemannHypothesis : RiemannHypothesis.

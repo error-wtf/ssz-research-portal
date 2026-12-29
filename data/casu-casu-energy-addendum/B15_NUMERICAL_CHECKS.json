@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "method": "Exact fractions.Fraction + stdlib math (zero fits)",
+  "checks": {
+    "b15_product_compression_cH": {
+      "H": 12,
+      "m_range": "1..200",
+      "exact_match": true
+    },
+    "b15_compressed_elemT": [
+      {
+        "X": "2",
+        "H": 1,
+        "exact_match": true,
+        "neg_elemT": -0.33333333
+      },
+      {
+        "X": "10",
+        "H": 4,
+        "exact_match": true,
+        "neg_elemT": 0.01333764
+      },
+      {
+        "X": "40",
+        "H": 8,
+        "exact_match": true,
+        "neg_elemT": -0.06577709
+      },
+      {
+        "X": "100",
+        "H": 13,
+        "exact_match": true,
+        "neg_elemT": -0.04055303
+      }
+    ],
+    "b15_counting_bounds": {
+      "ok": true
+    },
+    "b15_local_tensor_factors": [
+      {
+        "p": 2,
+        "theta_p": "-2/3",
+        "abs_val": 0.666667
+      },
+      {
+        "p": 3,
+        "theta_p": "-3/4",
+        "abs_val": 0.75
+      },
+      {
+        "p": 5,
+        "theta_p": "-5/6",
+        "abs_val": 0.833333
+      },
+      {
+        "p": 7,
+        "theta_p": "-7/8",
+        "abs_val": 0.875
+      },
+      {
+        "p": 11,
+        "theta_p": "-11/12",
+        "abs_val": 0.916667
+      },
+      {
+        "p": 13,
+        "theta_p": "-13/14",
+        "abs_val": 0.928571
+      }
+    ],
+    "b15_variation_ratio": "25/4",
+    "b15_unsigned_counterexample": [
+      {
+        "X": 100,
+        "count_IX": 2,
+        "unsigned_sq": 0.00826446,
+        "signed_sq": 0.00826446,
+        "asymp_floor": 0.0025665
+      },
+      {
+        "X": 1000,
+        "count_IX": 3,
+        "unsigned_sq": 0.00309119,
+        "signed_sq": 2.39e-06,
+        "asymp_floor": 0.0025665
+      },
+      {
+        "X": 10000,
+        "count_IX": 10,
+        "unsigned_sq": 0.00272527,
+        "signed_sq": 0.00028768,
+        "asymp_floor": 0.0025665
+      }
+    ],
+    "b15_disjoint_partition": {
+      "X": "40",
+      "H": 8,
+      "G": 3,
+      "exact_sum_match": true,
+      "R_eps": -0.0319789,
+      "C_le": -0.06031746,
+      "B_gt": 0.02651927
+    }
+  }
+}

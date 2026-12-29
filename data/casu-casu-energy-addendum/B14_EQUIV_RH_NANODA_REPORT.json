@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T15:56:44Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "B14WeightedEnergyRH + B14DyadicEnergyRH",
+  "module": "B14EquivRhExt",
+  "status_label": "EQUIVALENCE",
+  "open_status": "One-sided coprimeCoreSum bound, dyadic energy bound D_j <= C_delta 2^(delta j), CollectiveEnergyBudget, E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), short signed sum k<=K_X, and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "B14WeightedEnergyRH.lean": "fb45b23bec23b8d3dc2000bcff83aa38578f20b7450a9dea8622d5796804b077",
+    "B14DyadicEnergyRH.lean": "5963c81cb913e5119d47a7b1b08e6a7ad48d4565d1c498c14d34ec4fb1ade883"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[b14_equiv_rh_9] allowOpaque=true targets=9 missing=0 visited=61304 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "b14_equiv_rh_ext.export",
+  "export_bytes": 448099464,
+  "export_sha256": "3b581ae2fce02205fe634ff15a061623f046dbe8d69a307b9504392e6ac165bf",
+  "export_elapsed_s": 21.02,
+  "export_maxrss_kib": 7006088,
+  "theorem_count": 9,
+  "theorems": [
+    "CasuCasu.B14WeightedEnergyRH.weightedEnergyTf_lt_top_imp_RH",
+    "CasuCasu.B14WeightedEnergyRH.RH_imp_weightedEnergyTf_lt_top",
+    "CasuCasu.B14WeightedEnergyRH.riemannHypothesis_iff_weightedEnergyTf_lt_top",
+    "CasuCasu.B14DyadicEnergyRH.weightedEnergyTfLocal_eq_weightedEnergyTf",
+    "CasuCasu.B14DyadicEnergyRH.riemannHypothesis_iff_weightedCollectiveEnergy_lt_top",
+    "CasuCasu.B14DyadicEnergyRH.dyadic_energy_bound_imp_weightedEnergyTf_lt_top",
+    "CasuCasu.B14DyadicEnergyRH.weightedEnergyTf_lt_top_imp_dyadic_energy_bound",
+    "CasuCasu.B14DyadicEnergyRH.riemannHypothesis_iff_dyadicEnergy_bound",
+    "CasuCasu.B14DyadicEnergyRH.riemannHypothesis_of_dyadicEnergy_bound"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 43.5,
+  "nanoda_1_maxrss_kib": 546376,
+  "nanoda_1_stdout_sha256": "a61ee38d03942a8f8a3c09d8a5782085f679432471bd5f4d69924efec07f396a",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 41.6,
+  "nanoda_2_maxrss_kib": 547052,
+  "nanoda_2_stdout_sha256": "a61ee38d03942a8f8a3c09d8a5782085f679432471bd5f4d69924efec07f396a",
+  "nanoda_stdout_bytes": 3292,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "ClassicalMertensDVP",
+    "FareyA11MellinObstruction",
+    "A11RegularDoubleCancellation",
+    "B14CollectiveMellinEnergy"
+  ],
+  "module_theorem_counts": {
+    "B14WeightedEnergyRH": 3,
+    "B14DyadicEnergyRH": 6
+  },
+  "explicit_theorem_parameter_note": "EQUIVALENCE ONLY (NOT an unconditional RH proof!): proves RiemannHypothesis <-> (forall eps > 0, weightedEnergyTf eps < top) <-> (forall eps > 0, weightedCollectiveEnergy eps < top) <-> (forall delta > 0, exists C >= 0, forall j, dyadicEnergy j <= C * 2^(delta*j)) in pure Mathlib (incl. Hadamard three-circles, radial log zeta, Borel-Caratheodory, truncated Perron). Standalone RH remains STRICTLY OPEN."
+}

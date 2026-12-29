@@ -134,3 +134,53 @@ OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH re
 - Open boundary unchanged: E(h) = O_ε(h^{1+ε}), CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN.
 - Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 9/9 (ALL BAD=0).
 
+
+## 12. Companion Group: NaturalCutoffGreenInverse + LiouvilleGreenParity + GreenDualEnergy (28 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib 56a00585 + SawtoothFareyGram + FareyRamanujan + BaselSpectralEnergy; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Anti-circularity note: riemannZeta_two and hasSum_zeta_two are strictly forbidden and absent across all 56,388 audited constants; uses Mathlib hasSum_zeta_four / riemannZeta_four (via hasSum_zeta_nat) for prod_p(1+p^-2) <= zeta(2)/zeta(4) = 15/pi^2, while zeta(2) = pi^2/6 comes from anti-circular BaselSpectralEnergy.
+- Human research authors: Lino Casu & Carmen Casu (LicenseRef-ACSL-1.4); AI = formalization & verification assistance only
+- NaturalCutoffGreenInverse.lean (15 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.25s), 0 code hits
+- LiouvilleGreenParity.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.17s), 0 code hits
+- GreenDualEnergy.lean (9 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.34s), 0 code hits
+- AUDIT[green_dual_energy_28] allowOpaque=true targets=28 missing=0 visited=56388 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- green_dual_energy_ext.export (28 theorems, 384120959 bytes, sha256=6a0a8de645a0e1c1074dc239efda67627c40a16f0497c382ac624b9a8b71ad60, kept off Git)
+  export: exit=0 elapsed=16.60s maxrss=6959248KiB
+  N1: exit=0 elapsed=31.47s maxrss=378556KiB stdout_sha256=de432fd5d6be2ba6b2f65bf7d1fad2fa44e079812bd79206bf8483940a142d96 (11159 bytes)
+  N2: exit=0 elapsed=31.43s maxrss=383548KiB stdout_sha256=de432fd5d6be2ba6b2f65bf7d1fad2fa44e079812bd79206bf8483940a142d96 (11159 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 13. Companion Group: FareyDyadicSampling + FareyLogarithmicEnergy + FareySpectralResidueEnergy + FareyContinuousScaleEnergy (26 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib 56a00585 + FareyScaleDecomposition + FareyCriticalEnergyDivergence + SawtoothFareyGram; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Explicit theorem-parameter note: critical and off-critical zeta zeros (and simplicity deriv riemannZeta rho != 0) are passed explicitly as theorem parameters; zero axioms added.
+- Human research authors: Lino Casu & Carmen Casu (LicenseRef-ACSL-1.4); AI = formalization & verification assistance only
+- FareyDyadicSampling.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.52s), 0 code hits
+- FareyLogarithmicEnergy.lean (12 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.53s), 0 code hits
+- FareySpectralResidueEnergy.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.23s), 0 code hits
+- FareyContinuousScaleEnergy.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.85s), 0 code hits
+- AUDIT[farey_log_spectral_26] allowOpaque=true targets=26 missing=0 visited=60800 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- farey_log_spectral_ext.export (26 theorems, 444747730 bytes, sha256=cc2bca8fa1ba98518011f2e930c80f700fd4afa4bb8b5617115a89c7cfddb7f7, kept off Git)
+  export: exit=0 elapsed=18.93s maxrss=7025440KiB
+  N1: exit=0 elapsed=37.59s maxrss=548132KiB stdout_sha256=01627d7c25754d037dc68e33411e8901ddc4172e6753586bc69cd2b0a8f71db6 (20278 bytes)
+  N2: exit=0 elapsed=37.58s maxrss=546708KiB stdout_sha256=01627d7c25754d037dc68e33411e8901ddc4172e6753586bc69cd2b0a8f71db6 (20278 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 14. Companion Group: FareyA11Transfer + FareyA11TailCancellation (13 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib 56a00585 + FareyScaleDecomposition + ElementaryMellinKernel + ElemMellinDirichlet; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Explicit theorem-parameter note: FareyA11TailCancellation takes MertensExpBound C_M c explicitly as a theorem parameter for the reduced cutoff K_X; short signed sum k <= K_X remains STRICTLY OPEN.
+- Human research authors: Lino Casu & Carmen Casu (LicenseRef-ACSL-1.4); AI = formalization & verification assistance only
+- FareyA11Transfer.lean (8 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.22s), 0 code hits
+- FareyA11TailCancellation.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER exit=0 (3.28s), 0 code hits
+- AUDIT[farey_a11_ext_13] allowOpaque=true targets=13 missing=0 visited=19275 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- farey_a11_ext.export (13 theorems, 88727325 bytes, sha256=0a85e9f033caf0293e6cec9b5a8e7a43277e0887f2feb0482226056e15203fd3, kept off Git)
+  export: exit=0 elapsed=5.07s maxrss=6750756KiB
+  N1: exit=0 elapsed=4.44s maxrss=99820KiB stdout_sha256=5256d635c76f223fe4eae80a5884bfc0a411d559bd3d8920e1025029d315e2f4 (7520 bytes)
+  N2: exit=0 elapsed=4.46s maxrss=101356KiB stdout_sha256=5256d635c76f223fe4eae80a5884bfc0a411d559bd3d8920e1025029d315e2f4 (7520 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+- Exact Python & mpmath cross-checks:
+  Green inverse G*G^-1=I exact Fraction for b=6 (22 nz, 38.89% zero), b=12 (52 nz, 63.89%), b=30 (184 nz, 79.56%), float max_err=4.44e-16 for b=60 (436 nz, 87.89%); Liouville parity LG^-1L>=0 and nonzero criterion exact on all four cutoffs.
+  NH counting bounds H=1..150 EXACT=OK; continuous scale integral identity H=1..20 EXACT=OK (Fraction).
+  mpmath 35-dps (float, non-interval) 10-pair cumulative residue lower bound: m=1 -> 0.00183978, m=10 -> 0.00310746.
+  Farey-A11 exact Fraction (elemW 6/5, 3/2, 15/8): X=10 (K=3) T*=-0.01333764 tail=-0.00635781; X=100 (K=10) T*=+0.04055303 tail=+0.00322879; X=1000 (K=31) T*=+0.00167004 tail=-0.00001881.
+- Open boundary unchanged: E(h) = O_eps(h^{1+eps}), short signed sum k <= K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Total companion theorems: 230 + 67 = 297.
+- Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 12/12 (ALL BAD=0).

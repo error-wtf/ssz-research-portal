@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T10:00:28Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "FareyA11Transfer + FareyA11TailCancellation",
+  "module": "FareyA11Ext",
+  "status_label": "UNCONDITIONAL_STRUCTURE",
+  "open_status": "E(h)=O_eps(h^{1+eps}), short signed sum k<=K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "FareyA11Transfer.lean": "96ce5bfdcb2c00ed78e9d6fade6410136151551fcc4f08e65d3d2b5edad0bc8f",
+    "FareyA11TailCancellation.lean": "7938cd958a8431f2aee09a71a818ae10996f631931b1b8e052f7e5ca63a29ae9"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[farey_a11_ext_13] allowOpaque=true targets=13 missing=0 visited=19275 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "farey_a11_ext.export",
+  "export_bytes": 88727325,
+  "export_sha256": "0a85e9f033caf0293e6cec9b5a8e7a43277e0887f2feb0482226056e15203fd3",
+  "export_elapsed_s": 5.07,
+  "export_maxrss_kib": 6750756,
+  "theorem_count": 13,
+  "theorems": [
+    "CasuCasu.FareyA11Transfer.moebius_eq_fareyF_conv",
+    "CasuCasu.FareyA11Transfer.elemTf_eq_finset_sum",
+    "CasuCasu.FareyA11Transfer.abs_elemTf_le",
+    "CasuCasu.FareyA11Transfer.elemT_eq_finset_sum",
+    "CasuCasu.FareyA11Transfer.elemT_eq_sum_elemTf",
+    "CasuCasu.FareyA11Transfer.elemT_eq_short_add_tail",
+    "CasuCasu.FareyA11Transfer.abs_fareyA11Tail_le",
+    "CasuCasu.FareyA11Transfer.elemT_sqrt_decomp",
+    "CasuCasu.FareyA11TailCancellation.fareyA11Tail_swap",
+    "CasuCasu.FareyA11TailCancellation.moebius_inv_sq_Ioc_bound",
+    "CasuCasu.FareyA11TailCancellation.inner_moebius_window_bound",
+    "CasuCasu.FareyA11TailCancellation.fareyA11Tail_saved_bound",
+    "CasuCasu.FareyA11TailCancellation.elemT_reduced_cutoff_decomp"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 4.44,
+  "nanoda_1_maxrss_kib": 99820,
+  "nanoda_1_stdout_sha256": "5256d635c76f223fe4eae80a5884bfc0a411d559bd3d8920e1025029d315e2f4",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 4.46,
+  "nanoda_2_maxrss_kib": 101356,
+  "nanoda_2_stdout_sha256": "5256d635c76f223fe4eae80a5884bfc0a411d559bd3d8920e1025029d315e2f4",
+  "nanoda_stdout_bytes": 7520,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "FareyScaleDecomposition",
+    "ElementaryMellinKernel",
+    "ElemMellinDirichlet"
+  ],
+  "module_theorem_counts": {
+    "FareyA11Transfer": 8,
+    "FareyA11TailCancellation": 5
+  },
+  "explicit_theorem_parameter_note": "FareyA11TailCancellation takes MertensExpBound C_M c explicitly as a theorem parameter for the reduced cutoff K_X; short signed sum k <= K_X remains STRICTLY OPEN."
+}

@@ -9,7 +9,7 @@
   <title>Casu–Casu Arithmetic Energy Research — Gram, Dyadic, Endpoint Budget &amp; Farey–Ramanujan | SSZ</title>
   <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
   <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.5">
-  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.3">
+  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.4">
   <script defer src="assets/js/site.js?v=20261228.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
@@ -61,7 +61,10 @@
     <a href="#er-sawtooth-gram">9. Sawtooth–Farey–Jordan Gram</a>
     <a href="#er-littlewood">10. Littlewood Spectral Geometry</a>
     <a href="#er-green-scale">11. Green, Scales &amp; Divergence</a>
-    <a href="#er-provenance">12. Provenance &amp; Links</a>
+    <a href="#er-green-inv">12. Natural-Cutoff Green Inverse</a>
+    <a href="#er-farey-spectral">13. Farey Spectral Residue Energy</a>
+    <a href="#er-a11-transfer">14. Farey–A11 Transfer &amp; Tail</a>
+    <a href="#er-provenance">15. Provenance &amp; Links</a>
   </nav>
 
   <div class="v56-alert warn">
@@ -332,7 +335,7 @@
     <div class="v56-badges">
       <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 26 Dual-Nanoda Thms</span>
       <span class="v56-pill info er-pill-nowrap">Imports BaselSpectralEnergy + FareyRamanujan</span>
-      <span class="v56-pill ok er-pill-nowrap">allowOpaque Re-Audit · All 9 Corpora BAD=0</span>
+      <span class="v56-pill ok er-pill-nowrap">allowOpaque Re-Audit · All 12 Corpora BAD=0</span>
     </div>
     <div class="er-basel-steps">
       <article class="er-lab-card">
@@ -378,7 +381,7 @@
       </div>
     </div>
     <div class="er-lab-card rh-mt-md">
-      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 9 Corpora)</h3>
+      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 12 Corpora · 297 Companion + 6 Hybrid)</h3>
       <div class="v56-table-wrap">
         <table class="v56-table er-sfg-table">
           <thead><tr><th>Corpus</th><th>Scope</th><th>Targets</th><th>Visited Constants</th><th>Result</th></tr></thead>
@@ -390,6 +393,9 @@
             <tr><td><code>sawtooth_farey_gram_26</code></td><td>Sawtooth–Farey–Jordan</td><td>26</td><td>43,568</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>littlewood_spectral_geometry_34</code></td><td>Littlewood spectral geometry</td><td>34</td><td>19,877</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>farey_green_scale_39</code></td><td>Green + Scales + Divergence</td><td>39</td><td>60,759</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>green_dual_energy_28</code></td><td>Natural-cutoff inverse + duality</td><td>28</td><td>56,388</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>farey_log_spectral_26</code></td><td>Dyadic + log + residue + cont.</td><td>26</td><td>60,800</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>farey_a11_ext_13</code></td><td>Farey–A11 transfer &amp; tail</td><td>13</td><td>19,275</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>hybrid_direct_closure</code></td><td>Frozen Hybrid v1.0 closure</td><td>1</td><td>208,162</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>hybrid_producer_5</code></td><td>Frozen Hybrid v1.0 producer</td><td>5</td><td>208,144</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
           </tbody>
@@ -522,8 +528,366 @@
     <p class="er-caption">Dual-Nanoda replay (<code>N1=38.81s</code>, <code>N2=38.33s</code>): byte-identical stdout (<code>18,988</code> B, <code>sha256=6b061c32…</code>), <code>allowOpaque=true</code> <code>60,759</code> constants, <code>BAD=0</code>. Artifacts: <a href="data/casu-casu-energy-addendum/PrimeTensorGreenOperator.lean"><code>PrimeTensorGreenOperator.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyScaleDecomposition.lean"><code>FareyScaleDecomposition.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyCriticalEnergyDivergence.lean"><code>FareyCriticalEnergyDivergence.lean</code></a> · <a href="data/casu-casu-energy-addendum/FAREY_GREEN_SCALE_NANODA_REPORT.json"><code>FAREY_GREEN_SCALE_NANODA_REPORT.json</code></a>.</p>
   </section>
 
+  <section id="er-green-inv" class="v56-card">
+    <h2>12. Exact Natural-Cutoff Green Inverse, Liouville Parity &amp; Dual Energy</h2>
+    <p class="rh-section-lead">Three companion modules importing <code>Mathlib</code> + <a href="#er-sawtooth-gram"><code>SawtoothFareyGram</code></a> + <a href="#er-farey-ramanujan"><code>FareyRamanujan</code></a> + <a href="#er-basel"><code>BaselSpectralEnergy</code></a> — <strong>28 Dual-Nanoda theorems</strong> across <code>56,388</code> audited constants (<code>BAD=0</code>; <strong>Lino Casu &amp; Carmen Casu</strong>; <code>LicenseRef-ACSL-1.4</code>).</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">NaturalCutoffGreenInverse · 15 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">LiouvilleGreenParity · 4 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">GreenDualEnergy · 9 Thms</span>
+    </div>
+    <div class="er-basel-steps">
+      <article class="er-lab-card">
+        <h3>12a. Exact Natural-Cutoff Factorization &amp; Inverse</h3>
+        <p>Because the natural cutoff \(1 \le d, e \le b\) is downward-closed under divisibility, the finite divisibility matrix \(Z_{dk} = \mathbf 1_{k\mid d}\) is inverted exactly by Möbius inversion \((Z^{-1})_{dk} = \mu(d/k)\mathbf 1_{k\mid d}\). Thus</p>
+        <p>\[G_b = \tfrac{1}{12} D^{-1} Z J Z^\top D^{-1} \implies (G_b^{-1})_{de} = 12de\sum_{\substack{k\le b\\d\mid k,\,e\mid k}}\frac{\mu(k/d)\mu(k/e)}{J_2(k)}.\]</p>
+        <p>No grid completion or truncation error remains; \(G_b\) is symmetric positive definite with exact two-sided inverse \(G_b G_b^{-1} = I\).</p>
+      </article>
+      <article class="er-lab-card">
+        <h3>12b. Support, Liouville Parity &amp; Uniform Dual Bound</h3>
+        <p>With \(g = \gcd(d,e), a = d/g, c = e/g\), entry \((G_b^{-1})_{de} \ne 0\) if and only if \(\operatorname{lcm}(d,e) \le b\) and \(|v_p(d) - v_p(e)| \le 1\) for every prime \(p\). With Liouville parity \(L = \operatorname{diag}(\lambda(1), \dots, \lambda(b))\), <strong>\(L G_b^{-1} L \ge 0\)</strong> entrywise.</p>
+        <p>Diagonal limits evaluate to \(\lim_{b\to\infty} (G_b^{-1})_{dd} = 2\pi^2\prod_{p\mid d}(1+p^{-2}) \le 30\), yielding the Gram dual bounds \(|A_d|^2 \le 30\,A^\top G_b A\) and <strong>\(|M(2h)-M(h)|^2 \le 2\pi^2 E(h)\)</strong> (a factor-2 improvement at \(d=1\)).</p>
+      </article>
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>Inverse Coupling Matrix \(G_{30}^{-1}\) Sign &amp; Sparsity Pattern</h3>
+        <svg class="er-svg er-basel-svg er-ginv-svg" viewBox="0 0 380 374" role="img" aria-label="Exact sign and sparsity pattern of the 30x30 natural-cutoff inverse Green matrix G_30^-1 showing 184 nonzero entries (blue positive, rose negative) and 716 exact zeros (79.56%).">
+          <text class="er-basel-title" x="34" y="16">G₃₀⁻¹ · 184 nonzero / 716 zero (79.56% sparse)</text>
+          <rect class="er-ginv-bg" x="34" y="24" width="330" height="330" rx="2"/>
+          <rect class="er-ginv-pos" x="34" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="56" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="78" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="89" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="100" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="133" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="144" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="166" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="177" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="188" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="210" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="232" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="254" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="265" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="276" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="309" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="342" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="353" y="24" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="56" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="67" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="78" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="89" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="100" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="133" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="144" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="155" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="166" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="177" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="188" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="243" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="265" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="309" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="331" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="353" y="35" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="56" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="78" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="89" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="100" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="122" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="133" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="188" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="221" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="254" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="353" y="46" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="67" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="89" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="111" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="133" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="155" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="177" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="243" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="287" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="331" y="57" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="56" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="78" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="89" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="133" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="188" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="298" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="353" y="68" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="56" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="67" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="78" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="89" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="122" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="133" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="155" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="188" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="221" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="353" y="79" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="90" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="90" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="56" y="90" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="100" y="90" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="177" y="90" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="254" y="90" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="67" y="101" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="111" y="101" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="155" y="101" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="199" y="101" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="287" y="101" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="56" y="112" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="89" y="112" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="122" y="112" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="221" y="112" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="320" y="112" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="56" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="67" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="78" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="89" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="133" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="188" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="243" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="353" y="123" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="134" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="134" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="144" y="134" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="265" y="134" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="145" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="67" y="145" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="89" y="145" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="111" y="145" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="155" y="145" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="287" y="145" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="156" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="156" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="166" y="156" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="309" y="156" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="167" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="167" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="67" y="167" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="100" y="167" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="177" y="167" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="331" y="167" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="56" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="78" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="89" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="133" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="188" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="353" y="178" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="111" y="189" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="199" y="189" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="200" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="210" y="200" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="56" y="211" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="89" y="211" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="122" y="211" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="221" y="211" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="222" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="232" y="222" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="233" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="67" y="233" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="133" y="233" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="243" y="233" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="244" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="56" y="244" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="100" y="244" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="254" y="244" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="255" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="255" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="144" y="255" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="265" y="255" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="266" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="276" y="266" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="67" y="277" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="111" y="277" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="155" y="277" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="287" y="277" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="78" y="288" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="298" y="288" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="34" y="299" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="45" y="299" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="166" y="299" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="309" y="299" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="122" y="310" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="320" y="310" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="321" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="67" y="321" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="177" y="321" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="331" y="321" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="332" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="342" y="332" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="34" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="45" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="56" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="78" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="89" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="133" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-neg" x="188" y="343" width="10" height="10" rx="1.5"/>
+<rect class="er-ginv-pos" x="353" y="343" width="10" height="10" rx="1.5"/>
+          <text class="er-basel-label" x="34" y="368">d, e ∈ {1,…,30} · exact Fraction check: G·G⁻¹ = I</text>
+        </svg>
+        <div class="er-legend">
+          <span><span class="er-swatch-pos"></span>Positive</span>
+          <span><span class="er-swatch-neg"></span>Negative</span>
+          <span><span class="er-swatch-zero"></span>Exact zero</span>
+        </div>
+      </div>
+      <div class="er-lab-card">
+        <h3>Exact Sparsity, Identity &amp; Diagonal Limits</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-sfg-table">
+            <thead><tr><th>Cutoff \(b\)</th><th>Entries</th><th>Nonzero</th><th>Zero Share</th><th>\((G_b^{-1})_{11}\)</th></tr></thead>
+            <tbody>
+              <tr><td>6</td><td>36</td><td>22</td><td>38.89%</td><td>18.500000</td></tr>
+              <tr><td>12</td><td>144</td><td>52</td><td>63.89%</td><td>19.016667</td></tr>
+              <tr><td>30</td><td>900</td><td>184</td><td>79.56%</td><td>19.455168</td></tr>
+              <tr><td>60</td><td>3,600</td><td>436</td><td>87.89%</td><td>19.596374</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">Exact <code>Fraction</code> verification confirms \(G_b G_b^{-1} = I\), support criterion, and \(L G_b^{-1} L \ge 0\) on \(b=6,12,30\); float check at \(b=60\) gives max error <code>4.44e-16</code>. Diagonal limits \(2\pi^2\prod_{p\mid d}(1+p^{-2})\): \(d=1\to 19.739209\), \(d=2\to 24.674011\), \(d=3\to 21.932454\), \(d=6\to 27.415568\), \(d=30\to 28.512190\) (all \(\le 30\)).</p>
+        <p class="er-caption"><strong>Anti-circularity note:</strong> <code>riemannZeta_two</code> and <code>hasSum_zeta_two</code> are strictly forbidden and absent across all <code>56,388</code> constants; Mathlib’s <code>hasSum_zeta_four</code> / <code>riemannZeta_four</code> (via <code>hasSum_zeta_nat</code>) supplies \(\zeta(4)=\pi^4/90\), while \(\zeta(2)=\pi^2/6\) comes from anti-circular <code>BaselSpectralEnergy</code>.</p>
+      </div>
+    </div>
+    <p class="er-caption">Dual-Nanoda replay (<code>N1=31.47s</code>, <code>N2=31.43s</code>): byte-identical stdout (<code>11,159</code> B, <code>sha256=de432fd5…</code>), <code>BAD=0</code>. Artifacts: <a href="data/casu-casu-energy-addendum/NaturalCutoffGreenInverse.lean"><code>NaturalCutoffGreenInverse.lean</code></a> · <a href="data/casu-casu-energy-addendum/LiouvilleGreenParity.lean"><code>LiouvilleGreenParity.lean</code></a> · <a href="data/casu-casu-energy-addendum/GreenDualEnergy.lean"><code>GreenDualEnergy.lean</code></a> · <a href="data/casu-casu-energy-addendum/GREEN_DUAL_ENERGY_NANODA_REPORT.json"><code>GREEN_DUAL_ENERGY_NANODA_REPORT.json</code></a>.</p>
+  </section>
+
+  <section id="er-farey-spectral" class="v56-card">
+    <h2>13. Farey Dyadic Sampling, Logarithmic Growth &amp; Multi-Zero Spectral Energy</h2>
+    <p class="rh-section-lead">Four companion modules importing <code>Mathlib</code> + <a href="#er-green-scale"><code>FareyScaleDecomposition</code></a> + <a href="#er-green-scale"><code>FareyCriticalEnergyDivergence</code></a> + <a href="#er-sawtooth-gram"><code>SawtoothFareyGram</code></a> — <strong>26 Dual-Nanoda theorems</strong> across <code>60,800</code> audited constants (<code>BAD=0</code>; <strong>Lino Casu &amp; Carmen Casu</strong>; <code>LicenseRef-ACSL-1.4</code>).</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">FareyDyadicSampling · 4 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">FareyLogarithmicEnergy · 12 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">FareySpectralResidueEnergy · 5 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">FareyContinuousScaleEnergy · 5 Thms</span>
+    </div>
+    <div class="er-basel-steps">
+      <article class="er-lab-card">
+        <h3>13a. Dyadic Sampling &amp; Corrected Single-Zero Bound</h3>
+        <p>Averaging over dyadic shells \(\mathscr E(H) = H^{-2}\sum_{h=H}^{2H} E(h)\) yields unconditional two-sided bounds via exact counting of \(N_H(j)\) (checked for all \(H=1\dots 150\)):</p>
+        <p>\[\frac{I(2H)}{72\pi^2} \le \mathscr E(H) \le 4\,I(4H), \qquad I(J) = \sum_{j=1}^J \frac{C_j^2}{j(j+1)}.\]</p>
+        <p>With the corrected \(\delta/2\) Cauchy–Schwarz damping split, any simple critical zero \(\rho\) with residue \(R_\rho = \frac{(1-2^{-\rho})\zeta(\rho+1)}{\rho\zeta'(\rho)}\) enforces \(\limsup_{J\to\infty} I(J)/\ln J \ge |R_\rho|^2\) and <strong>\(\limsup_{h\to\infty} E(h)/(h\ln h) \ge |R_\rho|^2/(108\pi^2)\)</strong>. Any off-critical (\(\tfrac12&lt;\operatorname{Re}\rho&lt;1\)) or multiple critical zero forces unbounded \(I(J)/\ln J\).</p>
+      </article>
+      <article class="er-lab-card">
+        <h3>13b. Multi-Zero Orthogonality &amp; Continuous Scale Identity</h3>
+        <p>Under the damped inner product \(\langle f,g\rangle_\delta = \delta\int_0^\infty \overline{f(t)}g(t)e^{-\delta t}\,dt\), oscillatory critical-line modes satisfy \(\langle v_{\gamma_1}, v_{\gamma_2}\rangle_\delta = \delta/(\delta - i(\gamma_2-\gamma_1)) \to \delta_{\gamma_1,\gamma_2}\). Bessel positivity gives <strong>\(\limsup_{J\to\infty} I(J)/\ln J \ge \sum_{j=1}^m |R_{\rho_j}|^2\)</strong>.</p>
+        <p>The exact continuous scale-integral identity (verified in exact <code>Fraction</code> arithmetic for \(H=1\dots 20\)) bridges directly to the Farey shells, removing the factor \(18\pi^2\) to yield</p>
+        <p>\[\limsup_{h\to\infty} \frac{E(h)}{h\ln h} \ge \frac{1}{6\zeta(3)} \sum_{j=1}^m |R_{\rho_j}|^2.\]</p>
+      </article>
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>Cumulative Lower Bound from First 10 Zero Pairs (<code>mpmath</code> 35 dps)</h3>
+        <svg class="er-svg er-basel-svg" viewBox="0 0 490 202" role="img" aria-label="Cumulative lower bound on limsup E(h)/(h ln h) from the first 10 conjugate pairs of zeta zeros: rising monotonically from 0.00183978 at m=1 to 0.00310746 at m=10.">
+          <text class="er-basel-title" x="14" y="18">(1 / (6 ζ(3))) · ∑ 2 |R_ρ|² vs. number of conjugate pairs m</text>
+          <line class="er-res-grid" x1="58" y1="36" x2="462" y2="36"/>
+          <line class="er-res-grid" x1="58" y1="81" x2="462" y2="81"/>
+          <line class="er-res-grid" x1="58" y1="127" x2="462" y2="127"/>
+          <line class="er-res-axis" x1="58" y1="36" x2="58" y2="172"/>
+          <line class="er-res-axis" x1="58" y1="172" x2="462" y2="172"/>
+          <text class="er-basel-label" x="8" y="40">0.0036</text>
+          <text class="er-basel-label" x="8" y="85">0.0024</text>
+          <text class="er-basel-label" x="8" y="131">0.0012</text>
+          <text class="er-basel-label" x="34" y="176">0</text>
+          <polygon class="er-res-area" points="58.0,172 58.0,102.5 102.0,85.6 146.0,78.6 190.0,71.3 234.0,65.4 278.0,64.4 322.0,60.4 366.0,59.0 410.0,57.2 454.0,54.6 454.0,172"/>
+          <polyline class="er-res-line" points="58.0,102.5 102.0,85.6 146.0,78.6 190.0,71.3 234.0,65.4 278.0,64.4 322.0,60.4 366.0,59.0 410.0,57.2 454.0,54.6"/>
+          <circle class="er-res-dot" cx="58.0" cy="102.5" r="3.6"/>
+          <circle class="er-res-dot" cx="102.0" cy="85.6" r="3.6"/>
+          <circle class="er-res-dot" cx="146.0" cy="78.6" r="3.6"/>
+          <circle class="er-res-dot" cx="190.0" cy="71.3" r="3.6"/>
+          <circle class="er-res-dot" cx="234.0" cy="65.4" r="3.6"/>
+          <circle class="er-res-dot" cx="278.0" cy="64.4" r="3.6"/>
+          <circle class="er-res-dot" cx="322.0" cy="60.4" r="3.6"/>
+          <circle class="er-res-dot" cx="366.0" cy="59.0" r="3.6"/>
+          <circle class="er-res-dot" cx="410.0" cy="57.2" r="3.6"/>
+          <circle class="er-res-dot" cx="454.0" cy="54.6" r="3.6"/>
+          <text class="er-basel-label" x="54" y="189">1</text>
+          <text class="er-basel-label" x="142" y="189">3</text>
+          <text class="er-basel-label" x="230" y="189">5</text>
+          <text class="er-basel-label" x="318" y="189">7</text>
+          <text class="er-basel-label" x="406" y="189">9</text>
+          <text class="er-basel-label" x="446" y="189">10</text>
+          <text class="er-basel-val" x="372" y="45">0.00310746</text>
+        </svg>
+        <p class="er-caption">Floating-point <code>mpmath</code> 35-dps illustration (<em>non-interval</em> check; conjugate pairs included). Not a pointwise lower bound on all large \(h\), and does <strong>not</strong> refute \(E(h) = O_\varepsilon(h^{1+\varepsilon})\).</p>
+      </div>
+      <div class="er-lab-card">
+        <h3>First 10 Conjugate Pairs (\(1/(6\zeta(3)) \approx 0.13865123\))</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-sfg-table">
+            <thead><tr><th>Pair \(m\)</th><th>\(\gamma_m\)</th><th>\(|R_{\rho_m}|^2\)</th><th>Cumul. Lower Bd</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>14.1347</td><td>6.6345×10⁻³</td><td>0.00183978</td></tr>
+              <tr><td>2</td><td>21.0220</td><td>1.6166×10⁻³</td><td>0.00228806</td></tr>
+              <tr><td>3</td><td>25.0109</td><td>6.6793×10⁻⁴</td><td>0.00247327</td></tr>
+              <tr><td>4</td><td>30.4249</td><td>6.8993×10⁻⁴</td><td>0.00266459</td></tr>
+              <tr><td>5</td><td>32.9351</td><td>5.6949×10⁻⁴</td><td>0.00282251</td></tr>
+              <tr><td>6</td><td>37.5862</td><td>9.7155×10⁻⁵</td><td>0.00284946</td></tr>
+              <tr><td>7</td><td>40.9187</td><td>3.7992×10⁻⁴</td><td>0.00295481</td></tr>
+              <tr><td>8</td><td>43.3271</td><td>1.3314×10⁻⁴</td><td>0.00299173</td></tr>
+              <tr><td>9</td><td>48.0052</td><td>1.7197×10⁻⁴</td><td>0.00303942</td></tr>
+              <tr><td>10</td><td>49.7738</td><td>2.4539×10⁻⁴</td><td>0.00310746</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="er-caption"><strong>Explicit theorem parameters:</strong> Critical/off-critical zeros and simplicity (<code>deriv riemannZeta ρ ≠ 0</code>) are passed explicitly as theorem parameters; zero axioms added. Dual-Nanoda replay (<code>N1=37.59s</code>, <code>N2=37.58s</code>): byte-identical stdout (<code>20,278</code> B, <code>sha256=01627d7c…</code>), <code>BAD=0</code>. Artifacts: <a href="data/casu-casu-energy-addendum/FareyDyadicSampling.lean"><code>FareyDyadicSampling.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyLogarithmicEnergy.lean"><code>FareyLogarithmicEnergy.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareySpectralResidueEnergy.lean"><code>FareySpectralResidueEnergy.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyContinuousScaleEnergy.lean"><code>FareyContinuousScaleEnergy.lean</code></a> · <a href="data/casu-casu-energy-addendum/FAREY_LOG_SPECTRAL_NANODA_REPORT.json"><code>FAREY_LOG_SPECTRAL_NANODA_REPORT.json</code></a>.</p>
+  </section>
+
+  <section id="er-a11-transfer" class="v56-card">
+    <h2>14. Track A: Farey–A11 Dirichlet Transfer &amp; Signed Tail Cancellation</h2>
+    <p class="rh-section-lead">Two companion modules importing <code>Mathlib</code> + <a href="#er-green-scale"><code>FareyScaleDecomposition</code></a> + standalone pure-Mathlib <code>ElementaryMellinKernel</code> / <code>ElemMellinDirichlet</code> — <strong>13 Dual-Nanoda theorems</strong> across <code>19,275</code> audited constants (<code>BAD=0</code>; <strong>Lino Casu &amp; Carmen Casu</strong>; <code>LicenseRef-ACSL-1.4</code>).</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">FareyA11Transfer · 8 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">FareyA11TailCancellation · 5 Thms</span>
+      <span class="v56-pill bad er-pill-nowrap">OPEN · Short Signed Sum k ≤ K_X</span>
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>14a. Exact Dirichlet Inversion &amp; Unconditional \(X^{-1/2}\) Tail</h3>
+        <p>Inverting \(f = \mu * (1/\operatorname{id})\) gives \(\mu = f * (\mu/\operatorname{id})\). On the concrete A11 window <code>elemW</code> (\(A=6/5, B=3/2, C=15/8\), ratio \(C/A = 25/16\)):</p>
+        <p>\[T_*(X) = \sum_{k\ge 1} \frac{\mu(k)}{k^2} T_f\!\left(\frac{X}{k}\right), \qquad |T_f(Y)| \le 1 + \ln\frac{25}{16} \approx 1.446287.\]</p>
+        <p>The entire tail \(k &gt; K\) satisfies \(|R_K(X)| \le (1 + \ln(25/16))/K\) unconditionally, yielding \(O(X^{-1/2})\) at \(K = \lfloor\sqrt X\rfloor_+\).</p>
+      </div>
+      <div class="er-lab-card">
+        <h3>14b. Exact Rational Verification (<code>elemW</code>)</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-sfg-table">
+            <thead><tr><th>\(X\)</th><th>\(K=\lfloor\sqrt X\rfloor\)</th><th>\(T_*(X)\)</th><th>Short \(k\le K\)</th><th>Tail \(k&gt;K\)</th></tr></thead>
+            <tbody>
+              <tr><td>10</td><td>3</td><td>−0.01333764</td><td>−0.00697983</td><td>−0.00635781</td></tr>
+              <tr><td>100</td><td>10</td><td>+0.04055303</td><td>+0.03732424</td><td>+0.00322879</td></tr>
+              <tr><td>1,000</td><td>31</td><td>+0.00167004</td><td>+0.00168884</td><td>−0.00001881</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">Exact <code>Fraction</code> checks confirm <code>short + tail == T*(X)</code> identically at all three scales.</p>
+      </div>
+    </div>
+    <div class="v56-alert warn rh-mt-md">
+      <strong>14c. Reduced Cutoff Hypothesis &amp; Strict Open Boundary (<code>FareyA11TailCancellation.lean</code>):</strong> Swapping the tail sum isolates \(\sum_{K &lt; k \le e_C X/n} (\mu(k)/k^2) W_*(kn/X)\). Passing the classical de la Vallée Poussin bound <code>MertensExpBound C_M c</code> explicitly as a theorem parameter (zero axioms added) lowers the cutoff to \(K_X = \lfloor\sqrt X\, e^{-a\sqrt{\ln X}}\rfloor_+\) (\(0&lt;a&lt;c\)) while keeping the tail \(O(X^{-1/2})\). This is a sub-polynomial cutoff saving — <strong>not</strong> a power saving. The remaining short signed sum \(k \le K_X\) (including \(k=1\)), <code>CollectiveEnergyBudget</code>, \(E(h)=O_\varepsilon(h^{1+\varepsilon})\), and standalone Casu–Casu RH remain <strong>STRICTLY OPEN</strong>.
+    </div>
+    <p class="er-caption">Dual-Nanoda replay (<code>N1=4.44s</code>, <code>N2=4.46s</code>): byte-identical stdout (<code>7,520</code> B, <code>sha256=5256d635…</code>), <code>BAD=0</code>. Artifacts: <a href="data/casu-casu-energy-addendum/FareyA11Transfer.lean"><code>FareyA11Transfer.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyA11TailCancellation.lean"><code>FareyA11TailCancellation.lean</code></a> · <a href="data/casu-casu-energy-addendum/FAREY_A11_EXT_NANODA_REPORT.json"><code>FAREY_A11_EXT_NANODA_REPORT.json</code></a>.</p>
+  </section>
+
   <section id="er-provenance" class="v56-card">
-    <h2>12. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
+    <h2>15. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
     <div class="er-link-grid">
       <a class="button" href="rh-casu-casu.html">Casu–Casu PTATG →</a>
       <a class="button" href="ptatg-unified-closure.html">PTATG Unified Closure →</a>
@@ -547,7 +911,10 @@
       <a href="data/casu-casu-energy-addendum/SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json"><code>SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json</code> (1/26, companion)</a> ·
       <a href="data/casu-casu-energy-addendum/LITTLEWOOD_SPECTRAL_GEOMETRY_NANODA_REPORT.json"><code>LITTLEWOOD_SPECTRAL_GEOMETRY_NANODA_REPORT.json</code> (1/34, standalone)</a> ·
       <a href="data/casu-casu-energy-addendum/FAREY_GREEN_SCALE_NANODA_REPORT.json"><code>FAREY_GREEN_SCALE_NANODA_REPORT.json</code> (3/39, companion)</a> ·
-      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (9/9 corpora)</a> ·
+      <a href="data/casu-casu-energy-addendum/GREEN_DUAL_ENERGY_NANODA_REPORT.json"><code>GREEN_DUAL_ENERGY_NANODA_REPORT.json</code> (3/28, companion)</a> ·
+      <a href="data/casu-casu-energy-addendum/FAREY_LOG_SPECTRAL_NANODA_REPORT.json"><code>FAREY_LOG_SPECTRAL_NANODA_REPORT.json</code> (4/26, companion)</a> ·
+      <a href="data/casu-casu-energy-addendum/FAREY_A11_EXT_NANODA_REPORT.json"><code>FAREY_A11_EXT_NANODA_REPORT.json</code> (2/13, companion)</a> ·
+      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (12/12 corpora)</a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_COMPILE_AUDIT.txt"><code>ADDENDUM_COMPILE_AUDIT.txt</code></a> ·
       <a href="data/casu-casu-energy-addendum/PR2_CONSOLIDATED_SPEC.md"><code>PR2_CONSOLIDATED_SPEC.md</code></a> ·
       <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> ·

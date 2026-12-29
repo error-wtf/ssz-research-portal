@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
 <script defer src="assets/js/site.js?v=20261228.1"></script>
 <script defer src="assets/js/proof-atlas-utils.js"></script>
-<script defer src="assets/js/proof-atlas.js"></script>
+<script defer src="assets/js/proof-atlas.js?v=20261229-2"></script>
 <style>
   .pa-table-wrap { overflow-x: auto; border: 1px solid rgba(140,160,190,0.22); border-radius: 10px; }
   .pa-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -92,7 +92,7 @@
       <p>The replay receipt, locally `#print axioms`-checked `beweisversuche/` modules, and the full declaration index are explicitly reported separately. A green release CI does not prove open problems. All numbers on this page are rendered on load from <a href="data/proof-atlas/manifest.json">manifest.json</a>; without JavaScript, the JSON files are the authoritative source.</p>
     </div>
     <div class="grid grid-4">
-      <article class="card metric-card"><strong id="kpi-nanoda">—</strong><span>Nanoda-checked theorems</span><small id="kpi-replay-mods">—</small></article>
+      <article class="card metric-card"><strong id="kpi-nanoda">—</strong><span>Indexed theorems &amp; lemmas checked by Nanoda</span><small id="kpi-replay-mods">—</small></article>
       <article class="card metric-card"><strong id="kpi-indexed">—</strong><span>Indexed declarations</span><small id="kpi-files">—</small></article>
       <article class="card metric-card"><strong id="kpi-bv">—</strong><span>Audited <code>beweisversuche/</code></span><small id="kpi-bv-sub">—</small></article>
       <article class="card metric-card"><strong id="kpi-gates">—</strong><span>Intentionally red gates</span><small>Direct kernel edges: <span id="kpi-edges">—</span></small></article>
@@ -153,11 +153,12 @@
     <div class="section-head">
       <span class="section-kicker">Global Proof Explorer</span>
       <h2 id="pa-decl-heading">Search all indexed declarations &amp; navigate recursively</h2>
-      <p>JSON bundles are loaded on demand by domain. Click a row to open the 3-level detail view and the direct dependency graph. Domain sizes are rendered from <a href="data/proof-atlas/manifest.json">manifest.json</a>.</p>
+      <p>Select <strong>Nanoda checked</strong> to see named theorems and lemmas matched to a replay log or report and the indexed source hash. Kernel export coverage is tracked separately. The replay total includes checks across modules and can include repeated names. Click a row to open the 3-level detail view and the direct dependency graph. Domain sizes are rendered from <a href="data/proof-atlas/manifest.json">manifest.json</a>.</p>
     </div>
     <div class="grid grid-4" style="margin-bottom:14px;">
       <div class="control"><label for="pa-domain">Research domain</label>
         <select id="pa-domain">
+          <option value="all">All</option>
           <option value="rh">RH &amp; Primes</option>
           <option value="ssz-v26-v27">SSZ V26/V27 Euler–Sagnac</option>
           <option value="ssz-m1">SSZ M1 / T01–T09</option>
@@ -174,13 +175,15 @@
           <option value="lemma">lemma</option>
           <option value="def">def</option>
           <option value="structure">structure</option>
+          <option value="instance">instance</option>
+          <option value="inductive">inductive</option>
           <option value="abbrev">abbrev</option>
         </select>
       </div>
       <div class="control"><label for="pa-status">Status</label>
         <select id="pa-status">
           <option value="">All</option>
-          <option value="STRENG_NANODA">STRENG_NANODA</option>
+          <option value="STRENG_NANODA">Nanoda checked</option>
           <option value="KERNEL_AUDITED">KERNEL_AUDITED</option>
           <option value="OPEN_GATE">OPEN_GATE</option>
           <option value="INDEXED">INDEXED</option>
@@ -255,7 +258,7 @@
     <div class="section-head">
       <span class="section-kicker">Automated Completeness Check</span>
       <h2>Coverage by research domain</h2>
-      <p>Broken down by indexed declarations, theorems/lemmas, Nanoda replay, `#print axioms`-checked modules, open gates, and existing module documentation.</p>
+      <p>Broken down by indexed declarations, theorems/lemmas, named Nanoda checks, kernel dependency records, open gates, and declaration documentation. Nanoda and kernel counts can overlap.</p>
     </div>
     <div class="pa-table-wrap">
       <table class="pa-table">

@@ -68,7 +68,7 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
             with self.subTest(fragment=fragment):
                 self.open_atlas(fragment)
                 self.assertGreater(self.page.locator("#pa-tbody tr").count(), 0)
-                self.assertNotIn("Fehler beim Laden", self.page.locator("#pa-match").inner_text())
+                self.assertNotIn("Error loading", self.page.locator("#pa-match").inner_text())
 
     def test_canonical_and_legacy_declaration_links_still_open(self):
         declaration_id = "tick_unit_circle-47e99eaf1e"
@@ -93,7 +93,7 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
             "document.querySelectorAll('.home-atlas-result').length > 0", timeout=15000
         )
         self.assertEqual(self.page.locator("#home-atlas-error").inner_text(), "")
-        self.assertIn("0 Quell-Stepper", self.page.locator("#home-atlas-honesty").inner_text())
+        self.assertIn("0 source steppers", self.page.locator("#home-atlas-honesty").inner_text())
 
     def test_curated_players_use_live_domains_and_cached_fetches(self):
         requests = []
@@ -140,8 +140,8 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         self.page.goto(BASE + "/proof-atlas.html", wait_until="domcontentloaded")
         self.wait_for_player_count(len(entries))
         self.page.locator("#pl-select").select_option(str(target))
-        self.assertNotIn("HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text())
-        self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
+        self.assertNotIn("DERIVATION INDEPENDENTLY VERIFIED", self.page.locator("#pl-status").inner_text())
+        self.assertIn("REVIEW OPEN", self.page.locator("#pl-status").inner_text())
 
     def test_all_valid_reviews_are_badged(self):
         entries = self.current_player_entries()
@@ -152,7 +152,7 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
             self.page.locator("#pl-select").select_option(str(index))
             record = json.loads((ROOT / entries[index]["record"]).read_text())
             internal = record["review"].get("reviewType") == "internal-agent"
-            expected = "INTERNE ZWEITPRÜFUNG" if internal else "HERLEITUNG UNABHÄNGIG GEPRÜFT"
+            expected = "INTERNAL SECOND REVIEW" if internal else "DERIVATION INDEPENDENTLY VERIFIED"
             self.assertIn(expected, self.page.locator("#pl-status").inner_text())
 
     def test_missing_review_evidence_removes_badge_but_not_player(self):
@@ -169,10 +169,34 @@ class ProofAtlasBrowserRegressionTest(unittest.TestCase):
         self.wait_for_player_count(len(entries))
         self.assertEqual(self.page.locator("#pl-select option").count(), len(entries))
         self.page.locator("#pl-select").select_option(str(target))
-        self.assertIn("REVIEW OFFEN", self.page.locator("#pl-status").inner_text())
+        self.assertIn("REVIEW OPEN", self.page.locator("#pl-status").inner_text())
         self.assertNotIn(
-            "HERLEITUNG UNABHÄNGIG GEPRÜFT", self.page.locator("#pl-status").inner_text()
+            "DERIVATION INDEPENDENTLY VERIFIED", self.page.locator("#pl-status").inner_text()
         )
+
+    def test_global_named_nanoda_filter(self):
+        self.open_atlas()
+        page = self.page
+        self.assertEqual(page.input_value("#pa-domain"), "all")
+        data = json.loads((ROOT / "data/proof-atlas/manifest.json").read_text())
+        indexed = data["indexed"]
+        self.assertTrue(page.inner_text("#pa-match").startswith(f"{indexed['declarations']:,} results"))
+        page.select_option("#pa-status", "STRENG_NANODA")
+        count = sum(d["nanoda"] for d in indexed["byDomain"].values())
+        self.assertGreater(count, 0)
+        self.assertEqual(page.inner_text("#kpi-nanoda"), f"{count:,}")
+        self.assertTrue(page.inner_text("#pa-match").startswith(f"{count:,} results"))
+        for domain in ("rh", "ssz-versions"):
+            page.select_option("#pa-domain", domain)
+            expected = indexed["byDomain"][domain]["nanoda"]
+            self.assertTrue(page.inner_text("#pa-match").startswith(f"{expected:,} results"))
+        page.select_option("#pa-domain", "all")
+        page.fill("#pa-search", "GreenDualEnergy.lean")
+        page.locator("#pa-tbody tr").first.click()
+        self.assertIn("GREEN_DUAL_ENERGY_NANODA_REPORT.json", page.locator("#det-meta a").get_attribute("href"))
+        page.select_option("#pa-kind", "def")
+        self.assertEqual(page.locator("#pa-tbody tr").count(), 0)
+        self.assertEqual(self.errors, [])
 
     def test_no_browser_page_errors(self):
         self.open_atlas()

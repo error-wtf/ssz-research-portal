@@ -29,7 +29,8 @@ def own_source_roots(repo: Path) -> list[str]:
                if path.is_dir() and not path.is_symlink()]
     revisions = sorted(path for path in set(tracked + present)
                        if re.fullmatch(r"docs/(?:rh-green|ssz)-v[0-9]+(?:-b[0-9]+)?", path))
-    return ["eigen", "forschung", "projekte", *revisions]
+    reports = ["docs/ptatg-bridge", "docs/ptatg-hybrid-bridge", "docs/casu-casu-energy-addendum"]
+    return ["eigen", "forschung", "projekte", *revisions, *(r for r in reports if (repo / r).is_dir())]
 
 
 DECL_RE = re.compile(
@@ -50,7 +51,7 @@ def get_commit(repo: Path) -> str:
 
 def classify_domain(rel: str) -> str:
     low = rel.lower()
-    if "rh_a11" in low or "rh-green" in low or "riemann" in low or "prime" in low or "zeta" in low or "ptatg" in low or "moebius" in low:
+    if "casu-casu-energy-addendum" in low or "rh_a11" in low or "rh-green" in low or "riemann" in low or "prime" in low or "zeta" in low or "ptatg" in low or "moebius" in low:
         return "rh"
     if "v26_sagnacclosure" in low or "v25" in low or "sagnac" in low or "euler" in low or "diophant" in low:
         return "ssz-v26-v27"
@@ -448,6 +449,8 @@ def legacy_main() -> None:
             "axiomsAudited": len(log_axioms) // 2 if log_axioms else 0,
         })
 
+    from atlas_nanoda import evidence
+    named_checks = evidence(BEWEISE, quittung)
     edge_count = build_edges(all_decls_raw, PORTAL / "data/proof-atlas")
     for decl_obj, _ in all_decls_raw:
         decl_obj["moduleStatus"] = decl_obj["status"]
@@ -456,6 +459,11 @@ def legacy_main() -> None:
         if decl_obj.get("kernelSourceSha256"):
             decl_obj["axioms"] = decl_obj.pop("kernelAxioms")
             decl_obj["axiomsEvidence"] = "kernel-export"
+        if decl_obj["kind"] in ("theorem", "lemma") and decl_obj["status"] != "OPEN_GATE":
+            checks = named_checks.get((decl_obj["file"], decl_obj["fullSourceSha256"]), {})
+            proof = checks.get((decl_obj["private"], decl_obj["fullName"]))
+            if proof:
+                decl_obj["nanodaEvidence"] = proof
         status_counts[decl_obj["status"]] += 1
         domain_buckets[decl_obj["domain"]].append(decl_obj)
 
@@ -469,7 +477,7 @@ def legacy_main() -> None:
         domain_summary[dom] = {
             "declarations": len(items),
             "thm_lemma": sum(1 for x in items if x["kind"] in ("theorem", "lemma")),
-            "nanoda": sum(1 for x in items if x["status"] == "STRENG_NANODA"),
+            "nanoda": sum(1 for x in items if x.get("nanodaEvidence")),
             "kernel_audited": sum(1 for x in items if x["status"] == "KERNEL_AUDITED"),
             "open_gate": sum(1 for x in items if x["status"] == "OPEN_GATE"),
             "documented": 0,  # no declaration-level documentation is inferred from module files

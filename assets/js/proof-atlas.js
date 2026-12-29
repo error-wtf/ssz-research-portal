@@ -9,7 +9,7 @@
     openObligations: [],
     domainCache: new Map(),
     playerCache: new Map(),
-    currentDomain: 'rh',
+    currentDomain: 'all',
     filtered: [],
     selected: null,
     page: 0,
@@ -47,6 +47,7 @@
   }
 
   async function ensureDomain(dom) {
+    if (dom === 'all') return (await Promise.all(Object.keys(DOMAIN_LABELS).map(ensureDomain))).flat();
     if (!state.domainCache.has(dom)) {
       const data = await loadJSON(`data/proof-atlas/domains/${encodeURIComponent(dom)}.json`);
       const items = data && Array.isArray(data.items) ? data.items : [];
@@ -77,8 +78,10 @@
       if (commitUrl) commitLink.href = commitUrl;
       else commitLink.removeAttribute('href');
     }
-    setText('kpi-nanoda', m.replayReceipt.nanodaTheorems.toLocaleString('en-US'));
-    setText('kpi-replay-mods', `${m.replayReceipt.modules} modules · ${m.replayReceipt.groups} groups`);
+    const checked = Object.values(m.indexed.byDomain).reduce((n, d) => n + d.nanoda, 0);
+    setText('kpi-nanoda', checked.toLocaleString('en-US'));
+    $('pa-status').querySelector('[value="STRENG_NANODA"]').textContent = 'Nanoda checked (' + checked.toLocaleString('en-US') + ')';
+    setText('kpi-replay-mods', `Replay ${m.replayReceipt.completedAt.slice(0, 10)} · ${m.replayReceipt.nanodaTheorems.toLocaleString('en-US')} checks across ${m.replayReceipt.modules} modules`);
     setText('kpi-indexed', m.indexed.declarations.toLocaleString('en-US'));
     setText('kpi-files', `${m.indexed.leanFiles} Lean files · ${m.indexed.theoremsAndLemmas.toLocaleString('en-US')} thm/lem`);
     setText('kpi-edges', m.indexed.dependencyEdges.toLocaleString('en-US'));
@@ -102,6 +105,7 @@
     const domainSelect = $('pa-domain');
     if (domainSelect) {
       for (const opt of domainSelect.options) {
+        if (opt.value === 'all') opt.textContent = 'All (' + decls.toLocaleString('en-US') + ')';
         const info = m.indexed.byDomain[opt.value];
         if (info) opt.textContent = `${DOMAIN_LABELS[opt.value] || opt.value} (${info.declarations.toLocaleString('en-US')})`;
       }
@@ -164,13 +168,17 @@
   }
 
   function applyFilters() {
-    const items = state.domainCache.get(state.currentDomain) || [];
+    const items = state.currentDomain === 'all'
+      ? Object.keys(DOMAIN_LABELS).flatMap(key => state.domainCache.get(key) || [])
+      : state.domainCache.get(state.currentDomain) || [];
     const q = ($('pa-search').value || '').trim().toLowerCase();
     const kind = $('pa-kind').value;
     const status = $('pa-status').value;
     state.filtered = items.filter((it) => {
       if (kind && it.kind !== kind) return false;
-      if (status && it.status !== status) return false;
+      if (status === 'STRENG_NANODA') {
+        if (!it.nanodaEvidence) return false;
+      } else if (status && (it.status !== status || (status === 'INDEXED' && it.nanodaEvidence))) return false;
       if (q) {
         const hay = `${it.name} ${it.fullName} ${it.file} ${it.signature}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -178,7 +186,11 @@
       return true;
     });
     state.page = 0;
+    $('det-title').closest('article').hidden = !state.filtered.length;
     renderTable();
+    if (state.selected && !state.filtered.includes(state.selected) && state.filtered.length) {
+      selectTheorem(state.filtered[0], false);
+    }
   }
 
   function renderTable() {
@@ -190,12 +202,13 @@
     for (const it of slice) {
       const tr = document.createElement('tr');
       tr.style.cursor = 'pointer';
-      const cls = STATUS_CLASS[it.status] || '';
+      const statusLabel = it.nanodaEvidence ? 'Nanoda ✓' : it.status;
+      const cls = it.nanodaEvidence ? 'canonical' : STATUS_CLASS[it.status] || '';
       // esc() on every upstream-derived string interpolated into innerHTML.
       tr.innerHTML = `
         <td><code>${esc(it.name)}</code></td>
         <td>${esc(it.kind)}</td>
-        <td><span class="badge ${esc(cls)}">${esc(it.status)}</span></td>
+        <td><span class="badge ${esc(cls)}">${esc(statusLabel)}</span>${it.nanodaEvidence && it.status === 'KERNEL_AUDITED' ? ' <span class="badge tested">Kernel</span>' : ''}</td>
         <td style="font-size:0.78rem;opacity:0.8;">${esc(it.file.split('/').slice(-2).join('/'))}:${esc(it.line)}</td>
         <td>${esc(it.deps.length)}</td>`;
       tr.onclick = () => selectTheorem(it);
@@ -304,14 +317,23 @@
     return path + (anchor ? `#${anchor}` : '');
   }
 
-  function selectTheorem(it) {
+  function selectTheorem(it, updateHash = true) {
     stopDpTimer();
     state.selected = it;
-    history.replaceState(null, '', deepLinkHash(it.id));
+    if (updateHash) history.replaceState(null, '', deepLinkHash(it.id));
     $('det-title').textContent = it.fullName;
     const meta = $('det-meta');
     meta.innerHTML = '';
-    meta.appendChild(badge(it.status, STATUS_CLASS[it.status] || ''));
+    if (it.nanodaEvidence) {
+      const link = document.createElement('a');
+      link.textContent = 'Nanoda checked ↗';
+      link.className = 'badge canonical';
+      link.href = 'https://github.com/error-wtf/beweise/blob/' + state.manifest.commit + '/' + it.nanodaEvidence.split('/').map(encodeURIComponent).join('/');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      meta.appendChild(link);
+    }
+    if (!it.nanodaEvidence || it.status !== 'INDEXED') meta.appendChild(badge(it.status, STATUS_CLASS[it.status] || ''));
     meta.appendChild(badge(it.kind));
     meta.appendChild(badge(DOMAIN_LABELS[it.domain] || it.domain));
     meta.appendChild(badge(`Commit ${it.commit}`));
@@ -699,9 +721,9 @@
     state.openObligations = oo.items || [];
     renderDashboard();
     renderOpenObligations();
-    // Load the data-driven curated player before the declaration table so the
-    // player is ready when the first rows appear.
-    await setupCuratedPlayer();
+    // The curated player can finish independently of the explorer.
+    await ensureDomain('all');
+    setupCuratedPlayer().catch(err => console.error(err));
 
     // Load initial domain or a deep-linked declaration from the home-page search.
     // Canonical deep links are "#id=<encoded>"; legacy bare "#<encoded>" links
@@ -730,7 +752,7 @@
       // retain the normal default-domain explorer instead of blanking it.
       await ensureDomain(state.currentDomain);
       applyFilters();
-      if (state.filtered.length) selectTheorem(state.filtered[0]);
+      if (state.filtered.length) selectTheorem(state.filtered[0], false);
     }
 
     $('pa-domain').onchange = async () => {

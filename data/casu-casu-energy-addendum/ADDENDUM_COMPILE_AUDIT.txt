@@ -184,3 +184,127 @@ OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH re
 - Open boundary unchanged: E(h) = O_eps(h^{1+eps}), short signed sum k <= K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN.
 - Total companion theorems: 230 + 67 = 297.
 - Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 12/12 (ALL BAD=0).
+
+## 15. Companion Group: B13KernelTransfer + SquarefreeDensityBounds (16 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, KernelLocalization, BaselSpectralEnergy, GramArithmeticEnergy; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Unconditionally closes B13 piecewise-C1 transfer |K4(h)| <= (129/192) h^3 (PAPER_ONLY #1), squarefree double density (18/pi^4) log^2(25/16) (PAPER_ONLY #2), and fixed-P majorant lower bound rho_P^2 log^2(21/20) (PAPER_ONLY #3). Anti-circular via BaselSpectralEnergy.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- B13KernelTransfer.lean (2 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- SquarefreeDensityBounds.lean (14 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_b13_sqf_16] allowOpaque=true targets=16 missing=0 visited=56094 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_b13_sqf_ext.export (16 theorems, 386088501 bytes, sha256=443034fe34eaf51ced4d74109df3f687048c7a6fdd5eb32fd9d4ee0ab0db1f69, kept off Git)
+  export: exit=0 elapsed=28.73s maxrss=6890676KiB
+  N1: exit=0 elapsed=50.89s maxrss=381660KiB stdout_sha256=357baf954a4924a08dbeb1af00af92077d4dddc9f57b5ec2b88d4fa13839338b (9030 bytes)
+  N2: exit=0 elapsed=43.46s maxrss=383164KiB stdout_sha256=357baf954a4924a08dbeb1af00af92077d4dddc9f57b5ec2b88d4fa13839338b (9030 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 16. Companion Group: ZetaExplicitZero (5 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, FareyCriticalEnergyDivergence, FareyLogarithmicEnergy, FareyContinuousScaleEnergy; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Unconditionally proves existence of a critical-line zero of riemannZeta with 0 < Im rho < 17 via Hardy Z-function, order-2 Euler-Maclaurin, and Gauss Gamma product, eliminating hzero unconditionally for Farey energy divergence and log limsup > 0.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- ZetaExplicitZero.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_zeta_zero_5] allowOpaque=true targets=5 missing=0 visited=61472 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_zeta_zero_ext.export (5 theorems, 469445309 bytes, sha256=3f30914db381a378c889e73b7ecd3ee2cb64fdda4267e228e2ab4ea81754247c, kept off Git)
+  export: exit=0 elapsed=21.23s maxrss=6999704KiB
+  N1: exit=0 elapsed=49.56s maxrss=546792KiB stdout_sha256=9314449d62cfa632fdd6c56165eef0344fc2f492a8efd0368320fcf5864d46f7 (2365 bytes)
+  N2: exit=0 elapsed=50.22s maxrss=548836KiB stdout_sha256=9314449d62cfa632fdd6c56165eef0344fc2f492a8efd0368320fcf5864d46f7 (2365 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 17. Companion Group: ClassicalMertensDVP (21 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, FareyA11TailCancellation, MertensTailEnergy; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Unconditionally proves the classical de la Vallee Poussin zero-free region, Mertens exponential bound |M(x)| <= C_M x exp(-c sqrt(log x)) (PAPER_ONLY #5), psi(x) DVP bound, Chebyshev prime-interval lower bound on (5H/6, 7H/8], parameter-free elemT_reduced_cutoff_uncond, and mertens_energy_tendsto_uncond. Standalone RH remains STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- ClassicalMertensDVP.lean (21 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_classical_dvp_21] allowOpaque=true targets=21 missing=0 visited=61108 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_classical_dvp_ext.export (21 theorems, 458795841 bytes, sha256=1ce68d406d391a62aa81300bd2fc53fc9d9bbfa5a6553c1fcbeba73659f6393a, kept off Git)
+  export: exit=0 elapsed=22.12s maxrss=6984088KiB
+  N1: exit=0 elapsed=46.44s maxrss=547940KiB stdout_sha256=99cab9b4547a67030823174617e7986d9c48a117ab0d335e9b967864bff7784a (14040 bytes)
+  N2: exit=0 elapsed=53.59s maxrss=544552KiB stdout_sha256=99cab9b4547a67030823174617e7986d9c48a117ab0d335e9b967864bff7784a (14040 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 18. Companion Group: GreenInverseSparsity + GreenInverseRowEnergy + PrimeTensorGlobalCoercivity (30 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, NaturalCutoffGreenInverse, LiouvilleGreenParity, PrimeTensorGreenOperator, GreenDualEnergy; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Exact nonzero count sum 3^{omega(k)}, sign difference sum (-1)^{omega(k)}, sparsity asymptotic kappa b (ln b)^2 + O(b ln b), exact abs row sum 12d sum mu(r)^2/phi(dr) with log growth, and primorial eigenvector proof that local diag <= 30 coexists with unbounded operator norm ||G_b^{-1}||_{2->2} -> inf.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- GreenInverseSparsity.lean (17 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- GreenInverseRowEnergy.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- PrimeTensorGlobalCoercivity.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_green_inv_asymp_30] allowOpaque=true targets=30 missing=0 visited=57697 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_green_inv_asymp_ext.export (30 theorems, 400149910 bytes, sha256=348a329710217ca746155046f3e8f1fcb727daa583f2eaadfeca70a00f66d56f, kept off Git)
+  export: exit=0 elapsed=19.9s maxrss=6933120KiB
+  N1: exit=0 elapsed=40.81s maxrss=402432KiB stdout_sha256=d36d3c001f551eaea5185b29944eddfe431ecdb6039c972785eb5cccee1a9283 (14036 bytes)
+  N2: exit=0 elapsed=39.49s maxrss=408368KiB stdout_sha256=d36d3c001f551eaea5185b29944eddfe431ecdb6039c972785eb5cccee1a9283 (14036 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 19. Companion Group: FareyA11WindowEnergy + B13DoubleTailCancellation (17 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, SawtoothFareyGram, FareyScaleDecomposition, FareyA11Transfer, FareyA11TailCancellation, BaselSpectralEnergy, KernelLocalization; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: FareyA11WindowEnergy proves exact window energy F_X and |T_*(X)|^2 <= 2 pi^2 F_X for 0 < X with elemW(1/X)=0 (corollaries for 5/6 < X and 1 <= X, handling q=1 boundary). B13DoubleTailCancellation takes MertensExpBound explicitly (also unconditionally instantiated via ClassicalMertensDVP); uses 1/u decay to absorb exp(c2 sqrt(log(u/K))).
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- FareyA11WindowEnergy.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- B13DoubleTailCancellation.lean (10 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_a11_window_b13_17] allowOpaque=true targets=17 missing=0 visited=48794 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_a11_window_b13_ext.export (17 theorems, 322903060 bytes, sha256=7754043c55800ad51bf91d18cbfc47eb54de509ed2b4908600d2be1b21b91dc8, kept off Git)
+  export: exit=0 elapsed=14.58s maxrss=6876840KiB
+  N1: exit=0 elapsed=30.7s maxrss=356984KiB stdout_sha256=67becc3f02ceeb4866297e77fde3fafe79751a9a10d7212e07c58206e28ad46a (14649 bytes)
+  N2: exit=0 elapsed=29.75s maxrss=357516KiB stdout_sha256=67becc3f02ceeb4866297e77fde3fafe79751a9a10d7212e07c58206e28ad46a (14649 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 20. Companion Group: A11BoundaryDecomposition + A11RegularDoubleCancellation + A11LogarithmicTransfer + A11CriticalAllPass + A11FiniteEnergyConservation + FareyCollectiveEnergyFlux (50 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, FareyA11Transfer, FareyA11TailCancellation, B13DoubleTailCancellation, FareyA11WindowEnergy; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Exact Abel boundary decomposition T_f = P_f + Q_f, double-channel cancellation for regular tail Q_f (taking MertensExpBound explicitly), logarithmic transfer and critical all-pass norm-1 boundary operator, finite Hardy energy conservation via Fubini, and collective Farey window energy flux.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- A11BoundaryDecomposition.lean (16 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- A11RegularDoubleCancellation.lean (6 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- A11LogarithmicTransfer.lean (7 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- A11CriticalAllPass.lean (8 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- A11FiniteEnergyConservation.lean (5 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- FareyCollectiveEnergyFlux.lean (8 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_a11_boundary_flux_49] allowOpaque=true targets=50 missing=0 visited=52967 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_a11_boundary_flux_ext.export (50 theorems, 361798537 bytes, sha256=5396530b7722105b24380343d642c5ad32e524036a37c8d8d06e283fd1ae772f, kept off Git)
+  export: exit=0 elapsed=17.05s maxrss=6908304KiB
+  N1: exit=0 elapsed=34.49s maxrss=385660KiB stdout_sha256=39685adb736a7082478361ad3092d94db8311e86c93643c86aba65bd43a4378b (21128 bytes)
+  N2: exit=0 elapsed=36.95s maxrss=383244KiB stdout_sha256=39685adb736a7082478361ad3092d94db8311e86c93643c86aba65bd43a4378b (21128 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 21. Companion Group: FareyA11GroundEnergy + FareyA11MellinObstruction + FareyA11CriticalEnergyDivergence (25 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, FareyA11WindowEnergy, FareyA11Transfer, FareyCriticalEnergyDivergence, ZetaExplicitZero; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Exact A11 ground energy limit 1/(40 * Re(zeta(3))), Mellin obstruction for elemTf on the original A11 window, and parameter-free unconditional divergence X * F_X -> +inf via ZetaExplicitZero.exists_critical_zero_lt_17. F_X = O_eps(X^{-1+eps}) remains STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- FareyA11GroundEnergy.lean (10 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- FareyA11MellinObstruction.lean (11 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- FareyA11CriticalEnergyDivergence.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g18_a11_divergence_25] allowOpaque=true targets=25 missing=0 visited=61235 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g18_a11_divergence_ext.export (25 theorems, 460600115 bytes, sha256=7f3c6322123a1f49849ce493e90c6c4d16ce6a3ff56349921200d5462c17180e, kept off Git)
+  export: exit=0 elapsed=21.89s maxrss=6997248KiB
+  N1: exit=0 elapsed=45.3s maxrss=546972KiB stdout_sha256=49c31ba55536eddeb63111b5319c83ead7eb76ab2f0114c6c273aff09120df0a (10350 bytes)
+  N2: exit=0 elapsed=47.47s maxrss=547280KiB stdout_sha256=49c31ba55536eddeb63111b5319c83ead7eb76ab2f0114c6c273aff09120df0a (10350 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 22. Companion Group: GrowingPrimeLowerBound + UncondDoubleCancellation (8 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib, SquarefreeDensityBounds, ClassicalMertensDVP, ElementaryMellinKernel, B13DoubleTailCancellation, A11RegularDoubleCancellation; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Note: Unconditionally closes growing prime-set majorant lower bound L_{P_X} >> (log X)^{-2} (PAPER_ONLY #4) via chebyshev_prime_interval_lower, and removes the explicit MertensExpBound parameter from B13 smooth double tail and A11 regular tail Q_f via exists_mertens_exp_bound. Singular boundary tail P_f, short signed sum k <= K_X, CollectiveEnergyBudget, E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Human research authors: Lino Casu, Carmen Casu (LicenseRef-ACSL-1.4); AI = Formalization and verification assistance only
+- GrowingPrimeLowerBound.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- UncondDoubleCancellation.lean (4 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[g20_uncond_closures_8] allowOpaque=true targets=8 missing=0 visited=61411 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- g20_uncond_closures_ext.export (8 theorems, 469417767 bytes, sha256=50756c1d1b6d3fa6a3bddc4ea461ad8d54d61d155085fba88efd69d328f7ece5, kept off Git)
+  export: exit=0 elapsed=25.62s maxrss=6999988KiB
+  N1: exit=0 elapsed=53.67s maxrss=545160KiB stdout_sha256=d7a153c3a51a99020c178ba10af9f7423bc0f8ff66b3086383f64aab20a6d3dc (7410 bytes)
+  N2: exit=0 elapsed=42.21s maxrss=548596KiB stdout_sha256=d7a153c3a51a99020c178ba10af9f7423bc0f8ff66b3086383f64aab20a6d3dc (7410 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## Summary (45 Pure-Mathlib Companion Modules / 469 Dual-Nanoda Theorems / 20/20 Corpora BAD=0)
+- Exact Python checks (verify_g18_addendum.py -> G18_NUMERICAL_CHECKS.json): ALL_G18_EXACT_RATIONAL_CHECKS_PASS.
+  Sparsity exact Fraction b=6 (22 nz, diff=-2), b=12 (52 nz, diff=-4), b=30 (184 nz, diff=-4), b=60 (436 nz, diff=+4); kappa(p<=2000)=0.14339879.
+  Abs row sum identity exact Fraction b=30 (all 30 rows, row 1 = 262373/4620 = 56.790693).
+  Primorial eigenvector b=30: all 8 divisors exact eigenvalue 1/45.
+  FareyA11WindowEnergy exact Fraction: X=1,10,20 exact match (X=2/3 shows elemW(1/X)=-1 != 0 requires hypothesis).
+  A11BoundaryDecomposition exact Fraction: X=10 (K=3), 31/2 (K=3), 20 (K=4), 40 (K=6) all Tf = Pf + Qf.
+  A11FiniteEnergyConservation exact rational Hardy conservation: (K=1,L=10) and (K=3,L=20) exact match.
+  FareyCollectiveEnergyFlux exact rational (L=10): 0.092366024 = 0.091717167 + 0.000648857.
+  FareyA11GroundEnergy: exact coeff 1/40, limit 1/(40 zeta(3)) = 0.02079768 (X=200: 0.02083975, X=2000: 0.02080304).
+  Growing-prime band: [125/96, 735/512] strictly inside [6/5, 3/2).
+- All 5/5 prior PAPER_ONLY items CLOSED unconditionally in pure Mathlib; hzero and MertensExpBound eliminated unconditionally.
+- Strictly open boundary unchanged: standalone casu_casu_riemannHypothesis : RiemannHypothesis, S_X <= C_eps X^{-1/2+eps}, CollectiveEnergyBudget, E(h) = O_eps(h^{1+eps}), F_X = O_eps(X^{-1+eps}), singular boundary tail P_f, and short signed sum k <= K_X remain STRICTLY OPEN.
+- Total companion theorems: 297 + 172 = 469.
+- Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 20/20 (18 companion + 2 frozen Hybrid v1.0, ALL BAD=0).

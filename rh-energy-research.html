@@ -43,7 +43,7 @@
         <span class="v56-pill ok er-pill-nowrap">10 Lean Modules · 117 Dual-Nanoda Thms</span>
         <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 9 / 104</span>
         <span class="v56-pill info er-pill-nowrap">CONDITIONAL_TRANSFER · 1 / 13</span>
-        <span class="v56-pill warn er-pill-nowrap">PAPER_ONLY · 5 Limits / IBP Notes</span>
+        <span class="v56-pill ok er-pill-nowrap">All 5/5 Prior PAPER_ONLY Closed · 45 Modules / 469 Thms Total</span>
         <span class="v56-pill bad er-pill-nowrap">OPEN · CollectiveEnergyBudget &amp; Standalone RH</span>
       </div>
     </div>
@@ -64,7 +64,8 @@
     <a href="#er-green-inv">12. Natural-Cutoff Green Inverse</a>
     <a href="#er-farey-spectral">13. Farey Spectral Residue Energy</a>
     <a href="#er-a11-transfer">14. Farey–A11 Transfer &amp; Tail</a>
-    <a href="#er-provenance">15. Provenance &amp; Links</a>
+    <a href="#er-g20-closures">15. 20 New Modules &amp; DVP Closures</a>
+    <a href="#er-provenance">16. Provenance &amp; Links</a>
   </nav>
 
   <div class="v56-alert warn">
@@ -123,7 +124,7 @@
         </tbody>
       </table>
     </div>
-    <p class="rh-note"><strong>Explicit <code>PAPER_ONLY</code> items (never counted as Lean theorems):</strong> (1) B13 piecewise-\(C^1\) integration-by-parts transfer \(|K_4(h)| \le \tfrac{129}{192}h^3\) (explicit hypothesis <code>hK</code>, matching <code>CheckB13.lean</code>); (2) squarefree density limit \(\tfrac{18}{\pi^4}\ln^2\tfrac{25}{16}\); (3) fixed-\(P\) lower bound \(\liminf L_P \ge \rho_P^2\ln^2\tfrac{21}{20}\); (4) growing-\(P_X\) lower bound \(L_{P_X} \gg (\ln X)^{-2}\) (PNT); (5) classical Vinogradov–Korobov / de la Vallée Poussin Mertens bound for \(B\to\infty\) (explicit hypothesis in <code>mertens_energy_tendsto_of_power_bound</code>).</p>
+    <p class="rh-note"><strong>Prior <code>PAPER_ONLY</code> items (all 5/5 now formally CLOSED in pure Mathlib — see <a href="#er-g20-closures">Section 15 ↓</a>):</strong> (1) <code>B13KernelTransfer.lean</code>; (2) &amp; (3) <code>SquarefreeDensityBounds.lean</code>; (4) <code>GrowingPrimeLowerBound.lean</code> (via <code>ClassicalMertensDVP.chebyshev_prime_interval_lower</code>); (5) <code>ClassicalMertensDVP.lean</code> (<code>exists_mertens_exp_bound</code>, <code>mertens_energy_tendsto_uncond</code>).</p>
   </section>
 
   <section id="er-endpoint-budget" class="v56-card">
@@ -381,7 +382,7 @@
       </div>
     </div>
     <div class="er-lab-card rh-mt-md">
-      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 12 Corpora · 297 Companion + 6 Hybrid)</h3>
+      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 20 Corpora · 469 Companion + 6 Hybrid)</h3>
       <div class="v56-table-wrap">
         <table class="v56-table er-sfg-table">
           <thead><tr><th>Corpus</th><th>Scope</th><th>Targets</th><th>Visited Constants</th><th>Result</th></tr></thead>
@@ -396,6 +397,14 @@
             <tr><td><code>green_dual_energy_28</code></td><td>Natural-cutoff inverse + duality</td><td>28</td><td>56,388</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>farey_log_spectral_26</code></td><td>Dyadic + log + residue + cont.</td><td>26</td><td>60,800</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>farey_a11_ext_13</code></td><td>Farey–A11 transfer &amp; tail</td><td>13</td><td>19,275</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_b13_sqf_16</code></td><td>B13 transfer + squarefree density</td><td>16</td><td>56,094</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_zeta_zero_5</code></td><td>Explicit zero &lt; 17 (uncond.)</td><td>5</td><td>61,472</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_classical_dvp_21</code></td><td>Classical DVP Mertens &amp; PNT</td><td>21</td><td>61,108</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_green_inv_asymp_30</code></td><td>Sparsity, row sum &amp; coercivity</td><td>30</td><td>57,697</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_a11_window_b13_17</code></td><td>A11 window + B13 double tail</td><td>17</td><td>48,794</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_a11_boundary_flux_49</code></td><td>Boundary, all-pass &amp; flux (50 thms)</td><td>50</td><td>52,967</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g18_a11_divergence_25</code></td><td>A11 ground energy &amp; divergence</td><td>25</td><td>61,235</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>g20_uncond_closures_8</code></td><td>Growing-P + uncond. double tail</td><td>8</td><td>61,411</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>hybrid_direct_closure</code></td><td>Frozen Hybrid v1.0 closure</td><td>1</td><td>208,162</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>hybrid_producer_5</code></td><td>Frozen Hybrid v1.0 producer</td><td>5</td><td>208,144</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
           </tbody>
@@ -886,8 +895,78 @@
     <p class="er-caption">Dual-Nanoda replay (<code>N1=4.44s</code>, <code>N2=4.46s</code>): byte-identical stdout (<code>7,520</code> B, <code>sha256=5256d635…</code>), <code>BAD=0</code>. Artifacts: <a href="data/casu-casu-energy-addendum/FareyA11Transfer.lean"><code>FareyA11Transfer.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyA11TailCancellation.lean"><code>FareyA11TailCancellation.lean</code></a> · <a href="data/casu-casu-energy-addendum/FAREY_A11_EXT_NANODA_REPORT.json"><code>FAREY_A11_EXT_NANODA_REPORT.json</code></a>.</p>
   </section>
 
+  <section id="er-g20-closures" class="v56-card">
+    <h2>15. Unconditional DVP Closures, Green Asymptotics, A11 Boundary &amp; Divergence (20 New Modules · 172 Dual-Nanoda Thms)</h2>
+    <p class="rh-section-lead">All <strong>20 additional pure-Mathlib modules</strong> (<strong>172</strong> newly exported Dual-Nanoda theorems; grand total <strong>45 modules / 469 companion theorems</strong> across <strong>20/20</strong> <code>allowOpaque=true</code> corpora with <code>BAD=0</code>; <strong>Lino Casu &amp; Carmen Casu</strong>; <code>LicenseRef-ACSL-1.4</code>) close all <strong>5/5</strong> prior <code>PAPER_ONLY</code> items and eliminate both explicit hypotheses (<code>hzero</code> and <code>MertensExpBound</code>) unconditionally.</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">20 New Modules · 172 Dual-Nanoda Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">5/5 Prior PAPER_ONLY Closed</span>
+      <span class="v56-pill ok er-pill-nowrap">hzero &amp; MertensExpBound Eliminated</span>
+      <span class="v56-pill bad er-pill-nowrap">STRICTLY OPEN · Standalone Casu–Casu RH</span>
+    </div>
+    <div class="v56-table-wrap">
+      <table class="v56-table er-sfg-table">
+        <thead><tr><th>Group / Receipt</th><th>Modules (Thm Count)</th><th>Key Formalized Results</th><th>Audit &amp; Dual-Nanoda</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_B13_SQF_NANODA_REPORT.json"><code>G18_B13_SQF</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/B13KernelTransfer.lean"><code>B13KernelTransfer</code></a> (2)<br><a href="data/casu-casu-energy-addendum/SquarefreeDensityBounds.lean"><code>SquarefreeDensityBounds</code></a> (14)</td>
+            <td>Closes <code>PAPER_ONLY</code> #1–#3: \(|K_4(h)| \le \tfrac{129}{192}h^3\), \(X^{5/6}\) uncond., double density \(\tfrac{18}{\pi^4}\ln^2\tfrac{25}{16}\), fixed-\(P\) bound \(\rho_P^2\ln^2\tfrac{21}{20}\) (anti-circular via <code>BaselSpectralEnergy</code>).</td>
+            <td><code>16 thms · 56,094 const</code><br><code>sha256=357baf95…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_ZETA_ZERO_NANODA_REPORT.json"><code>G18_ZETA_ZERO</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/ZetaExplicitZero.lean"><code>ZetaExplicitZero</code></a> (5)</td>
+            <td>Proves <code>exists_critical_zero_lt_17</code> via Mathlib <code>hardyZ</code>, order-2 Euler–Maclaurin &amp; Gauss Gamma product; eliminates <code>hzero</code> unconditionally for <code>E(h)/h → +∞</code> and <code>limsup E(h)/(h ln h) &gt; 0</code>.</td>
+            <td><code>5 thms · 61,472 const</code><br><code>sha256=9314449d…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_CLASSICAL_DVP_NANODA_REPORT.json"><code>G18_CLASSICAL_DVP</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/ClassicalMertensDVP.lean"><code>ClassicalMertensDVP</code></a> (21)</td>
+            <td>Closes <code>PAPER_ONLY</code> #5: de la Vallée Poussin zero-free region, <code>exists_mertens_exp_bound</code>, <code>psi_dvp_bound</code>, <code>chebyshev_prime_interval_lower</code>, <code>elemT_reduced_cutoff_uncond</code>, <code>mertens_energy_tendsto_uncond</code>.</td>
+            <td><code>21 thms · 61,108 const</code><br><code>sha256=99cab9b4…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G20_UNCOND_CLOSURES_NANODA_REPORT.json"><code>G20_UNCOND_CLOSURES</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/GrowingPrimeLowerBound.lean"><code>GrowingPrimeLowerBound</code></a> (4)<br><a href="data/casu-casu-energy-addendum/UncondDoubleCancellation.lean"><code>UncondDoubleCancellation</code></a> (4)</td>
+            <td>Closes <code>PAPER_ONLY</code> #4: \(L_{P_X} \gg (\ln X)^{-2}\) for \(p\le X^\varepsilon\) (incl. distinct pairs in \([\tfrac{125}{96},\tfrac{735}{512}]\subset[\tfrac65,\tfrac32)\)). Removes <code>MertensExpBound</code> from <code>b13W4</code> smooth double tail and regular A11 tail \(Q_f\).</td>
+            <td><code>8 thms · 61,411 const</code><br><code>sha256=d7a153c3…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_GREEN_INV_ASYMP_NANODA_REPORT.json"><code>G18_GREEN_INV_ASYMP</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/GreenInverseSparsity.lean"><code>GreenInverseSparsity</code></a> (17)<br><a href="data/casu-casu-energy-addendum/GreenInverseRowEnergy.lean"><code>GreenInverseRowEnergy</code></a> (6)<br><a href="data/casu-casu-energy-addendum/PrimeTensorGlobalCoercivity.lean"><code>PrimeTensorGlobalCoercivity</code></a> (7)</td>
+            <td>Exact nonzero count \(\sum 3^{\omega(k)}\), sign diff \(\sum(-1)^{\omega(k)}\), asymptotic \(\kappa b(\ln b)^2+O(b\ln b)\), abs row sum \(12d\sum\mu(r)^2/\varphi(dr)\) (log growth), and primorial eigenvector proof that local diag \(\le 30\) coexists with \(\|G_b^{-1}\|_{2\to 2}\to\infty\).</td>
+            <td><code>30 thms · 57,697 const</code><br><code>sha256=d36d3c00…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_A11_WINDOW_B13_NANODA_REPORT.json"><code>G18_A11_WINDOW_B13</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/FareyA11WindowEnergy.lean"><code>FareyA11WindowEnergy</code></a> (7)<br><a href="data/casu-casu-energy-addendum/B13DoubleTailCancellation.lean"><code>B13DoubleTailCancellation</code></a> (10)</td>
+            <td>Exact A11-window energy \(\mathcal F_X\) and \(|T_*(X)|^2 \le 2\pi^2\mathcal F_X\) for \(X&gt;0\) with <code>elemW(1/X)=0</code> (corollaries for \(X&gt;5/6, X\ge 1\); note \(X=2/3\) has \(q=1\)). Smooth B13 double-channel cancellation (uses \(1/u\) decay to absorb \(\exp(c_2\sqrt{\ln(u/K)})\)).</td>
+            <td><code>17 thms · 48,794 const</code><br><code>sha256=67becc3f…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_A11_BOUNDARY_FLUX_NANODA_REPORT.json"><code>G18_A11_BOUNDARY_FLUX</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/A11BoundaryDecomposition.lean"><code>A11BoundaryDecomposition</code></a> (16)<br><a href="data/casu-casu-energy-addendum/A11RegularDoubleCancellation.lean"><code>A11RegularDoubleCancellation</code></a> (6)<br><a href="data/casu-casu-energy-addendum/A11LogarithmicTransfer.lean"><code>A11LogarithmicTransfer</code></a> (7)<br><a href="data/casu-casu-energy-addendum/A11CriticalAllPass.lean"><code>A11CriticalAllPass</code></a> (8)<br><a href="data/casu-casu-energy-addendum/A11FiniteEnergyConservation.lean"><code>A11FiniteEnergyConservation</code></a> (5)<br><a href="data/casu-casu-energy-addendum/FareyCollectiveEnergyFlux.lean"><code>FareyCollectiveEnergyFlux</code></a> (8)</td>
+            <td>Exact Abel split \(T_f = P_f + Q_f\), regular-tail double cancellation, logarithmic transfer, norm-1 critical all-pass boundary operator, finite Hardy energy conservation via Fubini, and collective Farey window flux.</td>
+            <td><code>50 thms · 52,967 const</code><br><code>sha256=39685adb…</code></td>
+          </tr>
+          <tr>
+            <td><a href="data/casu-casu-energy-addendum/G18_A11_DIVERGENCE_NANODA_REPORT.json"><code>G18_A11_DIVERGENCE</code></a></td>
+            <td><a href="data/casu-casu-energy-addendum/FareyA11GroundEnergy.lean"><code>FareyA11GroundEnergy</code></a> (10)<br><a href="data/casu-casu-energy-addendum/FareyA11MellinObstruction.lean"><code>FareyA11MellinObstruction</code></a> (11)<br><a href="data/casu-casu-energy-addendum/FareyA11CriticalEnergyDivergence.lean"><code>FareyA11CriticalEnergyDivergence</code></a> (4)</td>
+            <td>Exact A11 ground energy limit \(1/(40\,\operatorname{Re}\zeta(3)) \approx 0.02079768\), Mellin obstruction on the original A11 window, and parameter-free unconditional divergence \(X\mathcal F_X \to +\infty\).</td>
+            <td><code>25 thms · 61,235 const</code><br><code>sha256=49c31ba5…</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="er-caption"><strong>Exact-rational cross-check (<a href="data/casu-casu-energy-addendum/verify_g18_addendum.py"><code>verify_g18_addendum.py</code></a> → <a href="data/casu-casu-energy-addendum/G18_NUMERICAL_CHECKS.json"><code>G18_NUMERICAL_CHECKS.json</code></a>):</strong> <code>ALL_G18_EXACT_RATIONAL_CHECKS_PASS</code> (pure stdlib <code>Fraction</code>, zero fits) — sparsity exact for <code>b=6,12,30,60</code>, row-sum identity for all <code>30</code> rows at <code>b=30</code> (<code>row_1 = 262373/4620</code>), primorial eigenvector eigenvalue <code>1/45</code>, <code>X=1,10,20</code> window identity (plus <code>X=2/3</code> boundary check), <code>T_f=P_f+Q_f</code> at <code>X=10, 31/2, 20, 40</code>, Hardy conservation at <code>(1,10),(3,20)</code>, collective flux at <code>L=10</code> (<code>0.092366024 = 0.091717167 + 0.000648857</code>), ground energy <code>X=2000 → 0.02080304</code>.</p>
+    <div class="v56-alert warn rh-mt-md">
+      <strong>Strict Open Boundary (Unchanged):</strong> Every new theorem above is audited with <code>allowOpaque=true</code>, <code>noneCnt=0</code>, <code>BAD=0</code>, zero <code>HybridB4</code>, zero <code>RiemannHypothesis</code>, zero <code>riemannZeta_two</code>, and zero <code>hasSum_zeta_two</code>. The following RH-equivalent targets remain <strong>STRICTLY OPEN</strong> and are <strong>never</strong> claimed closed here: standalone <code>casu_casu_riemannHypothesis : RiemannHypothesis</code>, original A11-DIRECT producer \(S_X \le C_\varepsilon X^{-1/2+\varepsilon}\), <code>CollectiveEnergyBudget</code>, \(E(h) = O_\varepsilon(h^{1+\varepsilon})\), \(\mathcal F_X = O_\varepsilon(X^{-1+\varepsilon})\), singular boundary tail \(P_f\), and short signed sum \(k \le K_X\).
+    </div>
+  </section>
+
   <section id="er-provenance" class="v56-card">
-    <h2>15. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
+    <h2>16. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
     <div class="er-link-grid">
       <a class="button" href="rh-casu-casu.html">Casu–Casu PTATG →</a>
       <a class="button" href="ptatg-unified-closure.html">PTATG Unified Closure →</a>
@@ -914,7 +993,17 @@
       <a href="data/casu-casu-energy-addendum/GREEN_DUAL_ENERGY_NANODA_REPORT.json"><code>GREEN_DUAL_ENERGY_NANODA_REPORT.json</code> (3/28, companion)</a> ·
       <a href="data/casu-casu-energy-addendum/FAREY_LOG_SPECTRAL_NANODA_REPORT.json"><code>FAREY_LOG_SPECTRAL_NANODA_REPORT.json</code> (4/26, companion)</a> ·
       <a href="data/casu-casu-energy-addendum/FAREY_A11_EXT_NANODA_REPORT.json"><code>FAREY_A11_EXT_NANODA_REPORT.json</code> (2/13, companion)</a> ·
-      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (12/12 corpora)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_B13_SQF_NANODA_REPORT.json"><code>G18_B13_SQF_NANODA_REPORT.json</code> (2/16)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_ZETA_ZERO_NANODA_REPORT.json"><code>G18_ZETA_ZERO_NANODA_REPORT.json</code> (1/5)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_CLASSICAL_DVP_NANODA_REPORT.json"><code>G18_CLASSICAL_DVP_NANODA_REPORT.json</code> (1/21)</a> ·
+      <a href="data/casu-casu-energy-addendum/G20_UNCOND_CLOSURES_NANODA_REPORT.json"><code>G20_UNCOND_CLOSURES_NANODA_REPORT.json</code> (2/8)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_GREEN_INV_ASYMP_NANODA_REPORT.json"><code>G18_GREEN_INV_ASYMP_NANODA_REPORT.json</code> (3/30)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_A11_WINDOW_B13_NANODA_REPORT.json"><code>G18_A11_WINDOW_B13_NANODA_REPORT.json</code> (2/17)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_A11_BOUNDARY_FLUX_NANODA_REPORT.json"><code>G18_A11_BOUNDARY_FLUX_NANODA_REPORT.json</code> (6/50)</a> ·
+      <a href="data/casu-casu-energy-addendum/G18_A11_DIVERGENCE_NANODA_REPORT.json"><code>G18_A11_DIVERGENCE_NANODA_REPORT.json</code> (3/25)</a> ·
+      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (20/20 corpora)</a> ·
+      <a href="data/casu-casu-energy-addendum/verify_g18_addendum.py"><code>verify_g18_addendum.py</code></a> ·
+      <a href="data/casu-casu-energy-addendum/G18_NUMERICAL_CHECKS.json"><code>G18_NUMERICAL_CHECKS.json</code></a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_COMPILE_AUDIT.txt"><code>ADDENDUM_COMPILE_AUDIT.txt</code></a> ·
       <a href="data/casu-casu-energy-addendum/PR2_CONSOLIDATED_SPEC.md"><code>PR2_CONSOLIDATED_SPEC.md</code></a> ·
       <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> ·

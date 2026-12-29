@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T15:10:35Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "ZetaExplicitZero",
+  "module": "G18ZetaZeroExt",
+  "status_label": "UNCONDITIONAL_STRUCTURE",
+  "open_status": "E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), short signed sum k<=K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "ZetaExplicitZero.lean": "2529c09a67a26218dfaca6e1b9825b067afee5a6913ac5c1079f627365b6877f"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[g18_zeta_zero_5] allowOpaque=true targets=5 missing=0 visited=61472 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "g18_zeta_zero_ext.export",
+  "export_bytes": 469445309,
+  "export_sha256": "3f30914db381a378c889e73b7ecd3ee2cb64fdda4267e228e2ab4ea81754247c",
+  "export_elapsed_s": 21.23,
+  "export_maxrss_kib": 6999704,
+  "theorem_count": 5,
+  "theorems": [
+    "CasuCasu.ZetaExplicitZero.exists_critical_zero_lt_17",
+    "CasuCasu.ZetaExplicitZero.not_summable_scaleC_sq_uncond",
+    "CasuCasu.ZetaExplicitZero.not_integrableOn_scaleCReal_sq_uncond",
+    "CasuCasu.ZetaExplicitZero.farey_energy_div_h_tendsto_top_uncond",
+    "CasuCasu.ZetaExplicitZero.farey_log_limsup_pos_uncond"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 49.56,
+  "nanoda_1_maxrss_kib": 546792,
+  "nanoda_1_stdout_sha256": "9314449d62cfa632fdd6c56165eef0344fc2f492a8efd0368320fcf5864d46f7",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 50.22,
+  "nanoda_2_maxrss_kib": 548836,
+  "nanoda_2_stdout_sha256": "9314449d62cfa632fdd6c56165eef0344fc2f492a8efd0368320fcf5864d46f7",
+  "nanoda_stdout_bytes": 2365,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "FareyCriticalEnergyDivergence",
+    "FareyLogarithmicEnergy",
+    "FareyContinuousScaleEnergy"
+  ],
+  "module_theorem_counts": {
+    "ZetaExplicitZero": 5
+  },
+  "explicit_theorem_parameter_note": "Unconditionally proves existence of a critical-line zero of riemannZeta with 0 < Im rho < 17 via Hardy Z-function, order-2 Euler-Maclaurin, and Gauss Gamma product, eliminating hzero unconditionally for Farey energy divergence and log limsup > 0."
+}

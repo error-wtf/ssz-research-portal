@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T15:19:49Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "ClassicalMertensDVP",
+  "module": "G18ClassicalDvpExt",
+  "status_label": "UNCONDITIONAL_STRUCTURE",
+  "open_status": "E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), short signed sum k<=K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "ClassicalMertensDVP.lean": "598e35ed04677d4ddb73cf67a1e7ee0503f7cee8592046c8414a266c0c5e64ac"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[g18_classical_dvp_21] allowOpaque=true targets=21 missing=0 visited=61108 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "g18_classical_dvp_ext.export",
+  "export_bytes": 458795841,
+  "export_sha256": "1ce68d406d391a62aa81300bd2fc53fc9d9bbfa5a6553c1fcbeba73659f6393a",
+  "export_elapsed_s": 22.12,
+  "export_maxrss_kib": 6984088,
+  "theorem_count": 21,
+  "theorems": [
+    "CasuCasu.ClassicalMertensDVP.integral_boundary_rect_inv_eq",
+    "CasuCasu.ClassicalMertensDVP.exp_div_eq_inv_add_perronRem",
+    "CasuCasu.ClassicalMertensDVP.differentiable_perronRem",
+    "CasuCasu.ClassicalMertensDVP.integral_boundary_rect_exp_div_eq",
+    "CasuCasu.ClassicalMertensDVP.borelCaratheodory_concentric",
+    "CasuCasu.ClassicalMertensDVP.riemannZeta_EM_bound",
+    "CasuCasu.ClassicalMertensDVP.hasDerivAt_invZetaCont_one",
+    "CasuCasu.ClassicalMertensDVP.LSeries_moebius_eq_invZetaCont",
+    "CasuCasu.ClassicalMertensDVP.invZetaCont_differentiableOn_of_ne_zero",
+    "CasuCasu.ClassicalMertensDVP.norm_invZetaCont_le_of_re_gt_one",
+    "CasuCasu.ClassicalMertensDVP.norm_invZetaCont_le_two_of_re_ge_two",
+    "CasuCasu.ClassicalMertensDVP.logDerivZetaSubPole_eq",
+    "CasuCasu.ClassicalMertensDVP.logDerivZetaSubPole_differentiableOn_of_ne_zero",
+    "CasuCasu.ClassicalMertensDVP.dvp_zero_free_region",
+    "CasuCasu.ClassicalMertensDVP.dvp_analytic_bounds",
+    "CasuCasu.ClassicalMertensDVP.truncated_perron_kernel_bound_c",
+    "CasuCasu.ClassicalMertensDVP.exists_mertens_exp_bound",
+    "CasuCasu.ClassicalMertensDVP.elemT_reduced_cutoff_uncond",
+    "CasuCasu.ClassicalMertensDVP.mertens_energy_tendsto_uncond",
+    "CasuCasu.ClassicalMertensDVP.psi_dvp_bound",
+    "CasuCasu.ClassicalMertensDVP.chebyshev_prime_interval_lower"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 46.44,
+  "nanoda_1_maxrss_kib": 547940,
+  "nanoda_1_stdout_sha256": "99cab9b4547a67030823174617e7986d9c48a117ab0d335e9b967864bff7784a",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 53.59,
+  "nanoda_2_maxrss_kib": 544552,
+  "nanoda_2_stdout_sha256": "99cab9b4547a67030823174617e7986d9c48a117ab0d335e9b967864bff7784a",
+  "nanoda_stdout_bytes": 14040,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "FareyA11TailCancellation",
+    "MertensTailEnergy"
+  ],
+  "module_theorem_counts": {
+    "ClassicalMertensDVP": 21
+  },
+  "explicit_theorem_parameter_note": "Unconditionally proves the classical de la Vallee Poussin zero-free region, Mertens exponential bound |M(x)| <= C_M x exp(-c sqrt(log x)) (PAPER_ONLY #5), psi(x) DVP bound, Chebyshev prime-interval lower bound on (5H/6, 7H/8], parameter-free elemT_reduced_cutoff_uncond, and mertens_energy_tendsto_uncond. Standalone RH remains STRICTLY OPEN."
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T15:13:50Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "FareyA11WindowEnergy + B13DoubleTailCancellation",
+  "module": "G18A11WindowB13Ext",
+  "status_label": "UNCONDITIONAL_STRUCTURE",
+  "open_status": "E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), short signed sum k<=K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "FareyA11WindowEnergy.lean": "dc1439b28aa5229ab4ca0af9911df208765013fd2ff865c30d489ed3027e9756",
+    "B13DoubleTailCancellation.lean": "6e3096a5db7be257e8ca7793d6aaf2288100e9f0e725ff2aa6122a5733dfcf04"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[g18_a11_window_b13_17] allowOpaque=true targets=17 missing=0 visited=48794 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "g18_a11_window_b13_ext.export",
+  "export_bytes": 322903060,
+  "export_sha256": "7754043c55800ad51bf91d18cbfc47eb54de509ed2b4908600d2be1b21b91dc8",
+  "export_elapsed_s": 14.58,
+  "export_maxrss_kib": 6876840,
+  "theorem_count": 17,
+  "theorems": [
+    "CasuCasu.FareyA11WindowEnergy.coprimeDiscrepancy_eq_neg_sum_sawtooth",
+    "CasuCasu.FareyA11WindowEnergy.fareyWindowEnergy_eq_sum_elemTf_of_elemW_one_eq_zero",
+    "CasuCasu.FareyA11WindowEnergy.fareyWindowEnergy_eq_sum_elemTf_of_gt",
+    "CasuCasu.FareyA11WindowEnergy.fareyWindowEnergy_eq_sum_elemTf",
+    "CasuCasu.FareyA11WindowEnergy.hasSum_moebius_sq_div_jordanTotient2",
+    "CasuCasu.FareyA11WindowEnergy.elemT_sq_le_two_pi_sq_fareyWindowEnergy_of_elemW_one_eq_zero",
+    "CasuCasu.FareyA11WindowEnergy.elemT_sq_le_two_pi_sq_fareyWindowEnergy",
+    "CasuCasu.B13DoubleTailCancellation.fareyFSum_eq_sum_mertens",
+    "CasuCasu.B13DoubleTailCancellation.fareyFSum_exp_bound",
+    "CasuCasu.B13DoubleTailCancellation.b13_u_deriv_hasDerivAt",
+    "CasuCasu.B13DoubleTailCancellation.b13_mixed_deriv_formula",
+    "CasuCasu.B13DoubleTailCancellation.b13DoubleTail_bound_piecewise",
+    "CasuCasu.B13DoubleTailCancellation.b13DoubleTail_bound",
+    "CasuCasu.B13DoubleTailCancellation.b13_reduced_cutoff_decomp_of_tail_bound",
+    "CasuCasu.B13DoubleTailCancellation.b13_reduced_cutoff_decomp",
+    "CasuCasu.B13DoubleTailCancellation.b13_double_tail_b13W4_bound",
+    "CasuCasu.B13DoubleTailCancellation.b13_reduced_cutoff_decomp_b13W4"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 30.7,
+  "nanoda_1_maxrss_kib": 356984,
+  "nanoda_1_stdout_sha256": "67becc3f02ceeb4866297e77fde3fafe79751a9a10d7212e07c58206e28ad46a",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 29.75,
+  "nanoda_2_maxrss_kib": 357516,
+  "nanoda_2_stdout_sha256": "67becc3f02ceeb4866297e77fde3fafe79751a9a10d7212e07c58206e28ad46a",
+  "nanoda_stdout_bytes": 14649,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "SawtoothFareyGram",
+    "FareyScaleDecomposition",
+    "FareyA11Transfer",
+    "FareyA11TailCancellation",
+    "BaselSpectralEnergy",
+    "KernelLocalization"
+  ],
+  "module_theorem_counts": {
+    "FareyA11WindowEnergy": 7,
+    "B13DoubleTailCancellation": 10
+  },
+  "explicit_theorem_parameter_note": "FareyA11WindowEnergy proves exact window energy F_X and |T_*(X)|^2 <= 2 pi^2 F_X for 0 < X with elemW(1/X)=0 (corollaries for 5/6 < X and 1 <= X, handling q=1 boundary). B13DoubleTailCancellation takes MertensExpBound explicitly (also unconditionally instantiated via ClassicalMertensDVP); uses 1/u decay to absorb exp(c2 sqrt(log(u/K)))."
+}

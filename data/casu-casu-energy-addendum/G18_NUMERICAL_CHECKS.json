@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "method": "Exact fractions.Fraction arithmetic (zero fits)",
+  "checks": {
+    "green_inverse_sparsity": {
+      "exact": [
+        {
+          "b": 6,
+          "nonzero": 22,
+          "formula_sum_3_omega": 22,
+          "pos": 10,
+          "neg": 12,
+          "diff": -2,
+          "formula_sum_neg1_omega": -2,
+          "zero_fraction": 0.388889
+        },
+        {
+          "b": 12,
+          "nonzero": 52,
+          "formula_sum_3_omega": 52,
+          "pos": 24,
+          "neg": 28,
+          "diff": -4,
+          "formula_sum_neg1_omega": -4,
+          "zero_fraction": 0.638889
+        },
+        {
+          "b": 30,
+          "nonzero": 184,
+          "formula_sum_3_omega": 184,
+          "pos": 90,
+          "neg": 94,
+          "diff": -4,
+          "formula_sum_neg1_omega": -4,
+          "zero_fraction": 0.795556
+        },
+        {
+          "b": 60,
+          "nonzero": 436,
+          "formula_sum_3_omega": 436,
+          "pos": 220,
+          "neg": 216,
+          "diff": 4,
+          "formula_sum_neg1_omega": 4,
+          "zero_fraction": 0.878889
+        }
+      ],
+      "kappa_approx_p_le_2000": 0.14339879
+    },
+    "green_inverse_row_energy": {
+      "b": 30,
+      "all_rows_exact_match": true,
+      "row_1_exact": "262373/4620",
+      "row_1_float": 56.790693
+    },
+    "primorial_eigenvector": {
+      "primorial": 30,
+      "divisors_checked": 8,
+      "eigenvalue_exact": "1/45",
+      "exact_match": true
+    },
+    "farey_a11_window_energy": [
+      {
+        "X": "2/3",
+        "elemW_inv_X": "-1",
+        "F_X_direct": "0",
+        "F_X_jordan": "1/12",
+        "exact_eq": false,
+        "T_X_sq": "1",
+        "ratio_Tsq_over_F": 12.0
+      },
+      {
+        "X": "1",
+        "elemW_inv_X": "0",
+        "F_X_direct": "0",
+        "F_X_jordan": "0",
+        "exact_eq": true,
+        "T_X_sq": "0",
+        "ratio_Tsq_over_F": null
+      },
+      {
+        "X": "10",
+        "elemW_inv_X": "0",
+        "F_X_direct": "939935802053839/345468487867776000",
+        "F_X_jordan": "939935802053839/345468487867776000",
+        "exact_eq": true,
+        "T_X_sq": "383161/2153888100",
+        "ratio_Tsq_over_F": 0.065384
+      },
+      {
+        "X": "20",
+        "elemW_inv_X": "0",
+        "F_X_direct": "20837250745031913991749757561451167/15230468101302179799214546473868800000",
+        "F_X_jordan": "20837250745031913991749757561451167/15230468101302179799214546473868800000",
+        "exact_eq": true,
+        "T_X_sq": "19917550729979809/288357557851920456900",
+        "ratio_Tsq_over_F": 0.050487
+      }
+    ],
+    "a11_boundary_decomposition": [
+      {
+        "X": "10",
+        "K": 3,
+        "Tf_eq_Pf_plus_Qf": true,
+        "Tf_float": -0.008964,
+        "Pf_float": 0.001588,
+        "Qf_float": -0.010552,
+        "tail_float": -0.006358,
+        "reg_float": -0.003586,
+        "rand_float": -0.002772
+      },
+      {
+        "X": "31/2",
+        "K": 3,
+        "Tf_eq_Pf_plus_Qf": true,
+        "Tf_float": -0.020017,
+        "Pf_float": -0.012772,
+        "Qf_float": -0.007244,
+        "tail_float": -0.000159,
+        "reg_float": -0.001849,
+        "rand_float": 0.00169
+      },
+      {
+        "X": "20",
+        "K": 4,
+        "Tf_eq_Pf_plus_Qf": true,
+        "Tf_float": 0.000478,
+        "Pf_float": 0.000205,
+        "Qf_float": 0.000273,
+        "tail_float": 0.004308,
+        "reg_float": 0.001401,
+        "rand_float": 0.002907
+      },
+      {
+        "X": "40",
+        "K": 6,
+        "Tf_eq_Pf_plus_Qf": true,
+        "Tf_float": 0.045092,
+        "Pf_float": 0.048363,
+        "Qf_float": -0.003271,
+        "tail_float": 0.006845,
+        "reg_float": -0.00018,
+        "rand_float": 0.007026
+      }
+    ],
+    "a11_finite_energy_conservation": [
+      {
+        "K": 1,
+        "L": "10",
+        "lhs_float": 0.106750735,
+        "rhs_rand_float": 0.105857181,
+        "rhs_reg_float": 0.000893555,
+        "exact_match": true
+      },
+      {
+        "K": 3,
+        "L": "20",
+        "lhs_float": 0.011848219,
+        "rhs_rand_float": 0.011808959,
+        "rhs_reg_float": 3.926e-05,
+        "exact_match": true
+      }
+    ],
+    "farey_collective_energy_flux": {
+      "L": "10",
+      "int_T_float": 0.092366024,
+      "int_P_float": 0.091717167,
+      "L_Q_float": 0.000648857,
+      "exact_match": true
+    },
+    "farey_a11_ground_energy": {
+      "exact_coeff": "1/40",
+      "limit_float": 0.02079768,
+      "X_200_renorm": 0.02083975,
+      "X_2000_renorm": 0.02080304
+    },
+    "growing_prime_band_inclusion": {
+      "lo_exact": "125/96",
+      "hi_exact": "735/512",
+      "inside_A_B": true
+    }
+  }
+}

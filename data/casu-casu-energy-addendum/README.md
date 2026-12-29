@@ -27,13 +27,17 @@
 9. `EndpointBudget.lean` (`UNCONDITIONAL_STRUCTURE`, 15 thms) — Exact discrete trapezoid identity `ℓ(U²+UV+V²)/3 + (V-U)²/(6ℓ)`, convexity bounds, inverse-square weight bounds `[1/(4h³), 2/h³]`, exact endpoint-corrected budget `B_h/(24h³) + S_k²/(8h²) ≤ Q_h(c) ≤ B_h/h³ + S_k²/(4h²)` (incl. shorter final block and `h=1`), and explicit `h=1` counterexample showing why the terminal endpoint atom cannot be omitted.
 10. `FareyRamanujan.lean` (`UNCONDITIONAL_STRUCTURE`, 13 thms) — Roots of unity, Ramanujan sum identity via Möbius inversion, `c_q(1) = μ(q)`, shell Farey discrepancy `D_b(u)` vanishing at `0, 1`, exact Fourier coefficients `-C_b(r)/(2πir)` via elementary FTC, `|M(b)-M(h)|² ≤ 4π² ∫₀¹ D_b²`, trivial bound `|C_b(r)| ≤ 3h τ(r)`, elementary pure-Mathlib divisor bound `τ(r) ≤ K r^δ`, and unconditional high-frequency tail `∑_{h<r≤N} |C_b(r)|²/r² ≤ C h^(1+ε)`.
 
-## Explicit `PAPER_ONLY` Items
+## Prior `PAPER_ONLY` Items — ALL 5/5 NOW CLOSED Unconditionally in Pure Mathlib
 
-- B13 piecewise-`C¹` integration-by-parts transfer `|K₄(h)| ≤ 129 h³ / 192` (explicit hypothesis `hK`, matching `CheckB13.lean`).
-- Squarefree density asymptotic `(18/π⁴) log²(25/16)`.
-- Fixed-`P` density lower bound `liminf L_P ≥ ρ_P² log²(21/20)`.
-- Growing prime-set lower bound `L_{P_X} ≫ (log X)^{-2}` (requires PNT).
-- Classical de la Vallée Poussin / Vinogradov Mertens bound for `B → ∞` (explicit hypothesis in `mertens_energy_tendsto_of_power_bound`).
+- **#1 (CLOSED — `B13KernelTransfer.lean`, 2 thms):** B13 piecewise-`C¹` integration-by-parts transfer `|K₄(h)| ≤ (129/192) h³` and `b13_low_pairs_bound_X_five_sixths_uncond` (eliminates `hK`).
+- **#2 (CLOSED — `SquarefreeDensityBounds.lean`, 14 thms):** Squarefree double density limit `(18/π⁴) log²(25/16)` (`squarefree_double_density_tendsto`).
+- **#3 (CLOSED — `SquarefreeDensityBounds.lean`):** Fixed-`P` density lower bound `liminf L_P ≥ ρ_P² log²(21/20)` (`fixed_P_majorant_lower_bound`).
+- **#4 (CLOSED — `GrowingPrimeLowerBound.lean`, 4 thms):** Growing prime-set majorant lower bound `L_{P_X} ≫ (log X)^{-2}` for `P_X = {q ≤ X^ε : q prime}`, `0 < ε < 1/2` (`growing_prime_set_majorant_lower_bound`, `growing_prime_distinct_pairs_lower`) via `ClassicalMertensDVP.chebyshev_prime_interval_lower`.
+- **#5 (CLOSED — `ClassicalMertensDVP.lean`, 21 thms):** Classical de la Vallée Poussin zero-free region and Mertens exponential bound `|M(x)| ≤ C_M x exp(-c √(log x))` (`exists_mertens_exp_bound`), unconditionally instantiating `mertens_energy_tendsto_uncond`, `elemT_reduced_cutoff_uncond`, and `UncondDoubleCancellation.lean` (4 thms).
+
+Additionally, **`ZetaExplicitZero.lean` (5 thms)** unconditionally proves `exists_critical_zero_lt_17` (via Mathlib `hardyZ`, order-2 Euler–Maclaurin, and Gauss Gamma product), eliminating the explicit `hzero` hypothesis for both `FareyCriticalEnergyDivergence` (`E(h)/h → +∞`, `limsup E(h)/(h ln h) > 0`) and `FareyA11CriticalEnergyDivergence` (`X F_X → +∞`).
+
+**Still `STRICTLY OPEN` (never claimed closed):** standalone `casu_casu_riemannHypothesis : RiemannHypothesis`, original A11-DIRECT producer `S_X ≤ C_ε X^(-1/2+ε)`, `CollectiveEnergyBudget` (`↔ MertensBound` in `EnergyToA11.lean`), `E(h) = O_ε(h^(1+ε))`, `F_X = O_ε(X^(-1+ε))`, singular boundary tail `P_f`, and the short signed sum `k ≤ K_X`.
 
 ## Three Parallel Research Directions
 
@@ -73,4 +77,18 @@ Kept strictly separate from the 10-module / 117-theorem Energy Addendum above:
 - `ADDENDUM_COMPILE_AUDIT.txt` — Complete compiler, grep, transitive audit, `leanchecker`, and Dual-Nanoda logs.
 - `verify_energy_addendum.py` & `ENERGY_NUMERICAL_CHECKS.json` — Reproducible exact rational (`30/30` for `h=1..30`) and numeric checks (incl. `h=100,000` high-frequency share `0.44%` and Farey Fourier error `≤ 2.2e-15`).
 - `PR2_CONSOLIDATED_SPEC.md` — Preserved analytical specification from PR #2 (`research/casu-casu-energy-addendum-20261229`).
-- `SHA256SUMS` — Non-self-referential SHA-256 checksums for all published files (40 entries).
+- `SHA256SUMS` — Non-self-referential SHA-256 checksums for all published files (70 entries).
+
+## New Closure, Green-Asymptotics, A11-Boundary & Divergence Modules (20 Lean Files / 172 Dual-Nanoda Theorems — Grand Total: 45 Modules / 469 Theorems / 20/20 `allowOpaque=true` Corpora `BAD=0`)
+
+All 20 additional modules pass `lean -DwarningAsError=true` (`0 sorry`, `0` warnings), `0` forbidden source tokens, `leanchecker` (`20/20 PASS`), `allowOpaque=true` transitive audits (`noneCnt=0`, `BAD=0`, axioms strictly `[Classical.choice, Quot.sound, propext]`, zero `HybridB4`, zero `RiemannHypothesis`, zero `riemannZeta_two`, zero `hasSum_zeta_two`), and byte-identical Dual-Nanoda (`N1` & `N2`) replays:
+
+- **`B13KernelTransfer.lean`** (2 thms) & **`SquarefreeDensityBounds.lean`** (14 thms) — `G18_B13_SQF_NANODA_REPORT.json` (`16` thms, `56,094` constants, `BAD=0`). Closes `PAPER_ONLY` #1–#3.
+- **`ZetaExplicitZero.lean`** (5 thms) — `G18_ZETA_ZERO_NANODA_REPORT.json` (`5` thms, `61,472` constants, `BAD=0`). Proves `exists_critical_zero_lt_17` unconditionally and eliminates `hzero`.
+- **`ClassicalMertensDVP.lean`** (21 thms) — `G18_CLASSICAL_DVP_NANODA_REPORT.json` (`21` thms, `61,108` constants, `BAD=0`). Closes `PAPER_ONLY` #5; proves DVP zero-free region, `exists_mertens_exp_bound`, `psi_dvp_bound`, `chebyshev_prime_interval_lower`, `elemT_reduced_cutoff_uncond`, and `mertens_energy_tendsto_uncond`.
+- **`GrowingPrimeLowerBound.lean`** (4 thms) & **`UncondDoubleCancellation.lean`** (4 thms) — `G20_UNCOND_CLOSURES_NANODA_REPORT.json` (`8` thms, `61,411` constants, `BAD=0`). Closes `PAPER_ONLY` #4 unconditionally and eliminates `MertensExpBound` from both `b13W4` smooth double tail and regular A11 tail `Q_f`.
+- **`GreenInverseSparsity.lean`** (17 thms), **`GreenInverseRowEnergy.lean`** (6 thms) & **`PrimeTensorGlobalCoercivity.lean`** (7 thms) — `G18_GREEN_INV_ASYMP_NANODA_REPORT.json` (`30` thms, `57,697` constants, `BAD=0`). Exact nonzero count `∑ 3^{ω(k)}`, sign diff `∑ (-1)^{ω(k)}`, sparsity `κ b (ln b)² + O(b ln b)`, abs row sum `12d ∑ μ(r)²/φ(dr)` with log growth, and primorial eigenvector proof that local diag `≤ 30` coexists with `‖G_b⁻¹‖_{2→2} → ∞`.
+- **`FareyA11WindowEnergy.lean`** (7 thms) & **`B13DoubleTailCancellation.lean`** (10 thms) — `G18_A11_WINDOW_B13_NANODA_REPORT.json` (`17` thms, `48,794` constants, `BAD=0`). Exact A11-window energy `F_X` and `|T_*(X)|² ≤ 2π² F_X` for `0 < X` with `elemW(1/X) = 0` (corollaries for `5/6 < X` and `1 ≤ X`; exact counterexample at `X = 2/3` where `q=1` enters). Smooth B13 double-channel cancellation uses `1/u` decay to absorb `exp(c₂√(ln(u/K)))`.
+- **`A11BoundaryDecomposition.lean`** (16 thms), **`A11RegularDoubleCancellation.lean`** (6 thms), **`A11LogarithmicTransfer.lean`** (7 thms), **`A11CriticalAllPass.lean`** (8 thms), **`A11FiniteEnergyConservation.lean`** (5 thms) & **`FareyCollectiveEnergyFlux.lean`** (8 thms) — `G18_A11_BOUNDARY_FLUX_NANODA_REPORT.json` (`50` thms, `52,967` constants, `BAD=0`). Exact Abel split `T_f = P_f + Q_f`, regular-tail double cancellation, logarithmic transfer, norm-1 critical all-pass boundary operator, finite Hardy energy conservation via Fubini, and collective Farey window flux.
+- **`FareyA11GroundEnergy.lean`** (10 thms), **`FareyA11MellinObstruction.lean`** (11 thms) & **`FareyA11CriticalEnergyDivergence.lean`** (4 thms) — `G18_A11_DIVERGENCE_NANODA_REPORT.json` (`25` thms, `61,235` constants, `BAD=0`). Exact ground energy limit `1/(40 Re(ζ(3)))`, Mellin obstruction on the original A11 window, and parameter-free unconditional divergence `X F_X → +∞`.
+- **`verify_g18_addendum.py`** & **`G18_NUMERICAL_CHECKS.json`** — Independent pure-stdlib exact `Fraction` checks (`ALL_G18_EXACT_RATIONAL_CHECKS_PASS`, zero fits).

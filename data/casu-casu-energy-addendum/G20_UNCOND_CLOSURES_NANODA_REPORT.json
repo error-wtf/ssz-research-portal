@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-29T15:22:01Z",
+  "human_authors": [
+    "Lino Casu",
+    "Carmen Casu"
+  ],
+  "license": "LicenseRef-ACSL-1.4",
+  "ai_role": "Formalization and verification assistance only",
+  "title": "GrowingPrimeLowerBound + UncondDoubleCancellation",
+  "module": "G20UncondClosuresExt",
+  "status_label": "UNCONDITIONAL_STRUCTURE",
+  "open_status": "E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), short signed sum k<=K_X, CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_pin": "56a00585",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker_bin_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport_bin_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_1_bin_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "nanoda_2_bin_sha256": "5f80a70394503bd2eb254f8d0276cbb689ccf03afd6bc6567745ea96ce53df35"
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules_sha256": {
+    "GrowingPrimeLowerBound.lean": "92db2af04a04ea985c4da39ad2c075e22dde64e10dac5770704eec440d659f66",
+    "UncondDoubleCancellation.lean": "b439c88e9e73c98fd261d79129f7ab2f156ff017f330190391436404b2739404"
+  },
+  "compile_warning_as_error": "PASS",
+  "source_token_grep_code_hits": 0,
+  "transitive_audit": "AUDIT[g20_uncond_closures_8] allowOpaque=true targets=8 missing=0 visited=61411 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0",
+  "leanchecker_status": "PASS",
+  "export_file": "g20_uncond_closures_ext.export",
+  "export_bytes": 469417767,
+  "export_sha256": "50756c1d1b6d3fa6a3bddc4ea461ad8d54d61d155085fba88efd69d328f7ece5",
+  "export_elapsed_s": 25.62,
+  "export_maxrss_kib": 6999988,
+  "theorem_count": 8,
+  "theorems": [
+    "CasuCasu.GrowingPrimeLowerBound.growing_prime_band_inclusion",
+    "CasuCasu.GrowingPrimeLowerBound.growing_prime_recip_sum_lower",
+    "CasuCasu.GrowingPrimeLowerBound.growing_prime_set_majorant_lower_bound",
+    "CasuCasu.GrowingPrimeLowerBound.growing_prime_distinct_pairs_lower",
+    "CasuCasu.UncondDoubleCancellation.b13_double_tail_b13W4_uncond",
+    "CasuCasu.UncondDoubleCancellation.b13_reduced_cutoff_b13W4_uncond",
+    "CasuCasu.UncondDoubleCancellation.fareyA11Tail_reg_double_uncond",
+    "CasuCasu.UncondDoubleCancellation.fareyA11Tail_reg_reduced_cutoff_uncond"
+  ],
+  "nanoda_1_exit": 0,
+  "nanoda_1_elapsed_s": 53.67,
+  "nanoda_1_maxrss_kib": 545160,
+  "nanoda_1_stdout_sha256": "d7a153c3a51a99020c178ba10af9f7423bc0f8ff66b3086383f64aab20a6d3dc",
+  "nanoda_2_exit": 0,
+  "nanoda_2_elapsed_s": 42.21,
+  "nanoda_2_maxrss_kib": 548596,
+  "nanoda_2_stdout_sha256": "d7a153c3a51a99020c178ba10af9f7423bc0f8ff66b3086383f64aab20a6d3dc",
+  "nanoda_stdout_bytes": 7410,
+  "nanoda_stdout_identical": true,
+  "status": "PASS_BOTH_NANODA_BINARIES",
+  "imports": [
+    "Mathlib",
+    "SquarefreeDensityBounds",
+    "ClassicalMertensDVP",
+    "ElementaryMellinKernel",
+    "B13DoubleTailCancellation",
+    "A11RegularDoubleCancellation"
+  ],
+  "module_theorem_counts": {
+    "GrowingPrimeLowerBound": 4,
+    "UncondDoubleCancellation": 4
+  },
+  "explicit_theorem_parameter_note": "Unconditionally closes growing prime-set majorant lower bound L_{P_X} >> (log X)^{-2} (PAPER_ONLY #4) via chebyshev_prime_interval_lower, and removes the explicit MertensExpBound parameter from B13 smooth double tail and A11 regular tail Q_f via exists_mertens_exp_bound. Singular boundary tail P_f, short signed sum k <= K_X, CollectiveEnergyBudget, E(h)=O_eps(h^{1+eps}), F_X=O_eps(X^{-1+eps}), and standalone Casu-Casu RH remain STRICTLY OPEN."
+}

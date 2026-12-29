@@ -103,3 +103,34 @@ OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH re
   sawtooth_farey_gram_26: targets=26 visited=43568 noneCnt=0 BAD=0
   hybrid_direct_closure: targets=1 visited=208162 noneCnt=0 BAD=0
   hybrid_producer_5: targets=5 visited=208144 noneCnt=0 BAD=0
+
+## 10. Companion Standalone Module: LittlewoodSpectralGeometry.lean (34 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (pure Mathlib 56a00585; 0 Hybrid, 0 RH, 0 sorry, 0 extra axioms)
+- Human research authors: Lino Casu & Carmen Casu (LicenseRef-ACSL-1.4); AI = formalization & verification assistance only
+- External context: Michelen & Yakir, arXiv:2606.25440 (dragon curves, NOT re-proved in Lean)
+- LittlewoodSpectralGeometry.lean: lean -DwarningAsError=true EXIT=0
+- grep sorry/admit/axiom/native_decide/unsafe/implemented_by/extern: 0 code tokens
+- AUDIT[littlewood_spectral_geometry_34] allowOpaque=true targets=34 missing=0 visited=19877 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- LEANCHECKER LittlewoodSpectralGeometry: PASS (exit=0)
+- littlewood_spectral_geometry.export (34 theorems, 91289924 bytes, sha256=e33df2a9b165abc5d90100e36c0d6766a754eeeba9d2df7a9f44bf1c578d3efe, kept off Git)
+  export: exit=0 elapsed=5.29s maxrss=6750460KiB
+  N1: exit=0 elapsed=4.92s maxrss=101476KiB stdout_sha256=5131f1cb8111ab7356f9b04e6b8b5c0d612aa691bb7fc92ef5d7ffd99ac23065 (13905 bytes)
+  N2: exit=0 elapsed=5.25s maxrss=103224KiB stdout_sha256=5131f1cb8111ab7356f9b04e6b8b5c0d612aa691bb7fc92ef5d7ffd99ac23065 (13905 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+
+## 11. Companion Extension Modules: PrimeTensorGreenOperator + FareyScaleDecomposition + FareyCriticalEnergyDivergence (39 Dual-Nanoda Thms)
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib 56a00585 + SawtoothFareyGram; 0 Hybrid, 0 sorry, 0 extra axioms)
+- Explicit theorem-parameter note: global divergence theorems in FareyCriticalEnergyDivergence.lean take hzero : ∃ ρ : ℂ, 0 < ρ.re ∧ ρ.re < 1 ∧ riemannZeta ρ = 0 explicitly as a parameter (using Mathlib's riemannZeta_one_sub); zero axioms added.
+- Human research authors: Lino Casu & Carmen Casu (LicenseRef-ACSL-1.4); AI = formalization & verification assistance only
+- PrimeTensorGreenOperator.lean (11 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- FareyScaleDecomposition.lean (17 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- FareyCriticalEnergyDivergence.lean (11 thms): lean -DwarningAsError=true EXIT=0, LEANCHECKER PASS, 0 code hits
+- AUDIT[farey_green_scale_39] allowOpaque=true targets=39 missing=0 visited=60759 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- farey_green_scale_ext.export (39 theorems, 435684610 bytes, sha256=dd8ce3bbcc4617daef92a7820a838df4bea7fed1808136cce0030327412f4ac1, kept off Git)
+  export: exit=0 elapsed=18.53s maxrss=7023184KiB
+  N1: exit=0 elapsed=38.81s maxrss=549148KiB stdout_sha256=6b061c328afc22e3188ffac2465809659b4d279e733d1143158444ff7210d503 (18988 bytes)
+  N2: exit=0 elapsed=38.33s maxrss=546084KiB stdout_sha256=6b061c328afc22e3188ffac2465809659b4d279e733d1143158444ff7210d503 (18988 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+- Open boundary unchanged: E(h) = O_ε(h^{1+ε}), CollectiveEnergyBudget, and standalone Casu-Casu RH remain STRICTLY OPEN.
+- Total allowOpaque=true corpora verified in ALLOW_OPAQUE_TRANSITIVE_AUDIT.json: 9/9 (ALL BAD=0).
+

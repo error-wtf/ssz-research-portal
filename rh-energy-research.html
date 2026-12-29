@@ -59,7 +59,9 @@
     <a href="#er-ssz">7. SSZ Back-Transfer</a>
     <a href="#er-basel">8. Sven’s Equation (Basel)</a>
     <a href="#er-sawtooth-gram">9. Sawtooth–Farey–Jordan Gram</a>
-    <a href="#er-provenance">10. Provenance &amp; Links</a>
+    <a href="#er-littlewood">10. Littlewood Spectral Geometry</a>
+    <a href="#er-green-scale">11. Green, Scales &amp; Divergence</a>
+    <a href="#er-provenance">12. Provenance &amp; Links</a>
   </nav>
 
   <div class="v56-alert warn">
@@ -330,7 +332,7 @@
     <div class="v56-badges">
       <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 26 Dual-Nanoda Thms</span>
       <span class="v56-pill info er-pill-nowrap">Imports BaselSpectralEnergy + FareyRamanujan</span>
-      <span class="v56-pill ok er-pill-nowrap">allowOpaque Re-Audit · All 7 Corpora BAD=0</span>
+      <span class="v56-pill ok er-pill-nowrap">allowOpaque Re-Audit · All 9 Corpora BAD=0</span>
     </div>
     <div class="er-basel-steps">
       <article class="er-lab-card">
@@ -376,7 +378,7 @@
       </div>
     </div>
     <div class="er-lab-card rh-mt-md">
-      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 7 Corpora)</h3>
+      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 9 Corpora)</h3>
       <div class="v56-table-wrap">
         <table class="v56-table er-sfg-table">
           <thead><tr><th>Corpus</th><th>Scope</th><th>Targets</th><th>Visited Constants</th><th>Result</th></tr></thead>
@@ -386,6 +388,8 @@
             <tr><td><code>energy_ext_28</code></td><td>Endpoint + Farey extension</td><td>28</td><td>43,800</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>basel_spectral_energy_14</code></td><td>Basel–Parseval (anti-circ.)</td><td>14</td><td>54,123</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>sawtooth_farey_gram_26</code></td><td>Sawtooth–Farey–Jordan</td><td>26</td><td>43,568</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>littlewood_spectral_geometry_34</code></td><td>Littlewood spectral geometry</td><td>34</td><td>19,877</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>farey_green_scale_39</code></td><td>Green + Scales + Divergence</td><td>39</td><td>60,759</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>hybrid_direct_closure</code></td><td>Frozen Hybrid v1.0 closure</td><td>1</td><td>208,162</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
             <tr><td><code>hybrid_producer_5</code></td><td>Frozen Hybrid v1.0 producer</td><td>5</td><td>208,144</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
           </tbody>
@@ -395,8 +399,131 @@
     </div>
   </section>
 
+  <section id="er-littlewood" class="v56-card">
+    <h2>10. Littlewood Spectral Geometry (Reciprocal Symmetry, Covariance &amp; Anisotropy)</h2>
+    <p class="rh-section-lead">Standalone pure-Mathlib companion module <a href="data/casu-casu-energy-addendum/LittlewoodSpectralGeometry.lean"><code>LittlewoodSpectralGeometry.lean</code></a> formalizes the discrete interference geometry of Littlewood polynomials \(P_N(z) = \sum_{k=0}^N a_k z^k\) (\(a_k \in \{-1, +1\}\)) (<strong>Lino Casu &amp; Carmen Casu</strong>; AI = formalization assistance only).</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 34 Dual-Nanoda Thms</span>
+      <span class="v56-pill info er-pill-nowrap">Pure Mathlib 56a00585 · 19,877 Constants</span>
+      <span class="v56-pill warn er-pill-nowrap">External Ref: Michelen &amp; Yakir (arXiv:2606.25440)</span>
+    </div>
+    <div class="er-basel-steps">
+      <article class="er-lab-card">
+        <h3>Reciprocal Symmetry, Horner Scaling &amp; Critical Radii</h3>
+        <p>Coefficient reversal yields \(P_N^*(z) = z^N P_N(1/z)\) and the exact root bijection \(z \leftrightarrow 1/z\) for \(z \ne 0\). The Horner step \(w_{k+1} = z w_k + a_{k+1}\) scales differences by \(\|z\|\), separating contraction (\(\|z\|&lt;1\)), neutral rotation (\(\|z\|=1\)), and expansion (\(\|z\|&gt;1\)). For the analytical upper-bound function \[D_{\mathrm{ub}}(r) = \min\!\left(2,\; \frac{\ln 2}{-\ln r}\right),\] the formal thresholds are \(r_{\min} = \tfrac12\) and \(r_{\mathrm{dim}} = 1/\sqrt2 \approx 0.707107\) (e.g. at \(r=0.640\), \(D_{\mathrm{ub}} = 1.553142\)).</p>
+        <p class="er-caption"><strong>Attribution boundary:</strong> Convergence of rescaled root clusters to dragon curves is an <em>external</em> preprint theorem of Michelen &amp; Yakir (<code>arXiv:2606.25440</code>, 2026); it is <strong>not</strong> re-proved in Lean here.</p>
+      </article>
+      <article class="er-lab-card">
+        <h3>Sign-Averaged Covariance Matrix &amp; Directional Anisotropy</h3>
+        <p>Uniform averaging over all \(2^{N+1}\) sign vectors yields the rotationally symmetric scalar energy \(K_N(z) = \sum_{k=0}^N \|z\|^{2k}\), complex second moment \(C_N(z) = \sum_{k=0}^N z^{2k}\), and real \(2\times 2\) positive semidefinite covariance matrix \[\Sigma_N(z) = \frac12\begin{pmatrix} K_N + \operatorname{Re} C_N &amp; \operatorname{Im} C_N \\ \operatorname{Im} C_N &amp; K_N - \operatorname{Re} C_N \end{pmatrix}\] with eigenvalues \(\lambda_\pm = (K_N \pm |C_N|)/2\). For \(\|z\|&lt;1\), the anisotropy converges to \[\mathcal{A}_\infty(z) = \frac{\lambda_+ - \lambda_-}{\lambda_+ + \lambda_-} = \frac{1 - \|z\|^2}{|1 - z^2|} \in (0, 1].\]</p>
+      </article>
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>Verified Numerical Check (\(z = 0.65\,e^{i\,35^\circ}\))</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-sfg-table">
+            <thead><tr><th>Quantity</th><th>Formula</th><th>Exact Value</th></tr></thead>
+            <tbody>
+              <tr><td>\(K_\infty(z)\)</td><td>\((1 - r^2)^{-1}\)</td><td>1.731602</td></tr>
+              <tr><td>\(|C_\infty(z)|\)</td><td>\(|1 - z^2|^{-1}\)</td><td>1.060296</td></tr>
+              <tr><td>\(\lambda_+ / \lambda_-\)</td><td>\((K_\infty \pm |C_\infty|)/2\)</td><td>1.395949 / 0.335653</td></tr>
+              <tr><td>Anisotropy \(\mathcal{A}_\infty\)</td><td>\((1 - r^2)/|1 - z^2|\)</td><td><strong>61.23%</strong></td></tr>
+              <tr><td>Principal axis angle</td><td>\(\tfrac12 \arg C_\infty(z)\)</td><td><strong>12.45°</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">Also formalized: tail-extension root-shift linearization <code>littlewood_tail_shift_decomp</code> connecting \(P_{N+m}(\alpha+h)\) to \(P_N'(\alpha)h\).</p>
+      </div>
+      <div class="er-lab-card">
+        <h3>Honest SSZ Classification &amp; Verification Receipt</h3>
+        <p><span class="v56-pill warn er-pill-nowrap">STRUCTURAL_ANALOGY</span> Emergent directional anisotropy from isotropic scalar energy illustrates how discrete complex phase recursion generates principal axes without an input metric — it does <strong>not</strong> derive a physical spacetime metric and does <strong>not</strong> touch <code>CollectiveEnergyBudget</code> or standalone Casu–Casu RH.</p>
+        <p class="er-caption">Dual-Nanoda replay (<code>N1=4.92s</code>, <code>N2=5.25s</code>): byte-identical stdout (<code>13,905</code> B, <code>sha256=5131f1cb…</code>), <code>allowOpaque=true</code> <code>19,877</code> constants, <code>BAD=0</code>.<br>Artifacts: <a href="data/casu-casu-energy-addendum/LittlewoodSpectralGeometry.lean"><code>LittlewoodSpectralGeometry.lean</code></a> · <a href="data/casu-casu-energy-addendum/LITTLEWOOD_SPECTRAL_GEOMETRY_NANODA_REPORT.json"><code>LITTLEWOOD_SPECTRAL_GEOMETRY_NANODA_REPORT.json</code></a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="er-green-scale" class="v56-card">
+    <h2>11. Prime-Tensor Green Operator, Scale Decomposition &amp; Farey Energy Divergence</h2>
+    <p class="rh-section-lead">Three companion extension modules importing <code>Mathlib</code> + <a href="#er-sawtooth-gram"><code>SawtoothFareyGram</code></a> — <strong>39 Dual-Nanoda theorems</strong> across <code>60,759</code> audited constants (<code>BAD=0</code>; <strong>Lino Casu &amp; Carmen Casu</strong>; AI = formalization assistance only).</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">PrimeTensorGreenOperator · 11 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">FareyScaleDecomposition · 17 Thms</span>
+      <span class="v56-pill ok er-pill-nowrap">FareyCriticalEnergyDivergence · 11 Thms</span>
+    </div>
+    <div class="er-basel-steps">
+      <article class="er-lab-card">
+        <h3>11a. KMS Prime-Exponent Factorization &amp; Local Tridiagonal Inverse</h3>
+        <p>The sawtooth Gram kernel decomposes multiplicatively over primes: \[12\,G(d,e) = \frac{\gcd(d,e)^2}{de} = \prod_{p\in S} p^{-|v_p(d) - v_p(e)|}.\] On each prime exponent line \(R_n(r)_{i,j} = r^{|i-j|}\) (\(n\ge 1, r^2\ne 1\)), the exact two-sided inverse \(T_n(r) = R_n(r)^{-1}\) is strictly <strong>tridiagonal</strong> (explicit \(4\times 4\) theorem <code>kmsInvMatrix_four_eq</code>), and the Kronecker product of local inverses exactly inverts full finite prime-exponent grids \(\prod_{p\in S}\{0,\dots,m_p\}\).</p>
+        <p class="er-caption"><strong>Cutoff warning:</strong> This exact tensor inverse must <em>not</em> be naively truncated to invert the coupled natural cutoff \(d, e \le b\).</p>
+      </article>
+      <article class="er-lab-card">
+        <h3>11b. Exact Scale Decomposition &amp; Stage-1 Ground Energy</h3>
+        <p>Setting \(f(n) = \sum_{r\mid n}\mu(n/r)/r = \tfrac1n\prod_{p\mid n}(1-p)\) (uniformly \(|f(n)|\le 1\)) and \(C_j = \sum_{j/2 &lt; n \le j} f(n)\) gives \(B_k = C_{\lfloor 2h/k\rfloor}\) and the exact rearrangement \[E(h) = \int_0^1 D_{2h}(u)^2\,du = \frac{1}{12}\sum_{j=1}^{2h} C_j^2 \sum_{\frac{2h}{j+1} &lt; k \le \frac{2h}{j}} \frac{J_2(k)}{k^2}.\] Since \(C_1 = 1\) and \(\bigl|\sum_{k=1}^N J_2(k)/k^2 - N/\zeta(3)\bigr|\le 3\), the Stage-1 ground energy satisfies \[|E_1(h) - h/(12\zeta(3))| \le 1, \qquad \frac{1}{12\zeta(3)} \approx 0.0693256.\]</p>
+      </article>
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>Normalized Farey Energy \(E(h)/h\) vs. Stage-1 Share</h3>
+        <svg class="er-svg er-basel-svg" viewBox="0 0 620 206" role="img" aria-label="Stacked horizontal bars comparing exact Stage-1 ground energy E1(h)/h against total normalized Farey energy E(h)/h for h=100 to h=1,000,000: 0.1948, 0.1770, 0.1850, 0.1818, and 0.1978.">
+          <text class="er-basel-title" x="14" y="20">E(h)/h = Stage-1 (blue) + Higher Scales (green) · Scale: 0 to 0.25</text>
+          <text class="er-basel-label" x="14" y="48">h = 100</text>
+          <rect class="er-basel-bar-bg" x="106" y="34" width="360" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="106" y="34" width="99.9" height="18" rx="3"/>
+          <rect class="er-basel-bar-tail" x="205.9" y="34" width="180.6" height="18" rx="3"/>
+          <text class="er-basel-val" x="476" y="48">0.1948 (35.6%)</text>
+          <text class="er-basel-label" x="14" y="78">h = 1,000</text>
+          <rect class="er-basel-bar-bg" x="106" y="64" width="360" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="106" y="64" width="99.8" height="18" rx="3"/>
+          <rect class="er-basel-bar-tail" x="205.8" y="64" width="155.1" height="18" rx="3"/>
+          <text class="er-basel-val" x="476" y="78">0.1770 (39.2%)</text>
+          <text class="er-basel-label" x="14" y="108">h = 10,000</text>
+          <rect class="er-basel-bar-bg" x="106" y="94" width="360" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="106" y="94" width="99.8" height="18" rx="3"/>
+          <rect class="er-basel-bar-tail" x="205.8" y="94" width="166.6" height="18" rx="3"/>
+          <text class="er-basel-val" x="476" y="108">0.1850 (37.5%)</text>
+          <text class="er-basel-label" x="14" y="138">h = 100,000</text>
+          <rect class="er-basel-bar-bg" x="106" y="124" width="360" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="106" y="124" width="99.8" height="18" rx="3"/>
+          <rect class="er-basel-bar-tail" x="205.8" y="124" width="162.0" height="18" rx="3"/>
+          <text class="er-basel-val" x="476" y="138">0.1818 (38.1%)</text>
+          <text class="er-basel-label" x="14" y="168">h = 1,000,000</text>
+          <rect class="er-basel-bar-bg" x="106" y="154" width="360" height="18" rx="4"/>
+          <rect class="er-basel-bar-main" x="106" y="154" width="99.8" height="18" rx="3"/>
+          <rect class="er-basel-bar-tail" x="205.8" y="154" width="185.1" height="18" rx="3"/>
+          <text class="er-basel-val" x="476" y="168">0.1978 (35.0%)</text>
+          <text class="er-basel-label" x="106" y="194">Analytical Stage-1 limit: 1/(12 ζ(3)) = 0.0693256 (blue edge)</text>
+        </svg>
+        <p class="er-caption">Recomputed in Python (floating point, no fits); direct \(B_k\) vs. scale-decomposition match confirmed to \(\le 10^{-11}\) for \(h \le 10{,}000\).</p>
+      </div>
+      <div class="er-lab-card">
+        <h3>Slow Partial-Sum Growth (Liminf Lower Bound)</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-sfg-table">
+            <thead><tr><th>Cutoff \(J\)</th><th>\(E(h)/h\) at \(h=J\)</th><th>\(\frac{1}{6\zeta(3)}\sum_{j=1}^J \frac{C_j^2}{j(j+1)}\)</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>—</td><td>0.069326</td></tr>
+              <tr><td>10</td><td>—</td><td>0.126726</td></tr>
+              <tr><td>100</td><td>0.194801</td><td>0.156686</td></tr>
+              <tr><td>1,000</td><td>0.177033</td><td>0.167506</td></tr>
+              <tr><td>10,000</td><td>0.184972</td><td>0.176694</td></tr>
+              <tr><td>100,000</td><td>0.181802</td><td>0.185241</td></tr>
+              <tr><td>1,000,000</td><td>0.197846</td><td>0.193591</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">The apparent plateau near \(0.18\text{–}0.20\) is deceptive: the partial sums must diverge to \(+\infty\) as \(J \to \infty\).</p>
+      </div>
+    </div>
+    <div class="v56-alert warn rh-mt-md">
+      <strong>11c. Critical-Line Mellin Obstruction (<code>FareyCriticalEnergyDivergence.lean</code>):</strong> For \(\operatorname{Re} s &gt; 1\), \[\int_1^\infty C(x)\,x^{-s-1}\,dx = \frac{1-2^{-s}}{s}\frac{\zeta(s+1)}{\zeta(s)}.\] If \(I = \int_1^\infty C(x)^2/x^2\,dx\) were finite, sharp Cauchy–Schwarz would yield a holomorphic continuation on \(\operatorname{Re} s &gt; \tfrac12,\, s\ne 1\) bounded by \(\sqrt I / \sqrt{2\operatorname{Re} s - 1}\), contradicting the pole of \(1/\zeta(s)\) at any critical zero! Hence \(\sum_j C_j^2/(j(j+1)) = \infty\) and \[\lim_{h\to\infty}\frac{E(h)}{h} = +\infty.\]
+      <strong>Explicit parameter &amp; boundary:</strong> Because Mathlib <code>56a00585</code> does not include a standalone proof that a nontrivial zero exists, the divergence theorems take <code>hzero : ∃ ρ : ℂ, 0 &lt; ρ.re ∧ ρ.re &lt; 1 ∧ riemannZeta ρ = 0</code> explicitly as a theorem parameter (using Mathlib’s functional equation <code>riemannZeta_one_sub</code>; zero axioms added). This refutes a linear bound \(E(h) = O(h)\), <strong>not</strong> the RH-scale bound \(E(h) = O_\varepsilon(h^{1+\varepsilon})\); local KMS stability does not imply global energy boundedness. <code>CollectiveEnergyBudget</code> and standalone Casu–Casu RH remain <strong>STRICTLY OPEN</strong>.
+    </div>
+    <p class="er-caption">Dual-Nanoda replay (<code>N1=38.81s</code>, <code>N2=38.33s</code>): byte-identical stdout (<code>18,988</code> B, <code>sha256=6b061c32…</code>), <code>allowOpaque=true</code> <code>60,759</code> constants, <code>BAD=0</code>. Artifacts: <a href="data/casu-casu-energy-addendum/PrimeTensorGreenOperator.lean"><code>PrimeTensorGreenOperator.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyScaleDecomposition.lean"><code>FareyScaleDecomposition.lean</code></a> · <a href="data/casu-casu-energy-addendum/FareyCriticalEnergyDivergence.lean"><code>FareyCriticalEnergyDivergence.lean</code></a> · <a href="data/casu-casu-energy-addendum/FAREY_GREEN_SCALE_NANODA_REPORT.json"><code>FAREY_GREEN_SCALE_NANODA_REPORT.json</code></a>.</p>
+  </section>
+
   <section id="er-provenance" class="v56-card">
-    <h2>10. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
+    <h2>12. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
     <div class="er-link-grid">
       <a class="button" href="rh-casu-casu.html">Casu–Casu PTATG →</a>
       <a class="button" href="ptatg-unified-closure.html">PTATG Unified Closure →</a>
@@ -418,7 +545,9 @@
       <a href="data/casu-casu-energy-addendum/ADDENDUM_EXT_NANODA_REPORT.json"><code>ADDENDUM_EXT_NANODA_REPORT.json</code> (2/28)</a> ·
       <a href="data/casu-casu-energy-addendum/BASEL_NANODA_REPORT.json"><code>BASEL_NANODA_REPORT.json</code> (1/14, standalone)</a> ·
       <a href="data/casu-casu-energy-addendum/SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json"><code>SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json</code> (1/26, companion)</a> ·
-      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (7/7 corpora)</a> ·
+      <a href="data/casu-casu-energy-addendum/LITTLEWOOD_SPECTRAL_GEOMETRY_NANODA_REPORT.json"><code>LITTLEWOOD_SPECTRAL_GEOMETRY_NANODA_REPORT.json</code> (1/34, standalone)</a> ·
+      <a href="data/casu-casu-energy-addendum/FAREY_GREEN_SCALE_NANODA_REPORT.json"><code>FAREY_GREEN_SCALE_NANODA_REPORT.json</code> (3/39, companion)</a> ·
+      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (9/9 corpora)</a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_COMPILE_AUDIT.txt"><code>ADDENDUM_COMPILE_AUDIT.txt</code></a> ·
       <a href="data/casu-casu-energy-addendum/PR2_CONSOLIDATED_SPEC.md"><code>PR2_CONSOLIDATED_SPEC.md</code></a> ·
       <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> ·

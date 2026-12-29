@@ -1,0 +1,45 @@
+{
+  "id": "tilt-47b2fe4854",
+  "fullName": "PTATG.ScaleTransfer.tilt",
+  "sourceCommit": "6dfe39c01b08d97531d2f4b24d8affe816dc3042",
+  "sourceHash": "47c278a3d2f3a5d4",
+  "fullSourceSha256": "47c278a3d2f3a5d418f1d42b74712cc1183fa9a1059e85065c06478d1f7f9ff0",
+  "detailPage": {
+    "path": "proofs/transfer-tilt-47b2fe4854.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/transfer-tilt-47b2fe4854.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/transfer-tilt-47b2fe4854.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Ein Gewichtswechsel verändert sowohl die arithmetischen Koeffizienten als auch das Fenster. Bei gleichem Grundfenster bleibt für jeden Summanden derselbe Faktor exp(−dx). Er lässt sich vor die endliche Summe ziehen. Für das Quadrat des Betrags wird daraus exp(−2dx).",
+  "derivation": [
+    "Fasse die beiden Exponentialfunktionen links zusammen. Ihr gemeinsamer Exponent ist −(s+d)t − (1−s−d)(t−x).",
+    "Ziehe den ursprünglichen Exponenten −st − (1−s)(t−x) ab. Die Differenz lautet −dt + d(t−x) = −dx. Die Beiträge mit t heben sich auf.",
+    "Zerlege die Exponentialfunktion der Summe wieder in ein Produkt. Der Zusatzfaktor exp(−dx) hängt bei festem d nur von x ab. Diese Umformung gilt auch bei x = 0, wo beide Gewichte denselben Produktwert liefern."
+  ],
+  "scopeNote": "Die Identität ist punktweise. Für d > 0 wirkt der Faktor bei x > 0 dämpfend, bei x < 0 verstärkend. Eine von der Summationsgrenze unabhängige Integralschranke erfordert zusätzliche Kontrolle über den Träger und die Energie.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "s, d, t und x sind reell. In der Anwendung bezeichnet s das Ausgangsgewicht, d seine Änderung, t = log n den Ort eines Summanden und x die logarithmische Skala. Das Grundfenster W(t−x) bleibt unverändert. Die Identität ist punktweise. Für d > 0 wirkt der Faktor bei x > 0 dämpfend, bei x < 0 verstärkend. Eine von der Summationsgrenze unabhängige Integralschranke erfordert zusätzliche Kontrolle über den Träger und die Energie.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/transfer-tilt-47b2fe4854.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-29T14:16:36.682401+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/transfer-tilt-47b2fe4854.md",
+    "goldSet": "data/proof-atlas/review/transfer-tilt-47b2fe4854.csv"
+  }
+}

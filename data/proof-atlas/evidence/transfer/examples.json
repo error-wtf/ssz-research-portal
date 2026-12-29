@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-29T14:16:36.985376+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "ScaleTransfer.lean": "47c278a3d2f3a5d418f1d42b74712cc1183fa9a1059e85065c06478d1f7f9ff0"
+  },
+  "scriptSha256": "de0048c33ee62f5feb0edf54009ac9ce10d1495a51f608f7388c4c22ea5c4d5f",
+  "inputs": {
+    "signed": [
+      "-2",
+      "-1",
+      "0",
+      "1/4",
+      "1/2",
+      "1",
+      "2"
+    ],
+    "ratios": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4",
+      "999/1000"
+    ],
+    "lengths": [
+      0,
+      1,
+      2,
+      3,
+      10,
+      64
+    ],
+    "decimalPrecision": 60,
+    "scaledTolerance": "1E-55",
+    "barrierMultipliers": [
+      1,
+      2,
+      4,
+      9
+    ],
+    "shellProfiles": [
+      "saturated",
+      "alternating sign",
+      "half"
+    ]
+  },
+  "results": {
+    "tilt": {
+      "kind": "theorem",
+      "module": "ScaleTransfer",
+      "checks": 4803,
+      "maxScaledError": 9.957413673572788e-60,
+      "failures": []
+    },
+    "localized_step": {
+      "kind": "theorem",
+      "module": "ScaleTransfer",
+      "checks": 346,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "shell_transfer": {
+      "kind": "theorem",
+      "module": "ScaleTransfer",
+      "checks": 361,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "log_barrier": {
+      "kind": "theorem",
+      "module": "ScaleTransfer",
+      "checks": 48,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "tilt: wrong sign of x at s=1/2,d=1/4,t=x=1": true,
+    "localized_step: dropping the cross term at a=b=1,r=1/2": true,
+    "shell_transfer: r=1 invalidates a cutoff-independent estimate for E=1": true,
+    "shell_transfer: C=1,r=1/2,E(0)=3 violates the envelope and the bound": true,
+    "log_barrier: a=1,x=1 below threshold reverses the inequality": true
+  },
+  "scope": "Exact rational and finite decimal samples only. No verification of the unproved critical subpower estimate or RH."
+}

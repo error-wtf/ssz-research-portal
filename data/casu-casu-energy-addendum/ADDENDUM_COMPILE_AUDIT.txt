@@ -82,3 +82,24 @@ OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH re
   N1: exit=0 elapsed=30.69s maxrss=363760KiB stdout_sha256=70796f9ade71475c06b0440eb25a1138b038943394feeeae4b6cc1ffce578d45 (5278 bytes)
   N2: exit=0 elapsed=30.59s maxrss=366780KiB stdout_sha256=70796f9ade71475c06b0440eb25a1138b038943394feeeae4b6cc1ffce578d45 (5278 bytes)
   diff -u N1 N2: EMPTY (byte-identical)
+
+## 9. Companion Bridge Module: SawtoothFareyGram.lean + Full allowOpaque=true Re-Audit
+- Status: UNCONDITIONAL_STRUCTURE (imports Mathlib + BaselSpectralEnergy + FareyRamanujan; 0 Hybrid, 0 RH, 0 riemannZeta_two, 0 Bernoulli)
+- Human research authors: Lino Casu & Carmen Casu (LicenseRef-ACSL-1.4); AI = formalization & verification assistance only
+- SawtoothFareyGram.lean: lean -DwarningAsError=true EXIT=0
+- grep sorry/admit/axiom/native_decide/unsafe/implemented_by/extern: 0 code tokens (only docstring line 10)
+- SFG_AUDIT_FULL allowOpaque=true targets=26 missing=0 visited=43568 noneCnt=0 axioms=[Classical.choice, Quot.sound, propext] extra=[] forbiddenHits=[] BAD=0
+- LEANCHECKER SawtoothFareyGram: PASS (exit=0)
+- sawtooth_farey_gram.export (26 theorems, 259256496 bytes, sha256=e69e6c799f2ca1368e28a11dafa4db0e1d50784d25f74eb79cb6715406fa0917, kept off Git)
+  export: exit=0 elapsed=12.12s maxrss=6873724KiB
+  N1: exit=0 elapsed=17.57s maxrss=289472KiB stdout_sha256=523dcdacca0391ea916a69b7da7c4113cdfe9ee5cfe9450e6ea9992f882020e5 (11804 bytes)
+  N2: exit=0 elapsed=17.17s maxrss=291760KiB stdout_sha256=523dcdacca0391ea916a69b7da7c4113cdfe9ee5cfe9450e6ea9992f882020e5 (11804 bytes)
+  diff -u N1 N2: EMPTY (byte-identical)
+- Full allowOpaque=true re-audit across all earlier corpora (ALLOW_OPAQUE_TRANSITIVE_AUDIT.json):
+  energy_uncond_76: targets=76 visited=55002 noneCnt=0 BAD=0
+  energy_cond_13: targets=13 missingBudget=0 visited=61124 noneCnt=0 BAD=0
+  energy_ext_28: targets=28 visited=43800 noneCnt=0 BAD=0
+  basel_spectral_energy_14: targets=14 visited=54123 noneCnt=0 zetaRelated=[riemannZeta] BAD=0
+  sawtooth_farey_gram_26: targets=26 visited=43568 noneCnt=0 BAD=0
+  hybrid_direct_closure: targets=1 visited=208162 noneCnt=0 BAD=0
+  hybrid_producer_5: targets=5 visited=208144 noneCnt=0 BAD=0

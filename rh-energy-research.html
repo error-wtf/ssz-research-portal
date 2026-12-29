@@ -9,7 +9,7 @@
   <title>Casu–Casu Arithmetic Energy Research — Gram, Dyadic, Endpoint Budget &amp; Farey–Ramanujan | SSZ</title>
   <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
   <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.5">
-  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.2">
+  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.3">
   <script defer src="assets/js/site.js?v=20261228.1"></script>
   <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
   <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
@@ -58,7 +58,8 @@
     <a href="#er-numerics">6. Reproducible Numerics</a>
     <a href="#er-ssz">7. SSZ Back-Transfer</a>
     <a href="#er-basel">8. Sven’s Equation (Basel)</a>
-    <a href="#er-provenance">9. Provenance &amp; Links</a>
+    <a href="#er-sawtooth-gram">9. Sawtooth–Farey–Jordan Gram</a>
+    <a href="#er-provenance">10. Provenance &amp; Links</a>
   </nav>
 
   <div class="v56-alert warn">
@@ -323,8 +324,79 @@
     </div>
   </section>
 
+  <section id="er-sawtooth-gram" class="v56-card">
+    <h2>9. Sawtooth–Farey–Jordan Gram Operator (B1 Factorization)</h2>
+    <p class="rh-section-lead">Companion module <a href="data/casu-casu-energy-addendum/SawtoothFareyGram.lean"><code>SawtoothFareyGram.lean</code></a> directly connects <a href="#er-basel"><code>BaselSpectralEnergy</code></a> to <a href="#er-farey-ramanujan"><code>FareyRamanujan</code></a> without code duplication, Hybrid imports, <code>riemannZeta_two</code>, or Bernoulli prerequisites (<strong>Carmen Casu &amp; Lino Philipp Casu</strong>; AI = formalization assistance only).</p>
+    <div class="v56-badges">
+      <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 26 Dual-Nanoda Thms</span>
+      <span class="v56-pill info er-pill-nowrap">Imports BaselSpectralEnergy + FareyRamanujan</span>
+      <span class="v56-pill ok er-pill-nowrap">allowOpaque Re-Audit · All 7 Corpora BAD=0</span>
+    </div>
+    <div class="er-basel-steps">
+      <article class="er-lab-card">
+        <h3>Scaled Sawtooth Gram &amp; Möbius–Farey Identity</h3>
+        <p>Extend \(\psi(x) = \{x\} - \tfrac12\) periodically to \(\mathbb{R}\). From the Fourier coefficients of <code>BaselSpectralEnergy</code>, frequency matching \(kd=\ell e\) yields, for \(d,e\ge1\), \[\int_0^1 \psi(dx)\psi(ex)\,dx = \frac{\gcd(d,e)^2}{12de},\] e.g. \(\langle\psi(2x),\psi(3x)\rangle = \tfrac{1}{72}\) (<code>sawtooth_gram_two_three</code>). With \(A_d = M(\lfloor b/d\rfloor) - M(\lfloor h/d\rfloor)\), we have \(\sum_{d=1}^b A_d = 0\) and \[D_b(u) = -\sum_{d=1}^b A_d\,\psi(du),\qquad \int_0^1 D_b(u)^2\,du = \frac{1}{12}\sum_{d,e\le b} A_d A_e \frac{\gcd(d,e)^2}{de}.\]</p>
+      </article>
+      <article class="er-lab-card">
+        <h3>Jordan Totient B1 Factorization &amp; Conditioning</h3>
+        <p>With \(J_2(k) = \sum_{d\mid k}\mu(k/d)d^2 = k^2\prod_{p\mid k}(1-p^{-2})\) and anti-circular lower bound \(6/\pi^2 \le \prod_{p\mid k}(1-p^{-2})\) (<code>jordanTotient2_lower_bound</code>), \(\gcd(d,e)^2 = \sum_{k\mid d,\,k\mid e} J_2(k)\) produces the positive-square B1 factorization \[\int_0^1 D_b(u)^2\,du = \frac{1}{12}\sum_{k=1}^b J_2(k)\left(\sum_{\substack{d\le b\\k\mid d}}\frac{A_d}{d}\right)^2 \ge 0.\] Schur bounds with \(\mathcal{H}_b = \sum_{n=1}^b \tfrac1n\) yield \[\frac{\sum_{d\le b} A_d^2}{2\pi^2\mathcal{H}_b^2} \le \int_0^1 D_b(u)^2\,du \le \frac{\mathcal{H}_b^2}{12}\sum_{d\le b} A_d^2,\] so the change of coordinates cannot create spurious power savings on its own.</p>
+      </article>
+    </div>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>Two Positive Arithmetic Energy Operators</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table">
+            <thead><tr><th>Property</th><th>Mertens Tail Energy</th><th>Farey Sawtooth Energy</th></tr></thead>
+            <tbody>
+              <tr><td>Gram Kernel</td><td>\(1/\max(n,m)^2\)</td><td>\(\gcd(d,e)^2/(12de)\)</td></tr>
+              <tr><td>Structure</td><td>Additive prefix sums</td><td>Multiplicative divisor sums</td></tr>
+              <tr><td>Coupling</td><td>Ordered dyadic shells</td><td>Prime-factor / Jordan \(J_2\)</td></tr>
+              <tr><td>Lean Status</td><td><code>UNCONDITIONAL_STRUCTURE</code></td><td><code>UNCONDITIONAL_STRUCTURE</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">Both operators are positive semidefinite without RH or Hybrid inputs; neither resolves <code>CollectiveEnergyBudget</code> or \(S_X \le C_\varepsilon X^{-1/2+\varepsilon}\).</p>
+      </div>
+      <div class="er-lab-card">
+        <h3>Exact Rational Cross-Checks (<code>Fraction</code>)</h3>
+        <div class="v56-table-wrap">
+          <table class="v56-table er-sfg-table">
+            <thead><tr><th>\(h\)</th><th>\(b\)</th><th>Lower Bound</th><th>Exact Energy</th><th>Upper Bound</th></tr></thead>
+            <tbody>
+              <tr><td>2</td><td>4</td><td>0.046689</td><td>0.222222</td><td>1.446759</td></tr>
+              <tr><td>5</td><td>10</td><td>0.094485</td><td>0.672884</td><td>11.438473</td></tr>
+              <tr><td>10</td><td>20</td><td>0.109589</td><td>1.603744</td><td>30.202038</td></tr>
+              <tr><td>25</td><td>50</td><td>0.165174</td><td>3.789332</td><td>111.335668</td></tr>
+              <tr><td>50</td><td>100</td><td>0.286166</td><td>8.331142</td><td>340.845883</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="er-caption">Gram quadratic form and Jordan positive-square sum match identically as exact rationals on all 5 shells; Dual-Nanoda stdout <code>sha256=523dcdac…</code> (<code>11,804</code> B, <code>N1=17.57s</code>, <code>N2=17.17s</code>).</p>
+      </div>
+    </div>
+    <div class="er-lab-card rh-mt-md">
+      <h3>Unified <code>allowOpaque=true</code> Transitive Axiom Audit (All 7 Corpora)</h3>
+      <div class="v56-table-wrap">
+        <table class="v56-table er-sfg-table">
+          <thead><tr><th>Corpus</th><th>Scope</th><th>Targets</th><th>Visited Constants</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>energy_uncond_76</code></td><td>Energy Addendum (uncond.)</td><td>76</td><td>55,002</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>energy_cond_13</code></td><td>EnergyToA11 (cond. transfer)</td><td>13</td><td>61,124</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>energy_ext_28</code></td><td>Endpoint + Farey extension</td><td>28</td><td>43,800</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>basel_spectral_energy_14</code></td><td>Basel–Parseval (anti-circ.)</td><td>14</td><td>54,123</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>sawtooth_farey_gram_26</code></td><td>Sawtooth–Farey–Jordan</td><td>26</td><td>43,568</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>hybrid_direct_closure</code></td><td>Frozen Hybrid v1.0 closure</td><td>1</td><td>208,162</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+            <tr><td><code>hybrid_producer_5</code></td><td>Frozen Hybrid v1.0 producer</td><td>5</td><td>208,144</td><td><code>noneCnt=0 · BAD=0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="er-caption">Every corpus restricts axioms strictly to <code>[Classical.choice, Quot.sound, propext]</code> with <code>extra=[]</code> and <code>forbiddenHits=[]</code>. Artifacts: <a href="data/casu-casu-energy-addendum/SawtoothFareyGram.lean"><code>SawtoothFareyGram.lean</code></a> · <a href="data/casu-casu-energy-addendum/SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json"><code>SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json</code></a> · <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code></a>.</p>
+    </div>
+  </section>
+
   <section id="er-provenance" class="v56-card">
-    <h2>9. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
+    <h2>10. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
     <div class="er-link-grid">
       <a class="button" href="rh-casu-casu.html">Casu–Casu PTATG →</a>
       <a class="button" href="ptatg-unified-closure.html">PTATG Unified Closure →</a>
@@ -345,6 +417,8 @@
       <a href="data/casu-casu-energy-addendum/ADDENDUM_NANODA_REPORT.json"><code>ADDENDUM_NANODA_REPORT.json</code> (8/89)</a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_EXT_NANODA_REPORT.json"><code>ADDENDUM_EXT_NANODA_REPORT.json</code> (2/28)</a> ·
       <a href="data/casu-casu-energy-addendum/BASEL_NANODA_REPORT.json"><code>BASEL_NANODA_REPORT.json</code> (1/14, standalone)</a> ·
+      <a href="data/casu-casu-energy-addendum/SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json"><code>SAWTOOTH_FAREY_GRAM_NANODA_REPORT.json</code> (1/26, companion)</a> ·
+      <a href="data/casu-casu-energy-addendum/ALLOW_OPAQUE_TRANSITIVE_AUDIT.json"><code>ALLOW_OPAQUE_TRANSITIVE_AUDIT.json</code> (7/7 corpora)</a> ·
       <a href="data/casu-casu-energy-addendum/ADDENDUM_COMPILE_AUDIT.txt"><code>ADDENDUM_COMPILE_AUDIT.txt</code></a> ·
       <a href="data/casu-casu-energy-addendum/PR2_CONSOLIDATED_SPEC.md"><code>PR2_CONSOLIDATED_SPEC.md</code></a> ·
       <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> ·

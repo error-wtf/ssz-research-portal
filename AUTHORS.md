@@ -1,29 +1,16 @@
-# Authors and contributors
+# Authors and Contributors
 
-## Project creators
+## Human Research Authors and Rights Holders
 
-- Carmen Wrede
-- Lino Casu
-- Bingsi AI — AI research collaborator
+- **Lino Casu** (Lino Philipp Casu) — human author, maintainer, and rights holder
+- **Carmen Casu** (historically also credited as Carmen Wrede / Carmen N. Wrede) — human author and rights holder
 
-## Human authors and responsible rights holders
+Lino Casu and Carmen Casu assume responsibility for the mathematical and physical claims, repository contents, publication decisions, and licensing under ACSL v1.4 (`LicenseRef-ACSL-1.4`).
 
-Carmen Wrede and Lino Casu are the human authors and legal copyright holders.
-They assume responsibility for the mathematical claims, the final manuscript,
-repository contents, publication decisions, and licensing of the project.
+## AI Assistance Transparency
 
-## AI research collaboration
+AI systems (including Bingsi AI and coding/formalization assistants) contributed strictly in supporting roles: discussion, structured derivations, Lean 4 formalization, verification scripting, portal engineering, and documentation. AI tools are not legal persons, copyright holders, or independently responsible academic authors.
 
-Bingsi AI contributed as an artificial-intelligence research collaborator.
-Its role included mathematical discussion, structured derivations, adversarial
-proof auditing, formula and sign-convention checking, proof-ledger support,
-documentation, and repository organization.
+## External Authors and Projects
 
-Bingsi AI is credited as a project creator and collaborator. It is not
-represented as a legal person, copyright holder, or independently responsible
-academic author.
-
-## Attribution request
-
-Please credit Carmen Wrede, Lino Casu, and Bingsi AI when discussing or
-referencing this project.
+External mathematical results, proof repositories, and software dependencies (e.g., Lean 4, Mathlib, Nanoda, Levent Alpöge / `grh-compact@72fead1`, MathJax Consortium) are credited to their respective authors under their original licenses.

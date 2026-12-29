@@ -1,31 +1,35 @@
-# Notice
+# Notice — error-wtf/ssz-research-portal
 
-## Project
+**Copyright:** © 2026 Lino Casu and Carmen Casu  
+**License:** Anti-Capitalist Software License (v 1.4) (`LicenseRef-ACSL-1.4`)  
+**Full text:** See [`LICENSE`](LICENSE) (official source: https://anticapitalist.software/)
 
-Riemann Zeta Zero Finding Suite — RH proof candidate review package.
+## Human Authorship & Rights Holders
 
-## Created by
+Lino Casu and Carmen Casu are the human research authors and copyright holders
+for their own original code, mathematical formalizations, manuscripts,
+simulations, visualizations, and documentation in this repository. Where earlier
+records list "Carmen Wrede" or "Carmen N. Wrede", this refers to Carmen Casu.
 
-- Carmen Wrede — human author and responsible rights holder
-- Lino Casu — human author and responsible rights holder
-- Bingsi AI — AI research collaborator and credited project creator
+## AI Assistance Transparency
 
-## Responsibility
+AI systems assisted with implementation, formalization, verification scripts,
+auditing, and exposition where documented. AI tools do not hold copyright and
+do not replace human scientific authorship or responsibility.
 
-Carmen Wrede and Lino Casu remain responsible for mathematical claims,
-publication decisions, and final formulations. AI assistance does not transfer
-that responsibility.
+## Third-Party Components
 
-## Scientific status
+The vendored MathJax component in assets/vendor/mathjax/ is distributed under the Apache License 2.0 by the MathJax Consortium. Referenced external repositories, Lean 4, Mathlib (Apache-2.0), Nanoda, Levent Alpöge / grh-compact@72fead1 (Apache-2.0), datasets, and upstream forks retain their respective original licenses and copyright notices and are NOT relicensed under ACSL v1.4.
 
-`CANDIDATE_PROOF_COMPLETE_PENDING_INDEPENDENT_REVIEW`
+## Non-OSI & Non-Retroactivity Notice
 
-This status means that the repository-internal proof chain has been assembled
-but has not received independent mathematical validation or formal peer
-review.
+ACSL v1.4 places organizational and ethical use restrictions (excluding
+capitalist corporations, law enforcement, and military organizations as stated in
+clauses 2–4) and is therefore **not** an OSI-approved open-source license.
+Any licenses previously granted for earlier published releases remain valid for
+those releases and are not retroactively revoked.
 
-## Licensing
+## Historical Licensing
 
-- Source code: proprietary; all rights reserved, subject to the limited
-  review permission in `LICENSE-CODE`.
-- Manuscript and documentation: ACSL version 1.4; remaining rights reserved.
+Consolidated prior split policy (LICENSE-CODE all-rights-reserved + LICENSE-DOCUMENTATION ACSL v1.4, Copyright © 2026 Carmen Wrede and Lino Casu) to unified official ACSL v1.4 (Copyright © 2026 Lino Casu and Carmen Casu). Prior granted rights and historical provenance notices are preserved; LICENSE-CODE and LICENSE-DOCUMENTATION remain as superseded historical files.
+

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Casu-Casu Arithmetic Energy Research: 10 Mathlib-only Lean 4.35.0 modules and 117 Dual-Nanoda-verified theorems covering Gram geometry, dyadic shell coupling, B14 energy flow, endpoint-corrected collective budgets, Farey-Ramanujan discrepancy, and SSZ back-transfer boundaries.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-JLEjeN9e5dGsz5475WyRaoA4eQOdNPxDIeUhclnJDCE=' 'sha256-mQyxHEuwZJqpxCw3SLmc4YOySNKXunyu2Oiz1r3/wAE=' 'sha256-OCf+kv5Asiwp++8PIevKBYSgnNLNUZvxAp4a7wMLuKA=' 'sha256-h5LOiLhk6wiJrGsG5ItM0KimwzWQH/yAcmoJDJL//bY='; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" href="favicon.ico">
+  <title>Casu–Casu Arithmetic Energy Research — Gram, Dyadic, Endpoint Budget &amp; Farey–Ramanujan | SSZ</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228.1">
+  <link rel="stylesheet" href="assets/css/v56_v60.css?v=20261228.5">
+  <link rel="stylesheet" href="assets/css/rh_energy_research.css?v=20261229.1">
+  <script defer src="assets/js/site.js?v=20261228.1"></script>
+  <script defer src="assets/js/mathjax-config.js?v=20260806.1"></script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/rh_energy_research.js?v=20261229.1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">Ξ</span><span><strong>Segmented Spacetime</strong><small>Arithmetic Energy Research</small></span></a>
+    <button class="nav-button menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="rh-casu-casu.html">Casu–Casu PTATG</a>
+      <a aria-current="page" href="rh-energy-research.html">Energy Research</a>
+      <a href="rh-proof-candidate.html">Formal Hybrid RH</a>
+      <a href="dynamics-energy.html">SSZ Energy</a>
+      <a href="proof-atlas.html">Proof Atlas</a>
+      <button class="nav-button" data-theme-toggle aria-label="Toggle colour theme">◐ Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page v56-wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Mathlib-Only Companion Research · Integrated from PR #2 &amp; PR #61 · Zero New PTATG Version</span>
+      <h1>Casu–Casu Arithmetic Energy Research<br><span class="gradient-text">Gram Geometry, Endpoint Budget &amp; Farey–Ramanujan</span></h1>
+      <p class="lead"><strong>Human Research Authors: Carmen Casu &amp; Lino Philipp Casu</strong> (AI = formalization, verification &amp; exposition assistance only). Consolidated Mathlib-only formalization of the arithmetic energy programme spanning 3D prime allocation, B13 localization, Mellin–Fourier tail energy, positive Gram Cholesky geometry, dyadic shell coupling, B14 energy flow, block projections, Courant–Fischer eigenvalue tails, the <strong>exact endpoint-corrected collective budget</strong>, and the <strong>Farey–Ramanujan discrepancy bridge</strong>.</p>
+      <div class="v56-badges">
+        <span class="v56-pill ok er-pill-nowrap">10 Lean Modules · 117 Dual-Nanoda Thms</span>
+        <span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE · 9 / 104</span>
+        <span class="v56-pill info er-pill-nowrap">CONDITIONAL_TRANSFER · 1 / 13</span>
+        <span class="v56-pill warn er-pill-nowrap">PAPER_ONLY · 5 Limits / IBP Notes</span>
+        <span class="v56-pill bad er-pill-nowrap">OPEN · CollectiveEnergyBudget &amp; Standalone RH</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v56-toc" aria-label="Arithmetic energy research sections">
+    <a href="#er-pillars">1. Three Research Tracks</a>
+    <a href="#er-modules">2. 10 Verified Modules</a>
+    <a href="#er-endpoint-budget">3. Endpoint-Corrected Budget</a>
+    <a href="#er-farey-ramanujan">4. Farey–Ramanujan Bridge</a>
+    <a href="#er-labs">5. Six Interactive Labs</a>
+    <a href="#er-numerics">6. Reproducible Numerics</a>
+    <a href="#er-ssz">7. SSZ Back-Transfer</a>
+    <a href="#er-provenance">8. Provenance &amp; Links</a>
+  </nav>
+
+  <div class="v56-alert warn">
+    <strong>Strict Scientific Boundary:</strong> This archive is strictly <strong>additive</strong>. Frozen release <code>rh-hybrid-ptatg-v1.0</code> (<code>beweise@d14ecc7</code>, <code>portal@1e4c7ed</code>) and PTATG I–XXXVIII remain byte-identically untouched; <strong>no PTATG XXXIX</strong> is created. Zero imports from <code>HybridB4</code>, <code>grh-compact@72fead1</code>, or <code>PTATGHybrid*</code> exist anywhere in these 10 modules. Neither <code>CollectiveEnergyBudget</code> nor the direct Casu–Casu producer \(S_X \le C_\varepsilon X^{-1/2+\varepsilon}\) is proved here; both remain <strong>STRICTLY OPEN</strong>.
+  </div>
+
+  <section class="v56-kpis">
+    <div class="v56-kpi"><small>Lean / Dual-Nanoda</small><strong>10 / 117</strong><small><code>-DwarningAsError=true</code> · <code>leanchecker 10/10</code> · <code>0 sorry</code></small></div>
+    <div class="v56-kpi"><small>High-Freq Share (h=100k)</small><strong>0.44%</strong><small><code>Q_r / Q_μ = 0.4360%</code> (L=317, 316 blocks)</small></div>
+    <div class="v56-kpi"><small>Exact Rational Checks</small><strong>30 / 30</strong><small>Trapezoid &amp; budget, <code>h=1..30</code> (<code>Fraction</code>)</small></div>
+    <div class="v56-kpi"><small>Farey Fourier Error</small><strong>≤ 2.2×10⁻¹⁵</strong><small>First mode \(|M(b)-M(h)|/(2\pi)\) exact</small></div>
+  </section>
+
+  <section id="er-pillars" class="v56-card">
+    <h2>1. Three Parallel Research Tracks on One Consolidated Corpus</h2>
+    <p class="rh-section-lead">All three tracks share the exact same verified mathematical foundation without artificial project splitting and without blocking one another.</p>
+    <div class="er-grid-3">
+      <article class="er-pillar track-a">
+        <span class="v56-pill bad er-pill-nowrap">Track A · STRICTLY OPEN</span>
+        <h3>Independent Casu–Casu RH Producer</h3>
+        <p>Original A11-DIRECT goal: prove the directed one-sided arithmetic cancellation \[S_X \le C_\varepsilon X^{-1/2+\varepsilon}\] directly using prime-tensor grouping, Vaughan reduction, and Möbius–Liouville structure — <em>without</em> requiring the stronger two-sided energy budget as a mandatory blocker.</p>
+        <p class="er-caption"><a href="rh-casu-casu.html">Casu–Casu PTATG →</a> · <a href="ptatg-unified-closure.html">PTATG Unified →</a></p>
+      </article>
+      <article class="er-pillar track-b">
+        <span class="v56-pill info er-pill-nowrap">Track B · ACTIVE RESEARCH</span>
+        <h3>Arithmetic Energy Programme</h3>
+        <p>Investigate the collective block averages \(c_h\) (99.56% of energy at \(h=100{,}000\)), the terminal endpoint energy \(S_k^2/h^2\), signed B14 shell updates, and low-frequency (\(r=1\)) Farey–Ramanujan cancellation — connecting B1, B7, B10, B13, B14 with Green, Weyl, Lyapunov, and Volterra structures.</p>
+        <p class="er-caption"><a href="#er-endpoint-budget">Endpoint Budget ↓</a> · <a href="#er-farey-ramanujan">Farey–Ramanujan ↓</a></p>
+      </article>
+      <article class="er-pillar track-c">
+        <span class="v56-pill ok er-pill-nowrap">Track C · TYPED TRANSFER</span>
+        <h3>Segmented Spacetime (SSZ) Back-Transfer</h3>
+        <p>Systematically separate <strong>proved mathematical transfers</strong> (positive Gram operators, exact discrete/continuous energy identities, boundary atoms) from <strong>physical hypotheses</strong> and <strong>structural analogies</strong> — never equating arithmetic patterns with physical laws by resemblance alone.</p>
+        <p class="er-caption"><a href="#er-ssz">SSZ Taxonomy ↓</a> · <a href="dynamics-energy.html">SSZ Energy →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="er-modules" class="v56-card">
+    <h2>2. Complete Formal Corpus (10 Lean 4.35.0 Modules · 117 Dual-Nanoda Theorems)</h2>
+    <p class="rh-section-lead">All 10 modules compile with <code>-DwarningAsError=true</code> on pinned Lean <code>v4.35.0</code> (<code>eb6cafb7</code>) and pure Mathlib <code>56a00585</code>, pass <code>leanchecker</code> (10/10), pass full transitive constant/axiom audits (<code>[propext, Classical.choice, Quot.sound]</code> only, <code>BAD=0</code>), and pass Dual-Nanoda replay (<code>N1</code> &amp; <code>N2</code>) with byte-identical stdout.</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>Module</th><th>Status Label</th><th>Thms</th><th>Key Formalized Results</th></tr></thead>
+        <tbody>
+          <tr><td><a href="data/casu-casu-energy-addendum/CasuCasuEnergyCore.lean"><code>CasuCasuEnergyCore.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>10</td><td>Finite Gram energy, exact prefix-sum identity, inverse-square weights, signed update, Euler stencil, <code>slotCoeff</code></td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/DyadicEnergy.lean"><code>DyadicEnergy.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>8</td><td>Shell energy, Cauchy–Schwarz prefix bounds, ordered cross-coupling \(2^{1-(j-i)}\sqrt{Q_i Q_j}\), \(J_{H,H\cdot 2^K} \le 5\sum Q_j\)</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/GramArithmeticEnergy.lean"><code>GramArithmeticEnergy.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>6</td><td><code>L²</code> embedding <code>gramFun</code>, exact Cholesky \(\det G = \prod \mathrm{diag} &gt; 0\), short rational directions, finite torus Haar orthogonality</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/PrimeAllocation.lean"><code>PrimeAllocation.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>17</td><td>3D \((d,e,m)\) prime slots, \(K_*(y/2) = K_*(y)/2\) on \([\tfrac54,\tfrac{15}8)\), high-power elimination, coprime kernel, 4-term merge, symmetric state matrix</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/KernelLocalization.lean"><code>KernelLocalization.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>17</td><td>Low-product localization (\(X^{1/2+\varepsilon/2}\), \(X^{5/6}\) cond. on <code>hK</code>), B13 constants (\(\tfrac{129}{192}&lt;1\)), \(\prod(1+p^2)^2\) subpower bound, corner plateau \(K_*=1\), \(O(1)\) majorant</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/MertensTailEnergy.lean"><code>MertensTailEnergy.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>10</td><td>Fourier inversion \(\tfrac1\pi\int\frac{e^{itu}}{1+t^2}dt=e^{-|u|}\), exact Bochner &amp; \(L^2\) energy identities, point/shell updates, B14 cutoff \(N/p\), B13 comparison, cond. \(N\to\infty\) limit</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/CollectiveEnergy.lean"><code>CollectiveEnergy.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>8</td><td>Block projection &amp; \(\ell^2\) contraction, zero-block-sum Rayleigh bound, \(Q_h(r_h)\le 8/h\) (\(L=\lceil\sqrt h\rceil\)), \(k\)-block complement \(\tfrac{8}{hk^2}\), Courant–Fischer tail \(\le k\)</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/EnergyToA11.lean"><code>EnergyToA11.lean</code></a></td><td><span class="v56-pill info er-pill-nowrap">CONDITIONAL_TRANSFER</span></td><td>13</td><td>Parallelogram law, open <code>Prop</code> <code>CollectiveEnergyBudget</code>, equivalence to Mertens bound, finite Vaughan identity, conditional A11 / <code>vaughanCoreSum</code> / RH closure</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/EndpointBudget.lean"><code>EndpointBudget.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>15</td><td>Exact discrete trapezoid identity, convexity bounds, \([\tfrac1{4h^3},\tfrac2{h^3}]\) weights, endpoint-corrected budget (incl. shorter last block &amp; \(h=1\)), <code>h=1</code> counterexample</td></tr>
+          <tr><td><a href="data/casu-casu-energy-addendum/FareyRamanujan.lean"><code>FareyRamanujan.lean</code></a></td><td><span class="v56-pill ok er-pill-nowrap">UNCONDITIONAL_STRUCTURE</span></td><td>13</td><td>Ramanujan sum via Möbius inversion, \(c_q(1)=\mu(q)\), shell Farey discrepancy \(D_b(u)\), exact FTC Fourier modes \(-C_b(r)/(2\pi i r)\), \(L^2\) bound, \(|C_b(r)|\le 3h\tau(r)\), divisor bound, high-freq tail \(\ll_\varepsilon h^{1+\varepsilon}\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rh-note"><strong>Explicit <code>PAPER_ONLY</code> items (never counted as Lean theorems):</strong> (1) B13 piecewise-\(C^1\) integration-by-parts transfer \(|K_4(h)| \le \tfrac{129}{192}h^3\) (explicit hypothesis <code>hK</code>, matching <code>CheckB13.lean</code>); (2) squarefree density limit \(\tfrac{18}{\pi^4}\ln^2\tfrac{25}{16}\); (3) fixed-\(P\) lower bound \(\liminf L_P \ge \rho_P^2\ln^2\tfrac{21}{20}\); (4) growing-\(P_X\) lower bound \(L_{P_X} \gg (\ln X)^{-2}\) (PNT); (5) classical Vinogradov–Korobov / de la Vallée Poussin Mertens bound for \(B\to\infty\) (explicit hypothesis in <code>mertens_energy_tendsto_of_power_bound</code>).</p>
+  </section>
+
+  <section id="er-endpoint-budget" class="v56-card">
+    <h2>3. Exact Discrete Trapezoid Identity &amp; Endpoint-Corrected Collective Budget</h2>
+    <p class="rh-section-lead">Formalized unconditionally in <a href="data/casu-casu-energy-addendum/EndpointBudget.lean"><code>EndpointBudget.lean</code></a> (15/15 Dual-Nanoda theorems), correcting the missing terminal endpoint atom noted in PR #2.</p>
+    <p>Let \(h \ge 1\), \(L \ge 1\), block boundaries \(x_j = \min(h, jL)\) for \(j=0,\dots,m\), lengths \(\ell_j = x_j - x_{j-1}\), cumulative sums \(S_j = \sum_{n &lt; x_j} a_n\), and \(c = \mathrm{blockAvg}_{h,L}(a)\). On each block of integer length \(\ell \ge 1\) with endpoints \(U, V\), the prefix sum of \(c\) interpolates linearly and obeys the exact discrete trapezoid identity:</p>
+    \[\mathcal{T}_{\mathrm{block}}(\ell, U, V) = \sum_{t=0}^{\ell-1}\!\left(U + \frac{t}{\ell}(V-U)\right)^2 + \frac{V^2-U^2}{2} = \frac{\ell}{3}(U^2 + UV + V^2) + \frac{(V-U)^2}{6\ell},\]
+    \[\frac{\ell}{6}(U^2 + V^2) \le \mathcal{T}_{\mathrm{block}}(\ell, U, V) \le \frac{\ell}{2}(U^2 + V^2).\]
+    <p>Summing over all \(m\) blocks and applying \(\tfrac{1}{4h^3} \le \tfrac{1}{t^2} - \tfrac{1}{(t+1)^2} \le \tfrac{2}{h^3}\) on \(h &lt; t &lt; 2h\) together with the terminal atom \(S_m^2 / (4h^2)\) gives the exact two-sided budget for <strong>every</strong> \(h \ge 1, L \ge 1\) (including shorter last blocks and \(h=1\)):</p>
+    \[\frac{B_h}{24h^3} + \frac{S_m^2}{8h^2} \le Q_h(c) \le \frac{B_h}{h^3} + \frac{S_m^2}{4h^2}, \qquad B_h = \sum_{j=1}^{m} \ell_j(S_{j-1}^2 + S_j^2).\]
+    <div class="v56-alert warn">
+      <strong>Counterexample (`endpoint_atom_counterexample_h1`):</strong> At \(h=1, L=1, a \equiv 1\), the interior prefix sum \(\sum_{t=1}^{h-1} C(t)^2\) is <strong>0</strong>, yet \(Q_1(c) = \tfrac{1}{4} &gt; 0\). An unweighted interior average alone omits the terminal atom and is <em>not</em> equivalent to \(Q_h(c)\).
+    </div>
+  </section>
+
+  <section id="er-farey-ramanujan" class="v56-card">
+    <h2>4. Farey–Franel &amp; Ramanujan Discrepancy Bridge</h2>
+    <p class="rh-section-lead">Formalized unconditionally in <a href="data/casu-casu-energy-addendum/FareyRamanujan.lean"><code>FareyRamanujan.lean</code></a> (13/13 Dual-Nanoda theorems). Establishes an exact arithmetic test — <em>not</em> a closure of RH and <em>not</em> identified with the Gram tail.</p>
+    <p>For \(1 \le h \le b \le 2h\) and \(u \in [0, 1]\), define the shell Farey discrepancy \[D_b(u) = \sum_{h &lt; q \le b}\!\left(\sum_{\substack{1 \le a \le q\\(a,q)=1}} \mathbf{1}_{a/q \le u} - \varphi(q)u\right), \qquad D_b(0) = D_b(1) = 0.\] By elementary integration by parts (FTC on each step indicator) and Möbius inversion for the Ramanujan sum \(c_q(r) = \sum_{d \mid \gcd(q,r)} d\,\mu(q/d)\), every Fourier mode \(r \ge 1\) equals exactly:</p>
+    \[\int_0^1 D_b(u)\,e^{2\pi i r u}\,du = -\frac{C_b(r)}{2\pi i r}, \qquad C_b(r) = \sum_{\substack{d \mid r\\d \le b}} d\bigl[M(\lfloor b/d\rfloor) - M(\lfloor h/d\rfloor)\bigr].\]
+    <ul>
+      <li><strong>First mode (\(r=1\)):</strong> \(C_b(1) = M(b) - M(h)\), so \(\bigl|\int_0^1 D_b(u)e^{2\pi i u}\,du\bigr| = \frac{|M(b)-M(h)|}{2\pi}\) and <strong>\((M(b)-M(h))^2 \le 4\pi^2 \int_0^1 D_b(u)^2\,du\)</strong>.</li>
+      <li><strong>Unconditional high-frequency tail:</strong> From \(|C_b(r)| \le 3h\,\tau(r)\) and the elementary pure-Mathlib divisor bound \(\tau(r) \le K_\delta r^\delta\), for every \(\varepsilon &gt; 0\) there exists \(C_\varepsilon \ge 0\) such that \[\sum_{h &lt; r \le N} \frac{|C_b(r)|^2}{r^2} \le C_\varepsilon\,h^{1+\varepsilon} \qquad \forall h \ge 1,\ b \in [h, 2h],\ N \in \mathbb{N}.\]</li>
+      <li><strong>What remains open:</strong> The low-frequency \(r=1\) mode remains uncontrolled at square-root scale. Do <em>not</em> equate this Fourier tail to the Gram tail \(J_H\) or invoke Franel–Landau as an independent RH proof.</li>
+    </ul>
+  </section>
+
+  <section id="er-labs" class="v56-card">
+    <h2>5. Six Interactive Visualizations (Visual Intuition Only — Never Substitutes for Proof)</h2>
+    <div class="er-grid-2">
+      <div class="er-lab-card">
+        <h3>5a. Positive Gram Matrix \(G_h\) &amp; Cholesky Diagonal</h3>
+        <div class="er-controls"><label for="er-gram-h">Shell \(h\): <strong id="er-gram-h-val">12</strong> <input id="er-gram-h" type="range" min="4" max="24" step="1" value="12"></label></div>
+        <svg id="er-gram-svg" class="er-svg" viewBox="0 0 460 256" role="img" aria-label="Heatmap of positive Gram matrix G_h and Cholesky factorization"></svg>
+        <div class="er-metrics">
+          <div class="er-metric"><span>\(\ln\det(G_h)\)</span><strong id="er-gram-m1">—</strong></div>
+          <div class="er-metric"><span>Max / Min entry ratio</span><strong id="er-gram-m2">—</strong></div>
+        </div>
+      </div>
+
+      <div class="er-lab-card">
+        <h3>5b. Dyadic Shell Coupling &amp; Factor-5 Envelope</h3>
+        <div class="er-controls"><label for="er-dyadic-k">Shells \(K\): <strong id="er-dyadic-k-val">6</strong> <input id="er-dyadic-k" type="range" min="2" max="10" step="1" value="6"></label></div>
+        <svg id="er-dyadic-svg" class="er-svg" viewBox="0 0 460 242" role="img" aria-label="Dyadic shell coupling weights and factor-5 bound"></svg>
+        <div class="er-metrics">
+          <div class="er-metric"><span>Max finite row sum</span><strong id="er-dyadic-m1">—</strong></div>
+          <div class="er-metric"><span>Asymptotic envelope</span><strong id="er-dyadic-m2">5.0000</strong></div>
+        </div>
+      </div>
+
+      <div class="er-lab-card">
+        <h3>5c. B14 Shell Energy Flow (\(H=20, B=200\))</h3>
+        <div class="er-controls"><label for="er-flow-k">Split \(K\): <strong id="er-flow-k-val">60</strong> <input id="er-flow-k" type="range" min="25" max="150" step="5" value="60"></label></div>
+        <svg id="er-flow-svg" class="er-svg" viewBox="0 0 460 256" role="img" aria-label="B14 shell update decomposition into interior integral, signed cross term, and terminal atom"></svg>
+        <div class="er-metrics">
+          <div class="er-metric"><span>Increment \(\Delta = M(K)-M(H)\)</span><strong id="er-flow-m1">—</strong></div>
+          <div class="er-metric"><span>Total \(J_{H,B} - J_{K,B}\)</span><strong id="er-flow-m2">—</strong></div>
+        </div>
+      </div>
+
+      <div class="er-lab-card">
+        <h3>5d. Block Projection &amp; Endpoint Budget (Computed Möbius)</h3>
+        <div class="er-controls"><label for="er-block-h">Scale \(h\): <strong id="er-block-h-val">100,000</strong> <input id="er-block-h" type="range" min="0" max="4" step="1" value="4"></label></div>
+        <svg id="er-block-svg" class="er-svg" viewBox="0 0 460 240" role="img" aria-label="Actual Möbius shell energy decomposition and endpoint-corrected bounds up to h=100,000"></svg>
+        <div class="er-metrics">
+          <div class="er-metric"><span>High-freq share \(Q_h(r)/Q_h(\mu)\)</span><strong id="er-block-m1">—</strong></div>
+          <div class="er-metric"><span>\(Q_h(c)\) inside exact bracket</span><strong id="er-block-m2">—</strong></div>
+        </div>
+      </div>
+
+      <div class="er-lab-card">
+        <h3>5e. Courant–Fischer Eigenvalue Tail \(\lambda_{k+1}(G_h) \le \frac{8}{hk^2}\)</h3>
+        <div class="er-controls"><label for="er-eig-h">Shell \(h\): <strong id="er-eig-h-val">100</strong> <input id="er-eig-h" type="range" min="20" max="500" step="10" value="100"></label></div>
+        <svg id="er-eig-svg" class="er-svg" viewBox="0 0 460 225" role="img" aria-label="Log-scale plot of the Courant-Fischer eigenvalue tail majorant 8/(h k^2)"></svg>
+        <div class="er-metrics">
+          <div class="er-metric"><span>\(k=1\) bound \(8/h\)</span><strong id="er-eig-m1">—</strong></div>
+          <div class="er-metric"><span>\(k=\lceil\sqrt h\rceil\) bound</span><strong id="er-eig-m2">—</strong></div>
+        </div>
+      </div>
+
+      <div class="er-lab-card">
+        <h3>5f. Shell Farey Discrepancy \(D_b(u)\) &amp; Mode \(r=1\)</h3>
+        <div class="er-controls"><label for="er-farey-h">Shell \(h\): <strong id="er-farey-h-val">10, b = 20</strong> <input id="er-farey-h" type="range" min="4" max="20" step="1" value="10"></label></div>
+        <svg id="er-farey-svg" class="er-svg" viewBox="0 0 460 225" role="img" aria-label="Shell Farey discrepancy D_b(u) on [0,1] vanishing at endpoints"></svg>
+        <div class="er-metrics">
+          <div class="er-metric"><span>\(M(b) - M(h)\)</span><strong id="er-farey-m1">—</strong></div>
+          <div class="er-metric"><span>Mode \(|\hat D_b(1)| = |M(b)-M(h)|/(2\pi)\)</span><strong id="er-farey-m2">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="er-numerics" class="v56-card">
+    <h2>6. Reproducible Exact Rational &amp; Numerical Verification</h2>
+    <p class="rh-section-lead">Generated by <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> → <a href="data/casu-casu-energy-addendum/ENERGY_NUMERICAL_CHECKS.json"><code>ENERGY_NUMERICAL_CHECKS.json</code></a>. Exact Python <code>Fraction</code> checks pass <strong>30/30</strong> for \(h=1,\dots,30\).</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>\(h\)</th><th>\(L=\lceil\sqrt h\rceil\)</th><th>Blocks</th><th>\(Q_h(\mu)\)</th><th>\(Q_h(c)\)</th><th>\(Q_h(r)\)</th><th>\(Q_h(r)/Q_h(\mu)\)</th><th>\(S_k\)</th><th>Budget?</th></tr></thead>
+        <tbody>
+          <tr><td>100</td><td>10</td><td>10</td><td>\(3.1280\times 10^{-3}\)</td><td>\(3.1345\times 10^{-3}\)</td><td>\(7.8272\times 10^{-5}\)</td><td>2.50%</td><td>−9</td><td><span class="v56-pill ok">PASS</span></td></tr>
+          <tr><td>1,000</td><td>32</td><td>32</td><td>\(4.9589\times 10^{-5}\)</td><td>\(4.6540\times 10^{-5}\)</td><td>\(1.9013\times 10^{-6}\)</td><td>3.83%</td><td>+3</td><td><span class="v56-pill ok">PASS</span></td></tr>
+          <tr><td>10,000</td><td>100</td><td>100</td><td>\(1.1670\times 10^{-5}\)</td><td>\(1.1695\times 10^{-5}\)</td><td>\(7.1157\times 10^{-8}\)</td><td>0.61%</td><td>+49</td><td><span class="v56-pill ok">PASS</span></td></tr>
+          <tr><td>50,000</td><td>224</td><td>224</td><td>\(1.3839\times 10^{-6}\)</td><td>\(1.3752\times 10^{-6}\)</td><td>\(6.4818\times 10^{-9}\)</td><td>0.47%</td><td>−71</td><td><span class="v56-pill ok">PASS</span></td></tr>
+          <tr><td>100,000</td><td>317</td><td>316</td><td>\(5.3278\times 10^{-7}\)</td><td>\(5.3480\times 10^{-7}\)</td><td>\(2.3231\times 10^{-9}\)</td><td><strong>0.44%</strong></td><td>+47</td><td><span class="v56-pill ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rh-note">Farey–Ramanujan exact checks: \((h,b)=(10,20)\): mode-1 error \(6.29\times 10^{-16}\), \(\max |C_b(r)|/(3h\tau(r))=0.283\); \((25,50)\): \(3.18\times 10^{-16}\), \(0.307\); \((50,100)\): \(2.20\times 10^{-15}\), \(0.337\). High-frequency tail ratio \(\sum_{h&lt;r\le 2000}|C_b(r)|^2/(r^2 h)\) equals \(0.781, 0.797, 0.816\).</p>
+  </section>
+
+  <section id="er-ssz" class="v56-card">
+    <h2>7. Systematic Back-Transfer into Segmented Spacetime (SSZ)</h2>
+    <p class="rh-section-lead">Strict separation between proved mathematical transfer, physical hypothesis, and structural analogy — matching SSZ scientific integrity rules.</p>
+    <div class="v56-table-wrap">
+      <table class="v56-table">
+        <thead><tr><th>Structure</th><th>Classification</th><th>Exact Scope &amp; Boundary</th></tr></thead>
+        <tbody>
+          <tr><td>Positive max-kernel Gram factorization, Cholesky \(\det G = \prod \mathrm{diag}\), Rayleigh–Courant–Fischer tail</td><td><span class="v56-pill ok er-pill-nowrap">PROVED_MATH_TRANSFER</span></td><td>Applies directly to any discrete/segmented finite-element energy with monotone decreasing tail weights \(q_k\).</td></tr>
+          <tr><td>Discrete trapezoid identity &amp; endpoint atom \(S_m^2/(4h^2)\)</td><td><span class="v56-pill ok er-pill-nowrap">PROVED_MATH_TRANSFER</span></td><td>Exact algebraic identity for piecewise-linear cumulative profiles; applies directly to discrete energy-flux &amp; boundary accounting.</td></tr>
+          <tr><td>Finite-to-infinite energy balance (interior integral + signed cross + boundary atom)</td><td><span class="v56-pill ok er-pill-nowrap">PROVED_MATH_TRANSFER</span></td><td>Applies to any finite segmented cutoff \(H &lt; K \le B\); does <em>not</em> guarantee sign definiteness of the cross term.</td></tr>
+          <tr><td>Indefinite Vaughan bilinear energy vs. kinetic/gravitational energy decomposition</td><td><span class="v56-pill warn er-pill-nowrap">STRUCTURAL_ANALOGY</span></td><td>Useful conceptual contrast between positive Gram norms and indefinite signed operators; <strong>not</strong> a physical identification.</td></tr>
+          <tr><td>Linking prime-torus collective modes or Farey discrepancy to segmented spacetime spectra</td><td><span class="v56-pill info er-pill-nowrap">PHYSICAL_HYPOTHESIS</span></td><td>No empirical or deductive derivation exists linking \(\mu(n)\) fluctuations to physical stress-energy; remains speculative until tested independently.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="er-provenance" class="v56-card">
+    <h2>8. Provenance, Receipts &amp; Bidirectional Portal Map</h2>
+    <div class="er-link-grid">
+      <a class="button" href="rh-casu-casu.html">Casu–Casu PTATG →</a>
+      <a class="button" href="ptatg-unified-closure.html">PTATG Unified Closure →</a>
+      <a class="button" href="rh-proof-candidate.html">Formal Hybrid RH →</a>
+      <a class="button" href="rh-hybrid-ptatg-paper.html">Frozen v1.0 Manuscript →</a>
+      <a class="button" href="dynamics-energy.html">SSZ Dynamics &amp; Energy →</a>
+      <a class="button" href="green-v6.html">Green V6 →</a>
+      <a class="button" href="euler-controller.html">Euler Controller →</a>
+      <a class="button" href="arithmetic-curvature.html">Arithmetic Curvature →</a>
+      <a class="button" href="proof-atlas.html">Proof Atlas →</a>
+      <a class="button" href="evidence.html">Evidence →</a>
+      <a class="button" href="provenance.html">Provenance →</a>
+      <a class="button" href="reproducibility.html">Reproducibility →</a>
+      <a class="button" href="tests.html">Tests &amp; Audit →</a>
+    </div>
+    <p class="rh-note rh-mt-md"><strong>Verification artifacts:</strong>
+      <a href="data/casu-casu-energy-addendum/README.md"><code>README.md</code></a> ·
+      <a href="data/casu-casu-energy-addendum/ADDENDUM_NANODA_REPORT.json"><code>ADDENDUM_NANODA_REPORT.json</code> (8/89)</a> ·
+      <a href="data/casu-casu-energy-addendum/ADDENDUM_EXT_NANODA_REPORT.json"><code>ADDENDUM_EXT_NANODA_REPORT.json</code> (2/28)</a> ·
+      <a href="data/casu-casu-energy-addendum/ADDENDUM_COMPILE_AUDIT.txt"><code>ADDENDUM_COMPILE_AUDIT.txt</code></a> ·
+      <a href="data/casu-casu-energy-addendum/PR2_CONSOLIDATED_SPEC.md"><code>PR2_CONSOLIDATED_SPEC.md</code></a> ·
+      <a href="data/casu-casu-energy-addendum/verify_energy_addendum.py"><code>verify_energy_addendum.py</code></a> ·
+      <a href="data/casu-casu-energy-addendum/ENERGY_NUMERICAL_CHECKS.json"><code>ENERGY_NUMERICAL_CHECKS.json</code></a> ·
+      <a href="data/casu-casu-energy-addendum/SHA256SUMS"><code>SHA256SUMS</code></a>.
+    </p>
+  </section>
+
+  <section id="reading-compass" class="section reading-compass" data-static-foundation aria-labelledby="reading-compass-title">
+    <div class="section-head"><span class="section-kicker">Reading compass</span><h2 id="reading-compass-title">How to read the Arithmetic Energy Research hub</h2><p class="lead">One consolidated Mathlib-only corpus serving three decoupled research tracks without altering the frozen Hybrid–PTATG v1.0 release.</p></div>
+    <div class="reading-compass-grid">
+      <article><span>1 · What is verified</span><p>10 Lean 4.35.0 modules / 117 exported theorems pass <code>-DwarningAsError=true</code>, <code>leanchecker</code>, transitive audits (<code>BAD=0</code>), and Dual-Nanoda replay identically.</p></article>
+      <article><span>2 · Key analytical corrections</span><p>The discrete trapezoid budget includes the mandatory terminal atom \(S_m^2/(4h^2)\) (with <code>h=1</code> counterexample), and the Farey Fourier tail is kept strictly separate from the Gram tail.</p></article>
+      <article><span>3 · What stays open</span><p><code>CollectiveEnergyBudget</code>, the Farey \(r=1\) mode, and the standalone Casu–Casu producer \(S_X \le C_\varepsilon X^{-1/2+\varepsilon}\) remain strictly open.</p></article>
+    </div>
+  </section>
+
+  <section id="foundational-synthesis" class="section foundational-synthesis" data-static-foundation aria-labelledby="foundational-synthesis-title">
+    <div class="section-head"><span class="section-kicker">Foundational synthesis</span><h2 id="foundational-synthesis-title">Authorship, honesty labels, and immutability</h2><p class="lead">Originated by Carmen Casu &amp; Lino Philipp Casu; AI tools assist strictly with formalization, computation, and exposition.</p></div>
+    <div class="foundation-grid">
+      <article><span>01</span><div><h3>Zero hidden dependencies</h3><p>Pure Mathlib <code>56a00585</code> (plus 15 standalone pure-Mathlib deps in <code>EnergyToA11.lean</code>); zero Hybrid or <code>grh-compact</code> imports.</p></div></article>
+      <article><span>02</span><div><h3>Frozen v1.0 intact</h3><p>Tags <code>rh-hybrid-ptatg-v1.0-base</code> and <code>rh-hybrid-ptatg-v1.0</code> remain untouched; no PTATG XXXIX exists.</p></div></article>
+      <article><span>03</span><div><h3>Anti-inflation boundary</h3><p><code>UNCONDITIONAL_STRUCTURE</code>, <code>CONDITIONAL_TRANSFER</code>, <code>PAPER_ONLY</code>, and <code>OPEN</code> are labeled explicitly throughout.</p></div></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="footer-inner"><p><strong>Human Research Authors:</strong> Carmen Casu &amp; Lino Philipp Casu · AI tools: Lean/Python/exposition assistance only · Zero PDFs uploaded · <a href="rh-casu-casu.html">Casu–Casu PTATG →</a> · <a href="dynamics-energy.html">SSZ Energy →</a> · <a href="rh-hybrid-ptatg-paper.html">Frozen v1.0 Paper →</a></p></div></footer>
+</body>
+</html>

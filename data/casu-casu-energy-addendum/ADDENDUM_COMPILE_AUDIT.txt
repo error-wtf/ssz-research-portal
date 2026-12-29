@@ -51,3 +51,20 @@ LEANCHECKER_SUMMARY total=8 failed=[]
 
 ## 6. Open Boundary
 OPEN: CasuCasu.EnergyToA11.CollectiveEnergyBudget and standalone Casu-Casu RH remain STRICTLY OPEN.
+
+## 7. Extension Modules 9 & 10 (PR #2 / #61 Formalization — EndpointBudget & FareyRamanujan)
+- EndpointBudget.lean: lean -DwarningAsError=true EXIT=0
+- FareyRamanujan.lean: lean -DwarningAsError=true EXIT=0
+- grep sorry/admit/axiom/native_decide/unsafe/extern: 0 code tokens
+- EXT_AUDIT theorems=28 missing=[] axioms=[Quot.sound, Classical.choice, propext] extra=[] visited=43806 forbiddenHits=[] BAD=0
+- LEANCHECKER EndpointBudget: exit=0 elapsed=3.33s maxrss=6284500KiB stdout='' stderr=''
+- LEANCHECKER FareyRamanujan: exit=0 elapsed=3.16s maxrss=6279460KiB stdout='' stderr=''
+- energy_addendum_ext.export (28 theorems, 266746601 bytes, sha256=e704d61df8c356ffb089ce64bd08876d393c67f899d841cb525605b3f6fb78d7)
+  export: exit=0 elapsed=11.38s maxrss=6756648KiB
+  N1: exit=0 elapsed=19.85s maxrss=291640KiB stdout_sha256=0bf2802067001657c2749847ff475da3e5d80aada1051fb065d57b583c73a6b2
+  N2: exit=0 elapsed=19.91s maxrss=300124KiB stdout_sha256=0bf2802067001657c2749847ff475da3e5d80aada1051fb065d57b583c73a6b2
+  diff -u N1 N2: EMPTY (byte-identical)
+- Reproducible numeric verification (verify_energy_addendum.py -> ENERGY_NUMERICAL_CHECKS.json):
+  30/30 exact Fraction trapezoid & endpoint-corrected budget checks PASS (h=1..30);
+  h=100,000 high-frequency share Q_r/Q_mu = 0.4360% (0.44%);
+  Farey first Fourier coefficient error <= 2.2e-15; max |C_b(r)|/(3h tau(r)) <= 0.34.

@@ -1,42 +1,51 @@
-# Casu–Casu Energy Addendum (Mathlib-Only Formalization)
+# Casu–Casu Arithmetic Energy Addendum (Mathlib-Only, 10 Modules / 117 Dual-Nanoda Theorems)
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu  
-**AI Role:** Formalization and verification assistance only  
+**AI Role:** Formalization, verification, and exposition assistance only  
 **Toolchain:** Lean `v4.35.0` (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`), pure Mathlib `56a00585`  
-**Status:** Additive companion archive — **does NOT modify frozen release `rh-hybrid-ptatg-v1.0` and does NOT create PTATG XXXIX.**
+**Status:** Additive companion archive integrating PR #2 (`error-wtf/beweise`) and PR #61 (`error-wtf/ssz-research-portal`) into `main`. **Does NOT modify frozen release `rh-hybrid-ptatg-v1.0` and creates NO new PTATG version (no PTATG XXXIX).**
 
 ## Scientific Status Taxonomy
 
-| Label | Meaning |
+| Label | Scope |
 |---|---|
-| `UNCONDITIONAL_STRUCTURE` | 7 pure-Mathlib modules (**76 exported theorems**), ZERO `RiemannHypothesis`, ZERO Hybrid/`grh-compact` imports, `lean -DwarningAsError=true`, `leanchecker`, and Dual-Nanoda verified (`visited=55,008, BAD=0`). |
-| `CONDITIONAL_TRANSFER` | `EnergyToA11.lean` (**13 exported theorems**), using only pure Mathlib + 15 copied standalone pure-Mathlib dependencies (ZERO Hybrid/`grh-compact`), `leanchecker` and Dual-Nanoda verified (`visited=61,130, BAD=0`). All 6 conditional endpoints explicitly require `CollectiveEnergyBudget` as a hypothesis. |
-| `PAPER_ONLY` | Asymptotic/analytic statements left outside this formalization as explicit hypotheses or provenance notes (listed below). |
-| `OPEN` | **`CasuCasu.EnergyToA11.CollectiveEnergyBudget` (and therefore standalone Casu–Casu RH) remains `STRICTLY OPEN`.** Nothing here asserts or proves `CollectiveEnergyBudget` or an unconditional RH theorem. |
+| `UNCONDITIONAL_STRUCTURE` | 9 pure-Mathlib modules (**104 exported theorems**: 76 core + 28 extension), ZERO `RiemannHypothesis`, ZERO Hybrid/`grh-compact` imports, `lean -DwarningAsError=true`, `leanchecker`, and Dual-Nanoda verified (`BAD=0`). |
+| `CONDITIONAL_TRANSFER` | `EnergyToA11.lean` (**13 exported theorems**), pure Mathlib + 15 standalone pure-Mathlib deps (ZERO Hybrid/`grh-compact`). All 6 conditional endpoints explicitly require `CollectiveEnergyBudget`. |
+| `PAPER_ONLY` | Asymptotic/analytic statements left as explicit hypotheses or provenance notes (listed below). |
+| `OPEN` | **`CasuCasu.EnergyToA11.CollectiveEnergyBudget` — and standalone Casu–Casu RH (`S_X ≤ C_ε X^(-1/2+ε)`) — remains `STRICTLY OPEN`.** |
 
-## Modules (8 Lean Files, 89 Dual-Nanoda-Verified Exported Theorems)
+## Modules (10 Lean Files, 117 Dual-Nanoda-Verified Exported Theorems)
 
-1. `CasuCasuEnergyCore.lean` (`UNCONDITIONAL_STRUCTURE`, 10 thms) — Finite Gram energy, exact prefix-sum identity, inverse-square tail weights, signed update, Euler stencil, and `slotCoeff`.
-2. `DyadicEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 8 thms) — Shell energy, Cauchy–Schwarz prefix bounds, dyadic cross-coupling, and `J_{H, H·2^K} ≤ 5 ∑ Q_j`.
-3. `GramArithmeticEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 6 thms) — `L²` Gram embedding `gramFun`, exact Cholesky/determinant factorization `det G = ∏ diag`, short rational directions bound, and finite torus Haar orthogonality.
-4. `PrimeAllocation.lean` (`UNCONDITIONAL_STRUCTURE`, 17 thms) — Exact 3D `(d,e,m)` prime-slot allocation, harmonic-band doubling identity (`K*(y/2) = K*(y)/2` on `[5/4, 15/8)`), high-power elimination, coprime kernel, prime-tensor grouping, 4-term merge rule, and symmetric state-block matrix.
-5. `KernelLocalization.lean` (`UNCONDITIONAL_STRUCTURE`, 17 thms) — Harmonic & divisor-pair counting, low-product localization (`X^{1/2+ε/2}` for A11, `X^{5/6}` for B13 given `|K₄(h)| ≤ 129 h³/192`), exact B13 Bernoulli/variation constants (`129/192 < 1`), coprime cubic bounds (`∏(1+p²)`, `∏(1+p²)²`), subpower product bound for `p ≤ (log X)^θ`, corner invariance, `K* = 1` plateau on `[5H/6, 7H/8]`, and unconditional `O(1)` top-band majorant.
-6. `MertensTailEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 10 thms, incl. conditional `B → ∞` limit under explicit Mertens hypothesis) — Fourier identity `(1/π) ∫ exp(itu)/(1+t²) dt = exp(-|u|)` proved via Mathlib Fourier inversion, exact Bochner integral identity for `finiteMertensEnergy`, Fourier `L²` identity, `∑ μ(m)/m²` summability, finite point update, finite shell update, B14 exact prime-tail split (cutoff `N/p`), B13 tail-energy comparison, and conditional `N → ∞` dominated-convergence limit.
-7. `CollectiveEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 8 thms) — Block projections, `ℓ²` contraction, zero-block-sum Rayleigh bound, unconditional Möbius high-frequency bound `Q_h(r_h) ≤ 8/h` (`L = ⌈√h⌉₊`), general `k`-block complement bound `8/(h·k²)`, Hermitian `shellGramMatrix`, and Courant–Fischer eigenvalue tail bound `#{j : λ_j > 8/(h·k²)} ≤ k`.
-8. `EnergyToA11.lean` (`CONDITIONAL_TRANSFER`, 13 thms) — Parallelogram law, `blockAvgMobius`, explicit open `Prop` `CollectiveEnergyBudget`, `CollectiveEnergyBudget ↔ Mertens power bound` equivalence, conditional global energy bound, concrete independent finite Vaughan identity (`moebius_eq_neg_vaughan_sum`, `elemT_eq_neg_vaughanCoreSum_add_rem`, `vaughanRem_abs_le`), conditional A11 and `vaughanCoreSum` producers, and `riemannHypothesis_of_collective_energy_budget (hbudget : CollectiveEnergyBudget) : RiemannHypothesis`.
+1. `CasuCasuEnergyCore.lean` (`UNCONDITIONAL_STRUCTURE`, 10 thms) — Finite Gram energy, prefix-sum identity, signed update, Euler stencil, `slotCoeff`.
+2. `DyadicEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 8 thms) — Shell energy, Cauchy–Schwarz prefix bounds, dyadic cross-coupling, `J_{H, H·2^K} ≤ 5 ∑ Q_j`.
+3. `GramArithmeticEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 6 thms) — `L²` embedding `gramFun`, Cholesky determinant `det G = ∏ diag`, short rational directions, finite torus Haar orthogonality.
+4. `PrimeAllocation.lean` (`UNCONDITIONAL_STRUCTURE`, 17 thms) — 3D `(d,e,m)` prime slots, `K*(y/2) = K*(y)/2`, high-power elimination, coprime kernel, prime-tensor grouping, 4-term merge, symmetric state matrix.
+5. `KernelLocalization.lean` (`UNCONDITIONAL_STRUCTURE`, 17 thms) — Low-product localization (`X^{1/2+ε/2}`, `X^{5/6}` cond. on `hK`), B13 constants (`129/192 < 1`), coprime cubic bounds, subpower `∏(1+p²)²`, corner invariance, `K* = 1` plateau, `O(1)` top-band majorant.
+6. `MertensTailEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 10 thms) — Fourier inversion `(1/π)∫ exp(itu)/(1+t²)dt = exp(-|u|)`, exact Bochner & Fourier `L²` identities, finite point/shell updates, B14 cutoff `N/p`, B13 comparison, cond. `N → ∞` limit.
+7. `CollectiveEnergy.lean` (`UNCONDITIONAL_STRUCTURE`, 8 thms) — Block projections, `ℓ²` contraction, zero-block-sum Rayleigh bound, `Q_h(r_h) ≤ 8/h` (`L = ⌈√h⌉₊`), `k`-block bound `8/(hk²)`, Hermitian `shellGramMatrix`, Courant–Fischer tail `≤ k`.
+8. `EnergyToA11.lean` (`CONDITIONAL_TRANSFER`, 13 thms) — Parallelogram law, `blockAvgMobius`, open `Prop` `CollectiveEnergyBudget`, equivalence to Mertens bound, concrete finite Vaughan identity, conditional A11 / `vaughanCoreSum` / RH transfer.
+9. `EndpointBudget.lean` (`UNCONDITIONAL_STRUCTURE`, 15 thms) — Exact discrete trapezoid identity `ℓ(U²+UV+V²)/3 + (V-U)²/(6ℓ)`, convexity bounds, inverse-square weight bounds `[1/(4h³), 2/h³]`, exact endpoint-corrected budget `B_h/(24h³) + S_k²/(8h²) ≤ Q_h(c) ≤ B_h/h³ + S_k²/(4h²)` (incl. shorter final block and `h=1`), and explicit `h=1` counterexample showing why the terminal endpoint atom cannot be omitted.
+10. `FareyRamanujan.lean` (`UNCONDITIONAL_STRUCTURE`, 13 thms) — Roots of unity, Ramanujan sum identity via Möbius inversion, `c_q(1) = μ(q)`, shell Farey discrepancy `D_b(u)` vanishing at `0, 1`, exact Fourier coefficients `-C_b(r)/(2πir)` via elementary FTC, `|M(b)-M(h)|² ≤ 4π² ∫₀¹ D_b²`, trivial bound `|C_b(r)| ≤ 3h τ(r)`, elementary pure-Mathlib divisor bound `τ(r) ≤ K r^δ`, and unconditional high-frequency tail `∑_{h<r≤N} |C_b(r)|²/r² ≤ C h^(1+ε)`.
 
 ## Explicit `PAPER_ONLY` Items
 
-- B13 piecewise-`C¹` integration-by-parts transfer `|K₄(h)| ≤ 129 h³ / 192` (kept as explicit hypothesis `hK`, matching B13's `CheckB13.lean` boundary).
-- Squarefree density asymptotic `(18/π⁴) log²(25/16)` (requires `Q(x) = 6x/π² + O(√x)`).
+- B13 piecewise-`C¹` integration-by-parts transfer `|K₄(h)| ≤ 129 h³ / 192` (explicit hypothesis `hK`, matching `CheckB13.lean`).
+- Squarefree density asymptotic `(18/π⁴) log²(25/16)`.
 - Fixed-`P` density lower bound `liminf L_P ≥ ρ_P² log²(21/20)`.
 - Growing prime-set lower bound `L_{P_X} ≫ (log X)^{-2}` (requires PNT).
-- Classical de la Vallée Poussin / Vinogradov Mertens bound for `B → ∞` (passed as an explicit hypothesis in `mertens_energy_tendsto_of_power_bound`).
+- Classical de la Vallée Poussin / Vinogradov Mertens bound for `B → ∞` (explicit hypothesis in `mertens_energy_tendsto_of_power_bound`).
 
-## Verification Artifacts
+## Three Parallel Research Directions
 
-- `ADDENDUM_NANODA_REPORT.json` — Machine-readable verification receipt (SHA-256 hashes of all 8 modules, toolchain binaries, Nanoda binaries, both local `.export` archives, and byte-identical stdout hashes).
-- `ADDENDUM_COMPILE_AUDIT.txt` — Complete compiler, grep, transitive audit, `leanchecker`, and Dual-Nanoda log.
-- `SHA256SUMS` — Non-self-referential SHA-256 checksums for all published files in this directory.
+- **Track A — Independent Casu–Casu RH Producer (`OPEN`):** Prove `S_X ≤ C_ε X^(-1/2+ε)` directly via directed one-sided arithmetic cancellation without making the full energy budget a mandatory blocker.
+- **Track B — Arithmetic Energy Research (`ACTIVE`):** Study collective block averages `c_h`, terminal endpoint energy `S_k²/h²`, and low-frequency `r = 1` Farey/Ramanujan cancellation (noting the Farey Fourier tail is distinct from the Gram tail).
+- **Track C — SSZ Back-Transfer:** Strictly distinguish `PROVED_MATH_TRANSFER` (discrete/continuous energy identities, positive Gram operators, boundary terms), `PHYSICAL_HYPOTHESIS`, and `STRUCTURAL_ANALOGY`.
 
-*(The two local `.export` proof archives — `379,878,205` and `442,078,514` bytes — and compiled `.olean` files are kept locally and excluded from Git.)*
+## Verification & Provenance Files
+
+- `ADDENDUM_NANODA_REPORT.json` — Original immutable receipt for Modules 1–8 (89 Dual-Nanoda theorems).
+- `ADDENDUM_EXT_NANODA_REPORT.json` — Extension receipt for Modules 9–10 (28 Dual-Nanoda theorems).
+- `ADDENDUM_COMPILE_AUDIT.txt` — Complete compiler, grep, transitive audit, `leanchecker`, and Dual-Nanoda logs.
+- `verify_energy_addendum.py` & `ENERGY_NUMERICAL_CHECKS.json` — Reproducible exact rational (`30/30` for `h=1..30`) and numeric checks (incl. `h=100,000` high-frequency share `0.44%` and Farey Fourier error `≤ 2.2e-15`).
+- `PR2_CONSOLIDATED_SPEC.md` — Preserved analytical specification from PR #2 (`research/casu-casu-energy-addendum-20261229`).
+- `SHA256SUMS` — Non-self-referential SHA-256 checksums for all published files.

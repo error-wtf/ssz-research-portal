@@ -1,0 +1,62 @@
+/* Casu-Casu Arithmetic Energy Research — interactive labs & layout (CSP-clean, dark/light safe) */
+.er-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+.er-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 0.75rem; }
+@media (max-width: 960px) {
+  .er-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .er-grid-3 { grid-template-columns: minmax(0, 1fr); }
+}
+.er-lab-card {
+  border: 1px solid var(--border, rgba(148,163,184,0.28));
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: var(--surface-2, rgba(148,163,184,0.05));
+  min-width: 0;
+}
+.er-lab-card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.er-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  align-items: center;
+  margin: 0.45rem 0 0.65rem;
+  font-size: 0.85rem;
+}
+.er-controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.er-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: rgba(15,23,42,0.08);
+  border: 1px solid var(--border, rgba(148,163,184,0.2));
+}
+.er-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+@media (max-width: 560px) { .er-metrics { grid-template-columns: minmax(0, 1fr); } }
+.er-metric {
+  padding: 0.42rem 0.55rem;
+  border-radius: 8px;
+  background: var(--surface-2, rgba(148,163,184,0.09));
+  border: 1px solid var(--border, rgba(148,163,184,0.2));
+  font-size: 0.78rem;
+}
+.er-metric strong { display: block; font-size: 0.9rem; font-variant-numeric: tabular-nums; margin-top: 0.1rem; }
+.er-pill-nowrap { white-space: nowrap; }
+.er-pillar {
+  border: 1px solid var(--border, rgba(148,163,184,0.28));
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: var(--surface-2, rgba(148,163,184,0.04));
+  min-width: 0;
+}
+.er-pillar.track-a { border-top: 4px solid #ef4444; }
+.er-pillar.track-b { border-top: 4px solid #3b82f6; }
+.er-pillar.track-c { border-top: 4px solid #10b981; }
+.er-pillar h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.er-link-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+.er-code-wrap { overflow-x: auto; }
+.er-caption { font-size: 0.8rem; opacity: 0.86; margin: 0.45rem 0 0; line-height: 1.45; }

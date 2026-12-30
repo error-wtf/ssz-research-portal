@@ -350,6 +350,16 @@ def legacy_main() -> None:
     modules_out: list[dict] = []
     domain_buckets: dict[str, list[dict]] = defaultdict(list)
 
+    # A dotted Lean declaration may still be relative to the enclosing
+    # namespace. Only expand it when the exact source's export confirms it.
+    qualified = set()
+    for archive in (OUT / "kernel-exports").glob("*.jsonl"):
+        for line in archive.read_text().splitlines():
+            if line.startswith("{"):
+                row = json.loads(line)
+                if row.get("sourceSha256") and not row.get("isPrivate"):
+                    qualified.add((row["sourceSha256"], row["module"], row["name"]))
+
     # First pass: index all declarations
     all_decls_raw: list[tuple[dict, str]] = []
     kind_counts: dict[str, int] = defaultdict(int)
@@ -402,6 +412,9 @@ def legacy_main() -> None:
             is_priv = bool(m.group("priv"))
             line_no = src.count("\n", 0, m.start()) + 1
             full_name = f"{ns}.{name}" if ns and "." not in name else name
+            if ns and "." in name and (fhash, stem, f"{ns}.{name}") in qualified:
+                if (fhash, stem, name) not in qualified:
+                    full_name = f"{ns}.{name}"
             did = stable_id(rel, name, line_no)
             sig = extract_sig(lines, line_no - 1)
             log_ax = log_axioms.get(full_name)

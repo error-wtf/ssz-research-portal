@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie aus 8 und 9 die Höhe −ln 72 entsteht · B1 · Rechenregeln der Familienhöhe</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/fh02.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Rechenregeln der Familienhöhe · Lean-Satz · GreenV11.B1.FamilyHeight.familyHeight_neg_example</p>
+<h1>Wie aus 8 und 9 die Höhe −ln 72 entsteht</h1><p class="formula">h(E) = −ln 72 &lt; 0,   H∗(E) = 1/72</p><p>Dieselben Exponenten bestimmen die Höhe und den gemeinsamen Faktor. In der Höhe gewichten sie die Logarithmen, im Faktor treten sie als negative Potenzen auf.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>E hat die Werte 8 bei 2, 9 bei 3 und eins an allen übrigen Primstellen. Die Grafik summiert und multipliziert über die ersten i Primzahlen.</p><pre>theorem familyHeight_neg_example :
+    familyHeight negExampleFamily = -Real.log 72 ∧
+    optMultiplier negExampleFamily = 1 / 72 ∧
+    familyHeight negExampleFamily &lt; 0 </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von i</h2>
+<p>Bei i = 2 kommt der Beitrag −2 ln 3 hinzu. Die Teilsumme erreicht −ln 72 und das Teilprodukt 1/72.</p><div class="controls"><label>i <input type="range" min="1" max="6" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Beitrag bei pᵢ;Teilsumme bis pᵢ;Teilprodukt bis pᵢ über Abhängigkeit von i" data-name="familyHeight_neg_example" data-labels="[&quot;Beitrag bei pᵢ&quot;, &quot;Teilsumme bis pᵢ&quot;, &quot;Teilprodukt bis pᵢ&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">i</th><th scope="col">Beitrag bei pᵢ</th><th scope="col">Teilsumme bis pᵢ</th><th scope="col">Teilprodukt bis pᵢ</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Berechne ν₂(8) = 3 und ν₃(9) = 2. Alle weiteren Bewertungen verschwinden, sodass {2, 3} die gesamte Rechnung abdeckt.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Die Höhe ist −3 ln 2 − 2 ln 3 = −ln(2³·3²) = −ln 72. Wegen 72 &gt; 1 ist dieser Wert strikt negativ.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Für den gemeinsamen Faktor erhält man über denselben Träger 2⁻³·3⁻² = 1/72. Außerhalb des Trägers kommt jeweils nur der Faktor eins hinzu.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Für i = 1 sind erst −3 ln 2 und 1/8 erfasst. Ab i = 2 ändern zusätzliche Primstellen keines der beiden Ergebnisse.</p>
+<h2>Gegenrechnung</h2><p>Zur Kontrolle liefert ln |1/72| = −ln 72 genau die berechnete Höhe. Die erste Teilsumme allein erfasst die Familie unvollständig. Erst der Nachweis über alle übrigen Primstellen erklärt, weshalb zwei Indizes ausreichen.</p><p><a href="../data/proof-atlas/review/fh02-familyheight_neg_example-25aafb352c.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/fh02/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalFamilyHeight.lean#L333">Quelle · Zeile 333</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>8bbd7a9fe30fa0fd</code><br>SHA-256 der Datei <code>8bbd7a9fe30fa0fd85a07281c21cae49617deb28666384f3074fe897b15d9168</code></p>
+<pre>theorem familyHeight_neg_example :
+    familyHeight negExampleFamily = -Real.log 72 ∧
+    optMultiplier negExampleFamily = 1 / 72 ∧
+    familyHeight negExampleFamily &lt; 0 := by
+  set p2 : Nat.Primes := ⟨2, Nat.prime_two⟩
+  set p3 : Nat.Primes := ⟨3, Nat.prime_three⟩
+  have h23 : p2 ≠ p3 := fun h =&gt; by
+    have hv : p2.1 = p3.1 := congrArg Subtype.val h
+    norm_num [p2, p3] at hv
+  have hval2 : padicValRat 2 (8 : ℚ) = 3 := by
+    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    rw [show (8 : ℚ) = ((2 : ℕ) : ℚ) ^ (3 : ℕ) by norm_num, padicValRat.pow ((2 : ℕ) : ℚ),
+      padicValRat.self (p := 2) (by norm_num)]; norm_num
+  have hval3 : padicValRat 3 (9 : ℚ) = 2 := by
+    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+    rw [show (9 : ℚ) = ((3 : ℕ) : ℚ) ^ (2 : ℕ) by norm_num, padicValRat.pow ((3 : ℕ) : ℚ),
+      padicValRat.self (p := 3) (by norm_num)]; norm_num
+  have hsupp : {p : Nat.Primes | padicValRat p.1 (negExampleFamily p) ≠ 0} ⊆ ({p2, p3} : Set Nat.Primes) := by
+    intro p hp
+    by_contra hnot
+    have hne2 : p.1 ≠ 2 := fun h =&gt; hnot (Or.inl (Subtype.ext h))
+    have hne3 : p.1 ≠ 3 := fun h =&gt; hnot (Or.inr (Subtype.ext h))
+    exact hp (by simp [negExampleFamily, hne2, hne3, padicValRat.one])
+  have hfin : {p : Nat.Primes | padicValRat p.1 (negExampleFamily p) ≠ 0}.Finite :=
+    (Set.toFinite ({p2, p3} : Set Nat.Primes)).subset hsupp
+  have hfh : familyHeight negExampleFamily = -Real.log 72 := by
+    unfold familyHeight
+    have hfs : Function.support (fun p : Nat.Primes =&gt; (padicValRat p.1 (negExampleFamily p) : ℝ) * Real.log (p.1 : ℝ)) ⊆
+        ({p2, p3} : Finset Nat.Primes) := by
+      intro p hp
+      have hm : p ∈ ({p2, p3} : Set Nat.Primes) := hsupp fun hz =&gt; hp (by simp [hz])
+      simpa using hm
+    rw [finsum_eq_sum_of_support_subset _ hfs, Finset.sum_pair h23]
+    have hv2 : padicValRat p2.1 (negExampleFamily p2) = 3 := by simp [negExampleFamily, p2, hval2]
+    have hv3 : padicValRat p3.1 (negExampleFamily p3) = 2 := by simp [negExampleFamily, p3, hval3]
+    rw [hv2, hv3]
+    have h72 : (72 : ℝ) = (2 : ℝ) ^ 3 * (3 : ℝ) ^ 2 := by norm_num
+    rw [h72, Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow]
+    push_cast; simp [p2, p3]
+  have hopt : optMultiplier negExampleFamily = 1 / 72 := by
+    rw [optMultiplier_eq_prod hfin]
+    have hsub : hfin.toFinset ⊆ ({p2, p3} : Finset Nat.Primes) := by
+      intro p hp; simpa using hsupp ((Set.Finite.mem_toFinset hfin).mp hp)
+    have heq := Finset.prod_subset
+      (f := fun p : Nat.Primes =&gt; (p.1 : ℚ) ^ (-(padicValRat p.1 (negExampleFamily p))))
+      hsub (fun p _ hnot =&gt; by
+        have hz : padicValRat p.1 (negExampleFamily p) = 0 := by
+          by_contra hne; exact hnot ((Set.Finite.mem_toFinset hfin).mpr hne)
+        rw [hz]; norm_num)
+    rw [heq, Finset.prod_pair h23]
+    have hv2 : padicValRat p2.1 (negExampleFamily p2) = 3 := by simp [negExampleFamily, p2, hval2]
+    have hv3 : padicValRat p3.1 (negExampleFamily p3) = 2 := by simp [negExampleFamily, p3, hval3]
+    rw [hv2, hv3]; norm_num [p2, p3]
+  refine ⟨hfh, hopt, ?_⟩
+  rw [hfh]; exact neg_lt_zero.mpr (Real.log_pos (by norm_num))</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>And
+  (Eq (GreenV11.B1.FamilyHeight.familyHeight GreenV11.B1.FamilyHeight.negExampleFamily)
+    (Real.instNeg.neg (Real.log 72)))
+  (And (Eq (GreenV11.B1.FamilyHeight.optMultiplier GreenV11.B1.FamilyHeight.negExampleFamily) (1 / 72))
+    (Real.instLT.lt (GreenV11.B1.FamilyHeight.familyHeight GreenV11.B1.FamilyHeight.negExampleFamily) 0))</pre><h3>Typ</h3><pre>And, Eq, Real, GreenV11.B1.FamilyHeight.familyHeight, GreenV11.B1.FamilyHeight.negExampleFamily, Neg.neg, Real.instNeg, Real.log, OfNat.ofNat, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, Nat, instOfNatNat, Nat.instNeZeroSucc, Rat, GreenV11.B1.FamilyHeight.optMultiplier, HDiv.hDiv, instHDiv, Rat.instDiv, Rat.instOfNat, LT.lt, Real.instLT, Zero.toOfNat0, Real.instZero</pre><h3>Term</h3><pre>Nat.Primes, Subtype.mk, Nat, Nat.Prime, OfNat.ofNat, instOfNatNat, Nat.prime_two, Nat.prime_three, Ne, Eq, Subtype.val, congrArg, Subtype, False.elim, False, Eq.mp, eq_false, Mathlib.Meta.NormNum.isNat_eq_false, Nat.instAddMonoidWithOne, Nat.instCharZero, Mathlib.Meta.NormNum.isNat_ofNat, Eq.refl, Bool, Bool.false, Int, padicValRat, Rat, Rat.instOfNat, instOfNat, Fact, Fact.mk, Eq.mpr, HPow.hPow, instHPow, Rat.instPowNat, Nat.cast, Rat.instNatCast, id, Mathlib.Meta.NormNum.isNat_eq_true, AddGroupWithOne.toAddMonoidWithOne, Ring.toAddGroupWithOne, DivisionRing.toRing, Rat.instDivisionRing, Mathlib.Meta.NormNum.isNat_pow, Rat.semiring, Mathlib.Meta.NormNum.isNat_natCast, Mathlib.Meta.NormNum.IsNatPowT.run, Mathlib.Meta.NormNum.IsNatPowT.bit1, HMul.hMul, instHMul, Int.instMul, instNatCastInt, padicValRat.pow, padicValRat.self, Mathlib.Meta.NormNum.isNat_lt_true, Nat.instSemiring, Nat.instPartialOrder, StarOrderedRing.toIsOrderedRing, Nat.instCommSemiring, Nat.instStarRing, Nat.instStarOrderedRing, Int.instRing, Mathlib.Meta.NormNum.isNat_mul, Int.instSemiring, Distrib.toMul, instDistribOfSemiring, Mathlib.Meta.NormNum.IsNatPowT.bit0, LE.le, Set, Set.instLE, Set.ofPred, GreenV11.B1.FamilyHeight.negExampleFamily, Insert.insert, Set.instInsert, Singleton.singleton, Set.instSingletonSet, Membership.mem, Set.instMembership, Decidable.byContradiction, Set.decidableInsert, Nat.instDecidableEqPrimes, Set.decidableSingleton, Not, Or.inl, Subtype.ext, Or.inr, of_eq_true, Eq.trans, True, congrFun&#x27;, ite, instDecidableEqNat, ite_eq_right_of_eq_false, padicValRat.one, eq_self, Set.Finite, Set.Finite.subset, Set.toFinite, Finite.Set.finite_insert, Finite.of_fintype, Set.Elem, Set.fintypeSingleton, Real, GreenV11.B1.FamilyHeight.familyHeight, Neg.neg, Real.instNeg, Real.log, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc, Function.support, Real.instZero, Real.instMul, Int.cast, Real.instIntCast, SetLike.coe, Finset, Finset.instSetLike, Finset.instInsert, Finset.instSingleton, Zero.toOfNat0, MulZeroClass.toZero, instMulZeroClassOfSemiring, Real.semiring, NegZeroClass.toZero, SubNegZeroMonoid.toNegZeroClass, SubtractionMonoid.toSubNegZeroMonoid, AddGroup.toSubtractionMonoid, AddGroupWithOne.toAddGroup, Real.instRing, Int.cast_zero, MulZeroClass.zero_mul, Or, Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff._simp_1, Set.mem_singleton_iff._simp_1, finsum, Real.instAddCommMonoid, Finset.sum, finsum_eq_sum_of_support_subset, HAdd.hAdd, instHAdd, AddZero.toAdd, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, AddCommMonoid.toAddMonoid, Finset.sum_pair, ite_eq_left_of_eq_true, Nat.succ_ne_self._simp_1, NPow.toPow, Monoid.toNPow, Real.instMonoid, AddMonoidWithOne.toNatCast, Mathlib.Meta.NormNum.instAtLeastTwo, Real.instAdd, Real.log_mul, FloorSemiring.instCharZero, Ring.toSemiring, Real.partialOrder, FloorRing.toFloorSemiring, Real.linearOrder, Real.instFloorRing, Nat.cast_zero, Real.log_pow, congr, Int.cast_ofNat, SubNegMonoid.toAddMonoid, SubtractionMonoid.toSubNegMonoid, SubtractionCommMonoid.toSubtractionMonoid, AddCommGroup.toDivisionAddCommMonoid, Real.instAddCommGroup, SubNegMonoid.toNeg, neg_add_rev, GreenV11.B1.FamilyHeight.optMultiplier, HDiv.hDiv, instHDiv, Rat.instDiv, Finset.prod, Rat.commMonoid, Set.Finite.toFinset, Rat.instPowInt, Int.instNegInt, GreenV11.B1.FamilyHeight.optMultiplier_eq_prod, Preorder.toLE, PartialOrder.toPreorder, Finset.instPartialOrder, SetLike.instMembership, Finset.mem_insert._simp_1, Finset.mem_singleton._simp_1, Iff.mp, Set.Finite.mem_toFinset, Finset.prod_subset, Int.instDecidableEq, Iff.mpr, One.toOfNat1, MulOne.toOne, MulOneClass.toMulOne, Monoid.toMulOneClass, CommMonoid.toMonoid, Rat.monoid, DivInvMonoid.toMonoid, DivisionRing.toDivInvMonoid, Mathlib.Meta.NormNum.IsNat.to_eq, Mathlib.Meta.NormNum.instAddMonoidWithOne, Mathlib.Meta.NormNum.IsInt.to_isNat, NegZeroClass.toNeg, Ring.toAddCommGroup, Mathlib.Meta.NormNum.isInt_neg, Int.ofNat, Mathlib.Meta.NormNum.IsNat.to_isInt, zpow_ofNat, pow_zero, eq_true, True.intro, MulOne.toMul, Finset.prod_pair, Mathlib.Meta.NormNum.isNNRat_eq_true, DivisionSemiring.toSemiring, Semifield.toDivisionSemiring, Field.toSemifield, Rat.instField, Mathlib.Meta.NormNum.isNNRat_mul, Mathlib.Meta.NormNum.isNNRat_zpow_neg, Int.negOfNat, Mathlib.Meta.NormNum.isNNRat_inv_pos, Rat.instCharZero, Semiring.toMonoid, Mathlib.Meta.NormNum.IsNat.to_isNNRat, Mathlib.Meta.NormNum.IsNat.raw_refl, Nat.mul, Mathlib.Meta.NormNum.isNNRat_div, Inv.inv, InvOneClass.toInv, DivInvOneMonoid.toInvOneClass, DivisionMonoid.toDivInvOneMonoid, GroupWithZero.toDivisionMonoid, DivisionSemiring.toGroupWithZero, And.intro, And, LT.lt, Real.instLT, Real.instAddGroup, neg_lt_zero, IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono, AddGroup.toSubNegMonoid, instIsLeftCancelAddOfAddLeftReflectLE, AddGroup.addLeftReflectLE_of_addLeftMono, IsOrderedAddMonoid.toAddLeftMono, Real.instPreorder, Real.instIsOrderedAddMonoid, Real.log_pos, Real.instIsOrderedRing, Real.instOne, Nat.cast_one</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte beide Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/family_height.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/fh02/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Rechenregeln der Familienhöhe</a></h2><nav><a href="fh02-familyheight_one-60c2571cfc.html">familyHeight_one</a> · <a href="fh02-familyheight_mul-852acd3c55.html">familyHeight_mul</a> · <a href="fh02-familyheight_inv-5e10fa50e3.html">familyHeight_inv</a> · <a href="fh02-familyheight_div-6182ba256d.html">familyHeight_div</a> · <a href="fh02-familyheight_pow-72af199997.html">familyHeight_pow</a> · <a href="fh02-familyheight_const-330534300f.html">familyHeight_const</a> · <a href="fh02-negexamplefamily-06edde0f40.html">negExampleFamily</a> · <a href="fh02-familyheight_neg_example-25aafb352c.html">familyHeight_neg_example</a> · <a href="fh02-familyheight_can_be_negative-b213685b70.html">familyHeight_can_be_negative</a></nav></main></body></html>

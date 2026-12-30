@@ -1,0 +1,193 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-30T23:57:54.510087+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "RationalFamilyHeight.lean": "8bbd7a9fe30fa0fd85a07281c21cae49617deb28666384f3074fe897b15d9168"
+  },
+  "scriptSha256": "fc9f142629b0ef9aaeb13cf273a9fca0de59a48ece95283bf9c35cbd8b42f08f",
+  "inputs": {
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "grid": [
+      "0",
+      "1",
+      "-2",
+      "1/3",
+      "5/2",
+      "-3/5"
+    ],
+    "exponents": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "arithmetic": "exact rational, real heights represented by exp",
+    "examples": {
+      "familyHeight_one": [
+        3,
+        0,
+        "1"
+      ],
+      "familyHeight_mul": [
+        "1/4",
+        "3",
+        "3/4"
+      ],
+      "familyHeight_inv": [
+        "1/4",
+        "4",
+        "1"
+      ],
+      "familyHeight_div": [
+        "1/4",
+        "3",
+        "1/12"
+      ],
+      "familyHeight_pow": [
+        2,
+        "2",
+        "4"
+      ],
+      "familyHeight_const": [
+        "-4/3",
+        "4/3",
+        "3/4"
+      ],
+      "negExampleFamily": [
+        3,
+        "9",
+        2
+      ],
+      "familyHeight_neg_example": [
+        "1/9",
+        "1/72",
+        "1/72"
+      ],
+      "familyHeight_can_be_negative": [
+        2,
+        "1/5184",
+        1
+      ]
+    },
+    "logColumnsOneBased": [
+      [
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [],
+      [
+        1,
+        2
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "results": {
+    "familyHeight_one": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_mul": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 15626,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_inv": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 217,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_div": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 15626,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_pow": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 1297,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_const": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 201,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "negExampleFamily": {
+      "kind": "def",
+      "module": "RationalFamilyHeight",
+      "checks": 12,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_neg_example": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight_can_be_negative": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "zero component destroys additivity": true,
+    "zero denominator destroys subtraction": true,
+    "inverse may change the height": true,
+    "zeroth power need not preserve height": true,
+    "constant height is not log absolute value": true,
+    "dropping the 3 branch changes the example": true,
+    "adding instead of multiplying prime powers fails": true,
+    "a positive multiplier need not have nonnegative log": true
+  },
+  "scope": "Exact finite-support examples via positive log arguments. The general finite-dimensional statements require the Lean proofs."
+}

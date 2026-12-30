@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum die anderen Spaltenzahlen den Exponenten bestimmen · B1 · Kroneckerprodukte</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/kron.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Kroneckerprodukte · Lean-Satz · GreenV11.B1.TensorVolume.volumeZ_chainKron</p>
+<h1>Warum die anderen Spaltenzahlen den Exponenten bestimmen</h1><p class="formula">D = ∏ⱼ dⱼ,   Z(K) = ∏ⱼ Z(Aⱼ)^(D/dⱼ)</p><p>Die Gram-Determinante Z des Kronecker-Produkts K lässt sich aus den einzelnen Gram-Determinanten berechnen. Für jede Spalte von Aⱼ gibt es D/dⱼ Möglichkeiten, die übrigen Spalten auszuwählen.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Alle rationalen Faktoren haben positive Spaltenzahlen dⱼ. Es gilt Z(A) = det(AᵀA). Im Beispiel bilden [t], die Einheitsmatrix I₂ und [b] die Kette.</p><pre>theorem volumeZ_chainKron : ∀ {r : ℕ} {m d : Fin r → ℕ}
+    (_hd : ∀ j : Fin r, 0 &lt; d j)
+    (A : (j : Fin r) → Matrix (Fin (m j)) (Fin (d j)) ℚ),
+    volumeZ (chainKron A) = ∏ j : Fin r, (volumeZ (A j)) ^ ((∏ k : Fin r, d k) / d j)
+  | 0, _, _, _, _ =&gt; by
+    unfold volumeZ gramMat chainKron
+    have hM : (Matrix.of fun (_ _ : PUnit.{1}) =&gt; (1 : ℚ))ᵀ *
+        (Matrix.of fun (_ _ : PUnit.{1}) =&gt; (1 : ℚ)) = (1 : Matrix PUnit.{1} PUnit.{1} ℚ) </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Bei t = 2 und b = 1/2 sind die Gewichte 2, 1 und 2. Die Beiträge 16, 1 und 1/16 ergeben zusammen 1.</p><div class="controls"><label>t <input type="range" min="-2.5" max="2.5" step="0.05" value="2"><output></output></label><label>b <input type="range" min="-2" max="2" step="0.05" value="0.5"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="t⁴;b⁴;(tb)⁴ über Abhängigkeit von t" data-name="volumeZ_chainKron" data-labels="[&quot;t⁴&quot;, &quot;b⁴&quot;, &quot;(tb)⁴&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Die leere Kette hat die Gram-Matrix [1]. Ihre Determinante stimmt mit dem leeren Produkt 1 überein.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Sei R das Produkt der restlichen Spaltenzahlen. Die Zweifaktorformel liefert Z(A₀)^R · Z(Rest)^d₀. Wegen d₀ &gt; 0 gilt R = D/d₀.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Setze die Produktformel für den Rest ein. Jede restliche Spaltenzahl dⱼ teilt R, also wächst ihr Exponent von R/dⱼ auf d₀·(R/dⱼ) = D/dⱼ.</p></article></section></div>
+<p class="muted">Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Auch eine verschwindende Gram-Determinante ist erlaubt. Da jedes Gewicht positiv ist, verschwindet dann das gesamte Produkt.</p>
+<h2>Gegenrechnung</h2><p>Direkt ergibt sich K = tb·I₂. Seine Gram-Matrix ist (tb)²·I₂ und ihre Determinante beträgt (tb)⁴. Die Division in Lean erfolgt in den natürlichen Zahlen. Für dⱼ = 0 entfällt die Begründung durch exaktes Kürzen.</p><p><a href="../data/proof-atlas/review/kron-volumez_chainkron-9f327ddb22.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/kron/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/ArithmeticTensorVolume.lean#L182">Quelle · Zeile 182</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>121bbb30595e09f6</code><br>SHA-256 der Datei <code>121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566</code></p>
+<pre>theorem volumeZ_chainKron : ∀ {r : ℕ} {m d : Fin r → ℕ}
+    (_hd : ∀ j : Fin r, 0 &lt; d j)
+    (A : (j : Fin r) → Matrix (Fin (m j)) (Fin (d j)) ℚ),
+    volumeZ (chainKron A) = ∏ j : Fin r, (volumeZ (A j)) ^ ((∏ k : Fin r, d k) / d j)
+  | 0, _, _, _, _ =&gt; by
+    unfold volumeZ gramMat chainKron
+    have hM : (Matrix.of fun (_ _ : PUnit.{1}) =&gt; (1 : ℚ))ᵀ *
+        (Matrix.of fun (_ _ : PUnit.{1}) =&gt; (1 : ℚ)) = (1 : Matrix PUnit.{1} PUnit.{1} ℚ) := by
+      ext ⟨⟩ ⟨⟩; simp [Matrix.mul_apply, Finset.univ_unique]
+    rw [Fin.prod_univ_zero]
+    change ((Matrix.of fun (_ _ : PUnit.{1}) =&gt; (1 : ℚ))ᵀ *
+        (Matrix.of fun (_ _ : PUnit.{1}) =&gt; (1 : ℚ))).det = 1
+    rw [hM]; exact Matrix.det_one
+  | r + 1, m, d, hd, A =&gt; by
+    change volumeZ (A 0 ⊗ₖ chainKron (fun j =&gt; A j.succ)) = _
+    rw [volumeZ_kronecker, Fintype.card_fin, card_chainIn (fun j =&gt; d j.succ),
+      volumeZ_chainKron (fun j =&gt; hd j.succ) (fun j =&gt; A j.succ),
+      Fin.prod_univ_succ]
+    congr 1
+    · congr 1
+      rw [Fin.prod_univ_succ, Nat.mul_div_cancel_left _ (hd 0)]
+    · rw [← Finset.prod_pow]
+      refine Finset.prod_congr rfl fun j _ =&gt; ?_
+      rw [← pow_mul]
+      congr 1
+      rw [Fin.prod_univ_succ, mul_comm ((∏ k : Fin r, d k.succ) / d j.succ) (d 0),
+        ← Nat.mul_div_assoc (d 0) (Finset.dvd_prod_of_mem (fun k : Fin r =&gt; d k.succ) (Finset.mem_univ j))]</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {r : Nat} {m d : Fin r → Nat},
+  (∀ (j : Fin r), instLTNat.lt 0 (d j)) →
+    ∀ (A : (j : Fin r) → Matrix (Fin (m j)) (Fin (d j)) Rat),
+      Eq (GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.TensorVolume.chainKron A))
+        (Finset.univ.prod fun j ↦
+          instHPow.hPow (GreenV11.B1.TensorVolume.volumeZ (A j)) (instHDiv.hDiv (Finset.univ.prod fun k ↦ d k) (d j)))</pre><h3>Typ</h3><pre>Nat, Fin, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Matrix, Rat, Eq, GreenV11.B1.TensorVolume.volumeZ, GreenV11.B1.TensorVolume.chainOut, GreenV11.B1.TensorVolume.chainIn, GreenV11.B1.TensorVolume.instFintypeChainOut, GreenV11.B1.TensorVolume.instFintypeChainIn, GreenV11.B1.TensorVolume.instDecEqChainIn, GreenV11.B1.TensorVolume.chainKron, Finset.prod, Rat.commMonoid, Finset.univ, Fin.fintype, HPow.hPow, instHPow, Rat.instPowNat, instDecidableEqFin, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.instCommMonoid</pre><h3>Term</h3><pre>Nat, Fin, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Matrix, Rat, Nat.brecOn, Eq, GreenV11.B1.TensorVolume.volumeZ, GreenV11.B1.TensorVolume.chainOut, GreenV11.B1.TensorVolume.chainIn, GreenV11.B1.TensorVolume.instFintypeChainOut, GreenV11.B1.TensorVolume.instFintypeChainIn, GreenV11.B1.TensorVolume.instDecEqChainIn, GreenV11.B1.TensorVolume.chainKron, Finset.prod, Rat.commMonoid, Finset.univ, Fin.fintype, HPow.hPow, instHPow, Rat.instPowNat, instDecidableEqFin, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.instCommMonoid, GreenV11.B1.TensorVolume.volumeZ_chainKron._f</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte beide Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/metric_flow_gram.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/kron/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Tensorketten</a></h2><nav><a href="kron-grammat_kronecker-33557495dc.html">gramMat_kronecker</a> · <a href="kron-volumez_kronecker-4068d8e581.html">volumeZ_kronecker</a> · <a href="kron-padicvalrat_volumez_kronecker-6c21b34ad5.html">padicValRat_volumeZ_kronecker</a> · <a href="kron-chainin-dea7a97491.html">chainIn</a> · <a href="kron-chainout-99d4a479a2.html">chainOut</a> · <a href="kron-instfintypechainin-39cf0abf38.html">instFintypeChainIn</a> · <a href="kron-instdeceqchainin-df96babd7a.html">instDecEqChainIn</a> · <a href="kron-instfintypechainout-cc566232df.html">instFintypeChainOut</a> · <a href="kron-card_chainin-80abdc619f.html">card_chainIn</a> · <a href="kron-chainkron-5609b2fd23.html">chainKron</a> · <a href="kron-volumez_chainkron-9f327ddb22.html">volumeZ_chainKron</a> · <a href="kron-padicvalrat_volumez_chainkron-3225203d74.html">padicValRat_volumeZ_chainKron</a> · <a href="kron-volumez_chainkron_pos-39e9fb027b.html">volumeZ_chainKron_pos</a></nav></main></body></html>

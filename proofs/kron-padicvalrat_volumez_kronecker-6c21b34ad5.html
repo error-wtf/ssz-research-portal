@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie Zähler und Nenner zur Primzahlbewertung beitragen · B1 · Kroneckerprodukte</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/kron.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Kroneckerprodukte · Lean-Satz · GreenV11.B1.TensorVolume.padicValRat_volumeZ_kronecker</p>
+<h1>Wie Zähler und Nenner zur Primzahlbewertung beitragen</h1><p class="formula">νₚ(Z(A ⊗ B)) = dᴮ νₚ(Z(A)) + dᴬ νₚ(Z(B))</p><p>Die Bewertung zählt den Exponenten einer Primzahl im Zähler abzüglich des Exponenten im Nenner. Dadurch erscheinen die beiden Potenzen der Volumenformel als gewichtete Summanden.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>p ist prim. A und B haben dᴬ und dᴮ Spalten und beide Gram-Determinanten sind ungleich null. Im Diagramm gilt p = 2, A = [2ᵏ] und B = diag(2ˡ,1) mit ganzzahligen Exponenten.</p><pre>theorem padicValRat_volumeZ_kronecker {p : ℕ} (hp : p.Prime)
+    {ι₁ κ₁ ι₂ κ₂ : Type*}
+    [Fintype ι₁] [Fintype κ₁] [Fintype ι₂] [Fintype κ₂]
+    [DecidableEq κ₁] [DecidableEq κ₂]
+    {A : Matrix ι₁ κ₁ ℚ} {B : Matrix ι₂ κ₂ ℚ}
+    (hA : volumeZ A ≠ 0) (hB : volumeZ B ≠ 0) :
+    padicValRat p (volumeZ (A ⊗ₖ B)) =
+      (Fintype.card κ₂ : ℤ) * padicValRat p (volumeZ A) +
+      (Fintype.card κ₁ : ℤ) * padicValRat p (volumeZ B) </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von k</h2>
+<p>Für k = 1 und l = −1 erhält man 4 und −2 als Beiträge. Zusammen ergeben sie die Bewertung 2.</p><div class="controls"><label>k <input type="range" min="-3" max="3" step="1" value="1"><output></output></label><label>l <input type="range" min="-3" max="3" step="1" value="-1"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="4k;2l;4k+2l über Abhängigkeit von k" data-name="padicValRat_volumeZ_kronecker" data-labels="[&quot;4k&quot;, &quot;2l&quot;, &quot;4k+2l&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Setze die Produktformel für Z ein. Die zwei Potenzen sind wegen der Annahmen über Z(A) und Z(B) beide ungleich null.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Die Bewertung ihres Produkts ist die Summe der Bewertungen. Damit können die beiden Faktoren getrennt betrachtet werden.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Ziehe die natürlichen Exponenten als ganzzahlige Multiplikatoren vor die Bewertungen. Bei einer Spalte in A und zwei in B ergibt sich 4k + 2l.</p></article></section></div>
+<p class="muted">Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Die Bewertung ist hier eine ganze Zahl. Bei verschwindender Determinante wäre die verwendete Additivitätsregel nicht anwendbar.</p>
+<h2>Gegenrechnung</h2><p>A ⊗ B ist im Beispiel diag(1,2). Seine Gram-Determinante 4 enthält die Primzahl 2 genau zweimal. Ein negativer Summand zeigt einen Nenneranteil. Er bedeutet kein negatives geometrisches Volumen.</p><p><a href="../data/proof-atlas/review/kron-padicvalrat_volumez_kronecker-6c21b34ad5.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/kron/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/ArithmeticTensorVolume.lean#L128">Quelle · Zeile 128</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>121bbb30595e09f6</code><br>SHA-256 der Datei <code>121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566</code></p>
+<pre>theorem padicValRat_volumeZ_kronecker {p : ℕ} (hp : p.Prime)
+    {ι₁ κ₁ ι₂ κ₂ : Type*}
+    [Fintype ι₁] [Fintype κ₁] [Fintype ι₂] [Fintype κ₂]
+    [DecidableEq κ₁] [DecidableEq κ₂]
+    {A : Matrix ι₁ κ₁ ℚ} {B : Matrix ι₂ κ₂ ℚ}
+    (hA : volumeZ A ≠ 0) (hB : volumeZ B ≠ 0) :
+    padicValRat p (volumeZ (A ⊗ₖ B)) =
+      (Fintype.card κ₂ : ℤ) * padicValRat p (volumeZ A) +
+      (Fintype.card κ₁ : ℤ) * padicValRat p (volumeZ B) := by
+  have : Fact p.Prime := ⟨hp⟩
+  rw [volumeZ_kronecker,
+    padicValRat.mul (pow_ne_zero _ hA) (pow_ne_zero _ hB),
+    padicValRat.pow (volumeZ A), padicValRat.pow (volumeZ B)]</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {p : Nat},
+  Nat.Prime p →
+    ∀ {ι₁ : Type u_1} {κ₁ : Type u_2} {ι₂ : Type u_3} {κ₂ : Type u_4} [inst : Fintype ι₁] [inst_1 : Fintype κ₁]
+      [inst_2 : Fintype ι₂] [inst_3 : Fintype κ₂] [inst_4 : DecidableEq κ₁] [inst_5 : DecidableEq κ₂]
+      {A : Matrix ι₁ κ₁ Rat} {B : Matrix ι₂ κ₂ Rat},
+      Ne (GreenV11.B1.TensorVolume.volumeZ A) 0 →
+        Ne (GreenV11.B1.TensorVolume.volumeZ B) 0 →
+          Eq
+            (padicValRat p
+              (GreenV11.B1.TensorVolume.volumeZ (Matrix.kroneckerMap (fun x1 x2 ↦ instHMul.hMul x1 x2) A B)))
+            (instHAdd.hAdd (instHMul.hMul (Fintype.card κ₂).cast (padicValRat p (GreenV11.B1.TensorVolume.volumeZ A)))
+              (instHMul.hMul (Fintype.card κ₁).cast (padicValRat p (GreenV11.B1.TensorVolume.volumeZ B))))</pre><h3>Typ</h3><pre>Nat, Nat.Prime, Fintype, DecidableEq, Matrix, Rat, Ne, GreenV11.B1.TensorVolume.volumeZ, OfNat.ofNat, Rat.instOfNat, Eq, Int, padicValRat, Prod, instFintypeProd, instDecidableEqProd, Matrix.kroneckerMap, HMul.hMul, instHMul, Rat.instMul, HAdd.hAdd, instHAdd, Int.instAdd, Int.instMul, Nat.cast, instNatCastInt, Fintype.card</pre><h3>Term</h3><pre>Nat, Nat.Prime, Fintype, DecidableEq, Matrix, Rat, Ne, GreenV11.B1.TensorVolume.volumeZ, OfNat.ofNat, Rat.instOfNat, Fact, Fact.mk, Eq.mpr, Eq, Int, padicValRat, Prod, instFintypeProd, instDecidableEqProd, Matrix.kroneckerMap, HMul.hMul, instHMul, Rat.instMul, HAdd.hAdd, instHAdd, Int.instAdd, Int.instMul, Nat.cast, instNatCastInt, Fintype.card, HPow.hPow, instHPow, Rat.instPowNat, id, congrArg, GreenV11.B1.TensorVolume.volumeZ_kronecker, NPow.toPow, Monoid.toNPow, MonoidWithZero.toMonoid, Semiring.toMonoidWithZero, Rat.semiring, padicValRat.mul, pow_ne_zero, IsFormallyReal.instIsReduced, DivisionRing.toRing, Rat.instDivisionRing, IsFormallyReal.instOfIsStrictOrderedRing, Rat.linearOrder, Rat.instIsStrictOrderedRing, padicValRat.pow, Eq.refl</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte beide Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/metric_flow_gram.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/kron/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Tensorketten</a></h2><nav><a href="kron-grammat_kronecker-33557495dc.html">gramMat_kronecker</a> · <a href="kron-volumez_kronecker-4068d8e581.html">volumeZ_kronecker</a> · <a href="kron-padicvalrat_volumez_kronecker-6c21b34ad5.html">padicValRat_volumeZ_kronecker</a> · <a href="kron-chainin-dea7a97491.html">chainIn</a> · <a href="kron-chainout-99d4a479a2.html">chainOut</a> · <a href="kron-instfintypechainin-39cf0abf38.html">instFintypeChainIn</a> · <a href="kron-instdeceqchainin-df96babd7a.html">instDecEqChainIn</a> · <a href="kron-instfintypechainout-cc566232df.html">instFintypeChainOut</a> · <a href="kron-card_chainin-80abdc619f.html">card_chainIn</a> · <a href="kron-chainkron-5609b2fd23.html">chainKron</a> · <a href="kron-volumez_chainkron-9f327ddb22.html">volumeZ_chainKron</a> · <a href="kron-padicvalrat_volumez_chainkron-3225203d74.html">padicValRat_volumeZ_chainKron</a> · <a href="kron-volumez_chainkron_pos-39e9fb027b.html">volumeZ_chainKron_pos</a></nav></main></body></html>

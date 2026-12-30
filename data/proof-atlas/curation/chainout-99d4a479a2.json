@@ -1,0 +1,45 @@
+{
+  "id": "chainout-99d4a479a2",
+  "fullName": "GreenV11.B1.TensorVolume.chainOut",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "121bbb30595e09f6",
+  "fullSourceSha256": "121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566",
+  "detailPage": {
+    "path": "proofs/kron-chainout-99d4a479a2.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/kron-chainout-99d4a479a2.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/kron-chainout-99d4a479a2.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Eine Ausgabeadresse entsteht aus einer Zeilenwahl pro Faktor. Dadurch lassen sich Produkte rechteckiger Matrizen mit unterschiedlichen Eingangs- und Ausgangsgrößen beschreiben.",
+  "derivation": [
+    "Nach der letzten Zeilenwahl endet die Adresse mit dem einzigen Wert von PUnit. Das liefert zugleich die Ausgabeadresse der leeren Kette.",
+    "Die letzten beiden Faktoren stellen zwei und drei Zeilen zur Wahl. Ihre sechs Kombinationen bilden die Restadressen.",
+    "Jede der n Zeilen des ersten Faktors kann mit jeder Restadresse verbunden werden. Es entstehen n · 6 Adressen der Form (i,(j,(k,⋆)))."
+  ],
+  "scopeNote": "Die Zeilenzahl sagt weder etwas über die Spaltenzahl noch über den Rang des Produkts. Ein Faktor ohne Zeilen lässt keine Ausgabeadresse zu.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "m gibt für jeden Faktor seine Zeilenzahl an. Im Diagramm sind es n, 2 und 3 Zeilen. Fin(mⱼ) verwendet nullbasierte Indizes. Die Zeilenzahl sagt weder etwas über die Spaltenzahl noch über den Rang des Produkts. Ein Faktor ohne Zeilen lässt keine Ausgabeadresse zu.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/kron-chainout-99d4a479a2.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-30T17:05:31.319275+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/kron-chainout-99d4a479a2.md",
+    "goldSet": "data/proof-atlas/review/kron-chainout-99d4a479a2.csv"
+  }
+}

@@ -587,7 +587,7 @@ def _ingest_locked() -> None:
                 digest = krec.get("sourceSha256")
                 source_ok = (digest == ffull if digest else curated_current)
                 module_ok = ("/" + fpath).endswith("/" + krec["module"].replace(".", "/") + ".lean")
-                expected_kind = {"lemma":"theorem", "structure":"inductive", "abbrev":"def"}.get(kind, kind)
+                expected_kind = {"lemma":"theorem", "structure":"inductive", "abbrev":"def", "instance":"def"}.get(kind, kind)
                 if not source_ok or not module_ok or krec["kind"] != expected_kind:
                     krec = None
                     kernel_match_basis = "source-or-module-not-bound"

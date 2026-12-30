@@ -1,0 +1,228 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-30T17:05:31.185992+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "ArithmeticTensorVolume.lean": "121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566"
+  },
+  "scriptSha256": "dec295e96a077681f6dccc2a78b45af306d78da5693895b365bfe64134fd1ede",
+  "inputs": {
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "-1/2"
+        ]
+      ],
+      [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          "1/3"
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "primes": [
+      2,
+      3,
+      5
+    ],
+    "arithmetic": "exact rational",
+    "chainLengths": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "indexDimensions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "examples": {
+      "gramMat_kronecker": [
+        2,
+        3,
+        6
+      ],
+      "volumeZ_kronecker": [
+        "16",
+        "1",
+        "16"
+      ],
+      "padicValRat_volumeZ_kronecker": [
+        4,
+        -2,
+        2
+      ],
+      "chainIn": [
+        2,
+        3,
+        6
+      ],
+      "chainOut": [
+        4,
+        6,
+        24
+      ],
+      "card_chainIn": [
+        3,
+        2,
+        8
+      ],
+      "chainKron": [
+        2,
+        6,
+        -6
+      ],
+      "volumeZ_chainKron": [
+        16,
+        "1/16",
+        "1"
+      ],
+      "padicValRat_volumeZ_chainKron": [
+        8,
+        -4,
+        4
+      ],
+      "volumeZ_chainKron_pos": [
+        "1/4",
+        1,
+        "1/16"
+      ]
+    }
+  },
+  "results": {
+    "gramMat_kronecker": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 82,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volumeZ_kronecker": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 82,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "padicValRat_volumeZ_kronecker": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 109,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chainIn": {
+      "kind": "def",
+      "module": "ArithmeticTensorVolume",
+      "checks": 671,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chainOut": {
+      "kind": "def",
+      "module": "ArithmeticTensorVolume",
+      "checks": 671,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "card_chainIn": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 86,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "chainKron": {
+      "kind": "def",
+      "module": "ArithmeticTensorVolume",
+      "checks": 9725,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volumeZ_chainKron": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 586,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "padicValRat_volumeZ_chainKron": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 469,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volumeZ_chainKron_pos": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 157,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "factor order affects entries": true,
+    "unweighted volume product fails": true,
+    "unweighted valuation sum fails": true,
+    "empty chain has a unit index": true,
+    "zero dimension annihilates product": true,
+    "index count is not additive": true,
+    "singular factor destroys positivity": true
+  },
+  "scope": "Exact rational checks on finite matrix products and chains. The general finite-dimensional statements require the Lean proofs."
+}

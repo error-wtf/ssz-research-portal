@@ -1,0 +1,45 @@
+{
+  "id": "padicabsrat_inv-cd6a844eee",
+  "fullName": "GreenV11.B1.ProductFormula.padicAbsRat_inv",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "0326ef44b2e5bdbe",
+  "fullSourceSha256": "0326ef44b2e5bdbe205ad1ad1472b620cb733188bcca75ebd52398a6fb268d66",
+  "detailPage": {
+    "path": "proofs/pabs-padicabsrat_inv-cd6a844eee.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/pabs-padicabsrat_inv-cd6a844eee.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/pabs-padicabsrat_inv-cd6a844eee.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Beim Vertauschen von Zähler und Nenner wechselt die Bewertung ihr Vorzeichen. Der Betrag der neuen Zahl ist damit der Kehrwert des ursprünglichen Betrags.",
+  "derivation": [
+    "Für q = 0 vereinfacht sich jede Seite mit der Inversionskonvention und dem Betrag von null zu null.",
+    "Für q ≠ 0 ist auch q⁻¹ ≠ 0. Setze νₚ(q⁻¹) = −νₚ(q) in die Potenzformel ein.",
+    "Die doppelte Negation ergibt p^νₚ(q). Das ist genau der Kehrwert von p^(−νₚ(q))."
+  ],
+  "scopeNote": "Bei q = 0 gilt die Lean-Gleichung weiterhin, doch das Produkt der beiden Beträge ist dann null.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "p ist prim und q rational. Lean definiert die Inversion sowohl auf ℚ als auch auf ℝ bei null durch 0⁻¹ = 0. Bei q = 0 gilt die Lean-Gleichung weiterhin, doch das Produkt der beiden Beträge ist dann null.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/pabs-padicabsrat_inv-cd6a844eee.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-30T18:05:27.086074+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/pabs-padicabsrat_inv-cd6a844eee.md",
+    "goldSet": "data/proof-atlas/review/pabs-padicabsrat_inv-cd6a844eee.csv"
+  }
+}

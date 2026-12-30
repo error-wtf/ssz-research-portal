@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-30T23:00:52.352490+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "RationalFamilyHeight.lean": "8bbd7a9fe30fa0fd85a07281c21cae49617deb28666384f3074fe897b15d9168"
+  },
+  "scriptSha256": "982487424df8096dc47c0d825bb074a4463e387625ee81f0f4ab3dfae1c4e220",
+  "inputs": {
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "grid": [
+      "0",
+      "1",
+      "-2",
+      "1/3",
+      "5/2",
+      "-3/5"
+    ],
+    "multipliers": [
+      "1",
+      "-2",
+      "1/3",
+      "5/2",
+      "-7/5"
+    ],
+    "outside": "constant 1",
+    "arithmetic": "exact rational, real costs and heights represented by exp",
+    "examples": {
+      "HeightLe": [
+        [
+          1,
+          0
+        ],
+        2,
+        [
+          "4",
+          0
+        ]
+      ],
+      "HeightLe.mono": [
+        [
+          "2",
+          0
+        ],
+        [
+          "2",
+          2
+        ],
+        2
+      ],
+      "heightLe_one": [
+        2,
+        [
+          1,
+          0
+        ],
+        [
+          "1",
+          0
+        ]
+      ],
+      "HeightLe.mul": [
+        [
+          "4",
+          0
+        ],
+        [
+          "3",
+          0
+        ],
+        [
+          "12",
+          0
+        ]
+      ],
+      "heightLe_prod": [
+        2,
+        [
+          "2",
+          0
+        ],
+        [
+          "4",
+          0
+        ]
+      ],
+      "HeightLe.pow": [
+        2,
+        "4",
+        [
+          "4",
+          0
+        ]
+      ],
+      "familyHeight": [
+        [
+          "1/4",
+          0
+        ],
+        [
+          "3",
+          0
+        ],
+        [
+          "3/4",
+          0
+        ]
+      ],
+      "optMultiplier": [
+        "1/4",
+        "3",
+        "3/4"
+      ],
+      "optMultiplier_eq_prod": [
+        2,
+        "3/4",
+        "3/4"
+      ],
+      "optMultiplier_ne_zero": [
+        0,
+        "3/4",
+        1
+      ],
+      "padicValRat_optMultiplier": [
+        2,
+        -2,
+        0
+      ],
+      "padicAbsRat_optMultiplier_mul_eq_one": [
+        "1/4",
+        "4",
+        "1"
+      ],
+      "log_abs_optMultiplier_eq_familyHeight": [
+        "3/4",
+        [
+          "3/4",
+          0
+        ],
+        [
+          "3/4",
+          0
+        ]
+      ],
+      "heightLe_iff_familyHeight_le": [
+        [
+          "3/4",
+          0
+        ],
+        0,
+        1
+      ]
+    },
+    "logNotation": "A pair (r, s) in a plot triple represents log(r) + s."
+  },
+  "results": {
+    "HeightLe": {
+      "kind": "def",
+      "module": "RationalFamilyHeight",
+      "checks": 1297,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "HeightLe.mono": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 1297,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "heightLe_one": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 2,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "HeightLe.mul": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 197,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "heightLe_prod": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 2956,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "HeightLe.pow": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 5185,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "familyHeight": {
+      "kind": "def",
+      "module": "RationalFamilyHeight",
+      "checks": 217,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "optMultiplier": {
+      "kind": "def",
+      "module": "RationalFamilyHeight",
+      "checks": 217,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "optMultiplier_eq_prod": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 217,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "optMultiplier_ne_zero": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 217,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "padicValRat_optMultiplier": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 865,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "padicAbsRat_optMultiplier_mul_eq_one": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 501,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "log_abs_optMultiplier_eq_familyHeight": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 217,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "heightLe_iff_familyHeight_le": {
+      "kind": "theorem",
+      "module": "RationalFamilyHeight",
+      "checks": 501,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "zero multiplier excluded": true,
+    "archimedean bound necessary": true,
+    "negative error excluded": true,
+    "local deficit needs compensation": true,
+    "budget can fail at the full set": true,
+    "height may be negative": true,
+    "opposite exponent fails normalization": true,
+    "zero component prevents normalization": true,
+    "zero component breaks lower bound": true
+  },
+  "scope": "Exact finite-support examples with sampled witnesses. The general finite-dimensional statements require the Lean proofs."
+}

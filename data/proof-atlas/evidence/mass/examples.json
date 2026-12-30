@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-30T11:04:18.263634+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "V36Mass.lean": "3f0911feac305c52e0ffe38899f81e6cb22dabf45ed3251c2f186c429a76bd7f"
+  },
+  "scriptSha256": "0b539ba050a88ebf04ef750c1a8afd2097eaf8f053239c77996bb2ff77a9376d",
+  "inputs": {
+    "signed": [
+      "-2",
+      "-1",
+      "-1/2",
+      "0",
+      "1/8",
+      "1/2",
+      "1",
+      "2"
+    ],
+    "ratios": [
+      "1/100",
+      "1/4",
+      "1/2",
+      "3/4",
+      "99/100",
+      "1"
+    ],
+    "lengths": [
+      "0",
+      "1/4",
+      "1",
+      "8",
+      "32",
+      "100"
+    ],
+    "decimalPrecision": 82,
+    "scaledTolerance": "1E-42",
+    "centralStep": "1E-24",
+    "fractionChecks": "exact"
+  },
+  "results": {
+    "shift_response": {
+      "kind": "theorem",
+      "module": "V36Mass",
+      "checks": 513,
+      "maxScaledError": 1.60000000005e-47,
+      "failures": []
+    },
+    "cubic_unique": {
+      "kind": "theorem",
+      "module": "V36Mass",
+      "checks": 641,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "flux": {
+      "kind": "theorem",
+      "module": "V36Mass",
+      "checks": 65,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "bounds": {
+      "kind": "theorem",
+      "module": "V36Mass",
+      "checks": 217,
+      "maxScaledError": 2.6041666666666667e-51,
+      "failures": []
+    },
+    "zero_length": {
+      "kind": "theorem",
+      "module": "V36Mass",
+      "checks": 24,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "first_variation": {
+      "kind": "theorem",
+      "module": "V36Mass",
+      "checks": 513,
+      "maxScaledError": 1.311655600795472e-44,
+      "failures": []
+    }
+  },
+  "negative": {
+    "shift_response: omitting W=1 changes derivative": true,
+    "cubic_unique: a=-1 gives distinct preimages 0 and 1": true,
+    "flux: broken cubic relation p=1,P=1,a=1": true,
+    "bounds: k=2 violates p<=P and P<=1 at W=1/4": true,
+    "bounds: replacing 8 by 9 fails for k=1/2 at W=8": true,
+    "zero_length: L=1 and w=1 contradict constant flux": true,
+    "first_variation: p(0)=2 at w=1 changes the coefficient": true
+  },
+  "scope": "Exact rational and finite decimal samples only. No interval certification, general existence theorem or empirical validation."
+}

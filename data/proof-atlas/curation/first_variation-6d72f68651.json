@@ -1,0 +1,45 @@
+{
+  "id": "first_variation-6d72f68651",
+  "fullName": "SSZ.V36.first_variation",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "3f0911feac305c52",
+  "fullSourceSha256": "3f0911feac305c52e0ffe38899f81e6cb22dabf45ed3251c2f186c429a76bd7f",
+  "detailPage": {
+    "path": "proofs/mass-first_variation-6d72f68651.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/mass-first_variation-6d72f68651.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/mass-first_variation-6d72f68651.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Bei festem w hängt die erste Änderung von p nur von der Flussänderung r und dem Ausgangswert des Koeffizienten ab. Dessen eigene Ableitung verschwindet aus der Formel, weil vor dem kubischen Term der Parameter t steht.",
+  "derivation": [
+    "Setze B(t) = a(t)p(t)³. Die Differenzierbarkeit von a und p bei null erlaubt die Produktregel für 2t B(t).",
+    "Die Ableitung des Produkts an der Stelle null ist 2B(0)+2·0·B′(0) = 2B(0). Dadurch entfällt auch der Term mit v. Mit p(0) = 1 bleibt B(0) = exp(−2w)w⁴.",
+    "Die Ableitung der gesamten rechten Seite ist u+2B(0). Wegen der Eindeutigkeit der Ableitung muss sie mit r übereinstimmen. Umstellen liefert −u = 2B(0)−r."
+  ],
+  "scopeNote": "Die Ableitungen nach dem Parameter sind vorausgesetzt. Für eine konkrete Lösung bestimmt die Flussgleichung r. Der Satz allein liefert weder diese Funktion noch eine Schranke für höhere Ordnungen.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Es gilt P(t) = p(t)+2t a(t)p(t)³ für alle reellen t, p(0) = 1 und a(0) = exp(−2w)w⁴. Die Ableitungen nach t bei null heißen u, v und r für p, a und P. Im Modell spielt L² die Rolle des Parameters. Die Ableitungen nach dem Parameter sind vorausgesetzt. Für eine konkrete Lösung bestimmt die Flussgleichung r. Der Satz allein liefert weder diese Funktion noch eine Schranke für höhere Ordnungen.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/mass-first_variation-6d72f68651.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-30T11:04:31.466177+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/mass-first_variation-6d72f68651.md",
+    "goldSet": "data/proof-atlas/review/mass-first_variation-6d72f68651.csv"
+  }
+}

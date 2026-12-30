@@ -1,0 +1,45 @@
+{
+  "id": "cubic_unique-47d4baab09",
+  "fullName": "SSZ.V36.cubic_unique",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "3f0911feac305c52",
+  "fullSourceSha256": "3f0911feac305c52e0ffe38899f81e6cb22dabf45ed3251c2f186c429a76bd7f",
+  "detailPage": {
+    "path": "proofs/mass-cubic_unique-47d4baab09.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/mass-cubic_unique-47d4baab09.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/mass-cubic_unique-47d4baab09.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Zwei verschiedene Steigungen können bei festem nichtnegativem Koeffizienten nicht denselben Fluss ergeben. Die Differenzkurve schneidet die Nullachse genau dort, wo die veränderliche Eingabe p den Referenzwert r erreicht.",
+  "derivation": [
+    "Ziehe f(r) von f(p) ab und klammere p−r aus. Wegen p³−r³ = (p−r)(p²+pr+r²) ergibt sich (p−r)[1+a(p²+pr+r²)].",
+    "Schreibe p²+pr+r² als ((p+r)²+p²+r²)/2. Dieser Ausdruck ist selbst bei entgegengesetzten Vorzeichen von p und r nichtnegativ. Die eckige Klammer ist also mindestens eins.",
+    "Bei gleichen Funktionswerten ist das Produkt null. Da die Klammer positiv ist, muss der erste Faktor p−r verschwinden."
+  ],
+  "scopeNote": "Lean zeigt die Eindeutigkeit bei gegebenen Lösungen. Die Existenz für beliebige rechte Seiten verlangt ein weiteres Argument, etwa Stetigkeit und die beiden unbeschränkten Grenzwerte.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "p und r sind reell, a ≥ 0. In der Schreibweise P = p + 2Ap³ des Vakuummodells entspricht das a dieses Satzes dem Koeffizienten 2A. Lean zeigt die Eindeutigkeit bei gegebenen Lösungen. Die Existenz für beliebige rechte Seiten verlangt ein weiteres Argument, etwa Stetigkeit und die beiden unbeschränkten Grenzwerte.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/mass-cubic_unique-47d4baab09.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-30T11:04:31.462903+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/mass-cubic_unique-47d4baab09.md",
+    "goldSet": "data/proof-atlas/review/mass-cubic_unique-47d4baab09.csv"
+  }
+}

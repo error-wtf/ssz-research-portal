@@ -1,0 +1,45 @@
+{
+  "id": "det_grammat_basis_change-b2bb6947b0",
+  "fullName": "GreenV11.B1.TensorVolume.det_gramMat_basis_change",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "121bbb30595e09f6",
+  "fullSourceSha256": "121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566",
+  "detailPage": {
+    "path": "proofs/gram-det_grammat_basis_change-b2bb6947b0.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/gram-det_grammat_basis_change-b2bb6947b0.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/gram-det_grammat_basis_change-b2bb6947b0.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die Transformation der Gram-Matrix wirkt auf beide Argumente des Skalarprodukts. Deshalb erscheint die Determinante von W zweimal. Ein Orientierungswechsel allein ändert den Gram-Wert nicht.",
+  "derivation": [
+    "Zerlege die Determinante des Produkts WᵀGW mit der Multiplikativität in det(Wᵀ) · det(G) · det(W).",
+    "Eine Matrix und ihre Transponierte haben dieselbe Determinante. Beide äußeren Faktoren sind daher gleich det W.",
+    "Setze det G = Z(Θ) und fasse die beiden Faktoren zusammen. Im Diagramm ist Z = b², sodass der transformierte Wert t²b² beträgt."
+  ],
+  "scopeNote": "Die Gleichung gilt auch für singuläre W. Bei t = 0 wird der transformierte Wert null. Ein echter Basiswechsel setzt dagegen ein invertierbares W voraus.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Θ ist eine endliche rationale Matrix und W eine quadratische rationale Matrix auf ihrem Definitionsraum. Im Diagramm hat Θ die Zeilen (1, 1) und (0, b), während W = diag(t, 1) gilt. Die Gleichung gilt auch für singuläre W. Bei t = 0 wird der transformierte Wert null. Ein echter Basiswechsel setzt dagegen ein invertierbares W voraus.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/gram-det_grammat_basis_change-b2bb6947b0.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-30T12:01:09.067001+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/gram-det_grammat_basis_change-b2bb6947b0.md",
+    "goldSet": "data/proof-atlas/review/gram-det_grammat_basis_change-b2bb6947b0.csv"
+  }
+}

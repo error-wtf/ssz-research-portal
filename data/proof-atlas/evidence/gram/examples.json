@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-30T12:01:09.418345+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "ArithmeticTensorVolume.lean": "121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566"
+  },
+  "scriptSha256": "0ddb505327fc92874e8ab1bb9938a11a6f82cf67799d4f1d12e16ac4f2b42355",
+  "inputs": {
+    "grid": [
+      "-1",
+      "0",
+      "1/2",
+      "1"
+    ],
+    "bases": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          "-1/2",
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "arithmetic": "exact rational",
+    "additionalCases": "empty columns, one row, rectangular lifts, nine player defaults"
+  },
+  "results": {
+    "gramMat": {
+      "kind": "def",
+      "module": "ArithmeticTensorVolume",
+      "checks": 513,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volumeZ": {
+      "kind": "def",
+      "module": "ArithmeticTensorVolume",
+      "checks": 515,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "gramMat_isHermitian": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 513,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "gramMat_quadForm_eq": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 8193,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "gramMat_posDef_of_injective": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 6993,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volumeZ_pos_of_injective": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 439,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volumeZ_ne_zero_of_injective": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 438,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "det_gramMat_basis_change": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 3073,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volume_ratio_eq_Z_ratio": {
+      "kind": "theorem",
+      "module": "ArithmeticTensorVolume",
+      "checks": 2049,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "reversing the Gram product changes its entries": true,
+    "dropping off-diagonal terms changes Z": true,
+    "corrupting one off-diagonal entry breaks symmetry": true,
+    "dropping the cross term changes the quadratic form": true,
+    "dependent columns admit a nonzero null vector": true,
+    "dependent columns give zero volume": true,
+    "an unsquared determinant fails under reflection": true,
+    "a singular common basis destroys the denominator": true,
+    "different basis changes need not preserve the ratio": true
+  },
+  "scope": "Exact finite rational examples with at most two columns. The general finite-dimensional statements require the Lean proofs."
+}

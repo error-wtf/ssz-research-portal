@@ -1,0 +1,45 @@
+{
+  "id": "grammat_quadform_eq-bd9c29ed61",
+  "fullName": "GreenV11.B1.TensorVolume.gramMat_quadForm_eq",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "121bbb30595e09f6",
+  "fullSourceSha256": "121bbb30595e09f6f91300c18c198532a4f51f7e4cf0d7529f1a656d1829e566",
+  "detailPage": {
+    "path": "proofs/gram-grammat_quadform_eq-bd9c29ed61.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/gram-grammat_quadform_eq-bd9c29ed61.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/gram-grammat_quadform_eq-bd9c29ed61.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die linke Seite wertet G auf den Koeffizienten v aus. Rechts wird zuerst die zugehörige Linearkombination der Spalten gebildet. Ihre quadrierte Länge hat denselben Wert.",
+  "derivation": [
+    "Ersetze G durch ΘᵀΘ. Fasse zuerst Θv zum Bildvektor z zusammen. Dann steht links vᵀΘᵀz.",
+    "Nutze vᵀΘᵀ = (Θv)ᵀ. Über den rationalen Zahlen gilt für die in Lean verwendete Konjugation star v = v.",
+    "Entwickle zᵀz als Summe der Koordinatenquadrate. Hier ist z = (t+u, 2u), daher addieren sich die beiden Beiträge (t+u)² und 4u²."
+  ],
+  "scopeNote": "Die Identität gilt auch für v = 0 und für Matrizen mit einem nichttrivialen Kern. Welche Vektoren den Wert null liefern, hängt von Θ ab.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Θ und v sind rational. Die Koordinaten von v sind durch die Spalten von Θ indiziert. Hier hat Θ die Zeilen (1, 1) und (0, 2), und v = (t, u). Die Identität gilt auch für v = 0 und für Matrizen mit einem nichttrivialen Kern. Welche Vektoren den Wert null liefern, hängt von Θ ab.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/gram-grammat_quadform_eq-bd9c29ed61.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-30T12:01:09.065377+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/gram-grammat_quadform_eq-bd9c29ed61.md",
+    "goldSet": "data/proof-atlas/review/gram-grammat_quadform_eq-bd9c29ed61.csv"
+  }
+}

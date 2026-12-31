@@ -1,0 +1,45 @@
+{
+  "id": "general_scalar_rescaling_invariant-4e6f4c57bb",
+  "fullName": "GreenV11.B1.AntiCircularity.general_scalar_rescaling_invariant",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "b10f1fe5aa5bf3a0",
+  "fullSourceSha256": "b10f1fe5aa5bf3a088bb7e10d32a1eaac0cad6a705b11c6e3f3a66c8fc08223e",
+  "detailPage": {
+    "path": "proofs/sc01-general_scalar_rescaling_invariant-4e6f4c57bb.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/sc01-general_scalar_rescaling_invariant-4e6f4c57bb.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/sc01-general_scalar_rescaling_invariant-4e6f4c57bb.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Der Wechsel des Maßstabs verändert beide Bewertungen. Die doppelte Determinantenbewertung und die Bewertung des Volumenquotienten verschieben sich um denselben Betrag mit demselben Vorzeichen. Ihre Differenz bleibt gleich.",
+  "derivation": [
+    "Berechne Z(tΘ₂) = t^(2D) Z(Θ₂) und det(t⁻¹C) = (t⁻¹)^D det C. Alle beteiligten Faktoren sind ungleich null.",
+    "Wende die Bewertungsregeln für Produkte, Potenzen und Quotienten an. Der erste Term 2νₚ(det C) ändert sich um −2Dνₚ(t). Dieselbe Änderung ergibt sich für die Bewertung des Quotienten.",
+    "Subtrahiere die beiden neuen Werte. Die Anteile −2Dνₚ(t) heben sich auf und der ursprüngliche lokale Ausdruck bleibt übrig."
+  ],
+  "scopeNote": "Bei t = 1 ändert sich kein Term. Der Wert t = 0 ist ausgeschlossen, da die kompensierende Skalierung eine Inversion benötigt.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "p ist prim. Die rationalen Matrizen Θ₁ und Θ₂ haben D Spalten und Z(Θᵢ) = det(ΘᵢᵀΘᵢ) ≠ 0. C ist rational und quadratisch der Größe D, det C ≠ 0 und t ∈ ℚ ist ungleich null. Bei t = 1 ändert sich kein Term. Der Wert t = 0 ist ausgeschlossen, da die kompensierende Skalierung eine Inversion benötigt.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/sc01-general_scalar_rescaling_invariant-4e6f4c57bb.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T03:01:26.614989+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/sc01-general_scalar_rescaling_invariant-4e6f4c57bb.md",
+    "goldSet": "data/proof-atlas/review/sc01-general_scalar_rescaling_invariant-4e6f4c57bb.csv"
+  }
+}

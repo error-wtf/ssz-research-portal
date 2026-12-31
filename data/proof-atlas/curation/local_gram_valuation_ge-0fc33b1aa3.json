@@ -1,0 +1,45 @@
+{
+  "id": "local_gram_valuation_ge-0fc33b1aa3",
+  "fullName": "GreenV11.B1.TwistedLattice.local_gram_valuation_ge",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw01-local_gram_valuation_ge-0fc33b1aa3.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw01-local_gram_valuation_ge-0fc33b1aa3.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw01-local_gram_valuation_ge-0fc33b1aa3.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die Gram-Determinante der transformierten Matrix ist bei p ganz. Zieht man die Beiträge der beiden Blöcke ab, erhält man eine untere Schranke für die zweite Form. Der Volumenquotient überträgt sie auf die erste.",
+  "derivation": [
+    "Aus Injektivität und Basiswechsel folgt Δᵢ > 0. Die Blockformel garantiert det(BᵀB) ≠ 0. Nach Umnummerierung sind alle Gram-Einträge lokal ganz, also gilt νₚ(det(BᵀB)) ≥ 0.",
+    "Zerlege die Bewertung über die Blockformel. Man erhält 0 ≤ 2νₚ(det C) + 2n′νₚ(γ) + νₚ(Δ₂).",
+    "Verwende Δ₁ = (Z₁/Z₂)Δ₂. Addiere die Bewertung des Quotienten zur Schranke für νₚ(Δ₂) und stelle die Terme um."
+  ],
+  "scopeNote": "Für C = [2^k] mit k = 0 wird die Schranke 2 erreicht. Die transformierte Matrix ist dann die Einheitsmatrix.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "p ist prim, W = [Y ∣ U] nach Umnummerierung invertierbar, beide Θᵢ injektiv, det C und γ ungleich null. B = Θ₂W diag(C,γ Iₙ′) ist eintragsweise bei p ganz. Δᵢ = det(WᵀΘᵢᵀΘᵢW), Zᵢ = det(ΘᵢᵀΘᵢ). Für C = [2^k] mit k = 0 wird die Schranke 2 erreicht. Die transformierte Matrix ist dann die Einheitsmatrix.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw01-local_gram_valuation_ge-0fc33b1aa3.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T01:04:52.303774+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw01-local_gram_valuation_ge-0fc33b1aa3.md",
+    "goldSet": "data/proof-atlas/review/tw01-local_gram_valuation_ge-0fc33b1aa3.csv"
+  }
+}

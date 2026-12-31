@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum die Gram-Determinante den Blockfaktor zweimal enthält · B1 · Blockmatrizen und Gram-Determinanten</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw01.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Blockmatrizen und Gram-Determinanten · Lean-Satz · GreenV11.B1.TwistedLattice.det_block_gram_eq</p>
+<h1>Warum die Gram-Determinante den Blockfaktor zweimal enthält</h1><p class="formula">det(BᵀB) = (det C)² γ^(2n′) det(WᵀΘᵀΘW)</p><p>Im Gram-Produkt erscheint die Blockmatrix auf beiden Seiten der mittleren Form. Ihre Determinante geht deshalb quadratisch ein. Ein Vorzeichenwechsel der Skalierung ändert das Ergebnis nicht.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Die rationalen Matrizen erfüllen B = ΘWS mit W = [Y ∣ U] und S = diag(C,γ Iₙ′). C ist quadratisch, n′ ist die Anzahl der Spalten von U.</p><pre>theorem det_block_gram_eq {m D n n&#x27; : ℕ}
+    (Θ : Matrix (Fin m) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (C : Matrix (Fin n) (Fin n) ℚ)
+    (γ : ℚ) :
+    (gramMat (blockLift Θ Y U C γ)).det =
+      C.det ^ 2 * γ ^ (2 * n&#x27;) * ((Matrix.fromCols Y U)ᵀ * gramMat Θ * Matrix.fromCols Y U).det </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Für Θ = I₂, W mit Zeilen (1,1) und (0,2) sowie S = diag(3,2) gilt det(WᵀW) = 4 und (det S)² = 36. Somit ist det(BᵀB) = 144.</p><div class="controls"><label>t <input type="range" min="-4" max="4" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="det G(W);(det S)²;det G(B) über Abhängigkeit von t" data-name="det_block_gram_eq" data-labels="[&quot;det G(W)&quot;, &quot;(det S)²&quot;, &quot;det G(B)&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">t</th><th scope="col">det G(W)</th><th scope="col">(det S)²</th><th scope="col">det G(B)</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Setze B = ΘWS ein und transponiere in umgekehrter Reihenfolge. Damit ist Bᵀ = SᵀWᵀΘᵀ.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Klammere das Produkt als Sᵀ(WᵀΘᵀΘW)S. Alle drei äußeren Faktoren dieser Darstellung sind quadratisch.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Multipliziere die Determinanten und nutze det Sᵀ = det S. Das Quadrat von det C · γ^n′ liefert den angekündigten Faktor.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<section class="panel"><h2>Vom orientierten Flächeninhalt zur Gram-Determinante</h2>
+<p>Ein zweites Beispiel mit Θ = I₂, Y = (2,1)ᵀ und U = (−1,1)ᵀ. Der gestrichelte Umriss zeigt das ursprüngliche Parallelogramm. Der erste Block C = [c] skaliert die blaue Seite, γ die gelbe.</p>
+<div class="controls"><label>c <select id="left"><option>-3</option><option>-2</option><option>-1</option><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label><label>γ <select id="right"><option>-3</option><option>-2</option><option selected>-1</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label></div>
+<svg viewBox="-200 -145 400 290" role="img" aria-label="Parallelogramm der beiden skalierten Spalten">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#394a63"/></pattern></defs>
+<rect x="-200" y="-145" width="400" height="290" fill="url(#grid)"/>
+<g transform="scale(20 -20)" stroke-width=".14">
+<polygon points="0,0 2,1 1,2 -1,1" fill="none" stroke="#fefefe" stroke-dasharray=".22 .12"/>
+<polygon id="area" fill="#85d4d7" fill-opacity=".2" stroke="#85d4d7"/>
+<line id="first" stroke="#78dce8" stroke-width=".23"/><line id="second" stroke="#ffcc66" stroke-width=".23"/>
+<circle r=".13" fill="white"/></g></svg>
+<p aria-live="polite" id="gram-result"></p>
+<p>Wechsle nur ein Vorzeichen. Die Orientierung kehrt sich bei zwei von null verschiedenen Faktoren um. Das Quadrat bleibt gleich. Bei einem Nullfaktor kollabiert die Fläche.</p></section>
+<h2>Aussagegrenze</h2><p>Bei γ = 0 und n′ = 1 verschwindet die zweite Spalte. Die Gram-Determinante fällt auf null.</p>
+<h2>Gegenrechnung</h2><p>Die Spalten (3,0)ᵀ und (2,4)ᵀ liefern Gram-Einträge 9, 6 und 20. Direkt ergibt sich 9·20 − 6² = 144. Die Faktorisierung gilt auch bei singulären Blöcken. Zum späteren Teilen durch einen solchen Faktor muss man sein Nichtverschwinden gesondert zeigen.</p><p><a href="../data/proof-atlas/review/tw01-det_block_gram_eq-dd8094cf0a.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw01/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L98">Quelle · Zeile 98</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>theorem det_block_gram_eq {m D n n&#x27; : ℕ}
+    (Θ : Matrix (Fin m) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (C : Matrix (Fin n) (Fin n) ℚ)
+    (γ : ℚ) :
+    (gramMat (blockLift Θ Y U C γ)).det =
+      C.det ^ 2 * γ ^ (2 * n&#x27;) * ((Matrix.fromCols Y U)ᵀ * gramMat Θ * Matrix.fromCols Y U).det := by
+  have hrew : gramMat (blockLift Θ Y U C γ) =
+      (blockScale C γ)ᵀ * ((Matrix.fromCols Y U)ᵀ * gramMat Θ * Matrix.fromCols Y U) * blockScale C γ := by
+    rw [blockLift_eq_mul_blockScale]
+    unfold gramMat
+    have h1 : (Θ * Matrix.fromCols Y U * blockScale C γ)ᵀ =
+        (blockScale C γ)ᵀ * (Θ * Matrix.fromCols Y U)ᵀ :=
+      Matrix.transpose_mul _ _
+    have h2 : (Θ * Matrix.fromCols Y U)ᵀ = (Matrix.fromCols Y U)ᵀ * Θᵀ :=
+      Matrix.transpose_mul _ _
+    rw [h1, h2]
+    let W : Matrix (Fin D) (Fin n ⊕ Fin n&#x27;) ℚ := Matrix.fromCols Y U
+    let S : Matrix (Fin n ⊕ Fin n&#x27;) (Fin n ⊕ Fin n&#x27;) ℚ := blockScale C γ
+    change (Sᵀ * (Wᵀ * Θᵀ)) * (Θ * W * S) = Sᵀ * (Wᵀ * (Θᵀ * Θ) * W) * S
+    rw [Matrix.mul_assoc Sᵀ (Wᵀ * Θᵀ) (Θ * W * S),
+        Matrix.mul_assoc Wᵀ Θᵀ (Θ * W * S),
+        Matrix.mul_assoc Θ W S,
+        ← Matrix.mul_assoc Θᵀ Θ (W * S),
+        ← Matrix.mul_assoc Wᵀ (Θᵀ * Θ) (W * S),
+        ← Matrix.mul_assoc (Wᵀ * (Θᵀ * Θ)) W S,
+        ← Matrix.mul_assoc Sᵀ (Wᵀ * (Θᵀ * Θ) * W) S]
+  rw [hrew, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, det_blockScale]
+  ring</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m D n n&#x27; : Nat} (Θ : Matrix (Fin m) (Fin D) Rat) (Y : Matrix (Fin D) (Fin n) Rat) (U : Matrix (Fin D) (Fin n&#x27;) Rat)
+  (C : Matrix (Fin n) (Fin n) Rat) (γ : Rat),
+  Eq (GreenV11.B1.TensorVolume.gramMat (GreenV11.B1.TwistedLattice.blockLift Θ Y U C γ)).det
+    (instHMul.hMul (instHMul.hMul (instHPow.hPow C.det 2) (instHPow.hPow γ (instHMul.hMul 2 n&#x27;)))
+      (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+          (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Y.fromCols U).transpose
+            (GreenV11.B1.TensorVolume.gramMat Θ))
+          (Y.fromCols U)).det)</pre><h3>Typ</h3><pre>Nat, Matrix, Fin, Rat, Eq, Matrix.det, Sum, instDecidableEqSum, instDecidableEqFin, instFintypeSum, Fin.fintype, Rat.commRing, GreenV11.B1.TensorVolume.gramMat, GreenV11.B1.TwistedLattice.blockLift, HMul.hMul, instHMul, Rat.instMul, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Rat.monoid, OfNat.ofNat, instOfNatNat, Rat.instPowNat, instMulNat, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.addCommMonoid, Matrix.transpose, Matrix.fromCols</pre><h3>Term</h3><pre>Nat, Matrix, Fin, Rat, Eq, Sum, GreenV11.B1.TensorVolume.gramMat, Fin.fintype, instFintypeSum, GreenV11.B1.TwistedLattice.blockLift, HMul.hMul, instHMul, Matrix.instMulOfFintypeOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TwistedLattice.blockScale, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Matrix.fromCols, Eq.mpr, CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid, id, congrArg, GreenV11.B1.TwistedLattice.blockLift_eq_mul_blockScale, Matrix.transpose_mul, NonUnitalNonAssocCommSemiring.toCommMagma, NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Rat.commRing, Distrib.toMul, NonUnitalNonAssocSemiring.toDistrib, NonUnitalSemiring.toNonUnitalNonAssocSemiring, NonUnitalCommSemiring.toNonUnitalSemiring, NonUnitalCommRing.toNonUnitalCommSemiring, NonUnitalNonAssocSemiring.toAddCommMonoid, Matrix.mul_assoc, Eq.symm, Eq.refl, Matrix.det, instDecidableEqSum, instDecidableEqFin, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Rat.monoid, OfNat.ofNat, instOfNatNat, Rat.instPowNat, instMulNat, instDistribOfSemiring, CommSemiring.toSemiring, CommRing.toCommSemiring, Semiring.toAddCommMonoid, Matrix.det_mul, Matrix.det_transpose, GreenV11.B1.TwistedLattice.det_blockScale, Mathlib.Tactic.Ring.of_eq, HAdd.hAdd, instHAdd, Distrib.toAdd, Rat.commSemiring, Semiring.toMonoid, Nat.rawCast, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, Nat.instCommSemiring, Nat.instMonoid, Zero.toOfNat0, MulZeroClass.toZero, instMulZeroClassOfSemiring, Mathlib.Tactic.Ring.Common.mul_congr, Mathlib.Tactic.Ring.Common.atom_pf, rfl, Mathlib.Tactic.Ring.Common.pow_congr, Mathlib.Tactic.Ring.Common.pow_add, Mathlib.Tactic.Ring.Common.single_pow, Mathlib.Tactic.Ring.Common.mul_pow_mul, Mathlib.Tactic.Ring.Common.mul_pf_right, Mathlib.Meta.NormNum.IsNat.to_raw_eq, Mathlib.Meta.NormNum.isNat_mul, Mathlib.Meta.NormNum.IsNat.of_raw, Mathlib.Tactic.Ring.Common.one_pow, Mathlib.Meta.NormNum.IsNat.mk, Mathlib.Tactic.Ring.Common.mul_pf_left, Mathlib.Tactic.Ring.Common.pow_zero, Mathlib.Tactic.Ring.Common.add_mul, Mathlib.Tactic.Ring.Common.mul_add, Mathlib.Tactic.Ring.Common.mul_zero, Mathlib.Tactic.Ring.Common.add_pf_add_zero, Mathlib.Tactic.Ring.Common.zero_mul, Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap, Mathlib.Meta.NormNum.isNat_add, Mathlib.Tactic.Ring.Common.add_overlap_pf, Mathlib.Tactic.Ring.cast_pos, Mathlib.Meta.NormNum.isNat_ofNat, Nat.instAddMonoidWithOne</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw01/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Blockmatrizen und Gram-Determinanten</a></h2><nav><a href="tw01-blockscale-11c9e3f3c9.html">blockScale</a> · <a href="tw01-det_blockscale-944e554fcc.html">det_blockScale</a> · <a href="tw01-blocklift-ad6c1ac42d.html">blockLift</a> · <a href="tw01-blocklift_eq_mul_blockscale-59406d92be.html">blockLift_eq_mul_blockScale</a> · <a href="tw01-det_block_gram_eq-dd8094cf0a.html">det_block_gram_eq</a> · <a href="tw01-det_gram_reindex_eq-73418b6b0f.html">det_gram_reindex_eq</a> · <a href="tw01-ispintegral_grammat_entries-74adb17766.html">isPIntegral_gramMat_entries</a> · <a href="tw01-det_gram_fromcols_ratio-893f232d2b.html">det_gram_fromCols_ratio</a> · <a href="tw01-local_gram_valuation_ge-0fc33b1aa3.html">local_gram_valuation_ge</a> · <a href="tw01-log_det_gram_lower_bound-d932acaf2f.html">log_det_gram_lower_bound</a></nav></main></body></html>

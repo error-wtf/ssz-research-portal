@@ -1,0 +1,45 @@
+{
+  "id": "det_blockscale-944e554fcc",
+  "fullName": "GreenV11.B1.TwistedLattice.det_blockScale",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw01-det_blockscale-944e554fcc.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw01-det_blockscale-944e554fcc.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw01-det_blockscale-944e554fcc.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Ein skalarer Block trägt seinen Skalierungsfaktor einmal pro Spalte zur Determinante bei. Die Determinante des ersten Blocks bleibt als eigener Faktor erhalten.",
+  "derivation": [
+    "Entfalte blockScale. Wegen des Nullblocks rechts oben ist die Determinante das Produkt der beiden diagonalen Blockdeterminanten.",
+    "Für den zweiten Block liefert die Skalierungsregel det(γ Iₙ′) = γ^n′ det Iₙ′.",
+    "Die Einheitsmatrix hat Determinante eins. Somit bleibt det C · γ^n′."
+  ],
+  "scopeNote": "Bei γ = 0 und n′ = 1 ist S singulär. Bei n′ = 0 gilt dagegen γ⁰ = 1 auch für γ = 0.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "S = diag(C,γ Iₙ′) mit rationaler quadratischer Matrix C und rationalem γ. Die Blockgrößen können auch null sein. Bei γ = 0 und n′ = 1 ist S singulär. Bei n′ = 0 gilt dagegen γ⁰ = 1 auch für γ = 0.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw01-det_blockscale-944e554fcc.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T01:04:52.300906+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw01-det_blockscale-944e554fcc.md",
+    "goldSet": "data/proof-atlas/review/tw01-det_blockscale-944e554fcc.csv"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum die gemeinsame Basis im Quotienten herausfällt · B1 · Blockmatrizen und Gram-Determinanten</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw01.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Blockmatrizen und Gram-Determinanten · Lean-Satz · GreenV11.B1.TwistedLattice.det_gram_fromCols_ratio</p>
+<h1>Warum die gemeinsame Basis im Quotienten herausfällt</h1><p class="formula">Δ₁/Δ₂ = Z(Θ₁)/Z(Θ₂),   Δᵢ = det(WᵀΘᵢᵀΘᵢW)</p><p>Beide Gram-Determinanten enthalten denselben quadratischen Faktor der gemeinsamen Basis W. Beim Dividieren kürzt er sich vollständig heraus.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>W = [Y ∣ U] hat nach bijektiver Umnummerierung D Spalten und D Zeilen und ist invertierbar. Beide Θᵢ haben D Spalten. Z(Θ₂) = det(Θ₂ᵀΘ₂) ist ungleich null.</p><pre>theorem det_gram_fromCols_ratio {m₁ m₂ D n n&#x27; : ℕ}
+    (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ)
+    (Θ₂ : Matrix (Fin m₂) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (e : Fin n ⊕ Fin n&#x27; ≃ Fin D)
+    (hW : ((Matrix.fromCols Y U).submatrix id e.symm).det ≠ 0)
+    (hZ₂ : volumeZ Θ₂ ≠ 0) :
+    ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det /
+      ((Matrix.fromCols Y U)ᵀ * gramMat Θ₂ * Matrix.fromCols Y U).det =
+      volumeZ Θ₁ / volumeZ Θ₂ </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Für W mit Zeilen (1,1) und (0,2), Θ₁ = diag(2,1) und Θ₂ = I₂ sind die Gram-Determinanten 16 und 4. Ihr Quotient ist 4.</p><div class="controls"><label>t <input type="range" min="-4" max="4" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="det G(Θ₁W);det G(Θ₂W);Quotient über Abhängigkeit von t" data-name="det_gram_fromCols_ratio" data-labels="[&quot;det G(Θ₁W)&quot;, &quot;det G(Θ₂W)&quot;, &quot;Quotient&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">t</th><th scope="col">det G(Θ₁W)</th><th scope="col">det G(Θ₂W)</th><th scope="col">Quotient</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Ordne die zusammengefügten Spalten für beide Formen über dieselbe Bijektion um. Beide Determinanten bleiben dabei erhalten.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Bezeichne die nun quadratische Basismatrix mit W′. Die Basiswechselformel ergibt Δᵢ = (det W′)² Z(Θᵢ).</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Wegen det W′ ≠ 0 und Z(Θ₂) ≠ 0 ist der Nenner ungleich null. Kürze den gemeinsamen Faktor (det W′)².</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Bei Θ₁ = diag(0,1) verschwindet der Zähler. Der Quotient bleibt definiert, weil der Nenner weiterhin 4 ist.</p>
+<h2>Gegenrechnung</h2><p>Für Θ₁ = diag(t,1) gilt Δ₁ = 4t². Nach Division durch Δ₂ = 4 bleibt genau Z(Θ₁)/Z(Θ₂) = t². Eine singuläre gemeinsame Basis würde beide Determinanten auf null setzen und das Kürzen verhindern.</p><p><a href="../data/proof-atlas/review/tw01-det_gram_fromcols_ratio-893f232d2b.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw01/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L150">Quelle · Zeile 150</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>theorem det_gram_fromCols_ratio {m₁ m₂ D n n&#x27; : ℕ}
+    (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ)
+    (Θ₂ : Matrix (Fin m₂) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (e : Fin n ⊕ Fin n&#x27; ≃ Fin D)
+    (hW : ((Matrix.fromCols Y U).submatrix id e.symm).det ≠ 0)
+    (hZ₂ : volumeZ Θ₂ ≠ 0) :
+    ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det /
+      ((Matrix.fromCols Y U)ᵀ * gramMat Θ₂ * Matrix.fromCols Y U).det =
+      volumeZ Θ₁ / volumeZ Θ₂ := by
+  rw [det_gram_reindex_eq (Matrix.fromCols Y U) (gramMat Θ₁) e,
+      det_gram_reindex_eq (Matrix.fromCols Y U) (gramMat Θ₂) e]
+  exact volume_ratio_eq_Z_ratio Θ₁ Θ₂ hW hZ₂</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m₁ m₂ D n n&#x27; : Nat} (Θ₁ : Matrix (Fin m₁) (Fin D) Rat) (Θ₂ : Matrix (Fin m₂) (Fin D) Rat)
+  (Y : Matrix (Fin D) (Fin n) Rat) (U : Matrix (Fin D) (Fin n&#x27;) Rat) (e : Equiv (Sum (Fin n) (Fin n&#x27;)) (Fin D)),
+  Ne ((Y.fromCols U).submatrix id (EquivLike.toFunLike.coe e.symm)).det 0 →
+    Ne (GreenV11.B1.TensorVolume.volumeZ Θ₂) 0 →
+      Eq
+        (instHDiv.hDiv
+          (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Y.fromCols U).transpose
+                (GreenV11.B1.TensorVolume.gramMat Θ₁))
+              (Y.fromCols U)).det
+          (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Y.fromCols U).transpose
+                (GreenV11.B1.TensorVolume.gramMat Θ₂))
+              (Y.fromCols U)).det)
+        (instHDiv.hDiv (GreenV11.B1.TensorVolume.volumeZ Θ₁) (GreenV11.B1.TensorVolume.volumeZ Θ₂))</pre><h3>Typ</h3><pre>Nat, Matrix, Fin, Rat, Equiv, Sum, Ne, Matrix.det, instDecidableEqFin, Fin.fintype, Rat.commRing, Matrix.submatrix, Matrix.fromCols, id, DFunLike.coe, EquivLike.toFunLike, Equiv.instEquivLike, Equiv.symm, OfNat.ofNat, Rat.instOfNat, GreenV11.B1.TensorVolume.volumeZ, Eq, HDiv.hDiv, instHDiv, Rat.instDiv, instDecidableEqSum, instFintypeSum, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TensorVolume.gramMat</pre><h3>Term</h3><pre>Nat, Matrix, Fin, Rat, Equiv, Sum, Ne, Matrix.det, instDecidableEqFin, Fin.fintype, Rat.commRing, Matrix.submatrix, Matrix.fromCols, id, DFunLike.coe, EquivLike.toFunLike, Equiv.instEquivLike, Equiv.symm, OfNat.ofNat, Rat.instOfNat, GreenV11.B1.TensorVolume.volumeZ, Eq.mpr, Eq, HDiv.hDiv, instHDiv, Rat.instDiv, instDecidableEqSum, instFintypeSum, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TensorVolume.gramMat, congrArg, _private.RationalTwistedLattice.0.GreenV11.B1.TwistedLattice.det_gram_reindex_eq, GreenV11.B1.TensorVolume.volume_ratio_eq_Z_ratio</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw01/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Blockmatrizen und Gram-Determinanten</a></h2><nav><a href="tw01-blockscale-11c9e3f3c9.html">blockScale</a> · <a href="tw01-det_blockscale-944e554fcc.html">det_blockScale</a> · <a href="tw01-blocklift-ad6c1ac42d.html">blockLift</a> · <a href="tw01-blocklift_eq_mul_blockscale-59406d92be.html">blockLift_eq_mul_blockScale</a> · <a href="tw01-det_block_gram_eq-dd8094cf0a.html">det_block_gram_eq</a> · <a href="tw01-det_gram_reindex_eq-73418b6b0f.html">det_gram_reindex_eq</a> · <a href="tw01-ispintegral_grammat_entries-74adb17766.html">isPIntegral_gramMat_entries</a> · <a href="tw01-det_gram_fromcols_ratio-893f232d2b.html">det_gram_fromCols_ratio</a> · <a href="tw01-local_gram_valuation_ge-0fc33b1aa3.html">local_gram_valuation_ge</a> · <a href="tw01-log_det_gram_lower_bound-d932acaf2f.html">log_det_gram_lower_bound</a></nav></main></body></html>

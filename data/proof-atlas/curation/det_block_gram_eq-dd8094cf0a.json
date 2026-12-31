@@ -1,0 +1,45 @@
+{
+  "id": "det_block_gram_eq-dd8094cf0a",
+  "fullName": "GreenV11.B1.TwistedLattice.det_block_gram_eq",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw01-det_block_gram_eq-dd8094cf0a.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw01-det_block_gram_eq-dd8094cf0a.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw01-det_block_gram_eq-dd8094cf0a.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Im Gram-Produkt erscheint die Blockmatrix auf beiden Seiten der mittleren Form. Ihre Determinante geht deshalb quadratisch ein. Ein Vorzeichenwechsel der Skalierung ändert das Ergebnis nicht.",
+  "derivation": [
+    "Setze B = ΘWS ein und transponiere in umgekehrter Reihenfolge. Damit ist Bᵀ = SᵀWᵀΘᵀ.",
+    "Klammere das Produkt als Sᵀ(WᵀΘᵀΘW)S. Alle drei äußeren Faktoren dieser Darstellung sind quadratisch.",
+    "Multipliziere die Determinanten und nutze det Sᵀ = det S. Das Quadrat von det C · γ^n′ liefert den angekündigten Faktor."
+  ],
+  "scopeNote": "Bei γ = 0 und n′ = 1 verschwindet die zweite Spalte. Die Gram-Determinante fällt auf null.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "Die rationalen Matrizen erfüllen B = ΘWS mit W = [Y ∣ U] und S = diag(C,γ Iₙ′). C ist quadratisch, n′ ist die Anzahl der Spalten von U. Bei γ = 0 und n′ = 1 verschwindet die zweite Spalte. Die Gram-Determinante fällt auf null.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw01-det_block_gram_eq-dd8094cf0a.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T01:04:52.302284+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw01-det_block_gram_eq-dd8094cf0a.md",
+    "goldSet": "data/proof-atlas/review/tw01-det_block_gram_eq-dd8094cf0a.csv"
+  }
+}

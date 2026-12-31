@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie die lokalen Schranken einen gewöhnlichen Logarithmus begrenzen · B1 · Blockmatrizen und Gram-Determinanten</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw01.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Blockmatrizen und Gram-Determinanten · Lean-Satz · GreenV11.B1.TwistedLattice.log_det_gram_lower_bound</p>
+<h1>Wie die lokalen Schranken einen gewöhnlichen Logarithmus begrenzen</h1><p class="formula">ln Δ₁ ≥ −2δ − n′h(γ⁻²) − h(r),   δ = ∑ᶠₚ dₚ ln p</p><p>Gewichtet man jede lokale Schranke mit ln p, erhält man links den Logarithmus der positiven Gram-Determinante Δ₁ = det(WᵀΘ₁ᵀΘ₁W). Die übrigen Terme bündeln sich in δ und zwei vorzeichenbehafteten Familienhöhen h.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>W = [Y ∣ U] ist nach Umnummerierung invertierbar. Θ₁ und alle Θₚ sind injektiv. Für jedes p gilt det Cₚ ≠ 0, γₚ ≠ 0 und ΘₚW diag(Cₚ,γₚ Iₙ′) ist bei p ganz. Es gilt dₚ ≥ 0 und dₚ ≥ νₚ(det Cₚ). Die Träger von d sowie der Bewertungen von γ und rₚ = Z(Θ₁)/Z(Θₚ) sind endlich, mit Z(Θ) = det(ΘᵀΘ).</p><pre>theorem log_det_gram_lower_bound {m₁ D n n&#x27; : ℕ}
+    (m_p : Nat.Primes → ℕ)
+    (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ)
+    (Θ : (p : Nat.Primes) → Matrix (Fin (m_p p)) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (C : Nat.Primes → Matrix (Fin n) (Fin n) ℚ)
+    (γ : Nat.Primes → ℚ)
+    (d_bd : Nat.Primes → ℝ)
+    (e : Fin n ⊕ Fin n&#x27; ≃ Fin D)
+    (hinj₁ : Function.Injective Θ₁.mulVec)
+    (hinj_p : ∀ p : Nat.Primes, Function.Injective (Θ p).mulVec)
+    (hW : ((Matrix.fromCols Y U).submatrix id e.symm).det ≠ 0)
+    (hC : ∀ p : Nat.Primes, (C p).det ≠ 0)
+    (hγ : ∀ p : Nat.Primes, γ p ≠ 0)
+    (hBp : ∀ p : Nat.Primes, ∀ i j, IsPIntegral p.1 (blockLift (Θ p) Y U (C p) (γ p) i j))
+    (hd_nn : ∀ p : Nat.Primes, 0 ≤ d_bd p)
+    (hd_le : ∀ p : Nat.Primes, (padicValRat p.1 (C p).det : ℝ) ≤ d_bd p)
+    (hd_fin : (Function.support d_bd).Finite)
+    (hγ_fin : {p : Nat.Primes | padicValRat p.1 (γ p) ≠ 0}.Finite)
+    (hr_fin : {p : Nat.Primes | padicValRat p.1 (volumeZ Θ₁ / volumeZ (Θ p)) ≠ 0}.Finite) :
+    -2 * (∑ᶠ p : Nat.Primes, d_bd p * Real.log (p.1 : ℝ)) -
+      (n&#x27; : ℝ) * familyHeight (fun p =&gt; ((γ p) ^ 2)⁻¹) -
+      familyHeight (fun p =&gt; volumeZ Θ₁ / volumeZ (Θ p)) ≤
+    Real.log (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von k</h2>
+<p>Für W = I₂, Θ₁ = diag(2,1), alle Θₚ = I₂ und γₚ = 1 wähle C₂ = [2], d₂ = 1, sonst Cₚ = [1] und dₚ = 0. Die Schranke ist null, der tatsächliche Wert ln 4 und der Abstand 2 ln 2.</p><div class="controls"><label>k <input type="range" min="0" max="5" step="1" value="1"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Untere Schranke;Logarithmus der Determinante;Abstand über Abhängigkeit von k" data-name="log_det_gram_lower_bound" data-labels="[&quot;Untere Schranke&quot;, &quot;Logarithmus der Determinante&quot;, &quot;Abstand&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">k</th><th scope="col">Untere Schranke</th><th scope="col">Logarithmus der Determinante</th><th scope="col">Abstand</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Zeige Δ₁ &gt; 0. Vereinige die drei vorausgesetzten endlichen Träger mit dem der Bewertungen von Δ₁. Die Produktformel schreibt ln Δ₁ über dieser gemeinsamen Menge als Summe der νₚ(Δ₁) ln p.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Setze h(γ⁻²) = 2∑ᶠₚ νₚ(γₚ) ln p und h(r) = −∑ᶠₚ νₚ(rₚ) ln p ein. Damit hat die linke Schranke pro Primstelle den Koeffizienten −2dₚ − 2n′νₚ(γₚ) + νₚ(rₚ).</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Wegen dₚ ≥ νₚ(det Cₚ) kann der Ersatz durch dₚ die untere Schranke nur verkleinern. Multipliziere die lokale Ungleichung mit ln p ≥ 0 und summiere über die gemeinsame Menge.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Mit C₂ = [2^k] und d₂ = k erreicht die Schranke bei k = 0 den Wert ln 4. Alle übrigen Daten bleiben gleich.</p>
+<h2>Gegenrechnung</h2><p>Hier ist rₚ = 4 konstant und h(r) = −ln 4. Wegen δ = k ln 2 und h(γ⁻²) = 0 erhält man (2 − 2k) ln 2 als untere Schranke. Das Beispiel benötigt nur einen Beitrag bei 2. Für allgemeine Daten muss die gemeinsame Menge alle vier Träger abdecken, damit beim Summieren kein Beitrag verloren geht.</p><p><a href="../data/proof-atlas/review/tw01-log_det_gram_lower_bound-d932acaf2f.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw01/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L223">Quelle · Zeile 223</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>theorem log_det_gram_lower_bound {m₁ D n n&#x27; : ℕ}
+    (m_p : Nat.Primes → ℕ)
+    (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ)
+    (Θ : (p : Nat.Primes) → Matrix (Fin (m_p p)) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (C : Nat.Primes → Matrix (Fin n) (Fin n) ℚ)
+    (γ : Nat.Primes → ℚ)
+    (d_bd : Nat.Primes → ℝ)
+    (e : Fin n ⊕ Fin n&#x27; ≃ Fin D)
+    (hinj₁ : Function.Injective Θ₁.mulVec)
+    (hinj_p : ∀ p : Nat.Primes, Function.Injective (Θ p).mulVec)
+    (hW : ((Matrix.fromCols Y U).submatrix id e.symm).det ≠ 0)
+    (hC : ∀ p : Nat.Primes, (C p).det ≠ 0)
+    (hγ : ∀ p : Nat.Primes, γ p ≠ 0)
+    (hBp : ∀ p : Nat.Primes, ∀ i j, IsPIntegral p.1 (blockLift (Θ p) Y U (C p) (γ p) i j))
+    (hd_nn : ∀ p : Nat.Primes, 0 ≤ d_bd p)
+    (hd_le : ∀ p : Nat.Primes, (padicValRat p.1 (C p).det : ℝ) ≤ d_bd p)
+    (hd_fin : (Function.support d_bd).Finite)
+    (hγ_fin : {p : Nat.Primes | padicValRat p.1 (γ p) ≠ 0}.Finite)
+    (hr_fin : {p : Nat.Primes | padicValRat p.1 (volumeZ Θ₁ / volumeZ (Θ p)) ≠ 0}.Finite) :
+    -2 * (∑ᶠ p : Nat.Primes, d_bd p * Real.log (p.1 : ℝ)) -
+      (n&#x27; : ℝ) * familyHeight (fun p =&gt; ((γ p) ^ 2)⁻¹) -
+      familyHeight (fun p =&gt; volumeZ Θ₁ / volumeZ (Θ p)) ≤
+    Real.log (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) := by
+  set G1det : ℚ := ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det
+  have hG1_pos : 0 &lt; G1det := by
+    change 0 &lt; ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det
+    rw [det_gram_reindex_eq (Matrix.fromCols Y U) (gramMat Θ₁) e, det_gramMat_basis_change]
+    exact mul_pos (sq_pos_of_ne_zero hW) (volumeZ_pos_of_injective hinj₁)
+  have hG1_ne : G1det ≠ 0 := hG1_pos.ne&#x27;
+  -- Express b_denom = 2 * ∑ᶠ ν_p(γ_p) log p
+  have hb_denom_eq : familyHeight (fun p =&gt; ((γ p) ^ 2)⁻¹) =
+      2 * ∑ᶠ p : Nat.Primes, (padicValRat p.1 (γ p) : ℝ) * Real.log (p.1 : ℝ) := by
+    rw [familyHeight_inv, familyHeight_pow]; unfold familyHeight; push_cast; ring
+  -- Take finite prime set P covering all four supports
+  have hG1_fin := finite_support_padicValRat G1det
+  set P : Finset Nat.Primes := hG1_fin.toFinset ∪ hd_fin.toFinset ∪ hγ_fin.toFinset ∪ hr_fin.toFinset
+  have hsum_G1 : Real.log (G1det : ℝ) = ∑ p ∈ P, (padicValRat p.1 G1det : ℝ) * Real.log (p.1 : ℝ) := by
+    rw [show (G1det : ℝ) = |(G1det : ℝ)| from (abs_of_pos (by exact_mod_cast hG1_pos)).symm,
+      log_abs_rat_eq_finsum_padicValRat hG1_ne]
+    exact finsum_eq_sum_of_support_subset _ fun p hp =&gt;
+      Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+        ((Set.Finite.mem_toFinset hG1_fin).mpr fun hz =&gt; hp (by simp [hz]))))
+  have hsum_δ : (∑ᶠ p : Nat.Primes, d_bd p * Real.log (p.1 : ℝ)) =
+      ∑ p ∈ P, d_bd p * Real.log (p.1 : ℝ) :=
+    finsum_eq_sum_of_support_subset _ fun p hp =&gt;
+      Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _
+        ((Set.Finite.mem_toFinset hd_fin).mpr fun hz =&gt; hp (by simp [hz]))))
+  have hsum_γ : (∑ᶠ p : Nat.Primes, (padicValRat p.1 (γ p) : ℝ) * Real.log (p.1 : ℝ)) =
+      ∑ p ∈ P, (padicValRat p.1 (γ p) : ℝ) * Real.log (p.1 : ℝ) :=
+    finsum_eq_sum_of_support_subset _ fun p hp =&gt;
+      Finset.mem_union_left _ (Finset.mem_union_right _
+        ((Set.Finite.mem_toFinset hγ_fin).mpr fun hz =&gt; hp (by simp [hz])))
+  have hsum_r : familyHeight (fun p =&gt; volumeZ Θ₁ / volumeZ (Θ p)) =
+      -∑ p ∈ P, (padicValRat p.1 (volumeZ Θ₁ / volumeZ (Θ p)) : ℝ) * Real.log (p.1 : ℝ) := by
+    unfold familyHeight; congr 1
+    exact finsum_eq_sum_of_support_subset _ fun p hp =&gt;
+      Finset.mem_union_right _
+        ((Set.Finite.mem_toFinset hr_fin).mpr fun hz =&gt; hp (by simp [hz]))
+  rw [hb_denom_eq, hsum_G1, hsum_δ, hsum_γ, hsum_r]
+  have hcomb :
+      -2 * ∑ p ∈ P, d_bd p * Real.log (p.1 : ℝ) -
+      (n&#x27; : ℝ) * (2 * ∑ p ∈ P, (padicValRat p.1 (γ p) : ℝ) * Real.log (p.1 : ℝ)) -
+      -∑ p ∈ P, (padicValRat p.1 (volumeZ Θ₁ / volumeZ (Θ p)) : ℝ) * Real.log (p.1 : ℝ) =
+      ∑ p ∈ P, (-2 * d_bd p - 2 * (n&#x27; : ℝ) * (padicValRat p.1 (γ p) : ℝ) +
+        (padicValRat p.1 (volumeZ Θ₁ / volumeZ (Θ p)) : ℝ)) * Real.log (p.1 : ℝ) := by
+    rw [show -2 * ∑ p ∈ P, d_bd p * Real.log (p.1 : ℝ) =
+          ∑ p ∈ P, (-2 * d_bd p) * Real.log (p.1 : ℝ) by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun p _ =&gt; by ring]
+    rw [show (n&#x27; : ℝ) * (2 * ∑ p ∈ P, (padicValRat p.1 (γ p) : ℝ) * Real.log (p.1 : ℝ)) =
+          ∑ p ∈ P, (2 * (n&#x27; : ℝ) * (padicValRat p.1 (γ p) : ℝ)) * Real.log (p.1 : ℝ) by
+        rw [Finset.mul_sum, Finset.mul_sum]; refine Finset.sum_congr rfl fun p _ =&gt; by ring]
+    rw [sub_neg_eq_add, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun p _ =&gt; by ring
+  rw [hcomb]
+  refine Finset.sum_le_sum fun p _ =&gt; ?_
+  have hlogp_nn : 0 ≤ Real.log (p.1 : ℝ) := Real.log_nonneg (by exact_mod_cast p.2.one_le)
+  have hloc := local_gram_valuation_ge p.2 e hinj₁ (hinj_p p) hW (hC p) (hγ p) (hBp p)
+  have hlocR : -2 * (padicValRat p.1 (C p).det : ℝ) - 2 * (n&#x27; : ℝ) * (padicValRat p.1 (γ p) : ℝ) +
+      (padicValRat p.1 (volumeZ Θ₁ / volumeZ (Θ p)) : ℝ) ≤ (padicValRat p.1 G1det : ℝ) := by
+    exact_mod_cast hloc
+  have hd_p := hd_le p
+  have _ := hd_nn p
+  exact mul_le_mul_of_nonneg_right (by linarith) hlogp_nn</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m₁ D n n&#x27; : Nat} (m_p : Nat.Primes → Nat) (Θ₁ : Matrix (Fin m₁) (Fin D) Rat)
+  (Θ : (p : Nat.Primes) → Matrix (Fin (m_p p)) (Fin D) Rat) (Y : Matrix (Fin D) (Fin n) Rat)
+  (U : Matrix (Fin D) (Fin n&#x27;) Rat) (C : Nat.Primes → Matrix (Fin n) (Fin n) Rat) (γ : Nat.Primes → Rat)
+  (d_bd : Nat.Primes → Real) (e : Equiv (Sum (Fin n) (Fin n&#x27;)) (Fin D)),
+  Function.Injective Θ₁.mulVec →
+    (∀ (p : Nat.Primes), Function.Injective (Θ p).mulVec) →
+      Ne ((Y.fromCols U).submatrix id (EquivLike.toFunLike.coe e.symm)).det 0 →
+        (∀ (p : Nat.Primes), Ne (C p).det 0) →
+          (∀ (p : Nat.Primes), Ne (γ p) 0) →
+            (∀ (p : Nat.Primes) (i : Fin (m_p p)) (j : Sum (Fin n) (Fin n&#x27;)),
+                GreenV11.B1.ProductFormula.IsPIntegral p.val
+                  (GreenV11.B1.TwistedLattice.blockLift (Θ p) Y U (C p) (γ p) i j)) →
+              (∀ (p : Nat.Primes), Real.instLE.le 0 (d_bd p)) →
+                (∀ (p : Nat.Primes), Real.instLE.le (padicValRat p.val (C p).det).cast (d_bd p)) →
+                  (Function.support d_bd).Finite →
+                    (Set.ofPred fun p ↦ Ne (padicValRat p.val (γ p)) 0).Finite →
+                      (Set.ofPred fun p ↦
+                            Ne
+                              (padicValRat p.val
+                                (instHDiv.hDiv (GreenV11.B1.TensorVolume.volumeZ Θ₁)
+                                  (GreenV11.B1.TensorVolume.volumeZ (Θ p))))
+                              0).Finite →
+                        Real.instLE.le
+                          (instHSub.hSub
+                            (instHSub.hSub
+                              (instHMul.hMul (-2) (finsum fun p ↦ instHMul.hMul (d_bd p) (Real.log p.val.cast)))
+                              (instHMul.hMul n&#x27;.cast
+                                (GreenV11.B1.FamilyHeight.familyHeight fun p ↦
+                                  Rat.instInv.inv (instHPow.hPow (γ p) 2))))
+                            (GreenV11.B1.FamilyHeight.familyHeight fun p ↦
+                  …</pre><h3>Typ</h3><pre>Nat, Nat.Primes, Matrix, Fin, Rat, Real, Equiv, Sum, Function.Injective, Matrix.mulVec, NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring, NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Rat.commRing, Fin.fintype, Ne, Matrix.det, instDecidableEqFin, Matrix.submatrix, Matrix.fromCols, id, DFunLike.coe, EquivLike.toFunLike, Equiv.instEquivLike, Equiv.symm, OfNat.ofNat, Rat.instOfNat, GreenV11.B1.ProductFormula.IsPIntegral, Subtype.val, Nat.Prime, GreenV11.B1.TwistedLattice.blockLift, LE.le, Real.instLE, Zero.toOfNat0, Real.instZero, Int.cast, Real.instIntCast, padicValRat, Set.Finite, Function.support, Set.ofPred, Int, instOfNat, HDiv.hDiv, instHDiv, Rat.instDiv, GreenV11.B1.TensorVolume.volumeZ, HSub.hSub, instHSub, Real.instSub, HMul.hMul, instHMul, Real.instMul, Neg.neg, Real.instNeg, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, instOfNatNat, Nat.instNeZeroSucc, finsum, Real.instAddCommMonoid, Real.log, Nat.cast, GreenV11.B1.FamilyHeight.familyHeight, Inv.inv, Rat.instInv, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Rat.monoid, Rat.cast, Real.instRatCast, instDecidableEqSum, instFintypeSum, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TensorVolume.gramMat</pre><h3>Term</h3><pre>Nat, Nat.Primes, Matrix, Fin, Rat, Real, Equiv, Sum, Function.Injective, Matrix.mulVec, NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring, NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Rat.commRing, Fin.fintype, Ne, Matrix.det, instDecidableEqFin, Matrix.submatrix, Matrix.fromCols, id, DFunLike.coe, EquivLike.toFunLike, Equiv.instEquivLike, Equiv.symm, OfNat.ofNat, Rat.instOfNat, GreenV11.B1.ProductFormula.IsPIntegral, Subtype.val, Nat.Prime, GreenV11.B1.TwistedLattice.blockLift, LE.le, Real.instLE, Zero.toOfNat0, Real.instZero, Int.cast, Real.instIntCast, padicValRat, Set.Finite, Function.support, Set.ofPred, Int, instOfNat, HDiv.hDiv, instHDiv, Rat.instDiv, GreenV11.B1.TensorVolume.volumeZ, instDecidableEqSum, instFintypeSum, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TensorVolume.gramMat, Eq.mpr, HSub.hSub, instHSub, Real.instSub, instHMul, Real.instMul, Neg.neg, Real.instNeg, instOfNatAtLeastTwo, Real.instNatCast, Nat.instAtLeastTwoHAddOfNat, instOfNatNat, Nat.instNeZeroSucc, finsum, Real.instAddCommMonoid, Real.log, Nat.cast, GreenV11.B1.FamilyHeight.familyHeight, Inv.inv, Rat.instInv, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Rat.monoid, Rat.cast, Real.instRatCast, Eq, congrArg, rfl, LT.lt, Rat.instLT, _private.RationalTwistedLattice.0.GreenV11.B1.TwistedLattice.det_gram_reindex_eq, GreenV11.B1.TensorVolume.det_gramMat_basis_change, mul_pos, instMulZeroClassOfSemiring, Rat.semiring, Rat.instPreorder, IsStrictOrderedRing.toPosMulStrictMono, Rat.instPartialOrder, Rat.instIsStrictOrderedRing, sq_pos_of_ne_zero, Rat.linearOrder, StarOrderedRing.toExistsAddOfLE, NonUnitalCommSemiring.toNonUnitalSemiring, NonUnitalCommRing.toNonUnitalCommSemiring, Rat.instStarRing, Rat.instStarOrderedRing, GreenV11.B1.TensorVolume.volumeZ_pos_of_injective, LT.lt.ne&#x27;, GreenV11.B1.FamilyHeight.familyHeight_inv, Rat.instPowNat, GreenV11.B1.FamilyHeight.familyHeight_pow, Mathlib.Tactic.Ring.of_eq, HAdd.hAdd, instHAdd, Distrib.toAdd, instDistribOfSemiring, CommSemiring.toSemiring, Real.instCommSemiring, Distrib.toMul, Semiring.toMonoid, Nat.rawCast, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, Nat.instCommSemiring, Mathlib.Meta.NormNum.instAddMonoidWithOne, inferInstance, Ring, CommRing.toRing, Real.commRing, MulZeroClass.toZero, Mathlib.Tactic.Ring.Common.neg_congr, Int.rawCast, Int.negOfNat, Mathlib.Tactic.Ring.Common.mul_congr, Mathlib.Tactic.Ring.cast_pos, Mathlib.Meta.NormNum.isNat_ofNat, AddGroupWithOne.toAddMonoidWithOne, Ring.toAddGroupWithOne, Real.instRing, Eq.refl, AddMonoidWithOne.toNatCast, Mathlib.Meta.NormNum.instAtLeastTwo, Mathlib.Tactic.Ring.Common.atom_pf, Eq.symm, Mathlib.Tactic.Ring.Common.neg_add, Mathlib.Tactic.Ring.Common.neg_mul, Mathlib.Meta.NormNum.IsInt.to_raw_eq, NegZeroClass.toNeg, SubNegZeroMonoid.toNegZeroClass, SubtractionMonoid.toSubNegZeroMonoid, SubtractionCommMonoid.toSubtractionMonoid, AddCommGroup.toDivisionAddCommMonoid, Ring.toAddCommGroup, Mathlib.Meta.NormNum.isInt_neg, Int.ofNat, Mathlib.Meta.NormNum.IsNat.to_isInt, Mathlib.Meta.NormNum.IsNat.of_raw, Mathlib.Tactic.Ring.Common.neg_zero, Mathlib.Tactic.Ring.Common.add_mul, Mathlib.Tactic.Ring.Common.mul_add, Mathlib.Tactic.Ring.Common.mul_pf_right, Mathlib.Meta.NormNum.isInt_mul, Ring.toSemiring, Mathlib.Meta.NormNum.IsInt.of_raw, Mathlib.Tactic.Ring.Common.mul_zero, Mathlib.Tactic.Ring.Common.add_pf_add_zero, Mathlib.Tactic.Ring.Common.zero_mul, Mathlib.Meta.NormNum.IsNat.to_raw_eq, Mathlib.Meta.NormNum.IsInt.to_isNat, Mathlib.Meta.NormNum.isNat_mul, GreenV11.B1.ProductFormula.finite_support_padicValRat, Finset, Union.union, Finset.instUnion, Nat.instDecidableEqPrimes, Set.Finite.toFinset, Finset.sum, abs, Real.lattice, Real.instAddGroup, abs_of_pos, IsOrderedAddMonoid.toAddLeftMono, Real.instPreorder, Real.instIsOrderedAddMonoid, cast, Preorder.toLT, PartialOrder.toPreorder, SemilatticeInf.toPartialOrder, Lattice.toSemilatticeInf, NegZeroClass.toZero, AddGroup.toSubtractionMonoid, Eq.trans, AddZero.toZero, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, AddMonoidWithOne.toAddMonoid, DivisionRing.toRing, Rat.instDivisionRing, Rat.instNatCast, congrFun&#x27;, Nat.cast_zero, Rat.natCast_lt_cast._simp_1, Real.instField, Real.linearOrder, Real.instIsStrictOrderedRing, GreenV11.B1.ProductFormula.log_abs_rat_eq_finsum_padicValRat, finsum_eq_sum_of_support_subset, Membership.mem, Set, Set.instMembership, AddCommMonoid.toAddMonoid, Finset.mem_union_left, Iff.mpr, SetLike.instMembership, Finset.instSetLike, Set.Finite.mem_toFinset, of_eq_true, Real.semiring, True, AddGroupWithOne.toAddGroup, Int.cast_zero, MulZeroClass.zero_mul, eq_self, Finset.mem_union_right, Neg, Eq.rec, Real.instAdd, NonUnitalNonAssocSemiring.toAddCommMonoid, NonUnitalNonAssocSemiring.toDistrib, Finset.mul_sum, Finset.sum_congr, Mathlib.Tactic.Ring.Common.mul_pf_left, AddZero.toAdd, SubNegMonoid.toAddMonoid, SubtractionMonoid.toSubNegMonoid, Real.instAddCommGroup, SubNegMonoid.toSub, sub_neg_eq_add, SubtractionCommMonoid.toAddCommMonoid, Finset.sum_sub_distrib, Finset.sum_add_distrib, Mathlib.Tactic.Ring.Common.add_congr, Mathlib.Tactic.Ring.Common.sub_congr, Mathlib.Tactic.Ring.Common.sub_pf, Mathlib.Tactic.Ring.Common.add_pf_add_lt, Mathlib.Tactic.Ring.Common.add_pf_zero_add, Finset.sum_le_sum, Real.log_nonneg, instLENat, One.toOfNat1, Real.instOne, AddMonoidWithOne.toOne, Nat.cast_one, Nat.cast_le._simp_1, Real.partialOrder, Real.instZeroLEOneClass, FloorSemiring.instCharZero, FloorRing.toFloorSemiring, Real.instFloorRing, Nat.Prime.one_le, Subtype.property, GE.ge, Int.instLEInt, Int.instAdd, Int.instSub, Int.instMul, Int.instNegInt, instNatCastInt, GreenV11.B1.TwistedLattice.local_gram_valuation_ge, AddGroupWithOne.toIntCast, Int.instRing, Int.negSucc, Int.instSemiring, instMulNat, congr, Int.cast_negSucc._simp_1, Nat.cast_mul._simp_1, AddCommGroupWithOne.toAddGroupWithOne, NonAssocRing.toAddCommGroupWithOne, NonAssocCommRing.toNonAssocRing, CommRing.toNonAssocCommRing, Int.cast_mul._simp_1, NonAssocSemiring.toNonUnitalNonAssocSemiring, Nat.cast_mul, NonAssocRing.toNonUnitalNonAssocRing, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast, Int.cast_sub._simp_1, Int.cast_add._simp_1, Int.cast_le._simp_1, NeZero.charZero_one, mul_le_mul_of_nonneg_right, IsOrderedRing.toMulPosMono, Real.instIsOrderedRing, le_of_not_gt, LinearOrder.toPartialOrder, Mathlib.Tactic.Linarith.lt_irrefl, Eq.mp, AddSemigroup.toAdd, AddMonoid.toAddSemigroup, Real.instAddMonoid, AddGroup.toSubNegMonoid, Field.toDivisionRing, Semifield.toCommSemiring, Field.toSemifield, AddMonoidWithOne, instAddNat, instNeZeroNatHAdd_1, Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero, Mathlib.Tactic.Ring.Common.add_overlap_pf_zero, Mathlib.Meta.NormNum.isInt_add, Mathlib.Tactic.Ring.Common.add_pf_add_gt, Mathlib.Tactic.Ring.cast_zero, Mathlib.Tactic.Linarith.add_lt_of_le_of_neg, Mathlib.Tactic.Linarith.add_nonpos, Preorder.toLE, Mathlib.Tactic.Linarith.without_one_mul, MulZeroOneClass.toMulOneClass, instMulZeroOneClassOfSemiring, Mathlib.Tactic.CancelDenoms.sub_subst, Mathlib.Tactic.CancelDenoms.add_subst, Mathlib.Tactic.CancelDenoms.mul_subst, Field.toCommRing, Mathlib.Tactic.CancelDenoms.neg_subst, Mul, Mathlib.Meta.NormNum.isNat_eq_true, Mathlib.Tactic.Linarith.sub_nonpos_of_le, Mathlib.Tactic.Linarith.mul_nonpos, Mathlib.Meta.NormNum.isNat_lt_true, Bool, Bool.false, Mathlib.Tactic.Linarith.sub_neg_of_lt</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw01/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Blockmatrizen und Gram-Determinanten</a></h2><nav><a href="tw01-blockscale-11c9e3f3c9.html">blockScale</a> · <a href="tw01-det_blockscale-944e554fcc.html">det_blockScale</a> · <a href="tw01-blocklift-ad6c1ac42d.html">blockLift</a> · <a href="tw01-blocklift_eq_mul_blockscale-59406d92be.html">blockLift_eq_mul_blockScale</a> · <a href="tw01-det_block_gram_eq-dd8094cf0a.html">det_block_gram_eq</a> · <a href="tw01-det_gram_reindex_eq-73418b6b0f.html">det_gram_reindex_eq</a> · <a href="tw01-ispintegral_grammat_entries-74adb17766.html">isPIntegral_gramMat_entries</a> · <a href="tw01-det_gram_fromcols_ratio-893f232d2b.html">det_gram_fromCols_ratio</a> · <a href="tw01-local_gram_valuation_ge-0fc33b1aa3.html">local_gram_valuation_ge</a> · <a href="tw01-log_det_gram_lower_bound-d932acaf2f.html">log_det_gram_lower_bound</a></nav></main></body></html>

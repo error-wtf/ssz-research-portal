@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein einziges Matrixprodukt beide Blöcke erzeugt · B1 · Blockmatrizen und Gram-Determinanten</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw01.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Blockmatrizen und Gram-Determinanten · Lean-Satz · GreenV11.B1.TwistedLattice.blockLift_eq_mul_blockScale</p>
+<h1>Wie ein einziges Matrixprodukt beide Blöcke erzeugt</h1><p class="formula">B = Θ W S,   W = [Y ∣ U],   S = diag(C,γ Iₙ′)</p><p>Statt die Spaltengruppen einzeln auszurechnen, kann man sie zuerst zusammenstellen. Die Blockstruktur der rechten Matrix trennt die beiden Rechenwege bei der Multiplikation wieder.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Θ ist rational der Größe m×D. Y und U haben D Zeilen und n beziehungsweise n′ Spalten. C ist n×n und γ rational.</p><pre>theorem blockLift_eq_mul_blockScale {m D n n&#x27; : ℕ}
+    (Θ : Matrix (Fin m) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (C : Matrix (Fin n) (Fin n) ℚ)
+    (γ : ℚ) :
+    blockLift Θ Y U C γ = Θ * Matrix.fromCols Y U * blockScale C γ </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Bei Θ = I₂, W mit Zeilen (1,1) und (0,2) sowie S = diag(3,2) ergibt sich rechts oben in B und WS jeweils 2. Die Differenz ist null.</p><div class="controls"><label>t <input type="range" min="-4" max="4" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="B₁₂;(WS)₁₂;Differenz über Abhängigkeit von t" data-name="blockLift_eq_mul_blockScale" data-labels="[&quot;B₁₂&quot;, &quot;(WS)₁₂&quot;, &quot;Differenz&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">t</th><th scope="col">B₁₂</th><th scope="col">(WS)₁₂</th><th scope="col">Differenz</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Vergleiche die Einträge beider Seiten und trenne die Summation über die beiden Gruppen der inneren Indizes.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Für eine linke Zielspalte verschwindet der Anteil aus dem unteren Nullblock. Übrig bleibt der entsprechende Eintrag von ΘYC.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Für eine rechte Zielspalte verschwindet der obere Anteil. Die skalierte Einheitsmatrix wählt die passende Spalte von ΘU und multipliziert sie mit γ.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Bei γ = 0 liefern beide Rechenwege rechts oben null.</p>
+<h2>Gegenrechnung</h2><p>Für S = diag(3,t) hat die erste Zeile von WS den Wert (3,t). Dieselbe Zeile erhält man durch getrennte Skalierung der beiden Spalten. Die Grafik vergleicht einen Eintrag. Der Beweis behandelt beide Spaltengruppen für jede Zeile und benötigt keine invertierbaren Faktoren.</p><p><a href="../data/proof-atlas/review/tw01-blocklift_eq_mul_blockscale-59406d92be.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw01/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L71">Quelle · Zeile 71</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>theorem blockLift_eq_mul_blockScale {m D n n&#x27; : ℕ}
+    (Θ : Matrix (Fin m) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ)
+    (U : Matrix (Fin D) (Fin n&#x27;) ℚ)
+    (C : Matrix (Fin n) (Fin n) ℚ)
+    (γ : ℚ) :
+    blockLift Θ Y U C γ = Θ * Matrix.fromCols Y U * blockScale C γ := by
+  unfold blockLift blockScale
+  ext i j
+  cases j with
+  | inl j₁ =&gt;
+    change (Θ * Y * C) i j₁ =
+      ∑ k : Fin n ⊕ Fin n&#x27;, (Θ * Matrix.fromCols Y U) i k *
+        Matrix.fromBlocks C 0 0 (γ • (1 : Matrix (Fin n&#x27;) (Fin n&#x27;) ℚ)) k (Sum.inl j₁)
+    rw [Fintype.sum_sum_type]
+    simp [Matrix.mul_apply, Matrix.fromCols_apply_inl, Matrix.fromBlocks_apply₁₁,
+      Matrix.fromBlocks_apply₂₁]
+  | inr j₂ =&gt;
+    change γ * (Θ * U) i j₂ =
+      ∑ k : Fin n ⊕ Fin n&#x27;, (Θ * Matrix.fromCols Y U) i k *
+        Matrix.fromBlocks C 0 0 (γ • (1 : Matrix (Fin n&#x27;) (Fin n&#x27;) ℚ)) k (Sum.inr j₂)
+    rw [Fintype.sum_sum_type]
+    simp [Matrix.mul_apply, Matrix.fromCols_apply_inr, Matrix.fromBlocks_apply₁₂,
+      Matrix.fromBlocks_apply₂₂, Matrix.one_apply, mul_comm]</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m D n n&#x27; : Nat} (Θ : Matrix (Fin m) (Fin D) Rat) (Y : Matrix (Fin D) (Fin n) Rat) (U : Matrix (Fin D) (Fin n&#x27;) Rat)
+  (C : Matrix (Fin n) (Fin n) Rat) (γ : Rat),
+  Eq (GreenV11.B1.TwistedLattice.blockLift Θ Y U C γ)
+    (CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+      (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Θ (Y.fromCols U)) (GreenV11.B1.TwistedLattice.blockScale C γ))</pre><h3>Typ</h3><pre>Nat, Matrix, Fin, Rat, Eq, Sum, GreenV11.B1.TwistedLattice.blockLift, HMul.hMul, CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid, instFintypeSum, Fin.fintype, Rat.instMul, Rat.addCommMonoid, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Matrix.fromCols, GreenV11.B1.TwistedLattice.blockScale</pre><h3>Term</h3><pre>Nat, Matrix, Fin, Rat, id, Eq, Sum, GreenV11.B1.TwistedLattice.blockLift, HMul.hMul, CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid, instFintypeSum, Fin.fintype, Rat.instMul, Rat.addCommMonoid, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Matrix.fromCols, GreenV11.B1.TwistedLattice.blockScale, HSMul.hSMul, instHSMul, Matrix.smul, instSMulOfMul, Matrix.ext, Matrix.fromBlocks, OfNat.ofNat, Zero.toOfNat0, Matrix.zero, MulZeroClass.toZero, instMulZeroClassOfSemiring, Rat.semiring, One.toOfNat1, Matrix.one, instDecidableEqFin, AddMonoidWithOne.toOne, AddGroupWithOne.toAddMonoidWithOne, Ring.toAddGroupWithOne, DivisionRing.toRing, Rat.instDivisionRing, Sum.casesOn, Sum.inl, Eq.ndrec, Eq.mpr, Finset.sum, Finset.univ, instHMul, HAdd.hAdd, instHAdd, AddZero.toAdd, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, AddCommMonoid.toAddMonoid, Sum.inr, congrArg, Fintype.sum_sum_type, of_eq_true, Eq.trans, True, AddZero.toZero, funext, MulZeroClass.toMul, MulZeroClass.mul_zero, Finset.sum_const_zero, add_zero, Rat.addMonoid, eq_self, Eq.symm, CommMagma.toMul, NonUnitalNonAssocCommSemiring.toCommMagma, NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Rat.commRing, congr, mul_comm, MulZeroClass.zero_mul, ite, Membership.mem, Finset, SetLike.instMembership, Finset.instSetLike, Finset.decidableMem, mul_ite, ite_congr, Eq.refl, mul_one, MulZeroOneClass.toMulOneClass, instMulZeroOneClassOfSemiring, Not, ite_mul, Finset.sum_ite_eq&#x27;, ite_eq_left_of_eq_true, Finset.mem_univ._simp_1, zero_add</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw01/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Blockmatrizen und Gram-Determinanten</a></h2><nav><a href="tw01-blockscale-11c9e3f3c9.html">blockScale</a> · <a href="tw01-det_blockscale-944e554fcc.html">det_blockScale</a> · <a href="tw01-blocklift-ad6c1ac42d.html">blockLift</a> · <a href="tw01-blocklift_eq_mul_blockscale-59406d92be.html">blockLift_eq_mul_blockScale</a> · <a href="tw01-det_block_gram_eq-dd8094cf0a.html">det_block_gram_eq</a> · <a href="tw01-det_gram_reindex_eq-73418b6b0f.html">det_gram_reindex_eq</a> · <a href="tw01-ispintegral_grammat_entries-74adb17766.html">isPIntegral_gramMat_entries</a> · <a href="tw01-det_gram_fromcols_ratio-893f232d2b.html">det_gram_fromCols_ratio</a> · <a href="tw01-local_gram_valuation_ge-0fc33b1aa3.html">local_gram_valuation_ge</a> · <a href="tw01-log_det_gram_lower_bound-d932acaf2f.html">log_det_gram_lower_bound</a></nav></main></body></html>

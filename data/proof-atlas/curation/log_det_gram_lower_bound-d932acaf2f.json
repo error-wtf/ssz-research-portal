@@ -1,0 +1,45 @@
+{
+  "id": "log_det_gram_lower_bound-d932acaf2f",
+  "fullName": "GreenV11.B1.TwistedLattice.log_det_gram_lower_bound",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw01-log_det_gram_lower_bound-d932acaf2f.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw01-log_det_gram_lower_bound-d932acaf2f.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw01-log_det_gram_lower_bound-d932acaf2f.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Gewichtet man jede lokale Schranke mit ln p, erhält man links den Logarithmus der positiven Gram-Determinante Δ₁ = det(WᵀΘ₁ᵀΘ₁W). Die übrigen Terme bündeln sich in δ und zwei vorzeichenbehafteten Familienhöhen h.",
+  "derivation": [
+    "Zeige Δ₁ > 0. Vereinige die drei vorausgesetzten endlichen Träger mit dem der Bewertungen von Δ₁. Die Produktformel schreibt ln Δ₁ über dieser gemeinsamen Menge als Summe der νₚ(Δ₁) ln p.",
+    "Setze h(γ⁻²) = 2∑ᶠₚ νₚ(γₚ) ln p und h(r) = −∑ᶠₚ νₚ(rₚ) ln p ein. Damit hat die linke Schranke pro Primstelle den Koeffizienten −2dₚ − 2n′νₚ(γₚ) + νₚ(rₚ).",
+    "Wegen dₚ ≥ νₚ(det Cₚ) kann der Ersatz durch dₚ die untere Schranke nur verkleinern. Multipliziere die lokale Ungleichung mit ln p ≥ 0 und summiere über die gemeinsame Menge."
+  ],
+  "scopeNote": "Mit C₂ = [2^k] und d₂ = k erreicht die Schranke bei k = 0 den Wert ln 4. Alle übrigen Daten bleiben gleich.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "W = [Y ∣ U] ist nach Umnummerierung invertierbar. Θ₁ und alle Θₚ sind injektiv. Für jedes p gilt det Cₚ ≠ 0, γₚ ≠ 0 und ΘₚW diag(Cₚ,γₚ Iₙ′) ist bei p ganz. Es gilt dₚ ≥ 0 und dₚ ≥ νₚ(det Cₚ). Die Träger von d sowie der Bewertungen von γ und rₚ = Z(Θ₁)/Z(Θₚ) sind endlich, mit Z(Θ) = det(ΘᵀΘ). Mit C₂ = [2^k] und d₂ = k erreicht die Schranke bei k = 0 den Wert ln 4. Alle übrigen Daten bleiben gleich.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw01-log_det_gram_lower_bound-d932acaf2f.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T01:04:52.304197+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw01-log_det_gram_lower_bound-d932acaf2f.md",
+    "goldSet": "data/proof-atlas/review/tw01-log_det_gram_lower_bound-d932acaf2f.csv"
+  }
+}

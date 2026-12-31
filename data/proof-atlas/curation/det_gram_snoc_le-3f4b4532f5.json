@@ -1,0 +1,46 @@
+{
+  "id": "det_gram_snoc_le-3f4b4532f5",
+  "fullName": "GreenV11.B1.TwistedLattice.det_gram_snoc_le",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw02-det_gram_snoc_le-3f4b4532f5.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw02-det_gram_snoc_le-3f4b4532f5.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw02-det_gram_snoc_le-3f4b4532f5.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die Gram-Determinante misst das Quadrat des aufgespannten Volumens. Bei unabhängigen Ausgangsspalten zählt von der neuen Spalte nur ihr Anteil senkrecht zum bisherigen Spann. Ihre volle quadrierte Länge ist daher eine obere Schranke für den Wachstumsfaktor.",
+  "derivation": [
+    "Schreibe die neue Gram-Matrix in Blöcken mit G = AᵀA, b = Aᵀu und d = uᵀu. Wegen vᵀGv = ‖Av‖² ist G positiv semidefinit.",
+    "Ist G singulär, gibt es ein v ≠ 0 mit Av = 0. Ergänze v um eine Nullkoordinate. Dieser Kernvektor zeigt, dass auch die neue Gram-Determinante verschwindet.",
+    "Sonst sind G und G⁻¹ positiv definit. Das Schur-Komplement liefert det G · (d − bᵀG⁻¹b). Der abgezogene Term ist nichtnegativ, also genügt det G · d als Schranke."
+  ],
+  "scopeNote": "Bei t = 0 steht u = (t,1)ᵀ senkrecht zu A. Die Schranke 1 wird erreicht.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "A ist eine reelle Matrix mit m Zeilen und k Spalten, u ein reeller Vektor der Länge m. Das private Hilfslemma lässt auch abhängige Ausgangsspalten zu. Bei t = 0 steht u = (t,1)ᵀ senkrecht zu A. Die Schranke 1 wird erreicht.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw02-det_gram_snoc_le-3f4b4532f5.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T02:01:06.782918+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw02-det_gram_snoc_le-3f4b4532f5.md",
+    "goldSet": "data/proof-atlas/review/tw02-det_gram_snoc_le-3f4b4532f5.csv"
+  },
+  "kernelName": "_private.RationalTwistedLattice.0.GreenV11.B1.TwistedLattice.det_gram_snoc_le"
+}

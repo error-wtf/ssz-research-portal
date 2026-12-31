@@ -1,0 +1,45 @@
+{
+  "id": "covolume_add_index_nonneg-6a67dce542",
+  "fullName": "GreenV11.B1.TwistedLattice.covolume_add_index_nonneg",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw02-covolume_add_index_nonneg-6a67dce542.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw02-covolume_add_index_nonneg-6a67dce542.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw02-covolume_add_index_nonneg-6a67dce542.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Die untere und die obere Schranke betreffen dieselbe logarithmische Gram-Determinante. Ihre Differenz ist daher nichtnegativ, auch wenn ein einzelner Höhenbeitrag negativ ausfällt.",
+  "derivation": [
+    "Setze δ = ∑ᶠₚ dₚ ln p, b_denom = familyHeight(γ⁻²) und b_volume = familyHeight(r). Die lokale Rechnung liefert die untere Schranke −2δ − n′ b_denom − b_volume für ln Δ(W).",
+    "Die Voraussetzungen ln Δ(Y) ≤ c und ‖Θ₁uⱼ‖² ≤ exp(b_short) liefern für denselben Logarithmus die obere Schranke c + n′ b_short. Dabei ist Δ(V) = det(VᵀΘ₁ᵀΘ₁V).",
+    "Ziehe die untere von der oberen Schranke ab. Fasse die beiden Beiträge mit n′ zusammen und erhalte die Nichtnegativität der gesamten Summe."
+  ],
+  "scopeNote": "Für C₂ = [2^k] und d₂ = k erreicht die Gesamtsumme bei k = 0 den Wert null.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "W = [Y ∣ U] ist eine Basis, Θ₁ und alle Θₚ sind injektiv. Die Schranken für Y und die n′ Zusatzspalten gelten mit positiver Gram-Determinante für Y. Lokal sind det Cₚ und γₚ ungleich null und ΘₚW diag(Cₚ,γₚ I) bei p ganz. Es gilt dₚ ≥ max(0,νₚ(det Cₚ)). Die Folge d und die Bewertungen von γ und rₚ = Z(Θ₁)/Z(Θₚ) haben endliche Träger, mit Z(Θ) = det(ΘᵀΘ). Für C₂ = [2^k] und d₂ = k erreicht die Gesamtsumme bei k = 0 den Wert null.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw02-covolume_add_index_nonneg-6a67dce542.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T02:01:06.784310+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw02-covolume_add_index_nonneg-6a67dce542.md",
+    "goldSet": "data/proof-atlas/review/tw02-covolume_add_index_nonneg-6a67dce542.csv"
+  }
+}

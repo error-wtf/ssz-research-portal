@@ -1,0 +1,311 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-31T02:01:06.706965+00:00",
+  "python": "3.14.11",
+  "sourceSha256": {
+    "RationalTwistedLattice.lean": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e"
+  },
+  "scriptSha256": "e89436bcca7c5720d63a430040ab414fa0809c548220303cdc24d2a0ba9fc22a",
+  "inputs": {
+    "bases": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          "1/2",
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "lifts": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          "1/2",
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "primes": [
+      2,
+      3
+    ],
+    "dimensions": [
+      0,
+      1,
+      2
+    ],
+    "arithmetic": "exact rational, real log bounds checked after exponentiating",
+    "arguments": [
+      "1/2",
+      "1",
+      "3"
+    ],
+    "grid": [
+      "0",
+      "2",
+      "-1/3",
+      "3/2"
+    ],
+    "counterexamples": {
+      "hcov": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        0
+      ],
+      "h_volume": [
+        -2,
+        0,
+        2,
+        -2,
+        -2,
+        -2,
+        0
+      ],
+      "hD_nn": [
+        -2,
+        0,
+        2,
+        -2,
+        0,
+        -1,
+        -2
+      ],
+      "hbE": [
+        -2,
+        0,
+        2,
+        0,
+        -1,
+        -2,
+        2
+      ],
+      "hcomp": [
+        -2,
+        1,
+        1,
+        0,
+        0,
+        -1,
+        1
+      ]
+    },
+    "examples": {
+      "det_gram_snoc_le": [
+        "1",
+        "5",
+        "4"
+      ],
+      "det_gram_le_sub_mul_norm_sq": [
+        "1",
+        "25",
+        "24"
+      ],
+      "log_det_gram_upper_bound": [
+        "1",
+        "25",
+        "25"
+      ],
+      "covolume_add_index_nonneg": [
+        "16",
+        "1/4",
+        "4"
+      ],
+      "volume_height_le_iff_valuation_sum_ge": [
+        "1/4",
+        0,
+        "4"
+      ],
+      "lower_bound_from_volume_height": [
+        2,
+        4,
+        2
+      ]
+    },
+    "logColumnsOneBased": [
+      [],
+      [],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      []
+    ]
+  },
+  "results": {
+    "det_gram_snoc_le": {
+      "kind": "theorem",
+      "module": "RationalTwistedLattice",
+      "checks": 71,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "det_gram_le_sub_mul_norm_sq": {
+      "kind": "theorem",
+      "module": "RationalTwistedLattice",
+      "checks": 106,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "log_det_gram_upper_bound": {
+      "kind": "theorem",
+      "module": "RationalTwistedLattice",
+      "checks": 145,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "covolume_add_index_nonneg": {
+      "kind": "theorem",
+      "module": "RationalTwistedLattice",
+      "checks": 163,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "volume_height_le_iff_valuation_sum_ge": {
+      "kind": "theorem",
+      "module": "RationalTwistedLattice",
+      "checks": 2161,
+      "maxScaledError": 0,
+      "failures": []
+    },
+    "lower_bound_from_volume_height": {
+      "kind": "theorem",
+      "module": "RationalTwistedLattice",
+      "checks": 3329,
+      "maxScaledError": 0,
+      "failures": []
+    }
+  },
+  "negative": {
+    "zero column prevents positive determinant": true,
+    "squared norm cannot be replaced by norm": true,
+    "omitting the second short column underestimates": true,
+    "nonintegral local input may give negative covolume sum": true,
+    "valuation sign matters": true,
+    "dropping hcov can invalidate the bound": true,
+    "dropping hcomp can invalidate the bound": true,
+    "dropping h_volume can invalidate the bound": true,
+    "dropping hbE can invalidate the bound": true,
+    "dropping hD_nn can invalidate the bound": true
+  },
+  "scope": "Exact finite Gram, height and conditional bound checks. The general finite-dimensional statements require the Lean proofs."
+}

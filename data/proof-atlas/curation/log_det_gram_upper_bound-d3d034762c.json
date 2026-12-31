@@ -1,0 +1,45 @@
+{
+  "id": "log_det_gram_upper_bound-d3d034762c",
+  "fullName": "GreenV11.B1.TwistedLattice.log_det_gram_upper_bound",
+  "sourceCommit": "ceb45cf4404e2c89d22c3dc9021b20b692928c65",
+  "sourceHash": "7c917d9951e49865",
+  "fullSourceSha256": "7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e",
+  "detailPage": {
+    "path": "proofs/tw02-log_det_gram_upper_bound-d3d034762c.html",
+    "anchor": "theorem-detail"
+  },
+  "visualization": {
+    "path": "proofs/tw02-log_det_gram_upper_bound-d3d034762c.html",
+    "anchor": "visualization"
+  },
+  "proofPlayer": {
+    "path": "proofs/tw02-log_det_gram_upper_bound-d3d034762c.html",
+    "anchor": "proof-player"
+  },
+  "explanation": "Wenn jedes zusätzliche Normquadrat höchstens exp(b_short) beträgt, wächst die Produktschranke höchstens um den Faktor exp(n′ b_short). Der Logarithmus übersetzt dies in einen additiven Beitrag.",
+  "derivation": [
+    "Aus Injektivität und Basiswechsel folgt Δ(W) > 0. Exponentiere die Ausgangsschranke und erhalte Δ(Y) ≤ exp c.",
+    "Multipliziere die n′ Schranken der nichtnegativen Normquadrate. Die Gram-Abschätzung liefert Δ(W) ≤ exp c · exp(n′ b_short).",
+    "Wende auf beide positiven Seiten den monotonen Logarithmus an. Rechts bleibt c + n′ b_short übrig."
+  ],
+  "scopeNote": "Ersetzt man beide Zweien durch t = 0, so gilt b_short = 0. Die obere Schranke wird exakt erreicht.",
+  "derivationVerified": true,
+  "derivationVerifiedScope": "W = [Y ∣ U] ist nach Umnummerierung invertierbar und Θ₁ injektiv. Für Δ(V) = det(VᵀΘ₁ᵀΘ₁V) gilt Δ(Y) > 0 und ln Δ(Y) ≤ c. Jede der n′ Spalten von U erfüllt ‖Θ₁uⱼ‖² ≤ exp(b_short). Ersetzt man beide Zweien durch t = 0, so gilt b_short = 0. Die obere Schranke wird exakt erreicht.",
+  "review": {
+    "schemaVersion": 2,
+    "status": "verified",
+    "reviewType": "internal-agent",
+    "reviewer": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "evidence": "data/proof-atlas/review/tw02-log_det_gram_upper_bound-d3d034762c.md"
+  },
+  "integrityAudit": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "auditor": "Codex und Numerik-Agent, interne Prüfung der Herleitung und Rechenproben",
+    "checkedAt": "2026-12-31T02:01:06.783910+00:00",
+    "openFindings": [],
+    "policy": "docs/SCIENTIFIC_INTEGRITY.md",
+    "report": "data/proof-atlas/review/tw02-log_det_gram_upper_bound-d3d034762c.md",
+    "goldSet": "data/proof-atlas/review/tw02-log_det_gram_upper_bound-d3d034762c.csv"
+  }
+}

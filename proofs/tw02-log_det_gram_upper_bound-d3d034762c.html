@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum die Zahl der Zusatzspalten linear in die Logarithmusschranke eingeht · B1 · Gram-Schranken und Volumenhöhe</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw02.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Gram-Schranken und Volumenhöhe · Lean-Satz · GreenV11.B1.TwistedLattice.log_det_gram_upper_bound</p>
+<h1>Warum die Zahl der Zusatzspalten linear in die Logarithmusschranke eingeht</h1><p class="formula">ln Δ(W) ≤ c + n′ b_short</p><p>Wenn jedes zusätzliche Normquadrat höchstens exp(b_short) beträgt, wächst die Produktschranke höchstens um den Faktor exp(n′ b_short). Der Logarithmus übersetzt dies in einen additiven Beitrag.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>W = [Y ∣ U] ist nach Umnummerierung invertierbar und Θ₁ injektiv. Für Δ(V) = det(VᵀΘ₁ᵀΘ₁V) gilt Δ(Y) &gt; 0 und ln Δ(Y) ≤ c. Jede der n′ Spalten von U erfüllt ‖Θ₁uⱼ‖² ≤ exp(b_short).</p><pre>theorem log_det_gram_upper_bound {m₁ D n n&#x27; : ℕ}
+    {Θ₁ : Matrix (Fin m₁) (Fin D) ℚ}
+    {Y : Matrix (Fin D) (Fin n) ℚ}
+    {U : Matrix (Fin D) (Fin n&#x27;) ℚ}
+    {c b_short : ℝ}
+    (e : Fin n ⊕ Fin n&#x27; ≃ Fin D)
+    (hinj₁ : Function.Injective Θ₁.mulVec)
+    (hW : ((Matrix.fromCols Y U).submatrix id e.symm).det ≠ 0)
+    (hY_pos : 0 &lt; (Yᵀ * gramMat Θ₁ * Y).det)
+    (hc : Real.log ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) ≤ c)
+    (hshort : ∀ j : Fin n&#x27;, ∑ i : Fin m₁, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2 ≤ Real.exp b_short) :
+    Real.log (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) ≤
+      c + (n&#x27; : ℝ) * b_short </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Für Θ₁ = I₃ und W mit Spalten (1,0,0)ᵀ, (2,1,0)ᵀ und (0,2,1)ᵀ gilt c = 0 und b_short = ln 5. Der tatsächliche Logarithmus ist 0, die Schranke und der Abstand betragen 2 ln 5.</p><div class="controls"><label>t <input type="range" min="-4" max="4" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Logarithmus der Gramdeterminante;Obere Schranke;Abstand über Abhängigkeit von t" data-name="log_det_gram_upper_bound" data-labels="[&quot;Logarithmus der Gramdeterminante&quot;, &quot;Obere Schranke&quot;, &quot;Abstand&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">t</th><th scope="col">Logarithmus der Gramdeterminante</th><th scope="col">Obere Schranke</th><th scope="col">Abstand</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Aus Injektivität und Basiswechsel folgt Δ(W) &gt; 0. Exponentiere die Ausgangsschranke und erhalte Δ(Y) ≤ exp c.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Multipliziere die n′ Schranken der nichtnegativen Normquadrate. Die Gram-Abschätzung liefert Δ(W) ≤ exp c · exp(n′ b_short).</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Wende auf beide positiven Seiten den monotonen Logarithmus an. Rechts bleibt c + n′ b_short übrig.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Ersetzt man beide Zweien durch t = 0, so gilt b_short = 0. Die obere Schranke wird exakt erreicht.</p>
+<h2>Gegenrechnung</h2><p>Für variables t hat W Determinante eins. Beide Zusatzspalten haben Normquadrat 1+t², sodass der Abstand 2 ln(1+t²) beträgt. Die Positivität der Determinanten ist für die Logarithmierung wesentlich. Die vorherige multiplikative Ungleichung allein garantiert sie nicht.</p><p><a href="../data/proof-atlas/review/tw02-log_det_gram_upper_bound-d3d034762c.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw02/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L521">Quelle · Zeile 521</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>theorem log_det_gram_upper_bound {m₁ D n n&#x27; : ℕ}
+    {Θ₁ : Matrix (Fin m₁) (Fin D) ℚ}
+    {Y : Matrix (Fin D) (Fin n) ℚ}
+    {U : Matrix (Fin D) (Fin n&#x27;) ℚ}
+    {c b_short : ℝ}
+    (e : Fin n ⊕ Fin n&#x27; ≃ Fin D)
+    (hinj₁ : Function.Injective Θ₁.mulVec)
+    (hW : ((Matrix.fromCols Y U).submatrix id e.symm).det ≠ 0)
+    (hY_pos : 0 &lt; (Yᵀ * gramMat Θ₁ * Y).det)
+    (hc : Real.log ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) ≤ c)
+    (hshort : ∀ j : Fin n&#x27;, ∑ i : Fin m₁, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2 ≤ Real.exp b_short) :
+    Real.log (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) ≤
+      c + (n&#x27; : ℝ) * b_short := by
+  have hG1_pos : 0 &lt; (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) := by
+    exact_mod_cast (by
+      rw [det_gram_reindex_eq (Matrix.fromCols Y U) (gramMat Θ₁) e, det_gramMat_basis_change]
+      exact mul_pos (sq_pos_of_ne_zero hW) (volumeZ_pos_of_injective hinj₁))
+  have hprod_le : ∏ j : Fin n&#x27;, ∑ i : Fin m₁, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2 ≤
+      Real.exp ((n&#x27; : ℝ) * b_short) := by
+    calc ∏ j : Fin n&#x27;, ∑ i : Fin m₁, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2
+        ≤ ∏ _j : Fin n&#x27;, Real.exp b_short := by
+          gcongr with j _
+          exact hshort j
+      _ = (Real.exp b_short) ^ n&#x27; := by simp
+      _ = Real.exp ((n&#x27; : ℝ) * b_short) := (Real.exp_nat_mul b_short n&#x27;).symm
+  have hY_le_exp : ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) ≤ Real.exp c :=
+    calc ((Yᵀ * gramMat Θ₁ * Y).det : ℝ)
+        = Real.exp (Real.log ((Yᵀ * gramMat Θ₁ * Y).det : ℝ)) :=
+          (Real.exp_log (by exact_mod_cast hY_pos)).symm
+      _ ≤ Real.exp c := Real.exp_le_exp.mpr hc
+  have hdet_le : (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) ≤
+      Real.exp (c + (n&#x27; : ℝ) * b_short) := by
+    calc (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ)
+        ≤ ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) *
+            ∏ j : Fin n&#x27;, ∑ i : Fin m₁, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2 :=
+          det_gram_le_sub_mul_norm_sq Θ₁ Y U
+      _ ≤ Real.exp c * Real.exp ((n&#x27; : ℝ) * b_short) :=
+          mul_le_mul hY_le_exp hprod_le
+            (Finset.prod_nonneg fun j _ =&gt; Finset.sum_nonneg fun i _ =&gt; sq_nonneg _)
+            (Real.exp_nonneg _)
+      _ = Real.exp (c + (n&#x27; : ℝ) * b_short) := (Real.exp_add c _).symm
+  have := Real.log_le_log hG1_pos hdet_le
+  rwa [Real.log_exp] at this</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m₁ D n n&#x27; : Nat} {Θ₁ : Matrix (Fin m₁) (Fin D) Rat} {Y : Matrix (Fin D) (Fin n) Rat}
+  {U : Matrix (Fin D) (Fin n&#x27;) Rat} {c b_short : Real} (e : Equiv (Sum (Fin n) (Fin n&#x27;)) (Fin D)),
+  Function.Injective Θ₁.mulVec →
+    Ne ((Y.fromCols U).submatrix id (EquivLike.toFunLike.coe e.symm)).det 0 →
+      Rat.instLT.lt 0
+          (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Y.transpose (GreenV11.B1.TensorVolume.gramMat Θ₁))
+              Y).det →
+        Real.instLE.le
+            (Real.log
+              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+                    (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Y.transpose
+                      (GreenV11.B1.TensorVolume.gramMat Θ₁))
+                    Y).det.cast)
+            c →
+          (∀ (j : Fin n&#x27;),
+              Real.instLE.le
+                (Finset.univ.sum fun i ↦
+                  instHPow.hPow (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Θ₁ U i j).cast 2)
+                (Real.exp b_short)) →
+            Real.instLE.le
+              (Real.log
+                (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+                      (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Y.fromCols U).transpose
+                        (GreenV11.B1.TensorVolume.gramMat Θ₁))
+                      (Y.fromCols U)).det.cast)
+              (instHAdd.hAdd c (instHMul.hMul n&#x27;.cast b_short))</pre><h3>Typ</h3><pre>Nat, Matrix, Fin, Rat, Real, Equiv, Sum, Function.Injective, Matrix.mulVec, NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring, NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Rat.commRing, Fin.fintype, Ne, Matrix.det, instDecidableEqFin, Matrix.submatrix, Matrix.fromCols, id, DFunLike.coe, EquivLike.toFunLike, Equiv.instEquivLike, Equiv.symm, OfNat.ofNat, Rat.instOfNat, LT.lt, Rat.instLT, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TensorVolume.gramMat, LE.le, Real.instLE, Real.log, Rat.cast, Real.instRatCast, Finset.sum, Real.instAddCommMonoid, Finset.univ, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, instOfNatNat, Real.exp, instDecidableEqSum, instFintypeSum, HAdd.hAdd, instHAdd, Real.instAdd, instHMul, Real.instMul, Nat.cast, Real.instNatCast</pre><h3>Term</h3><pre>Nat, Matrix, Fin, Rat, Real, Equiv, Sum, Function.Injective, Matrix.mulVec, NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring, NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Rat.commRing, Fin.fintype, Ne, Matrix.det, instDecidableEqFin, Matrix.submatrix, Matrix.fromCols, id, DFunLike.coe, EquivLike.toFunLike, Equiv.instEquivLike, Equiv.symm, OfNat.ofNat, Rat.instOfNat, LT.lt, Rat.instLT, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, GreenV11.B1.TensorVolume.gramMat, LE.le, Real.instLE, Real.log, Rat.cast, Real.instRatCast, Finset.sum, Real.instAddCommMonoid, Finset.univ, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, instOfNatNat, Real.exp, Real.instLT, Zero.toOfNat0, Real.instZero, instDecidableEqSum, instFintypeSum, cast, AddZero.toZero, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, AddMonoidWithOne.toAddMonoid, AddGroupWithOne.toAddMonoidWithOne, Ring.toAddGroupWithOne, DivisionRing.toRing, Rat.instDivisionRing, Eq.symm, Eq.trans, Nat.cast, Rat.instNatCast, Real.instNatCast, congrFun&#x27;, congrArg, AddMonoidWithOne.toNatCast, Real.instRing, Nat.cast_zero, Rat.natCast_lt_cast._simp_1, Real.instField, Real.linearOrder, Real.instIsStrictOrderedRing, Eq.mpr, Eq, _private.RationalTwistedLattice.0.GreenV11.B1.TwistedLattice.det_gram_reindex_eq, instHMul, Rat.monoid, GreenV11.B1.TensorVolume.volumeZ, GreenV11.B1.TensorVolume.det_gramMat_basis_change, mul_pos, instMulZeroClassOfSemiring, Rat.semiring, Rat.instPreorder, IsStrictOrderedRing.toPosMulStrictMono, Rat.instPartialOrder, Rat.instIsStrictOrderedRing, sq_pos_of_ne_zero, Rat.linearOrder, StarOrderedRing.toExistsAddOfLE, NonUnitalCommSemiring.toNonUnitalSemiring, NonUnitalCommRing.toNonUnitalCommSemiring, Rat.instStarRing, Rat.instStarOrderedRing, GreenV11.B1.TensorVolume.volumeZ_pos_of_injective, Finset.prod, Real.instCommMonoid, Real.instMul, Trans.trans, instTransEq_1, Finset.prod_le_prod₀, Real.instCommMonoidWithZero, Real.instPreorder, Real.instZeroLEOneClass, IsOrderedRing.toPosMulMono, Real.semiring, Real.partialOrder, Real.instIsOrderedRing, Membership.mem, Finset, SetLike.instMembership, Finset.instSetLike, Finset.sum_nonneg, PartialOrder.toPreorder, IsOrderedAddMonoid.toAddLeftMono, Real.instIsOrderedAddMonoid, Even.pow_nonneg, Ring.toSemiring, IsStrictOrderedRing.toIsOrderedRing, SemilatticeInf.toPartialOrder, Lattice.toSemilatticeInf, DistribLattice.toLattice, instDistribLatticeOfLinearOrder, AddGroup.existsAddOfLE, AddGroupWithOne.toAddGroup, Preorder.toLE, Distrib.toMul, instDistribOfSemiring, Nat.instSemiring, instOfNatAtLeastTwo, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Semiring.toNonAssocSemiring, Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc, even_two_mul, of_eq_true, CommMonoid.toMonoid, True, Finset.card, Finset.prod_const, Fintype.card_fin, eq_self, Real.exp_nat_mul, instTransEq, Real.exp_log, Iff.mpr, Real.exp_le_exp, HAdd.hAdd, instHAdd, Real.instAdd, instTransLE, GreenV11.B1.TwistedLattice.det_gram_le_sub_mul_norm_sq, mul_le_mul, MulZeroClass.toZero, MulZeroOneClass.toMulZeroClass, MonoidWithZero.toMulZeroOneClass, CommMonoidWithZero.toMonoidWithZero, IsOrderedRing.toMulPosMono, Finset.prod_nonneg, sq_nonneg, Real.commRing, instStarRingReal, Real.instStarOrderedRing, Real.exp_nonneg, Real.exp_add, Real.log_le_log, Eq.mp, Real.log_exp</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw02/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Gram-Schranken und Volumenhöhe</a></h2><nav><a href="tw02-det_gram_snoc_le-3f4b4532f5.html">det_gram_snoc_le</a> · <a href="tw02-det_gram_le_sub_mul_norm_sq-ae8354f98e.html">det_gram_le_sub_mul_norm_sq</a> · <a href="tw02-log_det_gram_upper_bound-d3d034762c.html">log_det_gram_upper_bound</a> · <a href="tw02-covolume_add_index_nonneg-6a67dce542.html">covolume_add_index_nonneg</a> · <a href="tw02-volume_height_le_iff_valuation_sum_ge-e76636cf69.html">volume_height_le_iff_valuation_sum_ge</a> · <a href="tw02-lower_bound_from_volume_height-767c073816.html">lower_bound_from_volume_height</a></nav></main></body></html>

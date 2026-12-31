@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie viel eine einzelne Spalte zum Volumen beitragen kann · B1 · Gram-Schranken und Volumenhöhe</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw02.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Gram-Schranken und Volumenhöhe · Lean-Satz · GreenV11.B1.TwistedLattice.det_gram_snoc_le</p>
+<h1>Wie viel eine einzelne Spalte zum Volumen beitragen kann</h1><p class="formula">det([A ∣ u]ᵀ[A ∣ u]) ≤ det(AᵀA) · ‖u‖²</p><p>Die Gram-Determinante misst das Quadrat des aufgespannten Volumens. Bei unabhängigen Ausgangsspalten zählt von der neuen Spalte nur ihr Anteil senkrecht zum bisherigen Spann. Ihre volle quadrierte Länge ist daher eine obere Schranke für den Wachstumsfaktor.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>A ist eine reelle Matrix mit m Zeilen und k Spalten, u ein reeller Vektor der Länge m. Das private Hilfslemma lässt auch abhängige Ausgangsspalten zu.</p><pre>private theorem det_gram_snoc_le {m k : ℕ} (A : Matrix (Fin m) (Fin k) ℝ) (u : Fin m → ℝ) :
+    ((Matrix.fromCols A (Matrix.of fun i (_ : Fin 1) =&gt; u i))ᵀ *
+      Matrix.fromCols A (Matrix.of fun i (_ : Fin 1) =&gt; u i)).det ≤
+    (Aᵀ * A).det * (u ⬝ᵥ u) </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Für A = (1,0)ᵀ und u = (2,1)ᵀ ist die Gram-Determinante 1. Die Schranke beträgt 5, der Abstand 4.</p><div class="controls"><label>t <input type="range" min="-4" max="4" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Gramdeterminante;Obere Schranke;Abstand über Abhängigkeit von t" data-name="det_gram_snoc_le" data-labels="[&quot;Gramdeterminante&quot;, &quot;Obere Schranke&quot;, &quot;Abstand&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">t</th><th scope="col">Gramdeterminante</th><th scope="col">Obere Schranke</th><th scope="col">Abstand</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Schreibe die neue Gram-Matrix in Blöcken mit G = AᵀA, b = Aᵀu und d = uᵀu. Wegen vᵀGv = ‖Av‖² ist G positiv semidefinit.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Ist G singulär, gibt es ein v ≠ 0 mit Av = 0. Ergänze v um eine Nullkoordinate. Dieser Kernvektor zeigt, dass auch die neue Gram-Determinante verschwindet.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Sonst sind G und G⁻¹ positiv definit. Das Schur-Komplement liefert det G · (d − bᵀG⁻¹b). Der abgezogene Term ist nichtnegativ, also genügt det G · d als Schranke.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Bei t = 0 steht u = (t,1)ᵀ senkrecht zu A. Die Schranke 1 wird erreicht.</p>
+<h2>Gegenrechnung</h2><p>Direkt ergibt sich die Determinante 1·(1+t²) − t² = 1. Die Differenz zur Schranke ist genau das Quadrat des parallelen Anteils t. Bei singulärem G darf man die Formel mit G⁻¹ nicht verwenden. Der separate Kernbeweis erfasst diesen Fall.</p><p><a href="../data/proof-atlas/review/tw02-det_gram_snoc_le-3f4b4532f5.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw02/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L313">Quelle · Zeile 313</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>private theorem det_gram_snoc_le {m k : ℕ} (A : Matrix (Fin m) (Fin k) ℝ) (u : Fin m → ℝ) :
+    ((Matrix.fromCols A (Matrix.of fun i (_ : Fin 1) =&gt; u i))ᵀ *
+      Matrix.fromCols A (Matrix.of fun i (_ : Fin 1) =&gt; u i)).det ≤
+    (Aᵀ * A).det * (u ⬝ᵥ u) := by
+  let U1 : Matrix (Fin m) (Fin 1) ℝ := Matrix.of fun i _ =&gt; u i
+  let G : Matrix (Fin k) (Fin k) ℝ := Aᵀ * A
+  let b : Matrix (Fin k) (Fin 1) ℝ := Aᵀ * U1
+  let d : Matrix (Fin 1) (Fin 1) ℝ := U1ᵀ * U1
+  have hblk : (Matrix.fromCols A U1)ᵀ * Matrix.fromCols A U1 = Matrix.fromBlocks G b bᵀ d := by
+    ext i j
+    cases i &lt;;&gt; cases j &lt;;&gt; simp [G, b, d, Matrix.mul_apply, Matrix.transpose_apply]
+  rw [hblk]
+  have hG_psd : G.PosSemidef := by
+    rw [Matrix.posSemidef_iff_dotProduct_mulVec]
+    refine ⟨by unfold G; simp [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial, Matrix.transpose_mul],
+      fun v =&gt; ?_⟩
+    unfold G; rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+    simp only [star_trivial, dotProduct]
+    exact Finset.sum_nonneg fun i _ =&gt; mul_self_nonneg _
+  by_cases hGdet : G.det = 0
+  · -- Singular G implies singular block Gram matrix (rank drops)
+    have hker : ∃ v : Fin k → ℝ, v ≠ 0 ∧ A.mulVec v = 0 := by
+      obtain ⟨v, hv, hGv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hGdet
+      refine ⟨v, hv, ?_⟩
+      have hsq : ∑ i : Fin m, (A.mulVec v i) ^ 2 = 0 := by
+        have h0 : v ⬝ᵥ G.mulVec v = 0 := by rw [hGv, dotProduct_zero]
+        unfold G at h0
+        rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose] at h0
+        simpa [dotProduct, sq] using h0
+      ext i
+      have hi := (Finset.sum_eq_zero_iff_of_nonneg fun j _ =&gt; sq_nonneg (A.mulVec v j)).mp hsq i (Finset.mem_univ i)
+      exact sq_eq_zero_iff.mp hi
+    obtain ⟨v, hv, hAv⟩ := hker
+    let w : Fin k ⊕ Fin 1 → ℝ := Sum.elim v (fun _ =&gt; 0)
+    have hw_ne : w ≠ 0 := fun h0 =&gt; hv (funext fun i =&gt; congrFun h0 (Sum.inl i))
+    have hMw : (Matrix.fromBlocks G b bᵀ d).mulVec w = 0 := by
+      rw [← hblk, ← Matrix.mulVec_mulVec]
+      have hAw : (Matrix.fromCols A U1).mulVec w = 0 := by
+        ext i
+        simp only [w, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
+          Matrix.fromCols_apply_inl, Matrix.fromCols_apply_inr, mul_zero, Finset.sum_const_zero, add_zero]
+        exact congrFun hAv i
+      rw [hAw, Matrix.mulVec_zero]
+    have hdet0 : (Matrix.fromBlocks G b bᵀ d).det = 0 := Matrix.exists_mulVec_eq_zero_iff.mp ⟨w, hw_ne, hMw⟩
+    rw [hdet0, hGdet, zero_mul]
+  · -- Invertible G: G is PosDef, apply Schur complement Matrix.det_fromBlocks₁₁
+    have : Invertible G := Matrix.invertibleOfIsUnitDet G (isUnit_iff_ne_zero.mpr hGdet)
+    have hschur := Matrix.det_fromBlocks₁₁ G b bᵀ d
+    have hinv : ⅟G = G⁻¹ := (Matrix.inv_eq_left_inv (invOf_mul_self G)).symm
+    rw [hschur, hinv]
+    have hG_pd : G.PosDef := by
+      rw [Matrix.posDef_iff_dotProduct_mulVec]
+      refine ⟨hG_psd.1, fun v hv =&gt; ?_⟩
+      have hAv : A.mulVec v ≠ 0 := fun h0 =&gt; by
+        have hGv : G.mulVec v = 0 := by unfold G; rw [← Matrix.mulVec_mulVec, h0, Matrix.mulVec_zero]
+        exact hGdet (Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, hGv⟩)
+      unfold G; rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+      obtain ⟨i₀, hi₀⟩ : ∃ i₀ : Fin m, A.mulVec v i₀ ≠ 0 := by
+        by_contra h; push Not at h; exact hAv (funext h)
+      simp only [star_trivial, dotProduct]
+      exact lt_of_lt_of_le (mul_self_pos.mpr hi₀)
+        (Finset.single_le_sum (fun i _ =&gt; mul_self_nonneg _) (Finset.mem_univ i₀))
+    have hGinv_pd : G⁻¹.PosDef := hG_pd.inv
+    have hquad_nn : 0 ≤ (bᵀ * G⁻¹ * b) 0 0 := by
+      let bv : Fin k → ℝ := fun i =&gt; b i 0
+      have heq : (bᵀ * G⁻¹ * b) 0 0 = star bv ⬝ᵥ G⁻¹.mulVec bv := by
+        simp only [bv, Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+          star_trivial, Finset.mul_sum, Finset.sum_mul, mul_assoc]
+        exact Finset.sum_comm
+      rw [heq]; exact (Matrix.posSemidef_iff_dotProduct_mulVec.mp hGinv_pd.posSemidef).2 bv
+    have hd_eq : d 0 0 = u ⬝ᵥ u := by simp [d, U1, Matrix.mul_apply, Matrix.transpose_apply, dotProduct]
+    have h1x1 : (d - bᵀ * G⁻¹ * b).det = d 0 0 - (bᵀ * G⁻¹ * b) 0 0 := by
+      rw [Matrix.det_fin_one]; simp
+    rw [h1x1, hd_eq]
+    exact mul_le_mul_of_nonneg_left (by linarith) hG_pd.det_pos.le</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m k : Nat} (A : Matrix (Fin m) (Fin k) Real) (u : Fin m → Real),
+  Real.instLE.le
+    (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+        (A.fromCols (EquivLike.toFunLike.coe Matrix.of fun i x ↦ u i)).transpose
+        (A.fromCols (EquivLike.toFunLike.coe Matrix.of fun i x ↦ u i))).det
+    (instHMul.hMul (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul A.transpose A).det (dotProduct u u))</pre><h3>Typ</h3><pre>Nat, Matrix, Fin, Real, LE.le, Real.instLE, Matrix.det, Sum, OfNat.ofNat, instOfNatNat, instDecidableEqSum, instDecidableEqFin, instFintypeSum, Fin.fintype, Real.commRing, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Real.instMul, Real.instAddCommMonoid, Matrix.transpose, Matrix.fromCols, DFunLike.coe, Equiv, EquivLike.toFunLike, Equiv.instEquivLike, Matrix.of, instHMul, dotProduct</pre><h3>Term</h3><pre>Nat, Matrix, Fin, Real, OfNat.ofNat, instOfNatNat, DFunLike.coe, Equiv, EquivLike.toFunLike, Equiv.instEquivLike, Matrix.of, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Fin.fintype, Real.instMul, Real.instAddCommMonoid, Matrix.transpose, Eq, Sum, Matrix.fromCols, Matrix.fromBlocks, Matrix.ext, Sum.casesOn, Sum.inl, Eq.ndrec, of_eq_true, Finset.sum, Finset.univ, instHMul, Eq.trans, True, congrArg, congrFun&#x27;, CommMagma.toMul, NonUnitalNonAssocCommSemiring.toCommMagma, NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring, NonUnitalCommRing.toNonUnitalNonAssocCommRing, CommRing.toNonUnitalCommRing, Real.commRing, Matrix.transpose_mul, Matrix.transpose_transpose, eq_self, Eq.symm, Sum.inr, Eq.refl, Eq.mpr, LE.le, Real.instLE, Matrix.det, instDecidableEqSum, instDecidableEqFin, instFintypeSum, dotProduct, id, Matrix.PosSemidef, Real.instRing, Real.partialOrder, instStarRingReal, And, Matrix.IsHermitian, InvolutiveStar.toStar, StarAddMonoid.toInvolutiveStar, AddCommMonoid.toAddMonoid, NonUnitalNonAssocSemiring.toAddCommMonoid, NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring, NonAssocRing.toNonUnitalNonAssocRing, Ring.toNonAssocRing, StarRing.toStarAddMonoid, Preorder.toLE, PartialOrder.toPreorder, Zero.toOfNat0, MulZeroClass.toZero, instMulZeroClassOfSemiring, Ring.toSemiring, Distrib.toMul, instDistribOfSemiring, Semiring.toAddCommMonoid, Star.star, Pi.instStarForall, Matrix.mulVec, propext, Matrix.posSemidef_iff_dotProduct_mulVec, And.intro, Matrix.conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial, instTrivialStarReal, NonUnitalSemiring.toNonUnitalNonAssocSemiring, NonUnitalCommSemiring.toNonUnitalSemiring, NonUnitalCommRing.toNonUnitalCommSemiring, NonUnitalNonAssocSemiring.toDistrib, Matrix.mulVec_mulVec, Matrix.vecMul, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose, Finset.sum_congr, Finset, Membership.mem, SetLike.instMembership, Finset.instSetLike, TrivialStar.star_trivial, Pi.instTrivialStarForall, Finset.sum_nonneg, Real.instPreorder, IsOrderedAddMonoid.toAddLeftMono, Real.instIsOrderedAddMonoid, mul_self_nonneg, Real.semiring, Real.linearOrder, StarOrderedRing.toExistsAddOfLE, Real.instStarOrderedRing, IsOrderedRing.toPosMulMono, Real.instIsOrderedRing, dite, Real.instZero, Real.decidableEq, Exists, Ne, Pi.instZero, NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing, Exists.casesOn, CommSemiring.toSemiring, CommRing.toCommSemiring, Iff.mpr, Matrix.exists_mulVec_eq_zero_iff, Real.instIsDomain, And.casesOn, Exists.intro, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, NonUnitalNonAssocSemiring.toMulZeroClass, dotProduct_zero, MulOne.toMul, MulOneClass.toMulOne, Monoid.toMulOneClass, sq, Eq.mp, funext, Semiring.toMonoid, AddZero.toZero, AddZeroClass.toAddZero, AddMonoid.toAddZeroClass, Iff.mp, Finset.sum_eq_zero_iff_of_nonneg, sq_nonneg, Finset.mem_univ, MonoidWithZero.toMonoid, Real.instMonoidWithZero, MulZeroOneClass.toMulZeroClass, MonoidWithZero.toMulZeroOneClass, sq_eq_zero_iff, IsFormallyReal.instIsReduced, IsFormallyReal.instOfIsStrictOrderedRing, Real.instIsStrictOrderedRing, Sum.elim, congrFun, HAdd.hAdd, instHAdd, AddZero.toAdd, Fintype.sum_sum_type, MulZeroClass.toMul, MulZeroClass.mul_zero, Finset.sum_const_zero, add_zero, Real.instAddMonoid, Matrix.mulVec_zero, MulZeroClass.zero_mul, le_refl, Not, Invertible, Matrix.instMulOfFintypeOfAddCommMonoid, Matrix.one, Real.instOne, Matrix.invertibleOfIsUnitDet, IsUnit, GroupWithZero.toMonoidWithZero, DivisionSemiring.toGroupWithZero, Semifield.toDivisionSemiring, Field.toSemifield, Real.instField, isUnit_iff_ne_zero, HSub.hSub, instHSub, Matrix.sub, SubNegMonoid.toSub, AddGroup.toSubNegMonoid, AddGroupWithOne.toAddGroup, Ring.toAddGroupWithOne, CommRing.toRing, Invertible.invOf, AddMonoidWithOne.toOne, AddGroupWithOne.toAddMonoidWithOne, Matrix.det_fromBlocks₁₁, Inv.inv, Matrix.inv, Matrix.inv_eq_left_inv, invOf_mul_self, Matrix.PosDef, LT.lt, Preorder.toLT, Matrix.posDef_iff_dotProduct_mulVec, And.left, Finsupp, Finsupp.sum, Decidable.byContradiction, Nat.decidableExistsFin, instDecidableNot, binderNameHint, Mathlib.Tactic.Push.not_exists._simp_1, forall_congr, Classical.not_not._simp_2, lt_of_lt_of_le, SemilatticeInf.toPartialOrder, Lattice.toSemilatticeInf, DistribLattice.toLattice, instDistribLatticeOfLinearOrder, mul_self_pos, IsStrictOrderedRing.toPosMulStrictMono, IsStrictOrderedRing.toMulPosStrictMono, IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono, Distrib.toAdd, instIsLeftCancelAddOfAddLeftReflectLE, AddGroup.addLeftReflectLE_of_addLeftMono, Real.instAddGroup, contravariant_lt_of_covariant_le, Finset.single_le_sum, NonAssocSemiring.toNonUnitalNonAssocSemiring, Semiring.toNonAssocSemiring, Matrix.PosDef.inv, Fin.instOfNat, Nat.instNeZeroSucc, Semigroup.toMul, Real.instSemigroup, congr, Finset.sum_mul, mul_assoc, Finset.mul_sum, Finset.sum_comm, And.right, Matrix.PosDef.posSemidef, Real.instSub, Matrix.det_fin_one, mul_le_mul_of_nonneg_left, le_of_not_gt, LinearOrder.toPartialOrder, Mathlib.Tactic.Linarith.lt_irrefl, AddSemigroup.toAdd, AddMonoid.toAddSemigroup, DivisionRing.toRing, Field.toDivisionRing, Semifield.toCommSemiring, One.toOfNat1, inferInstance, AddMonoidWithOne, Mathlib.Tactic.Ring.of_eq, Real.instCommSemiring, Mathlib.Tactic.Ring.Common.add_congr, Nat.rawCast, AddCommMonoidWithOne.toAddMonoidWithOne, NonAssocSemiring.toAddCommMonoidWithOne, Nat.instCommSemiring, Int.rawCast, Ring, Int.negOfNat, Mathlib.Meta.NormNum.instAddMonoidWithOne, Mathlib.Tactic.Ring.Common.sub_congr, Mathlib.Tactic.Ring.Common.mul_congr, Mathlib.Tactic.Ring.cast_pos, Mathlib.Meta.NormNum.isNat_ofNat, Nat.cast_one, Mathlib.Tactic.Ring.cast_zero, Nat.cast_zero, Mathlib.Tactic.Ring.Common.add_mul, Mathlib.Tactic.Ring.Common.mul_zero, Mathlib.Tactic.Ring.Common.zero_mul, Mathlib.Tactic.Ring.Common.add_pf_zero_add, Mathlib.Tactic.Ring.Common.atom_pf, rfl, Mathlib.Tactic.Ring.Common.mul_add, Mathlib.Tactic.Ring.Common.mul_pf_right, Mathlib.Meta.NormNum.IsNat.to_raw_eq, Mathlib.Meta.NormNum.isNat_mul, Mathlib.Meta.NormNum.IsNat.of_raw, Mathlib.Tactic.Ring.Common.add_pf_add_zero, Mathlib.Tactic.Ring.Common.sub_pf, Mathlib.Tactic.Ring.Common.neg_add, Mathlib.Tactic.Ring.Common.neg_mul, Mathlib.Meta.NormNum.IsInt.to_raw_eq, Neg.neg, NegZeroClass.toNeg, SubNegZeroMonoid.toNegZeroClass, SubtractionMonoid.toSubNegZeroMonoid, SubtractionCommMonoid.toSubtractionMonoid, AddCommGroup.toDivisionAddCommMonoid, Ring.toAddCommGroup, Mathlib.Meta.NormNum.isInt_neg, Int.ofNat, Mathlib.Meta.NormNum.IsNat.to_isInt, Int, Mathlib.Tactic.Ring.Common.neg_zero, Mathlib.Tactic.Ring.Common.add_pf_add_gt, Mathlib.Meta.NormNum.IsInt.to_isNat, Mathlib.Meta.NormNum.IsInt.of_raw, Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero, Mathlib.Tactic.Ring.Common.add_overlap_pf_zero, Mathlib.Meta.NormNum.isInt_add, Mathlib.Tactic.Linarith.add_lt_of_le_of_neg, Mathlib.Tactic.Linarith.without_one_mul, MulZeroOneClass.toMulOneClass, instMulZeroOneClassOfSemiring, Mathlib.Tactic.CancelDenoms.sub_subst, Mul, Mathlib.Tactic.Linarith.sub_nonpos_of_le, Mathlib.Tactic.Linarith.sub_neg_of_lt, LT.lt.le, Matrix.PosDef.det_pos, Real.instNontrivial, PosMulReflectLE.toPosMulReflectLT, PosMulStrictMono.toPosMulReflectLE</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw02/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Gram-Schranken und Volumenhöhe</a></h2><nav><a href="tw02-det_gram_snoc_le-3f4b4532f5.html">det_gram_snoc_le</a> · <a href="tw02-det_gram_le_sub_mul_norm_sq-ae8354f98e.html">det_gram_le_sub_mul_norm_sq</a> · <a href="tw02-log_det_gram_upper_bound-d3d034762c.html">log_det_gram_upper_bound</a> · <a href="tw02-covolume_add_index_nonneg-6a67dce542.html">covolume_add_index_nonneg</a> · <a href="tw02-volume_height_le_iff_valuation_sum_ge-e76636cf69.html">volume_height_le_iff_valuation_sum_ge</a> · <a href="tw02-lower_bound_from_volume_height-767c073816.html">lower_bound_from_volume_height</a></nav></main></body></html>

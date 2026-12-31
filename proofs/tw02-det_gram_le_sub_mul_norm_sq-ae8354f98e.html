@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie sich mehrere zusätzliche Spalten abschätzen lassen · B1 · Gram-Schranken und Volumenhöhe</title><link rel="stylesheet" href="../assets/css/optics-lab.css"><script defer src="../assets/js/tw02.js"></script></head>
+<body><main><a href="../proofs.html">← Proof Atlas</a><header id="theorem-detail"><p class="badge">B1 · Gram-Schranken und Volumenhöhe · Lean-Satz · GreenV11.B1.TwistedLattice.det_gram_le_sub_mul_norm_sq</p>
+<h1>Wie sich mehrere zusätzliche Spalten abschätzen lassen</h1><p class="formula">Δ([Y ∣ U]) ≤ Δ(Y) · ∏ⱼ ‖Θ₁uⱼ‖²</p><p>Für jede weitere Spalte genügt ihre quadrierte Länge nach der Abbildung durch Θ₁ als Wachstumsfaktor. Das Produkt dieser Faktoren kontrolliert die gesamte Erweiterung.</p></header>
+<h2>Voraussetzungen und Notation</h2><p>Θ₁, Y und U sind rationale Matrizen mit kompatiblen Größen. Δ(V) = det(VᵀΘ₁ᵀΘ₁V). Die n′ Spalten uⱼ von U werden für die Normrechnung nach ℝ übertragen.</p><pre>theorem det_gram_le_sub_mul_norm_sq {m D n : ℕ}
+    (Θ₁ : Matrix (Fin m) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ) :
+    ∀ {n&#x27; : ℕ} (U : Matrix (Fin D) (Fin n&#x27;) ℚ),
+      (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) ≤
+      ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) *
+        ∏ j : Fin n&#x27;, ∑ i : Fin m, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2
+  | 0, U =&gt; by
+    let e : Fin n ⊕ Fin 0 ≃ Fin n </pre>
+<section class="panel" id="visualization"><h2>Abhängigkeit von t</h2>
+<p>Für Θ₁ = I₃, Y = (1,0,0)ᵀ und die beiden Spalten (2,1,0)ᵀ und (0,2,1)ᵀ ist Δ([Y ∣ U]) = 1. Beide Normquadrate sind 5, die Schranke 25 und der Abstand 24.</p><div class="controls"><label>t <input type="range" min="-4" max="4" step="1" value="2"><output></output></label><button id="reset">Startwerte</button></div>
+<div class="grid"><div><svg id="chart" role="img" aria-label="Gramdeterminante;Obere Schranke;Abstand über Abhängigkeit von t" data-name="det_gram_le_sub_mul_norm_sq" data-labels="[&quot;Gramdeterminante&quot;, &quot;Obere Schranke&quot;, &quot;Abstand&quot;]" viewBox="0 0 620 260"></svg><div id="readings" aria-live="polite"></div><details><summary>Alle Werte der drei Reihen</summary><div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th scope="col">t</th><th scope="col">Gramdeterminante</th><th scope="col">Obere Schranke</th><th scope="col">Abstand</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<section id="proof-player" aria-live="polite"><h2>Beweis in Schritten</h2><div class="controls"><button id="prev">Zurück</button><span id="counter"></span><button id="next">Weiter</button></div><article data-step="0" ><h3>Schritt 1</h3><p>Für n′ = 0 bleibt nach Umnummerierung nur Y. Das leere Produkt ist eins, sodass Gleichheit gilt.</p></article><article data-step="1" hidden><h3>Schritt 2</h3><p>Trenne die letzte Spalte von U ab. Ordne die bisherigen Spalten zu einer reellen Matrix A und die letzte transformierte Spalte zu einem Vektor u. Die gemeinsame Umnummerierung erhält die Gram-Determinante.</p></article><article data-step="2" hidden><h3>Schritt 3</h3><p>Wende die Einspaltenschranke auf A und u an. Multipliziere die Induktionsschranke für A mit dem nichtnegativen Wert ‖u‖² und ergänze so das Produkt.</p></article></section></div>
+<p class="muted">Klicke ins Diagramm oder bewege den ersten Regler mit den Pfeiltasten. Der senkrechte Strich markiert die Eingabe. Die drei Datenreihen verwenden eine gemeinsame Zahlenskala. Stimmen Kurven überein, liegen ihre Markierungen übereinander. Angezeigt werden gerundete Werte.</p></section>
+<h2>Aussagegrenze</h2><p>Bei t = 0 bilden die drei Spalten die Einheitsmatrix. Die Schranke und die Gram-Determinante sind dann beide eins.</p>
+<h2>Gegenrechnung</h2><p>Mit (t,1,0)ᵀ und (0,t,1)ᵀ ist die Gesamtmatrix obere Dreiecksmatrix mit Diagonale eins. Ihre Gram-Determinante bleibt eins, während die Schranke auf (1+t²)² wächst. Bei starken Überlappungen der Spalten kann das Produkt der Normquadrate das tatsächliche Volumenquadrat deutlich überschätzen.</p><p><a href="../data/proof-atlas/review/tw02-det_gram_le_sub_mul_norm_sq-ae8354f98e.md">Interne Prüfung</a> · <a href="../data/proof-atlas/evidence/tw02/examples.json">Zahlenbeispiele</a></p>
+<h2>Lean und Prüfbelege</h2><p><a href="https://github.com/error-wtf/beweise/blob/ceb45cf4404e2c89d22c3dc9021b20b692928c65/docs/rh-green-v11-b1/RationalTwistedLattice.lean#L391">Quelle · Zeile 391</a> · Revision <code>ceb45cf4404e2c89d22c3dc9021b20b692928c65</code><br>Kurzform des Datei-Hashes <code>7c917d9951e49865</code><br>SHA-256 der Datei <code>7c917d9951e49865f9746dd73ae630c02fd26cefd81be2d259e2605e1700637e</code></p>
+<pre>theorem det_gram_le_sub_mul_norm_sq {m D n : ℕ}
+    (Θ₁ : Matrix (Fin m) (Fin D) ℚ)
+    (Y : Matrix (Fin D) (Fin n) ℚ) :
+    ∀ {n&#x27; : ℕ} (U : Matrix (Fin D) (Fin n&#x27;) ℚ),
+      (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) ≤
+      ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) *
+        ∏ j : Fin n&#x27;, ∑ i : Fin m, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2
+  | 0, U =&gt; by
+    let e : Fin n ⊕ Fin 0 ≃ Fin n := Equiv.sumEmpty (Fin n) (Fin 0)
+    have hsub : (Yᵀ * gramMat Θ₁ * Y) =
+        ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).submatrix e.symm e.symm := by
+      ext i j
+      simp only [Matrix.submatrix_apply, Matrix.mul_apply, Matrix.transpose_apply]
+      rfl
+    have hdet : ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det =
+        (Yᵀ * gramMat Θ₁ * Y).det := by
+      rw [hsub, Matrix.det_submatrix_equiv_self e.symm]
+    rw [hdet]
+    simp
+  | n&#x27; + 1, U =&gt; by
+    let U&#x27; : Matrix (Fin D) (Fin n&#x27;) ℚ := Matrix.of fun i j =&gt; U i j.castSucc
+    let ucol : Fin m → ℝ := fun i =&gt; (((Θ₁ * U) i (Fin.last n&#x27;) : ℚ) : ℝ)
+    let A : Matrix (Fin m) (Fin (n + n&#x27;)) ℝ :=
+      Matrix.of fun i k =&gt;
+        let s : Fin n ⊕ Fin n&#x27; := finSumFinEquiv.symm k
+        (((Θ₁ * Matrix.fromCols Y U&#x27;) i s : ℚ) : ℝ)
+    let AU_full : Matrix (Fin m) (Fin (n + n&#x27;) ⊕ Fin 1) ℝ :=
+      Matrix.fromCols A (Matrix.of fun i _ =&gt; ucol i)
+    let e_idx : Fin n ⊕ Fin (n&#x27; + 1) ≃ Fin (n + n&#x27;) ⊕ Fin 1 :=
+      { toFun := fun
+          | Sum.inl i =&gt; Sum.inl (finSumFinEquiv (Sum.inl i))
+          | Sum.inr j =&gt;
+            if h : j.val &lt; n&#x27; then Sum.inl (finSumFinEquiv (Sum.inr ⟨j.val, h⟩))
+            else Sum.inr 0
+        invFun := fun
+          | Sum.inl k =&gt;
+            match finSumFinEquiv.symm k with
+            | Sum.inl i =&gt; Sum.inl i
+            | Sum.inr j =&gt; Sum.inr j.castSucc
+          | Sum.inr _ =&gt; Sum.inr (Fin.last n&#x27;)
+        left_inv := fun
+          | Sum.inl i =&gt; by simp
+          | Sum.inr j =&gt; by
+            by_cases h : j.val &lt; n&#x27;
+            · simp only [h, ↓reduceDIte, Equiv.symm_apply_apply]; rfl
+            · simp only [h, ↓reduceDIte]; congr 1; ext; have := j.isLt; simp; omega
+        right_inv := fun
+          | Sum.inl k =&gt; by
+            dsimp only
+            cases hk : finSumFinEquiv.symm k with
+            | inl i =&gt;
+              dsimp only
+              exact congrArg Sum.inl ((finSumFinEquiv.symm_apply_eq.mp hk).symm)
+            | inr j =&gt;
+              dsimp only
+              simp only [Fin.val_castSucc, j.isLt, ↓reduceDIte]
+              exact congrArg Sum.inl ((finSumFinEquiv.symm_apply_eq.mp hk).symm)
+          | Sum.inr r =&gt; by
+            fin_cases r; simp [Fin.last] }
+    have hmatch : ∀ i (s : Fin n ⊕ Fin (n&#x27; + 1)),
+        AU_full i (e_idx s) = (((Θ₁ * Matrix.fromCols Y U) i s : ℚ) : ℝ) := fun i s =&gt; by
+      cases s with
+      | inl j =&gt;
+        simp only [AU_full, A, e_idx, Equiv.coe_fn_mk, Matrix.fromCols_apply_inl,
+          Matrix.of_apply, Equiv.symm_apply_apply, Matrix.mul_apply]
+      | inr j =&gt;
+        by_cases h : j.val &lt; n&#x27;
+        · simp only [AU_full, A, U&#x27;, e_idx, h, ↓reduceDIte, Equiv.coe_fn_mk,
+            Matrix.fromCols_apply_inl, Matrix.of_apply, Equiv.symm_apply_apply,
+            Matrix.fromCols_apply_inr, Matrix.mul_apply]
+          rfl
+        · have hj : j = Fin.last n&#x27; := by ext; have := j.isLt; simp; omega
+          subst hj
+          simp only [AU_full, ucol, e_idx, Fin.val_last, lt_irrefl, ↓reduceDIte,
+            Equiv.coe_fn_mk, Matrix.fromCols_apply_inr, Matrix.of_apply, Matrix.mul_apply]
+    have hdet_eq : (((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℝ) =
+        (AU_fullᵀ * AU_full).det := by
+      have hcast : ((((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).det : ℚ) : ℝ) =
+          ((((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).map (algebraMap ℚ ℝ)).det) :=
+        RingHom.map_det (algebraMap ℚ ℝ) _
+      rw [hcast]
+      have hrew : (Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U =
+          (Θ₁ * Matrix.fromCols Y U)ᵀ * (Θ₁ * Matrix.fromCols Y U) := by
+        unfold gramMat; rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
+      have hm : (AU_fullᵀ * AU_full).submatrix e_idx e_idx =
+          ((Matrix.fromCols Y U)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U).map (algebraMap ℚ ℝ) := by
+        rw [hrew]
+        ext s₁ s₂
+        simp only [Matrix.submatrix_apply, Matrix.mul_apply, Matrix.transpose_apply,
+          Matrix.map_apply, hmatch, map_sum, map_mul, eq_ratCast]
+        push_cast; rfl
+      rw [← hm, Matrix.det_submatrix_equiv_self e_idx]
+    have hdet_A : (Aᵀ * A).det =
+        (((Matrix.fromCols Y U&#x27;)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U&#x27;).det : ℝ) := by
+      have hcast : ((((Matrix.fromCols Y U&#x27;)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U&#x27;).det : ℚ) : ℝ) =
+          ((((Matrix.fromCols Y U&#x27;)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U&#x27;).map (algebraMap ℚ ℝ)).det) :=
+        RingHom.map_det (algebraMap ℚ ℝ) _
+      rw [hcast]
+      have hrew : (Matrix.fromCols Y U&#x27;)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U&#x27; =
+          (Θ₁ * Matrix.fromCols Y U&#x27;)ᵀ * (Θ₁ * Matrix.fromCols Y U&#x27;) := by
+        unfold gramMat; rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
+      have hm : (Aᵀ * A).submatrix finSumFinEquiv finSumFinEquiv =
+          ((Matrix.fromCols Y U&#x27;)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U&#x27;).map (algebraMap ℚ ℝ) := by
+        rw [hrew]
+        ext s₁ s₂
+        simp only [A, Matrix.submatrix_apply, Matrix.mul_apply, Matrix.transpose_apply,
+          Matrix.of_apply, Matrix.map_apply, Equiv.symm_apply_apply, map_sum, map_mul, eq_ratCast]
+        push_cast; rfl
+      rw [← hm, Matrix.det_submatrix_equiv_self finSumFinEquiv]
+    have hstep := det_gram_snoc_le A ucol
+    have hdot : ucol ⬝ᵥ ucol = ∑ i : Fin m, (((Θ₁ * U) i (Fin.last n&#x27;) : ℚ) : ℝ) ^ 2 := by
+      simp [ucol, dotProduct, sq]
+    rw [hdet_eq]
+    calc (AU_fullᵀ * AU_full).det
+        ≤ (Aᵀ * A).det * (ucol ⬝ᵥ ucol) := hstep
+      _ = (((Matrix.fromCols Y U&#x27;)ᵀ * gramMat Θ₁ * Matrix.fromCols Y U&#x27;).det : ℝ) *
+            ∑ i : Fin m, (((Θ₁ * U) i (Fin.last n&#x27;) : ℚ) : ℝ) ^ 2 := by rw [hdet_A, hdot]
+      _ ≤ (((Yᵀ * gramMat Θ₁ * Y).det : ℝ) *
+            ∏ j : Fin n&#x27;, ∑ i : Fin m, (((Θ₁ * U&#x27;) i j : ℚ) : ℝ) ^ 2) *
+            ∑ i : Fin m, (((Θ₁ * U) i (Fin.last n&#x27;) : ℚ) : ℝ) ^ 2 :=
+          mul_le_mul_of_nonneg_right (det_gram_le_sub_mul_norm_sq Θ₁ Y U&#x27;)
+            (Finset.sum_nonneg fun i _ =&gt; sq_nonneg _)
+      _ = ((Yᵀ * gramMat Θ₁ * Y).det : ℝ) *
+            ∏ j : Fin (n&#x27; + 1), ∑ i : Fin m, (((Θ₁ * U) i j : ℚ) : ℝ) ^ 2 := by
+          rw [Fin.prod_univ_castSucc, mul_assoc]
+          refine congrArg (fun p =&gt; _ * (p * _)) (Finset.prod_congr rfl fun j _ =&gt; ?_)
+          exact Finset.sum_congr rfl fun i _ =&gt; by rfl</pre><details><summary>Elaborierter Typ und Abhängigkeiten</summary><pre>∀ {m D n : Nat} (Θ₁ : Matrix (Fin m) (Fin D) Rat) (Y : Matrix (Fin D) (Fin n) Rat) {n&#x27; : Nat}
+  (U : Matrix (Fin D) (Fin n&#x27;) Rat),
+  Real.instLE.le
+    (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+          (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Y.fromCols U).transpose
+            (GreenV11.B1.TensorVolume.gramMat Θ₁))
+          (Y.fromCols U)).det.cast
+    (instHMul.hMul
+      (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul
+            (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Y.transpose (GreenV11.B1.TensorVolume.gramMat Θ₁))
+            Y).det.cast
+      (Finset.univ.prod fun j ↦
+        Finset.univ.sum fun i ↦ instHPow.hPow (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Θ₁ U i j).cast 2))</pre><h3>Typ</h3><pre>Nat, Matrix, Fin, Rat, LE.le, Real, Real.instLE, Rat.cast, Real.instRatCast, Matrix.det, Sum, instDecidableEqSum, instDecidableEqFin, instFintypeSum, Fin.fintype, Rat.commRing, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, Matrix.fromCols, GreenV11.B1.TensorVolume.gramMat, instHMul, Real.instMul, Finset.prod, Real.instCommMonoid, Finset.univ, Finset.sum, Real.instAddCommMonoid, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, OfNat.ofNat, instOfNatNat</pre><h3>Term</h3><pre>Nat, Matrix, Fin, Rat, Nat.brecOn, LE.le, Real, Real.instLE, Rat.cast, Real.instRatCast, Matrix.det, Sum, instDecidableEqSum, instDecidableEqFin, instFintypeSum, Fin.fintype, Rat.commRing, HMul.hMul, Matrix.instHMulOfFintypeOfMulOfAddCommMonoid, Rat.instMul, Rat.addCommMonoid, Matrix.transpose, Matrix.fromCols, GreenV11.B1.TensorVolume.gramMat, instHMul, Real.instMul, Finset.prod, Real.instCommMonoid, Finset.univ, Finset.sum, Real.instAddCommMonoid, HPow.hPow, instHPow, NPow.toPow, Monoid.toNPow, Real.instMonoid, OfNat.ofNat, instOfNatNat, GreenV11.B1.TwistedLattice.det_gram_le_sub_mul_norm_sq._f</pre></details>
+<p>Verwendete Axiome · Classical.choice, Quot.sound, propext. Dieses Modul wurde mit Lean neu kompiliert. Leanchecker prüfte alle vier Eingabemodule. Die Reproduktion vergleicht den exportierten Typ und die verwendeten Abhängigkeiten mit dem archivierten Kernel-Export.</p>
+<p><a href="../data/proof-atlas/kernel-exports/twisted_lattice.jsonl">Kernel-Export</a> · <a href="../data/proof-atlas/evidence/tw02/reproduction.json">Reproduktion</a></p>
+<h2><a href="../rh-casu-casu.html#cc-b1-b14">B1 · Gram-Schranken und Volumenhöhe</a></h2><nav><a href="tw02-det_gram_snoc_le-3f4b4532f5.html">det_gram_snoc_le</a> · <a href="tw02-det_gram_le_sub_mul_norm_sq-ae8354f98e.html">det_gram_le_sub_mul_norm_sq</a> · <a href="tw02-log_det_gram_upper_bound-d3d034762c.html">log_det_gram_upper_bound</a> · <a href="tw02-covolume_add_index_nonneg-6a67dce542.html">covolume_add_index_nonneg</a> · <a href="tw02-volume_height_le_iff_valuation_sum_ge-e76636cf69.html">volume_height_le_iff_valuation_sum_ge</a> · <a href="tw02-lower_bound_from_volume_height-767c073816.html">lower_bound_from_volume_height</a></nav></main></body></html>

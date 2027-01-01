@@ -5,8 +5,10 @@ import tempfile
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_proof_atlas as atlas
 from check_source_coverage import compare_declarations, compare_modules
 
 
@@ -84,6 +86,16 @@ class SourceCoverageCompareTest(unittest.TestCase):
         declarations = compare_declarations({}, {"b": declaration("b", file="eigen/B.lean")})
         result = compare_modules({}, {"eigen/B.lean": module("eigen/B.lean")}, declarations)
         self.assertEqual(result["addedFiles"][0]["declarationIds"], ["b"])
+
+
+class EvidenceLocationTest(unittest.TestCase):
+    def test_regeneration_output_does_not_relocate_read_only_evidence(self):
+        with (
+            mock.patch.object(atlas, "PORTAL", Path("/tmp/portal")),
+            mock.patch.object(atlas, "OUT", Path("/tmp/regenerated")),
+        ):
+            self.assertEqual(atlas.evidence_dir(), Path("/tmp/portal/data/proof-atlas"))
+            self.assertNotEqual(atlas.evidence_dir(), atlas.OUT)
 
 
 class PortalCoverageArtifactTest(unittest.TestCase):

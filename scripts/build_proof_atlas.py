@@ -19,6 +19,12 @@ BEWEISE = Path(os.environ.get("BEWEISE_REPO", "../beweise-repo")).resolve()
 PORTAL = Path(__file__).resolve().parent.parent
 OUT = PORTAL / "data" / "proof-atlas"
 
+
+def evidence_dir() -> Path:
+    """Read-only atlas evidence stays anchored to PORTAL, not to OUT."""
+    return PORTAL / "data" / "proof-atlas"
+
+
 def own_source_roots(repo: Path) -> list[str]:
     """Include numbered Green and SSZ revisions in the checkout and at HEAD, even after local deletion."""
     tracked = subprocess.check_output(
@@ -353,7 +359,7 @@ def legacy_main() -> None:
     # A dotted Lean declaration may still be relative to the enclosing
     # namespace. Only expand it when the exact source's export confirms it.
     qualified = set()
-    for archive in (OUT / "kernel-exports").glob("*.jsonl"):
+    for archive in (evidence_dir() / "kernel-exports").glob("*.jsonl"):
         for line in archive.read_text().splitlines():
             if line.startswith("{"):
                 row = json.loads(line)
@@ -464,7 +470,7 @@ def legacy_main() -> None:
 
     from atlas_nanoda import evidence
     named_checks = evidence(BEWEISE, quittung)
-    edge_count = build_edges(all_decls_raw, PORTAL / "data/proof-atlas")
+    edge_count = build_edges(all_decls_raw, evidence_dir())
     for decl_obj, _ in all_decls_raw:
         decl_obj["moduleStatus"] = decl_obj["status"]
         if decl_obj["status"] != "OPEN_GATE":
@@ -837,7 +843,7 @@ def candidate_main(output: Path) -> None:
             "evidence": classification["evidence"],
         })
 
-    edge_count = build_edges(all_decls_raw, PORTAL / "data/proof-atlas")
+    edge_count = build_edges(all_decls_raw, evidence_dir())
     for decl_obj, _ in all_decls_raw:
         domain_buckets[decl_obj["domain"]].append(decl_obj)
 

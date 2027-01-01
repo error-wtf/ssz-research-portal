@@ -3,9 +3,9 @@
 **Human research authors:** Carmen Casu & Lino Philipp Casu  
 **AI assistance:** SymPy 1.14.0 symbolic derivations, `mpmath` 1.4.1 (50-dps verification), NumPy 2.4.6 deterministic sieves/quadrature/SVD.  
 **Artifacts:**
-- Script: [v60_ptatg_pointwise.py](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/symbolic/v60_ptatg_pointwise.py)
-- Machine-readable results & DAG: [V60_PTATG_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/numerical/V60_PTATG_RESULTS.json)
-- Read-only verified inputs: [V55_PTATG_BARRIER_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V55_PTATG_BARRIER_RESULTS.json), [v55_ptatg_barrier_analysis.py](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/v55_ptatg_barrier_analysis.py), [PTATG_POST_B13_ANALYSIS.md](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/formal/PTATG_POST_B13_ANALYSIS.md), [NANODA_LIVE_REPLAY_REPORT.json](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/formal/NANODA_LIVE_REPLAY_REPORT.json)
+- Script: [v60_ptatg_pointwise.py](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/symbolic/v60_ptatg_pointwise.py)
+- Machine-readable results & DAG: [V60_PTATG_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/numerical/V60_PTATG_RESULTS.json)
+- Read-only verified inputs: [V55_PTATG_BARRIER_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V55_PTATG_BARRIER_RESULTS.json), [v55_ptatg_barrier_analysis.py](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/v55_ptatg_barrier_analysis.py), [PTATG_POST_B13_ANALYSIS.md](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/formal/PTATG_POST_B13_ANALYSIS.md), [NANODA_LIVE_REPLAY_REPORT.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/formal/NANODA_LIVE_REPLAY_REPORT.json)
 
 > [!IMPORTANT]
 > **Strict Anti-Circularity & Status Declaration:**  
@@ -175,7 +175,7 @@ At $s = \frac{1}{2}$, $P_y(1/2)$ collapses monotonically to $5.80 \times 10^{-32
 
 ## 6. Anti-Circularity Dependency Audit (Direction E)
 
-Programmatically verified in [V60_PTATG_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/numerical/V60_PTATG_RESULTS.json) (`is_acyclic = true`, `tier_ii_leaks_to_tier_i = []`, `tier_ii_leaks_to_tier_iii = []`, `standalone_ptatg_rh_closed_by_proved_nodes = false`):
+Programmatically verified in [V60_PTATG_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/numerical/V60_PTATG_RESULTS.json) (`is_acyclic = true`, `tier_ii_leaks_to_tier_i = []`, `tier_ii_leaks_to_tier_iii = []`, `standalone_ptatg_rh_closed_by_proved_nodes = false`):
 
 ```mermaid
 flowchart TD

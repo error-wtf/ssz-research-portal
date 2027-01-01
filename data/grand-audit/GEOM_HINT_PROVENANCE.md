@@ -28,7 +28,7 @@
 - **22 of the 47 rows** in `data/real_data_emission_lines_clean.csv` contain explicit keyboard-sequence dummy redshifts (`0.000234123456789`, `0.0001987654321098`, `0.0003456789012345`, `0.0004567890123456`, `9.87654321098e-05`, etc.).
 - Even `summary_full_pipeline_enriched.json` records `"med": {"seg": 0.00013127890123455202}`, which literally embeds the keyboard sequence **`789012345`** (`0.0003456789012345 − 0.0002144`).
 
-Full per-row verification is written to [GEOM_HINT_REPRODUCTION.csv](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/GEOM_HINT_REPRODUCTION.csv) (also cross-checked across `b9c4a22`, `HEAD`, `emission_lines`, `emission_lines_clean`, `emission_lines_best`, and `real_data_continuum`).
+Full per-row verification is written to [GEOM_HINT_REPRODUCTION.csv](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/GEOM_HINT_REPRODUCTION.csv) (also cross-checked across `b9c4a22`, `HEAD`, `emission_lines`, `emission_lines_clean`, `emission_lines_best`, and `real_data_continuum`).
 
 ---
 
@@ -70,7 +70,7 @@ Full per-row verification is written to [GEOM_HINT_REPRODUCTION.csv](file:///hom
 
 ## 5. Constant Provenance Summary
 
-Full structured ledger: [CONSTANT_PROVENANCE_LEDGER.json](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/CONSTANT_PROVENANCE_LEDGER.json).
+Full structured ledger: [CONSTANT_PROVENANCE_LEDGER.json](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/CONSTANT_PROVENANCE_LEDGER.json).
 
 | Constant | Value | Earliest Source | Classification | Key Issue |
 |---|---|---|---|---|
@@ -85,4 +85,4 @@ Full structured ledger: [CONSTANT_PROVENANCE_LEDGER.json](file:///home/error/.ge
 | `0.15` | `0.15` | `perfect_paired_test.py:237` | `unexplained` | Ad-hoc equilibrium multiplier for `x < 2.0`. |
 | `0.32, 0.98` | `E/E_rest = 1 + 0.32(r_s/R)^0.98` | `final_validation_findings.py:90` | `empirically_calibrated` | Hardcoded print literal; weak-field binding energy trivially scales as $(r_s/R)^1$. |
 
-See also [TARGET_LEAKAGE_AUDIT.json](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/TARGET_LEAKAGE_AUDIT.json).
+See also [TARGET_LEAKAGE_AUDIT.json](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/TARGET_LEAKAGE_AUDIT.json).

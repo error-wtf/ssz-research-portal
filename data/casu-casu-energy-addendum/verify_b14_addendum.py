@@ -243,7 +243,7 @@ def main():
     assert wh_err < 1e-13
     out["checks"]["b14_window_mellin_factor"] = {"max_err": wh_err, "ok": True}
 
-    Path("/home/error/.gemini/antigravity/scratch/casu-casu-energy-addendum/B14_NUMERICAL_CHECKS.json").write_text(
+    Path.home().joinpath(".gemini/antigravity/scratch/casu-casu-energy-addendum/B14_NUMERICAL_CHECKS.json").write_text(
         json.dumps(out, indent=2) + "\n"
     )
     print("ALL_B14_EXACT_RATIONAL_CHECKS_PASS")

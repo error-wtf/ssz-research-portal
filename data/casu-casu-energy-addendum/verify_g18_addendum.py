@@ -401,7 +401,7 @@ def main():
         "inside_A_B": True,
     }
 
-    out = Path("/home/error/.gemini/antigravity/scratch/casu-casu-energy-addendum/G18_NUMERICAL_CHECKS.json")
+    out = Path.home().joinpath(".gemini/antigravity/scratch/casu-casu-energy-addendum/G18_NUMERICAL_CHECKS.json")
     out.write_text(json.dumps(report, indent=2) + "\n")
     print("ALL_G18_EXACT_RATIONAL_CHECKS_PASS")
     print(json.dumps({k: v if not isinstance(v, list) else f"{len(v)} cases OK" for k, v in report["checks"].items()}, indent=2))

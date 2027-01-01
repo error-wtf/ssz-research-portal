@@ -51,14 +51,14 @@ Examples of corrupted objects STILL carrying S2's orbital parameters (`a_m = 1.4
 *(Note: Row 0 `S2_SgrA*` in `37075636^` was overwritten from `a_m = 1.530889e14, e = 0.8843, P_year = 16.0518` to `1.45112e14, 0.884, 16.05` and then accidentally deleted in `a45ce0c` when `remove_synthetic_data.py` matched the substring `'synthetic'` in its description. `remove_synthetic_data.py` also accidentally deleted `PSR_J1748-2446ad` because `'Fastest'` contains the substring `'test'`!)*
 
 Complete enumerations:
-- [CORRUPTED_ROWS.csv](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/CORRUPTED_ROWS.csv) (672 rows: every cell changed in `37075636`).
-- [RESTORATION_DIFF.csv](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/RESTORATION_DIFF.csv) (536 rows: 516 cells to restore from `37075636^` + 20 kept `S2` fix cells; 143/143 surviving original rows uniquely matched; no invented values).
+- [CORRUPTED_ROWS.csv](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/CORRUPTED_ROWS.csv) (672 rows: every cell changed in `37075636`).
+- [RESTORATION_DIFF.csv](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/RESTORATION_DIFF.csv) (536 rows: 516 cells to restore from `37075636^` + 20 kept `S2` fix cells; 143/143 surviving original rows uniquely matched; no invented values).
 
 ---
 
 ## 2. Mask Precision & Regression Tests
 
-Tested in [REGRESSION_TEST_REPORT.json](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/REGRESSION_TEST_REPORT.json):
+Tested in [REGRESSION_TEST_REPORT.json](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/REGRESSION_TEST_REPORT.json):
 - **Buggy mask** (`contains('S2') & contains('S2[0-9]') == False`): matches **173/177** rows in `37075636^`.
 - **Fixed-regex mask** (`contains('S2') & ~contains('S2[0-9]')`): **STILL imprecise!**
   - On the **actual** `37075636^` CSV it matches **11 rows** instead of 10 — catching the free-text description `'S2: z measured (2018 pericenter ~200 km/s/c); others: synthetic pericenter GR×SR'` on row 0 (`S2_SgrA*`).
@@ -69,7 +69,7 @@ Tested in [REGRESSION_TEST_REPORT.json](file:///home/error/.gemini/antigravity/s
 
 ## 3. Downstream Artifacts Affected
 
-Full inventory in [AFFECTED_ARTIFACTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/AFFECTED_ARTIFACTS.json).
+Full inventory in [AFFECTED_ARTIFACTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/AFFECTED_ARTIFACTS.json).
 
 **10 corrupted CSVs in `unified-results` (`HEAD a1a7545`):**
 1. `real_data_full.csv` (427 rows: 139 `S-star orbital` / `1.45112e14`)
@@ -83,15 +83,15 @@ Full inventory in [AFFECTED_ARTIFACTS.json](file:///home/error/.gemini/antigravi
 9. `out/phi_step_top50.csv` (50 rows: 43)
 10. `segspace_pi_bridge_out/segspace_pi_bridge_debug.csv` (427 rows: 139)
 
-**`ssz-research-portal` hits (26 files across `/mnt/Volume/ssz-research-portal` and `/home/error/ssz-research-portal`):**
+**`ssz-research-portal` hits (26 files across `/mnt/Volume/ssz-research-portal` and `${HOME}/ssz-research-portal`):**
 - Live site files citing `110/111` / `99.1%`, `46/47` / `97.9%`, `z_geom_hint`, and `real_data_emission_lines*`: `observations.html`, `data/formula-candidates.json`, plus `data/proof-atlas/evidence/.../before/observations.html`.
-- Existing audit scripts/reports under `/home/error/ssz-research-portal/research-audit/`.
+- Existing audit scripts/reports under `${HOME}/ssz-research-portal/research-audit/`.
 
 ---
 
 ## 4. Cross-Repo Static Scan (1,660 Python Files, 18 SSZ Repos)
 
-Saved to `/home/error/.gemini/antigravity/scratch/ssz-grand-audit/forensics/static_scan_report.json` (5 files had pre-existing `SyntaxError`s: `SSZ-Transport-Bridge/tools/b6_mpmath_evans_v1.py`, `ssz-full-metric/tests/test_{energy_conditions,metric_core,ppn}.py`, `unified-results/scripts/utils/summarize_results.py`).
+Saved to `${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/forensics/static_scan_report.json` (5 files had pre-existing `SyntaxError`s: `SSZ-Transport-Bridge/tools/b6_mpmath_evans_v1.py`, `ssz-full-metric/tests/test_{energy_conditions,metric_core,ppn}.py`, `unified-results/scripts/utils/summarize_results.py`).
 
 | Check | Hits | Real Bugs vs False Positives |
 |---|---:|---|
@@ -104,7 +104,7 @@ Saved to `/home/error/.gemini/antigravity/scratch/ssz-grand-audit/forensics/stat
 
 ## 5. Historical Replay: `66/67`, `46/47`, and `110/111`
 
-Exact replay data: [HISTORICAL_RESULT_REPLAY.json](file:///home/error/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/HISTORICAL_RESULT_REPLAY.json).
+Exact replay data: [HISTORICAL_RESULT_REPLAY.json](file://${HOME}/.gemini/antigravity/scratch/ssz-grand-audit/artifacts/HISTORICAL_RESULT_REPLAY.json).
 
 | Headline Claim | Replayed Result | Exact p-value (2-sided) | Sole Loser | Without `z_geom_hint` (`ΔM` only) | What It Actually Is |
 |---|---|---:|---|---:|---|

@@ -8,10 +8,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-PKG="/home/error/math-verify/.lake/packages"
-TC="/home/error/.elan/toolchains/leanprover--lean4---v4.35.0-rc4/bin"
+PKG="${HOME}/math-verify/.lake/packages"
+TC="${HOME}/.elan/toolchains/leanprover--lean4---v4.35.0-rc4/bin"
 N1="$TC/nanoda_bin"
-N2="/home/error/.gemini/antigravity/scratch/ssz-v37-closure/formal/nanoda/target/release/nanoda_bin"
+N2="${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/formal/nanoda/target/release/nanoda_bin"
 NANODA_DIR="$(dirname "$(dirname "$SCRIPT_DIR")")/nanoda"
 mkdir -p "$NANODA_DIR"
 

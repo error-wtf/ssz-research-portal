@@ -5,10 +5,10 @@
 **Epistemic rule:** Zero synthetic data presented as observations; zero SSZ target-value fitting; strict SHA-256 verification of all raw inputs; honest documentation of every unmodeled systematic, approximation breakdown, and erratum.
 
 ## Artifacts Produced
-- Forward-model script: [v59_raw_forward_models.py](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/empirical/v59_raw_forward_models.py)
-- Machine-readable results: [V59_RAW_FORWARD_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/empirical/V59_RAW_FORWARD_RESULTS.json)
-- Blind-prediction commitment registry: [V59_BLIND_PREDICTION_COMMITMENTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/raw_data_manifests/V59_BLIND_PREDICTION_COMMITMENTS.json)
-- Prior baseline (read-only): [V54_RAW_DATA_LIKELIHOOD_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V54_RAW_DATA_LIKELIHOOD_RESULTS.json)
+- Forward-model script: [v59_raw_forward_models.py](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/empirical/v59_raw_forward_models.py)
+- Machine-readable results: [V59_RAW_FORWARD_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/empirical/V59_RAW_FORWARD_RESULTS.json)
+- Blind-prediction commitment registry: [V59_BLIND_PREDICTION_COMMITMENTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/raw_data_manifests/V59_BLIND_PREDICTION_COMMITMENTS.json)
+- Prior baseline (read-only): [V54_RAW_DATA_LIKELIHOOD_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V54_RAW_DATA_LIKELIHOOD_RESULTS.json)
 
 ## 0. Raw-Input SHA-256 Verification (Read-Only)
 | File | SHA-256 | Status |
@@ -106,7 +106,7 @@ For GW150914 ($M_{\text{det}} \approx 71.5\,M_\odot$), $f_{\text{ISCO}} = 61.5\t
 
 ## 4. Cryptographic Blind Prediction Protocol Registry
 
-All 4 forward predictions in [V59_BLIND_PREDICTION_COMMITMENTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/raw_data_manifests/V59_BLIND_PREDICTION_COMMITMENTS.json) were freshly computed from first principles, canonicalized (`sort_keys=True, separators=(',', ':')`), hashed with SHA-256, and independently re-verified.
+All 4 forward predictions in [V59_BLIND_PREDICTION_COMMITMENTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/raw_data_manifests/V59_BLIND_PREDICTION_COMMITMENTS.json) were freshly computed from first principles, canonicalized (`sort_keys=True, separators=(',', ':')`), hashed with SHA-256, and independently re-verified.
 
 - **Merkle Root SHA-256:** `3b451e949ccaedec8d9501297663161e7d777d06fb830ee6dad984a105f68061`
 

@@ -33,8 +33,9 @@ jobs:
       - name: Verify scientific integrity and evidence rules
         working-directory: portal
         run: |
-          python3 -m unittest scripts.test_check_links scripts.test_page_head scripts.test_proof_queue_evidence scripts.test_reproduce_a4_projekte_excerpt scripts.test_source_coverage -v
+          python3 -m unittest scripts.test_check_links scripts.test_check_secrets scripts.test_page_head scripts.test_proof_queue_evidence scripts.test_reproduce_a4_projekte_excerpt scripts.test_source_coverage -v
           python3 scripts/check_scientific_integrity.py
+          python3 scripts/check_secrets.py
           python3 scripts/check_links.py
       - name: Rebuild Proof Atlas, 14-field queue, and player bundles
         working-directory: portal

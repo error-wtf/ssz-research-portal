@@ -5,10 +5,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 TC="$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin"
-GC="/home/error/research-builds/grh-compact-72fead1"
+GC="${HOME}/research-builds/grh-compact-72fead1"
 N1="$TC/nanoda_bin"
-N2="/home/error/.gemini/antigravity/scratch/ssz-v37-closure/formal/nanoda/target/release/nanoda_bin"
-OUT_DIR="/home/error/.gemini/antigravity/scratch/ssz-hybrid-ptatg-v435/nanoda"
+N2="${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/formal/nanoda/target/release/nanoda_bin"
+OUT_DIR="${HOME}/.gemini/antigravity/scratch/ssz-hybrid-ptatg-v435/nanoda"
 mkdir -p "$OUT_DIR"
 
 export PATH="$TC:$PATH"

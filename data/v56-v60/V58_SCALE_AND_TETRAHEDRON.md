@@ -2,9 +2,9 @@
 
 **Human Research Authors:** Carmen Casu & Lino Philipp Casu  
 **Computational Artifacts:**
-- Symbolic/numerical driver: [v58_universal_scale.py](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/symbolic/v58_universal_scale.py)
-- Verified machine-readable output: [V58_UNIVERSAL_SCALE_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v56-v60/numerical/V58_UNIVERSAL_SCALE_RESULTS.json)
-- Read-only upstream inputs verified: [V53_UNIVERSAL_SCALE_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V53_UNIVERSAL_SCALE_RESULTS.json), [v53_universal_scale_analysis.py](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/v53_universal_scale_analysis.py), [V42_V50_RESULTS.json](file:///home/error/.gemini/antigravity/scratch/ssz-v37-closure/master/v50/V42_V50_RESULTS.json)
+- Symbolic/numerical driver: [v58_universal_scale.py](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/symbolic/v58_universal_scale.py)
+- Verified machine-readable output: [V58_UNIVERSAL_SCALE_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v56-v60/numerical/V58_UNIVERSAL_SCALE_RESULTS.json)
+- Read-only upstream inputs verified: [V53_UNIVERSAL_SCALE_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/V53_UNIVERSAL_SCALE_RESULTS.json), [v53_universal_scale_analysis.py](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/v51_v55/v53_universal_scale_analysis.py), [V42_V50_RESULTS.json](file://${HOME}/.gemini/antigravity/scratch/ssz-v37-closure/master/v50/V42_V50_RESULTS.json)
 
 **Epistemic standard:** Zero numerology; zero object-specific parameter fitting; exact SymPy 1.14.0 tensor/series proofs, 50-dps `mpmath` evaluation, and SciPy `DOP853` (`rtol=1e-11, atol=1e-13`) ODE integrations.
 

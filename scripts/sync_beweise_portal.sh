@@ -2,7 +2,7 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORTAL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-BEWEISE_REPO="${BEWEISE_REPO:-/home/error/beweise-repo}"
+BEWEISE_REPO="${BEWEISE_REPO:-${HOME}/beweise-repo}"
 
 cd "$PORTAL_DIR"
 BEWEISE_REPO="$BEWEISE_REPO" python3 scripts/build_proof_atlas.py

@@ -35,7 +35,10 @@ def own_source_roots(repo: Path) -> list[str]:
                if path.is_dir() and not path.is_symlink()]
     revisions = sorted(path for path in set(tracked + present)
                        if re.fullmatch(r"docs/(?:rh-green|ssz)-v[0-9]+(?:-b[0-9]+)?", path))
-    reports = ["docs/ptatg-bridge", "docs/ptatg-hybrid-bridge", "docs/casu-casu-energy-addendum"]
+    reports = [
+        "docs/ptatg-bridge", "docs/ptatg-hybrid-bridge",
+        "docs/casu-casu-energy-addendum", "docs/regime-bridge",
+    ]
     return ["eigen", "forschung", "projekte", *revisions, *(r for r in reports if (repo / r).is_dir())]
 
 

@@ -28,9 +28,10 @@ class RevisionDiscoveryTest(unittest.TestCase):
             tracked.parent.rmdir()
             (repo / "docs/rh-green-v12").mkdir()
             (repo / "docs/rh-green-v12-backup").mkdir()
-            for name in ("ssz-v28", "rh-green-v11-b13"):
+            for name in ("ssz-v28", "rh-green-v11-b13", "regime-bridge"):
                 (repo / "docs" / name).mkdir()
             roots = own_source_roots(repo)
+            self.assertIn("docs/regime-bridge", roots)
             self.assertIn("docs/ssz-v28", roots)
             self.assertIn("docs/rh-green-v11-b13", roots)
             self.assertIn("docs/rh-green-v8", roots)
